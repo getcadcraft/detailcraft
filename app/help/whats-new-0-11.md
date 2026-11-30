@@ -2,7 +2,7 @@
 title: What's new in 0.11 (earlier)
 summary: Faster clash checks and edits on big steel models, reinforced concrete detailing for beams, columns, slabs and walls, a steel stair generator, and an export for Zeman machines.
 section: start
-order: 6
+order: 7
 keywords: whats new 0.11, earlier release, whats new, what's new, 0.11, release notes, changelog, changes, version, new features, clash check, faster, big models, edit, reinforced concrete, rebar, beams, columns, slabs, walls, ifc reinforcement, shop drawings, bending schedule, steel stair, stringers, treads, landings, handrails, cut list, zeman, nc files, xml, foundation checks, placeholders, footing shear, live, dock, interface style, icons, theme
 ---
 

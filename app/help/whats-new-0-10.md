@@ -2,7 +2,7 @@
 title: What's new in 0.10 (earlier)
 summary: Real models open because the constructability check no longer runs over the whole model on open, clash checks between disciplines with BimCraft, and a drawing changelog for the tender and construction stage.
 section: start
-order: 7
+order: 8
 keywords: whats new 0.10, earlier release, whats new, what's new, 0.10, release notes, changelog, changes, version, new features, big models, open, constructability, constructability check, freeze, clash, clash check, disciplines, lod 350, interfaces, bimcraft, drawing changelog, issues, revisions, tender, construction stage, sample, regulations, pro layouts, tour
 ---
 
