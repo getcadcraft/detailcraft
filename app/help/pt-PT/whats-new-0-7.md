@@ -2,7 +2,7 @@
 title: Novidades da versão 0.7 (anteriores)
 summary: Verificações de dimensionamento de perfis em I de aço com combinações de carga da ASCE 7 ou da EN 1990 e verificação de barras segundo a AISC 360 ou a EN 1993-1-1, exportação USD do modelo de aço, uma ferramenta de apoio para USD, um friso Aço com botões grandes e pequenos, painéis que se arrumam e caixas de diálogo que se deslocam.
 keywords: novidades 0.7, versão anterior, notas de lançamento, registo de alterações, alterações, 0.7, versão, novas funcionalidades, verificações de dimensionamento, dimensionamento de aço, utilização, combinações de carga, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocódigo, Anexo Nacional, sobrecarga na cobertura, limite de deformação, usd, usda, usdc, usdz, openusd, assistente, mcp, friso de aço, friso, botão dividido, unidades, compacto, painéis, caixas de diálogo, português
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Eis o que mudou no DetailCraft 0.7, em comparação com a 0.6. A análise de pórticos da 0.6 tem agora um segundo passo: a verificação das barras de aço segundo uma norma de dimensionamento.

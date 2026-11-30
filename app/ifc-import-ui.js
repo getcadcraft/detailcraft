@@ -8,14 +8,17 @@ import { t as tr } from './i18n.js';
 import { importIfc, reportLines } from './ifc-import.js';
 import { Model } from './model.js';
 import { el } from './ui-util.js';
+import { getHost } from './host.js';
 
 export function mountIfcImport(ctx) {
   const { print, setModel, setTool, table, confirmDiscard, bytesOf, restoreFocus, root } = ctx;
 
   // ---- IFC import (cc-ifc, ./ifc/, loads on first use) ----
   let ifcLib = null;
+  // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
+  const refuseFile = async (f) => { try { await getHost({ app: 'detailcraft' }).recent.refused(f); } catch { /* the list stays */ } };
   async function openIfc(file) {
-    if (file.size > 200 * 1024 * 1024) { print(tr('app.ifc.too-big')); return; }
+    if (file.size > 200 * 1024 * 1024) { print(tr('app.ifc.too-big')); await refuseFile(file); return; }
     if (!(await confirmDiscard())) return;
     print(tr('app.ifc.reading', { file: file.name }));
     try {
@@ -33,7 +36,7 @@ export function mountIfcImport(ctx) {
       const n = state.members.length;
       print(tr('app.ifc.imported', { file: file.name, n, levels: state.levels.length, grids: state.grids.x.length + state.grids.y.length, other: report.notConverted.reduce((t, r) => t + r.n, 0) }));
       showImportReport(file.name, report);
-    } catch (err) { print(tr('app.ifc.error', { file: file.name, error: String(err.message || err) })); }
+    } catch (err) { print(tr('app.ifc.error', { file: file.name, error: String(err.message || err) })); await refuseFile(file); }
   }
   function showImportReport(fileName, report) {
     ctx.lastFocus = document.activeElement;

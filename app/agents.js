@@ -340,7 +340,7 @@ export function detailTools(app) {
     },
     {
       name: 'model_save', group: 'save', title: 'Save the model',
-      description: 'DetailCraft\'s own Save: the model as .detailcraft.json (desktop: in place; browser: downloaded).',
+      description: 'DetailCraft\'s own Save: the model as .detailcraft (desktop: in place; browser: downloaded).',
       run: async () => { await app.save(); return { saved: M().state.name, unsaved: M().dirty }; },
     },
     {

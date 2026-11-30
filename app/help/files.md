@@ -10,7 +10,9 @@ DetailCraft has one file of its own, the model, and five exports. Every save and
 
 ## The model file
 
-A DetailCraft model is saved as `<name>.detailcraft.json`, where `<name>` is the model name in the {{ui:Model}} panel. It holds the grids, levels, members (with their holes and copes), connections and their settings, footings and your custom profiles.
+{{ui:Close}} in the {{ui:File}} group closes the open model, asking first when there are unsaved changes; a new model (grids 1–3 × A–B, two levels) takes its place.
+
+A DetailCraft model is saved as `<name>.detailcraft` (older versions saved `<name>.detailcraft.json`; those files open the same way and hold the same thing), where `<name>` is the model name in the {{ui:Model}} panel. It holds the grids, levels, members (with their holes and copes), connections and their settings, footings and your custom profiles.
 
 Parts, marks, bolts, welds and bars are not stored: DetailCraft works them out again from the model every time it opens. That is why a model file is small.
 
@@ -18,9 +20,9 @@ Parts, marks, bolts, welds and bars are not stored: DetailCraft works them out a
 
 1. Type a name in the {{ui:Name}} field at the top of the {{ui:Model}} panel.
 2. Choose {{ui:Save}} in the {{ui:File}} group, or press {{key:Mod+S}}.
-3. The browser downloads `<name>.detailcraft.json`. The status bar says "Saved … (downloaded)", and the dot at the start of the browser tab title goes away.
+3. The browser downloads `<name>.detailcraft`. The status bar says "Saved … (downloaded)", and the dot at the start of the browser tab title goes away.
 
-Each save is a new download. The browser does not overwrite the file you opened; depending on its settings it adds a number to the name, such as `Frame (1).detailcraft.json`, or asks where to save. Keep your own versions by renaming the downloads.
+Each save is a new download. The browser does not overwrite the file you opened; depending on its settings it adds a number to the name, such as `Frame (1).detailcraft`, or asks where to save. Keep your own versions by renaming the downloads.
 
 :::chromium
 Chrome and Edge save to your Downloads folder unless **Ask where to save each file before downloading** is on in the browser's download settings. Turn it on if you want to pick a folder and file name each time.
@@ -37,7 +39,7 @@ Safari saves to your Downloads folder. To change the folder, open **Safari, Sett
 ### Open
 
 1. Choose {{ui:Open}} in the {{ui:File}} group, or press {{key:Mod+O}}.
-2. Pick a `.detailcraft.json` file.
+2. Pick a `.detailcraft` file (or an older `.detailcraft.json`).
 
 Or drag the file from {{pick:mac=Finder|windows=File Explorer|linux=your file manager}} and drop it on the view. The view says "Drop a DetailCraft model to open it" while you drag.
 
@@ -47,7 +49,7 @@ DetailCraft checks every field of a file before it uses it. Anything it cannot u
 
 ### What it opens
 
-Its own model files (`.json`, up to 50 MB) and IFC files (`.ifc`, IFC2X3 or IFC4, up to 200 MB). An IFC file, opened or brought in with {{ui:Import IFC}}, becomes a new model of its beams, columns, members, plates, grids and levels, with the holes and copes cut in them and its bolts as loose bolts; a report lists what was left out. See [IFC export](topic:ifc-export#import). It does not open DWG, DXF or any other detailing program's model yet; trying shows "DetailCraft opens its own models (.detailcraft.json) and IFC files (.ifc)."
+Its own model files (`.detailcraft`, or an older `.json`, up to 50 MB) and IFC files (`.ifc`, IFC2X3 or IFC4, up to 200 MB). An IFC file, opened or brought in with {{ui:Import IFC}}, becomes a new model of its beams, columns, members, plates, grids and levels, with the holes and copes cut in them and its bolts as loose bolts; a report lists what was left out. See [IFC export](topic:ifc-export#import). It does not open DWG, DXF or any other detailing program's model yet; trying shows "DetailCraft opens its own models (.detailcraft, or an older .detailcraft.json) and IFC files (.ifc)."
 
 ## Lost work, recent files, the desktop app
 
@@ -92,7 +94,7 @@ To use DetailCraft with no connection later, choose {{ui:Save for offline}} in t
 You are offline. If the app bar shows {{ui:Offline ready}}, opening, saving and exporting work as usual. If it does not, keep this tab open, do not reload it until you are back online, and save your model now.
 :::
 
-Cloud saving is not available yet, and there are no desktop builds yet. Back up your `.detailcraft.json` files the way you back up any other work file. More in [Where your files go](common:your-files).
+Cloud saving is not available yet, and there are no desktop builds yet. Back up your `.detailcraft` files the way you back up any other work file. More in [Where your files go](common:your-files).
 
 ## Unsaved work
 

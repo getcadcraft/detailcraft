@@ -2,7 +2,7 @@
 title: Nýtt í 0.9 (eldra)
 summary: Stálstærðir úr UK Blue Book og ójafnir hornjárn, verkstæðisteikningar fyrir alla hluti í einu PDF-setti, Mínir prófílar fyrir sérsniðna snið, P-Delta og eigintíðnir, ASCE 7 vindálag, jarðskjálftasvæði og samsetningar, og lifandi bendlar með Fylgja.
 keywords: nýtt í 0.9, eldri útgáfa, hvað er nýtt, útgáfuskýringar, breytingaskrá, 0.9, uk-stál, blue book, ub, uc, pfc, shs, rhs, chs, ójafn hornjárn, verkstæðisteikning, verkstæðisteikningar, blaðasett, hlutamerki, pdf, mínir prófílar, sérsniðinn prófíll, p-delta, annað stig, eigintíðni, endanleg frumefni, massi sveiflu, vindálag, asce 7, jarðskjálfti, jarðskjálftasvæði, usgs, álagssamsetningar, lrfd, asd, lifandi, bendlar, fylgja, fólk, 0.8, 0.8.1, útgáfa, nýir eiginleikar, uppsetning, krani, álagstafla, myndband, sjálfstýring, tengingar, athuganir, þéttleiki, undirstöður, rammar, timbur, léttir veggir, skurðarlisti, smíðanleiki, aðgengi að suðu, birgir, lager, afhendingartími, hvað brotnar fyrst, steypa, tungumál, aðstoðarmaður
-from: ab0c7f05
+from: f2fec697
 ---
 
 Þetta er það sem breyttist í DetailCraft 0.9, samanborið við 0.8.1. 0.9 færir með sér stálstærðir fyrir Bretland, verkstæðisteikningu fyrir alla hluti í einni lotu, stærri flipa {{ui:Analysis}} fyrir ramma, og sýn á bendla hvors annars þegar þið vinnið saman.

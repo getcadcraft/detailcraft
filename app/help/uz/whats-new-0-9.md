@@ -2,7 +2,7 @@
 title: 0.9 versiyasidagi yangiliklar (avvalroq)
 summary: Buyuk Britaniya Blue Book poʻlat oʻlchamlari va teng boʻlmagan burchaklar, bitta PDF toʻplamida har bir detal uchun ishlab chiqarish chizmalari, Mening profillarim maxsus kesimlar uchun, P-Delta va xos chastotalar, ASCE 7 shamol yuklamalari, seysmik maydon va kombinatsiyalar hamda Kuzatish bilan jonli kursorlar.
 keywords: yangiliklar 0.9, oldingi reliz, yangiliklar, relizlar tarixi, oʻzgarishlar jurnali, 0.9, Buyuk Britaniya poʻlati, blue book, ub, uc, pfc, shs, rhs, chs, teng boʻlmagan burchak, ishlab chiqarish chizmasi, varaq toʻplami, detal belgisi, pdf, mening profillarim, maxsus profil, P-Delta, ikkinchi tartib, xos chastota, chekli elementlar, modal massa, shamol yuklamasi, asce 7, seysmik, maydon sinfi, usgs, yuklama kombinatsiyalari, lrfd, asd, jonli, kursorlar, kuzatish, odamlar, maslahatlar, oʻzgarishlar, 0.8, 0.8.1, versiya, yangi imkoniyatlar, montaj, kran, yuk jadvali, film, avtopilot, birikmalar, armatura, zichlik, poydevor, toʻshama, karkas, yogʻoch, yengil oʻlchamli, kesish roʻyxati, konstruktivlik, payvand kirishi, yetkazib beruvchi, zaxira, yetkazib berish muddati, nima birinchi buziladi, beton, seysmik, plita, tillar, yordamchi
-from: ab0c7f05
+from: f2fec697
 ---
 
 Bu DetailCraft 0.9 versiyasida 0.8.1 bilan solishtirganda nima oʻzgargani. 0.9 Buyuk Britaniya poʻlat oʻlchamlarini, bitta harakatda har bir detal uchun ishlab chiqarish chizmasini, ramkalar uchun kattaroq {{ui:Tahlil}} yorlig'ini va bir-biringizning kursorlarini koʻrish imkonini beradi.

@@ -2,7 +2,7 @@
 title: Apa yang baharu dalam 0.9 (terdahulu)
 summary: Saiz keluli UK Blue Book dan sudut tidak sama, lukisan bengkel bagi setiap bahagian dalam satu set PDF, Profil saya bagi keratan tersuai, P-Delta dan frekuensi tabii, beban angin ASCE 7, tapak dan gabungan seismik, serta kursor langsung dengan Ikut.
 keywords: apa yang baharu 0.9, keluaran terdahulu, apa yang baharu, nota keluaran, log perubahan, 0.9, keluli UK, blue book, ub, uc, pfc, shs, rhs, chs, sudut tidak sama, lukisan bengkel, set helaian, tanda bahagian, pdf, profil saya, profil tersuai, P-Delta, tertib kedua, frekuensi tabii, elemen terhingga, jisim modal, beban angin, ASCE 7, seismik, kelas tapak, USGS, gabungan beban, LRFD, ASD, langsung, kursor, ikut, orang, tip alat, 0.8, 0.8.1, versi, ciri baharu, pendirian, kren, carta beban, filem, autopilot, sambungan, tetulang, kesesakan, asas, tapak asas, rakit, mendapan, rangka, kayu, tolok nipis, senarai potongan, kebolehbinaan, capaian kimpalan, pembekal, stok, masa tunggu, apa yang pecah dahulu, konkrit, seismik, papak, bahasa, pembantu
-from: ab0c7f05
+from: f2fec697
 ---
 
 Ini yang berubah dalam DetailCraft 0.9, berbanding dengan 0.8.1. 0.9 membawa saiz keluli UK, lukisan bengkel bagi setiap bahagian sekali gus, tab {{ui:Analisis}} yang lebih besar untuk rangka, dan paparan kursor antara satu sama lain apabila anda bekerjasama.

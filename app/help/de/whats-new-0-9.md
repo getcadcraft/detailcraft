@@ -2,7 +2,7 @@
 title: Neu in 0.9 (früher)
 summary: Britische Stahlprofile nach dem Blue Book und ungleichschenklige Winkel, Werkstattzeichnungen für jedes Teil in einem PDF-Satz, Meine Profile für eigene Querschnitte, P-Delta und Eigenfrequenzen, Windlasten nach ASCE 7, seismischer Standort und Kombinationen sowie Live-Cursor mit Folgen.
 keywords: neu in 0.9, frühere Version, was ist neu, Versionshinweise, Änderungsprotokoll, 0.9, britischer Stahl, Blue Book, UB, UC, PFC, SHS, RHS, CHS, ungleichschenkliger Winkel, Werkstattzeichnung, Werkstattzeichnungen, Blattsatz, Teilmarke, PDF, Meine Profile, benutzerdefiniertes Profil, P-Delta, Effekte zweiter Ordnung, Eigenfrequenz, Finite Elemente, modale Masse, Windlast, ASCE 7, Erdbeben, Standortklasse, USGS, Lastkombinationen, LRFD, ASD, Live, Cursor, Folgen, Personen, QuickInfos, neu, Version, neue Funktionen, Montage, Kran, Lastdiagramm, Film, Autopilot, Verbindungen, Bewehrung, Bewehrungsdichte, Gründung, Fundament, Bodenplatte, Setzung, Tragwerk, Holz, Leichtbau, Zuschnittliste, Konstruktionsbarkeit, Schweißzugang, Lieferant, Lagerbestand, Lieferzeit, was bricht zuerst, Beton, Decke, Sprachen, Assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Dies sind die Änderungen in DetailCraft 0.9 gegenüber 0.8.1. Version 0.9 bringt die britischen Stahlgrößen, eine Werkstattzeichnung für jedes Teil auf einmal, eine größere Registerkarte {{ui:Berechnung}} für Rahmen und eine Ansicht der Cursor der anderen, wenn Sie gemeinsam arbeiten.

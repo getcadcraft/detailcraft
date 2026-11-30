@@ -2,7 +2,7 @@
 title: Yenilikler: 0.9 (önceki)
 summary: Birleşik Krallık Blue Book çelik boyutları ve eşit olmayan açılar, her parça için tek PDF setinde atölye çizimleri, özel profiller için Profillerim, P-Delta ve doğal frekanslar, ASCE 7 rüzgâr yükleri, deprem sahası ve birleşimleri, Takip ile canlı imleçler.
 keywords: yenilikler 0.9, önceki sürüm, yenilikler, sürüm notları, değişiklik günlüğü, 0.9, Birleşik Krallık çeliği, blue book, ub, uc, pfc, shs, rhs, chs, eşit olmayan açı, atölye çizimi, sayfa takımı, parça işareti, pdf, profillerim, özel profil, P-Delta, ikinci mertebe, doğal frekans, sonlu elemanlar, modal kütle, rüzgâr yükü, ASCE 7, deprem, saha sınıfı, USGS, yük birleşimleri, LRFD, ASD, canlı, imleçler, takip et, kişiler, değişiklikler, 0.8, 0.8.1, sürüm, yeni özellikler, montaj, vinç, yük çizelgesi, film, otopilot, bağlantılar, donatı, sıkışıklık, temel, radye, oturma, çerçeveleme, ahşap, hafif çelik, kesim listesi, yapılabilirlik, kaynak erişimi, tedarikçi, stok, teslim süresi, ilk ne kırılır, beton, deprem, döşeme, diller, asistan
-from: ab0c7f05
+from: f2fec697
 ---
 
 Bu, 0.8.1 ile karşılaştırıldığında DetailCraft 0.9'da değişenlerdir. 0.9; Birleşik Krallık çelik boyutlarını, her parça için tek seferde bir atölye çizimini, çerçeveler için daha büyük bir {{ui:Analiz}} sekmesini ve birlikte çalışırken birbirinizin imleçlerini görme özelliğini getirir.

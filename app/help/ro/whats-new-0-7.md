@@ -2,7 +2,7 @@
 title: Noutăți în versiunea 0.7 (anterioare)
 summary: Verificări de proiectare ale profilelor I din oțel cu combinații de încărcări din ASCE 7 sau EN 1990 și verificarea barelor la AISC 360 sau EN 1993-1-1, export USD al modelului din oțel, un instrument asistent pentru USD, o panglică pentru oțel cu butoane mari și mici, panouri care se ascund și casete de dialog care se mută.
 keywords: noutăți 0.7, versiune anterioară, note de lansare, jurnal de modificări, modificări, 0.7, versiune, funcții noi, verificări de proiectare, proiectare din oțel, gradul de utilizare, utilizare, combinații de încărcări, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocod, Anexa Națională, încărcare utilă pe acoperiș, limită de săgeată, usd, usda, usdc, usdz, openusd, asistent, mcp, panglică pentru oțel, panglică, buton divizat, unități, compactă, panouri, casete de dialog, portugheză
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Iată ce s-a modificat în DetailCraft 0.7, comparativ cu 0.6. Analiza cadrului din 0.6 are acum un al doilea pas: verificarea barelor din oțel la un cod de proiectare.

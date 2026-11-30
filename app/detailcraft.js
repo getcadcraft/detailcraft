@@ -55,11 +55,14 @@ import { getHost } from "./host.js";
 import { Autosave } from "./app-autosave.js";
 import { handoffParam, takeHandoff } from "./handoff.js";
 import { clipSegments, CLIP_KEY } from './clipboard.js';
-import { pictureSizeMm, pictureCorners, areaClipNewer, OPACITY_MIN } from './picture.js';
+import { pictureSizeMm, pictureCorners, areaClipNewer, OPACITY_MIN, cleanPicture, srcHash } from './picture.js';
+import { mountMyObjects } from './myobjects/my-objects.js';   // 0.12 PO.3: My objects (lib/myobjects, synced)
+import { objectPicture } from './object-picture.js';   // 0.12 PO.3: a Library object's plan as a reference picture
 import { mountViewCube, mountAxisIcon } from './viewcube.js';
 import { t as tr, has as hasKey } from './i18n.js';   // t() of the language files, named tr here: t is a common local name in this file
 import { catalog as langCatalog } from './i18n.js';
 import { dcProblems, anchorOf } from './problems-detailcraft.js';   // 0.7.1 → 0.8: the shell's Problems (docs/0.8-PROBLEMS-SPEC.md)
+import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation
 import { readNum } from './numtext.js';   // 0.6 DF.3: arithmetic in number boxes
 import { moveXf, transformRefs, ghostLines, manyPatchable, applyToMany } from './transform.js';
 import { selectionItems, windowSelect } from './winsel.js';
@@ -111,7 +114,8 @@ async function start(root) {
     levelForm: $('[data-level-form]'), levels: $('[data-levels]'), levelAdd: $('[data-level-add]'),
     profileForm: $('[data-profile-form]'), pkeep: $('[data-pkeep]'), myList: $('[data-my-list]'), pname: $('[data-pname]'), pkind: $('[data-pkind]'), pdims: $('[data-pdims]'), customList: $('[data-custom-list]'),
     marks: $('[data-marks]'), phases: $('[data-phases]'), stage: $('[data-stage]'), canvas: $('[data-canvas]'), hint: $('[data-hint]'), drop: $('[data-drop]'), nogl: $('[data-nogl]'),
-    vlevel: $('[data-vlevel]'), vgrid: $('[data-vgrid]'),
+    vlevel: $('[data-vlevel]'), vgrid: $('[data-vgrid]'), vdepth: $('[data-vdepth]'), vdepthBox: $('[data-vdepth-box]'),   // DC.132
+    edepthForm: $('[data-edepth-form]'), edepth: $('[data-edepth]'), edepthList: $('[data-edepth-list]'),
     propsH: $('[data-props-h]'), props: $('[data-props]'),
     report: $('[data-report]'), countProblems: $('[data-count-problems]'), countClashes: $('[data-count-clashes]'),
     shop: $('[data-shop]'), shopH: $('[data-shop-h]'), shopCanvas: $('[data-shop-canvas]'), shopNote: $('[data-shop-note]'), shopPdf: $('[data-shop-pdf]'), shopAll: $('[data-shop-all]'), shopSheet: $('[data-shop-sheet]'), shopClose: $('[data-shop-close]'),
@@ -509,6 +513,7 @@ async function start(root) {
     if (a.startsWith('tool:')) return setTool(a.slice(5));
     switch (a) {
       case 'new': return newModel();
+      case 'close': return newModel(true);   // 0.12 FX.666 (m-1711): close = back to an empty model (asks about unsaved changes)
       case 'open': return pickAndOpen(OPEN_TYPES);
       case 'import': return pickAndOpen(IFC_TYPES);
       case 'save': return saveModel();
@@ -529,6 +534,7 @@ async function start(root) {
       case 'paste': return pasteNewest();   // D8.15: the copied area when it is newer than DetailCraft's clipboard
       case 'paste-in-place': return startPaste(true);
       case 'duplicate': return duplicate();
+      case 'my-objects': return ST.myObjects?.open();   // 0.12 PO.3
       case 'move': return setTool('move');   // the M key's command (Edit › More), so menu styles can place and remap it
       case 'select-all': return selectAll();
       case 'select-none': { const had = selected().length; setSelection([]); print(tr(had ? 'app.sel.none.done' : 'app.sel.none.already')); return; }
@@ -570,7 +576,7 @@ async function start(root) {
     const st = ST.model.state, content = any || st.stairs.length + st.connections.length > 0 || !!st.rc?.elements.length || !!st.rc?.loose.length;
     for (const b of ui.tools.querySelectorAll('[data-act]')) {
       const a = b.dataset.act;
-      if (a === 'new') b.disabled = !content && !ST.model.dirty;
+      if (a === 'new' || a === 'close') b.disabled = !content && !ST.model.dirty;
       else if (['save', 'ifc', 'nc', 'bom', 'bending', 'drawings', 'kiss', 'fit'].includes(a)) b.disabled = !content;
       else if (a === 'nc-send') { b.hidden = !machinesReady(); b.disabled = !content; }
     }
@@ -619,21 +625,38 @@ async function start(root) {
     ui.vgrid.replaceChildren(...s.grids.y.map((g) => el('option', { value: g.label }, tr('app.view.grid', { label: g.label }))));
     if (s.levels.some((l) => l.name === lv)) ui.vlevel.value = lv;
     if (s.grids.y.some((g) => g.label === gv)) ui.vgrid.value = gv;
+    syncDepth();
+  }
+  /** DC.132: the depth box of the elevation shown, and the cut of the 3D elevation when the depth changed (an edit, an undo, a file). */
+  function syncDepth() {
+    const s = ST.model.state, grid = s.grids.y.find((g) => g.label === ui.vgrid.value) || s.grids.y[0];
+    const d = elevDepthOf(s, grid);
+    if (ui.vdepth.ownerDocument.activeElement !== ui.vdepth) { ui.vdepth.value = grid && grid.depth ? String(grid.depth) : ''; ui.vdepth.placeholder = String(elevDepthOf(s, null)); }
+    if (ST.view && ST.viewMode === 'elevation' && grid && ST.view.modeOpts.depth !== d) ST.view.setDepth(d);
   }
   function setView(mode) {
     ST.viewMode = mode;
     for (const b of root.querySelectorAll('[data-view]')) b.setAttribute('aria-checked', String(b.dataset.view === mode));
     ui.vlevel.hidden = mode !== 'plan';
     ui.vgrid.hidden = mode !== 'elevation';
+    ui.vdepthBox.hidden = mode !== 'elevation';   // DC.132
     const level = ST.model.state.levels.find((l) => l.name === ui.vlevel.value) || ST.model.state.levels[ST.model.state.levels.length - 1];
     const grid = ST.model.state.grids.y.find((g) => g.label === ui.vgrid.value) || ST.model.state.grids.y[0];
     if (mode === 'plan' && level) ui.vlevel.value = level.name;
     if (mode === 'elevation' && grid) ui.vgrid.value = grid.label;
-    ST.view?.setMode(mode, { level, grid });
+    ST.view?.setMode(mode, { level, grid, depth: elevDepthOf(ST.model.state, grid) });   // DC.132: the elevation's own depth
     ST.workspace?.refresh();
   }
   ui.vlevel.addEventListener('change', () => setView('plan'));
-  ui.vgrid.addEventListener('change', () => setView('elevation'));
+  /** A depth box's text as a number: '' = none (null), a calculation allowed, anything unreadable = NaN (the edit then says so). */
+  const depthIn = (txt) => { const x = String(txt).trim(); if (x === '') return null; const r = readNum(x); return r.ok ? r.value : NaN; };
+  ui.vgrid.addEventListener('change', () => { ui.vdepth.value = ''; syncDepth(); setView('elevation'); });
+  // DC.132: this elevation's depth, typed in the view bar (empty = the project default); one undo step
+  ui.vdepth.addEventListener('change', () => {
+    const label = ui.vgrid.value, txt = ui.vdepth.value.trim();
+    if (edit(tr('app.undo.elevdepth'), (tx) => tx.setGridDepth('y', label, depthIn(txt)))) print(tr('app.elevdepth.done'));
+    else syncDepth();
+  });
 
   // ---- selection ----
   function select(ref) {
@@ -730,6 +753,21 @@ async function start(root) {
     get viewMode() { return ST.viewMode; },
   });
 
+  // 0.12 PO.3: My objects. "Place as a picture" puts the object's plan drawing on a level as a reference picture at the object's own size (one undo step).
+  ST.myObjects = mountMyObjects({ app: 'detailcraft', t: tr, status: print, uses: [{ id: 'picture', label: tr('myobj.use.picture'), title: tr('myobj.use.picture.title'), run: async (card, io) => {
+    const item = await io.item();
+    const r = objectPicture(item);
+    if (!r) throw new Error(tr('myobj.use.noplan'));
+    const s = ST.model.state, lv = (ST.viewMode === 'plan' && s.levels.find((l) => l.name === ui.vlevel.value)) || s.levels[0] || { name: '', z: 0 };
+    const mid = (g) => (g.length ? (g[0].at + g[g.length - 1].at) / 2 : 0);
+    const pic = cleanPicture({ name: card.name, px: r.px, mmPerPx: r.mmPerPx, x: mid(s.grids.x), y: mid(s.grids.y), z: lv.z, opacity: 1, size: 'real', hash: srcHash(r.src) });
+    if (!pic) throw new Error(tr('myobj.use.noplan'));
+    const hash = ST.model.pictureSrcs.put(r.src);
+    const id = edit(tr('myobj.use.undo'), (tx) => tx.addPicture({ ...pic, hash }));
+    if (!id) return '';
+    io.close(); setSelection([{ kind: 'picture', id }]);
+    return tr('myobj.use.done', { name: card.name, w: mm(r.widthMm), h: mm(r.heightMm), level: lv.name });
+  } }] });
   const { addEndPlates, addShearTabs, addSplices, addGussets, addMitres, addBasePlate, applySimilar } = mountConnAdd({
     ST, selected, print, refresh, edit,
     get openMitre() { return openMitre; },
@@ -753,6 +791,7 @@ async function start(root) {
       ui.gx.value = s.grids.x.map((g) => g.label).join(' '); ui.gxs.value = spacingsOf(s.grids.x);
       ui.gy.value = s.grids.y.map((g) => g.label).join(' '); ui.gys.value = spacingsOf(s.grids.y);
     }
+    if (!ui.edepthForm.contains(focused)) renderDepths(s);   // DC.132
     if (!ui.levelForm.contains(focused)) renderLevels(s.levels);
     if (!ui.phases.contains(focused)) renderPhases();
     syncViewSelects();
@@ -818,6 +857,22 @@ async function start(root) {
     return field(tr('phase.prop'), s2);
   }
 
+  /** DC.132: the default elevation depth and one box per grid line (its own elevation's depth; empty = the default). */
+  function renderDepths(s) {
+    ui.edepth.value = s.elevDepth ? String(s.elevDepth) : '';
+    ui.edepth.placeholder = String(elevDepthOf(null, null));
+    const row = (axis, g) => el('li', {},
+      el('label', { for: 'dc-ed-' + axis + g.label }, tr('app.view.grid', { label: g.label })),
+      el('input', { type: 'text', inputMode: 'decimal', id: 'dc-ed-' + axis + g.label, className: 'dc-input', value: g.depth ? String(g.depth) : '', placeholder: String(elevDepthOf(s, null)), autocomplete: 'off', dataset: { edAxis: axis, edLabel: g.label } }));
+    ui.edepthList.replaceChildren(...s.grids.y.map((g) => row('y', g)), ...s.grids.x.map((g) => row('x', g)));
+  }
+  ui.edepthForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rows = [...ui.edepthList.querySelectorAll('[data-ed-axis]')].map((i) => ({ axis: i.dataset.edAxis, label: i.dataset.edLabel, v: depthIn(i.value) }));
+    const def = depthIn(ui.edepth.value);
+    if (edit(tr('app.undo.elevdepth'), (tx) => { tx.setElevDepth(def); for (const r of rows) tx.setGridDepth(r.axis, r.label, r.v); })) print(tr('app.elevdepth.done'));
+    renderDepths(ST.model.state);
+  });
   function renderLevels(levels) {
     ui.levels.replaceChildren(...levels.map((l, i) => levelRow(l.name, l.z, i)));
   }
@@ -1032,9 +1087,9 @@ async function start(root) {
   function safeName() { return (ST.model.state.name || 'model').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').trim().slice(0, 80) || 'model'; }
   // the shell's host adapter: the browser's picker and downloads, or the desktop's dialogs (saving in place there)
   const fileHost = getHost({ app: 'detailcraft' });
-  const MODEL_TYPES = [{ description: 'DetailCraft', extensions: ['.json'] }];   // i18n-ignore: a file type label the OS shows
+  const MODEL_TYPES = [{ description: 'DetailCraft', extensions: ['.detailcraft'] }];   // i18n-ignore: a file type label the OS shows   // DC.130: Save writes .detailcraft (the same JSON inside)
   const IFC_TYPES = [{ description: 'IFC', extensions: ['.ifc'] }];             // i18n-ignore
-  const OPEN_TYPES = [{ description: 'DetailCraft, IFC, project bundle', extensions: ['.json', '.ifc', '.ccbundle', '.zip'] }];   // i18n-ignore
+  const OPEN_TYPES = [{ description: 'DetailCraft, IFC, project bundle', extensions: ['.detailcraft', '.json', '.ifc', '.ccbundle', '.zip'] }];   // i18n-ignore   // DC.130: Open takes the new name and an older .json
   ST.saveTarget = null;               // the HostFile the open model came from, when it can be written in place
   /** Every export and download: a copy (the browser downloads it; the desktop asks where). */
   function download(name, data, type) { fileHost.download(data, name, type); }
@@ -1074,7 +1129,7 @@ async function start(root) {
   }
   async function saveModel() {
     ST.shellMount?.beforeSave();
-    const name = safeName() + '.detailcraft.json';
+    const name = safeName() + '.detailcraft';   // DC.130: was .detailcraft.json
     const r = await fileHost.save({ target: ST.saveTarget, data: ST.model.toJSON(), name, types: MODEL_TYPES });
     if (!r.ok) { if (!r.cancelled) print(tr('file.save.failed', { error: String(r.error?.message || r.error || '') })); return false; }
     if (r.target?.writable) ST.saveTarget = r.target;
@@ -1090,7 +1145,7 @@ async function start(root) {
     ST.shellMount?.beforeSave();
     let data;
     try { data = olderCopy(ST.model.toJSON()); } catch { print(tr('file.older.full')); return false; }
-    const name = safeName() + ' (0.10).detailcraft.json';   // i18n-ignore: a file name
+    const name = safeName() + ' (0.10).detailcraft';   // i18n-ignore: a file name   // DC.130
     const r = await fileHost.save({ target: null, data, name, types: MODEL_TYPES });
     if (!r.ok) { if (!r.cancelled) print(tr('file.save.failed', { error: String(r.error?.message || r.error || '') })); return false; }
     print(tr('file.older.saved', { file: r.path || r.name || name }));
@@ -1108,11 +1163,12 @@ async function start(root) {
     if (c === 'save') return saveModel();
     return c === 'discard';
   }
-  async function newModel() {
+  async function newModel(closing = false) {
     if (!(await confirmDiscard())) return;
     setModel(new Model(freshState()));
     setTool('select');
-    print(tr('app.file.new'));
+    print(tr(closing ? 'app.file.closed' : 'app.file.new'));
+    window.dispatchEvent(new CustomEvent('cc-doc-new'));   // DI.1: the shell starts the model's details today (created = today, author = the signed-in name)
   }
   async function openSample() {
     if (!(await confirmDiscard())) return;
@@ -1127,24 +1183,27 @@ async function start(root) {
   /** A File or a host.js HostFile (both have name, size, text(); bytes from either). */
   const bytesOf = async (f) => (f.bytes ? f.bytes() : new Uint8Array(await f.arrayBuffer()));
   /** 0.8 BIM-BUNDLE-OPEN: a project bundle (.ccbundle.zip) opens as its model (shared reader and plan, ./bundle/plan.js). */
+  // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
+  const refuseFile = async (f) => { try { await fileHost.recent.refused(f); } catch { /* the list stays */ } };
   async function openBundleModel(file) {
     const r = await (await import('./bundle/plan.js')).expandBundles([file], 'detailcraft', { prefer: ['model'], limit: 1 });
     const n = r.notes[0];
-    if (!n || n.code === 'failed') { print(tr('bundle.failed', { file: file.name, why: n ? n.why : '' })); return; }
-    if (n.code === 'empty' || !r.files.length) { print(tr('bundle.nomodel', { file: file.name })); return; }
+    if (!n || n.code === 'failed') { print(tr('bundle.failed', { file: file.name, why: n ? n.why : '' })); await refuseFile(file); return; }
+    if (n.code === 'empty' || !r.files.length) { print(tr('bundle.nomodel', { file: file.name })); await refuseFile(file); return; }
     print(tr('bundle.model', { file: file.name }));
     return openIfc(r.files[0]);
   }
   async function openFile(file) {
     if (/\.ccbundle$|ccbundle\.zip$/i.test(file.name)) return openBundleModel(file);
     if (/\.ifc$/i.test(file.name)) return openIfc(file);
-    if (!/\.json$/i.test(file.name)) { print(tr('app.file.wrong-type')); return; }
-    if (file.size > 400 * 1024 * 1024) { print(tr('app.file.too-big')); return; }   // PERF.20 (scale-11): one string still fits at 400 MB; the model keeps its first 20,000 members and says so in a warning
+    if (!/\.(detailcraft|json)$/i.test(file.name)) { print(tr('app.file.wrong-type.native')); await refuseFile(file); return; }   // DC.130: the new name or an older .json (m.load checks the content)
+    if (file.size > 400 * 1024 * 1024) { print(tr('app.file.too-big')); await refuseFile(file); return; }   // PERF.20 (scale-11): one string still fits at 400 MB; the model keeps its first 20,000 members and says so in a warning
     if (!(await confirmDiscard())) return;
-    const text = await file.text();
+    let text;
+    try { text = await file.text(); } catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); await refuseFile(file); return; }
     const m = new Model();
     try { const { warnings } = m.load(text); m.takeIdBlock(); setModel(m); ST.saveTarget = file.writable ? file : null; setTool('select'); print(tr('app.file.opened', { file: file.name }) + (warnings.length ? ' ' + warnings.join(' ') : '')); }
-    catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); }
+    catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); await refuseFile(file); }
   }
   root.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); ui.drop.hidden = false; } });
   root.addEventListener('dragleave', (e) => { if (e.target === ui.drop || !root.contains(e.relatedTarget)) ui.drop.hidden = true; });
@@ -1295,6 +1354,7 @@ async function start(root) {
   });
 
   window.detailcraft = {
+    get myObjects() { return ST.myObjects; },
     get exportSet() { return exportSet; },   // Finalize and export in SuperCad Studio (SC.7): the outputs with options, no dialogs
     get model() { return ST.model; }, get built() { return ST.built; }, get marks() { return ST.marks; }, get schedule() { return ST.schedule; },
     get view() { return ST.view; }, get viewMode() { return ST.viewMode; }, get selection() { return ST.sel; }, get selected() { return selected(); }, get tool() { return ST.tool; },

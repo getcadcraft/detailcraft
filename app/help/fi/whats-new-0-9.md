@@ -2,7 +2,7 @@
 title: Uutta versiossa 0.9 (aiemmin)
 summary: UK Blue Book -teräskoot ja epätasaiset kulmateräkset, työpiirustukset jokaiselle osalle yhdessä PDF-sarjassa, Omat profiilit mukautetuille poikkileikkauksille, P-Delta ja luonnontaajuudet, ASCE 7 -tuulikuormat, seisminen paikka ja yhdistelmät sekä elävät kursorit ja Seuraa.
 keywords: uutta 0.9, aiempi julkaisu, uutta, mitä uutta, julkaisutiedot, muutosloki, 0.9, UK-teräs, blue book, ub, uc, pfc, shs, rhs, chs, epätasainen kulmaterästä, työpiirustus, työpiirustukset, arkkisarja, osamerkki, pdf, omat profiilit, mukautettu profiili, p-delta, toisen kertaluvun, luonnontaajuus, elementtimenetelmä, modaalinen massa, tuulikuorma, asce 7, seisminen, maaluokka, usgs, kuormitusyhdistelmät, lrfd, asd, live, kursorit, seuraa, ihmiset, työkaluvihjeet, muutokset, 0.8, 0.8.1, versio, uudet ominaisuudet, asennus, nosturi, kuormituskaavio, elokuva, autopilotti, liitokset, raudoitus, ahtaus, perustus, anturaperustus, laattaperustus, painuma, runko, puu, kevytrakenne, sahausluettelo, rakennettavuus, hitsin saavutettavuus, toimittaja, varasto, toimitusaika, mikä murtuu ensin, betoni, laatta, kielet, avustaja
-from: ab0c7f05
+from: f2fec697
 ---
 
 Tämä on muuttunut DetailCraft 0.9:ssä verrattuna versioon 0.8.1. Versio 0.9 tuo UK-teräskoot, työpiirustuksen jokaiselle osalle kerralla, suuremman {{ui:Analyysi}}-välilehden runkoja varten ja näkymän toistensa kursoreihin, kun työskentelette yhdessä.

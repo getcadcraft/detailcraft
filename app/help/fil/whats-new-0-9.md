@@ -2,7 +2,7 @@
 title: Ano ang bago sa 0.9 (mas naunang bersyon)
 summary: Mga laki ng UK Blue Book steel at unequal angles, shop drawing para sa bawat piyesa sa isang PDF set, My profiles para sa custom section, P-Delta at natural frequency, ASCE 7 wind load, seismic site at combination, at live cursor kasama ang Follow.
 keywords: whats new 0.9, naunang release, ano ang bago, what's new, release notes, changelog, 0.9, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, unequal angle, shop drawing, shop drawings, sheet set, part mark, pdf, my profiles, custom profile, p-delta, second order, natural frequency, finite elements, modal mass, wind load, asce 7, seismic, site class, usgs, load combination, lrfd, asd, live, cursors, follow, people, tooltips, ano ang bago, release notes, changelog, mga pagbabago, 0.8, 0.8.1, bersyon, bagong feature, erection, crane, load chart, movie, autopilot, connections, rebar, congestion, foundation, footing, mat, settlement, framing, timber, light-gauge, cut list, constructability, weld access, supplier, stock, lead time, what breaks first, live, concrete, seismic, slab, mga wika, assistant
-from: ab0c7f05
+from: f2fec697
 ---
 
 Ito ang mga nagbago sa DetailCraft 0.9, kumpara sa 0.8.1. Dala ng 0.9 ang mga laki ng UK steel, isang shop drawing para sa bawat piyesa nang sabay-sabay, mas malaking {{ui:Analysis}} tab para sa mga frame, at tanaw sa cursor ng isa't isa kapag nagtutulungan kayo.

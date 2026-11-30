@@ -88,7 +88,7 @@ DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:br
 
 | Not yet | Instead, today |
 |---|---|
-| Cloud saving and sync between computers | Save `.detailcraft.json` files and share them like any file. Cloud saving is not available yet |
+| Cloud saving and sync between computers | Save `.detailcraft` files and share them like any file. Cloud saving is not available yet |
 | Other people's cursors and "is editing" labels in a Live TeamWork session; grids, levels and phases merged item by item | Edits still merge (grids, levels and phases go whole, the later change wins); see [Detail one structure together, live](topic:work-live) |
 | Invite links to a Live TeamWork session over the internet | Join with a short code on the same network |
 

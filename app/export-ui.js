@@ -6,6 +6,7 @@
  */
 import { t as tr } from './i18n.js';
 import { writeIfc } from './ifc.js';
+import { IFC_CHOICES, exportInSchema, lastChoice, noteLines, rememberChoice } from './ifc/export-schema.js';
 import { ncRefusal, writeNc1 } from './nc1.js';
 import { zip } from './zip.js';
 import { bomTables } from './marks.js';
@@ -22,9 +23,28 @@ export function mountExports(ctx) {
   const { print, safeName, download, nestResult, ask } = ctx;
 
   // ---- exports ----
-  function exportIfc() {
+  /** 0.11 IFC43.2: the IFC version. `o.ifcSchema` (the Export set's answer) skips the question; null = the person cancelled. */
+  async function pickIfcSchema(o) {
+    if (o && IFC_CHOICES.includes(o.ifcSchema)) return o.ifcSchema;
+    const last = lastChoice();
+    const k = await ask({ title: tr('ifc.schema.label'), text: tr('ifc.schema.note.43'), buttons: [['cancel', tr('app.ask.cancel'), 'btn-line'], ['IFC4', tr('ifc.schema.4'), last === 'IFC4' ? 'btn-plot' : 'btn-line'], ['IFC4X3_ADD2', tr('ifc.schema.43'), last === 'IFC4X3_ADD2' ? 'btn-plot' : 'btn-line']] });
+    if (!IFC_CHOICES.includes(k)) return null;
+    rememberChoice(k);
+    return k;
+  }
+  async function exportIfc(o = {}) {
     if (!ctx.built.parts.length && !ctx.model.state.footings.length && !ctx.rcb.items.length && !ctx.rcb.loose.length) { print(tr('app.export.nothing')); return; }
-    const txt = writeIfc(ctx.model.state, ctx.built, ctx.marks, ctx.schedule, {});
+    const schema = await pickIfcSchema(o);
+    if (!schema) return;
+    let txt = writeIfc(ctx.model.state, ctx.built, ctx.marks, ctx.schedule, {});
+    if (schema !== 'IFC4') {
+      const r = await exportInSchema(txt, schema);
+      if (r.refused) { print(tr('ifc.schema.refused', { why: r.problems[0] ? r.problems[0].text : '' })); return; }
+      txt = r.text;
+      print(tr('ifc.schema.exported', { version: tr('ifc.schema.43'), file: safeName() + '.ifc' }) + (r.n ? ' ' + tr('ifc.schema.problems', { n: r.n }) + ' ' + noteLines(r, 3).join(' ') : ''));
+      download(safeName() + '.ifc', txt, 'application/x-step');
+      return;
+    }
     download(safeName() + '.ifc', txt, 'application/x-step');
     print(tr('app.export.ifc', { parts: ctx.built.parts.length, bolts: ctx.built.bolts.length, footings: ctx.model.state.footings.length, bars: ctx.built.footings.reduce((s, f) => s + f.bars.reduce((t, g) => t + g.count, 0), 0) }));
     if (ctx.rcb.items.length || ctx.rcb.loose.length) print(tr('app.export.ifc', { parts: ctx.built.parts.length, bolts: ctx.built.bolts.length, footings: ctx.model.state.footings.length, bars: ctx.built.footings.reduce((s, f) => s + f.bars.reduce((t, g) => t + g.count, 0), 0) }) + ' ' + tr('rc.export.ifc', { n: ctx.rcb.items.length, bars: ctx.rcb.items.reduce((s, i) => s + i.res.groups.reduce((t2, g) => t2 + g.count, 0), 0) + ctx.rcb.loose.reduce((s, g) => s + g.count, 0) }));

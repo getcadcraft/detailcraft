@@ -11,7 +11,7 @@ Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole s
 ## What is in the set
 
 - **Plans**, one per level that has something on it, looking down.
-- **Elevations**, one per grid line with members within 1 m of it.
+- **Elevations**, one per grid line with the members within its depth of it: 1 m each side unless you [set another depth](topic:elevation-depth). The sheet says the depth under its title.
 - **The anchor bolt plan**, when the model has base plates: every base plate seen from above with its column and anchor rods, the grids with their dimensions, a typical detail of each rod pattern (BP1, BP2 …) with the rod spacing and edge distances, and two schedules: the anchor rods by mark (R1, R2 …: quantity, diameter, length, projection above the plate, embedment, grade) and the base plates by grid (column, pattern, plate, rods, top of plate). A column off the grid is located by its coordinates.
 - **Assembly drawings**, one per assembly mark: front, top and end views, chained dimensions to holes and plate edges, the part list, loose bolts and rods, and weld and hole notes. Each welded plate has a fillet weld symbol in the front view (AWS A2.4): the arrow points at the joint, the triangle below the reference line means the arrow side, the figure to its left is the weld size in mm, and a circle where the arrow meets the line means all around.
 

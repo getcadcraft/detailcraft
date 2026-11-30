@@ -2,7 +2,7 @@
 title: Co je nového ve verzi 0.7 (dříve)
 summary: Kontroly návrhu ocelových profilů I s kombinacemi zatížení podle ASCE 7 nebo EN 1990 a kontroly prutů podle AISC 360 nebo EN 1993-1-1, export USD ocelového modelu, nástroj asistenta pro USD, ocelová karta s velkými a malými tlačítky, panely, které se dají schovat, a dialogy, které se dají přesouvat.
 keywords: co je nového 0.7, dřívější vydání, poznámky k vydání, changelog, změny, 0.7, verze, nové funkce, kontroly návrhu, navrhování oceli, vytížení, kombinace zatížení, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokód, národní příloha, zatížení sněhem na střeše, mezní průhyb, usd, usda, usdc, usdz, openusd, asistent, mcp, ocelová karta, karta, rozdělené tlačítko, jednotky, kompaktní, panely, dialogy, portugalština
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Toto se změnilo ve verzi DetailCraft 0.7 oproti verzi 0.6. Analýza rámu z verze 0.6 má nyní druhý krok: kontrolu ocelových prutů podle návrhové normy.

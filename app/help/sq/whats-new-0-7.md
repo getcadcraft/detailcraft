@@ -2,7 +2,7 @@
 title: Çfarë ka të re në 0.7 (më herët)
 summary: Kontrolle projektimi të profileve I të çelikut me kombinime ngarkesash nga ASCE 7 ose EN 1990 dhe kontrolle elementësh sipas AISC 360 ose EN 1993-1-1, eksport USD i modelit të çelikut, një mjet ndihmës për USD, një shirit çeliku me butona të mëdhenj dhe të vegjël, panele që rregullohen dhe dialogë që lëvizin.
 keywords: çfarë ka të re 0.7, version i mëparshëm, shënimet e versionit, regjistri i ndryshimeve, ndryshimet, 0.7, versioni, veçori të reja, kontrollet e projektimit, projektimi i çelikut, shfrytëzimi, kombinimet e ngarkesave, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokod, Shtojca Kombëtare, ngarkesa e gjallë e çatisë, kufiri i deformimit, usd, usda, usdc, usdz, openusd, asistent, mcp, shiriti i çelikut, shirit, buton i ndarë, njësitë, kompakte, panelet, dialogët, portugalisht
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Kjo është ajo që ndryshoi në DetailCraft 0.7, krahasuar me 0.6. Analiza e kornizës së 0.6 ka tani një hap të dytë: kontrollimin e elementëve të çelikut sipas një kodi projektimi.

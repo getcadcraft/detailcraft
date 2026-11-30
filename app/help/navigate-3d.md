@@ -71,7 +71,7 @@ More about right-clicking and panning without a mouse: [Keys, mice and trackpads
 In {{ui:3D}}, intersections at different levels can sit on top of each other on screen, and a click goes to the nearest dot. In {{ui:Plan}} and {{ui:Elevation}} only the dots of the level or grid line you are looking at can be picked.
 
 1. Choose {{ui:Plan}}, then pick a level in the list beside the buttons. The view looks down at that level; anything more than 1.5 m above it is cut away.
-2. Or choose {{ui:Elevation}}, then pick a lettered grid line ("Grid A", "Grid B" …). The view looks straight at that line; only steel within 1 m of it is shown.
+2. Or choose {{ui:Elevation}}, then pick a lettered grid line ("Grid A", "Grid B" …). The view looks straight at that line; only steel within its depth of it is shown (1 m each side unless you [set another depth](topic:elevation-depth)). A {{ui:Depth}} box appears in the view bar.
 
 Elevations are only on lettered grid lines. To work on a line of numbered grids (a frame running from A to B), use {{ui:3D}}, or place by typing in the {{ui:Add by grid}} form. See [Place columns, beams and braces](topic:place-members#place-by-grid-without-clicking).
 

@@ -2,7 +2,7 @@
 title: Nýtt í 0.7 (eldra)
 summary: Hönnunarathuganir á stálbitum af gerðinni I-prófíl með álagssamsetningum úr ASCE 7 eða EN 1990 og athugun á einingum samkvæmt AISC 360 eða EN 1993-1-1, USD-útflutningur á stállíkaninu, aðstoðartól fyrir USD, stálborði með stórum og litlum hnöppum, spjöld sem fela sig og gluggar sem færast til.
 keywords: nýtt 0.7, eldri útgáfa, útgáfuskýringar, breytingaskrá, breytingar, 0.7, útgáfa, nýir eiginleikar, hönnunarathuganir, stálhönnun, nýting, utilization, álagssamsetningar, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, landsviðauki, þakálag, durðarmörk, usd, usda, usdc, usdz, openusd, aðstoðarmaður, mcp, stálborði, borði, skiptur hnappur, einingar, þétt, spjöld, gluggar, portúgalska
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Þetta er það sem breyttist í DetailCraft 0.7, miðað við 0.6. Rammagreiningin úr 0.6 hefur nú annað skref: athugun stálstanga samkvæmt hönnunarstaðli.

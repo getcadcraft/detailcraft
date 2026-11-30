@@ -2,7 +2,7 @@
 title: Yang baru di 0.9 (sebelumnya)
 summary: Ukuran baja Inggris dari Blue Book dan siku tak sama kaki, gambar kerja untuk setiap part dalam satu set PDF, Profil saya untuk penampang kustom, P-Delta dan frekuensi alami, beban angin ASCE 7, lokasi dan kombinasi seismik, serta kursor langsung dengan Ikuti.
 keywords: yang baru 0.9, rilis sebelumnya, yang baru, catatan rilis, changelog, 0.9, baja Inggris, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, siku tak sama kaki, unequal angle, gambar kerja, shop drawing, lembar, tanda part, part mark, pdf, profil saya, my profiles, profil kustom, custom profile, p-delta, orde kedua, second order, frekuensi alami, natural frequency, elemen hingga, finite elements, massa modal, modal mass, beban angin, wind load, asce 7, seismik, seismic, kelas situs, usgs, kombinasi beban, load combinations, lrfd, asd, live, kursor, cursors, ikuti, follow, orang, people, tooltip, yang baru, changelog, perubahan, 0.8, 0.8.1, versi, fitur baru, ereksi, erection, crane, bagan beban, load chart, film, movie, autopilot, sambungan, connections, tulangan, rebar, kepadatan, congestion, fondasi, foundation, footing, mat, penurunan, settlement, rangka, framing, kayu, timber, light-gauge, daftar potong, cut list, kemudahan konstruksi, constructability, akses las, weld access, pemasok, supplier, stok, stock, waktu tunggu, lead time, apa yang rusak lebih dulu, what breaks first, beton, concrete, slab, bahasa, languages, asisten, assistant
-from: ab0c7f05
+from: f2fec697
 ---
 
 Ini adalah perubahan di DetailCraft 0.9 dibandingkan dengan 0.8.1. 0.9 menghadirkan ukuran baja Inggris, gambar kerja untuk setiap part sekaligus, tab {{ui:Analisis}} yang lebih besar untuk rangka, dan tampilan kursor satu sama lain saat Anda bekerja bersama.

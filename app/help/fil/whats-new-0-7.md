@@ -2,7 +2,7 @@
 title: Ano ang bago sa 0.7 (mas luma)
 summary: Design check ng steel I-shape gamit ang load combination mula sa ASCE 7 o EN 1990 at member check ayon sa AISC 360 o EN 1993-1-1, USD export ng steel model, assistant tool para sa USD, Steel ribbon na may malalaki at maliliit na button, mga panel na kusang nagtatago at mga dialog na nagagalaw.
 keywords: whats new 0.7, naunang release, release notes, changelog, mga pagbabago, 0.7, bersyon, mga bagong feature, design checks, steel design, utilisation, utilization, load combinations, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, National Annex, roof live, deflection limit, usd, usda, usdc, usdz, openusd, assistant, mcp, steel ribbon, ribbon, split button, units, compact, panels, dialogs, portuguese
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Ito ang mga nagbago sa DetailCraft 0.7, kumpara sa 0.6. Ang frame analysis ng 0.6 ay may ikalawang hakbang na ngayon: ang pag-check ng mga steel member ayon sa design code.

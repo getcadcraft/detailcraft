@@ -2,7 +2,7 @@
 title: Mpya katika 0.9 (ya awali)
 summary: Ukubwa wa chuma wa Blue Book ya Uingereza na pembe zisizo sawa, michoro ya warsha kwa kila sehemu katika seti moja ya PDF, Wasifu Wangu kwa sehemu maalum, P-Delta na masafa asilia, mizigo ya upepo ya ASCE 7, eneo la tetemeko na michanganyiko, na kiteuzi hai na Fuata.
 keywords: mpya 0.9, toleo la awali, mpya, nini kipya, maelezo ya toleo, kumbukumbu za mabadiliko, 0.9, chuma cha uingereza, blue book, ub, uc, pfc, shs, rhs, chs, pembe isiyo sawa, mchoro wa warsha, michoro ya warsha, seti ya karatasi, alama ya sehemu, pdf, wasifu wangu, wasifu maalum, p-delta, mpangilio wa pili, masafa asilia, vipengele vya kikomo, urefu wa upepo, asce 7, tetemeko, daraja la eneo, usgs, michanganyiko ya mizigo, lrfd, asd, moja kwa moja, viteuzi, fuata, watu, vidokezo, mpya, maelezo ya toleo, mabadiliko, 0.8, 0.8.1, toleo, vipengele vipya, ufungaji, korongo, chati ya mzigo, filamu, rubani wa kiotomatiki, miunganisho, nondo, msongamano, msingi, msingi wa zege, kutulia, fremu, mbao, chuma nyepesi, orodha ya kukata, ujenzi, ufikiaji wa weld, msambazaji, hisa, muda wa kusubiri, kinachovunjika kwanza, zege, tetemeko, bamba, lugha, msaidizi
-from: ab0c7f05
+from: f2fec697
 ---
 
 Hiki ndicho kilichobadilika katika DetailCraft 0.9, ikilinganishwa na 0.8.1. 0.9 inaleta ukubwa wa chuma wa Uingereza, mchoro wa warsha kwa kila sehemu kwa mara moja, kichupo kikubwa zaidi cha {{ui:Analysis}} kwa fremu, na mwonekano wa viteuzi vya kila mmoja mnapofanya kazi pamoja.

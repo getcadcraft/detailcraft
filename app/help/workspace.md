@@ -18,11 +18,11 @@ The slim bar at the very top belongs to the CadCraft site, not to the model. It 
 
 ## The toolbar
 
-The toolbar has five groups. Hover over a button to see what it does and its key.
+The toolbar has five groups; {{ui:File}} and {{ui:Edit}} come first. In a layout with tool rows, a toolbox or tool sets, a {{ui:View}} group follows them. Hover over a button to see what it does and its key.
 
 | Group | Buttons | What they do |
 |---|---|---|
-| {{ui:File}} | {{ui:New}}, {{ui:Open}}, {{ui:Import IFC}}, {{ui:Save}}, {{ui:Sample}} | Start a model, open a saved `.detailcraft.json` or an IFC file, save one, or open the sample frame |
+| {{ui:File}} | {{ui:New}}, {{ui:Open}}, {{ui:Import IFC}}, {{ui:Save}}, {{ui:Sample}} | Start a model, open a saved `.detailcraft` file (or an older `.detailcraft.json`) or an IFC file, save one, or open the sample frame |
 | {{ui:Place}} | {{ui:Select}}, {{ui:Beam}}, {{ui:Column}}, {{ui:Brace}}, {{ui:Plate}}, {{ui:Footing}}, {{ui:Stair}} | The tool the next click in the view uses |
 | {{ui:Connect}} | {{ui:End plates}}, {{ui:Base plate}}, and in {{ui:More}}: {{ui:Shear tabs}}, {{ui:Splice}}, {{ui:Gusset}}, {{ui:Similar}} | Add a connection to the selected beam, column or brace, or copy the selected connection to every joint like it |
 | {{ui:Edit}} | {{ui:Undo}}, {{ui:Redo}}, {{ui:Copy}}, {{ui:Paste}}, {{ui:More}} | Step back and forward through edits; copy the selection and paste it. {{ui:More}} opens a menu with {{ui:Cut}}, {{ui:Copy}}, {{ui:Paste}}, {{ui:Paste in place}}, {{ui:Duplicate}}, {{ui:Delete}}, {{ui:Select all}} and {{ui:Select none}}, each with its key |
@@ -46,7 +46,7 @@ The view shows the model in 3D. Above it, the view bar has three buttons and a l
 
 - {{ui:3D}}: turn around the model freely.
 - {{ui:Plan}}: look straight down at one level. A list of levels appears beside the buttons. Anything more than 1.5 m above the level is cut away so you can see and click the level clearly.
-- {{ui:Elevation}}: look straight at one lettered grid line (Grid A, Grid B …). A list of lettered grids appears. Only the steel within 1 m of that line is shown.
+- {{ui:Elevation}}: look straight at one lettered grid line (Grid A, Grid B …). A list of lettered grids appears. Only the steel within its depth of that line is shown (1 m each side unless you set it: {{ui:Depth}} in the view bar). See [Set how deep an elevation looks](topic:elevation-depth).
 - The fit button at the right end of the view bar zooms to show the whole model.
 
 Small dots mark every grid intersection at every level. While a placing tool is on, the dot nearest the pointer lights up and the status bar names it, for example "A/2 at Level 1". Colors tell the member types apart: columns, beams, braces and plates each have their own color, bolts and rods another, footings are see-through and rebar is drawn as tubes. Holes show as dark plugs; copes are cut.

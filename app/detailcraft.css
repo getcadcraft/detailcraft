@@ -311,3 +311,22 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-ids-specs li[data-ids-spec="fail"] { border-left-color: var(--layer-red); }
 .dc-ids-specs li[data-ids-spec="pass"] { border-left-color: var(--layer-green); }
 .dc-ids-fail { color: var(--layer-red); }
+
+/* DC.132: the depth box of an elevation (view bar) and the per-elevation depths in the Grids section */
+.dc-vdepth { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; }
+.dc-vdepth .dc-input { width: 5.5rem; }
+.dc-edepth-list { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .3rem .6rem; }
+.dc-edepth-list li { display: grid; gap: .15rem; }
+/* Owner 2026-11-28 ("it seems to only show cursor over buttons/links -- not text ... strange ux"): the start card takes the mouse like the other apps'
+   (BimCraft, MarkupCraft, TakeoffCraft, CivilCraft): the normal pointer over its text, no click falls through to the drawing under it. */
+.dc-hint { pointer-events: auto; cursor: default; }
+
+/* 0.12 FX.306: the Multi-view style's four views (viewports-detailcraft.js): the real canvas sits in one quadrant, the other three are plain canvases */
+.vp3-pane { position: absolute; overflow: hidden; cursor: pointer; background: var(--sheet); }
+.vp3-pane[hidden] { display: none; }
+.vp3-pane canvas { display: block; width: 100%; height: 100%; }
+.vp3-pane:hover, .vp3-pane:focus-visible { outline: var(--pen-2, 2px) solid var(--action, #1e48c8); outline-offset: -2px; }
+.vp3-frame { position: absolute; pointer-events: none; z-index: 3; outline: var(--pen-2, 2px) solid var(--action, #1e48c8); outline-offset: -2px; }
+.vp3-label { position: absolute; z-index: 4; pointer-events: none; font-size: .78rem; line-height: 1; padding: .2rem .4rem; background: color-mix(in srgb, var(--sheet) 80%, transparent); color: var(--ink-2, #34404e); border-radius: 2px; }
+.vp3-label.is-active { color: var(--action, #1e48c8); font-weight: 600; }
+.vp3-four { background: var(--line, #8a949e); }

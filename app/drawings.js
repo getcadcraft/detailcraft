@@ -44,6 +44,7 @@ import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
 import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
+import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
 export const SHEET = { w: 420, h: 297, key: 'A3', k: 1 };
@@ -52,7 +53,7 @@ export const SCALES = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 
 export const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
 const ratio = (n) => '1:' + n;
 const fmt = (v) => String(Math.round(v));
-const PLAN_BAND = 1000, ELEV_BAND = 1000;
+const PLAN_BAND = 1000;   // an elevation's depth is a setting now (elevdepth.js, DC.132)
 let AREA = { x0: 15, x1: 405, y0: 58, y1: 270 };        // drawing area above the title block band
 function usePaper(key) {
   const p = paperOf(key);
@@ -347,7 +348,7 @@ function gaContent(state, built, marks, view) {
     const f = ft.f, rot = (f.rotation || 0) * Math.PI / 180, c = Math.cos(rot), s = Math.sin(rot);
     const zs = [f.top - f.H, f.top];
     if (view.kind === 'plan') { if (f.top < view.lo || f.top - f.H > view.hi) continue; }
-    else if (Math.abs(dot([f.x, f.y, 0], view.A) - (view.lo + view.hi) / 2) > ELEV_BAND + Math.max(f.L, f.B) / 2) continue;
+    else if (Math.abs(dot([f.x, f.y, 0], view.A) - (view.lo + view.hi) / 2) > (view.hi - view.lo) / 2 + Math.max(f.L, f.B) / 2) continue;   // DC.132: half the elevation's depth
     const corners = [];
     for (const z of zs) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) corners.push([f.x + c * a * f.L / 2 - s * b * f.B / 2, f.y + s * a * f.L / 2 + c * b * f.B / 2, z]);
     prims.push({ kind: 'loop', pts: hull(corners.map(P)), style: STYLE.footing, footing: f, tag: view.kind === 'plan' ? marks.footingMark?.get(f.id) || '' : '' });
@@ -468,7 +469,8 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
   const isY = axis === 'y';                                   // a lettered grid: the line y = at
   const dir = isY ? VIEW_DIR.elevY() : VIEW_DIR.elevX();
   const A = isY ? [0, 1, 0] : [1, 0, 0];
-  const view = { kind: 'elevation', ...dir, A, lo: grid.at - ELEV_BAND, hi: grid.at + ELEV_BAND, scaleHint: 1e-9 };
+  const depth = elevDepthOf(state, grid);   // DC.132: this elevation's own depth, else the project's, else 1000 mm
+  const view = { kind: 'elevation', ...dir, A, lo: grid.at - depth, hi: grid.at + depth, scaleHint: 1e-9 };
   let { prims, bbox } = gaContent(state, built, marks, view);
   if (!prims.some((p) => p.part)) return null;
   const cross = isY ? state.grids.x : state.grids.y;          // grids that cross this one, along R
@@ -498,7 +500,7 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
   drawPrims(S, prims, M, s);
   const from = isY ? t('sheet.elev.from-y') : t('sheet.elev.from-x');
   S.T(t('sheet.elev.title', { grid: grid.label }) + '  ' + ratio(s), AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });
-  S.T(t('sheet.elev.sub', { grid: grid.label, from, band: fmt(ELEV_BAND) }), AREA.x0 + 2, AREA.y1 + 3.5, 2);
+  S.T(t('sheet.elev.sub', { grid: grid.label, from, band: fmt(depth) }), AREA.x0 + 2, AREA.y1 + 3.5, 2);
   return { id: 'elevation:' + axis + ':' + grid.label, kind: 'elevation', title: t('sheet.elev.title', { grid: grid.label }), scale: ratio(s), S, sortKey: i };
 }
 

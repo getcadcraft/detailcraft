@@ -2,7 +2,7 @@
 title: Co nowego w wersji 0.9 (wcześniejsze)
 summary: Rozmiary stali brytyjskiej Blue Book i kątowniki nierównoramienne, rysunki warsztatowe dla każdej części w jednym zestawie PDF, Moje profile dla przekrojów niestandardowych, P-Delta i częstości drgań własnych, obciążenia wiatrem ASCE 7, miejsce sejsmiczne i kombinacje oraz kursory na żywo z funkcją Podążaj.
 keywords: co nowego 0.9, wcześniejsza wersja, co nowego, informacje o wydaniu, dziennik zmian, 0.9, stal brytyjska, blue book, ub, uc, pfc, shs, rhs, chs, kątownik nierównoramienny, rysunek warsztatowy, zestaw arkuszy, znacznik elementu, pdf, moje profile, profil niestandardowy, P-Delta, drugi rząd, częstość drgań własnych, elementy skończone, masa modalna, obciążenie wiatrem, ASCE 7, sejsmika, klasa gruntu, USGS, kombinacje obciążeń, LRFD, ASD, live, kursory, podążaj, osoby, podpowiedzi, co nowego, zmiany, 0.8, 0.8.1, wersja, nowe funkcje, montaż, dźwig, wykres nośności, film, autopilot, połączenia, zbrojenie, zagęszczenie, fundament, ława, płyta fundamentowa, osiadanie, szkielet, drewno, lekka konstrukcja, lista cięcia, konstruowalność, dostęp do spoiny, dostawca, zapas, czas dostawy, co pęka najpierw, beton, sejsmika, płyta, języki, asystent
-from: ab0c7f05
+from: f2fec697
 ---
 
 To jest lista zmian w DetailCraft 0.9 w porównaniu z 0.8.1. Wersja 0.9 wprowadza rozmiary stali brytyjskiej, rysunek warsztatowy dla każdej części naraz, większą kartę {{ui:Analiza}} dla ram oraz podgląd kursorów innych osób, gdy pracujecie razem.

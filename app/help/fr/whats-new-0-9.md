@@ -2,7 +2,7 @@
 title: Nouveautés de la version 0.9 (plus ancienne)
 summary: Dimensions d'acier britanniques et cornières à ailes inégales, plans d'atelier pour chaque pièce dans un seul jeu PDF, Mes profils pour les sections personnalisées, P-Delta et fréquences propres, charges de vent ASCE 7, site et combinaisons sismiques, et curseurs en direct avec Suivre.
 keywords: nouveautés 0.9, version antérieure, notes de version, journal des modifications, 0.9, acier britannique, blue book, ub, uc, pfc, shs, rhs, chs, cornière à ailes inégales, plan d'atelier, plans d'atelier, jeu de feuilles, repère de pièce, pdf, mes profils, profil personnalisé, p-delta, second ordre, fréquence propre, éléments finis, masse modale, charge de vent, asce 7, sismique, site, usgs, combinaisons de charges, lrfd, asd, live, curseurs, suivre, personnes, info-bulles, changements, 0.8, 0.8.1, version, nouvelles fonctionnalités, montage, grue, tableau de charge, film, pilote automatique, assemblages, armatures, congestion, fondation, semelle, radier, tassement, ossature, bois, ossature légère, liste de débit, constructibilité, accès aux soudures, fournisseur, stock, délai de livraison, qu'est-ce qui cède en premier, béton, sismique, dalle, langues, assistant
-from: ab0c7f05
+from: f2fec697
 ---
 
 Voici ce qui a changé dans DetailCraft 0.9, par rapport à 0.8.1. La version 0.9 apporte les dimensions d'acier britanniques, un plan d'atelier pour chaque pièce d'un seul coup, un onglet {{ui:Analyse}} plus grand pour les portiques, et une vue des curseurs des autres lorsque vous travaillez à plusieurs.

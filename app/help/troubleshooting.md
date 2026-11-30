@@ -123,7 +123,7 @@ Warnings do not stop a connection or footing from building; they ask you to chec
 
 | Message | Cause |
 |---|---|
-| DetailCraft opens its own models (.detailcraft.json). IFC import is not built yet. | The file is not a `.json` file |
+| DetailCraft opens its own models (.detailcraft, or an older .detailcraft.json). IFC import is not built yet. | The file is not a `.detailcraft` or `.json` file |
 | This is not a DetailCraft model (not JSON). | The file is damaged or is some other JSON |
 | This is not a DetailCraft model. | A JSON file from another program |
 | This model was saved by a newer DetailCraft (format 2). | Open it in the newer DetailCraft that saved it |

@@ -2,7 +2,7 @@
 title: Mba'e pyahu 0.7 (ymaguare)
 summary: Verificación de diseño de perfiles I de acero con combinaciones de carga de ASCE 7 o EN 1990 y verificación de piezas según AISC 360 o EN 1993-1-1, exportación USD del modelo de acero, herramienta asistente para USD, cinta Acero con botones grandes y pequeños, paneles que se guardan ordenados y diálogos que se mueven.
 keywords: mba'e pyahu 0.7, versión anterior, notas de versión, registro de cambios, cambios, 0.7, versión, funciones nuevas, verificaciones de diseño, diseño de acero, aprovechamiento, combinaciones de carga, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocódigo, Anexo Nacional, nieve en techo, límite de deformación, usd, usda, usdc, usdz, openusd, asistente, mcp, cinta de acero, cinta, botón dividido, unidades, compacta, paneles, diálogos, portugués
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Kóva ha'e mba'e ojecambia DetailCraft 0.7-pe, 0.6 rehe jehechakuaápe. Ko 0.6 análisis de marco ahora oguereko mokõi tenda: piezas de acero ojeverifica diseño código rehe.

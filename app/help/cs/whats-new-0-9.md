@@ -2,7 +2,7 @@
 title: Co je nového ve verzi 0.9 (starší)
 summary: Rozměry oceli podle Blue Book pro Spojené království a nerovnoramenné úhelníky, dílenské výkresy každé části v jedné sadě PDF, Moje profily pro vlastní průřezy, P-Delta a vlastní frekvence, zatížení větrem podle ASCE 7, seizmická lokalita a kombinace a živé kurzory se sledováním.
 keywords: co je nového 0.9, starší verze, co je nového, poznámky k vydání, seznam změn, 0.9, ocel pro Spojené království, blue book, ub, uc, pfc, shs, rhs, chs, nerovnoramenný úhelník, dílenský výkres, sada listů, značka dílu, pdf, moje profily, vlastní profil, p-delta, druhý řád, vlastní frekvence, konečné prvky, modální hmotnost, zatížení větrem, asce 7, seizmické, třída lokality, usgs, kombinace zatížení, lrfd, asd, živě, kurzory, sledování, lidé, popisky, co je nového, poznámky k vydání, změny, 0.8, 0.8.1, verze, nové funkce, montáž, jeřáb, tabulka nosnosti, film, autopilot, spoje, výztuž, hustota výztuže, základy, patka, sedání, rámování, dřevo, lehká tenkostěnná konstrukce, řezný seznam, zhotovitelnost, přístup ke svaru, dodavatel, zásoby, dodací lhůta, co selže jako první, živě, beton, seizmika, deska, jazyky, asistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Toto se změnilo v DetailCraftu 0.9 oproti verzi 0.8.1. Verze 0.9 přináší rozměry oceli pro Spojené království, dílenský výkres pro každou část najednou, větší kartu {{ui:Analýza}} pro rámy a zobrazení kurzorů ostatních, když pracujete společně.

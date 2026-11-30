@@ -22,13 +22,16 @@ import { mountWorkspaces } from 'cc-workspace';
 import { fromInput } from '/assets/js/app-workspace-input.js';
 import { panelLayout } from '/assets/js/app-input.js';
 import { t as tr } from './i18n.js';
+import { createViewports } from './viewports-detailcraft.js';   // 0.12 FX.306
 
 const MAP = { open: 'file.open', save: 'file.save', undo: 'edit.undo', redo: 'edit.redo', select: 'place.select', clear: 'edit.select-none', fit: 'view.fit' };
-const TOOLBOX = [
-  ['place', ['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.footing', 'place.stair', 'place.concrete']],
+const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, then the tools
+  ['file', ['file.new', 'file.open', 'file.import', 'file.save']],
+  ['edit', ['edit.undo', 'edit.redo', 'edit.move', 'edit.duplicate', 'edit.copy', 'edit.paste', 'edit.delete']],
+  ['view', ['view.fit', 'view.3d', 'view.plan', 'view.elevation']],
+  ['place',['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.footing', 'place.stair', 'place.concrete']],
   ['connect', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
-  ['edit', ['edit.move', 'edit.duplicate', 'edit.copy', 'edit.paste', 'edit.delete']],
-  ['output', ['output.drawings', 'output.shop', 'output.rc-sheets', 'output.bom', 'output.report']],
+  ['output',['output.drawings', 'output.shop', 'output.rc-sheets', 'output.bom', 'output.report']],
 ];
 const MEMBER_KINDS = ['beam', 'column', 'brace', 'plate'];
 const CONN_KINDS = ['endplate', 'baseplate', 'sheartab', 'splice', 'gusset', 'mitre'];
@@ -193,8 +196,11 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     return !!got;
   }
   const toolLabel = (t) => (t === 'select' ? '' : byId.has('place.' + t) ? label('place.' + t) : t === 'move' ? label('edit.move') : t === 'paste' ? label('edit.paste') : t);
+  const vp3 = createViewports({ stage, getView: () => dc.view, getCanvas: () => stage.querySelector('.dc-canvas'), t: tr });
+  window.detailcraftViewports = vp3;   // tests: layout, views (1 or 4), active
   const adapter = {
     ...base,
+    viewports: vp3,   // 0.12 FX.306: the Multi-view style's four views of the 3D model (viewports-detailcraft.js)
     t: (k, v) => tr(k, v),
     actions: Object.keys(MAP),
     hide: ['.dc-viewbar'],
@@ -226,7 +232,7 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     },
     showProperties() { if (ctx?.has('palettes')) return; window.ccShellPanels?.show?.('right'); propsH.scrollIntoView({ block: 'nearest' }); },
     slots: {
-      level: { label: tr('page.view.label'), nodes: () => [$('.dc-viewbar .dc-seg'), vlevel, vgrid].filter(Boolean) },
+      level: { label: tr('page.view.label'), nodes: () => [$('.dc-viewbar .dc-seg'), vlevel, vgrid, $('[data-vdepth-box]')].filter(Boolean) },   // DC.132: the depth box
       document: { label: tr('page.left.model'), nodes: () => [$('[data-model-name]')?.closest('.dc-props')].filter(Boolean) },
       // 0.11 UI.17: no 'layout' slot (DetailCraft has no sheet layouts here); it drew the fit button a second time in every layout that asks
       // for both 'fit' and 'layout' (toolbox, vector, pro-cad1/2/3)

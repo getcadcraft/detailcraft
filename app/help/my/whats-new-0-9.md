@@ -2,7 +2,7 @@
 title: 0.9 တွင် အသစ်များ (ယခင်)
 summary: UK Blue Book သံမဏိအရွယ်အစားများနှင့် မညီသော angle များ၊ PDF တစ်စုတည်းတွင် အပိုင်းတိုင်းအတွက် shop drawing များ၊ စိတ်ကြိုက် profile အတွက် My profiles၊ P-Delta နှင့် natural frequency များ၊ ASCE 7 လေဝင်ဝန်များ၊ seismic site နှင့် combination များ၊ Follow ဖြင့် တိုက်ရိုက် cursor များ။
 keywords: 0.9 အသစ်များ, ယခင် ဗားရှင်း, အသစ်များ, what's new, ထုတ်ပြန်ချက် မှတ်တမ်း, changelog, 0.9, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, unequal angle, shop drawing, shop drawings, sheet set, part mark, pdf, my profiles, custom profile, p-delta, second order, natural frequency, finite elements, modal mass, wind load, asce 7, seismic, site class, usgs, load combinations, lrfd, asd, live, cursors, follow, people, tooltips, whats new, changelog, changes, 0.8, 0.8.1, version, new features, erection, crane, load chart, movie, autopilot, connections, rebar, congestion, foundation, footing, mat, settlement, framing, timber, light-gauge, cut list, constructability, weld access, supplier, stock, lead time, what breaks first, live, concrete, seismic, slab, languages, assistant
-from: ab0c7f05
+from: f2fec697
 ---
 
 ဤသည်မှာ 0.8.1 နှင့် နှိုင်းယှဉ်လျှင် DetailCraft 0.9 တွင် ပြောင်းလဲချက်များ ဖြစ်သည်။ 0.9 တွင် UK သံမဏိ အရွယ်အစားများ၊ အပိုင်းတိုင်းအတွက် shop drawing တစ်ခုတည်းနှင့် frame များအတွက် ပိုကြီးသော {{ui:Analysis}} tab နှင့် အတူ ပူးပေါင်းလုပ်ဆောင်သည့်အခါ တစ်ဦးနှင့်တစ်ဦး cursor များကို မြင်နိုင်ခြင်း ပါဝင်သည်။

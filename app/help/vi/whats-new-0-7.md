@@ -2,7 +2,7 @@
 title: Có gì mới trong 0.7 (trước đó)
 summary: Kiểm tra thiết kế các thép chữ I với tổ hợp tải theo ASCE 7 hoặc EN 1990 và kiểm tra cấu kiện theo AISC 360 hoặc EN 1993-1-1, xuất USD mô hình thép, công cụ trợ lý cho USD, dải lệnh Thép với nút lớn và nút nhỏ, bảng tự thu gọn và hộp thoại có thể di chuyển.
 keywords: có gì mới 0.7, phiên bản trước, ghi chú phát hành, nhật ký thay đổi, thay đổi, 0.7, phiên bản, tính năng mới, kiểm tra thiết kế, thiết kế thép, tỷ lệ sử dụng, utilisation, utilization, tổ hợp tải, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Phụ lục Quốc gia, hoạt tải mái, giới hạn độ võng, usd, usda, usdc, usdz, openusd, trợ lý, mcp, dải lệnh thép, dải lệnh, nút tách, đơn vị, gọn, bảng, hộp thoại, tiếng Bồ Đào Nha
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Đây là những thay đổi trong DetailCraft 0.7 so với 0.6. Phân tích khung của 0.6 nay có thêm bước thứ hai: kiểm tra các cấu kiện thép theo tiêu chuẩn thiết kế.

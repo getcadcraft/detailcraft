@@ -2,7 +2,7 @@
 title: ມີຫຍັງໃໝ່ໃນ 0.9 (ກ່ອນໜ້າ)
 summary: ຂະໜາດເຫຼັກ UK ຈາກ Blue Book ແລະ ມຸມບໍ່ເທົ່າກັນ, ແບບແຕ້ມຜະລິດສຳລັບທຸກຊິ້ນສ່ວນໃນຊຸດ PDF ດຽວ, ໂປຣໄຟລ໌ຂອງຂ້ອຍສຳລັບໜ້າຕັດກຳນົດເອງ, P-Delta ແລະ ຄວາມຖີ່ທຳມະຊາດ, ແຮງລົມຕາມ ASCE 7, ຈຸດແຜ່ນດິນໄຫວ ແລະ ການຮວມແຮງ, ແລະ ຕົວກະພິບສົດກັບ Follow.
 keywords: ມີຫຍັງໃໝ່ 0.9, ລຸ້ນກ່ອນ, ມີຫຍັງໃໝ່, what's new, ບັນທຶກການປ່ຽນແປງ, changelog, 0.9, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, unequal angle, shop drawing, shop drawings, sheet set, part mark, pdf, my profiles, custom profile, p-delta, second order, natural frequency, finite elements, modal mass, wind load, asce 7, seismic, site class, usgs, load combinations, lrfd, asd, live, cursors, follow, people, tooltips, ມີຫຍັງໃໝ່, what's new, ບັນທຶກການປ່ຽນແປງ, changelog, ການປ່ຽນແປງ, 0.8, 0.8.1, ເວີຊັນ, ຄຸນສົມບັດໃໝ່, erection, crane, load chart, movie, autopilot, connections, rebar, congestion, foundation, footing, mat, settlement, framing, timber, light-gauge, cut list, constructability, weld access, supplier, stock, lead time, what breaks first, live, concrete, seismic, slab, languages, assistant
-from: ab0c7f05
+from: f2fec697
 ---
 
 ນີ້ແມ່ນສິ່ງທີ່ປ່ຽນໃນ DetailCraft 0.9 ເມື່ອທຽບກັບ 0.8.1. 0.9 ນຳມາເຊິ່ງຂະໜາດເຫຼັກ UK, ແບບແຕ້ມຜະລິດສຳລັບທຸກຊິ້ນສ່ວນໃນຄັ້ງດຽວ, ແຖບ {{ui:ການວິເຄາະ}} ທີ່ໃຫຍ່ຂຶ້ນສຳລັບເຟຣມ, ແລະ ການເບິ່ງຕົວກະພິບຂອງກັນແລະກັນເມື່ອທ່ານເຮັດວຽກຮ່ວມກັນ.

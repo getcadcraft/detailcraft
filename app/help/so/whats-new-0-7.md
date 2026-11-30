@@ -2,7 +2,7 @@
 title: Waxa cusub ee 0.7 (hore)
 summary: Hubinta naqshadda ee biimaha I-shape ee birta, oo leh isku-darka culeysyada ee ASCE 7 ama EN 1990 iyo hubinta xubnaha ee AISC 360 ama EN 1993-1-1, dhoofinta USD ee moodeelka birta, qalab caawiye oo loogu talagalay USD, Steel ribbon oo leh batamaan weyn iyo yar, iyo daaqado ka nadiifiya oo dialog-yo la dhaqaajin karo.
 keywords: waxa cusub 0.7, nooca hore, sii-deynta hore, sheekada isbedelka, isbeddel, 0.7, nooca, astaamo cusub, hubinta naqshadda, naqshadda birta, utilisation, isku-darka culeysyada, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, National Annex, roof live, deflection limit, usd, usda, usdc, usdz, openusd, caawiye, mcp, steel ribbon, ribbon, batamaan kala qaybsan, cabbirrada, kooban, daaqadaha, dialog-yada, Bortuqiis
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Waa wixii isbedel ku yimid DetailCraft 0.7, marka la barbardhigo 0.6. Falanqaynta qaab-dhismeedka ee 0.6 hadda waxay leedahay tallaabo labaad: hubinta xubnaha birta iyada oo loo eegayo code-ka naqshadda.

@@ -2,7 +2,7 @@
 title: Novetats de la 0.7 (anteriors)
 summary: Comprovacions de disseny de perfils en I d'acer amb combinacions de càrregues de l'ASCE 7 o de l'EN 1990 i comprovacions de barres segons l'AISC 360 o l'EN 1993-1-1, exportació USD del model d'acer, una eina d'assistent per a USD, una cinta d'acer amb botons grans i petits, taulers que es recullen i diàlegs que es mouen.
 keywords: novetats 0.7, versió anterior, notes de la versió, registre de canvis, canvis, 0.7, versió, funcions noves, comprovacions de disseny, disseny d'acer, aprofitament, utilització, combinacions de càrregues, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocodi, Annex Nacional, sobrecàrrega d'ús de coberta, límit de fletxa, usd, usda, usdc, usdz, openusd, assistent, mcp, cinta d'acer, cinta, botó dividit, unitats, compacte, taulers, diàlegs, portuguès
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Això és el que ha canviat a DetailCraft 0.7, en comparació amb la 0.6. L'anàlisi del pòrtic de la 0.6 ara té un segon pas: comprovar les barres d'acer segons un codi de disseny.

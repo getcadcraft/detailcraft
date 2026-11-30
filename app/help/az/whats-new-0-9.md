@@ -2,7 +2,7 @@
 title: 0.9 versiyasında yeniliklər (əvvəlki)
 summary: Böyük Britaniya Blue Book polad ölçüləri və qeyri-bərabər bucaqlar, bütün hissələr üçün bir PDF dəstində sex çertyojları, fərdi kəsiklər üçün Mənim profillərim, P-Delta və təbii tezliklər, ASCE 7 külək yükləri, seysmik sahə və birləşmələr, Follow ilə canlı kursorlar.
 keywords: 0.9 yenilikləri, əvvəlki buraxılış, yeniliklər, buraxılış qeydləri, dəyişikliklər jurnalı, 0.9, Böyük Britaniya poladı, blue book, ub, uc, pfc, shs, rhs, chs, qeyri-bərabər bucaq, sex çertyoju, vərəq dəsti, hissə nişanı, pdf, mənim profillərim, fərdi profil, p-delta, ikinci tərtib, təbii tezlik, sonlu elementlər, modal kütlə, külək yükü, asce 7, seysmik, sahə sinfi, usgs, yük birləşmələri, lrfd, asd, canlı, kursorlar, izləmək, insanlar, alət ipucları, 0.8, 0.8.1, versiya, yeni funksiyalar, quraşdırma, kran, yük cədvəli, film, avtopilot, birləşmələr, armatur, sıxlıq, təməl, dayaq, karkas, taxta, yüngül laylı, kəsim siyahısı, konstruktivlik, qaynaq girişi, təchizatçı, anbar, çatdırılma müddəti, nə birinci sınır, beton, döşəmə, dillər, köməkçi
-from: ab0c7f05
+from: f2fec697
 ---
 
 Bu, DetailCraft 0.9-da 0.8.1 ilə müqayisədə nəyin dəyişdiyidir. 0.9 Böyük Britaniya polad ölçülərini, hər hissə üçün bir dəfəyə sex çertyojunu, çərçivələr üçün böyük {{ui:Analysis}} sekmesini və birlikdə işlədiyinizdə bir-birinizin kursorlarını görmək imkanını gətirir.

@@ -2,7 +2,7 @@
 title: 0.7-də yeniliklər (əvvəlki)
 summary: ASCE 7 və ya EN 1990 yük kombinasiyaları ilə polad I-profillərin layihə yoxlamaları, elementlərin AISC 360 və ya EN 1993-1-1 üzrə yoxlanması, polad modelin USD ixracı, USD üçün köməkçi alət, böyük və kiçik düymələri olan Polad lent, səliqəli gizlənən panellər və yerini dəyişən dialoqlar.
 keywords: 0.7-də yeniliklər, əvvəlki buraxılış, buraxılış qeydləri, dəyişikliklər jurnalı, dəyişikliklər, 0.7, versiya, yeni xüsusiyyətlər, layihə yoxlamaları, polad layihələndirmə, istifadə dərəcəsi, utilisation, utilization, yük kombinasiyaları, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Milli Əlavə, dam canlı yükü, yerdəyişmə həddi, usd, usda, usdc, usdz, openusd, köməkçi, mcp, polad lent, lent, bölünmüş düymə, vahidlər, yığcam, panellər, dialoqlar, portuqal dili
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Bu, DetailCraft 0.7-də 0.6-ya nisbətən nəyin dəyişdiyidir. 0.6-nın çərçivə analizinin indi ikinci addımı var: polad elementlərin layihə norması üzrə yoxlanılması.

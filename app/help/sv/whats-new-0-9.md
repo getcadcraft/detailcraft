@@ -2,7 +2,7 @@
 title: Nyheter i 0.9 (tidigare)
 summary: Brittiska stålprofiler och ojämlika vinklar, verkstadsritningar för varje del i ett enda set PDF, Mina profiler för anpassade profiler, P-Delta och egenfrekvenser, vindlaster enligt ASCE 7, seismisk plats och kombinationer, samt levande markörer och Följ.
 keywords: nyheter 0.9, tidigare version, nyheter, versionsinformation, ändringslogg, 0.9, brittiskt stål, Blue Book, UB, UC, PFC, SHS, RHS, CHS, ojämlik vinkel, verkstadsritning, verkstadsritningar, bladset, positionsmärke, pdf, mina profiler, anpassad profil, P-Delta, andra ordningen, egenfrekvens, finita element, modal massa, vindlast, ASCE 7, seismisk, platsklass, USGS, lastkombinationer, LRFD, ASD, live, markörer, följ, personer, verktygstips, ändringar, 0.8, 0.8.1, version, nya funktioner, montage, kran, lasttabell, film, autopilot, förband, armering, trängsel, grundläggning, sättning, stomme, trä, lättprofil, kapplista, byggbarhet, svetsåtkomst, leverantör, lager, leveranstid, vad går sönder först, betong, seismisk, bjälklag, språk, assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Det här är vad som ändrades i DetailCraft 0.9, jämfört med 0.8.1. 0.9 ger brittiska stålprofiler, en verkstadsritning för varje del i ett svep, en större flik {{ui:Analys}} för ramar och en vy över varandras markörer när ni arbetar tillsammans.

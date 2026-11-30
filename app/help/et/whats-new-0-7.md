@@ -2,7 +2,7 @@
 title: Mis on uut versioonis 0.7 (varasem)
 summary: Terasest I-profiilide projekteerimiskontrollid koormuskombinatsioonidega ASCE 7 või EN 1990 järgi ning elementide kontrollid AISC 360 või EN 1993-1-1 järgi, terasmudeli eksport USD-vormingus, USD-tööriist abilisele, terasriba suurte ja väikeste nuppudega, paneelid, mis end kokku peidavad, ning dialoogid, mida saab liigutada.
 keywords: mis on uut 0.7, varasem väljalase, väljalaskemärkmed, muudatusloend, muudatused, 0.7, versioon, uued funktsioonid, projekteerimiskontrollid, terasprojekteerimine, kasutusaste, koormuskombinatsioonid, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, rahvuslik lisa, katuse kasuskoormus, läbipainde piir, usd, usda, usdc, usdz, openusd, abiline, mcp, terasriba, riba, jagatud nupp, ühikud, tihe, paneelid, dialoogid, portugali keel
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Siin on, mis muutus DetailCraft 0.7-s võrreldes versiooniga 0.6. Versiooni 0.6 raamanalüüsil on nüüd teine samm: terasest elementide kontroll projekteerimisnormi järgi.

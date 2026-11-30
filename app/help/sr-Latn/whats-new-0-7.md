@@ -2,7 +2,7 @@
 title: Šta je novo u 0.7 (ranije)
 summary: Proračunske provere čeličnih I-profila sa kombinacijama opterećenja prema ASCE 7 ili EN 1990 i proverom elemenata prema AISC 360 ili EN 1993-1-1, izvoz USD modela čelika, alat za asistente za USD, traka za čelik sa velikim i malim dugmadima, paneli koji se sklanjaju i dijalozi koji se pomeraju.
 keywords: šta je novo 0.7, ranije izdanje, beleške o izdanju, dnevnik promena, promene, 0.7, verzija, nove funkcije, proračunske provere, projektovanje čelika, iskorišćenost, utilization, kombinacije opterećenja, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, nacionalni aneks, krovno živo opterećenje, ograničenje progiba, usd, usda, usdc, usdz, openusd, asistent, mcp, traka za čelik, traka, podeljeni taster, jedinice, zbijeno, paneli, dijalozi, portugalski
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Ovo je ono što se promenilo u DetailCraft 0.7 u poređenju sa 0.6. Analiza okvira iz 0.6 sada ima drugi korak: proveru čeličnih elemenata prema projektnom propisu.

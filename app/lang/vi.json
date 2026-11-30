@@ -413,6 +413,11 @@
   "page.tool.import.title": "Đưa dầm, cột, thanh, bản, lưới và tầng của tệp IFC2X3 / IFC4 vào mô hình mới",
   "page.tool.save": "Lưu",
   "page.tool.save.title": "Lưu mô hình thành tệp ({key})",
+  "page.tool.save-older": "Save for 0.10",
+  "page.tool.save-older.title": "Lưu bản sao mà CadCraft 0.10 trở về trước mở được: mã định danh của các thành phần mới được đánh số lại trong dải mà các bản dựng đó đọc được",
+  "input.cmd.file.save-older": "Save a copy for CadCraft 0.10 and older",
+  "file.older.saved": "Saved {file}, a copy for CadCraft 0.10 and older. Keep working in the file you saved before.",
+  "file.older.full": "Mô hình này có nhiều đối tượng hơn số mà một bản sao cho các bản dựng cũ có thể đánh số.",
   "page.tool.sample": "Mẫu",
   "page.tool.sample.title": "Mở khung mẫu",
   "page.tool.select": "Chọn",
@@ -1167,6 +1172,16 @@
   "app.file.open.error": "Không mở được {file}: {error}",
   "app.export.nothing": "Chưa có gì để xuất.",
   "app.export.ifc": "Đã xuất IFC4: {parts} cấu kiện, {bolts} chi tiết ghép, {footings} móng, {bars} thanh thép.",
+  "ifc.schema.label": "Phiên bản IFC",
+  "ifc.schema.43": "IFC 4.3 (ADD2)",
+  "ifc.schema.4": "IFC4 (ADD2 TC1)",
+  "ifc.schema.2x3": "IFC2x3",
+  "ifc.schema.note.43": "Ghi dưới dạng IFC4, sau đó chuyển lên 4.3 với mọi giá trị được kiểm tra theo lược đồ 4.3; không có gì bị bỏ đi mà không có ghi chú.",
+  "ifc.schema.problems": {
+    "other": "{n} ghi chú về chuyển đổi"
+  },
+  "ifc.schema.exported": "Đã xuất dưới dạng {version}: {file}.",
+  "ifc.schema.refused": "Chưa xuất dưới dạng IFC 4.3: {why}",
   "app.export.nc.none": "Không có cấu kiện tiết diện chữ I hoặc bản để ghi tệp NC.",
   "app.export.nc.done": {
     "other": "Đã nén {n} tệp NC DSTV."
@@ -3929,5 +3944,22 @@
   "live.cr.helper": "{name} đang hỗ trợ trong tệp của bạn.",
   "live.cr.someone": "Giáo viên của bạn",
   "live.cr.how.title": "Phòng học hoạt động như thế nào",
-  "live.cr.how.body": "Học viên giữ tệp riêng của mình. Chỉnh sửa của họ được gửi đến cửa sổ của bạn dưới dạng bản sao chỉ đọc lưu trong bộ nhớ. Xem mở một bản sao và theo dõi góc nhìn của học viên; Hỗ trợ cho phép bạn chỉnh sửa cùng họ. Qua liên kết mời, một phòng chứa tối đa 20 người; lớp học trên cùng một mạng có thể đông hơn."
+  "live.cr.how.body": "Học viên giữ tệp riêng của mình. Chỉnh sửa của họ được gửi đến cửa sổ của bạn dưới dạng bản sao chỉ đọc lưu trong bộ nhớ. Xem mở một bản sao và theo dõi góc nhìn của học viên; Hỗ trợ cho phép bạn chỉnh sửa cùng họ. Qua liên kết mời, một phòng chứa tối đa 20 người; lớp học trên cùng một mạng có thể đông hơn.",
+  "app.file.wrong-type.native": "DetailCraft mở các mô hình của riêng nó (.detailcraft, hoặc .detailcraft.json cũ hơn) và tệp IFC (.ifc).",
+  "page.view.depth": "Độ sâu",
+  "page.view.depth.title": "Khoảng cách mỗi phía của đường lưới mà mặt đứng này hiển thị, tính bằng mm. Để trống thì dùng mặc định của dự án.",
+  "page.view.depth.unit": "mm mỗi phía",
+  "page.left.edepth.default": "Độ sâu mặt đứng, mặc định",
+  "page.left.edepth.apply": "Áp dụng độ sâu",
+  "page.left.edepth.note": "Khoảng cách mỗi phía của đường lưới mà mặt đứng hiển thị, tính bằng mm: thường dùng từ 500 đến 3000, giá trị lớn hơn vẫn được phép. Mặc định áp dụng cho mọi mặt đứng; hộp bên dưới đặt riêng cho một mặt đứng. Để trống nghĩa là dùng mặc định (1000 cho đến khi bạn thay đổi). Khung nhìn mặt đứng và các bản vẽ mặt đứng đều dùng giá trị này.",
+  "app.undo.elevdepth": "Đổi độ sâu mặt đứng",
+  "app.elevdepth.done": "Đã đặt độ sâu mặt đứng.",
+  "model.err.elevdepth": "Độ sâu mặt đứng là số milimét từ {min} đến {max}.",
+  "model.err.elevdepth-grid": "Không có đường lưới {label}.",
+  "page.group.view": "Xem",
+  "ui.vp.top": "Trên",
+  "ui.vp.persp": "Phối cảnh",
+  "ui.vp.front": "Trước",
+  "ui.vp.right": "Phải",
+  "ui.vp.activate": "Làm việc trong khung nhìn {view}"
 }

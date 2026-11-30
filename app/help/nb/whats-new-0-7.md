@@ -2,7 +2,7 @@
 title: Hva er nytt i 0.7 (tidligere)
 summary: Dimensjoneringskontroller av I-profiler med lastkombinasjoner fra ASCE 7 eller EN 1990 og stavkontroller mot AISC 360 eller EN 1993-1-1, USD-eksport av stålmodellen, et assistentverktøy for USD, et stålbånd med store og små knapper, paneler som ryddes bort og dialogbokser som kan flyttes.
 keywords: hva er nytt 0.7, tidligere utgave, utgivelsesnotater, endringslogg, endringer, 0.7, versjon, nye funksjoner, dimensjoneringskontroller, stålkonstruksjon, utnyttelse, lastkombinasjoner, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokode, nasjonalt tillegg, takets nyttelast, nedbøyningsgrense, usd, usda, usdc, usdz, openusd, assistent, mcp, stålbånd, bånd, delt knapp, enheter, kompakt, paneler, dialogbokser, portugisisk
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Dette er endringene i DetailCraft 0.7, sammenlignet med 0.6. Rammeanalysen i 0.6 har nå et andre trinn: kontroll av stålstavene mot en dimensjoneringsstandard.

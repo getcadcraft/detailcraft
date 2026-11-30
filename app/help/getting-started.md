@@ -61,7 +61,7 @@ A new model already has grids 1 to 3 by A to B at 6000 mm and two levels, Level 
 9. Choose {{ui:End plates}} in the {{ui:Connect}} group. Both ends get a bolted end plate, the beam is cut back to fit, and the first end plate is now selected.
 10. Click the beam again.
 11. Choose {{ui:Shop drawing}} in the {{ui:Output}} group. A preview of the beam's shop drawing opens. Choose {{ui:Download PDF}}.
-12. Press {{key:Mod+S}} to save the model. The browser downloads `Untitled.detailcraft.json`.
+12. Press {{key:Mod+S}} to save the model. The browser downloads `Untitled.detailcraft`.
 
 Rename the model in the {{ui:Name}} field at the top left before you save, so the file and every export carry its name.
 

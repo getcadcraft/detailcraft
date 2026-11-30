@@ -2,7 +2,7 @@
 title: Kaj je novega v 0.7 (prej)
 summary: Preverjanje dimenzioniranja jeklenih I-profilov s kombinacijami obremenitev po ASCE 7 ali EN 1990 ter preverjanje elementov po AISC 360 ali EN 1993-1-1, izvoz USD jeklenega modela, pomočnik za USD, jekleni trak z velikimi in majhnimi gumbi, podokna, ki se samodejno skrijejo, in pogovorna okna, ki se lahko premikajo.
 keywords: kaj je novega 0.7, prejšnja izdaja, opombe ob izdaji, dnevnik sprememb, spremembe, 0.7, različica, nove funkcije, preverjanja dimenzioniranja, dimenzioniranje jeklenih konstrukcij, izkoriščenost, kombinacije obremenitev, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Evrokod, nacionalni dodatek, strešna koristna obtežba, omejitev progiba, usd, usda, usdc, usdz, openusd, pomočnik, mcp, jekleni trak, trak, razdeljeni gumb, enote, kompaktno, podokna, pogovorna okna, portugalščina
-from: 54a7a8f0
+from: 964490d8
 ---
 
 To so spremembe v DetailCraft 0.7 v primerjavi z 0.6. Analiza okvirja iz 0.6 ima zdaj drugi korak: preverjanje jeklenih elementov po projektnem predpisu.

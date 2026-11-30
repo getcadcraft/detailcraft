@@ -2,7 +2,7 @@
 title: Nytt i 0.9 (tidligere)
 summary: UK-stålstørrelser fra Blue Book og ulikbeinte vinkeljern, verkstedtegninger for hver del i ett PDF-sett, Mine profiler for egendefinerte profiler, P-Delta og egenfrekvenser, ASCE 7-vindlaster, seismisk sted og kombinasjoner, og live-markører med Følg.
 keywords: nytt i 0.9, tidligere utgivelse, hva er nytt, what's new, utgivelsesmerknader, endringslogg, 0.9, britisk stål, blue book, ub, uc, pfc, shs, rhs, chs, ulikbeint vinkeljern, verkstedtegning, verkstedtegninger, arkesett, delnummer, pdf, mine profiler, egendefinert profil, p-delta, annenorden, egenfrekvens, endelige elementer, vindlast, asce 7, seismisk, grunnforhold, usgs, lastkombinasjoner, lrfd, asd, live, markører, følg, personer, verktøytips, endringer, 0.8, 0.8.1, versjon, nye funksjoner, montasje, kran, lastdiagram, film, autopilot, forbindelser, armering, trengsel, fundament, plate-fundament, setning, bindingsverk, tømmer, lettvegg, kappeliste, byggbarhet, sveiseadkomst, leverandør, lager, leveringstid, hva svikter først, betong, seismisk, plate, språk, assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Dette er hva som endret seg i DetailCraft 0.9, sammenlignet med 0.8.1. 0.9 gir deg UK-stålstørrelser, en verkstedtegning for hver del på én gang, en større {{ui:Analyse}}-fane for rammer, og en visning av hverandres markører når dere jobber sammen.

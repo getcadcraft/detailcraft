@@ -6,6 +6,8 @@
  *   format: 'detailcraft', version: 1, name,
  *   grids: { x: [{label, at}], y: [{label, at}] }   x-grids are lines x = at (labels 1, 2, 3 …),
  *                                                     y-grids are lines y = at (labels A, B, C …)
+ *                                                     a grid may carry `depth` (mm): its elevation's own depth (0.12 DC.132)
+ *   elevDepth: mm   optional (0.12 DC.132): the default depth of an elevation, each side of its grid line; absent = 1000 (elevdepth.js)
  *   levels: [{ name, z }]                              sorted by z
  *   members: [{ id, type: beam|column|brace|plate, profile, material, start:[x,y,z], end:[x,y,z],
  *               rotation (deg), position: top|middle|bottom, name,
@@ -59,6 +61,7 @@ import { cleanIdsRecord, cleanIdsRef, idsHash, idsTextStore } from './ids/record
 import { cleanPicture, readPictures, MAX_PICTURES } from './picture.js';   // 0.8 D8.15: reference pictures (a copied area of a sheet)
 import { cleanRc, cleanOne, mergeInto, cleanSettingsRc, MAX_ELEMENTS } from './rc-detail.js';   // 0.9 RC.1: reinforced concrete detailing
 import { t } from './i18n.js';
+import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';   // DC.132: how deep an elevation looks
 import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
 
@@ -169,9 +172,9 @@ export class Model {
   set state(v) { this._state = v; this.h.reset(v); }
   /** The steps (0.10: change records, see lib/history; `label` on each, `before` the state's JSON before the step, newest step only). */
   get undoStack() { return this.h.undoStack; }
-  set undoStack(v) { this.h.undoStack.length = 0; if (v && v.length) throw new Error('The undo stack can only be cleared.'); }
+  set undoStack(v) { this.h.undoStack.length = 0; if (v && v.length) throw new Error('The undo stack can only be cleared.'); }   // i18n-ignore (developer error)  cmp-integration
   get redoStack() { return this.h.redoStack; }
-  set redoStack(v) { this.h.redoStack.length = 0; if (v && v.length) throw new Error('The redo stack can only be cleared.'); }
+  set redoStack(v) { this.h.redoStack.length = 0; if (v && v.length) throw new Error('The redo stack can only be cleared.'); }   // i18n-ignore (developer error)  cmp-integration
   get dirty() { return this.version !== this.savedVersion; }
   markSaved() { this.savedVersion = this.version; }
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
@@ -361,7 +364,28 @@ class Tx {
   nextId(prefix) { this.keys.add('k:seq'); const n = nextNumber(this._s.seq || 1); this._s.seq = n + 1; return prefix + n; }   // 0.11 DC.27: past its tag's last number, a new tag
 
   setName(name) { this._s.name = cleanText(name, 80) || t('model.name.untitled'); }
-  setGrids(grids) { this._s.grids = { x: grids.x.map((g) => ({ ...g })), y: grids.y.map((g) => ({ ...g })) }; }
+  setGrids(grids) {
+    // DC.132: a grid keeps the elevation depth it had when it is made again under the same label
+    const had = (axis, g) => (this._s.grids?.[axis] || []).find((o) => o.label === g.label)?.depth;
+    const one = (axis) => (g) => { const d = g.depth ?? had(axis, g); return d === undefined ? { ...g } : { ...g, depth: d }; };
+    this._s.grids = { x: grids.x.map(one('x')), y: grids.y.map(one('y')) };
+  }
+  /** DC.132: the project's default elevation depth (mm each side of the grid line; null or '' = back to 1000). */
+  setElevDepth(v) {
+    const d = cleanElevDepth(v);
+    if (d === null && v !== null && v !== undefined && v !== '') throw new Error(t('model.err.elevdepth', { min: ELEV_DEPTH_MIN, max: ELEV_DEPTH_MAX }));
+    if (d === null) delete this._s.elevDepth; else this._s.elevDepth = d;
+    this.keys.add('k:elevDepth');
+  }
+  /** DC.132: one elevation's own depth (axis 'x' = numbered line, 'y' = lettered line; null or '' = use the project default). */
+  setGridDepth(axis, label, v) {
+    const g = (this._s.grids[axis] || []).find((x) => x.label === label);
+    if (!g) throw new Error(t('model.err.elevdepth-grid', { label }));
+    const d = cleanElevDepth(v);
+    if (d === null && v !== null && v !== undefined && v !== '') throw new Error(t('model.err.elevdepth', { min: ELEV_DEPTH_MIN, max: ELEV_DEPTH_MAX }));
+    if (d === null) delete g.depth; else g.depth = d;
+    this.keys.add('k:grids');
+  }
   setLevels(levels) {
     if (!levels.length) throw new Error(t('model.err.level-keep'));
     const names = new Set();
@@ -740,8 +764,9 @@ export function readModel(text) {
   if (j.version > VERSION) throw new Error(t('model.err.newer', { version: j.version }));
   const warnings = [];
   const s = emptyState(cleanText(j.name, 80) || t('model.name.untitled'));
-  const gl = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((g) => ({ label: cleanText(g?.label, 8), at: Number(g?.at) })).filter((g) => g.label && Number.isFinite(g.at));
+  const gl = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
   s.grids = { x: gl(j.grids?.x).sort((a, b) => a.at - b.at), y: gl(j.grids?.y).sort((a, b) => a.at - b.at) };
+  { const ed = cleanElevDepth(j.elevDepth); if (ed !== null) s.elevDepth = ed; }   // DC.132: the project's default elevation depth; a file without it keeps 1000 (elevdepth.js)
   const lv = (Array.isArray(j.levels) ? j.levels : []).slice(0, 200).map((l) => ({ name: cleanText(l?.name, 40), z: Number(l?.z) })).filter((l) => l.name && Number.isFinite(l.z));
   s.levels = lv.length ? lv.sort((a, b) => a.z - b.z) : s.levels;
   for (const p of (Array.isArray(j.profiles) ? j.profiles : []).slice(0, 500)) {

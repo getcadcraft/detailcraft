@@ -37,7 +37,7 @@ export function mountDrawings(ctx) {
     can: (kind) => (!exportSet.kinds.includes(kind) ? 'unknown' : ctx.built.parts.length ? null : 'empty'),
     async run(kind, o = {}) {
       if (kind === 'pdf') { const set = makeDrawings(paperOf(o.paper), o.titleBlock || null); if (!set.sheets.length) return []; await saveSetPdf(set); return [{ sheets: sheetRows(set, !!o.titleBlock) }]; }   // o.titleBlock: the project's fields go in the sheets' own title block
-      if (kind === 'dstv') await exportNc(); else if (kind === 'ifc') await exportIfc();
+      if (kind === 'dstv') await exportNc(); else if (kind === 'ifc') await exportIfc({ ifcSchema: o.ifcSchema || 'IFC4' });   // 0.11 IFC43.2: the Export set's IFC version answer; none = IFC4, never a dialog
       return [];
     },
   };

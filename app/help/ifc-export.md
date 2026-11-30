@@ -1,17 +1,20 @@
 ---
 title: Export IFC for coordination
-summary: Write an IFC4 file of the whole model, steel, bolts, footings and rebar, to share with architects, engineers and other software.
+summary: Write an IFC 4.3 or IFC4 file of the whole model, steel, bolts, footings and rebar, to share with architects, engineers and other software.
 section: tasks
 order: 130
-keywords: ifc, ifc4, ifc2x3, bim, export, import, import ifc, holes, bolts, loose bolts, openings, fasteners, coordination, model exchange, step, openbim, clash, viewer
+keywords: ifc, ifc4, ifc 4.3, ifc4x3, ifc version, ifc2x3, bim, export, import, import ifc, holes, bolts, loose bolts, openings, fasteners, coordination, model exchange, step, openbim, clash, viewer
 ---
 
-The IFC export writes the whole model as one IFC4 file that BIM software and IFC viewers can open.
+The IFC export writes the whole model as one IFC file, IFC 4.3 or IFC4, that BIM software and IFC viewers can open.
 
 ## Export
 
 1. Choose {{ui:IFC}} in the {{ui:Output}} group.
-2. The browser downloads `<name>.ifc`. The status bar says what went in, for example "IFC4 exported: 25 parts, 88 fasteners, 7 footings, 132 bars."
+2. Pick the {{ui:IFC version}}: {{ui:IFC 4.3 (ADD2)}} or {{ui:IFC4 (ADD2 TC1)}}. The last one you picked is highlighted.
+3. The browser downloads `<name>.ifc`. For IFC4 the status bar says what went in, for example "IFC4 exported: 25 parts, 88 fasteners, 7 footings, 132 bars."
+
+IFC 4.3 is written as IFC4 first, then moved to 4.3 with every value checked against the 4.3 schema. Nothing is left out without a note: when the move has anything to say, the status bar shows how many notes there are and the first few.
 
 If the model has no parts, footings or bars, the status bar says "Nothing to export yet."
 

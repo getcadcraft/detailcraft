@@ -85,7 +85,7 @@ None of these keys do anything while a dialog (the shop drawing preview or a que
 | Drag with the right button | Pan | Pan |
 | Wheel | Zoom toward the middle of the view | Zoom |
 | Drag with the middle button | Zoom | With {{ui:Select}}: pan. Otherwise zoom |
-| Drop a `.detailcraft.json` file on the app | Open it | Open it |
+| Drop a `.detailcraft` file on the app | Open it | Open it |
 
 A click only counts if the pointer moves less than about 5 pixels between press and release; a longer movement is a drag.
 

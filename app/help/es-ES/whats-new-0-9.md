@@ -2,7 +2,7 @@
 title: Novedades de la versión 0.9 (anteriores)
 summary: Tamaños de acero del Reino Unido y ángulos desiguales, planos de taller de cada pieza en un único juego de PDF, Mis perfiles para secciones personalizadas, P-Delta y frecuencias naturales, cargas de viento según ASCE 7, emplazamiento sísmico y combinaciones, y cursores en vivo con Seguir.
 keywords: novedades 0.9, versión anterior, novedades, qué hay de nuevo, notas de la versión, registro de cambios, 0.9, acero del Reino Unido, Blue Book, ub, uc, pfc, shs, rhs, chs, ángulo desigual, plano de taller, planos de taller, juego de hojas, marca de pieza, pdf, mis perfiles, perfil personalizado, p-delta, segundo orden, frecuencia natural, elementos finitos, masa modal, carga de viento, asce 7, sísmica, emplazamiento sísmico, usgs, combinaciones de carga, lrfd, asd, en vivo, cursores, seguir, personas, descripciones emergentes, novedades, cambios, 0.8, 0.8.1, versión, nuevas funciones, montaje, grúa, tabla de cargas, película, piloto automático, uniones, armadura, congestión, cimentación, zapata, asentamiento, entramado, madera, entramado ligero de acero, lista de corte, constructibilidad, acceso para soldar, proveedor, existencias, plazo de entrega, qué falla primero, hormigón, sísmica, losa, idiomas, asistente
-from: ab0c7f05
+from: f2fec697
 ---
 
 Estos son los cambios de DetailCraft 0.9 respecto a la 0.8.1. La 0.9 incorpora los tamaños de acero del Reino Unido, un plano de taller para cada pieza de una vez, una pestaña {{ui:Analysis}} más grande para pórticos y una vista de los cursores de los demás cuando trabajan juntos.

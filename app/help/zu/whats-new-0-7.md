@@ -2,7 +2,7 @@
 title: Okusha ku-0.7 (kwangaphambili)
 summary: Ukuhlolwa kwedizayini kwezakhiwo zensimbi ze-I-shape nezinhlanganiso zemithwalo ezivela ku-ASCE 7 noma i-EN 1990, nokuhlolwa kwezingxenye ngokuya ku-AISC 360 noma i-EN 1993-1-1, ukuthumela imodeli yensimbi ku-USD, ithuluzi lomsizi we-USD, ibhande lensimbi elinezinkinobho ezinkulu nezincane, amaphaneli anganyamalala ngokuzenzakalelayo namadayalogu anyakazayo.
 keywords: okusha 0.7, ukukhishwa kwangaphambili, amanothi okukhishwa, udaba lwezinguquko, izinguquko, 0.7, inguqulo, izici ezintsha, ukuhlolwa kwedizayini, ukuklama ngensimbi, ukusetshenziswa, izinhlanganiso zemithwalo, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, National Annex, uphahla oluphilayo, umkhawulo wokukhubazeka, usd, usda, usdc, usdz, openusd, umsizi, mcp, ibhande lensimbi, ibhande, inkinobho ehlukene, amayunithi, okuhlangene, amaphaneli, amadayalogu, isiPutukezi
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Lokhu kuguquke ku-DetailCraft 0.7, uqhathanisa ne-0.6. Ukuhlaziywa kwefreyimu ye-0.6 manje sekunesinyathelo sesibili: ukuhlola izingxenye zensimbi ngokuya ku-ikhodi yedizayini.

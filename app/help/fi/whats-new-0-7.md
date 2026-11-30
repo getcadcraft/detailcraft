@@ -2,7 +2,7 @@
 title: Uutta versiossa 0.7 (aiemmin)
 summary: Teräksisten I-profiilien mitoitustarkastukset ASCE 7:n tai EN 1990:n kuormitusyhdistelmillä ja sauvatarkistukset AISC 360:n tai EN 1993-1-1:n mukaan, teräsmallin vienti USD-muodossa, USD-apuväline avustajille, teräksen valintanauha suurilla ja pienillä painikkeilla, paneelit, jotka siistiytyvät piiloon, ja siirrettävät valintaikkunat.
 keywords: uutta versiossa 0.7, aiempi julkaisu, julkaisutiedot, muutosloki, muutokset, 0.7, versio, uudet ominaisuudet, mitoitustarkastukset, teräksen mitoitus, käyttöaste, kuormitusyhdistelmät, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, kansallinen liite, katon hyötykuorma, taipumaraja, usd, usda, usdc, usdz, openusd, avustaja, mcp, teräksen valintanauha, valintanauha, jaettu painike, yksiköt, tiivis, paneelit, valintaikkunat, portugali
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Tämä on, mitä muuttui DetailCraft 0.7:ssä verrattuna versioon 0.6. Version 0.6 kehäanalyysissä on nyt toinen vaihe: teräksen sauvat tarkistetaan suunnitteluohjeen mukaan.

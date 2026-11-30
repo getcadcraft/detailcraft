@@ -2,7 +2,7 @@
 title: Jaunumi 0.9 versijā (iepriekšējā)
 summary: Lielbritānijas Blue Book tērauda izmēri un nevienādi leņķi, darbnīcas rasējumi katrai detaļai vienā PDF kopā, Mani profili pielāgotiem šķērsgriezumiem, P-Delta un dabiskās frekvences, ASCE 7 vēja slodzes, seismiskā vieta un kombinācijas, kā arī tiešraides kursori un Sekot.
 keywords: jaunumi 0.9, iepriekšējais laidiens, jaunumi, izlaiduma piezīmes, izmaiņu žurnāls, 0.9, Lielbritānijas tērauds, Blue Book, ub, uc, pfc, shs, rhs, chs, nevienāds leņķis, darbnīcas rasējums, rasējumu kopa, detaļas marķējums, pdf, mani profili, pielāgots profils, P-Delta, otrā kārta, dabiskā frekvence, galīgie elementi, modālā masa, vēja slodze, asce 7, seismiskais, seismiskā vieta, USGS, slodžu kombinācijas, LRFD, ASD, tiešraide, kursori, sekot, dalībnieki, rīka padomi, jaunumi, izlaiduma piezīmes, izmaiņas, 0.8, 0.8.1, versija, jaunas funkcijas, montāža, celtnis, slodžu diagramma, filma, autopilots, savienojumi, armatūra, blīvums, pamats, pēdas, plātne, sēšanās, karkass, koks, vieglais tērauds, griezumu saraksts, būvējamība, metinājuma piekļuve, piegādātājs, krājums, piegādes termiņš, kas pirmais salūst, betons, seismisks, pārsegums, valodas, palīgs
-from: ab0c7f05
+from: f2fec697
 ---
 
 Šis ir tas, kas mainījies DetailCraft 0.9 versijā, salīdzinot ar 0.8.1. 0.9 versijā ir Lielbritānijas tērauda izmēri, darbnīcas rasējums katrai detaļai vienā reizē, lielāka {{ui:Aprēķins}} cilne rāmjiem un skats uz citu dalībnieku kursoriem, kad strādājat kopā.

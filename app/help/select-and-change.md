@@ -14,7 +14,7 @@ Each of these is one undo step: one {{key:Mod+Z}} takes it all back.
 - Drag **to the right** for a window: it takes what is wholly inside, drawn with a solid edge.
 - Drag **to the left** for a crossing window: it takes everything it touches, drawn dashed.
 - Hold {{key:Shift}} while you start the drag to add to the selection instead of replacing it.
-- A plan or elevation only offers what it shows: parts cut away above the plan, or more than 1 m from the elevation's grid line, are not picked.
+- A plan or elevation only offers what it shows: parts cut away above the plan, or farther from the elevation's grid line than its [depth](topic:elevation-depth) (1 m unless you set it), are not picked.
 - {{key:Esc}} while dragging drops the window.
 
 ### Lasso

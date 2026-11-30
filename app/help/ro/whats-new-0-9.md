@@ -2,7 +2,7 @@
 title: Noutăți în 0.9 (anterioare)
 summary: Dimensiuni de oțel din Blue Book-ul britanic și corniere inegale, desene de execuție pentru fiecare piesă într-un singur set PDF, Profilele mele pentru secțiuni personalizate, P-Delta și frecvențe proprii, încărcări din vânt ASCE 7, amplasament seismic și combinații, precum și cursoare live cu Urmărire.
 keywords: noutăți 0.9, versiune anterioară, noutăți, note de lansare, jurnal de modificări, 0.9, oțel britanic, blue book, ub, uc, pfc, shs, rhs, chs, cornier inegal, desen de execuție, desene de execuție, set de planșe, marcă de piesă, pdf, profilele mele, profil personalizat, p-delta, ordinul doi, frecvență proprie, elemente finite, masă modală, încărcare din vânt, asce 7, seismic, clasa sitului, usgs, combinații de încărcări, lrfd, asd, live, cursoare, urmărire, persoane, indicații, noutăți, note de lansare, jurnal de modificări, modificări, 0.8, 0.8.1, versiune, funcții noi, montaj, macara, diagrama de sarcină, film, pilot automat, conexiuni, armătură, aglomerare, fundație, talpă, radier, tasare, structură, lemn, profile ușoare, listă de debitare, constructibilitate, accesul la sudură, furnizor, stoc, termen de livrare, ce cedează primul, live, beton, seismic, planșeu, limbi, asistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Iată ce s-a schimbat în DetailCraft 0.9, comparativ cu 0.8.1. 0.9 aduce dimensiunile de oțel britanice, un desen de execuție pentru fiecare piesă dintr-o singură dată, o filă {{ui:Analiză}} mai mare pentru cadre și o vizualizare a cursoarelor celorlalți când lucrați împreună.

@@ -2,7 +2,7 @@
 title: Kilichopya katika 0.7 (cha awali)
 summary: Ukaguzi wa muundo wa wasifu wa I wa chuma kwa michanganyiko ya mizigo kutoka ASCE 7 au EN 1990, na ukaguzi wa vipengele kwa AISC 360 au EN 1993-1-1. Pia usafirishaji wa modeli ya chuma kwenda USD, zana ya msaidizi kwa USD, utepe wa Chuma wenye vitufe vikubwa na vidogo, paneli zinazojificha kwa nadhifu, na mazungumzo yanayoweza kuhamishwa.
 keywords: kilichopya 0.7, toleo la awali, maelezo ya toleo, kumbukumbu ya mabadiliko, mabadiliko, 0.7, toleo, vipengele vipya, ukaguzi wa muundo, usanifu wa chuma, matumizi, michanganyiko ya mizigo, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Kiambatisho cha Kitaifa, mzigo hai wa paa, kikomo cha kupinda, usd, usda, usdc, usdz, openusd, msaidizi, mcp, utepe wa chuma, utepe, kitufe mseto, vipimo, kubana, paneli, mazungumzo, kireno
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Hii ndiyo iliyobadilika katika DetailCraft 0.7, ikilinganishwa na 0.6. Uchanganuzi wa fremu wa 0.6 sasa una hatua ya pili: kukagua vipengele vya chuma kwa kanuni ya usanifu.

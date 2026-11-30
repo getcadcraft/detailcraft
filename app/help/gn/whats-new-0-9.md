@@ -2,7 +2,7 @@
 title: Mba'e pyahu 0.9 (anterior)
 summary: Blue Book UK acero tamaño ha ángulo desigual, planos de taller opa peteĩ juego PDF-pe, Mis perfiles perfil personalizado-kuéra-pe, P-Delta ha frecuencias naturales, viento ASCE 7 carga, sitio sísmico ha combinaciones, ha cursor en vivo Seguir rupive.
 keywords: novedades 0.9, versión anterior, novedades, notas de versión, registro de cambios, 0.9, acero UK, blue book, ub, uc, pfc, shs, rhs, chs, ángulo desigual, plano de taller, juego de planos, marca de pieza, pdf, mis perfiles, perfil personalizado, p-delta, segundo orden, frecuencia natural, elementos finitos, masa modal, carga de viento, asce 7, sísmico, clase de sitio, usgs, combinaciones de carga, lrfd, asd, en vivo, cursores, seguir, personas, globos de ayuda, novedades, cambios, 0.8, 0.8.1, versión, funciones nuevas, montaje, grúa, tabla de carga, película, piloto automático, conexiones, armadura, congestión, cimentación, zapata, losa de fundación, asentamiento, entramado, madera, chapa fina, lista de corte, constructibilidad, acceso a soldadura, proveedor, stock, plazo de entrega, qué se rompe primero, en vivo, hormigón, sísmico, losa, idiomas, asistente
-from: ab0c7f05
+from: f2fec697
 ---
 
 Ha'e mba'e ojehechakuaa DetailCraft 0.9 rehe, 0.8.1 rehe mboyve. 0.9 omoĩ acero UK tamaño, peteĩ plano de taller opa pieza-kuéra-pe peteĩ jupe, marco-kuéra-pe tuichave {{ui:Analysis}} pestaña, ha cursor-kuéra ojehechápa ojoavy ramo ñamba'apo jave.

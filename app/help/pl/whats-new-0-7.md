@@ -2,7 +2,7 @@
 title: Co nowego w wersji 0.7 (wcześniej)
 summary: Sprawdzenia projektowe dwuteowników stalowych z kombinacjami obciążeń według ASCE 7 lub EN 1990 oraz sprawdzanie elementów według AISC 360 lub EN 1993-1-1, eksport USD modelu stalowego, narzędzie asystenta dla USD, wstążka Stal z dużymi i małymi przyciskami, panele, które się chowają, oraz okna dialogowe, które można przesuwać.
 keywords: co nowego 0.7, wcześniejsze wydanie, informacje o wydaniu, dziennik zmian, zmiany, 0.7, wersja, nowe funkcje, sprawdzenia projektowe, projektowanie stali, wykorzystanie, kombinacje obciążeń, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokod, załącznik krajowy, obciążenie użytkowe dachu, limit ugięcia, usd, usda, usdc, usdz, openusd, asystent, mcp, wstążka stali, wstążka, przycisk dzielony, jednostki, zwarty, panele, okna dialogowe, portugalski
-from: 54a7a8f0
+from: 964490d8
 ---
 
 To jest zestawienie zmian w DetailCraft 0.7 w porównaniu z 0.6. Analiza ramy z wersji 0.6 ma teraz drugi krok: sprawdzenie elementów stalowych według normy projektowej.

@@ -12,14 +12,22 @@ DetailCraft's commands are the same whichever way you reach them. A **menu style
 
 | Style | What you get |
 |---|---|
-| {{ui:DetailCraft}} | DetailCraft's own toolbar (File, Place, Connect, Edit, Output) and its single-letter keys: {{key:V}} select, {{key:B}} beam, {{key:C}} column, {{key:R}} brace, {{key:P}} plate, {{key:F}} footing, {{key:S}} stair. The start. |
-| {{ui:Drafting classic}} | For people who type commands: a small ribbon ({{ui:Home}}, {{ui:View}}, {{ui:Output}}) and a command line. Type BEAM, COLUMN, BRACE, PLATE, FOOTING, STAIR, ENDPLATE, BASEPLATE, SHEARTAB, SPLICE, GUSSET, U (undo), ZOOM, PLAN, 3D, DRAWINGS, NC or HELP and press {{key:Enter}}; {{key:Enter}} on nothing repeats the last command, {{key:Esc}} clears it. Start typing anywhere and the letters go to the command line. The middle button pans; in 3D, {{key:Shift}} and the middle button orbit. |
+| {{ui:DetailCraft}} | DetailCraft's own toolbar (File, Edit, Place, Connect, Output) and its single-letter keys: {{key:V}} select, {{key:B}} beam, {{key:C}} column, {{key:R}} brace, {{key:P}} plate, {{key:F}} footing, {{key:S}} stair. The start. |
+| {{ui:Drafting classic}} | For people who type commands: a small ribbon ({{ui:Home}}, {{ui:View}}, {{ui:Output}}) and a command line. Type BEAM, COLUMN, BRACE, PLATE, FOOTING, STAIR, ENDPLATE, BASEPLATE, SHEARTAB, SPLICE, GUSSET, U (undo), ZOOM, PLAN, 3D, DRAWINGS, NC or HELP and press {{key:Enter}}; {{key:Enter}} on nothing repeats the last command, {{key:Esc}} clears it. Start typing anywhere and the letters go to the command line. The middle button pans; in 3D, {{key:Shift}} and the middle button orbit, and a left or right drag does nothing. |
 | {{ui:Steel ribbon}} | Tabs the way steel detailing programs arrange them: {{ui:Modeling}} (members, concrete, stairs), {{ui:Detailing}} (connections), {{ui:Edit}}, {{ui:Drawings}} (drawings and reports), {{ui:Fabrication}} (NC files, IFC) and {{ui:View}}, with a {{ui:File}} menu and quick buttons on the right. The single-letter keys stay. The middle button pans; in 3D the left button orbits. |
 
 Every style keeps {{key:Mod+Z}}, {{key:Mod+Y}}, {{key:Mod+S}}, {{key:Mod+O}}, {{key:Mod+C}}, {{key:Mod+X}}, {{key:Mod+V}}, {{key:Mod+Shift+V}}, {{key:Mod+D}} and {{key:Mod+A}}. The ribbons also hold the view bar's {{ui:3D}}, {{ui:Plan}}, {{ui:Elevation}} and {{ui:Fit}}.
 
 :::tip
 A key that belongs to DetailCraft's own layout but that your style gave another command does nothing, and the status line says where its command went ("In My Steel ribbon, Column is Ctrl+Alt+C"). {{key:Delete}}, {{key:Esc}}, {{key:Enter}}, {{key:Tab}}, {{key:Space}} and the arrows always keep their meaning, and while a member is half placed or a copy follows the pointer, letters belong to DetailCraft.
+:::
+
+## What changing the style changes
+
+A style changes more than where the buttons are. It can also change your keyboard shortcuts and what the mouse buttons do. Under the style cards, {{ui:Settings}} lists what the style you picked does: what is on screen, what a drag does in 3D, which buttons pan, the wheel and the keyboard. The screen layout under {{ui:Settings}} › {{ui:Global}} › {{ui:Layout}} is a separate choice: a layout with "Ribbon" in its name is not the same thing as a ribbon menu style.
+
+:::tip
+**A left drag no longer turns the 3D model?** {{ui:Drafting classic}} does this on purpose, as the programs it follows do. In that style, hold {{key:Shift}} and drag with the middle button to orbit, or use the view cube. To get left-drag orbit back, pick the app's own style (the first card), or click {{ui:Customize…}}, open {{ui:Mouse}} and set the left button under {{ui:Drag in the 3D views}} to orbit.
 :::
 
 ## Make it your own

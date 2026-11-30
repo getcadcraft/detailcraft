@@ -2,7 +2,7 @@
 title: 0.7 versiyasidagi yangiliklar (oldingi)
 summary: Poʻlat I-profillarni ASCE 7 yoki EN 1990 yuklama kombinatsiyalari bilan loyihalash tekshiruvlari, elementlarni AISC 360 yoki EN 1993-1-1 boʻyicha tekshirish, poʻlat modelni USD sifatida eksport qilish, USD uchun yordamchi vosita, katta va kichik tugmali Poʻlat lenta, yigʻiladigan panellar va siljiydigan muloqot oynalari.
 keywords: yangiliklar 0.7, oldingi reliz, reliz eslatmalari, oʻzgarishlar jurnali, oʻzgarishlar, 0.7, versiya, yangi imkoniyatlar, loyihalash tekshiruvlari, poʻlat loyihalash, foydalanish darajasi, yuklama kombinatsiyalari, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Yevrokod, Milliy ilova, tom vaqtinchalik yuki, egilish chegarasi, usd, usda, usdc, usdz, openusd, yordamchi, mcp, poʻlat lenta, lenta, boʻlinuvchi tugma, birliklar, ixcham, panellar, muloqot oynalari, portugal tili
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Bu DetailCraft 0.7 versiyasida 0.6 versiyasiga nisbatan nimalar oʻzgarganini koʻrsatadi. 0.6 dagi karkas tahlili endi ikkinchi bosqichga ega: poʻlat elementlarni loyihalash normasi boʻyicha tekshirish.

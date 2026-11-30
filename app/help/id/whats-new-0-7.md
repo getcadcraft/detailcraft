@@ -2,7 +2,7 @@
 title: Yang baru di 0.7 (sebelumnya)
 summary: Pemeriksaan desain profil I baja dengan kombinasi beban dari ASCE 7 atau EN 1990 dan pemeriksaan batang terhadap AISC 360 atau EN 1993-1-1, ekspor USD dari model baja, alat asisten untuk USD, pita Steel dengan tombol besar dan kecil, panel yang dapat dirapikan, dan dialog yang dapat dipindahkan.
 keywords: yang baru 0.7, rilis sebelumnya, catatan rilis, changelog, perubahan, 0.7, versi, fitur baru, pemeriksaan desain, desain baja, utilisasi, utilization, kombinasi beban, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, National Annex, beban hidup atap, batas lendutan, usd, usda, usdc, usdz, openusd, asisten, mcp, pita steel, pita, tombol terpisah, satuan, kompak, panel, dialog, portugis
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Ini yang berubah di DetailCraft 0.7, dibandingkan dengan 0.6. Analisis rangka pada 0.6 kini memiliki langkah kedua: pemeriksaan batang baja terhadap standar desain.

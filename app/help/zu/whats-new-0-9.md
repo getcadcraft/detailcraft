@@ -2,7 +2,7 @@
 title: Okusha ku-0.9 (kwangaphambili)
 summary: Izinhlobo zensimbi yase-UK kanye ne-angle ezingalingani, imidwebo yokukhiqiza yazo zonke izingxenye ku-PDF eyodwa, Iziphrofayili zami zamaphrofayili okwenziwe ngezifiso, P-Delta namafrikhwensi wemvelo, imithwalo yomoya ye-ASCE 7, indawo yokunyakaza komhlaba nezinhlanganiso, kanye namakhesa aphilayo nokulandela.
 keywords: okusha ku-0.9, inguqulo yangaphambili, okusha, amanothi okutholwa, 0.9, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, unequal angle, shop drawing, imidwebo yokukhiqiza, ishidi, part mark, pdf, iziphrofayili zami, custom profile, p-delta, second order, natural frequency, finite elements, modal mass, wind load, asce 7, seismic, site class, usgs, load combinations, lrfd, asd, live, cursors, follow, abantu, tooltips, okusha, 0.8, 0.8.1, inguqulo, izici ezintsha, erection, crane, load chart, movie, autopilot, connections, rebar, congestion, foundation, footing, mat, settlement, framing, timber, light-gauge, cut list, constructability, weld access, supplier, stock, lead time, what breaks first, concrete, seismic, slab, izilimi, umsizi
-from: ab0c7f05
+from: f2fec697
 ---
 
 Lokhu yikho okushintshile ku-DetailCraft 0.9, uma kuqhathaniswa ne-0.8.1. I-0.9 iletha izinhlobo zensimbi yase-UK, imidwebo yokukhiqiza yazo zonke izingxenye ngesikhathi esisodwa, ithebhu ye-{{ui:Analysis}} enkulu yefreyimu, kanye nokubona amakhesa abanye nabanye uma nisebenza ndawonye.

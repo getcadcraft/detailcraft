@@ -2,7 +2,7 @@
 title: Çfarë është e re në 0.9 (më herët)
 summary: Madhësitë e çelikut britanik të Blue Book dhe këndoret e pabarabarta, vizatimet e punëtorisë për çdo pjesë në një grup PDF, Profilet e mi për seksione të personalizuara, P-Delta dhe frekuencat natyrore, ngarkesat e erës sipas ASCE 7, vendi sizmik dhe kombinimet, dhe kursorët e drejtpërdrejtë me Ndiq.
 keywords: çfarë është e re 0.9, version i mëparshëm, çfarë është e re, shënime të versionit, regjistër ndryshimesh, 0.9, çelik britanik, blue book, ub, uc, pfc, shs, rhs, chs, këndore të pabarabarta, vizatim punëtorie, vizatime punëtorie, grup fletësh, shenjë pjese, pdf, profilet e mi, profil i personalizuar, p-delta, rend i dytë, frekuencë natyrore, elemente të fundëm, ngarkesë ere, asce 7, sizmik, klasë vendi, usgs, kombinime ngarkesash, lrfd, asd, drejtpërdrejt, kursorë, ndiq, njerëz, këshilla, çfarë është e re, shënime të versionit, ndryshime, 0.8, 0.8.1, version, veçori të reja, ngritje, vinç, tabelë ngarkesash, film, autopilot, lidhje, armaturë, ngjeshje, themel, bazament, bazë, zhvendosje, skelet, dru, çelik i hollë, listë prerjesh, ndërtueshmëri, qasje saldimi, furnizues, stoku, koha e dorëzimit, çfarë prish së pari, drejtpërdrejt, beton, sizmik, pllakë, gjuhët, asistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Kjo është ajo që ndryshoi në DetailCraft 0.9, krahasuar me 0.8.1. 0.9 sjell madhësitë e çelikut britanik, një vizatim punëtorie për çdo pjesë në një herë, një skedë {{ui:Analiza}} më të madhe për korniza, dhe një pamje të kursorëve të njëri-tjetrit kur punoni bashkë.

@@ -2,7 +2,7 @@
 title: Novidades da 0.9 (anteriores)
 summary: Perfís de aceiro británicos do Blue Book e cantoneiras desiguais, debuxos de taller de cada peza nun único conxunto PDF, Os meus perfís para seccións personalizadas, P-Delta e frecuencias naturais, cargas de vento ASCE 7, emprazamento sísmico e combinacións, e cursores en directo con Seguir.
 keywords: novidades 0.9, versión anterior, novidades, notas de versión, rexistro de cambios, 0.9, aceiro británico, blue book, ub, uc, pfc, shs, rhs, chs, cantoneira desigual, debuxo de taller, debuxos de taller, conxunto de follas, marca de peza, pdf, os meus perfís, perfil personalizado, p-delta, segunda orde, frecuencia natural, elementos finitos, masa modal, carga de vento, asce 7, sísmico, clase de emprazamento, usgs, combinacións de cargas, lrfd, asd, en directo, cursores, seguir, persoas, información emerxente, novidades, cambios, 0.8, 0.8.1, versión, novas funcións, montaxe, grúa, gráfico de cargas, vídeo, piloto automático, unións, armadura, conxestión, cimentación, zapata, lousa, asentamento, entramado, madeira, lista de cortes, constructibilidade, acceso á soldadura, provedor, existencias, prazo de entrega, que falla primeiro, formigón, sísmico, laxe, idiomas, asistente
-from: ab0c7f05
+from: f2fec697
 ---
 
 Isto é o que cambiou na DetailCraft 0.9, en comparación coa 0.8.1. A 0.9 trae os perfís de aceiro británicos, un debuxo de taller para cada peza dunha vez, unha pestana {{ui:Analysis}} máis grande para pórticos, e unha vista dos cursores uns dos outros cando traballan xuntos.

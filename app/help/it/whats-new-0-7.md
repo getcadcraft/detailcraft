@@ -2,7 +2,7 @@
 title: Novità nella versione 0.7 (precedente)
 summary: Verifiche di profili a I in acciaio con combinazioni di carico da ASCE 7 o EN 1990 e verifica delle aste secondo AISC 360 o EN 1993-1-1, esportazione USD del modello in acciaio, uno strumento assistente per USD, una barra multifunzione Acciaio con pulsanti grandi e piccoli, pannelli che si richiudono in ordine e finestre di dialogo che si spostano.
 keywords: novità 0.7, versione precedente, note di rilascio, registro modifiche, modifiche, 0.7, versione, nuove funzionalità, verifiche di progetto, progettazione in acciaio, sfruttamento, utilizzo, combinazioni di carico, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocodice, Appendice Nazionale, carico variabile di copertura, limite di freccia, usd, usda, usdc, usdz, openusd, assistente, mcp, barra multifunzione acciaio, barra multifunzione, pulsante diviso, unità, compatta, pannelli, finestre di dialogo, portoghese
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Ecco cosa è cambiato in DetailCraft 0.7, rispetto alla 0.6. L'analisi del telaio della 0.6 ora ha un secondo passo: la verifica delle aste in acciaio secondo una norma di progetto.

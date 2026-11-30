@@ -2,7 +2,7 @@
 title: Nyheter i 0.7 (tidigare)
 summary: Dimensioneringskontroller av stål-I-profiler med lastkombinationer från ASCE 7 eller EN 1990 och stångkontroller enligt AISC 360 eller EN 1993-1-1, USD-export av stålmodellen, ett assistentverktyg för USD, en Stål-menyflik med stora och små knappar, paneler som kan döljas undan och dialogrutor som går att flytta.
 keywords: nyheter 0.7, tidigare version, versionsinformation, ändringslogg, ändringar, 0.7, version, nya funktioner, dimensioneringskontroller, stålkonstruktion, utnyttjandegrad, lastkombinationer, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokod, nationell bilaga, takrörlast, nedböjningsgräns, usd, usda, usdc, usdz, openusd, assistent, mcp, stål-menyflik, menyflik, delad knapp, enheter, kompakt, paneler, dialogrutor, portugisiska
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Detta är vad som ändrades i DetailCraft 0.7, jämfört med 0.6. Ramanalysen i 0.6 har nu ett andra steg: kontroll av stålstängerna mot en dimensioneringsnorm.

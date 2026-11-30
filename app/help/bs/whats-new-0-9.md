@@ -2,7 +2,7 @@
 title: Šta je novo u 0.9 (ranije)
 summary: Britanske čelične dimenzije iz Blue Booka i nejednaki uglovi, radionički crteži za svaki dio u jednom skupu PDF-ova, Moji profili za prilagođene presjeke, P-Delta i prirodne frekvencije, opterećenja vjetrom po ASCE 7, seizmička lokacija i kombinacije, te kursori uživo i Prati.
 keywords: šta je novo 0.9, ranije izdanje, šta je novo, napomene o izdanju, dnevnik promjena, 0.9, britanski čelik, blue book, UB, UC, PFC, SHS, RHS, CHS, nejednaki ugao, radionički crtež, radionički crteži, skup listova, oznaka dijela, PDF, moji profili, prilagođeni profil, P-Delta, drugi red, prirodna frekvencija, konačni elementi, modalna masa, opterećenje vjetrom, ASCE 7, seizmika, klasa lokacije, USGS, kombinacije opterećenja, LRFD, ASD, uživo, kursori, prati, učesnici, opisi alata, promjene, 0.8, 0.8.1, verzija, nove funkcije, montaža, dizalica, dijagram nosivosti, video, autopilot, spojevi, armatura, zagušenje, temelji, pristup zavaru, dobavljač, zaliha, rok isporuke, šta prvo puca, beton, seizmika, ploča, jezici, asistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Ovo je šta se promijenilo u DetailCraft 0.9, u odnosu na 0.8.1. Verzija 0.9 donosi britanske čelične dimenzije, radionički crtež za svaki dio odjednom, veću karticu {{ui:Analiza}} za okvire i pregled kursora drugih kada radite zajedno.

@@ -2,7 +2,7 @@
 title: Wat is nuut in 0.9 (vroeër)
 summary: VK Blue Book-staalgroottes en ongelyke hoeke, werkstekeninge vir elke deel in een PDF-stel, My profiele vir pasgemaakte profiele, P-Delta en natuurlike frekwensies, ASCE 7-windlaste, seismiese terrein en kombinasies, en lewendige wysers met Volg.
 keywords: wat is nuut 0.9, vroeëre weergawe, wat is nuut, vrystellingsnotas, veranderinglys, 0.9, VK-staal, blue book, ub, uc, pfc, shs, rhs, chs, ongelyke hoek, werkstekening, werkstekeninge, blaaistel, onderdeelmerk, pdf, my profiele, pasgemaakte profiel, p-delta, tweede orde, natuurlike frekwensie, eindige elemente, modale massa, windlas, asce 7, seismies, terreinklas, usgs, lastkombinasies, lrfd, asd, lewend, wysers, volg, mense, tooltips, wat is nuut, veranderinge, 0.8, 0.8.1, weergawe, nuwe funksies, oprigting, kraan, lasttabel, fliek, outopiloot, verbindings, wapening, verdigting, fondasie, fondament, mat, versakking, raamwerk, hout, ligte meter, snymyslys, bouwbaarheid, sweistoegang, verskaffer, voorraad, leertyd, wat breek eerste, lewend, beton, seismies, plaat, tale, assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Dit is wat in DetailCraft 0.9 verander het, vergeleke met 0.8.1. 0.9 bring die VK-staalgroottes, 'n werkstekening vir elke deel in een keer, 'n groter {{ui:Ontleding}}-oortjie vir raamwerke, en 'n manier om mekaar se wysers te sien wanneer julle saam werk.

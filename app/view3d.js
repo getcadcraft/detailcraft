@@ -122,10 +122,14 @@ export class View3D {
 
   /** Screen point (CSS px in the canvas) of a model point in mm — for winsel.js. */
   project(p) { return this.toScreen(p); }
+  /** DC.132: how far each side of the grid line the elevation view keeps (mm): the app passes the elevation's depth in the mode's options (elevdepth.js); 1000 when it does not. */
+  elevDepth() { return Number.isFinite(this.modeOpts.depth) && this.modeOpts.depth > 0 ? this.modeOpts.depth : 1000; }
+  /** DC.132: the depth changed while the elevation is shown: cut again, no refit. */
+  setDepth(d) { if (this.mode !== 'elevation') return; this.modeOpts = { ...this.modeOpts, depth: d }; this.applyClipping(); }
   /** The view's cut as winsel.js planes (mm): kept where n·p + d ≥ 0. */
   cutPlanes() {
     if (this.mode === 'plan' && this.modeOpts.level) return [{ n: [0, 0, -1], d: this.modeOpts.level.z + 1500 }];
-    if (this.mode === 'elevation' && this.modeOpts.grid) { const y = this.modeOpts.grid.at; return [{ n: [0, -1, 0], d: y + 1000 }, { n: [0, 1, 0], d: -(y - 1000) }]; }
+    if (this.mode === 'elevation' && this.modeOpts.grid) { const y = this.modeOpts.grid.at, dp = this.elevDepth(); return [{ n: [0, -1, 0], d: y + dp }, { n: [0, 1, 0], d: -(y - dp) }]; }   // DC.132: the elevation's depth
     return [];
   }
 
@@ -738,7 +742,7 @@ export class View3D {
     }
   }
 
-  /** Plan: look down on a level (things more than 1.5 m above it are cut away). Elevation: look north at a lettered grid line (±1 m kept). */
+  /** Plan: look down on a level (things more than 1.5 m above it are cut away). Elevation: look north at a lettered grid line (its depth each side kept: 1 m unless the model says otherwise). */
   setMode(mode, opts = {}) {
     this.mode = mode; this.modeOpts = opts;
     this.camera = mode === '3d' ? this.persp : this.ortho;
@@ -752,8 +756,8 @@ export class View3D {
     const planes = [];
     if (this.mode === 'plan' && this.modeOpts.level) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, -1), (this.modeOpts.level.z + 1500) * MM));
     if (this.mode === 'elevation' && this.modeOpts.grid) {
-      const y = this.modeOpts.grid.at;
-      planes.push(new THREE.Plane(new THREE.Vector3(0, -1, 0), (y + 1000) * MM), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(y - 1000) * MM));
+      const y = this.modeOpts.grid.at, dp = this.elevDepth();   // DC.132
+      planes.push(new THREE.Plane(new THREE.Vector3(0, -1, 0), (y + dp) * MM), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(y - dp) * MM));
     }
     this.clipPlanes = planes;
     for (const [k, m] of Object.entries(this.mats || {})) if (!['hover', 'rubber', 'node'].includes(k)) { m.clippingPlanes = planes; m.needsUpdate = true; }

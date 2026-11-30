@@ -2,7 +2,7 @@
 title: Jaunumi 0.7 versijā (iepriekš)
 summary: Tērauda I profilu projektēšanas pārbaudes ar slodžu kombinācijām pēc ASCE 7 vai EN 1990 un elementu pārbaudes pēc AISC 360 vai EN 1993-1-1, tērauda modeļa eksports USD formātā, palīgrīks USD darbam, tērauda lente ar lielām un mazām pogām, paneļi, kas tiek sakārtoti, un dialogi, ko var pārvietot.
 keywords: jaunumi 0.7, iepriekšējais laidiens, laidiena piezīmes, izmaiņu žurnāls, izmaiņas, 0.7, versija, jaunas funkcijas, projektēšanas pārbaudes, tērauda projektēšana, noslodze, slodžu kombinācijas, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokods, Nacionālais pielikums, jumta lietderīgā slodze, pārvietojuma robeža, usd, usda, usdc, usdz, openusd, palīgs, mcp, tērauda lente, lente, sadalītā poga, vienības, kompakts, paneļi, dialogi, portugāļu
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Šeit ir izmaiņas DetailCraft 0.7 versijā salīdzinājumā ar 0.6. Rāmja aprēķinam, kas bija 0.6 versijā, tagad ir otrs solis: tērauda elementu pārbaude pēc projektēšanas normas.

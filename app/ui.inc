@@ -40,6 +40,7 @@ $__tools = [
         ['import', 'box-arrow-in-down', Lang::t('page.tool.import'), Lang::t('page.tool.import.title')],
         ['save', 'download', Lang::t('page.tool.save'), Lang::t('page.tool.save.title', ['key' => 'Ctrl+S'])],
         ['save-older', 'clock-history', Lang::t('page.tool.save-older'), Lang::t('page.tool.save-older.title')],   // 0.11 DC.27: a copy for 0.10 and older (Save writes the large ids)
+        ['close', 'x-square', Lang::t('page.tool.close'), Lang::t('page.tool.close.title')],   // 0.12 FX.666 (m-1711)
         ['sample', 'buildings', Lang::t('page.tool.sample'), Lang::t('page.tool.sample.title')],
     ]],
     'place' => [Lang::t('page.group.place'), [
@@ -76,6 +77,7 @@ $__tools = [
   <h1 class="visually-hidden"><?= Lang::e('page.h1', ['app' => $app['name']]) ?></h1>
 
   <div class="dc-tools" role="toolbar" aria-label="<?= Lang::e('page.tools.label') ?>">
+    <?php $__tools = array_merge(array_flip(['file', 'edit']), $__tools); // ORS4 menu (owner 2026-11-27): File first, then Edit and View; each group keeps its key ?>
     <?php foreach ($__tools as $__group => [$__groupLabel, $__items]): ?>
       <div class="dc-tool-group" role="group" aria-label="<?= e($__groupLabel) ?>">
         <span class="dc-tool-label" aria-hidden="true"><?= e($__groupLabel) ?></span>
@@ -96,6 +98,7 @@ $__tools = [
                 <button type="button" role="menuitem" data-act="duplicate"><?= Lang::e('page.edit.duplicate') ?> <kbd>Ctrl+D</kbd></button>
                 <button type="button" role="menuitem" data-act="move"><?= Lang::e('page.edit.move') ?> <kbd>M</kbd></button>
                 <button type="button" role="menuitem" data-act="delete"><?= Lang::e('page.edit.delete') ?> <kbd>Delete</kbd></button>
+                <button type="button" role="menuitem" data-act="my-objects" title="<?= Lang::e('myobj.tool.title') ?>"><?= Lang::e('myobj.title') ?></button>   <!-- 0.12 PO.3: the person's own private Library objects -->
                 <hr>
                 <button type="button" role="menuitem" data-act="select-all"><?= Lang::e('page.edit.select-all') ?> <kbd>Ctrl+A</kbd></button>
                 <button type="button" role="menuitem" data-act="select-none"><?= Lang::e('page.edit.select-none') ?> <kbd>Esc</kbd></button>
@@ -115,7 +118,7 @@ $__tools = [
         </div>
       </div>
     <?php endforeach; ?>
-    <input type="file" class="visually-hidden" accept=".json,.ifc,.ccbundle,.zip,application/json" tabindex="-1" aria-hidden="true" data-file>
+    <input type="file" class="visually-hidden" accept=".detailcraft,.json,.ifc,.ccbundle,.zip,application/json" tabindex="-1" aria-hidden="true" data-file>
   </div>
 
   <aside class="dc-panel dc-left" aria-label="<?= Lang::e('page.left.model') ?>">
@@ -137,6 +140,12 @@ $__tools = [
         <div class="span dc-row"><button type="submit" class="btn-line btn-sm-dc"><?= Lang::e('page.left.grids.apply') ?></button></div>
       </form>
       <p class="dc-note"><?= Lang::e('page.left.grids.note.a') ?> <kbd>1 2 3</kbd> <?= Lang::e('page.left.grids.note.and') ?> <kbd>6000 6000</kbd>. <?= Lang::e('page.left.grids.note.b') ?></p>
+      <form class="dc-props" data-edepth-form><!-- DC.132: how deep an elevation looks -->
+        <label for="dc-edepth"><?= Lang::e('page.left.edepth.default') ?></label><input type="text" inputmode="decimal" id="dc-edepth" class="dc-input" data-edepth autocomplete="off">
+        <ul class="dc-edepth-list span" data-edepth-list></ul>
+        <div class="span dc-row"><button type="submit" class="btn-line btn-sm-dc"><?= Lang::e('page.left.edepth.apply') ?></button></div>
+      </form>
+      <p class="dc-note"><?= Lang::e('page.left.edepth.note') ?></p>
     </details>
     <details class="dc-sec dc-fold" data-af-id="levels" open>
       <summary class="dc-h"><?= Lang::e('page.left.levels.title') ?></summary>
@@ -192,6 +201,11 @@ $__tools = [
       <select id="dc-vlevel" class="dc-select dc-vsel" data-vlevel hidden></select>
       <label class="visually-hidden" for="dc-vgrid"><?= Lang::e('page.view.grid') ?></label>
       <select id="dc-vgrid" class="dc-select dc-vsel" data-vgrid hidden></select>
+      <span class="dc-vdepth" data-vdepth-box hidden title="<?= Lang::e('page.view.depth.title') ?>"><!-- DC.132 -->
+        <label for="dc-vdepth"><?= Lang::e('page.view.depth') ?></label>
+        <input type="text" inputmode="decimal" id="dc-vdepth" class="dc-input" data-vdepth autocomplete="off" aria-label="<?= Lang::e('page.view.depth.title') ?>">
+        <span class="dc-muted"><?= Lang::e('page.view.depth.unit') ?></span>
+      </span>
       <button type="button" class="dc-vbtn" data-act="fit" title="<?= Lang::e('page.view.fit.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.fit') ?></span></button>
     </div>
     <canvas class="dc-canvas" data-canvas aria-label="<?= Lang::e('page.stage.canvas') ?>"></canvas>

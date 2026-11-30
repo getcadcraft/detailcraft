@@ -2,7 +2,7 @@
 title: Újdonságok a 0.7 verzióban (korábbi)
 summary: Acélszelvények tervezési ellenőrzése ASCE 7 vagy EN 1990 szerinti teherkombinációkkal, rúdelemek ellenőrzése AISC 360 vagy EN 1993-1-1 szerint, az acélmodell USD-exportja, USD-hez készült asszisztenseszköz, acélszalag nagy és kis gombokkal, elrendezhető panelek és mozgatható párbeszédpanelek.
 keywords: újdonságok 0.7, korábbi kiadás, kiadási megjegyzések, változásnapló, változások, 0.7, verzió, új funkciók, tervezési ellenőrzések, acéltervezés, kihasználtság, teherkombinációk, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, nemzeti melléklet, tető hasznos terhe, alakváltozási határ, usd, usda, usdc, usdz, openusd, asszisztens, mcp, acélszalag, szalag, osztott gomb, mértékegységek, kompakt, panelek, párbeszédpanelek, portugál
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Az alábbiakban a DetailCraft 0.6-hoz képest a 0.7 verzióban történt változások szerepelnek. A 0.6 keretanalízisének most második lépése van: az acélrudak ellenőrzése tervezési előírás szerint.

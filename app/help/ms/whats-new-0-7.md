@@ -2,7 +2,7 @@
 title: Perkara baharu dalam 0.7 (terdahulu)
 summary: Semakan reka bentuk bagi I-shape keluli dengan gabungan beban daripada ASCE 7 atau EN 1990 dan semakan anggota kepada AISC 360 atau EN 1993-1-1, eksport USD model keluli, alat pembantu untuk USD, reben Keluli dengan butang besar dan kecil, panel yang boleh dikemas dan kotak dialog yang boleh dialihkan.
 keywords: perkara baharu 0.7, keluaran terdahulu, nota keluaran, senarai perubahan, perubahan, 0.7, versi, ciri baharu, semakan reka bentuk, reka bentuk keluli, utilisation, utilization, gabungan beban, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Annex Negara, beban hidup bumbung, had pesongan, usd, usda, usdc, usdz, openusd, pembantu, mcp, reben keluli, reben, butang berpecah, unit, padat, panel, kotak dialog, Portugis
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Ini ialah perkara yang berubah dalam DetailCraft 0.7, berbanding 0.6. Analisis rangka 0.6 kini mempunyai langkah kedua: menyemak anggota keluli mengikut kod reka bentuk.

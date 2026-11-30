@@ -10,7 +10,7 @@
  *       path   the window as screen points: a rectangle's four corners (or a lasso's path)
  *       mode   'window' (wholly inside), 'crossing' (inside or touching), 'fence'
  *       planes [{ n: [x, y, z], d }]    the view's cut: n·p + d ≥ 0 is kept (plan: above a level is cut away;
- *              elevation: ±1 m of the grid line). Edges are clipped to it first, so a part cut away is not picked
+ *              elevation: the depth of the elevation each side of the grid line, 1 m unless set, DC.132). Edges are clipped to it first, so a part cut away is not picked
  *              and a column cut by a plan is judged by the piece that shows.
  * Uses lasso-core.js (the shared copy) for the inside / touching tests.
  */

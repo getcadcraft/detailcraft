@@ -2,7 +2,7 @@
 title: 0.7'deki yenilikler (önceki sürüm)
 summary: Çelik I profillerin ASCE 7 veya EN 1990 yük kombinasyonlarıyla tasarım denetimleri ve elemanların AISC 360 veya EN 1993-1-1'e göre denetimleri, çelik modelin USD dışa aktarımı, USD için bir asistan aracı, büyük ve küçük düğmeli bir Çelik şerit, kendini toplayan paneller ve taşınan iletişim kutuları.
 keywords: yenilikler 0.7, önceki sürüm, sürüm notları, değişiklik günlüğü, değişiklikler, 0.7, sürüm, yeni özellikler, tasarım denetimleri, çelik tasarımı, kullanım oranı, yük kombinasyonları, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Ulusal Ek, çatı canlı yükü, sehim sınırı, usd, usda, usdc, usdz, openusd, asistan, mcp, çelik şerit, şerit, bölünmüş düğme, birimler, sıkı, paneller, iletişim kutuları, portekizce
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Bu, DetailCraft 0.7'de 0.6'ya kıyasla neyin değiştiğidir. 0.6'nın çerçeve analizi artık ikinci bir adım içeriyor: çelik elemanların bir tasarım yönetmeliğine göre denetlenmesi.

@@ -2,7 +2,7 @@
 title: Nouveautés de la version 0.7 (antérieure)
 summary: Vérifications de calcul des profilés en I en acier avec les combinaisons de charges de l'ASCE 7 ou de l'EN 1990, et vérification des barres selon l'AISC 360 ou l'EN 1993-1-1, export USD du modèle acier, outil assistant pour l'USD, un ruban Acier avec grands et petits boutons, des panneaux qui se rangent et des boîtes de dialogue déplaçables.
 keywords: nouveautés 0.7, version antérieure, notes de version, journal des modifications, modifications, 0.7, version, nouveautés, vérifications de calcul, calcul de l'acier, taux d'utilisation, combinaisons de charges, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, annexe nationale, charge d'exploitation en toiture, limite de flèche, usd, usda, usdc, usdz, openusd, assistant, mcp, ruban acier, ruban, bouton fractionné, unités, compact, panneaux, boîtes de dialogue, portugais
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Voici ce qui a changé dans DetailCraft 0.7, par rapport à la version 0.6. L'analyse de portique de la version 0.6 comporte désormais une deuxième étape : la vérification des barres en acier selon un code de calcul.

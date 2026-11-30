@@ -2,7 +2,7 @@
 title: Novetats de la 0.9 (anteriors)
 summary: Mides d'acer del Regne Unit (Blue Book) i cantoneres desiguals, plànols de taller per a cada peça en un sol conjunt de PDF, Els meus perfils per a seccions a mida, P-Delta i freqüències pròpies, càrregues de vent ASCE 7, emplaçament sísmic i combinacions, i cursors en directe amb Segueix.
 keywords: novetats de la 0.9, versió anterior, novetats, què hi ha de nou, notes de la versió, registre de canvis, 0.9, acer del Regne Unit, Blue Book, UB, UC, PFC, SHS, RHS, CHS, cantonera desigual, plànol de taller, plànols de taller, conjunt de fulls, marca de peça, PDF, els meus perfils, perfil a mida, P-Delta, segon ordre, freqüència pròpia, elements finits, massa modal, càrrega de vent, ASCE 7, sísmic, classe d'emplaçament, USGS, combinacions de càrregues, LRFD, ASD, en directe, cursors, seguir, persones, indicacions emergents, novetats, què hi ha de nou, notes de la versió, registre de canvis, canvis, 0.8, 0.8.1, versió, funcions noves, muntatge, grua, taula de càrregues, vídeo, pilot automàtic, connexions, armadura, congestió, fonamentació, sabata, llosa, assentament, entramat, fusta, perfils lleugers, llista de talls, constructibilitat, accés per soldar, proveïdor, estoc, temps de subministrament, què falla primer, en directe, formigó, sísmic, forjat, idiomes, assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Aquests són els canvis de DetailCraft 0.9 respecte de la 0.8.1. La 0.9 porta les mides d'acer del Regne Unit, un plànol de taller per a cada peça de cop, una pestanya {{ui:Anàlisi}} més gran per als pòrtics, i la vista dels cursors dels altres quan treballeu junts.

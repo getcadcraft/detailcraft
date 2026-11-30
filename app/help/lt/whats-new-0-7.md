@@ -2,7 +2,7 @@
 title: Kas nauja 0.7 versijoje (ankstesnė)
 summary: Plieninių dvitavrių profilių projektavimo patikrinimai pagal apkrovų derinius iš ASCE 7 ar EN 1990 ir elementų patikrinimai pagal AISC 360 ar EN 1993-1-1, plieninio modelio eksportas į USD, pagalbinė priemonė USD, plieno juosta su didelius ir mažus mygtukus, skydeliai, kurie susitvarko, ir judantys dialogai.
 keywords: kas nauja 0.7, ankstesnė versija, versijos pastabos, pakeitimų žurnalas, pakeitimai, 0.7, versija, naujos funkcijos, projektavimo patikrinimai, plieno projektavimas, panaudojimas, naudojimo koeficientas, apkrovų deriniai, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurokodas, Nacionalinis priedas, stoginė kintama apkrova, deformacijos riba, usd, usda, usdc, usdz, openusd, asistentas, mcp, plieno juosta, juosta, skaidomasis mygtukas, vienetai, kompaktiškas, skydeliai, dialogai, portugalų
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Tai, kas pakeista DetailCraft 0.7 versijoje, palyginti su 0.6. 0.6 versijos rėmo analizė dabar turi antrą žingsnį: plieninių elementų patikrinimą pagal projektavimo normą.

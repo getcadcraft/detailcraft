@@ -2,7 +2,7 @@
 title: Wat is er nieuw in 0.9 (eerder)
 summary: UK-staalmaten uit de Blue Book en ongelijkbenige hoekprofielen, werkplaatstekeningen voor elk onderdeel in één PDF-set, Mijn profielen voor eigen doorsneden, P-Delta en eigenfrequenties, windbelastingen volgens ASCE 7, seismische locatie en combinaties, en live cursors met Volgen.
 keywords: wat is er nieuw 0.9, eerdere uitgave, wat is er nieuw, uitgavenotities, wijzigingslog, 0.9, UK-staal, Blue Book, ub, uc, pfc, shs, rhs, chs, ongelijkbenig hoekprofiel, werkplaatstekening, werkplaatstekeningen, bladenset, onderdeelmerk, pdf, mijn profielen, eigen profiel, P-Delta, tweede orde, eigenfrequentie, eindige elementen, modale massa, windbelasting, ASCE 7, seismisch, grondklasse, USGS, belastingcombinaties, LRFD, ASD, live, cursors, volgen, personen, tooltips, wat is er nieuw, uitgavenotities, wijzigingen, 0.8, 0.8.1, versie, nieuwe functies, montage, kraan, belastingtabel, film, autopilot, verbindingen, wapening, congestie, fundering, funderingsvoet, zetting, funderingsmat, skeletbouw, hout, dunwandig, snijlijst, bouwbaarheid, lasbereikbaarheid, leverancier, voorraad, levertijd, wat begeeft het eerst, live, beton, seismisch, vloerplaat, talen, assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 Dit is wat er in DetailCraft 0.9 is veranderd, vergeleken met 0.8.1. 0.9 brengt de UK-staalmaten, een werkplaatstekening voor elk onderdeel in één keer, een groter tabblad {{ui:Analyse}} voor frames, en een weergave van elkaars cursors wanneer u samenwerkt.

@@ -2,7 +2,7 @@
 title: Was ist neu in 0.7 (früher)
 summary: Nachweise von Stahl-I-Profilen mit Lastkombinationen nach ASCE 7 oder EN 1990 und Stabnachweise nach AISC 360 oder EN 1993-1-1, USD-Export des Stahlmodells, ein Assistenten-Werkzeug für USD, ein Menüband Stahl mit großen und kleinen Schaltflächen, Bereiche, die sich ordentlich ausblenden lassen, und Dialogfelder, die sich verschieben lassen.
 keywords: Was ist neu 0.7, frühere Version, Versionshinweise, Änderungsprotokoll, Änderungen, 0.7, Version, neue Funktionen, Nachweise, Stahlbemessung, Ausnutzung, Lastkombinationen, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Nationaler Anhang, Dachverkehrslast, Durchbiegungsgrenze, usd, usda, usdc, usdz, openusd, Assistent, mcp, Menüband Stahl, Menüband, geteilte Schaltfläche, Einheiten, kompakt, Bereiche, Dialogfelder, Portugiesisch
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Dies sind die Änderungen in DetailCraft 0.7 gegenüber 0.6. Die Rahmenberechnung aus 0.6 hat jetzt einen zweiten Schritt: die Nachweise der Stahlstäbe nach einer Bemessungsnorm.

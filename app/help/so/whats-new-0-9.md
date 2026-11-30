@@ -2,7 +2,7 @@
 title: Waxa cusub ee 0.9 (hore)
 summary: Cabbirrada birta UK ee Blue Book iyo angles aan isle'egin, naqshadaha shaqada ee qayb kasta hal PDF ah, My profiles ee qaabab gaar ah, P-Delta iyo dhaqdhaqaaqyada dabiiciga ah, culeysyada dabaysha ee ASCE 7, goobta dhulgariirka iyo isku-darka, iyo kursoriyada tooska ah oo leh Follow.
 keywords: waxa cusub 0.9, nuqul hore, waxa cusub, whats new, sii-deynta, changelog, 0.9, birta UK, blue book, ub, uc, pfc, shs, rhs, chs, angle aan isle'egin, naqshadda shaqada, xaashiyo, calaamadda qaybta, pdf, my profiles, qaab gaar ah, p-delta, dalab labaad, dhaqdhaqaaqa dabiiciga ah, finite elements, modal mass, culeyska dabaysha, asce 7, dhulgariir, goobta dhulgariirka, usgs, isku-darka culeysyada, lrfd, asd, tooska, kursoriyada, follow, dadka, tooltips, 0.8, 0.8.1, nooca, astaamaha cusub, rakibidda, crane, chart-ka culeyska, filim, autopilot, isku-xidhka, rebar, xirmada, aasaaska, footing, mat, settlement, qaab-dhismeed, timber, light-gauge, cut list, constructability, weld access, bixiye, stock, waqtiga sugitaanka, what breaks first, kaadhka, dhulgariir, slab, luqadaha, caawiye
-from: ab0c7f05
+from: f2fec697
 ---
 
 Tani waa waxa isbedelay DetailCraft 0.9, marka la barbardhigo 0.8.1. 0.9 wuxuu keenayaa cabbirrada birta UK, naqshad shaqo oo qayb kasta hal jeer, tab {{ui:Falanqayn}} oo weyn qaab-dhismeedka, iyo muuqaal ah kursoriyada kuwa kale marka aad wada shaqaynayso.

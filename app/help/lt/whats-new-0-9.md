@@ -2,7 +2,7 @@
 title: Naujovės 0.9 versijoje (ankstesnė)
 summary: JK plieno dydžiai ir nelygūs kampai, dirbtuvių brėžiniai kiekvienai detalei viename PDF rinkinyje, Mano profiliai pasirinktiniams profiliams, P-Delta ir natūralieji dažniai, ASCE 7 vėjo apkrovos, seisminė vieta ir deriniai bei gyvi žymekliai su Sekti.
 keywords: naujovės 0.9, ankstesnė versija, naujovės, ką naujo, versijos pastabos, pakeitimų žurnalas, 0.9, JK plienas, Blue Book, ub, uc, pfc, shs, rhs, chs, nelygus kampas, dirbtuvių brėžinys, dirbtuvių brėžiniai, lapų rinkinys, detalės žymuo, pdf, mano profiliai, pasirinktinis profilis, P-Delta, antra eilė, natūralusis dažnis, baigtiniai elementai, modalinė masė, vėjo apkrova, ASCE 7, seisminis, vietos klasė, USGS, apkrovų deriniai, LRFD, ASD, gyvai, žymekliai, sekti, dalyviai, įrankių patarimai, 0.8, 0.8.1, versija, nauji funkcijos, montavimas, kranas, apkrovų lentelė, filmas, autopilotas, jungtys, armatūra, armatūros tankumas, pamatai, pamatų plokštė, plokštinis pamatas, nusėdimas, karkasas, mediena, plonasienis, pjovimo sąrašas, statybinis įgyvendinamumas, suvirinimo prieinamumas, tiekėjas, atsargos, pristatymo laikas, kas pirmiausia nepavyks, betonas, seismika, perdanga, kalbos, asistentas
-from: ab0c7f05
+from: f2fec697
 ---
 
 Tai, kas pasikeitė DetailCraft 0.9 versijoje, palyginti su 0.8.1. 0.9 versijoje atsirado JK plieno profilių dydžiai, dirbtuvių brėžinys kiekvienai detalei vienu veiksmu, didesnė skirtuke „{{ui:Analizė}}“ rėmams ir kitų dalyvių žymeklių matymas bendrai dirbant.

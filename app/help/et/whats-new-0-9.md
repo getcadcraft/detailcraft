@@ -2,7 +2,7 @@
 title: Mis on uut versioonis 0.9 (varasem)
 summary: Ühendkuningriigi Blue Book terasmõõdud ja ebavõrdsed nurgikud, tööjooniste komplekt iga detaili kohta ühes PDF-is, Minu profiilid kohandatud profiilide jaoks, P-Delta ja omavõnkesagedused, ASCE 7 tuulekoormused, seismiline asukoht ja kombinatsioonid ning reaalajas kursorid koos jälgimisega.
 keywords: mis on uut 0.9, varasem väljaanne, mis on uut, väljalaskemärkmed, muudatuste loend, 0.9, Ühendkuningriigi teras, blue book, ub, uc, pfc, shs, rhs, chs, ebavõrdne nurgik, tööjoonis, tööjooniste komplekt, detailimärk, pdf, minu profiilid, kohandatud profiil, p-delta, teist järku, omavõnkesagedus, lõplikud elemendid, modaalmass, tuulekoormus, asce 7, seismiline, asukohaklass, usgs, koormuskombinatsioonid, lrfd, asd, reaalajas, kursorid, jälgi, inimesed, tööriistavihjed, 0.8, 0.8.1, versioon, uued funktsioonid, montaaž, kraana, koormustabel, video, autopiloot, ühendused, armatuur, tihedus, vundament, alus, karkass, lõikenimekiri, ehitatavus, keevise ligipääs, tarnija, laojääk, tarneaeg, betoon, seismiline, keeled, assistent
-from: ab0c7f05
+from: f2fec697
 ---
 
 See on, mis muutus rakenduses DetailCraft 0.9 võrreldes versiooniga 0.8.1. 0.9 toob Ühendkuningriigi terasmõõdud, ühe tööjoonise iga detaili kohta ühe käiguga, suurema vahekaardi {{ui:Analüüs}} raamidele ja vaate teiste kursoritele, kui töötate koos.

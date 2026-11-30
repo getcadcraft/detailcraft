@@ -2,7 +2,7 @@
 title: Wat is nuut in 0.7 (vroeër)
 summary: Ontwerpkontroles van staal-I-profiele met lastkombinasies uit ASCE 7 of EN 1990 en lidkontroles na AISC 360 of EN 1993-1-1, USD-uitvoer van die staalmodel, 'n assistentinstrument vir USD, 'n Staal-lint met groot en klein knoppies, paneele wat wegtrek en dialoogbokse wat skuif.
 keywords: wat is nuut 0.7, vroeër vrystelling, vrystellingsnotas, veranderingslys, veranderinge, 0.7, weergawe, nuwe kenmerke, ontwerpkontroles, staalontwerp, benutting, benuttingsgraad, lastkombinasies, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Nasionale Bylae, dakveranderlike las, deurbuigingsgrens, usd, usda, usdc, usdz, openusd, assistent, mcp, staal-lint, lint, verdeelknoppie, eenhede, kompak, paneele, dialoogbokse, portugees
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Dit is wat in DetailCraft 0.7 verander het, in vergelyking met 0.6. Die raamontleding van 0.6 het nou 'n tweede stap: die staallede word teen 'n ontwerpkode nagegaan.

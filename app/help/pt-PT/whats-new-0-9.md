@@ -2,7 +2,7 @@
 title: Novidades na versão 0.9 (anteriores)
 summary: Tamanhos de aço do Blue Book do Reino Unido e cantoneiras de abas desiguais, desenhos de fabrico de cada peça num único conjunto PDF, Os meus perfis para secções personalizadas, P-Delta e frequências naturais, cargas de vento ASCE 7, local sísmico e combinações, e cursores no Live com Seguir.
 keywords: novidades 0.9, versão anterior, novidades, notas de lançamento, registo de alterações, 0.9, aço do Reino Unido, blue book, ub, uc, pfc, shs, rhs, chs, cantoneira de abas desiguais, desenho de fabrico, desenhos de fabrico, conjunto de folhas, marca de peça, pdf, os meus perfis, perfil personalizado, P-Delta, segunda ordem, frequência natural, elementos finitos, massa modal, carga de vento, ASCE 7, sísmico, classe do local, USGS, combinações de cargas, LRFD, ASD, live, cursores, seguir, pessoas, sugestões, 0.8, 0.8.1, versão, novas funcionalidades, montagem, grua, tabela de cargas, filme, piloto automático, ligações, armadura, congestionamento, fundação, sapata, maciço, recalque, estrutura leve, madeira, aço leve, lista de corte, construtibilidade, acesso à soldadura, fornecedor, stock, prazo de entrega, o que cede primeiro, betão, sísmico, laje, línguas, assistente
-from: ab0c7f05
+from: f2fec697
 ---
 
 Isto é o que mudou no DetailCraft 0.9, em comparação com a 0.8.1. A 0.9 traz os tamanhos de aço do Reino Unido, um desenho de fabrico para cada peça de uma só vez, um separador {{ui:Análise}} maior para pórticos e uma vista dos cursores uns dos outros quando trabalham em conjunto.

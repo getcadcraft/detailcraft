@@ -2,7 +2,7 @@
 title: Có gì mới trong 0.9 (trước đó)
 summary: Kích thước thép Anh theo Blue Book và thép góc không đều cạnh, bản vẽ thi công cho mọi chi tiết trong một bộ PDF, Hồ sơ của tôi cho tiết diện tùy chỉnh, P-Delta và tần số riêng, tải gió ASCE 7, địa điểm động đất và tổ hợp, và con trỏ trực tiếp cùng Theo dõi.
 keywords: có gì mới 0.9, phiên bản trước, có gì mới, ghi chú phát hành, nhật ký thay đổi, 0.9, thép Anh, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, thép góc không đều cạnh, bản vẽ thi công, bộ bản vẽ, ký hiệu chi tiết, pdf, hồ sơ của tôi, tiết diện tùy chỉnh, p-delta, bậc hai, tần số riêng, phần tử hữu hạn, khối lượng modal, tải gió, asce 7, động đất, địa điểm, usgs, tổ hợp tải, lrfd, asd, live, con trỏ, theo dõi, người tham gia, chú giải công cụ, có gì mới, ghi chú phát hành, nhật ký thay đổi, thay đổi, 0.8, 0.8.1, phiên bản, tính năng mới, lắp dựng, cần cẩu, biểu đồ tải, phim, tự động, liên kết, thép thanh, mật độ thép, móng, lún, khung sườn, gỗ, thép mỏng, danh sách cắt, khả năng thi công, nhà cung cấp, tồn kho, thời gian giao, cái gì hỏng trước, bê tông, động đất, sàn, ngôn ngữ, trợ lý
-from: ab0c7f05
+from: f2fec697
 ---
 
 Đây là những thay đổi trong DetailCraft 0.9 so với 0.8.1. 0.9 bổ sung kích thước thép Anh, một bản vẽ thi công cho mọi chi tiết trong một lần, thẻ {{ui:Phân tích}} lớn hơn cho khung, và khung nhìn con trỏ của nhau khi bạn làm việc cùng nhau.

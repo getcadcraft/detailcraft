@@ -2,7 +2,7 @@
 title: What's new in 0.9 (earlier)
 summary: UK Blue Book steel sizes and unequal angles, shop drawings for every part in one PDF set, My profiles for custom sections, P-Delta and natural frequencies, ASCE 7 wind loads, seismic site and combinations, and live cursors with Follow.
 section: start
-order: 6
+order: 8
 keywords: whats new 0.9, earlier release, whats new, what's new, release notes, changelog, 0.9, uk steel, blue book, ub, uc, pfc, shs, rhs, chs, unequal angle, shop drawing, shop drawings, sheet set, part mark, pdf, my profiles, custom profile, p-delta, second order, natural frequency, finite elements, modal mass, wind load, asce 7, seismic, site class, usgs, load combinations, lrfd, asd, live, cursors, follow, people, tooltips, whats new, what's new, release notes, changelog, changes, 0.8, 0.8.1, version, new features, erection, crane, load chart, movie, autopilot, connections, rebar, congestion, foundation, footing, mat, settlement, framing, timber, light-gauge, cut list, constructability, weld access, supplier, stock, lead time, what breaks first, live, concrete, seismic, slab, languages, assistant
 ---
 

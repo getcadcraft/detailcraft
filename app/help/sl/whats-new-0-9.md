@@ -2,7 +2,7 @@
 title: Kaj je novega v 0.9 (prej)
 summary: Britanski jekleni profili iz Blue Booka in neenakokraki kotniki, delavniške risbe za vsak del v enem nizu PDF, Moji profili za profile po meri, drugi red (P-Delta) in lastne frekvence, obremenitve vetra po ASCE 7, potresna lokacija in kombinacije ter kazalci v živo s sledenjem.
 keywords: kaj je novega 0.9, prejšnja izdaja, kaj je novega, opombe ob izdaji, dnevnik sprememb, 0.9, britansko jeklo, blue book, ub, uc, pfc, shs, rhs, chs, neenakokraki kotnik, delavniška risba, delavniške risbe, komplet listov, oznaka dela, pdf, moji profili, profil po meri, p-delta, drugi red, lastna frekvenca, končni elementi, modalna masa, obremenitev vetra, asce 7, potresno, razred lokacije, usgs, kombinacije obremenitev, lrfd, asd, v živo, kazalci, sledenje, udeleženci, namigi, spremembe, 0.8, 0.8.1, različica, nove funkcije, montaža, dvigalo, tabela obremenitev, film, samodejno, spoji, armatura, zgoščenost, temelj, temeljna stopa, temeljna plošča, posedanje, okvirji, les, lahki profili, seznam rezanja, izvedljivost gradnje, dostop do vara, dobavitelj, zaloga, dobavni rok, kaj popusti prvo, beton, potresno, plošča, jeziki, pomočnik
-from: ab0c7f05
+from: f2fec697
 ---
 
 To so spremembe v DetailCraft 0.9 v primerjavi z 0.8.1. 0.9 prinaša britanske jeklene dimenzije, delavniško risbo za vsak del naenkrat, večji zavihek {{ui:Analiza}} za okvirje ter pogled na kazalce drug drugega, ko delate skupaj.

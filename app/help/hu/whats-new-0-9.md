@@ -2,7 +2,7 @@
 title: Újdonságok a 0.9 verzióban (korábbi)
 summary: UK Blue Book acélméretek és egyenlőtlen szögacélok, gyártmányrajzok minden alkatrészhez egy PDF-készletben, Saját profilok egyedi szelvényekhez, P-Delta és sajátfrekvenciák, ASCE 7 szélterhek, földrengési helyszín és kombinációk, valamint élő kurzorok a Követés funkcióval.
 keywords: újdonságok 0.9, korábbi kiadás, újdonságok, kiadási jegyzetek, változásnapló, 0.9, UK acél, Blue Book, ub, uc, pfc, shs, rhs, chs, egyenlőtlen szögacél, gyártmányrajz, gyártmányrajzok, rajzlapkészlet, alkatrészjel, pdf, saját profilok, egyedi profil, P-Delta, másodrendű, sajátfrekvencia, véges elemek, modális tömeg, szélteher, ASCE 7, földrengés, helyszín, talajosztály, USGS, teherkombinációk, LRFD, ASD, élő, kurzorok, követés, személyek, súgócímkék, változások, 0.8, 0.8.1, verzió, új funkciók, szerelés, daru, teherdiagram, videó, automata, kapcsolatok, betonacél, földrengés, födém, nyelvek, asszisztens
-from: ab0c7f05
+from: f2fec697
 ---
 
 Ez változott a DetailCraft 0.9 verzióban, a 0.8.1 verzióhoz képest. A 0.9 hozza az UK acélméreteket, a gyártmányrajzot minden alkatrészhez egy lépésben, egy nagyobb {{ui:Analysis}} lapot kereteknek, és az egymás kurzorainak megtekintését, amikor együtt dolgoznak.

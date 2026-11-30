@@ -2,7 +2,7 @@
 title: Što je novo u verziji 0.7 (ranije)
 summary: Proračunske provjere čeličnih I-profila s kombinacijama opterećenja prema ASCE 7 ili EN 1990 i provjere štapova prema AISC 360 ili EN 1993-1-1, izvoz USD-a čeličnog modela, alat za pomoćnika za USD, čelična vrpca s velikim i malim gumbima, paneli koji se sklanjaju i dijaloški okviri koji se pomiču.
 keywords: što je novo 0.7, ranije izdanje, bilješke o izdanju, dnevnik promjena, promjene, 0.7, verzija, nove značajke, proračunske provjere, projektiranje čelika, iskorištenost, kombinacije opterećenja, ASCE 7, EN 1990, AISC 360, EN 1993-1-1, Eurocode, Nacionalni dodatak, krovno korisno opterećenje, granica progiba, usd, usda, usdc, usdz, openusd, pomoćnik, mcp, čelična vrpca, vrpca, podijeljeni gumb, jedinice, zbijeno, paneli, dijaloški okviri, portugalski
-from: 54a7a8f0
+from: 964490d8
 ---
 
 Ovo su promjene u programu DetailCraft 0.7 u odnosu na 0.6. Analiza okvira iz verzije 0.6 sada ima drugi korak: provjeru čeličnih štapova prema projektnom propisu.
