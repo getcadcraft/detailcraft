@@ -23,6 +23,14 @@
  *   member_add       edit    a beam, column, brace or plate between two points (one undo step "Assistant: add <type>")
  *   connection_add   edit    end plates, shear tabs, a base plate, splices, gussets or mitres where the given members meet
  *                            (as the Connect buttons do; one undo step)
+ *   connection_get   read    one connection: type, members and every parameter (the names connection_set takes)
+ *   connection_set   edit    changes connection parameters, as the Details panel does (Model.updateConnection; one undo step)
+ *   connection_delete edit   deletes connections; the members stay
+ *   member_set       edit    moves a member or changes its profile, material, rotation, position, name or phase (Model.updateMember)
+ *   member_delete    edit    deletes members and the connections on them (Model.removeMembers)
+ *   footing_add      edit    a pad footing with its mat and starters, as Place footing does (Model.addFooting)
+ *   footing_set      edit    changes a footing (Model.updateFooting)
+ *   bolt_add         edit    loose bolts or anchor rods (Model.addBolt)
  *   undo             edit    undoes the assistant's last steps (others' only with any: true)
  *   model_save       save    the app's own Save
  *   model_export     export  IFC, NC files, BOM, bending schedule, KISS or cut list: the app's own download
@@ -363,6 +371,117 @@ export function detailTools(app) {
         app.download(r.name + '.' + fmt, new Blob([bytes], { type: r.type }), r.type);
         return { format: fmt, bytes: bytes.length, report: r.report, downloaded: r.name + '.' + fmt };
       },
+    },
+    // Edits the Details panel and the Place commands already make, through the Model's own methods (the model checks the input).
+    {
+      name: 'connection_get', group: 'read', untrusted: true, title: 'Read a connection',
+      description: 'One connection by id: its type, the members it joins and every parameter (millimetres, grades) as the Details panel shows them. Use these parameter names with connection_set.',
+      inputSchema: obj({ id: { description: 'Connection id (j…).', type: 'string', maxLength: 80 } }, ['id']),
+      run: (a) => {
+        const c = M().state.connections.find((x) => x.id === a.id);
+        if (!c) throw new Error('No connection "' + a.id + '".');
+        return { ...describeRef({ kind: 'conn', id: a.id }), params: { ...c.params } };
+      },
+    },
+    {
+      name: 'connection_set', group: 'edit', rollbackPreview: true, title: 'Change connection parameters',
+      description: 'Changes parameters of one or more connections, as the Details panel does. params uses the names from connection_get; for a baseplate: tp, length (along the column depth), width, rodD, hole, grade, sx (rod spacing along the depth), sy (across), projection, embed, weld, plateGrade, grout, stiffeners (0, 2 or 4), stiffT, stiffH, lugD, lugT, lugW, washers (0/1), washerSize, washerT. Numbers are millimetres (0 to 10000). Names the connection does not have are reported and ignored. One undo step.',
+      inputSchema: obj({
+        ids: { description: 'Connection ids.', type: 'array', items: { type: 'string', maxLength: 80 }, minItems: 1, maxItems: 500 },
+        params: { description: 'Parameter names and their new values.', type: 'object' },
+      }, ['ids', 'params']),
+      run: (a) => {
+        const s = M().state;
+        const bad = a.ids.filter((id) => !s.connections.some((c) => c.id === id));
+        if (bad.length) throw new Error('Unknown connections: ' + bad.slice(0, 10).join(', ') + '.');
+        const ignored = [...new Set(a.ids.flatMap((id) => Object.keys(a.params).filter((k) => !(k in s.connections.find((c) => c.id === id).params))))];
+        step('change ' + a.ids.length + ' connection' + (a.ids.length > 1 ? 's' : ''), (tx) => { for (const id of a.ids) tx.updateConnection(id, a.params); });
+        const st = M().state;
+        const probs = app.built().problems.filter((p) => a.ids.includes(p.ref)).map((p) => ({ connection: p.ref, text: p.text, hard: !!p.hard }));
+        return { changed: a.ids, ignored, params: Object.fromEntries(a.ids.map((id) => [id, { ...st.connections.find((c) => c.id === id).params }])), problems: probs };
+      },
+    },
+    {
+      name: 'connection_delete', group: 'edit', rollbackPreview: true, title: 'Delete connections',
+      description: 'Deletes connections by id (the members stay). One undo step.',
+      inputSchema: obj({ ids: { description: 'Connection ids.', type: 'array', items: { type: 'string', maxLength: 80 }, minItems: 1, maxItems: 1000 } }, ['ids']),
+      run: (a) => {
+        const s = M().state;
+        const bad = a.ids.filter((id) => !s.connections.some((c) => c.id === id));
+        if (bad.length) throw new Error('Unknown connections: ' + bad.slice(0, 10).join(', ') + '.');
+        step('delete connections', (tx) => tx.removeConnections(a.ids));
+        return { deleted: a.ids };
+      },
+    },
+    {
+      name: 'member_set', group: 'edit', rollbackPreview: true, title: 'Change a member',
+      description: 'Changes one member: start and end points [x, y, z] (mm), profile (catalog name), material, rotation (degrees about its axis), position (top, middle, bottom), name or phase. Fields left out are kept. One undo step.',
+      inputSchema: obj({
+        id: { description: 'Member id (m…).', type: 'string', maxLength: 80 },
+        start: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 },
+        end: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 },
+        profile: { type: 'string', maxLength: 255 }, material: { type: 'string', maxLength: 255 },
+        rotation: { type: 'number' }, position: { type: 'string', enum: ['top', 'middle', 'bottom'] },
+        name: { type: 'string', maxLength: 40 }, phase: { type: 'integer', minimum: 1 },
+      }, ['id']),
+      run: (a) => {
+        const { id, ...patch } = a;
+        if (!M().state.members.some((m) => m.id === id)) throw new Error('No member "' + id + '".');
+        step('change member ' + id, (tx) => tx.updateMember(id, patch));
+        return describeRef({ kind: 'member', id });
+      },
+    },
+    {
+      name: 'member_delete', group: 'edit', rollbackPreview: true, title: 'Delete members',
+      description: 'Deletes members by id; their connections go with them. One undo step.',
+      inputSchema: obj({ ids: { description: 'Member ids.', type: 'array', items: { type: 'string', maxLength: 80 }, minItems: 1, maxItems: 1000 } }, ['ids']),
+      run: (a) => {
+        const s = M().state;
+        const bad = a.ids.filter((id) => !s.members.some((m) => m.id === id));
+        if (bad.length) throw new Error('Unknown members: ' + bad.slice(0, 10).join(', ') + '.');
+        step('delete members', (tx) => tx.removeMembers(a.ids));
+        return { deleted: a.ids };
+      },
+    },
+    {
+      name: 'footing_add', group: 'edit', rollbackPreview: true, title: 'Add a footing',
+      description: 'Adds a reinforced-concrete pad footing, as the Place footing command does: x, y of its middle and top (z of its top face) in mm, L (along x), B, H, rotation (degrees), concrete (text), mat { barX, sX, barY, sY, cover, hooks } and starters { on, bar, nx, ny, sx, sy, projection, hook }. Bars are ASTM A615 names (#3 … #11). The app refuses a footing its bars cannot fit. One undo step.',
+      inputSchema: obj({
+        x: { type: 'number' }, y: { type: 'number' }, top: { type: 'number' },
+        L: { type: 'number', minimum: 300, maximum: 50000 }, B: { type: 'number', minimum: 300, maximum: 50000 }, H: { type: 'number', minimum: 150, maximum: 10000 },
+        rotation: { type: 'number' }, concrete: { type: 'string', maxLength: 30 },
+        mat: { type: 'object' }, starters: { type: 'object' }, phase: { type: 'integer', minimum: 1 },
+      }, ['x', 'y', 'top', 'L', 'B', 'H']),
+      run: (a) => {
+        const id = step('add footing', (tx) => tx.addFooting(a));
+        return describeRef({ kind: 'footing', id });
+      },
+    },
+    {
+      name: 'footing_set', group: 'edit', rollbackPreview: true, title: 'Change a footing',
+      description: 'Changes one footing (fields as footing_add; mat and starters are merged). One undo step.',
+      inputSchema: obj({
+        id: { type: 'string', maxLength: 80 },
+        x: { type: 'number' }, y: { type: 'number' }, top: { type: 'number' }, L: { type: 'number' }, B: { type: 'number' }, H: { type: 'number' },
+        rotation: { type: 'number' }, concrete: { type: 'string', maxLength: 30 }, mat: { type: 'object' }, starters: { type: 'object' }, phase: { type: 'integer', minimum: 1 },
+      }, ['id']),
+      run: (a) => {
+        const { id, ...patch } = a;
+        if (!M().state.footings.some((f) => f.id === id)) throw new Error('No footing "' + id + '".');
+        step('change footing ' + id, (tx) => tx.updateFooting(id, patch));
+        return describeRef({ kind: 'footing', id });
+      },
+    },
+    {
+      name: 'bolt_add', group: 'edit', rollbackPreview: true, title: 'Add loose bolts',
+      description: 'Adds loose bolts or anchor rods: each with d (mm), length (mm), grade, kind (BOLT or ANCHORBOLT), head [x, y, z] (mm) and axis [x, y, z] (the direction from the head to the tip). One undo step.',
+      inputSchema: obj({
+        bolts: { type: 'array', minItems: 1, maxItems: 500, items: obj({
+          d: { type: 'number' }, length: { type: 'number' }, grade: { type: 'string', maxLength: 20 }, kind: { type: 'string', enum: ['BOLT', 'ANCHORBOLT'] },
+          head: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 }, axis: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 }, phase: { type: 'integer', minimum: 1 },
+        }, ['d', 'length', 'head', 'axis']) },
+      }, ['bolts']),
+      run: (a) => ({ added: step('add bolts', (tx) => a.bolts.map((b) => tx.addBolt(b))) }),
     },
   ];
 }
