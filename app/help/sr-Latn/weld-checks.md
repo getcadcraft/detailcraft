@@ -2,7 +2,7 @@
 title: Proveri varove na mestu spajanja elemenata
 summary: Posle provere prema projektnom propisu, proveri ugaone i čeone varove oko svakog elementa na mestu gde se spaja sa drugim elementom ili osloncem, prema AISC 360-16 poglavlju J ili EN 1993-1-8, i vidi koja grupa varova je najviše iskorišćena i pod kojom kombinacijom. Pomoćno sredstvo dok inženjer ne pregleda.
 keywords: var, varovi, provera varova, ugaoni var, čeoni var, potpuni provar, AISC 360, EN 1993-1-8, grupa varova, iskorišćenost, utilizacija, nosivost, spoj, veza, konstruktivno, inženjer
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Provere šavova}} na kartici {{ui:Analiza}}, pod {{ui:Proračunske provere}}, uzima sile poslednjeg rešenog okvira i kombinacije nosivosti koje ste napravili, pa proverava var oko svakog elementa u svakom spoju: tamo gde se element spaja sa drugim elementom ili stoji na osloncu.

@@ -2,7 +2,7 @@
 title: IFC ఎగుమతిని క్లయింట్ IDS తో తనిఖీ చేయి
 summary: మీకు ఇచ్చిన .ids ఫైల్‌ను లోడ్ చేసి, IFC పంపే ముందు, దానిని తీర్చని ప్రతి ఎగుమతి భాగాన్ని సమస్యలలో చూడు.
 keywords: ids, information delivery specification, buildingsmart, అవసరాలు, డెలివరీ, తనిఖీ, ధ్రువీకరణ, qa, ifc ఎగుమతి, ప్రాపర్టీ, మెటీరియల్, సేకరణ
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## మీరు ఏమి చేస్తారు

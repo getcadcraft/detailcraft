@@ -2,7 +2,7 @@
 title: Kappeliste
 summary: Plasser bjelker, søyler, avstivninger og trappevanger i lagerlengder med sagsnitt, og se hvor mange stenger du må kjøpe og hvor mye som blir spill.
 keywords: kappeliste, nesting, lagerlengde, stang, sagsnitt, sag, rest, kapperest, spill, kombinering, innkjøp, flere
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Fanen {{ui:Kappeliste}} under visningen finner ut hvordan modellens lineære deler kan kappes fra lagerstenger: hvor mange stenger av hver lengde du må kjøpe for hver profil og hvert materiale, hva som går på hver stang, og spillet.

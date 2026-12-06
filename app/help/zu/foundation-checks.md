@@ -2,7 +2,7 @@
 title: Hlola izisekelo
 summary: Hlola izisekelo, izisekelo ezihlanganisiwe nemata ngobumba obuchazwe yiwe, ukuhla, umata othambile emithonjeni, amaqembu wamapali nezindonga zokuqinisa. Isisizo senjiniyela ukuthi ihlole.
 keywords: isisekelo, isisekelo, isisekelo esihlanganisiwe, umata, ukuhla, ukuqina kobumba, imithonjana, insika yomphetho, insika yekhona, ukwesekwa, ukushelela, ukugingqika, ukuphambana, ukuqina, ukuthuthuka, ukugoba, isiqinisekiso esincane, iqembu lamapali, udonga oluqinisa umhlaba, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

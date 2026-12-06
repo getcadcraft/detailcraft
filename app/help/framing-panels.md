@@ -14,7 +14,7 @@ The sizes, the spacing and the headers are yours. DetailCraft does not check tha
 
 ## Add a panel
 
-Choose {{ui:Add a wall}}, {{ui:Add a floor}} or {{ui:Add a roof}}, then fill in the dimensions in millimetres, the material (timber or light-gauge steel) and the member size. Timber sizes are the nominal names with their dressed sizes (2×4 is 38 × 89 mm). Steel studs are named by depth and thickness, for example `C92-1.2`.
+Choose {{ui:Add a wall}}, {{ui:Add a floor}} or {{ui:Add a roof}}, then fill in the dimensions in millimeters, the material (timber or light-gauge steel) and the member size. Timber sizes are the nominal names with their dressed sizes (2×4 is 38 × 89 mm). Steel studs are named by depth and thickness, for example `C92-1.2`.
 
 ## Walls
 
@@ -30,7 +30,7 @@ Each panel shows its pieces on a drawing to scale with every piece marked, a cut
 
 ## Place a panel in the model
 
-Under each panel, give where it goes (x, y, z in millimetres and the angle) and press {{ui:Place as members}}: every piece becomes a member of the model, with the dressed section of its size and the weight of the material (about 500 kg/m³ for the timber, steel for the studs). A wall runs along the angle from its lower left end with its bottom at z; a floor's joists lie with their underside at z; a roof's gable elevation runs along the angle with z at the top of the wall plates. Each header ply is a member side by side. Pressing it again replaces the members placed before, and {{ui:Remove the placed members}} takes them out; each is one undo step. The Analysis leaves these members out: they are not steel frame members.
+Under each panel, give where it goes (x, y, z in millimeters and the angle) and press {{ui:Place as members}}: every piece becomes a member of the model, with the dressed section of its size and the weight of the material (about 500 kg/m³ for the timber, steel for the studs). A wall runs along the angle from its lower left end with its bottom at z; a floor's joists lie with their underside at z; a roof's gable elevation runs along the angle with z at the top of the wall plates. Each header ply is a member side by side. Pressing it again replaces the members placed before, and {{ui:Remove the placed members}} takes them out; each is one undo step. The Analysis leaves these members out: they are not steel frame members.
 
 ## PDF sheets
 

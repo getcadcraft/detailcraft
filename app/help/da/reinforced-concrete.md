@@ -2,7 +2,7 @@
 title: Detaljer armerede betonbjælker, søjler, dæk og vægge
 summary: Tilføj betonbjælker, søjler, dæk og vægge efter gitter, giv dem jern, bøjler og bindere, kontrollér overlapninger og forankring mod ACI 318-19 eller EN 1992-1-1, og lav værkstedstegninger og bukkelister.
 keywords: armeret beton, armering, jern, bjælke, søjle, dæk, væg, bøjler, bindere, krog, overlapning, overlapningslængde, forankring, udviklingslængde, ld, ldh, lbd, dæklag, afstand, rammejern, åbninger, net, jernmærke, bukkeliste, bbs, værkstedstegning, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Fanen {{ui:Beton}} under visningen detaljerer jernene i betonbjælker, søjler, dæk og vægge. Du angiver størrelserne og jernene; DetailCraft placerer hvert jern, nummererer det, kontrollerer overlapningerne, forankringen, dæklaget og afstandene mod den paragraf, de stammer fra, og tegner det.

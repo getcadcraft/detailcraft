@@ -2,7 +2,7 @@
 title: Semak eksport IFC dengan IDS pelanggan
 summary: Muat fail .ids yang diberikan kepada anda dan lihat setiap bahagian yang dieksport yang tidak memenuhinya dalam Masalah, sebelum anda menghantar IFC.
 keywords: ids, information delivery specification, buildingSMART, keperluan, penghantaran, semak, pengesahan, qa, eksport ifc, sifat, bahan, perolehan
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Apa yang anda akan lakukan

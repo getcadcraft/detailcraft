@@ -2,7 +2,7 @@
 title: Analysera stommen
 summary: Krafter, reaktioner och nedböjningar för balkar, pelare och stag som de ritats, under lastfall och kombinationer du anger. Ett analyshjälpmedel, inte en dimensionskontroll; dimensioneringskontrollerna är ett separat steg.
 keywords: analys, konstruktionsanalys, stomanalys, styvhetsmetoden, laster, lastfall, kombination, egenlast, nyttig last, egentyngd, reaktioner, böjmoment, skjuvkraft, normalkraft, nedböjning, deformerad form, upplag, fast inspänd, ledad, lossning, rapport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Fliken {{ui:Analys}} längst ned hittar krafterna i varje balk, pelare och stag i modellen, reaktionerna vid pelarfötterna och hur mycket elementen böjs, för de laster du anger.

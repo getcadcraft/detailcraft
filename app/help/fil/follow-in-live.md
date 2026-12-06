@@ -2,7 +2,7 @@
 title: Sundan ang isang tao sa Live session
 summary: Tingnan ang pointer at pangalan ng bawat tao sa model, sundan ang view ng isang tao, o hilingin sa lahat na sundan ang sa iyo.
 keywords: live, follow, mga tao, cursor, pointer, mga pangalan, host, ask everyone to follow me, silid-aralan, ipakita
-from: 3801231d
+from: b54c13bf
 ---
 
 Sa isang Live TeamWork session, iginuguhit ng DetailCraft ang pointer ng bawat tao sa model kasama ang kanilang pangalan at kulay, at naglalagay ng kahon sa paligid ng kanilang napili. Ang listahan ng mga tao ay nagpapahintulot sa iyong sundan ang isa sa kanila.

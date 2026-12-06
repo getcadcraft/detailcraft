@@ -2,7 +2,7 @@
 title: Skontrolovať oceľové prvky podľa návrhovej normy
 summary: Vytvorte kombinácie zaťažení podľa ASCE 7 alebo EN 1990, skontrolujte každý oceľový I-profil podľa AISC 360 alebo EN 1993-1-1 a zistite, koľko jeho únosnosti každý prvok využíva. Pomôcka, kým prvok neskontroluje inžinier.
 keywords: návrh, kontrola návrhu, návrh ocele, využitie, využívanie, únosnosť, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, kombinácie zaťažení, LRFD, národná príloha, vzperá, klopenie, šmyk, ohyb, interakcia, konštrukcia, študenti, inžinier
-from: 15685c4e
+from: d8a90e40
 ---
 
 Po spustení analýzy blok {{ui:Kontroly návrhu}} na karte {{ui:Analýza}} premení jej sily na posúdenie každého oceľového prvku: koľko jeho únosnosti využíva najnepriaznivejšia kombinácia.

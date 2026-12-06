@@ -2,7 +2,7 @@
 title: Betonarme kirişleri, kolonları, döşemeleri ve duvarları detaylandırma
 summary: Beton kirişler, kolonlar, döşemeler ve duvarlar ekleyin, aks boyunca yerleştirin ve donatı verin; bindirmeleri ve angkrajı ACI 318-19 veya EN 1992-1-1'e göre denetleyin; imalat çizimleri ve büküm listeleri üretin.
 keywords: betonarme, donatı, kiriş, kolon, döşeme, duvar, etriye, bağ donatısı, bindirme, bindirme eki, angkraj, kenetlenme boyu, ld, ldh, lbd, pas payı, aralık, kuşak donatıları, boşluk, donatı ağı, donatı işareti, büküm listesi, bbs, imalat çizimi, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC içe aktarma
-from: 3835b7ec
+from: 93d0325c
 ---
 
 {{ui:Concrete}} sekmesi, görünümün altında, beton kirişlerin, kolonların, döşemelerin ve duvarların donatılarını ayrıntılandırır. Boyutları ve donatıları siz verirsiniz; DetailCraft her donatıyı yerleştirir, numaralandırır, bindirmeleri, angkrajı, pas payını ve aralığı, bunların dayandığı maddeye göre denetler ve çizer.

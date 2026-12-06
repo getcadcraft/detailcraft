@@ -2,7 +2,7 @@
 title: Monteringsplan og film
 summary: Indtast en kran og dens lastdiagram, se hvert løft kontrolleret mod diagrammet i faserækkefølge, og gem en monteringsfilm, der kan afspilles offline på enhver telefon.
 keywords: montage, kran, løft, lastdiagram, radius, kapacitet, rigning, rækkefølge, film, animation, telefon, offline, løfteplan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Fanen {{ui:Montage}} gør modellen til en monteringsordre og kontrollerer hvert løft mod en kran, du beskriver. Den planlægger ud fra tal, du skriver. Det er ikke en løfteplan: riggeren og kranføreren laver den.

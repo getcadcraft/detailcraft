@@ -2,7 +2,7 @@
 title: Kontroly konštruovateľnosti
 summary: Problémy pre veci, ktoré detailér zachytí pohľadom: skrutka, ku ktorej kľúč nedosiahne, skrutky príliš blízko pre nástrčku, kútové zvary mimo ich limitov veľkosti, zvary, ku ktorým horák nedosiahne, a rúry, ktoré zadržiavajú vodu.
 keywords: konštruovateľnosť, kľúč, nástrčka, prístup ku skrutke, uťahovanie, veľkosť zvaru, kútový zvar, minimálny zvar, maximálny zvar, voda, odvetrávací otvor, odvodňovací otvor, zinkovanie, dutý profil, problémy
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft hľadá štyri druhy problémov, ktoré žiadna pevnostná kontrola nenájde, a vypíše ich na paneli {{ui:Problémy}}. Sú to upozornenia a poznámky, na ktoré sa treba pozrieť, nie chyby: model sa aj tak vytvorí.

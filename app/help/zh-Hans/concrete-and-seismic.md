@@ -2,7 +2,7 @@
 title: 校核混凝土构件并生成地震荷载
 summary: 设置混凝土梁柱的钢筋，依据 ACI 318-19 进行校核，依据 ASCE 7-22 在刚性楼板上生成等效侧向力，并查看层间位移。供工程师校核使用的辅助工具。
 keywords: 混凝土, concrete, 钢筋混凝土, reinforced concrete, ACI 318, ACI 318-19, 钢筋, rebar, 梁, beam, 柱, column, 抗剪, shear, 拉筋, ties, 地震, seismic, earthquake, 等效侧向力, equivalent lateral force, ELF, ASCE 7-22, 位移, drift, 层间位移, storey drift, 楼板, floors, 刚性楼板, rigid diaphragm, 层重, story weight, 利用率, utilisation, utilization, 结构, structural, 工程师, engineer
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:分析}}选项卡中的{{ui:混凝土构件}}和{{ui:地震荷载}}模块用于校核钢筋混凝土梁和柱，并生成框架各楼层上的地震侧向力。两者均随{{ui:分析}}选项卡的运行结果生效，并与模型一并保存。

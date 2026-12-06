@@ -2,7 +2,7 @@
 title: Constructabilidad chequeo
 summary: Problemas detallista ojehechápa-gui: llave ndoikóiva perno, socket-pe ndoikóiva perno jeko, soldadura tamaño limite ndoikóiva, torcha ndoikóiva soldadura, ha agua ojuhúva tubo.
 keywords: constructabilidad, llave, socket, acceso a perno, ajuste, tamaño de soldadura, soldadura de filete, soldadura mínima, soldadura máxima, agua, orificio de ventilación, orificio de drenaje, galvanizado, sección hueca, problemas
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft oñekuaa cuatro clase problema resistencia chequeo ndojuhúva, **Problems** panel-pe omoĩ. Aviso ha nota ehecha-pe, error ndaha'éi: modelo oñemoĩ.

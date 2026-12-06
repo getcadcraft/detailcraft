@@ -2,7 +2,7 @@
 title: Konstruktīvās pārbaudes
 summary: Problēmas, ko detalizētājs pamana ar aci: skrūve, kuru atslēga nevar sasniegt, skrūves, kas par tuvu uzgalim, stūrmetinājumi ārpus to izmēru robežām, metinājumi, kurus degļis nevar sasniegt, un caurules, kas tur ūdeni.
 keywords: konstruktīvā pārbaude, atslēga, uzgalis, skrūves piekļuve, pievilkšana, metinājuma izmērs, stūrmetinājums, minimālais metinājums, maksimālais metinājums, ūdens, ventilācijas caurums, drenāžas caurums, cinkošana, dobais profils, problēmas
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft meklē četrus problēmu veidus, ko neatrod neviena izturības pārbaude, un uzskaita tos panelī {{ui:Problēmas}}. Tie ir brīdinājumi un piezīmes, kas jāaplūko, nevis kļūdas: modelis joprojām tiek veidots.

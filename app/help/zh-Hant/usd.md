@@ -2,7 +2,7 @@
 title: 將鋼結構模型匯出為USD
 summary: 將每個零件與組合件寫入USD，供算圖程式、場景組合與其他3D軟體使用，並包含零件編號、斷面、等級與重量。
 keywords: USD, usda, usdc, usdz, OpenUSD, 匯出, 鋼材, 組合件, 零件編號, 斷面, 算圖
-from: c3f67931
+from: b276806d
 ---
 
 1. 在{{ui:輸出}}群組中選擇{{ui:USD}}。

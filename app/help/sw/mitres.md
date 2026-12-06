@@ -2,7 +2,7 @@
 title: Viungio vya mshazari
 summary: Unganisha vipengele viwili vya umbo la I vinavyokutana kwa pembe: ncha zote mbili zimekatwa kwenye ndege inayogawanya pembe kwa nusu, pamoja na mabamba ya mwisho, bolti na vimulikio ukitaka.
 keywords: mshazari, viungio vya mshazari, kiungio cha mshazari, goti, haunch, fremu ya portal, kigongo, kona, kata ya pembe, kata iliyopinda, bamba la mwisho, bamba la mwisho lenye bolti, kimulikio, unganisha
-from: cd8380d4
+from: 16f8e166
 ---
 
 Mshazari huunganisha vipengele viwili vya umbo la I ambavyo ncha zake zinakutana kwa pembe, kama goti la fremu ya portal, kigongo, au mihimili miwili inayogeuka kona katika mpango. DetailCraft hukata ncha zote mbili kwenye ndege inayogawanya pembe kati yao kwa nusu, ili nyuso mbili zilizokatwa zilingane. Ukitaka, huongeza bamba la mwisho kwa kila ncha iliyokatwa, huunganisha mabamba hayo mawili kwa bolti, na huweka jozi ya vimulikio vya wavuti katika kila kipengele.

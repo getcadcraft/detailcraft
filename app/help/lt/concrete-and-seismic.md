@@ -2,7 +2,7 @@
 title: Patikrinkite betono elementus ir sudarykite seismines apkrovas
 summary: Nustatykite betoninių sijų ir kolonų armatūrą, patikrinkite pagal ACI 318-19, sudarykite ekvivalentines skersines jėgas pagal ASCE 7-22 ant standžių perdangų ir pamatykite aukšto poslinkį. Pagalbinė priemonė inžinieriui patikrinti.
 keywords: betonas, gelžbetonis, ACI 318, ACI 318-19, armatūra, sija, kolona, šlytis, surišimai, seisminis, žemės drebėjimas, ekvivalentinė skersinė jėga, ELF, ASCE 7-22, poslinkis, aukšto poslinkis, perdangos, standi diafragma, aukšto svoris, panaudojimo koeficientas, konstrukcinis, inžinierius
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:Betoniniai elementai}} ir {{ui:Seisminės apkrovos}} blokai skirtuke {{ui:Analizė}} tikrina gelžbetonines sijas ir kolonas bei sudaro žemės drebėjimo horizontaliąsias jėgas, veikiančias rėmo perdangas. Abu seka {{ui:Analizė}} skirtuko paleidimą ir išsaugomi kartu su modeliu.

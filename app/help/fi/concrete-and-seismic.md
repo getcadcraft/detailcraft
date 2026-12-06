@@ -2,7 +2,7 @@
 title: Tarkista betonisauvat ja tee seismiset kuormat
 summary: Aseta betonipalkkien ja -pilarien raudoitus, tarkista ne standardin ACI 318-19 mukaan, laadi vaakasuuntaiset voimat ASCE 7-22:n mukaan jäykillä lattioilla ja näe kerrosten siirtymä. Apuväline insinöörin tarkistukseen.
 keywords: betoni, teräsbetoni, ACI 318, ACI 318-19, raudoitus, palkki, pilari, leikkaus, sidetangot, seismiset, maanjäristys, ekvivalentti vaakavoima, ELF, ASCE 7-22, siirtymä, kerroksen siirtymä, lattiat, jäykkä kiekko, kerroksen paino, käyttöaste, rakenne, insinööri
-from: 94d3001d
+from: 255e774d
 ---
 
 Lohkot {{ui:Betonisauvat}} ja {{ui:Seismiset kuormat}} välilehdellä {{ui:Analyysi}} tarkistavat teräsbetonipalkit ja -pilarit sekä laativat kehyksen lattioihin kohdistuvat maanjäristyksen vaakavoimat. Molemmat seuraavat {{ui:Analyysi}}-välilehden ajoa ja tallentuvat mallin mukana.

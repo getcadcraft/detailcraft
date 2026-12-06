@@ -2,7 +2,7 @@
 title: Yapılabilirlik denetimleri
 summary: Bir detaylandırıcının gözle yakaladığı şeyler için sorunlar: bir anahtarın ulaşamadığı cıvata, lokma için çok yakın cıvatalar, boyut sınırlarının dışındaki köşe kaynakları, bir meşalenin ulaşamadığı kaynaklar ve su tutan borular.
 keywords: yapılabilirlik, anahtar, lokma, cıvata erişimi, sıkma, kaynak boyutu, köşe kaynağı, minimum kaynak, maksimum kaynak, su, havalandırma deliği, drenaj deliği, galvaniz, içi boş kesit, sorunlar
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft hiçbir dayanım denetiminin bulamadığı dört tür sorun arar ve bunları {{ui:Sorunlar}} panelinde listeler. Bunlar uyarılar ve bakılması gereken notlardır, hata değildir: model yine de oluşturulur.

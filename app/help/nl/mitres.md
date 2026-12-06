@@ -2,7 +2,7 @@
 title: Verstekverbindingen
 summary: Verbind twee I-profielstaven die onder een hoek samenkomen: beide uiteinden afgesneden op het vlak dat de hoek halveert, met kopplaten, bouten en stijvers als u die wilt.
 keywords: verstek, miter, verstekverbinding, knie, hoekverbinding, portaalframe, nok, hoek, hoeksnede, schuine snede, kopplaat, geboute kopplaat, stijver, verbinden
-from: cd8380d4
+from: 16f8e166
 ---
 
 Een verstek verbindt twee I-profielstaven waarvan de uiteinden onder een hoek samenkomen, zoals de knie van een portaalframe, een nok, of twee liggers die in plattegrond een hoek maken. DetailCraft snijdt beide uiteinden op het vlak dat de hoek tussen beide halveert, zodat de twee snijvlakken op elkaar aansluiten. Als u wilt, voegt het een kopplaat toe aan elk afgesneden uiteinde, bout het de twee platen aan elkaar en plaatst het een paar lijfstijvers in elke staaf.

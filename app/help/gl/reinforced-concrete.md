@@ -2,7 +2,7 @@
 title: Detallar vigas, piares, laxes e paredes de formigón armado
 summary: Engada vigas, piares, laxes e paredes de formigón por cuadrícula, dea-lles barras, estribos e cercos, comprobe os solapes e as ancoraxes segundo a ACI 318-19 ou a EN 1992-1-1, e faga debuxos de taller e follas de dobrado de barras.
 keywords: formigón armado, armadura, viga, piar, laxe, parede, estribos, cercos, ganchos, solapes, solape, ancoraxe, lonxitude de desenvolvemento, ld, ldh, lbd, recubrimento, espazamento, barras de reforzo, aberturas, mallas, marcas de barra, cadro de dobrado, follas de dobrado de barras, bbs, debuxo de taller, ACI 318, EN 1992, Eurocódigo 2, IfcReinforcingBar, importación IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 A lapela {{ui:Formigón}} debaixo da vista detalla as barras das vigas, piares, laxes e paredes de formigón. Vostede dá os tamaños e as barras; DetailCraft coloca cada barra, numéraa, comproba os solapes, a ancoraxe, o recubrimento e o espazamento segundo o artigo do que proceden, e debúxaa.

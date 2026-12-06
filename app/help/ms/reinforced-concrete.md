@@ -2,7 +2,7 @@
 title: Perincikan rasuk, tiang, papak dan dinding konkrit bertetulang
 summary: Tambah rasuk, tiang, papak dan dinding konkrit mengikut grid, beri bar, sengkang dan pengikat, semak sambungan bertindih dan penambatan mengikut ACI 318-19 atau EN 1992-1-1, dan hasilkan lukisan bengkel serta helaian pembengkokan bar.
 keywords: konkrit bertetulang, tetulang, tetulangan, rasuk, tiang, papak, dinding, sengkang, pengikat, kait, sambungan bertindih, penambatan, panjang pembangunan, ld, ldh, lbd, penutup, jarak, bar pengecil, bukaan, hamparan, tanda bar, jadual lenturan, bbs, lukisan bengkel, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, import IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Tab {{ui:Konkrit}} di bawah pandangan memperincikan bar bagi rasuk, tiang, papak dan dinding konkrit. Anda memberi saiz dan bar; DetailCraft meletakkan setiap bar, menomborkannya, menyemak sambungan bertindih, penambatan, penutup dan jarak berbanding klausa asalnya, dan melukisnya.

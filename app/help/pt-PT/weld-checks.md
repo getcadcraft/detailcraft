@@ -2,7 +2,7 @@
 title: Verificar as soldaduras onde as barras se encontram
 summary: Depois da verificação de dimensionamento, testar as soldaduras de ângulo e de topo em todo o perímetro de cada barra onde encontra outra barra ou um apoio, segundo a AISC 360-16 Capítulo J ou a EN 1993-1-8, e ver qual o grupo de soldadura mais utilizado e em que combinação. Uma ajuda até que um engenheiro a reveja.
 keywords: soldadura, soldaduras, verificação de soldadura, soldadura de ângulo, soldadura de topo, penetração total, AISC 360, EN 1993-1-8, grupo de soldadura, utilização, utilizacao, capacidade, ligação, estrutural, engenheiro
-from: e8eebbe6
+from: ac05a949
 ---
 
 O bloco {{ui:Verificações de soldadura}} do separador {{ui:Análise}}, em {{ui:Verificações de dimensionamento}}, usa os esforços do último pórtico resolvido e as combinações de resistência que criou, e testa a soldadura em todo o perímetro de cada barra em cada nó: onde uma barra encontra outra barra ou assenta num apoio.

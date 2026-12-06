@@ -2,7 +2,7 @@
 title: Constructiecontroles
 summary: Problemen voor de dingen die een detailleur met het oog ziet: een bout die een moersleutel niet bereikt, bouten te dicht op elkaar voor de dop, hoeklassen buiten hun maatgrenzen, lassen die een brander niet bereikt, en buizen die water vasthouden.
 keywords: constructiecontrole, moersleutel, dop, bereikbaarheid bouten, aandraaien, lasmaat, hoeklas, minimale las, maximale las, water, ontluchtingsgat, afvoergat, verzinken, holle profiel, problemen
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft zoekt naar vier soorten problemen die geen sterktecontrole vindt, en zet ze in het paneel {{ui:Problemen}}. Het zijn waarschuwingen en opmerkingen om te bekijken, geen fouten: het model wordt nog steeds gebouwd.

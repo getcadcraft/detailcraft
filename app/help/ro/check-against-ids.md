@@ -2,7 +2,7 @@
 title: Verificarea exportului IFC față de IDS-ul clientului
 summary: Încărcați fișierul .ids primit și vedeți în Probleme fiecare piesă exportată care nu îl respectă, înainte să trimiteți fișierul IFC.
 keywords: ids, specificație de livrare a informațiilor, buildingsmart, cerințe, livrare, verificare, validare, control al calității, export ifc, proprietate, material, achiziții
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Ce veți face

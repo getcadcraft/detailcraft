@@ -12,10 +12,10 @@ The {{ui:Erection}} tab turns the model into an erection order and checks each l
 
 Choose {{ui:Add a crane}}, then fill in:
 
-- **Crane centre X and Y:** where the crane stands, in millimetres.
-- **Highest hook:** the most the hook can rise, in millimetres. 0 means no limit is checked.
+- **Crane center X and Y:** where the crane stands, in millimeters.
+- **Highest hook:** the most the hook can rise, in millimeters. 0 means no limit is checked.
 - **Hook block and rigging not in the chart:** kilograms taken off the chart before a load is added, when your chart does not already do it.
-- **Load chart:** one row to a line, radius in metres and then the capacity in kilograms. Copy the rows from the crane's own chart.
+- **Load chart:** one row to a line, radius in meters and then the capacity in kilograms. Copy the rows from the crane's own chart.
 
 The chart is read the way a load chart is read: the capacity listed for a radius holds out to that radius. A load at a radius between two rows gets the capacity of the **farther** row, never a value between them. Inside the first row, the first row's capacity holds. Beyond the last row the crane cannot lift at all. The radius that counts for a lift is the larger of the pick-up radius and the set radius.
 

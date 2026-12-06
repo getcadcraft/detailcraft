@@ -2,7 +2,7 @@
 title: Pokosové spoje
 summary: Spojte dva I-profily, ktoré sa stretávajú pod uhlom: obe konce rezané v rovine, ktorá rozpoľuje uhol, s čelnými doskami, skrutkami a výstuhami, ak ich chcete.
 keywords: pokos, pokosový spoj, koleno, náběh, portálový rám, hrebeň, roh, uhlový rez, šikmý rez, čelná doska, skrutkovaná čelná doska, výstuha, spojiť
-from: cd8380d4
+from: 16f8e166
 ---
 
 Pokos spája dva I-profily, ktorých konce sa stretávajú pod uhlom, napríklad koleno portálového rámu, hrebeň alebo dva nosníky otáčajúce roh v pôdoryse. DetailCraft rezá oba konce v rovine, ktorá rozpoľuje uhol medzi nimi, takže sa obe rezné plochy zhodujú. Ak chcete, pridá čelnú dosku ku každému rezanému koncu, spojí dve dosky skrutkami a vloží do každého prvku dvojicu stojinových výstuh.

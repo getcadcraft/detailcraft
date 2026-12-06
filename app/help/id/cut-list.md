@@ -2,7 +2,7 @@
 title: Daftar potong
 summary: Susun balok, kolom, bresing, dan ibu tangga ke panjang stok dengan kerf gergaji, lalu lihat berapa batang yang perlu dibeli serta sisanya.
 keywords: daftar potong, penyusunan, panjang stok, batang, kerf, gergaji, potongan sisa, sisa, penggabungan, pembelian, beberapa
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Tab {{ui:Cut list}}, di bawah tampilan, menghitung cara memotong part linier model dari batang stok: berapa batang tiap panjang yang perlu dibeli untuk setiap profil dan material, apa yang ada di setiap batang, dan berapa sisanya.

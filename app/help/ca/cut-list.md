@@ -2,7 +2,7 @@
 title: Llista de talls
 summary: Imbriqueu les bigues, pilars, riostres i llarguers d'escala en longituds de magatzem, tenint en compte l'amplada de tall de la serra, i vegeu quantes barres cal comprar i quina és la pèrdua.
 keywords: llista de talls, imbricació, longitud de magatzem, barra, amplada de tall, serra, recort, retall, sobrant, pèrdua, combinació, compra, múltiple
-from: 81d06ce5
+from: 985ed36c
 ---
 
 La pestanya {{ui:Cut list}}, sota la vista, calcula com tallar les peces lineals del model a partir de barres de magatzem: quantes barres de cada longitud cal comprar per a cada perfil i material, què va en cada barra, i la pèrdua.

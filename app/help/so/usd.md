@@ -2,7 +2,7 @@
 title: Dhoofinta moodeelka birta ee USD
 summary: Qor qayb kasta iyo isku-dhis sida USD oo loogu talagalay barnaamijyada rendar-ka, isku-dhiska goobta iyo software-ka 3D kale, oo leh calaamado, profile-yo iyo miisaan.
 keywords: usd, usda, usdc, usdz, openusd, dhoof, birta, isku-dhis, calaamado, profile-yo, rendar
-from: c3f67931
+from: b276806d
 ---
 
 1. Dooro {{ui:USD}} kooxda {{ui:Output}}.

@@ -2,7 +2,7 @@
 title: Analyser rammen
 summary: Krefter, reaksjoner og utbøyninger i bjelker, søyler og avstivninger slik de er tegnet, under lasttilfeller og kombinasjoner du velger. Et analysehjelpemiddel, ikke en normkontroll; dimensjoneringskontrollene er et eget trinn.
 keywords: analyse, konstruksjonsanalyse, rammeanalyse, stivhetsmetoden, laster, lasttilfelle, kombinasjon, egenlast, nyttelast, egenvekt, reaksjoner, bøyemoment, skjærkraft, normalkraft, utbøyning, utbøyd form, opplager, ledd, innspent, frigjøring, rapport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Fanen {{ui:Analyse}} nederst finner kreftene i hver bjelke, søyle og avstivning i modellen, reaksjonene under søylefotene og hvor mye stavene bøyer seg, for lastene som er oppgitt.

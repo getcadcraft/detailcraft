@@ -2,7 +2,7 @@
 title: Paneli za mbao na za chuma chepesi
 summary: Tengeneza paneli za kuta, sakafu na paa kwa mbao au chuma chepesi, pamoja na kila kipande, orodha ya kukata, mchoro wa warsha na malighafi ya kununua.
 keywords: fremu, mbao, chuma chepesi, chuma kilichoundwa kwa baridi, stadi, joisti, rafta, header, stadi kuu, stadi msaidizi, stadi fupi, orodha ya kukata, mchoro wa warsha, paneli
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Kichupo cha {{ui:Fremu}} kinatengeneza fremu za paneli unazozieleza, na kukupa kile timu ya fremu na duka la mbao wanachokiomba. Paneli zinahifadhiwa kwenye faili la modeli.

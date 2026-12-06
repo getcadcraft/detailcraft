@@ -2,7 +2,7 @@
 title: Hlola ukuthunyelwa kwe-IFC ngokuya ku-IDS yeklayenti
 summary: Layisha ifayela le-.ids onikezwe lona bese ubona zonke izingxenye ezikhishiwe ezingahlangabezani nalo kwi-Izinkinga, ngaphambi kokuthumela i-IFC.
 keywords: ids, information delivery specification, buildingsmart, izidingo, ukuthunyelwa, hlola, ukuhlola, qa, ukukhipha i-ifc, isici, impahla, ukuthenga
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Okuzokwenza

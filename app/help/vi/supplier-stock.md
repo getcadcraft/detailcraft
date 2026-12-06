@@ -2,7 +2,7 @@
 title: Tồn kho nhà cung cấp và thời gian giao hàng
 summary: Đối chiếu các thanh thép mà danh sách cắt của bạn mua với danh mục tồn kho của nhà cung cấp: có đủ không, và phải chờ bao lâu?
 keywords: nhà cung cấp, tồn kho, thời gian giao hàng, bãi thép, nhà máy, sẵn có, đặt hàng chờ, thanh, mua hàng, nguồn cung
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Tab {{ui:Supply}} tra cứu từng tiết diện mà {{ui:Cut list}} mua trong danh mục tồn kho của nhà cung cấp. Tệp vẫn nằm trong mô hình; không có gì được gửi đi đâu cả.

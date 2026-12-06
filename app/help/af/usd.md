@@ -2,7 +2,7 @@
 title: Voer die staalmodel as USD uit
 summary: Skryf elke deel en samestelling as USD vir weergawe-programme, toneelsamestelling en ander 3D-sagteware, met merke, profiele en gewigte.
 keywords: usd, usda, usdc, usdz, openusd, uitvoer, staal, samestelling, merke, profiele, weergawe
-from: c3f67931
+from: b276806d
 ---
 
 1. Kies {{ui:USD}} in die {{ui:Uitvoer}}-groep.

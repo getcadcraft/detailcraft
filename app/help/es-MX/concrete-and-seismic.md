@@ -2,7 +2,7 @@
 title: Revisar miembros de concreto y generar cargas sísmicas
 summary: Defina el refuerzo de vigas y columnas de concreto, revíselos según ACI 318-19, genere fuerzas laterales equivalentes según ASCE 7-22 en diafragmas rígidos y vea la deriva de entrepiso. Una ayuda para que un ingeniero lo revise.
 keywords: concreto, concreto reforzado, ACI 318, ACI 318-19, varilla, viga, columna, cortante, amarres, sísmico, sismo, fuerza lateral equivalente, ELF, ASCE 7-22, deriva, deriva de entrepiso, pisos, diafragma rígido, peso de entrepiso, utilización, estructural, ingeniero
-from: 94d3001d
+from: 255e774d
 ---
 
 Los bloques {{ui:Miembros de concreto}} y {{ui:Cargas sísmicas}} de la pestaña {{ui:Análisis}} revisan vigas y columnas de concreto reforzado, y generan las fuerzas laterales de un sismo sobre los pisos de un marco. Ambos siguen la ejecución de la pestaña {{ui:Análisis}} y se guardan con el modelo.

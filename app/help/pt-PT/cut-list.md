@@ -2,7 +2,7 @@
 title: Lista de corte
 summary: Faça o nesting das vigas, pilares, contraventamentos e longarinas de escada em comprimentos de bruto, com a espessura do corte da serra, e veja quantas barras comprar e o desperdício.
 keywords: lista de corte, nesting, comprimento de bruto, barra, espessura de corte, serra, sobra, retalho, desperdício, combinar, compra, múltiplo
-from: 81d06ce5
+from: 985ed36c
 ---
 
 O separador {{ui:Lista de corte}}, por baixo da vista, calcula como cortar as peças lineares do modelo a partir de barras em bruto: quantas barras de cada comprimento comprar para cada perfil e material, o que vai em cada barra e o desperdício.

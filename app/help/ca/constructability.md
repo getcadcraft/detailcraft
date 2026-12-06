@@ -2,7 +2,7 @@
 title: Comprovacions de constructibilitat
 summary: Problemes per a les coses que un detallista detecta a ull: un cargol que una clau no pot arribar, cargols massa junts per al vas, cordons d'angle fora dels seus límits de mida, cordons que una torxa no pot arribar, i tubs que retenen aigua.
 keywords: constructibilitat, clau, vas, accés al cargol, apriet, mida del cordó, cordó d'angle, cordó mínim, cordó màxim, aigua, forat de ventilació, forat de drenatge, galvanització, perfil buit, problemes
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft busca quatre tipus de problema que cap comprovació de resistència troba, i els llista al tauler {{ui:Problemes}}. Són avisos i notes per revisar, no errors: el model es construeix igualment.

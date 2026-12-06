@@ -2,7 +2,7 @@
 title: Detalizēt dzelzsbetona sijas, kolonnas, pārsegumus un sienas
 summary: Pievienojiet betona sijas, kolonnas, pārsegumus un sienas pēc režģa, nododiet tiem stieņus, skavas un saites, pārbaudiet pārlaides un enkurojumu pēc ACI 318-19 vai EN 1992-1-1 un izveidojiet darbnīcas rasējumus un liekšanas lapas.
 keywords: dzelzsbetons, stiegrojums, armēšana, sija, kolonna, pārsegums, siena, skavas, saites, āķi, pārlaides, pārlaide, enkurojums, attīstības garums, ld, ldh, lbd, aizsargslānis, solis, malu stieņi, atveres, tīkli, stieņu zīmes, liekšanas specifikācija, liekšanas lapa, bbs, darbnīcas rasējums, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC imports
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Cilne {{ui:Betons}} zem skata sīkāk apraksta betona sijų, kolonnu, pārsegumu un sienu stieņus. Jūs norādāt izmērus un stieņus; DetailCraft novieto katru stieni, numurē to, pārbauda pārlaides, enkurojumu, aizsargslāni un soli pret punktu, no kura tie izriet, un to zīmē.

@@ -2,7 +2,7 @@
 title: Seuraa henkilöä Live-istunnossa
 summary: Katso jokaisen henkilön osoitin ja nimi mallissa, seuraa jonkun näkymää tai pyydä kaikkia seuraamaan omaasi.
 keywords: live, seuranta, seuraa, ihmiset, kohdistin, osoitin, nimet, isäntä, pyydä kaikkia seuraamaan minua, luokkahuone, esitys
-from: 3801231d
+from: b54c13bf
 ---
 
 Live TeamWork -istunnossa DetailCraft piirtää jokaisen henkilön osoittimen malliin nimen ja värin kanssa ja asettaa laatikon sen ympärille, minkä hän on valinnut. Henkilöluettelosta voit seurata yhtä heistä.

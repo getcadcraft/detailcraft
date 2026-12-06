@@ -2,7 +2,7 @@
 title: Kiểm tra cấu kiện thép theo tiêu chuẩn thiết kế
 summary: Tạo tổ hợp tải theo ASCE 7 hoặc EN 1990, kiểm tra từng tiết diện chữ I bằng thép theo AISC 360 hoặc EN 1993-1-1, và xem mỗi cấu kiện sử dụng bao nhiêu khả năng chịu lực. Chỉ là công cụ hỗ trợ cho đến khi kỹ sư đã xem xét.
 keywords: thiết kế, kiểm tra thiết kế, thiết kế thép, tỷ lệ sử dụng, utilisation, khả năng chịu lực, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, tổ hợp tải, LRFD, Phụ lục Quốc gia, mất ổn định, mất ổn định xoắn-uốn ngang, cắt, uốn, tương tác, kết cấu, sinh viên, kỹ sư
-from: 15685c4e
+from: d8a90e40
 ---
 
 Sau khi chạy phân tích, khối {{ui:Kiểm tra thiết kế}} trong thẻ {{ui:Phân tích}} chuyển nội lực thành kết luận cho từng cấu kiện thép: phần khả năng chịu lực mà tổ hợp bất lợi nhất sử dụng.

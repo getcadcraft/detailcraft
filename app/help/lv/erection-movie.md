@@ -2,7 +2,7 @@
 title: Montāžas plāns un filma
 summary: Ievadiet celtni un tās kravas diagrammu, redziet katru pacelšanu, pārbaudītu pret diagrammu fāzu secībā, un saglabājiet montāžas filmu, kas bezsaistē atskaņojas jebkurā tālrunī.
 keywords: montāža, celtnis, pacelšana, kravas diagramma, rādiuss, kapacitāte, stropošana, secība, filma, animācija, tālrunis, bezsaistē, pacelšanas plāns
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Cilne {{ui:Montāža}} pārvērš modeli par montāžas pasūtījumu un pārbauda katru pacelšanu pret celtni, ko jūs aprakstāt. Tā plāno pēc skaitļiem, ko ierakstāt. Tas nav pacelšanas plāns: to izstrādā stropotājs un celtņa operators.

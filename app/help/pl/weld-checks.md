@@ -2,7 +2,7 @@
 title: Sprawdzanie spoin w miejscach styku elementów
 summary: Po sprawdzeniu projektowym sprawdź spoiny pachwinowe i czołowe dookoła każdego elementu tam, gdzie styka się z innym elementem lub podporą, według AISC 360-16 rozdział J lub EN 1993-1-8, i zobacz, która grupa spoin jest najbardziej wykorzystana i w jakiej kombinacji. Pomoc do czasu sprawdzenia przez inżyniera.
 keywords: spoina, spoiny, sprawdzenie spoin, spoina pachwinowa, spoina czołowa, pełny przetop, AISC 360, EN 1993-1-8, grupa spoin, wykorzystanie, nośność, węzeł, połączenie, konstrukcyjny, inżynier
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Sprawdzenie spoin}} w karcie {{ui:Analiza}}, pod {{ui:Sprawdzenia projektowe}}, przyjmuje siły z ostatnio rozwiązanej ramy oraz utworzone przez Ciebie kombinacje nośności i sprawdza spoinę dookoła każdego elementu w każdym węźle: tam, gdzie element styka się z innym elementem albo stoi na podporze.

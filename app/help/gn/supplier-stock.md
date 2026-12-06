@@ -2,7 +2,7 @@
 title: Stock de proveedor y plazos de entrega
 summary: Compará las barras de stock que compra tu lista de cortes con la lista de stock de un proveedor: ¿alcanza, y cuánto hay que esperar?
 keywords: proveedor, stock, plazo de entrega, depósito de acero, fábrica, disponibilidad, pedido pendiente, barras, compras, suministro
-from: 1373f5a3
+from: 2f82c045
 ---
 
 La pestaña {{ui:Proveedor}} busca cada perfil que compra la {{ui:Lista de cortes}} en la lista de stock de un proveedor. El archivo queda en el modelo; no se envía nada a ningún lado.

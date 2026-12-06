@@ -2,7 +2,7 @@
 title: Stomspaneler i trä och lättprofilstål
 summary: Rama in vägg-, golv- och takpaneler i trä eller lättprofilstål, med varje del, en kapplista, en verkstadsritning och virket att köpa.
 keywords: stomme, inramning, trä, virke, lättprofilstål, kallformad, regel, bjälke, sparre, överliggare, kantregel, fönsterregel, kortregel, kapplista, verkstadsritning, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Fliken {{ui:Stomme}} ramar in paneler du beskriver och ger dig det som en stomlag och en virkesförsäljare behöver. Panelerna sparas i modellfilen.

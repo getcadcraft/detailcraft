@@ -2,7 +2,7 @@
 title: Holz- und Leichtbaustahl-Rahmentafeln
 summary: Wand-, Decken- und Dachtafeln aus Holz oder Leichtbaustahl mit jedem Einzelteil, einer Zuschnittliste, einer Werkstattzeichnung und dem einzukaufenden Material.
 keywords: Rahmenbau, Holz, Bauholz, Holzbau, Leichtbaustahl, kaltgeformt, Ständer, Balken, Sparren, Sturz, Königsständer, Zwischenständer, Kurzständer, Zuschnittliste, Werkstattzeichnung, Tafel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Der Reiter {{ui:Rahmenbau}} erstellt Tafeln, die Sie beschreiben, und liefert, was eine Zimmererkolonne und ein Holzhandel verlangen. Die Tafeln werden in der Modelldatei gespeichert.

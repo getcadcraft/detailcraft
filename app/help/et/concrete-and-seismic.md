@@ -2,7 +2,7 @@
 title: Kontrolli betoonelemente ja koosta seismilised koormused
 summary: Seadista betoontalade ja -postide armatuur, kontrolli neid ACI 318-19 järgi, koosta ekvivalentsed külgjõud ASCE 7-22 järgi jäikadele põrandatele ja vaata korruse triivi. Abivahend insenerile kontrollimiseks.
 keywords: betoon, armeeritud betoon, ACI 318, ACI 318-19, armatuur, tala, post, lõige, sidemed, seismiline, maavärin, ekvivalentne külgjõud, ELF, ASCE 7-22, triiv, korruse triiv, põrandad, jäik diafragma, korruse kaal, kasutusaste, utilization, konstruktsioon, insener
-from: 94d3001d
+from: 255e774d
 ---
 
 Plokid {{ui:Betoonelemendid}} ja {{ui:Seismilised koormused}} vahekaardil {{ui:Analüüs}} kontrollivad armeeritud betoontalasid ja -posti ning koostavad raamistiku põrandatele mõjuva maavärina külgjõud. Mõlemad järgivad vahekaardi {{ui:Analüüs}} käivitust ja salvestatakse koos mudeliga.

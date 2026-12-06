@@ -2,7 +2,7 @@
 title: Acélrúdelemek ellenőrzése tervezési előírás szerint
 summary: Teherkombinációk készítése ASCE 7 vagy EN 1990 szerint, acél I-szelvények ellenőrzése AISC 360 vagy EN 1993-1-1 szerint, és annak megmutatása, hogy az egyes rúdelemek teherbírásuknak mekkora részét használják ki. Segédeszköz, amíg mérnök át nem nézte.
 keywords: tervezés, tervezési ellenőrzés, acélszerkezet-tervezés, kihasználtság, teherbírás, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, teherkombinációk, LRFD, nemzeti melléklet, kihajlás, kifordulás, nyírás, hajlítás, kölcsönhatás, szerkezeti, hallgatók, mérnök
-from: 15685c4e
+from: d8a90e40
 ---
 
 Az elemzés futtatása után az {{ui:Analysis}} lap {{ui:Design checks}} blokkja minden acélrúdelemhez ítéletet ad az erőiből: mekkora részét használja ki a legrosszabb kombináció a teherbírásának.

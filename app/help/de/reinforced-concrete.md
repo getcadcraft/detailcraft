@@ -2,7 +2,7 @@
 title: Stahlbetonbalken, -stützen, -decken und -wände detaillieren
 summary: Betonbalken, Betonstützen, Decken und Wände nach Raster hinzufügen, mit Stäben, Bügeln und Querhaken versehen, Übergreifungen und Verankerung nach ACI 318-19 oder EN 1992-1-1 prüfen sowie Werkstattzeichnungen und Biegelisten erstellen.
 keywords: Stahlbeton, Bewehrung, Balken, Stütze, Decke, Wand, Bügel, Haken, Übergreifung, Übergreifungsstoß, Verankerung, Verankerungslänge, ld, ldh, lbd, Betondeckung, Abstand, Randstäbe, Öffnungen, Matten, Positionsnummern, Biegeliste, bbs, Werkstattzeichnung, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-Import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Die Registerkarte {{ui:Beton}} unter der Ansicht beschreibt die Bewehrung von Betonbalken, Betonstützen, Decken und Wänden. Sie geben die Maße und die Stäbe vor; DetailCraft platziert jeden Stab, nummeriert ihn, prüft Übergreifungen, Verankerung, Betondeckung und Abstand gegen die Klausel, aus der sie stammen, und zeichnet ihn.

@@ -2,7 +2,7 @@
 title: Ukaguzi wa ujenzi
 summary: Matatizo kwa mambo ambayo mtaalamu wa maelezo huona kwa macho: bolti ambayo ufunguo hauwezi kuifikia, bolti zilizokaribiana sana kwa soketi, welds za pembe nje ya mipaka ya ukubwa, welds ambazo tochi haiwezi kuzifikia, na tyubu zinazoshika maji.
 keywords: ujenzi, ukaguzi wa ujenzi, ufunguo, soketi, ufikiaji wa bolti, kukaza, ukubwa wa weld, weld ya pembe, weld ya chini kabisa, weld ya juu kabisa, maji, tundu la hewa, tundu la kumwaga, mabati, sehemu tupu, matatizo
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft inatafuta aina nne za matatizo ambayo hakuna ukaguzi wa nguvu unayoyapata, na kuyaorodhesha kwenye paneli ya {{ui:Matatizo}}. Ni maonyo na maelezo ya kuangalia, si makosa: modeli bado inajengwa.

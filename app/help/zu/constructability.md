@@ -2,7 +2,7 @@
 title: Ukuhlolwa kokwakhiwa
 summary: Izinkinga zezinto umhlahlandlela ozibona ngeso: ibhawodi isipanela esingalifinyelela, amabhawodi aseduze kakhulu kwesokhethi, amashiselo ngegumbi angaphandle kwemikhawulo yawo, ukushisela okungafinyelelwa yitoshi, namathubhu agcina amanzi.
 keywords: ukwakhiwa, isipanela, isokhethi, ukufinyelela ebhawodini, ukuqinisa, usayizi wokushisela, ukushisela ngegumbi, ushisela okuncane, ushisela okukhulu, amanzi, imbobo yokuphefumula, imbobo yokukhipha, ukugalvanayisa, isigaba esingenalutho, izinkinga
-from: 72315151
+from: 96ddff3f
 ---
 
 I-DetailCraft ibheka izinhlobo ezine zenkinga ezingatholakali ukuhlolwa kwamandla, futhi zibhala zona ephaneli {{ui:Izinkinga}}. Lezo yizexwayiso nezimpawu zokubheka, hhayi amaphutha: imodeli isakhiwa.

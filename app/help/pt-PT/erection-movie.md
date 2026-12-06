@@ -2,7 +2,7 @@
 title: Plano de montagem e filme
 summary: Introduza uma grua e a sua tabela de cargas, veja cada elevação verificada contra a tabela por ordem de fase, e guarde um filme de montagem que se reproduz offline em qualquer telemóvel.
 keywords: montagem, grua, elevação, tabela de cargas, raio, capacidade, aparelho de elevação, sequência, filme, animação, telemóvel, offline, plano de elevação
-from: fa7b0133
+from: b0fd0a91
 ---
 
 O separador {{ui:Montagem}} transforma o modelo numa ordem de montagem e verifica cada elevação contra uma grua que descreve. Planeia a partir de números que escreve. Não é um plano de elevação: esse é feito pelo aparelhador e pelo operador da grua.

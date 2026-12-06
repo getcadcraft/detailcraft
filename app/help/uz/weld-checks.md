@@ -2,7 +2,7 @@
 title: Elementlar tutashgan joylarda payvandlarni tekshirish
 summary: Loyihalash tekshiruvidan soʻng, har bir elementni boshqa element yoki tayanch bilan tutashgan joyda uning atrofidagi burchakli va uchma-uch payvandlarni AISC 360-16 J bobi yoki EN 1993-1-8 boʻyicha sinang va qaysi payvand guruhi eng koʻp ishlatilayotganini hamda qaysi kombinatsiya ostida ekanini koʻring. Muhandis koʻrib chiqquncha yordamchi vosita.
 keywords: payvand, payvandlar, payvand tekshiruvi, burchakli payvand, uchma-uch payvand, toʻliq kirish, AISC 360, EN 1993-1-8, payvand guruhi, foydalanish darajasi, utilisation, utilization, qarshilik, tugun, birikma, konstruktiv, muhandis
-from: e8eebbe6
+from: ac05a949
 ---
 
 Tahlil yorlig'idagi {{ui:Payvand tekshiruvlari}} bloki, {{ui:Loyihalash tekshiruvlari}} ostida, oxirgi yechilgan ramkaning kuchlarini va siz yaratgan mustahkamlik kombinatsiyalarini oladi hamda har bir tugunda, elementlar tutashgan yoki tayanchda turgan joyda, har bir element atrofidagi payvandni sinaydi.

@@ -2,7 +2,7 @@
 title: Poydevor tekshiruvlari
 summary: Siz tavsiflagan grunt boʻyicha poydevorlar, birlashgan poydevorlar va toʻrlarni, choʻkishni, prujinalardagi egiluvchan toʻrni, svay guruhlarini va ushlab turuvchi devorlarni tekshiring. Muhandis uchun yordamchi vosita.
 keywords: poydevor, birlashgan poydevor, toʻr, choʻkish, grunt moduli, prujinalar, chekka ustun, burchak ustuni, tayanch, siljish, agʻdarilish, teshib oʻtish, bir yoʻnalishli kesish, egilish, rivojlanish, minimal armatura, svay guruhi, ushlab turuvchi devor, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

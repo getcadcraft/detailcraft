@@ -2,7 +2,7 @@
 title: Kontroller betongstaver og lag seismiske laster
 summary: Sett opp armeringen i betongbjelker og -søyler, kontroller dem etter ACI 318-19, lag ekvivalente horisontalkrefter etter ASCE 7-22 på stive dekker, og se etasjeforskyvning. Et hjelpemiddel for en ingeniør som skal kontrollere.
 keywords: betong, armert betong, ACI 318, ACI 318-19, armering, bjelke, søyle, skjær, bøyler, seismisk, jordskjelv, ekvivalent horisontalkraft, ELF, ASCE 7-22, forskyvning, etasjeforskyvning, etasjer, stiv skive, etasjevekt, utnyttelse, utilization, konstruksjon, ingeniør
-from: 94d3001d
+from: 255e774d
 ---
 
 Blokkene {{ui:Betongstaver}} og {{ui:Seismiske laster}} i fanen {{ui:Analyse}} kontrollerer armerte betongbjelker og -søyler, og lager de sideveis kreftene fra et jordskjelv på etasjene i en ramme. Begge følger kjøringen i fanen {{ui:Analyse}} og lagres med modellen.

@@ -20,15 +20,15 @@ Draw concrete members as rectangles: a {{ui:Plate}} profile such as `PL400x400` 
 
 The {{ui:Concrete members}} block lists every section the members use. Press {{ui:Set up as concrete…}} on the ones that are concrete. DetailCraft reads the width **b** (along the member's own y axis) and depth **h** (along z) from the drawn profile, then asks for:
 
-- the **cover** to the centre of the bars, and the **top**, **bottom** and **side** bars (how many and which diameter) for a beam, or a **column cage** (bars along b and along h, which diameter, spiral ties) for a column;
+- the **cover** to the center of the bars, and the **top**, **bottom** and **side** bars (how many and which diameter) for a beam, or a **column cage** (bars along b and along h, which diameter, spiral ties) for a column;
 - the **ties**: legs, diameter and spacing;
 - what the member **acts as**: a beam, a column, or decided from its forces (a vertical member, or one carrying more than 0.10 f′c Ag, is a column).
 
-Set f′c, the bar yield fy and the tie yield fyt (420 MPa at most counts for shear), K and whether the frame is sway or non-sway above them. A section set up as concrete is analysed as concrete: E = 4700 √f′c, 2400 kg/m³, and by default with **cracked sections** (columns 0.70 Ig, beams 0.35 Ig; ACI 318-19 Table 6.6.3.1.1(a)). Choose {{ui:Gross sections}} to turn that off.
+Set f′c, the bar yield fy and the tie yield fyt (420 MPa at most counts for shear), K and whether the frame is sway or non-sway above them. A section set up as concrete is analyzed as concrete: E = 4700 √f′c, 2400 kg/m³, and by default with **cracked sections** (columns 0.70 Ig, beams 0.35 Ig; ACI 318-19 Table 6.6.3.1.1(a)). Choose {{ui:Gross sections}} to turn that off.
 
 ## Make combinations and check
 
-Give the load cases their kind, then {{ui:Make combinations}}: ACI 318-19 takes the strength combinations of ASCE 7 (§5.3.1). Press {{ui:Check concrete}} and every member gets a utilisation, coloured on the model like the steel checks: flexure and minimum steel (22.2, 9.6.1.2), tension-controlled strain (9.3.3.1), shear with the ties (22.5, 9.6.3), tie spacing, and axial load with moment for columns (22.4, with Bresler's method for two-way bending). A member where the drawn section differs from the b × h you typed reads *partly checked*, as does a slender column or torsion above the threshold: those are not designed.
+Give the load cases their kind, then {{ui:Make combinations}}: ACI 318-19 takes the strength combinations of ASCE 7 (§5.3.1). Press {{ui:Check concrete}} and every member gets a utilization, colored on the model like the steel checks: flexure and minimum steel (22.2, 9.6.1.2), tension-controlled strain (9.3.3.1), shear with the ties (22.5, 9.6.3), tie spacing, and axial load with moment for columns (22.4, with Bresler's method for two-way bending). A member where the drawn section differs from the b × h you typed reads *partly checked*, as does a slender column or torsion above the threshold: those are not designed.
 
 Members over their capacity are listed in {{ui:Problems}}; accept one with a reason, or fix the section.
 
@@ -42,10 +42,10 @@ Fill in the design values: SDS, SD1, S1, R, Ie, Cd, TL, the structural system (f
 
 **Slender columns (ACI 318-19 6.6.4.5).** For a frame you call non-sway, a column whose k·ℓu/r is over 34 + 12·M1/M2 (at most 40) is designed for the magnified moment Mc = δns · M2: δns = Cm / (1 − Pu / 0.75 Pc), Pc = π² (EI)eff / (k ℓu)² with (EI)eff = 0.4 Ec Ig / (1 + βdns), and the minimum moment Pu (15 + 0.03 h). βdns (0.6 to start) is the share of the factored axial load that is sustained: type your own. A column whose Pu reaches 0.75 Pc fails with its own check. The report lists each slender column's numbers. In a **sway** frame a slender column is still "partly checked": its magnification needs a second-order analysis, which is not built.
 
-**Slabs.** When the model has plates, a {{ui:Slab reinforcement}} block takes the plate moments of every strength combination and, by the Wood–Armer rule (bending and twisting together), works out the steel each layer needs per metre: bottom and top, in x and in y. You give the thickness, the cover and the bars; the table shows needed against given and the one-way shear against φVc, and a layer that falls short is a problem with its clause. Deflection, punching at columns and trimmer bars at openings are not covered, and a moment over a support converges slowly with four-node plates.
+**Slabs.** When the model has plates, a {{ui:Slab reinforcement}} block takes the plate moments of every strength combination and, by the Wood–Armer rule (bending and twisting together), works out the steel each layer needs per meter: bottom and top, in x and in y. You give the thickness, the cover and the bars; the table shows needed against given and the one-way shear against φVc, and a layer that falls short is a problem with its clause. Deflection, punching at columns and trimmer bars at openings are not covered, and a moment over a support converges slowly with four-node plates.
 
 Every floor you list becomes a rigid diaphragm in the analysis: its beams carry no axial force from the floor's movement. The CraftScript export is not made for a model with floors.
 
 ## The report
 
-{{ui:Report (PDF)}} and {{ui:Report (CSV)}} gain the concrete tables (assumptions, utilisation by member, every clause), the seismic parameters and base shear, the forces on the floors and the drift table.
+{{ui:Report (PDF)}} and {{ui:Report (CSV)}} gain the concrete tables (assumptions, utilization by member, every clause), the seismic parameters and base shear, the forces on the floors and the drift table.

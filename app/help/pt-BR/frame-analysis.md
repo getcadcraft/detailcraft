@@ -2,7 +2,7 @@
 title: Analisar o pórtico
 summary: Esforços, reações e deslocamentos das vigas, pilares e contraventamentos como desenhados, sob casos e combinações de carga que você define. Um auxílio para análise, não uma verificação de norma; as verificações de projeto são uma etapa separada.
 keywords: análise, análise estrutural, análise de pórtico, método da rigidez, cargas, caso de carga, combinação, carga permanente, sobrecarga, peso próprio, reações, momento fletor, cisalhamento, força normal, deslocamento, forma deformada, apoios, articulado, engastado, liberação, relatório, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 A guia {{ui:Análise}} na parte inferior calcula os esforços em cada viga, pilar e contraventamento do modelo, as reações nas bases dos pilares e o quanto as barras se deformam, para as cargas que você informar.

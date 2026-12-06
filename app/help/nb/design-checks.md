@@ -2,7 +2,7 @@
 title: Kontroller stålstaver mot en dimensjoneringsstandard
 summary: Lag lastkombinasjoner etter ASCE 7 eller EN 1990, kontroller hver stål-I-profil mot AISC 360 eller EN 1993-1-1, og se hvor mye av kapasiteten hver stav bruker. Et hjelpemiddel inntil en ingeniør har gjennomgått det.
 keywords: dimensjonering, dimensjonskontroll, stålkonstruksjon, utnyttelse, utilisation, utilization, kapasitet, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, lastkombinasjoner, LRFD, nasjonalt tillegg, knekking, sideveis vipping, skjær, bøyning, samvirke, konstruksjon, studenter, ingeniør
-from: 15685c4e
+from: d8a90e40
 ---
 
 Etter at du har kjørt analysen, gjør {{ui:Dimensjoneringskontroller}}-blokken i {{ui:Analyse}}-fanen kreftene om til en vurdering for hver stålstav: hvor mye av kapasiteten den verste kombinasjonen bruker.

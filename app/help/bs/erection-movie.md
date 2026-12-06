@@ -2,7 +2,7 @@
 title: Plan montaže i video
 summary: Unesi dizalicu i njenu tablicu nosivosti, pogledaj svako dizanje provjereno prema tablici po redoslijedu faza i sačuvaj video montaže koji radi offline na bilo kom telefonu.
 keywords: montaža, dizalica, dizanje, tablica nosivosti, radijus, kapacitet, vezivanje, redoslijed, video, animacija, telefon, offline, plan dizanja
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Kartica {{ui:Montaža}} pretvara model u nalog za montažu i provjerava svako dizanje prema dizalici koju opišeš. Planira iz brojeva koje upišeš. Nije plan dizanja: to rade vezač i rukovalac dizalicom.

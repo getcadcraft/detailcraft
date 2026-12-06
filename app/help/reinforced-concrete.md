@@ -25,7 +25,7 @@ Concrete elements are placed on the model's grid lines and levels, so set those 
    - a beam runs from one grid intersection to another, its top at the level;
    - a column stands at an intersection, from one level to another;
    - a slab fills the rectangle between two numbered and two lettered grid lines, its top at the level;
-   - a wall runs along its centre line from one intersection to another, from one level to another.
+   - a wall runs along its center line from one intersection to another, from one level to another.
 3. Give the size and choose {{ui:Add}}. The element is selected and its fields open in the {{ui:Properties}} panel.
 
 Each element starts with bars that are starting values, not design: change them to the engineer's.
@@ -95,7 +95,7 @@ The sheets are made from the model each time, and again after every change while
 
 ## Bars from an IFC file
 
-{{ui:File}} › {{ui:Import IFC}} now reads IfcReinforcingBar: the swept disk along its centre line comes back as straight legs and bends, with its diameter, its mark and the element that holds it. The bars are kept as they were read (they are not turned into a beam's or a slab's rules), shown in the view, listed in the bending schedule and written out again with the IFC export. The import report says how many bars were read, of which sizes, in how many elements, and what was left out and why.
+{{ui:File}} › {{ui:Import IFC}} now reads IfcReinforcingBar: the swept disk along its center line comes back as straight legs and bends, with its diameter, its mark and the element that holds it. The bars are kept as they were read (they are not turned into a beam's or a slab's rules), shown in the view, listed in the bending schedule and written out again with the IFC export. The import report says how many bars were read, of which sizes, in how many elements, and what was left out and why.
 
 A beam, column, slab or wall of that file that holds bars or whose material is concrete is not taken for steel; the report says so. DetailCraft's own IFC export carries each concrete element's definition, so it comes back as itself, and its bars are made again from it.
 
@@ -105,4 +105,4 @@ Reading a structural design program's own files (not IFC) is not built: export I
 
 ## The IFC export
 
-Concrete beams, columns, slabs (with openings) and walls go out as IfcBeam, IfcColumn, IfcSlab and IfcWall, each with its bars as IfcReinforcingBar (main bars, ligatures for stirrups and ties, edge bars) aggregated to it, each bar a swept disk along its centre line with true arcs at the bends, its mark and its cut length.
+Concrete beams, columns, slabs (with openings) and walls go out as IfcBeam, IfcColumn, IfcSlab and IfcWall, each with its bars as IfcReinforcingBar (main bars, ligatures for stirrups and ties, edge bars) aggregated to it, each bar a swept disk along its center line with true arcs at the bends, its mark and its cut length.

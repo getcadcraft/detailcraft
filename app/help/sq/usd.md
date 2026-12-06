@@ -2,7 +2,7 @@
 title: Eksporto modelin e çelikut si USD
 summary: Shkruaj çdo pjesë dhe montim si USD për programet e renderimit, montimin e skenës dhe programe të tjera 3D, me shenjat, profilet dhe peshat.
 keywords: usd, usda, usdc, usdz, openusd, eksport, çelik, montim, shenja, profile, renderim
-from: c3f67931
+from: b276806d
 ---
 
 1. Zgjidh {{ui:USD}} te grupi {{ui:Dalja}}.

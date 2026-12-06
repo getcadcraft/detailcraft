@@ -2,7 +2,7 @@
 title: Suvirinių tikrinimas ten, kur elementai susijungia
 summary: Atlikę projektavimo patikrinimą, išbandykite kampinius ir stumiamuosius suvirinimus aplink kiekvieną elementą ten, kur jis susijungia su kitu elementu ar atrama, pagal AISC 360-16 J skyrių arba EN 1993-1-8, ir matykite, kuri suvirinių grupė labiausiai naudojama bei kuriame derinyje. Tai pagalba, kol inžinierius neperžiūrės rezultatų.
 keywords: suvirinimas, suvirinimai, suvirinių patikrinimas, kampinė siūlė, stumiamasis suvirinimas, pilnas įvirinimas, AISC 360, EN 1993-1-8, suvirinių grupė, panaudojimas, atsparumas, jungtis, sujungimas, konstrukcinis, inžinierius
-from: e8eebbe6
+from: ac05a949
 ---
 
 Skirtuke „{{ui:Analizė}}“, bloke „{{ui:Projektavimo patikrinimai}}“ esantis „{{ui:Suvirinių patikrinimas}}“ naudoja paskutinio išspręsto rėmo jėgas ir jūsų sudarytus stiprumo derinius bei patikrina suvirinimą aplink kiekvieną elementą kiekvienoje jungtyje: ten, kur elementas susijungia su kitu elementu arba stovi ant atramos.

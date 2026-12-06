@@ -2,7 +2,7 @@
 title: Pamatų patikrinimai
 summary: Patikrinkite pamatus, sujungtus pamatus ir plokštes pagal jūsų aprašytą gruntą, nusėdimą, lanksčią plokštę ant spyruoklių, polių grupes ir atraminės sienas. Pagalba inžinieriui tikrinimui.
 keywords: pamatas, sujungtas pamatas, plokštė, nusėdimas, pagrindo modulis, spyruoklės, kraštinė kolona, kampinė kolona, laikomumas, slinkimas, apvirtimas, prakiurimas, vienpusis šlytis, lenkimas, įtvirtinimas, minimali armatūra, polių grupė, atraminė siena, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

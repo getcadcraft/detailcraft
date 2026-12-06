@@ -2,7 +2,7 @@
 title: Detaljer for armerte betongbjelker, søyler, dekker og vegger
 summary: Legg til betongbjelker, søyler, dekker og vegger etter rutenett, gi dem staver, bøyler og bånd, kontroller skjøter og forankring mot ACI 318-19 eller EN 1992-1-1, og lag verkstedtegninger og bøyelister.
 keywords: armert betong, armering, armeringsdetaljer, bjelke, søyle, dekke, vegg, bøyler, bånd, kroker, skjøter, skjøtelengde, forankring, utviklingslengde, ld, ldh, lbd, overdekning, avstand, åpningsarmering, matter, posisjonsnummer, bøyeliste, bøyelister, bbs, verkstedtegning, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Fanen {{ui:Betong}} under visningen detaljerer stavene i betongbjelker, søyler, dekker og vegger. Man oppgir dimensjonene og stavene; DetailCraft plasserer hver stav, nummererer den, kontrollerer skjøtene, forankringen, overdekningen og avstanden mot paragrafen de kommer fra, og tegner den.

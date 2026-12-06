@@ -2,7 +2,7 @@
 title: Montaj rejasi va video
 summary: Kranni va uning yuk jadvalini kiriting, har bir koʻtarishni bosqichlar tartibida jadval boʻyicha tekshirilgan holda koʻring va har qanday telefonda oflaynda ijro etiladigan montaj videosini saqlang.
 keywords: montaj, kran, koʻtarish, yuk jadvali, radius, sigʻim, bogʻlash, ketma-ketlik, video, animatsiya, telefon, oflayn, koʻtarish rejasi
-from: fa7b0133
+from: b0fd0a91
 ---
 
 {{ui:Montaj}} yorligʻi modelni montaj buyurtmasiga aylantiradi va har bir koʻtarishni siz tasvirlagan kran bilan tekshiradi. U siz kiritgan raqamlardan rejalashtiradi. Bu koʻtarish rejasi emas: uni boʻlaklovchi va kran operatori tuzadi.

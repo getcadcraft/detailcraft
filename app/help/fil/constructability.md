@@ -2,7 +2,7 @@
 title: Mga constructability check
 summary: Mga problema para sa mga bagay na nakikita ng isang detailer sa mata: bolt na hindi maabot ng wrench, bolt na masyadong magkakalapit para sa socket, fillet weld na lampas sa limitasyon ng sukat, weld na hindi maabot ng torch, at tube na nag-iipon ng tubig.
 keywords: constructability, wrench, socket, access ng bolt, paghigpit, tightening, sukat ng weld, fillet weld, minimum weld, maximum weld, tubig, water, vent hole, drain hole, galvanising, hollow section, mga problema
-from: 72315151
+from: 96ddff3f
 ---
 
 Naghahanap ang DetailCraft ng apat na uri ng problemang hindi nakikita ng anumang strength check, at inililista ang mga ito sa {{ui:Mga problema}} panel. Mga babala at paalala ang mga ito na dapat tingnan, hindi mga error: nabubuo pa rin ang model.

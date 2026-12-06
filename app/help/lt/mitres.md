@@ -2,7 +2,7 @@
 title: Įstrižiniai sujungimai
 summary: Sujunkite du I formos elementus, susitinkančius kampu: abu galai nupjauti plokštuma, dalijančia kampą pusiau, su galinėmis plokštėmis, varžtais ir briaunomis, jei norite.
 keywords: įstrižinis sujungimas, įstrižinis, įstrižinio sujungimo mazgas, mazgas, portalinio rėmo mazgas, kraigas, kampas, įstrižinis pjūvis, galinė plokštė, varžtais tvirtinama galinė plokštė, standumo briauna, jungti
-from: cd8380d4
+from: 16f8e166
 ---
 
 Įstrižinis sujungimas jungia du I formos elementus, kurių galai susitinka kampu, pavyzdžiui portalinio rėmo mazgą, kraigą ar dvi sijas, besisukančias kampe plane. DetailCraft nupjauna abu galus plokštuma, dalijančia kampą tarp jų pusiau, todėl dvi pjūvio plokštumos sutampa. Jei norite, jis prideda galinę plokštę prie kiekvieno nupjauto galo, sujungia dvi plokštes varžtais ir įdeda po porą sienelės standumo briaunų į kiekvieną elementą.

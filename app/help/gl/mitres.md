@@ -2,7 +2,7 @@
 title: Unións a inglete
 summary: Unir dous elementos de perfil en I que se encontran nun ángulo: os dous extremos cortados no plano que divide o ángulo, con placas de extremo, parafusos e rigidizadores se os quere.
 keywords: inglete, unión a inglete, xeonllo, cartela, pórtico, cumieira, esquina, corte en ángulo, corte oblicuo, placa de extremo, placa de extremo atornillada, rigidizador, unir
-from: cd8380d4
+from: 16f8e166
 ---
 
 Un inglete une dous elementos de perfil en I cuxos extremos se encontran nun ángulo, como o xeonllo dun pórtico, unha cumieira, ou dúas vigas que dobran unha esquina en planta. DetailCraft corta os dous extremos no plano que divide o ángulo entre eles, de xeito que as dúas caras cortadas coinciden. Se o quere, engade unha placa de extremo a cada extremo cortado, atornilla as dúas placas entre si e pon un par de rigidizadores de alma en cada elemento.

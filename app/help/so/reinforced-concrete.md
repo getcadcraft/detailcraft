@@ -2,7 +2,7 @@
 title: Faahfaahi birta kaadhida ah ee biimaha, tiirarka, sagxadaha iyo darbiyada
 summary: Ku dar biimaha, tiirarka, sagxadaha iyo darbiyada kaadhida ah iyada oo la raacayo gridka, ku dar birta, ciidamada iyo xidhxidhka, hubi isku-xidhka iyo ku xidhitaanka ACI 318-19 ama EN 1992-1-1, oo samee naqshadaha shaqada iyo xaashiyada qallooca birta.
 keywords: kaadhi, birgelin, rebar, biim, tiir, sagxad, darbi, ciidan, xidhxidh, qallooc, isku-xidhka, dherer ku xidhitaan, ld, ldh, lbd, daboolka, masaafada, xadhigyada, furitaanno, mataanno, calaamadaha birta, jadwalka qallooca, bbs, naqshadda shaqada, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, soo gelinta IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Tabka {{ui:Kaadhi}} ee hoos muuqaalka wuxuu faahfaahiyaa birta biimaha, tiirarka, sagxadaha iyo darbiyada kaadhida ah. Adigu waxaad siisaa cabbirrada iyo birta; DetailCraft wuxuu geliyaa birta kasta, wuu lambarayaa, wuxuuna hubiyaa isku-xidhka, ku xidhitaanka, daboolka iyo masaafada iyagoo la barbardhigayo cutubka ay ka yimaadeen, wuuna sawirayaa.

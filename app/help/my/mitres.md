@@ -2,7 +2,7 @@
 title: Mitre ချိတ်ဆက်မှုများ
 summary: ထောင့်တစ်ခုဖြင့် တွေ့သော I-shape အဖွဲ့ဝင် နှစ်ခုကို ချိတ်ဆက်ပါ: ထောင့်ကို နှစ်ပိုင်းခွဲသော လေယာဉ်ပေါ်တွင် အဆုံးနှစ်ဖက်ကို ဖြတ်ပါ၊ လိုချင်လျှင် end plate၊ bolt နှင့် stiffener များဖြင့်။
 keywords: mitre, miter, mitre joint, knee, haunch, portal frame, ridge, corner, angle cut, skew cut, end plate, bolted end plate, stiffener, ချိတ်ဆက်ရန်
-from: cd8380d4
+from: 16f8e166
 ---
 
 mitre သည် အဆုံးများ ထောင့်တစ်ခုဖြင့် တွေ့သော I-shape အဖွဲ့ဝင် နှစ်ခုကို ချိတ်သည်၊ ဥပမာ portal frame ၏ knee၊ ridge၊ သို့မဟုတ် plan တွင် ထောင့်ကွေးနေသော beam နှစ်ခု။ DetailCraft သည် အဆုံးနှစ်ဖက်ကို ၎င်းတို့ကြား ထောင့်ကို နှစ်ပိုင်းခွဲသော လေယာဉ်ပေါ်တွင် ဖြတ်သည်၊ ထို့ကြောင့် ဖြတ်ထားသော မျက်နှာနှစ်ခု ကိုက်ညီသည်။ လိုချင်လျှင် ဖြတ်ထားသော အဆုံးတစ်ခုစီသို့ end plate ထည့်ပေးပြီး plate နှစ်ခုကို bolt ဖြင့် ချိတ်ကာ အဖွဲ့ဝင်တစ်ခုစီတွင် web stiffener အတွဲတစ်ခု ထည့်သည်။

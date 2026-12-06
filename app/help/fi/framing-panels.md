@@ -2,7 +2,7 @@
 title: Puu- ja kevytteräsrunkoelementit
 summary: Rakenna seinä-, lattia- ja kattoelementit puusta tai kevytteräksestä, ja saa jokainen kappale, sahausluettelo, valmistuspiirustus ja ostettava varasto.
 keywords: runko, puu, puutavara, kevytteräs, kylmämuovattu, tolppa, lattiapalkki, parras, aukkopalkki, kuningastolppa, jakkitolppa, lyhytolppa, sahausluettelo, valmistuspiirustus, elementti
-from: 3e38ffb9
+from: ce57c234
 ---
 
 {{ui:Runko}}-välilehti rakentaa kuvaamistasi elementeistä ne tiedot, joita runkotyön ryhmä ja puutavarakauppa tarvitsevat. Elementit tallennetaan mallitiedostoon.

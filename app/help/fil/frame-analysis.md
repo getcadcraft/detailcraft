@@ -2,7 +2,7 @@
 title: I-analyze ang frame
 summary: Mga puwersa, reactions at deflections ng beams, columns at braces ayon sa pagkakaguhit, sa ilalim ng load cases at combinations na itinakda mo. Tulong sa analysis, hindi code check; hiwalay na hakbang ang design checks.
 keywords: analysis, structural analysis, frame analysis, stiffness method, loads, load case, combination, dead load, live load, self weight, own weight, reactions, bending moment, shear, axial force, deflection, deflected shape, supports, pinned, fixed, release, report, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Hinahanap ng tab na {{ui:Analysis}} sa ibaba ang mga puwersa sa bawat beam, column at brace ng model, ang reactions sa mga base ng column, at kung gaano kalaki ang baluktot ng mga member, para sa mga load na ibibigay mo.

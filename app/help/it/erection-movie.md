@@ -2,7 +2,7 @@
 title: Piano di montaggio e filmato
 summary: Inserisci una gru e la sua tabella di portata, verifica ogni sollevamento rispetto alla tabella in ordine di fase, e salva un filmato di montaggio che si riproduce offline su qualsiasi telefono.
 keywords: montaggio, gru, sollevamento, tabella di portata, raggio, capacità, imbracatura, sequenza, filmato, animazione, telefono, offline, piano di sollevamento
-from: fa7b0133
+from: b0fd0a91
 ---
 
 La scheda {{ui:Erection}} trasforma il modello in un ordine di montaggio e verifica ogni sollevamento rispetto a una gru che si descrive. Pianifica a partire da numeri digitati. Non è un piano di sollevamento: lo redigono l'imbracatore e il gruista.

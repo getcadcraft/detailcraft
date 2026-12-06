@@ -2,7 +2,7 @@
 title: Stahlstäbe nach einer Bemessungsnorm nachweisen
 summary: Lastkombinationen nach ASCE 7 oder EN 1990 bilden, jeden Stahl-I-Querschnitt nach AISC 360 oder EN 1993-1-1 nachweisen und sehen, wie viel seiner Tragfähigkeit jeder Stab ausnutzt. Ein Hilfsmittel, bis eine Fachperson es geprüft hat.
 keywords: Bemessung, Nachweis, Stahlbemessung, Ausnutzung, Utilisation, Tragfähigkeit, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, Lastkombinationen, LRFD, Nationaler Anhang, Knicken, Biegedrillknicken, Querkraft, Biegung, Interaktion, Tragwerk, Studierende, Fachperson
-from: 15685c4e
+from: d8a90e40
 ---
 
 Nachdem Sie die Berechnung ausgeführt haben, wandelt der Block {{ui:Nachweise}} in der Registerkarte {{ui:Berechnung}} die Schnittgrößen für jeden Stahlstab in ein Ergebnis um: wie viel seiner Tragfähigkeit die ungünstigste Kombination ausnutzt.

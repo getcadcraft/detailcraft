@@ -2,7 +2,7 @@
 title: Denah ereksi dan film
 summary: Masukkan crane dan bagan bebannya, lihat setiap pengangkatan diperiksa terhadap bagan menurut urutan fase, dan simpan film ereksi yang dapat diputar tanpa jaringan di ponsel mana pun.
 keywords: ereksi, crane, pengangkatan, bagan beban, radius, kapasitas, rigging, urutan, film, animasi, ponsel, offline, rencana pengangkatan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Tab {{ui:Erection}} mengubah model menjadi urutan ereksi dan memeriksa setiap pengangkatan terhadap crane yang Anda jelaskan. Tab ini merencanakan dari angka yang Anda ketik. Ini bukan rencana pengangkatan: rigger dan operator crane yang membuatnya.

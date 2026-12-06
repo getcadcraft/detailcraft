@@ -2,7 +2,7 @@
 title: Zalihe dobavljača i rokovi isporuke
 summary: Proverite šipke koje vaša lista sečenja kupuje u spisku zaliha dobavljača: ima li dovoljno i koliko se čeka?
 keywords: dobavljač, zaliha, rok isporuke, čeličana, proizvođač, dostupnost, nedostatak, šipke, nabavka, snabdevanje
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Kartica {{ui:Snabdevanje}} proverava svaki presek koji {{ui:Lista sečenja}} kupuje u spisku zaliha dobavljača. Datoteka ostaje u modelu; ništa se nigde ne šalje.

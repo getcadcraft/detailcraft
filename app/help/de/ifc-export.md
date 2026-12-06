@@ -1,60 +1,63 @@
 ---
-title: IFC für die Koordination exportieren
-summary: Eine IFC4-Datei des gesamten Modells schreiben (Stahl, Schrauben, Fundamente und Bewehrung), um sie mit Architekten, Fachplanern und anderer Software zu teilen.
-keywords: ifc, ifc4, ifc2x3, bim, export, import, IFC importieren, Löcher, Schrauben, lose Schrauben, Öffnungen, Verbindungsmittel, Koordination, Modellaustausch, step, openbim, Kollision, Betrachter
-from: cfcb0cd6
+title: IFC exportieren zur Koordination
+summary: Eine IFC-4.3- oder IFC4-Datei des gesamten Modells schreiben, mit Stahl, Schrauben, Fundamenten und Bewehrung, zum Teilen mit Architekten, Ingenieuren und anderer Software.
+keywords: ifc, ifc4, ifc 4.3, ifc4x3, IFC-Version, ifc2x3, BIM, exportieren, importieren, IFC importieren, Löcher, Schrauben, lose Schrauben, Öffnungen, Verbindungsmittel, Koordination, Modellaustausch, step, openBIM, Kollision, Betrachter
+from: 04c2af1a
 ---
 
-Der IFC-Export schreibt das gesamte Modell als eine IFC4-Datei, die BIM-Software und IFC-Betrachter öffnen können.
+Der IFC-Export schreibt das gesamte Modell als eine IFC-Datei, IFC 4.3 oder IFC4, die BIM-Software und IFC-Betrachter öffnen können.
 
 ## Exportieren
 
-1. Wählen Sie {{ui:IFC}} in der Gruppe {{ui:Output}}.
-2. Der Browser lädt `<name>.ifc` herunter. Die Statusleiste zeigt, was enthalten ist, zum Beispiel „IFC4 exportiert: 25 Teile, 88 Verbindungsmittel, 7 Fundamente, 132 Bewehrungsstäbe.“
+1. Wählen Sie {{ui:IFC}} in der Gruppe {{ui:Ausgabe}}.
+2. Wählen Sie die {{ui:IFC-Version}}: {{ui:IFC 4.3 (ADD2)}} oder {{ui:IFC4 (ADD2 TC1)}}. Die zuletzt gewählte ist hervorgehoben.
+3. Der Browser lädt `<name>.ifc` herunter. Bei IFC4 sagt die Statusleiste, was hineingekommen ist, zum Beispiel „IFC4 exportiert: 25 Bauteile, 88 Verbindungsmittel, 7 Fundamente, 132 Bewehrungsstäbe.“
 
-Hat das Modell keine Teile, Fundamente oder Bewehrungsstäbe, zeigt die Statusleiste „Noch nichts zum Exportieren.“
+IFC 4.3 wird zuerst als IFC4 geschrieben und dann mit jedem Wert gegen das Schema 4.3 geprüft und auf 4.3 umgestellt. Nichts wird ohne Hinweis weggelassen: Hat die Umstellung etwas anzumerken, zeigt die Statusleiste, wie viele Hinweise es gibt, und die ersten wenigen.
+
+Hat das Modell keine Bauteile, Fundamente oder Bewehrungsstäbe, sagt die Statusleiste „Noch nichts zu exportieren.“
 
 ## Was in der Datei steht
 
 | In DetailCraft | In der IFC-Datei |
 |---|---|
-| Jede Ebene | Ein Geschoss (IfcBuildingStorey), unter einem Projekt, Grundstück und Gebäude |
+| Jede Ebene | Ein Geschoss (IfcBuildingStorey), unter einem Projekt, Gelände und Gebäude |
 | Raster | Ein IfcGrid mit seinen Achsen und Beschriftungen |
-| Stützen, Träger, Aussteifungen | IfcColumn, IfcBeam, IfcMember (Aussteifung), jeweils eine Extrusion einer Standard-Profilform mit den tatsächlichen Maßen |
+| Stützen, Träger, Aussteifungen | IfcColumn, IfcBeam, IfcMember (Aussteifung), jeweils eine Extrusion einer Standard-Profilform mit ihren echten Abmessungen |
 | Bleche, Kopfplatten, Fußplatten | IfcPlate |
-| Löcher und Ausklinkungen | Öffnungen (IfcOpeningElement), aus dem Teil ausgeschnitten |
-| Ein Stab und seine angeschweißten Bleche | Eine Baugruppe (IfcElementAssembly), mit der Baugruppenkennzeichnung versehen |
+| Löcher und Ausklinkungen | Öffnungen (IfcOpeningElement), aus dem Bauteil geschnitten |
+| Ein Stab und seine geschweißten Bleche | Eine Baugruppe (IfcElementAssembly), mit der Montagemarke gekennzeichnet |
 | Schrauben und Ankerstangen | IfcMechanicalFastener mit Durchmesser und Länge |
-| Fundamente | IfcFooting (Einzelfundament), mit dem Beton als Material |
-| Jeder Stab | IfcReinforcingBar mit Positionsnummer, Durchmesser, Querschnittsfläche und Länge, entlang seiner echten Mittellinie geführt, mit echten Bögen an den Biegungen |
+| Fundamente | IfcFooting (Einzelfundament), mit dem Betontext als Material |
+| Jeder Bewehrungsstab | IfcReinforcingBar mit seiner Stabmarke, Durchmesser, Fläche und Länge, entlang seiner echten Mittellinie mit echten Bögen an den Biegungen geführt |
 
-Die Kennzeichnung jedes Teils ist seine Positionsnummer. Jedes Element trägt außerdem einen Eigenschaftssatz „DetailCraft“ mit seinen Kennzeichnungen, dem Profil und dem Gewicht. Jedes Element steht im höchsten Geschoss, das auf oder unter seinem tiefsten Punkt liegt. Materialien werden nach Güte gruppiert.
+Die Kennzeichnung jedes Bauteils ist seine Positionsnummer. Jedes Element trägt außerdem einen Eigenschaftssatz „DetailCraft“ mit seinen Marken, dem Profil und dem Gewicht. Jedes Element liegt im höchsten Geschoss am oder unter seinem tiefsten Punkt. Materialien werden nach Güte gruppiert.
 
-## Stabile IDs für erneuten Export
+## Stabile IDs für erneute Exporte
 
-Jede IFC-ID (GlobalId) eines Elements wird aus dem Modellnamen und der eigenen ID des Elements im Modell berechnet. Exportieren Sie dasselbe Modell zweimal, stimmen die IDs überein, sodass Software, die Versionen vergleicht, erkennen kann, was sich geändert hat.
+Die IFC-ID (GlobalId) jedes Elements wird aus dem Modellnamen und der eigenen ID des Elements im Modell berechnet. Exportieren Sie dasselbe Modell zweimal, stimmen die IDs überein, sodass Software, die Versionen vergleicht, erkennen kann, was sich geändert hat.
 
 :::warning
-Wenn Sie das Modell umbenennen, ändert sich jede ID. Behalten Sie den Modellnamen zwischen den Ausgaben eines Projekts bei.
+Eine Umbenennung des Modells ändert jede ID. Behalten Sie den Modellnamen zwischen den Herausgaben eines Projekts bei.
 :::
 
 ## Prüfen
 
-Die IFC-Dateien von DetailCraft werden in der Testsuite von einem unabhängigen IFC-Leser eingelesen. Programme unterscheiden sich darin, wie sie IFC lesen. Öffnen Sie die Datei deshalb in der Software Ihres Teams, bevor Sie sich darauf verlassen. Die App BimCraft von CadCraft öffnet IFC-Dateien ebenfalls.
+Die IFC-Dateien von DetailCraft werden in der Testsuite von einem unabhängigen IFC-Leser wieder eingelesen. Programme unterscheiden sich darin, wie sie IFC lesen. Öffnen Sie die Datei daher in der Software Ihres Teams, bevor Sie sich darauf verlassen. Die App BimCraft von CadCraft öffnet IFC-Dateien ebenfalls.
 
-## Noch nicht verfügbar
+## Noch nicht
 
-- Verbindungen, Fundamente und Bewehrung aus einer IFC-Datei übernehmen. {{ui:Import IFC}} übernimmt Träger, Stützen, Stäbe, Bleche, Raster, Ebenen, Löcher, Ausklinkungen und Schrauben und listet auf, was es ausgelassen hat.
+- Anschlüsse, Fundamente und Bewehrung aus einer IFC-Datei übernehmen. {{ui:IFC importieren}} übernimmt Träger, Stützen, Stäbe, Bleche, Raster, Ebenen, Löcher, Ausklinkungen und Schrauben und listet auf, was weggelassen wurde.
 - Analytische oder statische Berechnungsdaten.
-- Alles außer der IFC4-Referenzansicht.
+- Alles andere als die IFC4-Referenzansicht.
 
-## Importieren
+## Import
 
-{{ui:Import IFC}} in der Gruppe {{ui:File}} (oder das Ziehen einer `.ifc`-Datei in die Ansicht) erstellt aus einer IFC2X3- oder IFC4-Datei ein neues Modell:
+{{ui:IFC importieren}} in der Gruppe {{ui:Datei}} (oder das Ablegen einer `.ifc`-Datei auf der Ansicht) erstellt ein neues Modell aus einer IFC2X3- oder IFC4-Datei:
 
-- **Träger, Stützen, Stäbe (Aussteifungen) und Bleche**, deren Körper ein einzelnes extrudiertes Profil ist, das DetailCraft kennt, dem Katalog zugeordnet oder als benutzerdefiniertes Profil übernommen; **Raster** und **Ebenen** aus dem Raster und den Geschossen der Datei.
-- **Löcher:** jede runde Öffnung (IfcOpeningElement, die ein übernommenes Teil durchbricht), rechtwinklig zu einer der Flächen des Teils: am Steg oder an den Flanschen eines I- oder U-Profils, an den Wänden eines Rohrs, an einer Platte, an den Schenkeln eines Winkels. Ein Loch durch beide Wände eines Rohrs wird nur einmal übernommen.
-- **Ausklinkungen:** eine rechteckige Öffnung, die bei einem I- oder U-Profil die volle Breite von einem Ende aus einnimmt, von oben nach unten oder von unten nach oben.
-- **Schrauben:** jedes IfcMechanicalFastener oder IfcFastener mit Durchmesser, Länge, Güte und Art (Schraube oder Ankerstange) als **lose Schraube**. Lose Schrauben werden in der Ansicht, der Stückliste und im IFC-Export angezeigt und bleiben an ihrem Ort, wenn Sie Stäbe verschieben. Der Bereich {{ui:Properties}} zählt sie, wenn nichts ausgewählt ist, und hat {{ui:Remove loose bolts}} für den Fall, dass Sie stattdessen Anschlüsse hinzufügen.
+- **Träger, Stützen, Stäbe (Aussteifungen) und Bleche**, deren Körper ein extrudiertes Profil ist, das DetailCraft kennt, passend zum Katalog oder als eigenes Profil übernommen; **Raster** und **Ebenen** aus Raster und Geschossen der Datei.
+- **Löcher:** jede runde Öffnung (IfcOpeningElement), die ein übernommenes Bauteil durchbricht, rechtwinklig zu einer der Flächen des Bauteils: Steg oder Flansche eines I- oder U-Profils, die Wände eines Rohrs, eine Platte, die Schenkel eines Winkels. Ein Loch durch beide Wände eines Rohrs wird nur einmal übernommen.
+- **Ausklinkungen:** eine rechteckige Öffnung, die von einem Ende aus die volle Breite eines I- oder U-Profils einnimmt, von oben nach unten oder von unten nach oben.
+- **Schrauben:** jedes IfcMechanicalFastener oder IfcFastener, mit Durchmesser, Länge, Güte und Art (Schraube oder Ankerstange), als **lose Schraube**. Lose Schrauben erscheinen in der Ansicht, der Stückliste und dem IFC-Export und bleiben an ihrem Ort, wenn Sie Stäbe verschieben. Der Bereich {{ui:Eigenschaften}} zählt bei nichts Ausgewähltem die losen Schrauben und hat {{ui:Lose Schrauben entfernen}} für den Fall, dass Sie stattdessen Anschlüsse hinzufügen.
 
-Der Bericht listet alles Übrige nach Klasse auf, mit dem Grund, warum es ausgelassen wurde: Wände und Decken, Fundamente und Bewehrung, geschlitzte Löcher, Löcher in Rundrohren, Anschlüsse (eine IFC-Datei enthält deren Bleche und Schrauben, aber nicht die Regel, die sie erzeugt hat).
+Der Bericht listet alles Übrige nach Klasse mit dem Grund für das Weglassen auf: Wände und Decken, Fundamente und Bewehrungsstäbe, Langlöcher, Löcher in runden Rohren, Anschlüsse (eine IFC-Datei enthält deren Bleche und Schrauben, nicht die Regel, die sie erzeugt hat).

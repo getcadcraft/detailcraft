@@ -2,7 +2,7 @@
 title: Patikrinkite IFC eksportą pagal kliento IDS
 summary: Įkelkite jums pateiktą .ids failą ir Problemos skiltyje pamatykite kiekvieną eksportuotą detalę, kuri jo neatitinka, prieš siųsdami IFC.
 keywords: ids, informacijos pateikimo specifikacija, buildingsmart, reikalavimai, pristatymas, tikrinimas, patikra, kokybės kontrolė, IFC eksportas, savybė, medžiaga, pirkimas
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Ką darysite

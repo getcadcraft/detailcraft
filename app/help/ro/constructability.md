@@ -2,7 +2,7 @@
 title: Verificări de constructibilitate
 summary: Probleme pentru lucrurile pe care un detaliator le observă cu ochiul: un șurub la care cheia nu ajunge, șuruburi prea apropiate pentru cheie tubulară, suduri de colț în afara limitelor de dimensiune, suduri la care aparatul nu ajunge și țevi care țin apă.
 keywords: constructibilitate, cheie, cheie tubulară, acces la șuruburi, strângere, dimensiune sudură, sudură de colț, sudură minimă, sudură maximă, apă, gaură de aerisire, gaură de scurgere, galvanizare, secțiune tubulară, probleme
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft caută patru feluri de probleme pe care nicio verificare de rezistență nu le găsește și le listează în panoul {{ui:Probleme}}. Sunt avertismente și note de privit, nu erori: modelul se construiește oricum.

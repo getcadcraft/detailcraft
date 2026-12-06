@@ -2,7 +2,7 @@
 title: Eksportér stålmodellen som USD
 summary: Skriv alle dele og samlinger som USD til renderingsprogrammer, scenesamling og andet 3D-software, med positionsnumre, profiler og vægte.
 keywords: usd, usda, usdc, usdz, openusd, eksport, stål, samling, positionsnumre, profiler, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Vælg {{ui:USD}} i gruppen {{ui:Uddata}}.

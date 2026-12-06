@@ -2,7 +2,7 @@
 title: Kesish roʻyxati
 summary: Tirgaklar, ustunlar, boʻgʻinlar va zinapoya tayanchlarini arra izini hisobga olib standart uzunliklarga joylashtiring va nechta sterjen sotib olish hamda chiqindini koʻring.
 keywords: kesish roʻyxati, joylashtirish, standart uzunlik, sterjen, arra izi, arra, qoldiq, chiqindi, birlashtirish, sotib olish, bir nechta
-from: 81d06ce5
+from: 985ed36c
 ---
 
 {{ui:Kesish roʻyxati}} varagʻi, koʻrinish ostida, model chiziqli detallarini standart sterjenlardan qanday kesish mumkinligini hisoblaydi: har bir profil va material uchun har bir uzunlikdan nechta sterjen sotib olish kerak, har bir sterjenga nima tushishi va chiqindi.

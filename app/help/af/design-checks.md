@@ -2,7 +2,7 @@
 title: Kontroleer staallede volgens 'n ontwerpkode
 summary: Maak lastkombinasies uit ASCE 7 of EN 1990, kontroleer elke staal-I-profiel teen AISC 360 of EN 1993-1-1, en sien hoeveel van sy kapasiteit elke lid gebruik. 'n Hulpmiddel totdat 'n ingenieur dit nagesien het.
 keywords: ontwerp, ontwerpkontrole, staalontwerp, benutting, utilisation, utilization, kapasiteit, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, lastkombinasies, LRFD, Nasionale Bylae, knik, sywaarts-torsiële knik, skuif, buiging, interaksie, struktureel, studente, ingenieur
-from: 15685c4e
+from: d8a90e40
 ---
 
 Nadat jy die ontleding laat loop het, verander die {{ui:Ontwerpkontroles}}-blok in die {{ui:Ontleding}}-oortjie sy kragte in 'n uitspraak vir elke staallid: hoeveel van sy kapasiteit die swakste kombinasie gebruik.

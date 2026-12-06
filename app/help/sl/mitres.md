@@ -2,7 +2,7 @@
 title: Zajeralni spoji
 summary: Povežite dva nosilca I-profila, ki se stikata pod kotom: oba konca odrežite na ravnini, ki razpolavlja kot, s čelnimi ploščami, vijaki in ojačitvami, če jih želite.
 keywords: zajeralni spoj, zajeral, zajeralni spoj, koleno, rama, portalni okvir, sleme, vogal, rez pod kotom, poševni rez, čelna plošča, privijačena čelna plošča, ojačitev, poveži
-from: cd8380d4
+from: 16f8e166
 ---
 
 Zajeral poveže dva nosilca I-profila, katerih konca se stikata pod kotom, kot je koleno portalnega okvirja, sleme ali dva nosilca, ki obračata vogal v tlorisu. DetailCraft oba konca odreže na ravnini, ki razpolavlja kot med njima, tako da se odrezani ploskvi ujemata. Če želite, doda čelno ploščo na vsak odrezan konec, privije obe plošči skupaj in vstavi par rebrnih ojačitev v vsak element.

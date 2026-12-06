@@ -2,7 +2,7 @@
 title: Chi tiết dầm, cột, sàn và tường bê tông cốt thép
 summary: Thêm dầm, cột, sàn và tường bê tông theo lưới, đặt thanh thép, cốt đai và đai, kiểm tra nối chồng và neo theo ACI 318-19 hoặc EN 1992-1-1, rồi lập bản vẽ thi công và bảng uốn thép.
 keywords: bê tông cốt thép, thép thanh, cốt thép, dầm, cột, sàn, tường, cốt đai, đai, móc, nối chồng, nối chồng ghép, neo, chiều dài phát triển, ld, ldh, lbd, lớp bảo vệ, khoảng cách, thép gia cường lỗ, lưới thép, ký hiệu thép, bảng uốn thép, bbs, bản vẽ thi công, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, nhập IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Tab {{ui:Bê tông}} bên dưới khung nhìn chi tiết hóa các thanh của dầm, cột, sàn và tường bê tông. Bạn đưa kích thước và các thanh; DetailCraft đặt từng thanh, đánh số, kiểm tra nối chồng, neo, lớp bảo vệ và khoảng cách theo điều khoản mà chúng xuất phát, rồi vẽ ra.

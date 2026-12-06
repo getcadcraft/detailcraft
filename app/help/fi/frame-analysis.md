@@ -2,7 +2,7 @@
 title: Analysoi runko
 summary: Sauvojen, palkkien, pilarien ja tukisauvojen voimat, reaktiot ja taipumat piirrettyinä, asettamillasi kuormitustapauksilla ja yhdistelmillä. Analyysiapu, ei normitarkistus; mitoitustarkistukset ovat erillinen vaihe.
 keywords: analyysi, rakenneanalyysi, runkoanalyysi, jäykkyysmenetelmä, kuormat, kuormitustapaus, yhdistelmä, pysyvä kuorma, hyötykuorma, omapaino, reaktiot, taivutusmomentti, leikkausvoima, normaalivoima, taipuma, taipumamuoto, tuet, nivelellinen, jäykkä, vapautus, raportti, pdf, csv, CraftScript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 {{ui:Analyysi}}-välilehti alareunassa löytää mallin jokaisen palkin, pilarin ja tukisauvan voimat, pilarien jalkojen reaktiot ja sauvojen taipumat antamillesi kuormille.

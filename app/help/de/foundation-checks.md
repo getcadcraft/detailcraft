@@ -2,7 +2,7 @@
 title: Fundamentprüfungen
 summary: Einzelfundamente, kombinierte Fundamente und Plattengründungen auf dem von Ihnen beschriebenen Boden prüfen, dazu Setzung, eine biegsame Platte auf Federn, Pfahlgruppen und Stützmauern. Eine Hilfe für die Prüfung durch einen Ingenieur.
 keywords: Gründung, Fundament, kombiniertes Fundament, Platte, Setzung, Bettungsmodul, Federn, Randstütze, Eckstütze, Sohldruck, Gleiten, Kippen, Durchstanzen, einachsige Querkraft, Biegung, Verankerung, Mindestbewehrung, Pfahlgruppe, Stützmauer, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

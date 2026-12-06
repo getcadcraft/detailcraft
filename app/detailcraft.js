@@ -33,7 +33,7 @@
  * window.detailcraft exposes the model and actions for the browser check.
  */
 import { el, fillDl } from './ui-util.js';
-import { Model, olderCopy, starterState, gridsFromSpacings, spacingsOf, nodeName, pointAt, MATERIALS, defaultsFor, connPhase, recoverText } from './model.js';
+import { Model, modelFromImport, olderCopy, starterState, gridsFromSpacings, spacingsOf, nodeName, pointAt, MATERIALS, defaultsFor, connPhase, recoverText } from './model.js';
 import { followJournal } from './history/index.js';   // 0.10 PERF.24
 import { getProfile, catalogGroups, plateName, CUSTOM_KINDS, describe, holeFaces, cleanCustom, cleanLibrary } from './profiles.js';
 import { build } from './build.js';
@@ -96,6 +96,7 @@ import { mountManyProps } from './many-props-ui.js';
 import { mountToolOptions } from './tool-options-ui.js';
 import { mountConnAdd } from './conn-add-ui.js';
 import { mountPlace } from './place-ui.js';
+import { mountPlant } from './plant-ui.js';   // 0.13 FX.745: Place > Plant steel
 
 const root = document.querySelector('[data-detailcraft]');
 if (root) start(root);
@@ -514,7 +515,7 @@ async function start(root) {
     switch (a) {
       case 'new': return newModel();
       case 'close': return newModel(true);   // 0.12 FX.666 (m-1711): close = back to an empty model (asks about unsaved changes)
-      case 'open': return pickAndOpen(OPEN_TYPES);
+      case 'open': return pickAndOpen(openTypes());
       case 'import': return pickAndOpen(IFC_TYPES);
       case 'save': return saveModel();
       case 'save-older': return saveOlder();   // 0.11 DC.27
@@ -526,6 +527,7 @@ async function start(root) {
       case 'gusset': return addGussets();
       case 'mitre': return addMitres();
       case 'similar': return applySimilar();
+      case 'plant': { const g = ST.sel?.kind === 'member' ? ST.model.member(ST.sel.id)?.gen : null; return openPlant(g ? { id: g.slice(0, g.indexOf(':')) } : {}); }   // 0.13 FX.745: a rack member selected opens its rack
       case 'undo': { const l = ST.model.undo(); print(l ? tr('app.undo.done', { label: l }) : tr('app.undo.nothing')); return; }
       case 'redo': { const l = ST.model.redo(); print(l ? tr('app.redo.done', { label: l }) : tr('app.redo.nothing')); return; }
       case 'delete': return deleteSelection();
@@ -998,7 +1000,9 @@ async function start(root) {
     get settings() { return ST.settings; },
   });
 
+  const { openPlant } = mountPlant({ ST, print, edit, field, numIn, textIn, selectIn, profileOptions, materialOptions, root, restoreFocus });   // 0.13 FX.745
   const { memberProps } = mountMemberProps({
+    get openPlant() { return openPlant; }, renderProps,
     ST, print, edit, deleteSelection, addEndPlates, addShearTabs, addBasePlate, phaseField, field, numIn, textIn, selectIn, profileOptions, materialOptions, positionOptions, ROW_START, xfBlock,
     get openShop() { return openShop; },
     get r1() { return r1; },
@@ -1089,6 +1093,8 @@ async function start(root) {
   const fileHost = getHost({ app: 'detailcraft' });
   const MODEL_TYPES = [{ description: 'DetailCraft', extensions: ['.detailcraft'] }];   // i18n-ignore: a file type label the OS shows   // DC.130: Save writes .detailcraft (the same JSON inside)
   const IFC_TYPES = [{ description: 'IFC', extensions: ['.ifc'] }];             // i18n-ignore
+  /** Open's file types, plus what add-on importers read (window.ccAddons.importers()). */
+  const openTypes = () => { const ext = [...new Set((window.ccAddons?.importers?.() || []).flatMap((i) => i.extensions || []))]; return ext.length ? [...OPEN_TYPES, { description: 'Add-on files', extensions: ext }] : OPEN_TYPES; };   // i18n-ignore
   const OPEN_TYPES = [{ description: 'DetailCraft, IFC, project bundle', extensions: ['.detailcraft', '.json', '.ifc', '.ccbundle', '.zip'] }];   // i18n-ignore   // DC.130: Open takes the new name and an older .json
   ST.saveTarget = null;               // the HostFile the open model came from, when it can be written in place
   /** Every export and download: a copy (the browser downloads it; the desktop asks where). */
@@ -1099,6 +1105,7 @@ async function start(root) {
     select: (refs) => { setTool('select'); setSelection(refs); return selected().length; },
     busy: () => (ST.pending ? 'placing a member' : ST.moveRefs ? 'moving parts' : ST.tool === 'paste' ? 'pasting' : null),   // i18n-ignore: read by the assistant
     save: saveModel,
+    hasFile: () => !!ST.saveTarget,   // headless (AGENTS-SPEC § 9f): model_save without a path needs a file the model already has
     usd: async (format) => {   // 0.7 AS.6: as Output › USD (exportUsd) makes it
       const { steelUsd } = await import('./usd-detailcraft.js');
       const r = steelUsd(ST.built, ST.marks, { format, name: safeName() });
@@ -1193,9 +1200,21 @@ async function start(root) {
     print(tr('bundle.model', { file: file.name }));
     return openIfc(r.files[0]);
   }
+  /** 0.12: a file an add-on importer reads (e.g. Steel shop files: .nc1). The importer returns { detailcraft: { name, members, notes } } (model.js modelFromImport). */
+  async function openFromAddon(file, imp) {
+    if (!(await confirmDiscard())) return;
+    try {
+      const got = await imp.read(file);
+      if (!got || !got.detailcraft) throw new Error(tr('app.file.wrong-type.native'));
+      const { model } = modelFromImport(got.detailcraft);
+      setModel(model); setTool('select');
+      print([tr('app.file.opened', { file: file.name }), ...(got.detailcraft.notes || [])].join(' '));
+    } catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); await refuseFile(file); }
+  }
   async function openFile(file) {
     if (/\.ccbundle$|ccbundle\.zip$/i.test(file.name)) return openBundleModel(file);
     if (/\.ifc$/i.test(file.name)) return openIfc(file);
+    { const imp = window.ccAddons?.importerFor?.(file.name); if (imp) return openFromAddon(file, imp); }   // 0.12: an add-on that reads this kind of file (api.files.importer) is asked before the app refuses it, as BimCraft does
     if (!/\.(detailcraft|json)$/i.test(file.name)) { print(tr('app.file.wrong-type.native')); await refuseFile(file); return; }   // DC.130: the new name or an older .json (m.load checks the content)
     if (file.size > 400 * 1024 * 1024) { print(tr('app.file.too-big')); await refuseFile(file); return; }   // PERF.20 (scale-11): one string still fits at 400 MB; the model keeps its first 20,000 members and says so in a warning
     if (!(await confirmDiscard())) return;

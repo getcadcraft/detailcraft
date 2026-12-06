@@ -2,7 +2,7 @@
 title: Provjere temelja
 summary: Provjerite temelje, kombinirane temelje i temeljne ploče na tlu koje opisujete, slijeganje, fleksibilnu ploču na oprugama, skupine pilota i potporne zidove. Pomoć inženjeru pri provjeri.
 keywords: temelj, kombinirani temelj, temeljna ploča, slijeganje, modul ležišta, opruge, rubni stup, kutni stup, nosivost, klizanje, prevrtanje, proboj, jednosmjerni posmik, savijanje, sidrenje, minimalna armatura, skupina pilota, potporni zid, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

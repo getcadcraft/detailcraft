@@ -2,7 +2,7 @@
 title: Ekspor model baja sebagai USD
 summary: Tulis setiap bagian dan rakitan sebagai USD untuk program rendering, penyusunan adegan, dan perangkat lunak 3D lainnya, dengan tanda, profil, dan berat.
 keywords: usd, usda, usdc, usdz, openusd, ekspor, baja, rakitan, tanda, profil, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Pilih {{ui:USD}} di grup {{ui:Keluaran}}.

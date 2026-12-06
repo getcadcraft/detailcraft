@@ -2,7 +2,7 @@
 title: Exportar o modelo em aço como USD
 summary: Escreva cada peça e montagem em USD para programas de renderização, montagem de cenas e outro software 3D, com marcas, perfis e pesos.
 keywords: usd, usda, usdc, usdz, openusd, exportar, aço, montagem, marcas, perfis, renderização
-from: c3f67931
+from: b276806d
 ---
 
 1. Escolha {{ui:USD}} no grupo {{ui:Saída}}.

@@ -2,7 +2,7 @@
 title: Îmbinări în gerunj
 summary: Uniți două bare cu profil I care se întâlnesc sub un unghi: ambele capete tăiate în planul care înjumătățește unghiul, cu plăci de capăt, șuruburi și rigidizări, dacă doriți.
 keywords: gerunj, mitră, îmbinare în gerunj, nod, consolă, cadru portal, coamă, colț, tăiere sub unghi, tăiere oblică, placă de capăt, placă de capăt înșurubată, rigidizare, îmbinare
-from: cd8380d4
+from: 16f8e166
 ---
 
 Un gerunj unește două bare cu profil I ale căror capete se întâlnesc sub un unghi, cum ar fi colțul unui cadru portal, o coamă sau două grinzi care fac un colț în plan. DetailCraft taie ambele capete în planul care înjumătățește unghiul dintre ele, astfel încât cele două fețe tăiate se potrivesc. Dacă doriți, adaugă o placă de capăt la fiecare capăt tăiat, înșurubează cele două plăci între ele și pune o pereche de rigidizări de inimă în fiecare bară.

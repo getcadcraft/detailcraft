@@ -2,7 +2,7 @@
 title: Isitoko somhlinzeki nezikhathi zokulethwa
 summary: Hlola amabha esitoko uhlu lwakho lokusika olukuthengayo ngohlu lwesitoko somhlinzeki: ukhona yini ngokwanele, futhi ukulinda kuzothatha isikhathi esingakanani?
 keywords: umhlinzeki, isitoko, isikhathi sokulethwa, iyadi yensimbi, umbhida, ukutholakala, ukuhlinzekwa kwangemuva, amabha, ukuthenga, ukuhlinzeka
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Ithebhu {{ui:Ukuhlinzeka}} ibheka ngayinye yezigaba {{ui:Uhlu lokusika}} oluyithengayo ohlwini lwesitoko somhlinzeki. Ifayela lihlala emodelini; akukho lutho oluthunyelwa noma kuphi.

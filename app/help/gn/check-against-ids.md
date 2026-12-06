@@ -2,7 +2,7 @@
 title: Chequear IFC exportación IDS cliente-pe
 summary: Cargá .ids archivo oguahẽva ha ehecha opavave exportado parte ndoikóiva Problems-pe, IFC omondo mboyve.
 keywords: ids, information delivery specification, buildingsmart, requisitos, entrega, chequeo, validación, qa, exportación ifc, propiedad, material, compras
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Mba'épa rejapóta

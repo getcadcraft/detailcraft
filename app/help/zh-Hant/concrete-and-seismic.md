@@ -2,7 +2,7 @@
 title: 檢查混凝土構件並建立耐震載重
 summary: 設定混凝土樑與柱的鋼筋，依 ACI 318-19 檢查，依 ASCE 7-22 在剛性樓板上建立等效側向力，並查看層間位移。供工程師檢核的輔助工具。
 keywords: 混凝土, concrete, 鋼筋混凝土, reinforced concrete, ACI 318, ACI 318-19, 鋼筋, rebar, 樑, beam, 柱, column, 剪力, shear, 箍筋, ties, 耐震, seismic, 地震, earthquake, 等效側向力, equivalent lateral force, ELF, ASCE 7-22, 位移, drift, 層間位移, storey drift, 樓板, floors, 剛性隔板, rigid diaphragm, 層重, story weight, 利用率, utilisation, utilization, 結構, structural, 工程師, engineer
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:混凝土構件}} 與 {{ui:耐震載重}} 區塊位於 {{ui:分析}} 索引標籤中，會檢查鋼筋混凝土樑與柱，並建立框架樓板上的地震側向力。兩者皆依 {{ui:分析}} 索引標籤的執行結果進行，並與模型一起儲存。

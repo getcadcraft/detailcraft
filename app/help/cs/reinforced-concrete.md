@@ -2,7 +2,7 @@
 title: Detailování železobetonových trámů, sloupů, desek a stěn
 summary: Přidejte betonové trámy, sloupy, desky a stěny podle os, doplňte jim pruty, třmínky a svorky, zkontrolujte přesahy a kotvení podle ACI 318-19 nebo EN 1992-1-1 a vytvořte dílenské výkresy a výkazy ohybů.
 keywords: železobeton, výztuž, armování, trám, sloup, deska, stěna, třmínky, spony, svorky, háky, přesahy, přesah, kotvení, délka kotvení, ld, ldh, lbd, krytí, rozteč, doplňující pruty, otvory, sítě, označení výztuže, výkaz ohybů, bbs, dílenský výkres, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, import IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Karta {{ui:Beton}} pod pohledem podrobně popisuje pruty betonových trámů, sloupů, desek a stěn. Zadáte rozměry a pruty; DetailCraft umístí každý prut, očísluje jej, zkontroluje přesahy, kotvení, krytí a rozteče proti článku, ze kterého pochází, a vykreslí jej.

@@ -2,7 +2,7 @@
 title: Verskaffer se voorraad en leweringstye
 summary: Kontroleer die voorraadstawe wat jou snylys koop teen ’n verskaffer se voorraadlys: is daar genoeg, en hoe lank is die wag?
 keywords: verskaffer, voorraad, leweringstyd, staalwerf, meul, beskikbaarheid, agterstand, stawe, aankoop, voorsiening
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Die {{ui:Voorsiening}}-oortjie soek elke afdeling wat die {{ui:Snylys}} koop op in ’n verskaffer se voorraadlys. Die lêer bly in die model; niks word êrens gestuur nie.

@@ -170,11 +170,17 @@ export function writeNc1(part, info) {
 
 /** A strict reader for what writeNc1 writes (and the common subset others write): { header, blocks }. */
 export function readNc1(text) {
-  const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '' && !l.startsWith('**'));
-  if (lines[0] !== 'ST') throw new Error(t('nc.read.start'));
+  // The header is positional: a blank line there is a real, empty field (a shop may leave the drawing or the phase empty), so blank lines
+  // are kept until the first block starts. Dropping them shifted every later field by one, silently.
+  const raw = text.split(/\r?\n/).filter((l) => !l.startsWith('**'));
+  let s = 0;
+  while (s < raw.length && raw[s].trim() === '') s++;
+  if (raw[s] !== 'ST') throw new Error(t('nc.read.start'));
   const header = [];
-  let i = 1;
-  while (i < lines.length && !/^[A-Z]{2}$/.test(lines[i])) header.push(lines[i++].trim());
+  let h0 = s + 1;
+  while (h0 < raw.length && !/^[A-Z]{2}$/.test(raw[h0])) header.push(raw[h0++].trim());
+  const lines = raw.slice(h0).filter((l) => l.trim() !== '');
+  let i = 0;
   if (header.length < 20) throw new Error(t('nc.read.fields', { n: header.length, min: 20 }));
   const h = {
     order: header[0], drawing: header[1], phase: header[2], piece: header[3], steel: header[4], quantity: Number(header[5]),

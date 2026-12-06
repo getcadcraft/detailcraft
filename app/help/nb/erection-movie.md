@@ -2,7 +2,7 @@
 title: Monteringsplan og film
 summary: Legg inn en kran og dens lastdiagram, se hvert løft kontrollert mot diagrammet i fasenes rekkefølge, og lagre en monteringsfilm som spilles av frakoblet på en hvilken som helst telefon.
 keywords: montasje, kran, løft, lastdiagram, radius, kapasitet, rigging, rekkefølge, film, animasjon, telefon, frakoblet, løfteplan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Fanen {{ui:Montasje}} gjør modellen om til en monteringsrekkefølge og kontrollerer hvert løft mot en kran du beskriver. Den planlegger ut fra tall du skriver inn. Den er ikke en løfteplan: rigger og kranfører lager den.

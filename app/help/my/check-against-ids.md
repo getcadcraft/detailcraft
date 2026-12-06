@@ -2,7 +2,7 @@
 title: ဖောက်သည်၏ IDS နှင့် IFC export ကို စစ်ဆေးရန်
 summary: သင်ရရှိထားသော .ids ဖိုင်ကို တင်ပြီး IFC မပို့မီ Problems တွင် ၎င်းနှင့် မကိုက်ညီသော export အစိတ်အပိုင်းတိုင်းကို ကြည့်ပါ။
 keywords: ids, information delivery specification, buildingsmart, requirements, delivery, check, validation, qa, ifc export, property, material, procurement
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## သင်လုပ်မည့်အရာ

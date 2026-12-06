@@ -2,7 +2,7 @@
 title: Kontroleer die sweise waar lede ontmoet
 summary: Na die ontwerpkontrole, toets die hoek- en stompsweise rondom elke lid waar dit 'n ander lid of 'n steun ontmoet, teen AISC 360-16 Hoofstuk J of EN 1993-1-8, en sien watter sweisgroep die meeste gebruik word en onder watter kombinasie. 'n Hulpmiddel totdat 'n ingenieur dit nagesien het.
 keywords: sweis, sweise, sweiskontrole, hoeklas, stompsweis, volle deurdringing, AISC 360, EN 1993-1-8, sweisgroep, benutting, utilisation, kapasiteit, verbinding, struktureel, ingenieur
-from: e8eebbe6
+from: ac05a949
 ---
 
 Die {{ui:Sweiskontroles}}-blok in die {{ui:Ontleding}}-oortjie, onder {{ui:Ontwerpkontroles}}, neem die kragte van die laaste opgeloste raamwerk en die sterkte-kombinasies wat jy gemaak het, en toets die sweis rondom elke lid by elke verbinding: waar 'n lid 'n ander lid ontmoet, of op 'n steun staan.

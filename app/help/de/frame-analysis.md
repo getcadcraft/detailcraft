@@ -2,7 +2,7 @@
 title: Rahmen berechnen
 summary: Kräfte, Auflagerreaktionen und Verformungen der Träger, Stützen und Aussteifungen wie gezeichnet, unter Lastfällen und Kombinationen, die Sie festlegen. Eine Berechnungshilfe, keine Bemessungsprüfung; die Bemessungsprüfungen sind ein eigener Schritt.
 keywords: Berechnung, Tragwerksberechnung, Rahmenberechnung, Steifigkeitsverfahren, Lasten, Lastfall, Kombination, Eigenlast, Eigengewicht, Auflagerreaktionen, Biegemoment, Querkraft, Normalkraft, Verformung, Verformungsfigur, Auflager, gelenkig, eingespannt, Gelenk, Bericht, PDF, CSV, CraftScript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Der Reiter {{ui:Berechnung}} unten ermittelt die Kräfte in jedem Träger, jeder Stütze und jeder Aussteifung des Modells, die Reaktionen an den Stützenfüßen und wie stark sich die Stäbe biegen, für die Lasten, die Sie angeben.

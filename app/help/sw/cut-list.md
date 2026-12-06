@@ -2,7 +2,7 @@
 title: Orodha ya kukata
 summary: Panga mihimili, nguzo, mabamba ya kukaza na mifuatano ya ngazi kwenye urefu wa akiba, ukiwa na upana wa msumeno, na uone fimbo ngapi za kununua na taka.
 keywords: orodha ya kukata, kupanga vipande, urefu wa akiba, fimbo, upana wa msumeno, kipande cha ziada, chakavu, taka, kuunganisha, ununuzi, nyingi
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Kichupo cha {{ui:Cut list}}, chini ya mwonekano, kinaamua jinsi ya kukata sehemu za mstari za modeli kutoka fimbo za akiba: fimbo ngapi za kila urefu za kununua kwa kila wasifu na nyenzo, kinachowekwa kwenye kila fimbo, na taka.

@@ -2,7 +2,7 @@
 title: IFC dışa aktarımını bir müşterinin IDS'ine karşı denetleyin
 summary: Size verilen .ids dosyasını yükleyin ve IFC'yi göndermeden önce bu dosyayı karşılamayan her dışa aktarılan parçayı Sorunlar'da görün.
 keywords: ids, bilgi teslim şartnamesi, buildingsmart, gereksinimler, teslim, denetim, doğrulama, kalite, ifc dışa aktarımı, özellik, malzeme, satın alma
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Ne yapacaksınız

@@ -2,7 +2,7 @@
 title: Supplier stock at lead time
 summary: Suriin ang mga stock bar na binibili ng iyong cut list laban sa stock list ng supplier: sapat ba, at gaano katagal ang paghihintay?
 keywords: supplier, stock, lead time, steel yard, mill, availability, backorder, mga bar, procurement, supply
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Tinitingnan ng tab na {{ui:Supply}} ang bawat seksyon na binibili ng {{ui:Cut list}} sa stock list ng isang supplier. Nananatili ang file sa model; walang ipinapadalang kahit saan.

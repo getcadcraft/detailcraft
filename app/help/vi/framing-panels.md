@@ -2,7 +2,7 @@
 title: Panel khung gỗ và thép mỏng
 summary: Dựng các panel tường, sàn và mái bằng gỗ hoặc thép mỏng, với mọi chi tiết, danh sách cắt, bản vẽ thi công và phôi cần mua.
 keywords: khung, gỗ, gỗ xẻ, thép mỏng, thép tạo hình nguội, thanh đứng, xà, kèo, dầm đỡ, dầm đầu, thanh đứng đầu, thanh đứng chân, thanh lửng, danh sách cắt, bản vẽ thi công, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Thẻ {{ui:Khung sườn}} dựng các panel bạn mô tả và cho bạn những gì tổ thi công khung và xưởng gỗ cần. Các panel được lưu trong tệp mô hình.

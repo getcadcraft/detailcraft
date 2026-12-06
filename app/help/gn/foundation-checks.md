@@ -2,7 +2,7 @@
 title: Verificaciones de cimentación
 summary: Verificá zapatas, zapatas combinadas y losas de fundación sobre el suelo que describís, asentamiento, losa flexible sobre resortes, grupos de pilotes y muros de contención. Una ayuda para que un ingeniero revise.
 keywords: cimentación, zapata, zapata combinada, losa de fundación, asentamiento, módulo de balasto, resortes, columna de borde, columna de esquina, capacidad portante, deslizamiento, vuelco, punzonado, corte en una dirección, flexión, anclaje, armadura mínima, grupo de pilotes, muro de contención, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

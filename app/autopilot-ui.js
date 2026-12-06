@@ -12,7 +12,7 @@ import { readNum } from './numtext.js';
 import { propose, apply, autopilotProblems } from './autopilot.js';
 
 export function mountAutopilot(app) {
-  const o = { uniformKNm: 0, reactionKN: 0, grade: 'A325', moment: [], mitres: false };   // this window's choices; they are not saved in the model
+  const o = { uniformKNm: 0, reactionKN: 0, grade: 'A325', code: 'project', moment: [], mitres: false };   // this window's choices; they are not saved in the model
   let fid = 0;
   const field = (text, input) => { input.id = input.id || 'dc-ap' + (++fid); return [el('label', { for: input.id }, text), input]; };
   const num = (value, onSet) => {
@@ -20,7 +20,7 @@ export function mountAutopilot(app) {
     i.addEventListener('change', () => { const r = readNum(i.value); if (!r.ok || r.value < 0) { i.setAttribute('aria-invalid', 'true'); app.print(t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
     return i;
   };
-  const run = () => propose(app.getModel().state, { ...o, reactionKN: o.reactionKN > 0 ? o.reactionKN : undefined, uniformKNm: o.uniformKNm > 0 ? o.uniformKNm : 0 });
+  const run = () => propose(app.getModel().state, { ...o, code: o.code === 'project' ? undefined : o.code, reactionKN: o.reactionKN > 0 ? o.reactionKN : undefined, uniformKNm: o.uniformKNm > 0 ? o.uniformKNm : 0 });
   const problems = () => autopilotProblems(run(), { labelOf: app.label, t: (k, v) => t(k, v) });
 
   function panel() {
@@ -37,7 +37,8 @@ export function mountAutopilot(app) {
     out.push(el('div', { className: 'dc-props' },
       ...field(t('auto.uniform'), num(o.uniformKNm, (v) => { o.uniformKNm = v; app.rerender(); })),
       ...field(t('auto.reaction'), num(o.reactionKN, (v) => { o.reactionKN = v; app.rerender(); })),
-      ...field(t('auto.grade'), (() => { const s = el('select', { className: 'select-cc' }, ...['A325', 'A490'].map((g) => el('option', { value: g, selected: g === o.grade }, g))); s.addEventListener('change', () => { o.grade = s.value; app.rerender(); }); return s; })())));
+      ...field(t('auto.grade'), (() => { const s = el('select', { className: 'select-cc' }, ...['A325', 'A490'].map((g) => el('option', { value: g, selected: g === o.grade }, g))); s.addEventListener('change', () => { o.grade = s.value; app.rerender(); }); return s; })()),
+      ...field(t('auto.code'), (() => { const s = el('select', { className: 'select-cc', dataset: { autoCode: '' } }, ...[['project', t('auto.code.project')], ['aisc', t('auto.code.aisc')], ['en', t('auto.code.en')]].map(([v, l]) => el('option', { value: v, selected: v === o.code }, l))); s.addEventListener('change', () => { o.code = s.value; app.rerender(); }); return s; })())));
     const sel = app.selected().filter((r) => r.kind === 'member' && app.getModel().member(r.id)?.type === 'beam').map((r) => r.id);
     out.push(el('p', { className: 'dc-note' }, t('auto.moment', { n: o.moment.length }), ' ',
       el('button', { type: 'button', className: 'dc-linkbtn', dataset: { autoMoment: '' }, disabled: !sel.length, onclick: () => { o.moment = [...new Set([...o.moment, ...sel])]; app.rerender(); } }, t('auto.moment.add', { n: sel.length })), ' ',

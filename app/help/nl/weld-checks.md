@@ -2,7 +2,7 @@
 title: Lassen controleren waar staven samenkomen
 summary: Na de ontwerpcontrole de hoek- en stomplassen rondom elke staaf controleren waar die aansluit op een andere staaf of op een steun, volgens AISC 360-16 hoofdstuk J of EN 1993-1-8, en zien welke lasgroep het meest wordt benut en onder welke combinatie. Een hulpmiddel totdat een ingenieur het heeft gecontroleerd.
 keywords: las, lassen, lascontrole, hoeklas, stomplas, volledige doorlassing, AISC 360, EN 1993-1-8, lasgroep, benutting, utilisatie, capaciteit, knooppunt, verbinding, constructief, ingenieur
-from: e8eebbe6
+from: ac05a949
 ---
 
 Het blok {{ui:Lascontroles}} in het tabblad {{ui:Analyse}}, onder {{ui:Ontwerpcontroles}}, neemt de krachten van het laatst opgeloste frame en de sterktecombinaties die u hebt gemaakt, en toetst de rondom lassen van elke staaf bij elk knooppunt: waar een staaf op een andere staaf aansluit, of op een steun staat.

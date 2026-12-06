@@ -2,7 +2,7 @@
 title: Verificarea barelor din oțel conform unui cod de proiectare
 summary: Creați combinații de încărcări conform ASCE 7 sau EN 1990, verificați fiecare profil I din oțel conform AISC 360 sau EN 1993-1-1 și vedeți ce parte din capacitate folosește fiecare bară. Un instrument de ajutor până când un inginer l-a verificat.
 keywords: proiectare, verificare de proiectare, proiectare din oțel, utilizare, capacitate, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocod, combinații de încărcări, LRFD, Anexa Națională, flambaj, flambaj lateral-torsional, forfecare, încovoiere, interacțiune, structural, studenți, inginer
-from: 15685c4e
+from: d8a90e40
 ---
 
 După ce rulați analiza, blocul {{ui:Verificări de proiectare}} din fila {{ui:Analiză}} transformă forțele sale într-un verdict pentru fiecare bară din oțel: cât din capacitatea sa folosește cea mai nefavorabilă combinație.

@@ -2,7 +2,7 @@
 title: Eksporter stålmodellen som USD
 summary: Skriv hver del og sammenstilling som USD for gjengivelsesprogrammer, scenesammensetting og annen 3D-programvare, med merker, profiler og vekter.
 keywords: usd, usda, usdc, usdz, openusd, eksport, stål, sammenstilling, merker, profiler, gjengivelse
-from: c3f67931
+from: b276806d
 ---
 
 1. Velg {{ui:USD}} i gruppen {{ui:Utdata}}.

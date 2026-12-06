@@ -2,7 +2,7 @@
 title: Xuất mô hình thép sang USD
 summary: Ghi mọi chi tiết và cụm lắp ráp dưới dạng USD cho chương trình kết xuất, lắp ghép cảnh và phần mềm 3D khác, kèm ký hiệu, tiết diện và trọng lượng.
 keywords: usd, usda, usdc, usdz, openusd, xuất, thép, lắp ráp, ký hiệu, tiết diện, kết xuất
-from: c3f67931
+from: b276806d
 ---
 
 1. Chọn {{ui:USD}} trong nhóm {{ui:Output}}.

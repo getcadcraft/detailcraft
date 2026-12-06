@@ -2,7 +2,7 @@
 title: Gönye birleşimleri
 summary: Bir açıyla buluşan iki I profilli elemanı birleştirin; her iki uç, açıyı ikiye bölen düzlemde kesilir ve isterseniz uç levhaları, cıvatalar ve takviyeler eklenir.
 keywords: gönye, miter, gönye birleşimi, diz, payanda, portal çerçeve, sırt, köşe, açılı kesim, eğik kesim, uç levhası, cıvatalı uç levhası, takviye, bağlan
-from: cd8380d4
+from: 16f8e166
 ---
 
 Gönye, uçları bir açıyla buluşan iki I profilli elemanı birleştirir; örneğin portal çerçevenin dizi, bir sırt ya da planda köşe dönen iki kiriş. DetailCraft her iki ucu, aralarındaki açıyı ikiye bölen düzlemde keser; böylece iki kesim yüzü eşleşir. İsterseniz her kesilmiş uca bir uç levhası ekler, iki levhayı birbirine cıvatalar ve her elemana bir çift gövde takviyesi yerleştirir.

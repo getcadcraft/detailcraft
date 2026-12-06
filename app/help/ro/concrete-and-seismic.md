@@ -2,7 +2,7 @@
 title: Verificarea elementelor de beton și încărcările seismice
 summary: Stabiliți armăturile grinzilor și stâlpilor de beton, verificați-le conform ACI 318-19, calculați forțele laterale echivalente ASCE 7-22 pe planșee rigide și vedeți derivarea de etaj. Un ajutor pentru ca un inginer să verifice.
 keywords: beton, beton armat, ACI 318, ACI 318-19, armătură, grindă, stâlp, forfecare, cercuri, seismic, cutremur, forță laterală echivalentă, ELF, ASCE 7-22, derivă, derivă de etaj, planșee, diafragmă rigidă, greutate de etaj, utilizare, grad de utilizare, structural, inginer
-from: 94d3001d
+from: 255e774d
 ---
 
 Blocurile {{ui:Elemente din beton}} și {{ui:Încărcări seismice}} din fila {{ui:Analiză}} verifică grinzile și stâlpii din beton armat și fac forțele laterale ale unui cutremur pe planșeele unui cadru. Ambele urmează rularea din fila {{ui:Analiză}} și sunt salvate cu modelul.

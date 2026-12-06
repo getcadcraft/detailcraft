@@ -2,7 +2,7 @@
 title: Zásoby dodavatele a dodací lhůty
 summary: Porovnejte tyče, které váš řezný plán kupuje, se skladovým seznamem dodavatele: je jich dost a jak dlouho se čeká?
 keywords: dodavatel, zásoby, dodací lhůta, ocelový sklad, hutě, dostupnost, zpožděná dodávka, tyče, nákup, dodávky
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Karta {{ui:Dodávky}} vyhledá každý profil, který {{ui:Řezný plán}} kupuje, v skladovém seznamu dodavatele. Soubor zůstává v modelu; nikam se neodesílá.

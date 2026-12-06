@@ -2,7 +2,7 @@
 title: Comprobar elementos de formigón e crear cargas sísmicas
 summary: Configure as armaduras de vigas e piares de formigón, comprébeos segundo ACI 318-19, cree forzas laterais equivalentes segundo ASCE 7-22 en forxados rixidos, e vexa a deriva entre pisos. Un apoio para que un enxeñeiro o comprobe.
 keywords: formigón, formigón armado, ACI 318, ACI 318-19, armadura, viga, piar, cortante, cintas, sísmico, terremoto, forza lateral equivalente, ELF, ASCE 7-22, deriva, deriva entre pisos, forxados, diafragma rixido, peso do piso, aproveitamento, utilización, estrutural, enxeñeiro
-from: 94d3001d
+from: 255e774d
 ---
 
 Os blocos {{ui:Elementos de formigón}} e {{ui:Cargas sísmicas}} da lapela {{ui:Análise}} comprobán vigas e piares de formigón armado, e crean as forzas laterais dun terremoto sobre os forxados dun marco. Ambos seguen a execución da lapela {{ui:Análise}} e gárdanse co modelo.

@@ -2,7 +2,7 @@
 title: Plan de montaj și film
 summary: Introduceți o macara și diagrama ei de sarcini, vedeți fiecare ridicare verificată față de diagramă în ordinea fazelor și salvați un film de montaj care se redă offline pe orice telefon.
 keywords: montaj, macara, ridicare, diagramă de sarcini, rază, capacitate, accesorii de ridicare, secvență, film, animație, telefon, offline, plan de ridicare
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Fila {{ui:Montaj}} transformă modelul într-o comandă de montaj și verifică fiecare ridicare față de o macara pe care o descrieți. Planifică din cifrele pe care le introduceți. Nu este un plan de ridicare: el este făcut de riggeri și de operatorul macaralei.

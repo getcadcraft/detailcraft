@@ -2,7 +2,7 @@
 title: Analiza cadrului
 summary: Forțe, reacțiuni și deformații ale grinzilor, stâlpilor și contravântuirilor așa cum sunt desenate, sub cazuri de încărcare și combinații stabilite. Un ajutor de analiză, nu o verificare de cod; verificările de proiectare sunt un pas separat.
 keywords: analiză, analiză structurală, analiză de cadru, metoda rigidităților, încărcări, caz de încărcare, combinație, greutate permanentă, încărcare utilă, greutate proprie, reacțiuni, moment încovoietor, forfecare, forță axială, deformație, formă deformată, reazeme, articulat, încastrat, eliberare, raport, pdf, csv, CraftScript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Fila {{ui:Analiză}} de jos găsește forțele din fiecare grindă, stâlp și contravântuire a modelului, reacțiunile la bazele stâlpilor și cât se îndoaie elementele, pentru încărcările introduse.

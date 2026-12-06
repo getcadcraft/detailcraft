@@ -2,7 +2,7 @@
 title: Stock fournisseur et délais d'approvisionnement
 summary: Vérifiez si les barres en stock achetées par votre liste de débit figurent dans la liste de stock d'un fournisseur - y en a-t-il assez, et quel est le délai d'attente ?
 keywords: fournisseur, stock, délai d'approvisionnement, aciérie, usine, disponibilité, réapprovisionnement, barres, achats, approvisionnement
-from: 1373f5a3
+from: 2f82c045
 ---
 
 L'onglet {{ui:Approvisionnement}} recherche chaque profilé acheté par la {{ui:Liste de débit}} dans la liste de stock d'un fournisseur. Le fichier reste dans le modèle ; rien n'est envoyé nulle part.

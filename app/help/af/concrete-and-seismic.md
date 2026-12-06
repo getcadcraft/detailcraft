@@ -2,7 +2,7 @@
 title: Kontroleer betonlede en maak seismiese laste
 summary: Stel die stawe van betonbalke en -kolomme op, kontroleer hulle volgens ACI 318-19, maak ekwivalente sywaartse kragte volgens ASCE 7-22 op starre vloere, en sien verdieping-dryf. 'n Hulpmiddel vir 'n ingenieur om na te kyk.
 keywords: beton, gewapende beton, ACI 318, ACI 318-19, wapening, balk, kolom, skuif, bande, seismies, aardbewing, ekwivalente sywaartse krag, ELF, ASCE 7-22, dryf, verdiepingsdryf, vloere, starre diafragma, verdiepinggewig, benutting, struktureel, ingenieur
-from: 94d3001d
+from: 255e774d
 ---
 
 Die {{ui:Betonlede}}- en {{ui:Seismiese laste}}-blokke in die {{ui:Ontleding}}-oortjie kontroleer gewapende betonbalke en -kolomme, en maak die sywaartse kragte van 'n aardbewing op die vloere van 'n raamwerk. Albei volg die {{ui:Ontleding}}-oortjie se lopie en word saam met die model gestoor.

@@ -2,7 +2,7 @@
 title: Export ocelového modelu do USD
 summary: Zapište každý díl a sestavu jako USD pro renderovací programy, skládání scén a jiný 3D software, s značkami, profily a hmotnostmi.
 keywords: usd, usda, usdc, usdz, openusd, export, ocel, sestava, značky, profily, renderování
-from: c3f67931
+from: b276806d
 ---
 
 1. Zvolte {{ui:USD}} ve skupině {{ui:Výstup}}.

@@ -29,7 +29,7 @@ These are kept in this browser, like the other [settings](topic:settings).
 
 ## Read it
 
-- **Summary:** per profile and material, the pieces, the bars to buy (for example "2 × 12000, 1 × 6000"), the metres bought and used, and the waste.
+- **Summary:** per profile and material, the pieces, the bars to buy (for example "2 × 12000, 1 × 6000"), the meters bought and used, and the waste.
 - **Bars and their cuts:** every bar, its stock length, its cuts as part mark and length, and the drop, kept or scrap.
 
 {{ui:Download CSV}} saves both tables as `<name> cut list.csv`.

@@ -2,7 +2,7 @@
 title: Kontrollera stålstänger mot en dimensioneringsnorm
 summary: Skapa lastkombinationer från ASCE 7 eller EN 1990, kontrollera varje stålprofil med I-form mot AISC 360 eller EN 1993-1-1 och se hur stor del av sin kapacitet varje stång använder. Ett hjälpmedel tills en ingenjör har granskat det.
 keywords: dimensionering, dimensioneringskontroll, stålkonstruktion, utnyttjande, kapacitet, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurokod, lastkombinationer, LRFD, nationell bilaga, knäckning, vippning, skjuvning, böjning, interaktion, konstruktion, studenter, ingenjör
-from: 15685c4e
+from: d8a90e40
 ---
 
 När du har kört analysen gör blocket {{ui:Dimensioneringskontroller}} på fliken {{ui:Analys}} om dess krafter till ett omdöme för varje stålstång: hur stor del av sin kapacitet den värsta kombinationen använder.

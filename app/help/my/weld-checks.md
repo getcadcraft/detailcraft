@@ -2,7 +2,7 @@
 title: အဖွဲ့ဝင်များ ဆုံသော နေရာရှိ ဂဟေများကို စစ်ဆေးရန်
 summary: ဒီဇိုင်းစစ်ဆေးမှု ပြီးနောက် အဖွဲ့ဝင်တစ်ခုစီ အခြားအဖွဲ့ဝင် သို့မဟုတ် support ကို ထိသော နေရာတိုင်း၏ fillet နှင့် butt ဂဟေများကို AISC 360-16 Chapter J သို့မဟုတ် EN 1993-1-8 ဖြင့် စစ်ဆေးပြီး အသုံးအများဆုံး weld group နှင့် ၎င်း၏ combination ကို ကြည့်ရှုနိုင်သည်။ အင်ဂျင်နီယာက ပြန်လည်စစ်ဆေးသည်အထိ အကူအညီသာ ဖြစ်သည်။
 keywords: ဂဟေ, welds, weld check, fillet weld, butt weld, full penetration, AISC 360, EN 1993-1-8, weld group, utilisation, utilization, capacity, joint, connection, structural, အင်ဂျင်နီယာ
-from: e8eebbe6
+from: ac05a949
 ---
 
 {{ui:Analysis}} tab ရှိ {{ui:Design checks}} အောက်ရှိ {{ui:Weld checks}} block သည် ဖြေရှင်းပြီးသား frame ၏ အင်အားများနှင့် သင်ပြုလုပ်ထားသော strength combination များကို ယူပြီး joint တိုင်းတွင် အဖွဲ့ဝင်တစ်ခုစီ၏ ပတ်လည်ဂဟေကို စစ်ဆေးသည်- အဖွဲ့ဝင်တစ်ခုသည် အခြားအဖွဲ့ဝင်ကို ထိသည့်နေရာ သို့မဟုတ် support ပေါ်တွင် ရပ်သည့်နေရာ။

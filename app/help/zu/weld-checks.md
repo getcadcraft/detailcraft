@@ -2,7 +2,7 @@
 title: Hlola amawelda lapho izingxenye zihlangana
 summary: Ngemva kohlolo lwedizayini, hlola amawelda e-fillet namawelda e-butt zonke izungeze ingxenye ngayinye lapho ihlangana nenye ingxenye noma nesekelo, ngokuya nge-AISC 360-16 Chapter J noma i-EN 1993-1-8, bese ubona iqembu lewelda elisetshenziswa kakhulu nokuthi lisebenza ngaphansi kwenhlanganiso yini. Isisiza kuze kube yilapho injiniyela iyiphenya.
 keywords: weld, amawelda, ukuhlolwa kwewelda, i-fillet weld, i-butt weld, full penetration, AISC 360, EN 1993-1-8, iqembu lewelda, utilisation, amandla, ukuxhumana, isakhiwo, injiniyela
-from: e8eebbe6
+from: ac05a949
 ---
 
 I-{{ui:Weld checks}} kuthebhu ye-{{ui:Analysis}}, ngaphansi kwe-{{ui:Design checks}}, ithatha imiphumela yefreyimu eyixazululiwe ekugcineni namanyathelo amandla enza wona, bese ihlola iwelda izungeze ingxenye ngayinye kuwo wonke amaxhumano: lapho ingxenye ihlangana nenye ingxenye, noma imi esekelweni.

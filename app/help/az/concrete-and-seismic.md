@@ -2,7 +2,7 @@
 title: Beton elementlərini yoxlayın və seysmik yüklər yaradın
 summary: Beton tirlərin və sütunların armaturunu qurun, onları ACI 318-19 ilə yoxlayın, sərt döşəmələrdə ASCE 7-22 ilə ekvivalent yanal qüvvələr yaradın və mərtəbə sürüşməsinə baxın. Mühəndisin yoxlaması üçün köməkçi vasitədir.
 keywords: beton, armaturlu beton, ACI 318, ACI 318-19, armatur, tir, sütun, kəsilmə, bağlayıcılar, seysmik, zəlzələ, ekvivalent yanal qüvvə, ELF, ASCE 7-22, sürüşmə, mərtəbə sürüşməsi, döşəmələr, sərt diafraqma, mərtəbə çəkisi, istifadə əmsalı, struktur, mühəndis
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:Analiz}} sekmesindəki {{ui:Beton elementləri}} və {{ui:Seysmik yüklər}} blokları armaturlu beton tirləri və sütunları yoxlayır, həmçinin çərçivənin döşəmələrinə zəlzələnin üfüqi qüvvələrini yaradır. Hər ikisi {{ui:Analiz}} sekmesinin işləməsini izləyir və modellə birlikdə saxlanılır.

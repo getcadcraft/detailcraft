@@ -2,7 +2,7 @@
 title: Kəsim siyahısı
 summary: Tir, sütun, bənd və pilləkən tirlərini kəsik enliyi ilə ehtiyat uzunluqlarına yerləşdirin və neçə çubuq almaq lazım olduğunu və tullantını görün.
 keywords: kəsim siyahısı, yerləşdirmə, ehtiyat uzunluğu, çubuq, kəsik enliyi, mişar, qalıq, kəsik parçası, tullantı, birləşdirmə, satınalma, çoxlu
-from: 81d06ce5
+from: 985ed36c
 ---
 
 {{ui:Kəsim siyahısı}} vərəqi görünüşün altındadır və modelin xətti hissələrini ehtiyat çubuqlarından necə kəsmək lazım olduğunu hesablayır: hər profil və material üçün hər uzunluqdan neçə çubuq almaq, hər çubuğa nə düşdüyü və tullantı.

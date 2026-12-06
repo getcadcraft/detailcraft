@@ -2,7 +2,7 @@
 title: Kontrollér svejsningerne, hvor stålprofiler mødes
 summary: Efter dimensioneringskontrollen testes kilesvejsningerne og stumsvejsningerne hele vejen rundt om hver stålprofil, hvor den møder en anden stålprofil eller en understøtning, mod AISC 360-16 kapitel J eller EN 1993-1-8. Du ser, hvilken svejsegruppe der er mest udnyttet, og under hvilken kombination. En hjælp, indtil en ingeniør har gennemgået den.
 keywords: svejsning, svejsninger, svejsekontrol, kilesvejsning, stumsvejsning, fuldtrængning, AISC 360, EN 1993-1-8, svejsegruppe, udnyttelse, udnyttelsesgrad, bæreevne, forbindelse, samling, konstruktion, ingeniør
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blokken {{ui:Svejsekontrol}} i fanen {{ui:Analyse}}, under {{ui:Dimensioneringskontrol}}, bruger kræfterne fra den sidst løste ramme og de bæreevnekombinationer, du har lavet, og tester svejsningen hele vejen rundt om hver stålprofil ved hver forbindelse: hvor en stålprofil møder en anden stålprofil, eller står på en understøtning.

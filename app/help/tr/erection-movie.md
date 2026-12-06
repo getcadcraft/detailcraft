@@ -2,7 +2,7 @@
 title: Montaj planı ve filmi
 summary: Bir vinç ve yük tablosunu girin, her kaldırmanın faz sırasıyla tabloya göre denetlendiğini görün ve çevrimdışı herhangi bir telefonda oynatılan bir montaj filmi kaydedin.
 keywords: montaj, vinç, kaldırma, yük tablosu, yarıçap, kapasite, bağlama, sıra, film, animasyon, telefon, çevrimdışı, kaldırma planı
-from: fa7b0133
+from: b0fd0a91
 ---
 
 {{ui:Montaj}} sekmesi modeli bir montaj sırasına çevirir ve her kaldırmayı tarif ettiğiniz bir vinçle denetler. Yazdığınız sayılardan yola çıkar. Bu bir kaldırma planı değildir: onu bağlama ustası ve vinç operatörü hazırlar.

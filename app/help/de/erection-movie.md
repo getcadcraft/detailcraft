@@ -2,7 +2,7 @@
 title: Montageplan und Montagefilm
 summary: Einen Kran und seine Tragfähigkeitstabelle eintragen, jeden Hub in der Reihenfolge der Phasen gegen die Tabelle geprüft sehen und einen Montagefilm speichern, der offline auf jedem Telefon läuft.
 keywords: Montage, Kran, Hub, Tragfähigkeitstabelle, Ausladung, Tragfähigkeit, Anschlagmittel, Reihenfolge, Film, Animation, Telefon, offline, Hubplan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Die Registerkarte {{ui:Erection}} macht aus dem Modell eine Montageanweisung und prüft jeden Hub gegen einen Kran, den Sie beschreiben. Sie plant aus Zahlen, die Sie eintippen. Es ist kein Hubplan. Den erstellen der Anschläger und der Kranführer.

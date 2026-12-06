@@ -2,7 +2,7 @@
 title: Geringssamlinger
 summary: Forbind to I-profilbjælker, der mødes i en vinkel: begge ender skåret i planen, der halverer vinklen, med endeplader, bolte og stivere, hvis du ønsker dem.
 keywords: gering, geringssamling, miter, knæ, hunch, portalramme, rygning, hjørne, vinkelskæring, skæv skæring, endeplade, boltet endeplade, stiver, forbind
-from: cd8380d4
+from: 16f8e166
 ---
 
 En gering forbinder to I-profilbjælker, hvis ender mødes i en vinkel, fx knæet i en portalramme, en rygning eller to bjælker, der drejer et hjørne i planen. DetailCraft skærer begge ender i planen, der halverer vinklen mellem dem, så de to skårne flader passer sammen. Hvis du vil, tilføjer den en endeplade til hver skåret ende, bolter de to plader sammen og sætter et par livstivere i hver bjælke.

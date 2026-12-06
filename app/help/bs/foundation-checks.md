@@ -2,7 +2,7 @@
 title: Provjere temelja
 summary: Provjeri temelje, kombinovane temelje i temeljne ploče na tlu koje opišete, slijeganje, fleksibilnu ploču na oprugama, grupe pilota i potporne zidove. Pomoćno sredstvo za inženjera za provjeru.
 keywords: temelj, kombinovani temelj, temeljna ploča, slijeganje, modul podloge, opruge, rubni stub, ugaoni stub, nosivost, klizanje, prevrtanje, proboj, posmik u jednom pravcu, savijanje, razvoj, minimalna armatura, grupa pilota, potporni zid, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

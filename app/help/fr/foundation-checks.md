@@ -2,7 +2,7 @@
 title: Vérifications des fondations
 summary: Vérifier les semelles, semelles combinées et radiers sur le sol que vous décrivez, le tassement, un radier souple sur ressorts, les groupes de pieux et les murs de soutènement. Une aide à la vérification pour un ingénieur.
 keywords: fondation, semelle, semelle combinée, radier, tassement, module de réaction du sol, ressorts, poteau de rive, poteau d'angle, portance, glissement, renversement, poinçonnement, cisaillement, flexion, ancrage, armature minimale, groupe de pieux, mur de soutènement, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

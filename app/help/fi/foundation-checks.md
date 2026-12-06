@@ -2,7 +2,7 @@
 title: Perustuksen tarkistukset
 summary: Tarkista anturat, yhdistetyt anturat ja laatat kuvaamasi maapohjan perusteella, painuma, jousilla tuettu joustava laatta, paaluryhmät ja tukimuurit. Apuväline insinöörin tarkistukseen.
 keywords: perustus, antura, yhdistetty antura, laatta, painuma, alustan kimmokerroin, jouset, reunapilari, kulmapilari, kantavuus, liukuminen, kaatuminen, lävistyskuormitus, yksisuuntainen leikkaus, taivutus, ankkurointi, vähimmäisraudoitus, paaluryhmä, tukimuuri, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

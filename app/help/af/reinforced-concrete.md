@@ -2,7 +2,7 @@
 title: Detailleer gewapende beton-balke, kolomme, blaaie en mure
 summary: Voeg betonbalke, kolomme, blaaie en mure by volgens rooster, gee hulle stawe, beugels en bande, kontroleer oorlappings en verankering teen ACI 318-19 of EN 1992-1-1, en maak werkswinkeltekeninge en buigblaaie.
 keywords: gewapende beton, wapening, balk, kolom, blad, muur, beugels, bande, koppelings, haakies, oorlappings, oorlapping, verankering, ontwikkelingslengte, ld, ldh, lbd, dekking, spasiëring, randstawe, openings, matte, staafmerke, buigskedule, staafbuigskedule, bbs, werkswinkeltekening, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-invoer
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Die {{ui:Beton}}-oortjie onder die aansig detailleer die stawe van betonbalke, kolomme, blaaie en mure. Jy gee die groottes en die stawe; DetailCraft plaas elke staaf, nommer dit, kontroleer die oorlappings, die verankering, die dekking en die spasiëring teen die klousule waaruit dit kom, en teken dit.

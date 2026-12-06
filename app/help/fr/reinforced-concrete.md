@@ -2,7 +2,7 @@
 title: Détailler les poutres, poteaux, dalles et voiles en béton armé
 summary: Ajoutez des poutres, poteaux, dalles et voiles en béton par trame, donnez-leur des armatures, des cadres et des épingles, vérifiez les recouvrements et les ancrages selon l'ACI 318-19 ou l'EN 1992-1-1, et produisez des plans d'atelier et des tableaux de ferraillage.
 keywords: béton armé, armatures, ferraillage, poutre, poteau, dalle, voile, cadres, épingles, crochets, recouvrements, recouvrement, ancrage, longueur d'ancrage, ld, ldh, lbd, enrobage, espacement, armatures de renfort, ouvertures, nappes, repères de barres, tableau de ferraillage, bbs, plan d'atelier, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, import IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 L'onglet {{ui:Béton}} sous la vue détaille les armatures des poutres, poteaux, dalles et voiles en béton. Vous donnez les dimensions et les barres ; DetailCraft place chaque barre, la numérote, vérifie les recouvrements, l'ancrage, l'enrobage et l'espacement par rapport à l'article dont ils proviennent, et la dessine.

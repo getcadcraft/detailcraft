@@ -2,7 +2,7 @@
 title: Revisiones de constructibilidad
 summary: Problemas de lo que un detallista detecta a simple vista: un perno al que una llave no llega, pernos demasiado juntos para el dado, soldaduras de filete fuera de sus límites de tamaño, soldaduras que una antorcha no alcanza y tubos que retienen agua.
 keywords: constructibilidad, llave de tuercas, dado, acceso a pernos, apriete, tamaño de soldadura, soldadura de filete, soldadura mínima, soldadura máxima, agua, agujero de ventilación, agujero de drenaje, galvanizado, sección hueca, problemas
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft busca cuatro tipos de problemas que ninguna revisión de resistencia encuentra, y los lista en el panel {{ui:Problemas}}. Son advertencias y notas para revisar, no errores: el modelo se sigue construyendo.

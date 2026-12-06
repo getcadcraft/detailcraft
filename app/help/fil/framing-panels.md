@@ -2,7 +2,7 @@
 title: Timber at light-gauge na framing panels
 summary: Mag-frame ng wall, floor at roof panels sa timber o light-gauge steel, kasama ang bawat piyesa, cut list, shop drawing at stock na bibilhin.
 keywords: framing, timber, lumber, wood, light-gauge steel, cold-formed, stud, joist, rafter, header, king stud, jack stud, cripple, cut list, shop drawing, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Ang tab na {{ui:Framing}} ay nag-f-frame ng mga panel na ilalarawan mo at nagbibigay ng kailangan ng framing crew at lumber yard. Sine-save ang mga panel sa model file.

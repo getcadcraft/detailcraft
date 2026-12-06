@@ -2,7 +2,7 @@
 title: Assemblages à onglet
 summary: Assemblez deux éléments en I qui se rejoignent à un angle : les deux extrémités sont coupées sur le plan qui divise l'angle en deux, avec platines d'extrémité, boulons et raidisseurs si vous le souhaitez.
 keywords: onglet, miter, assemblage à onglet, nœud, gousset, portique, faîtage, angle, coupe d'angle, coupe biaise, platine d'extrémité, platine d'extrémité boulonnée, raidisseur, connexion
-from: cd8380d4
+from: 16f8e166
 ---
 
 Un assemblage à onglet relie deux profilés en I dont les extrémités se rejoignent à un angle, comme le nœud d'un portique, un faîtage, ou deux poutres qui tournent un angle en plan. DetailCraft coupe les deux extrémités sur le plan qui divise en deux l'angle entre elles, de sorte que les deux faces de coupe coïncident. Si vous le souhaitez, il ajoute une platine d'extrémité à chaque extrémité coupée, boulonne les deux platines ensemble et place une paire de raidisseurs d'âme dans chaque élément.

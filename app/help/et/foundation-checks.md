@@ -2,7 +2,7 @@
 title: Vundamendi kontrollid
 summary: Kontrolli vundamente, kombineeritud vundamente ja plaate sinu kirjeldatud pinnases, vajumist, vedrudel toetuvat paindlikku plaati, vaiagruppe ja tugiseinu. Abivahend insenerile kontrollimiseks.
 keywords: vundament, kombineeritud vundament, plaat, vajumine, aluspinnase moodul, vedrud, servapost, nurgapost, kandevõime, libisemine, kummutamine, läbilõikamine, ühesuunaline nihe, paindumine, arendus, miinimumarmatuur, vaiagrupp, tugisein, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

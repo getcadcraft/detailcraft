@@ -2,7 +2,7 @@
 title: Oprigtingsplan en film
 summary: Voer 'n kraan en sy laaikaart in, sien elke hysing teen die kaart nagegaan in fase-volgorde, en stoor 'n oprigtingsfilm wat aflyn op enige foon speel.
 keywords: oprigting, kraan, hysing, laaikaart, radius, kapasiteit, takelwerk, volgorde, film, animasie, foon, aflyn, hysplan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Die {{ui:Oprigting}}-oortjie verander die model in 'n oprigtingsbevel en kontroleer elke hysing teen 'n kraan wat jy beskryf. Dit beplan uit getalle wat jy tik. Dit is nie 'n hysplan nie: die takelaar en die kraanoperateur maak dit.

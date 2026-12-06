@@ -2,7 +2,7 @@
 title: Scorte del fornitore e tempi di consegna
 summary: Confronta le barre di magazzino che la distinta di taglio acquista con l'elenco delle scorte di un fornitore: ce ne sono abbastanza e quanto dura l'attesa?
 keywords: fornitore, scorte, tempo di consegna, acciaieria, laminatoio, disponibilità, arretrato, barre, approvvigionamento, fornitura
-from: 1373f5a3
+from: 2f82c045
 ---
 
 La scheda {{ui:Fornitura}} cerca ciascuna sezione che la {{ui:Distinta di taglio}} acquista nell'elenco delle scorte di un fornitore. Il file resta nel modello; nulla viene inviato da nessuna parte.

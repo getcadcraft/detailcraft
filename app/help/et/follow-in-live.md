@@ -2,7 +2,7 @@
 title: Live-seansis osaleja jälgimine
 summary: Vaata iga osaleja osutit ja nime mudelis, jälgi kellegi vaadet või palu kõigil jälgida oma vaadet.
 keywords: live, jälgi, osalejad, kursor, osuti, nimed, korraldaja, palu kõigil mind jälgida, klassiruum, esita
-from: 3801231d
+from: b54c13bf
 ---
 
 Live TeamWork'i seansis joonistab DetailCraft iga osaleja osuti mudelisse koos tema nime ja värviga ning paneb kasti ümber selle, mille ta on valinud. Osalejate loend võimaldab ühte neist jälgida.

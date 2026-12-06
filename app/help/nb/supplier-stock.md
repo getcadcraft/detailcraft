@@ -2,7 +2,7 @@
 title: Leverandørlager og leveringstider
 summary: Sjekk lagerstengene som kappelisten din kjøper mot en leverandørs lagerliste: finnes det nok, og hvor lang er ventetiden?
 keywords: leverandør, lager, leveringstid, stålgård, valsverk, tilgjengelighet, restordre, stenger, innkjøp, levering
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Fanen {{ui:Levering}} slår opp hver profil som {{ui:Kappeliste}} kjøper, i en leverandørs lagerliste. Filen blir i modellen; ingenting sendes noe sted.

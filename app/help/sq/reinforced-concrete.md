@@ -2,7 +2,7 @@
 title: Detajo trarët, kolonat, soletat dhe muret e betonit të armuar
 summary: Shto trarë, kolona, soleta dhe mure betoni sipas rrjetës, jepu atyre shufra, strena dhe lidhje, kontrollo mbivendosjet dhe ankorimin sipas ACI 318-19 ose EN 1992-1-1, dhe bëj vizatime punëtorie dhe fleta përkuljeje shufrash.
 keywords: beton i armuar, armaturë, armim, trarë, kolonë, soletë, mur, strena, lidhje, grepa, mbivendosje, mbivendosje shufrash, ankorim, gjatësi zhvillimi, ld, ldh, lbd, mbulesë, hapësirë, përforcime, hapje, rrjetë, shenja shufrash, tabela e përkuljes, bbs, vizatim punëtorie, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, importim IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Skeda {{ui:Beton}} nën pamjen detajon shufrat e trarëve, kolonave, soletave dhe mureve të betonit. Ju jepni madhësitë dhe shufrat; DetailCraft vendos çdo shufër, e numëron, kontrollon mbivendosjet, ankorimin, mbulesën dhe hapësirën sipas nenit nga vjen secili, dhe e vizaton.

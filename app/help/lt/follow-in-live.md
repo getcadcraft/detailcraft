@@ -2,7 +2,7 @@
 title: Sekti asmenį Live sesijoje
 summary: Matykite kiekvieno asmens žymeklį ir vardą modelyje, sekite kieno nors vaizdą arba paprašykite visų sekti jūsų vaizdą.
 keywords: live, sekimas, dalyviai, žymeklis, rodyklė, vardai, vedėjas, paprašyti visų sekti mane, klasė, pristatyti
-from: 3801231d
+from: b54c13bf
 ---
 
 „Live TeamWork“ sesijoje DetailCraft modelyje nupiešia kiekvieno asmens žymeklį su jo vardu ir spalva bei apibrėžia dėže tai, ką jis pasirinko. Dalyvių sąraše galite sekti vieną iš jų.

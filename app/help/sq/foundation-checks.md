@@ -2,7 +2,7 @@
 title: Kontrollet e themelit
 summary: Kontrollo themelet, themelet e kombinuar dhe rrjetat mbi tokën që përshkruan ti, uljen, një rrjetë fleksibël mbi susta, grupet e pilotave dhe muret mbajtëse. Një ndihmë për t'u shqyrtuar nga inxhinieri.
 keywords: themel, themel i kombinuar, rrjetë, ulje, moduli i nënshtresës, susta, kolonë anësore, kolonë qoshe, mbajtje, rrëshqitje, përmbysje, prerje shpuese, prerje njëdrejtimëshe, përkulje, zhvillim, armaturë minimale, grup pilotash, mur mbajtës, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

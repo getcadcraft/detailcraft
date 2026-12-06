@@ -2,7 +2,7 @@
 title: Detaljera armerade betongbalkar, pelare, plattor och väggar
 summary: Lägg till betongbalkar, pelare, plattor och väggar efter rutnät, ge dem armering, bygel och bindrar, kontrollera skarvar och förankring mot ACI 318-19 eller EN 1992-1-1, och skapa verkstadsritningar och bockningsförteckningar.
 keywords: armerad betong, armering, armering, balk, pelare, platta, vägg, bygel, bindrar, ligaturer, hakar, skarvar, skarv, förankring, förankringslängd, ld, ldh, lbd, täckskikt, avstånd, kantarmering, öppningar, mattor, postnummer, bockningsförteckning, bbs, verkstadsritning, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Fliken {{ui:Betong}} under vyn beskriver järnen i betongbalkar, pelare, plattor och väggar. Du anger dimensioner och järnen; DetailCraft placerar varje järn, numrerar det, kontrollerar skarvarna, förankringen, täckskiktet och avståndet mot den paragraf de kommer från, och ritar det.

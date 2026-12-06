@@ -2,7 +2,7 @@
 title: Liiska goynta
 summary: Ku diyaari biimaha, tiirarka, dhufaysyada iyo dhinacyada sallaanka ah dherer kaydka, adigoo leh firfircooni goynta, oo ogow inta biro la iibsado iyo qashinka.
 keywords: liiska goynta, diyaarin, dherer kaydka, biro, firfircooni goynta, saw, hadhaaga, hadhaaga la kaydiyo, qashin, isku-dhufasho, iibsasho, badan
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Tabka {{ui:Liiska goynta}}, oo ku yaal hoosta muuqaalka, wuxuu xisaabiyaa siduu qaybaha dhererka ah ee moodeelka uga goynayo biraha kaydka: inta biro oo dherer kasta ah loo iibsado profile kasta iyo agab kasta, waxa saar kasta ku jiro, iyo qashinka.

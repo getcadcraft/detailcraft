@@ -2,7 +2,7 @@
 title: Analýza rámu
 summary: Sily, reakcie a priehyby nosníkov, stĺpov a diagonál podľa nakreslenej podoby, pri zaťažovacích prípadoch a kombináciách, ktoré nastavíte. Pomôcka na analýzu, nie kontrola podľa normy; kontroly návrhu sú samostatný krok.
 keywords: analýza, statická analýza, analýza rámu, metóda tuhosti, zaťaženia, zaťažovací prípad, kombinácia, stále zaťaženie, úžitkové zaťaženie, vlastná tiaž, reakcie, ohybový moment, posúvajúca sila, normálová sila, priehyb, tvar pri priehybe, podpory, kĺbové, vetknuté, uvoľnenie, report, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Karta {{ui:Analýza}} v dolnej časti nájde sily v každom nosníku, stĺpe a diagonále modelu, reakcie v päťach stĺpov a to, ako veľmi sa prvky ohýbajú, pre zaťaženia, ktoré zadáte.

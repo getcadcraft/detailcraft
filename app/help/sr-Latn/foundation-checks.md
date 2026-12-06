@@ -2,7 +2,7 @@
 title: Provere temelja
 summary: Proveri temelje, kombinovane temelje i ploče na tlu koje opišeš, sleganje, fleksibilnu ploču na oprugama, grupe šipova i potporne zidove. Pomoć inženjeru za proveru.
 keywords: temelj, kombinovani temelj, ploča, sleganje, modul podloge, opruge, ivični stub, ugaoni stub, nosivost, klizanje, prevrtanje, proboj, jednosmerno smicanje, savijanje, razvijanje, minimalna armatura, grupa šipova, potporni zid, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

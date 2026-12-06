@@ -2,7 +2,7 @@
 title: Temel kontrolleri
 summary: Tarif ettiğiniz zemin üzerinde tekil temelleri, birleşik temelleri ve radyeleri, oturmayı, yaylar üzerindeki esnek radyeyi, kazık gruplarını ve istinat duvarlarını kontrol edin. Bir mühendisin inceleyeceği bir yardımcıdır.
 keywords: temel, tekil temel, birleşik temel, radye, oturma, zemin yatak katsayısı, yaylar, kenar kolon, köşe kolon, taşıma gücü, kayma, devrilme, delme kesmesi, tek yönlü kesme, eğilme, kenetlenme, asgari donatı, kazık grubu, istinat duvarı, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

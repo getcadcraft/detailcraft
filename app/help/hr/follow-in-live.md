@@ -2,7 +2,7 @@
 title: Praćenje osobe u Live sesiji
 summary: Pogledajte pokazivač i ime svake osobe u modelu, pratite nečiji prikaz ili zamolite sve da prate vaš.
 keywords: live, praćenje, sudionici, pokazivač, imena, domaćin, zamoli sve da me prate, učionica, prezentirati
-from: 3801231d
+from: b54c13bf
 ---
 
 U Live TeamWork sesiji DetailCraft u modelu crta pokazivač svake osobe s njezinim imenom i bojom te stavlja okvir oko onoga što je odabrala. Popis sudionika omogućuje vam da pratite jednu od njih.

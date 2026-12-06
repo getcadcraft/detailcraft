@@ -2,7 +2,7 @@
 title: Verificar barras de aço segundo uma norma de dimensionamento
 summary: Criar combinações de cargas a partir da ASCE 7 ou da EN 1990, verificar cada perfil em I de aço contra a AISC 360 ou a EN 1993-1-1 e ver que parte da capacidade cada barra utiliza. Uma ajuda até que um engenheiro a reveja.
 keywords: dimensionamento, verificação de dimensionamento, dimensionamento de aço, utilização, utilizacao, capacidade, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocódigo, combinações de cargas, LRFD, Anexo Nacional, encurvadura, encurvadura lateral-torsional, esforço transverso, flexão, interação, estrutural, estudantes, engenheiro
-from: 15685c4e
+from: d8a90e40
 ---
 
 Depois de executar a análise, o bloco {{ui:Verificações de dimensionamento}} do separador {{ui:Análise}} converte os esforços num veredicto para cada barra de aço: quanto da capacidade é utilizada pela combinação mais desfavorável.

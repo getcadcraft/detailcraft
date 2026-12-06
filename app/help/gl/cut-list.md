@@ -2,7 +2,7 @@
 title: Lista de cortes
 summary: Organice as vigas, piares, contraventos e zancas en barras comerciais con espesor de corte, e vexa cantas barras comprar e o desperdicio.
 keywords: lista de cortes, aniñado, lonxitude comercial, barra, espesor de corte, sierra, retallo, sobrante, desperdicio, combinación, compra, varios
-from: 81d06ce5
+from: 985ed36c
 ---
 
 A pestana {{ui:Cut list}}, debaixo da vista, calcula como cortar as pezas lineais do modelo a partir de barras comerciais: cantas barras de cada lonxitude mercar para cada perfil e material, o que vai en cada barra, e o desperdicio.

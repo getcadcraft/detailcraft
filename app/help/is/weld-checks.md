@@ -2,7 +2,7 @@
 title: Athuga suður þar sem stangir mætast
 summary: Eftir hönnunarathugunina skaltu prófa hornsuður og stúfsuður allan hringinn í kringum hverja stöng þar sem hún mætir annarri stöng eða stuðningi, gegn AISC 360-16 kafla J eða EN 1993-1-8, og sjá hvaða suðuhópur er mest nýttur og við hvaða samsetningu. Hjálpartæki þar til verkfræðingur hefur yfirfarið það.
 keywords: suða, suðuathugun, hornsuða, stúfsuða, full gegnumsuða, AISC 360, EN 1993-1-8, suðuhópur, nýting, nýtingarhlutfall, burðargeta, samskeyti, tenging, burðarvirki, verkfræðingur
-from: e8eebbe6
+from: ac05a949
 ---
 
 Reiturinn {{ui:Weld checks}} í flipanum {{ui:Analysis}}, undir {{ui:Design checks}}, tekur kraftana úr síðasta leysta ramma og burðarsamsetningarnar sem þú bjóst til, og prófar suðuna allan hringinn í kringum hverja stöng á hverjum samskeytum: þar sem stöng mætir annarri stöng eða stendur á stuðningi.

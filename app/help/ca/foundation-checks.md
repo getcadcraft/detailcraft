@@ -2,7 +2,7 @@
 title: Comprovacions de la fonamentació
 summary: Comproveu sabates, sabates combinades i lloses sobre el terreny que descriviu, l'assentament, una llosa flexible sobre molles, grups de pilots i murs de contenció. Una ajuda perquè un enginyer ho revisi.
 keywords: fonamentació, sabata, sabata combinada, llosa, assentament, mòdul de reacció del terreny, molles, pilar de borda, pilar de cantonada, pressió sobre el terreny, lliscament, bolcament, punxonament, tallant unidireccional, flexió, ancoratge, armadura mínima, grup de pilots, mur de contenció, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

@@ -6,7 +6,7 @@ order: 136
 keywords: live, follow, people, cursor, pointer, names, host, ask everyone to follow me, classroom, present
 ---
 
-In a Live TeamWork session, DetailCraft draws each person's pointer in the model with their name and colour, and puts a box around what they selected. The people list lets you follow one of them.
+In a Live TeamWork session, DetailCraft draws each person's pointer in the model with their name and color, and puts a box around what they selected. The people list lets you follow one of them.
 
 ## What you'll do
 

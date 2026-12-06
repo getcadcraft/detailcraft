@@ -2,7 +2,7 @@
 title: Gaffelverbindings
 summary: Verbind twee I-vormlede wat teen 'n hoek ontmoet: albei punte gesny op die vlak wat die hoek halveer, met eindplate, boute en versterkers as jy dit wil hê.
 keywords: gaffel, miter, gaffelverbinding, knie, haunch, portaalraam, nok, hoek, hoeksnit, skuins snit, eindplaat, geboutde eindplaat, versterker, koppel
-from: cd8380d4
+from: 16f8e166
 ---
 
 'n Gaffel verbind twee I-vormlede waarvan die punte teen 'n hoek ontmoet, soos die knie van 'n portaalraam, 'n nok, of twee balke wat in plan 'n hoek draai. DetailCraft sny albei punte op die vlak wat die hoek tussen hulle halveer, sodat die twee gesnyde vlakke pas. As jy wil, voeg dit 'n eindplaat by elke gesnyde punt, bout die twee plate aan mekaar, en plaas 'n paar lyfversterkers in elke lid.

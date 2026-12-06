@@ -2,7 +2,7 @@
 title: Snijlijst
 summary: Schik de liggers, kolommen, verbanden en trapbomen in voorraadlengten met zaagsnede, en zie hoeveel staven u moet kopen en hoeveel verlies er is.
 keywords: snijlijst, schikken, voorraadlengte, staaf, zaagsnede, zaag, reststuk, restant, verlies, combineren, inkoop, meerdere
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Het tabblad {{ui:Cut list}}, onder het aanzicht, bepaalt hoe de lineaire onderdelen van het model uit voorraadstaven gesneden kunnen worden: hoeveel staven van elke lengte u per profiel en materiaal moet kopen, wat op elke staaf komt en het verlies.

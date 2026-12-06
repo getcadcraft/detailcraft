@@ -2,7 +2,7 @@
 title: Chambua fremu
 summary: Nguvu, miitikio na mikengeuko ya mihimili, nguzo na viimarisho kama vilivyochorwa, chini ya kesi za mizigo na michanganyiko unayoweka. Msaada wa uchambuzi, si ukaguzi wa kanuni; ukaguzi wa usanifu ni hatua tofauti.
 keywords: uchambuzi, uchambuzi wa kimuundo, uchambuzi wa fremu, njia ya ugumu, mizigo, kesi ya mzigo, mchanganyiko, mzigo wa kudumu, mzigo hai, uzito binafsi, uzito wenyewe, miitikio, momenti ya kupinda, nguvu ya kukata, nguvu ya mhimili, mkengeuko, umbo lililokengeuka, viegemeo, bawaba, imebanwa, kuachia, ripoti, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Kichupo cha {{ui:Uchanganuzi}} chini kinatafuta nguvu katika kila boriti, nguzo na kiimarisho cha modeli, miitikio kwenye misingi ya nguzo, na umbali ambao vipengele vinapinda, kwa mizigo unayotoa.

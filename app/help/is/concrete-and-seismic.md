@@ -2,7 +2,7 @@
 title: Athuga steypta hluti og búa til jarðskjálftaálag
 summary: Settu upp stálið í steyptum bitum og súlum, athugaðu það samkvæmt ACI 318-19, búðu til jafngildar láréttar kraftar samkvæmt ASCE 7-22 á stífum gólfum, og sjáðu hæðarfærslu. Hjálpargagn fyrir verkfræðing til að yfirfara.
 keywords: steypa, járnbent steypa, ACI 318, ACI 318-19, steypustál, biti, súla, skurðkraftur, bindingar, jarðskjálfti, jafngildur láréttur kraftur, ELF, ASCE 7-22, færsla, hæðarfærsla, gólf, stíft þindlag, hæðarþyngd, nýting, nýtingarhlutfall, burðarvirki, verkfræðingur
-from: 94d3001d
+from: 255e774d
 ---
 
 Blokkirnar {{ui:Steypuhlutar}} og {{ui:Jarðskjálftaálag}} í flipanum {{ui:Greining}} athuga járnbentar steypubita og súlur, og búa til láréttu kraftana úr jarðskjálfta á gólfum rammans. Hvort tveggja fylgir keyrslu flipans {{ui:Greining}} og er vistað með líkaninu.

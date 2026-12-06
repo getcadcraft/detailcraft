@@ -2,7 +2,7 @@
 title: Montavimo planas ir filmas
 summary: Įveskite kraną ir jo apkrovos lentelę, matykite kiekvieną kėlimą, patikrintą pagal lentelę fazių tvarka, ir įrašykite montavimo filmą, kuris veikia be ryšio bet kuriame telefone.
 keywords: montavimas, kranas, kėlimas, apkrovos lentelė, spindulys, talpa, įtaisai, seka, filmas, animacija, telefonas, be ryšio, kėlimo planas
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Skirtukas {{ui:Montavimas}} paverčia modelį montavimo tvarka ir tikrina kiekvieną kėlimą pagal kraną, kurį aprašote. Planas sudaromas iš skaičių, kuriuos įvedate. Tai nėra kėlimo planas: jį daro kėlimo specialistas ir krano operatorius.

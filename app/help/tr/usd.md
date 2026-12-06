@@ -2,7 +2,7 @@
 title: Çelik modelini USD olarak dışa aktarın
 summary: Her parçayı ve montajı, işaretler, profiller ve ağırlıklarla birlikte işleme programları, sahne birleştirme ve diğer 3B yazılımlar için USD olarak yazın.
 keywords: usd, usda, usdc, usdz, openusd, dışa aktarma, çelik, montaj, işaretler, profiller, render
-from: c3f67931
+from: b276806d
 ---
 
 1. {{ui:Çıktı}} grubunda {{ui:USD}} seçin.

@@ -2,7 +2,7 @@
 title: Sambungan mitre
 summary: Sambungkan dua ahli bentuk I yang bertemu pada sudut: kedua-dua hujung dipotong pada satah yang membahagi dua sudut, dengan plat hujung, bolt dan pengejang jika anda mahu.
 keywords: mitre, miter, sambungan mitre, lutut, haunch, bingkai portal, bubungan, sudut, potongan sudut, potongan serong, plat hujung, plat hujung berbolt, pengejang, sambung
-from: cd8380d4
+from: 16f8e166
 ---
 
 Mitre menyambungkan dua ahli bentuk I yang hujungnya bertemu pada sudut, seperti lutut bingkai portal, bubungan, atau dua rasuk yang membelok sudut dalam pelan. DetailCraft memotong kedua-dua hujung pada satah yang membahagi dua sudut antara keduanya, supaya dua permukaan potongan sepadan. Jika anda mahu, ia menambah plat hujung pada setiap hujung yang dipotong, membolt dua plat bersama, dan meletakkan sepasang pengejang badan dalam setiap ahli.

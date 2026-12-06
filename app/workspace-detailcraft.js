@@ -29,7 +29,7 @@ const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, 
   ['file', ['file.new', 'file.open', 'file.import', 'file.save']],
   ['edit', ['edit.undo', 'edit.redo', 'edit.move', 'edit.duplicate', 'edit.copy', 'edit.paste', 'edit.delete']],
   ['view', ['view.fit', 'view.3d', 'view.plan', 'view.elevation']],
-  ['place',['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.footing', 'place.stair', 'place.concrete']],
+  ['place',['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.footing', 'place.stair', 'place.plant', 'place.concrete']],
   ['connect', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
   ['output',['output.drawings', 'output.shop', 'output.rc-sheets', 'output.bom', 'output.report']],
 ];
@@ -51,7 +51,7 @@ const noStop = (s) => String(s).replace(/[.。]\s*$/, '');
 export async function mountDetailcraftWorkspace({ root, dc }) {
   const $ = (s) => root.querySelector(s);
   const stage = $('[data-stage]'), left = $('.dc-left'), right = $('.dc-right');
-  const base = await fromInput({ app: 'detailcraft', root, stage, panels: { left, right }, status: $('.dc-status'), map: MAP, say: (text) => dc.print(text || '') });
+  const base = await fromInput({ app: 'detailcraft', root, stage, panels: { left, right }, status: $('.dc-status'), map: MAP, more: true, say: (text) => dc.print(text || '') });
   if (!base) { document.documentElement.removeAttribute('data-cc-ws-boot'); return { refresh() {} }; }
   const I = window.ccInput;
   let engine = null, ctx = null, frame = 0;
@@ -71,15 +71,19 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     return (style.tabs || []).map((tab, ti) => ({
       tab: sid + '-' + ti, label: tx(tab.label),
       groups: (tab.panels || []).map((pn, pi) => {
-        const large = [], stacks = []; let stack = null;
+        const large = [], stacks = [], rest = []; let stack = null;
         for (const it of panelLayout(pn)) {
           const id = it.kind === 'cmd' ? it.id : it.kind === 'split' ? it.ids[0] : null;
+          if (it.kind === 'split') rest.push(...it.ids.slice(1));
           if (!id || !byId.has(id)) continue;
           if (it.size === 'sm') { if (!stack || stack.length === 3) { stack = []; stacks.push(stack); } stack.push(id); }
           else { large.push(id); stack = null; }
         }
-        return { id: sid + '-' + ti + '-' + pi, label: tx(pn.label), large, stacks };
-      }).filter((g) => g.large.length || g.stacks.length),
+        // FX.750: the rest of a split and the panel's own `more` list sit under the group's arrow, so the ribbon carries every command
+        const shown = new Set([...large, ...stacks.flat()]);
+        const more = [...new Set([...rest, ...(pn.more || []).flatMap((x) => (typeof x === 'string' ? [x] : Array.isArray(x?.split) ? x.split : x?.id ? [x.id] : []))])].filter((id) => byId.has(id) && !shown.has(id));
+        return { id: sid + '-' + ti + '-' + pi, label: tx(pn.label), large, stacks, ...(more.length ? { more } : {}) };
+      }).filter((g) => g.large.length || g.stacks.length || g.more?.length),
     })).filter((t) => t.groups.length);
   }
   const label = (id) => { const s = ribbonStyle(); return tx(s?.labels?.[id] || byId.get(id)?.label || id); };
@@ -206,7 +210,13 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     hide: ['.dc-viewbar'],
     fill: '.dc-canvas',
     ribbon,
-    toolbox: () => TOOLBOX.map(([g, tools]) => ({ id: g, label: tr('page.group.' + g), tools: tools.filter((id) => byId.has(id)) })),
+    rowsMore: true,   // FX.750
+    // FX.750: the registry's other commands of a group are the group's More list (Edit › Paste in place, Connect › Gusset …)
+    toolbox: () => {
+      const listed = new Set(TOOLBOX.flatMap(([, tools]) => tools));
+      return TOOLBOX.map(([g, tools]) => ({ id: g, label: tr('page.group.' + g), tools: tools.filter((id) => byId.has(id)),
+        more: I.commands.filter((c) => c.group === g && !listed.has(c.id)).map((c) => c.id) }));
+    },
     tool(id, block) { const t = base.tool(id, block); return { ...t, label: label(MAP[id] || id) }; },
     run(id, block, button) {
       const cid = MAP[id] || id;

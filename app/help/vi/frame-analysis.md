@@ -2,7 +2,7 @@
 title: Phân tích khung
 summary: Nội lực, phản lực và độ võng của dầm, cột và giằng như đã vẽ, dưới các trường hợp tải và tổ hợp bạn đặt. Công cụ phân tích, không phải kiểm tra theo tiêu chuẩn; các kiểm tra thiết kế là một bước riêng.
 keywords: phân tích, phân tích kết cấu, phân tích khung, phương pháp độ cứng, tải trọng, trường hợp tải, tổ hợp, tĩnh tải, hoạt tải, trọng lượng bản thân, phản lực, mô men uốn, lực cắt, lực dọc trục, độ võng, hình dạng biến dạng, gối tựa, khớp, ngàm, nhả liên kết, báo cáo, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Thẻ {{ui:Phân tích}} ở cuối tìm nội lực trong mọi dầm, cột và giằng của mô hình, phản lực tại chân cột và mức độ uốn của các cấu kiện, theo các tải bạn nhập.

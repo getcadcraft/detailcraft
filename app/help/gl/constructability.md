@@ -2,7 +2,7 @@
 title: Comprobacións de constructibilidade
 summary: Problemas para o que un detallador detecta a ollo: un parafuso que unha chave non alcanza, parafusos demasiado xuntos para o vaso, soldaduras de ángulo fóra dos seus límites de tamaño, soldaduras que un soplete non alcanza, e tubos que retiñen auga.
 keywords: constructibilidade, chave, vaso, acceso aos parafusos, apertado, tamaño de soldadura, soldadura de ángulo, soldadura mínima, soldadura máxima, auga, orificio de ventilación, orificio de drenaxe, galvanizado, perfil ôco, problemas
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft busca catro tipos de problemas que ningunha comprobación de resistencia atopa, e lístaos no panel {{ui:Problemas}}. Son avisos e notas para mirar, non erros: o modelo segue construíndose.

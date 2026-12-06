@@ -2,7 +2,7 @@
 title: Periksa elemen beton dan buat beban seismik
 summary: Atur tulangan balok dan kolom beton, periksa menurut ACI 318-19, buat gaya lateral ekuivalen menurut ASCE 7-22 pada lantai kaku, dan lihat simpangan tingkat. Alat bantu untuk insinyur memeriksa.
 keywords: beton, beton bertulang, ACI 318, ACI 318-19, tulangan, balok, kolom, geser, pengikat, seismik, gempa, gaya lateral ekuivalen, ELF, ASCE 7-22, simpangan, simpangan tingkat, lantai, diafragma kaku, berat tingkat, utilisasi, utilization, struktural, insinyur
-from: 94d3001d
+from: 255e774d
 ---
 
 Blok {{ui:Elemen beton}} dan {{ui:Beban seismik}} di tab {{ui:Analisis}} memeriksa balok dan kolom beton bertulang, serta membuat gaya samping gempa pada lantai-lantai sebuah bingkai. Keduanya mengikuti proses yang dijalankan di tab {{ui:Analisis}} dan disimpan bersama model.

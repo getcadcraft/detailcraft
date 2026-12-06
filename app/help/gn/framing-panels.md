@@ -2,7 +2,7 @@
 title: Paneles de entramado de madera y perfiles livianos
 summary: Armá paneles de muro, piso y techo en madera o acero liviano, con cada pieza, una lista de cortes, un plano de taller y el stock a comprar.
 keywords: entramado, madera, tablas, acero liviano, conformado en frío, montante, viguета, cabio, dintel, montante de apoyo, montante de cajón, pieza corta, lista de cortes, plano de taller, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 La pestaña {{ui:Entramado}} arma paneles que describís y te da lo que piden una cuadrilla de carpintería y un corralón de maderas. Los paneles se guardan en el archivo del modelo.

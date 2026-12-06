@@ -2,7 +2,7 @@
 title: Følg en person i en Live-session
 summary: Se hver persons markør og navn i modellen, følg en andens visning, eller bed alle om at følge din.
 keywords: live, følg, personer, markør, pegepind, navne, vært, bed alle om at følge mig, klasseværelse, præsentér
-from: 3801231d
+from: b54c13bf
 ---
 
 I en Live TeamWork-session tegner DetailCraft hver persons markør i modellen med deres navn og farve, og sætter en boks rundt om det, de har valgt. Personlisten lader dig følge en af dem.

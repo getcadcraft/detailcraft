@@ -2,7 +2,7 @@
 title: Följ en person i en Live-session
 summary: Se varje persons pekare och namn i modellen, följ någons vy, eller be alla följa din.
 keywords: live, följ, personer, markör, pekare, namn, värd, be alla följa mig, klassrum, presentera
-from: 3801231d
+from: b54c13bf
 ---
 
 I en Live TeamWork-session ritar DetailCraft varje persons pekare i modellen med deras namn och färg, och sätter en ruta runt det de har markerat. Personlistan låter dig följa en av dem.

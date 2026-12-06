@@ -2,7 +2,7 @@
 title: Stocul furnizorului și termenele de livrare
 summary: Verificați barele de stoc pe care le cumpără lista de debitare față de lista de stoc a unui furnizor: este suficient și cât durează așteptarea?
 keywords: furnizor, stoc, termen de livrare, depozit de oțel, laminor, disponibilitate, restanță, bare, aprovizionare, furnizare
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Fila {{ui:Furnizor}} caută fiecare secțiune pe care o cumpără {{ui:Listă de debitare}} în lista de stoc a unui furnizor. Fișierul rămâne în model; nu se trimite nimic nicăieri.

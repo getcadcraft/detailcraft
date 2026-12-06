@@ -2,7 +2,7 @@
 title: Mga check sa foundation
 summary: Suriin ang footings, combined footings at mats sa lupang inilalarawan mo, settlement, flexible mat sa springs, pile groups at retaining walls. Tulong para sa engineer na susuri.
 keywords: foundation, footing, combined footing, mat, settlement, subgrade modulus, springs, edge column, corner column, bearing, sliding, overturning, punching, one-way shear, flexure, development, minimum steel, pile group, retaining wall, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

@@ -2,7 +2,7 @@
 title: Provjera čeličnih štapova prema projektnom propisu
 summary: Izradite kombinacije opterećenja prema ASCE 7 ili EN 1990, provjerite svaki čelični I-profil prema AISC 360 ili EN 1993-1-1 i pogledajte koliko svoje nosivosti svaki štap iskorištava. Pomoćno sredstvo dok inženjer ne pregleda rezultate.
 keywords: projektiranje, provjera projekta, projektiranje čelika, iskorištenost, nosivost, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurokod, kombinacije opterećenja, LRFD, nacionalni dodatak, izvijanje, bočno-torzijsko izvijanje, posmik, savijanje, interakcija, konstrukcija, studenti, inženjer
-from: 15685c4e
+from: d8a90e40
 ---
 
 Nakon što pokrenete analizu, blok {{ui:Proračunske provjere}} na kartici {{ui:Analiza}} pretvara njezine sile u ocjenu za svaki čelični štap: koliko svoje nosivosti koristi najnepovoljnija kombinacija.

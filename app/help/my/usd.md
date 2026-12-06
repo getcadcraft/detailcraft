@@ -2,7 +2,7 @@
 title: သံမဏိ မော်ဒယ်ကို USD အဖြစ် ထုတ်ရန်
 summary: အစိတ်အပိုင်းနှင့် assembly အားလုံးကို rendering program၊ scene assembly နှင့် အခြား 3D software အတွက် marks၊ profiles နှင့် အလေးချိန်များဖြင့် USD အဖြစ် ရေးပါ။
 keywords: usd, usda, usdc, usdz, openusd, export, steel, assembly, marks, profiles, rendering, usd, ထုတ်ယူခြင်း, သံမဏိ, assembly, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. {{ui:Output}} အုပ်စုတွင် {{ui:USD}} ကို ရွေးပါ။

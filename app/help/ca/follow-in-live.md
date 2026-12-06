@@ -2,7 +2,7 @@
 title: Segueix una persona en una sessió de Live
 summary: Vegeu el punter i el nom de cada persona al model, seguiu la vista d'algú o demaneu a tothom que segueixi la vostra.
 keywords: live, segueix, persones, cursor, punter, noms, amfitrió, demana a tothom que em segueixi, aula, presenta
-from: 3801231d
+from: b54c13bf
 ---
 
 En una sessió de Live TeamWork, DetailCraft dibuixa el punter de cada persona al model amb el seu nom i el seu color, i posa un marc al voltant del que ha seleccionat. La llista de persones us permet seguir-ne una.

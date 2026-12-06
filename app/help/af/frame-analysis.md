@@ -2,7 +2,7 @@
 title: Ontleed die raamwerk
 summary: Kragte, reaksies en defleksies van die balke, kolomme en verbande soos geteken, onder lasgevalle en kombinasies wat jy stel. 'n Ontledingshulpmiddel, nie 'n kodekontrole nie; die ontwerpkontroles is 'n aparte stap.
 keywords: ontleding, strukturele ontleding, raamwerkontleding, styfheidsmetode, ladings, lasgeval, kombinasie, doodlading, lewendelading, eie gewig, reaksies, buigmoment, skuif, normaalkrag, defleksie, vervormde vorm, steune, skarnier, vas, vrystelling, verslag, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Die oortjie {{ui:Ontleding}} onderaan vind die kragte in elke balk, kolom en verband van die model, die reaksies by die kolombasisse en hoe ver die lede buig, vir die ladings wat jy gee.

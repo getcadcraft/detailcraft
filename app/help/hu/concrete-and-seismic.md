@@ -2,7 +2,7 @@
 title: Betonelemek ellenőrzése és szeizmikus terhek készítése
 summary: Betongerendák és -oszlopok vasalásának beállítása, ellenőrzés ACI 318-19 szerint, egyenértékű oldalirányú erők készítése ASCE 7-22 szerint merev födémekre, valamint szintenkénti elmozdulás megtekintése. Mérnöki ellenőrzéshez készült segédeszköz.
 keywords: beton, vasbeton, ACI 318, ACI 318-19, vasalás, gerenda, oszlop, nyírás, kötőszálak, szeizmikus, földrengés, egyenértékű oldalerő, ELF, ASCE 7-22, elmozdulás, szintenkénti elmozdulás, födémek, merev lemez, szint súlya, kihasználtság, szerkezeti, mérnök
-from: 94d3001d
+from: 255e774d
 ---
 
 A {{ui:Analízis}} lap {{ui:Beton rúdelemek}} és {{ui:Szeizmikus terhek}} blokkjai vasbeton gerendákat és oszlopokat ellenőriznek, és készítik a földrengés vízszintes erőit a keret födémjeire. Mindkettő az {{ui:Analízis}} lap futtatását követi, és a modellel együtt mentődik.

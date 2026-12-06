@@ -2,7 +2,7 @@
 title: Følg en person i en Live-økt
 summary: Se hver persons peker og navn i modellen, følg noens visning, eller be alle om å følge din.
 keywords: live, følg, personer, markør, peker, navn, vert, be alle om å følge meg, klasserom, presenter
-from: 3801231d
+from: b54c13bf
 ---
 
 I en Live TeamWork-økt tegner DetailCraft hver persons peker i modellen med navn og farge, og setter en boks rundt det de har valgt. Personlisten lar deg følge en av dem.

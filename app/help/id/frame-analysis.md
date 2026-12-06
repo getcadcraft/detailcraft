@@ -2,7 +2,7 @@
 title: Analisis rangka
 summary: Gaya, reaksi, dan lendutan balok, kolom, dan bresing sebagaimana digambar, di bawah kasus beban dan kombinasi yang Anda atur. Alat bantu analisis, bukan pemeriksaan kode; pemeriksaan desain adalah langkah terpisah.
 keywords: analisis, analisis struktur, analisis rangka, metode kekakuan, beban, kasus beban, kombinasi, beban mati, beban hidup, berat sendiri, berat sendiri, reaksi, momen lentur, gaya geser, gaya aksial, lendutan, bentuk terlendut, tumpuan, sendi, jepit, pelepasan, laporan, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Tab {{ui:Analisis}} di bagian bawah mencari gaya pada setiap balok, kolom, dan bresing di model, reaksi di dasar kolom, dan seberapa jauh batang melentur, untuk beban yang Anda berikan.

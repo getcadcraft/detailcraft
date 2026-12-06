@@ -2,7 +2,7 @@
 title: Ligações em esquadria
 summary: Unir dois elementos de perfil I que se encontram num ângulo: ambas as extremidades cortadas no plano que divide o ângulo ao meio, com chapas de topo, parafusos e reforços, se os quiser.
 keywords: esquadria, ligação em esquadria, miter, joelho, pórtico, cumeeira, canto, corte oblíquo, chapa de topo, chapa de topo aparafusada, reforço, ligar
-from: cd8380d4
+from: 16f8e166
 ---
 
 Uma esquadria une dois elementos de perfil I cujas extremidades se encontram num ângulo, como o joelho de um pórtico, uma cumeeira, ou duas vigas que fazem um canto em planta. O DetailCraft corta ambas as extremidades no plano que divide o ângulo entre elas, de modo que as duas faces cortadas coincidem. Se quiser, acrescenta uma chapa de topo a cada extremidade cortada, aparafusa as duas chapas entre si e coloca um par de reforços de alma em cada elemento.

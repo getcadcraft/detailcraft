@@ -2,7 +2,7 @@
 title: Byggbarhetskontroller
 summary: Problemer for det en detaljerer ser med øyet: en bolt en skiftenøkkel ikke når, bolter for tett for pipenøkkelen, kilsveiser utenfor størrelsesgrensene, sveiser en brenner ikke når, og rør som holder vann.
 keywords: byggbarhet, skiftenøkkel, pipenøkkel, boltetilgang, stramming, sveisestørrelse, kilsveis, minste sveis, største sveis, vann, lufthull, drenshull, galvanisering, hult profil, problemer
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft ser etter fire slags problemer som ingen styrkekontroll finner, og lister dem i panelet {{ui:Problemer}}. De er advarsler og merknader å se på, ikke feil: modellen bygges fortsatt.

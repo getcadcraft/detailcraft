@@ -2,7 +2,7 @@
 title: Detaljiranje armiranobetonskih greda, stupova, ploča i zidova
 summary: Dodajte betonske grede, stupove, ploče i zidove prema mreži, zadajte im šipke, spone i vezice, provjerite preklope i sidrenje prema ACI 318-19 ili EN 1992-1-1 te izradite radioničke crteže i planove savijanja.
 keywords: armirani beton, armatura, armiranje, greda, stup, ploča, zid, spone, vezice, kuke, preklopi, preklapanje šipki, sidrenje, duljina razvijanja, ld, ldh, lbd, zaštitni sloj, razmak, dodatne šipke, otvori, mreže, oznake šipki, plan savijanja, bbs, radionički crtež, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, uvoz IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Kartica {{ui:Beton}} ispod prikaza detaljira šipke betonskih greda, stupova, ploča i zidova. Vi zadajete dimenzije i šipke; DetailCraft postavlja svaku šipku, numerira je, provjerava preklope, sidrenje, zaštitni sloj i razmak prema članku iz kojeg potječu, te je crta.

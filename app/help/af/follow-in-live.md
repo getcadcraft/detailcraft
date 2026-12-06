@@ -2,7 +2,7 @@
 title: Volg 'n persoon in 'n Live-sessie
 summary: Sien elke persoon se wyser en naam in die model, volg iemand se aansig, of vra almal om joune te volg.
 keywords: live, volg, mense, kursor, wyser, name, gasheer, vra almal om my te volg, klaskamer, bied aan
-from: 3801231d
+from: b54c13bf
 ---
 
 In 'n Live TeamWork-sessie teken DetailCraft elke persoon se wyser in die model met hul naam en kleur, en sit 'n kassie om wat hulle gekies het. Die lys van mense laat jou een van hulle volg.

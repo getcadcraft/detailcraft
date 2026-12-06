@@ -2,7 +2,7 @@
 title: የIFC ወደ ውጭ መላኪያን በደንበኛ IDS ፈትሽ
 summary: የተሰጥዎትን .ids ፋይል ይጫኑና IFC ከመላክዎ በፊት ያላሟላውን እያንዳንዱን ወደ ውጭ የተላከ ክፍል በችግሮች ውስጥ ይመልከቱ።
 keywords: ids, information delivery specification, buildingsmart, መስፈርቶች, ማድረስ, ፍተሻ, ማረጋገጫ, qa, IFC መላክ, ባህሪ, ቁሳቁስ, ግዥ
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## ምን ያደርጋሉ

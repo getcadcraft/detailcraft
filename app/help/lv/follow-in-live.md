@@ -2,7 +2,7 @@
 title: Sekot personai Live sesijā
 summary: Redziet katras personas rādītāju un vārdu modelī, sekojiet kāda skatam vai lūdziet visiem sekot jūsu skatam.
 keywords: live, sekot, cilvēki, kursors, rādītājs, vārdi, saimnieks, lūgt visiem sekot man, klase, prezentēt
-from: 3801231d
+from: b54c13bf
 ---
 
 Live TeamWork sesijā DetailCraft zīmē katras personas rādītāju modelī ar viņa vārdu un krāsu un ieliek kasti ap to, ko viņš atlasījis. Dalībnieku saraksts ļauj sekot kādam no tiem.

@@ -2,7 +2,7 @@
 title: Fundamentkontroller
 summary: Kontroller fundamenter, kombinerte fundamenter og fundamentplater mot grunnen du beskriver, setning, en fleksibel plate på fjærer, pelegrupper og støttemurer. Et hjelpemiddel for en ingeniør å kontrollere.
 keywords: fundament, kombinert fundament, fundamentplate, setning, undergrunnsmodul, fjærer, randsøyle, hjørnesøyle, bæreevne, glidning, velting, gjennomstansing, ensrettet skjær, bøying, forankring, minimumsarmering, pelegruppe, støttemur, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

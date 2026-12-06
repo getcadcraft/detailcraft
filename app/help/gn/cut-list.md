@@ -2,7 +2,7 @@
 title: Lista de cortes
 summary: Acomode las vigas, columnas, riostras y zancas en largos de barra comerciales con el ancho del corte, y vea cuántas barras comprar y el desperdicio.
 keywords: lista de cortes, anidado, largo comercial, barra, ancho de corte, sierra, sobrante, recorte, desperdicio, combinación, compra, varios
-from: 81d06ce5
+from: 985ed36c
 ---
 
 La pestaña {{ui:Cut list}}, debajo de la vista, calcula cómo cortar las piezas lineales del modelo a partir de barras comerciales: cuántas barras de cada largo comprar para cada perfil y material, qué va en cada barra, y el desperdicio.

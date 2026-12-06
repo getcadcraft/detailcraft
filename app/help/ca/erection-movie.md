@@ -2,7 +2,7 @@
 title: Pla de muntatge i vídeo
 summary: Introduïu una grua i el seu gràfic de càrrega, vegeu cada elevació comprovada amb el gràfic en ordre de fases, i deseu un vídeo de muntatge que es reprodueix sense connexió en qualsevol telèfon.
 keywords: muntatge, grua, elevació, gràfic de càrrega, radi, capacitat, aparellatge, seqüència, vídeo, animació, telèfon, sense connexió, pla d'elevació
-from: fa7b0133
+from: b0fd0a91
 ---
 
 La pestanya {{ui:Erection}} converteix el model en una ordre de muntatge i comprova cada elevació amb una grua que descriviu. Es planifica a partir de números que escriviu. No és un pla d'elevació: això ho fan l'encarregat d'aparellatge i l'operador de la grua.

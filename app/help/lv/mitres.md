@@ -2,7 +2,7 @@
 title: Šķautņu savienojumi
 summary: Savienojiet divus I-veida elementus, kas saskaras leņķī: abi gali nogriezti plaknē, kas dala leņķi uz pusēm, ar gala plāksnēm, skrūvēm un stiprinājumiem, ja vēlaties.
 keywords: šķautne, šķautņu savienojums, ceļgals, portālrāmis, kore, stūris, leņķa griezums, slīps griezums, gala plāksne, skrūvēta gala plāksne, stiprinājums, savienot
-from: cd8380d4
+from: 16f8e166
 ---
 
 Šķautne savieno divus I-veida elementus, kuru gali saskaras leņķī, piemēram, portālrāmja ceļgalu, koru vai divas sijas, kas plānā pagriežas stūrī. DetailCraft abus galus nogriež plaknē, kas dala leņķi starp tiem uz pusēm, tāpēc abas griezuma virsmas sakrīt. Ja vēlaties, tas pievieno gala plāksni katram griezuma galam, savieno abas plāksnes ar skrūvēm un katrā elementā ievieto sieniņas stiprinājumu pāri.

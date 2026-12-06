@@ -2,7 +2,7 @@
 title: Comprobaciones de cimentación
 summary: Comprobar zapatas, zapatas combinadas y losas sobre el terreno que describa, asientos, una losa flexible sobre muelles, grupos de pilotes y muros de contención. Una ayuda para que un ingeniero la revise.
 keywords: cimentación, zapata, zapata combinada, losa, asiento, coeficiente de balasto, muelles, pilar de borde, pilar de esquina, presión admisible, deslizamiento, vuelco, punzonamiento, cortante en una dirección, flexión, anclaje, armadura mínima, grupo de pilotes, muro de contención, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

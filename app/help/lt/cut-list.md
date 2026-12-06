@@ -2,7 +2,7 @@
 title: Pjovimo sąrašas
 summary: Išdėliokite sijas, kolonas, įstrižines sijas ir laiptų skersinius į standartinio ilgio profilius su pjovimo plyša ir matykite, kiek strypų reikia nupirkti ir kiek lieka atliekų.
 keywords: pjovimo sąrašas, išdėstymas, standartinis ilgis, strypas, pjovimo plyša, pjūklas, likutis, atraiža, atliekos, jungimas, pirkimas, keli
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Skirtukas {{ui:Pjovimo sąrašas}}, esantis po vaizdu, apskaičiuoja, kaip pjauti modelio tiesiųjų elementų strypus iš standartinių ilgių: kiek kiekvieno ilgio strypų nupirkti kiekvienam profiliui ir medžiagai, kas tenka kiekvienam strypui ir kokios atliekos.

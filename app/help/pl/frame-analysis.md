@@ -2,7 +2,7 @@
 title: Analiza ramy
 summary: Siły, reakcje i ugięcia belek, słupów i stężeń w postaci narysowanej, przy przypadkach obciążeń i kombinacjach, które ustawisz. Pomoc analityczna, a nie sprawdzenie według normy; sprawdzenia elementów to osobny krok.
 keywords: analiza, analiza konstrukcji, analiza ramy, metoda sztywności, obciążenia, przypadek obciążenia, kombinacja, ciężar stały, obciążenie użytkowe, ciężar własny, obciążenie własne, reakcje, moment zginający, ścinanie, siła osiowa, ugięcie, kształt odkształcony, podpory, przegubowe, utwierdzone, zwolnienie, raport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Karta {{ui:Analiza}} na dole wyznacza siły w każdej belce, słupie i stężeniu modelu, reakcje u podstaw słupów oraz to, jak bardzo elementy się uginają, dla obciążeń, które podasz.

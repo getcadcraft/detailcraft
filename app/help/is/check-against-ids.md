@@ -2,7 +2,7 @@
 title: Athugaðu IFC-útflutninginn gegn IDS verkkaupa
 summary: Hlaðaðu inn .ids-skránni sem þú fékkst og sjáðu í Vandamálum alla útflutta hluta sem uppfylla hana ekki, áður en þú sendir IFC.
 keywords: ids, information delivery specification, buildingsmart, kröfur, afhending, athugun, staðfesting, gæðaeftirlit, ifc-útflutningur, eiginleiki, efni, innkaup
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Það sem þú gerir

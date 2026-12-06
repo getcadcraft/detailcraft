@@ -2,7 +2,7 @@
 title: Analiza rama
 summary: Sile, reakcije i progibi greda, stubova i dijagonala onako kako su nacrtani, pod opterećenjima i kombinacijama koje zadaš. Pomoćno sredstvo za analizu, a ne provera prema propisu; provere su poseban korak.
 keywords: analiza, strukturalna analiza, analiza rama, metoda krutosti, opterećenja, slučaj opterećenja, kombinacija, stalno opterećenje, korisno opterećenje, sopstvena težina, reakcije, moment savijanja, smicanje, aksijalna sila, progib, deformisani oblik, oslonci, zglobno, uklješteno, otpuštanje, izveštaj, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Kartica {{ui:Analiza}} na dnu nalazi sile u svakoj gredi, stubu i dijagonali modela, reakcije u osnovama stubova i koliko se članovi savijaju, za opterećenja koja zadaš.

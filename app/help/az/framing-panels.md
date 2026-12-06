@@ -2,7 +2,7 @@
 title: Taxta və yüngül polad karkas panelləri
 summary: Taxta və ya yüngül polad divar, döşəmə və dam panellərini hər detalla, kəsim siyahısı, emal çertyoju və alınacaq ehtiyatla qurun.
 keywords: karkas, taxta, kereste, ağac, yüngül polad, soyuq formalanmış, dirək, qabırğa, dam qabırğası, üst tir, əsas dirək, köməkçi dirək, qısa dirək, kəsim siyahısı, emal çertyoju, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 {{ui:Karkas}} sekməsi sizin təsvir etdiyiniz panelləri qurur və karkas briqadasının və ağac anbarının tələb etdiyini verir. Panellər model faylında saxlanılır.

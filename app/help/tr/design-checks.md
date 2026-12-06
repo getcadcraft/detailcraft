@@ -2,7 +2,7 @@
 title: Çelik elemanları bir tasarım yönetmeliğine göre denetleyin
 summary: ASCE 7 veya EN 1990'dan yük birleşimleri oluşturun, her çelik I profilini AISC 360 veya EN 1993-1-1'e göre denetleyin ve her elemanın kapasitesinin ne kadarını kullandığını görün. Bir mühendis gözden geçirene kadar yardımcı bir araçtır.
 keywords: tasarım, tasarım denetimi, çelik tasarımı, kullanım oranı, kapasite kullanımı, kapasite, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, yük birleşimleri, LRFD, Ulusal Ek, burkulma, yanal-burulmalı burkulma, kesme, eğilme, etkileşim, yapısal, öğrenciler, mühendis
-from: 15685c4e
+from: d8a90e40
 ---
 
 Analizi çalıştırdıktan sonra, {{ui:Analiz}} sekmesindeki {{ui:Tasarım denetimleri}} bloğu kuvvetlerini her çelik eleman için bir sonuca dönüştürür: en elverişsiz birleşimin kapasitenin ne kadarını kullandığı.

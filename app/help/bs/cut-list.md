@@ -2,7 +2,7 @@
 title: Lista rezanja
 summary: Složi grede, stubove, dijagonale i stringere u standardne dužine zaliha uzimajući u obzir širinu reza, i vidi koliko šipki kupiti i koliko je otpada.
 keywords: lista rezanja, slaganje, dužina zalihe, šipka, širina reza, pila, ostatak, otpadak, kombinovanje, nabavka, više
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Kartica {{ui:Lista rezanja}}, ispod prikaza, računa kako da se linearni dijelovi modela režu iz šipki zaliha: koliko šipki svake dužine kupiti za svaki profil i materijal, šta ide na svaku šipku i koliki je otpad.

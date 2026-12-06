@@ -2,7 +2,7 @@
 title: Verificar a exportação IFC contra o IDS de um cliente
 summary: Carregue o ficheiro .ids que lhe foi entregue e veja em Problemas cada peça exportada que não cumpre, antes de enviar o IFC.
 keywords: ids, especificação de entrega de informação, buildingsmart, requisitos, entrega, verificação, validação, qa, exportação ifc, propriedade, material, aquisição
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## O que vai fazer

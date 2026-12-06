@@ -2,7 +2,7 @@
 title: Bindingsverkspaneler i tre og lettstål
 summary: Lag vegg-, gulv- og takpaneler i tre eller lettstål, med alle delene, en kappeliste, en verkstedtegning og lageret som må kjøpes.
 keywords: bindingsverk, tre, konstruksjonstømmer, trevirke, lettstål, kaldformet, stender, bjelkelag, sperre, overligger, hovedstender, avlastningsstender, kortstender, kappeliste, verkstedtegning, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Fanen {{ui:Bindingsverk}} lager bindingsverk for paneler som beskrives, og gir det et tømrerlag og en trelastforhandler trenger. Panelene lagres i modellfilen.

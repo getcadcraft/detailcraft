@@ -2,7 +2,7 @@
 title: Analiza okvira
 summary: Sile, reakcije i progibi greda, stubova i dijagonala kako su nacrtani, pod slučajevima opterećenja i kombinacijama koje zadate. Pomoćno sredstvo za analizu, a ne provjera prema propisu; provjere projekta su poseban korak.
 keywords: analiza, strukturalna analiza, analiza okvira, metoda krutosti, opterećenja, slučaj opterećenja, kombinacija, stalno opterećenje, korisno opterećenje, vlastita težina, reakcije, moment savijanja, posmik, aksijalna sila, progib, deformisani oblik, oslonci, zglobno, ukliješteno, oslobađanje, izvještaj, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Kartica {{ui:Analiza}} na dnu pronalazi sile u svakoj gredi, stubu i dijagonali modela, reakcije u bazama stubova i koliko se elementi savijaju, za opterećenja koja zadate.

@@ -2,7 +2,7 @@
 title: Sprawdzenia fundamentów
 summary: Sprawdź ławy, ławy łączone i płyty na opisanym gruncie, osiadanie, płytę elastyczną na sprężynach, grupy pali i mury oporowe. Pomoc dla inżyniera w weryfikacji.
 keywords: fundament, ława, ława łączona, płyta fundamentowa, osiadanie, moduł podłoża, sprężyny, słup przykrawędziowy, słup narożny, nośność, poślizg, wywrócenie, przebicie, ścinanie jednokierunkowe, zginanie, zakotwienie, minimalne zbrojenie, grupa pali, mur oporowy, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

@@ -2,7 +2,7 @@
 title: Tilskæringsliste
 summary: Nest bjælker, søjler, afstivninger og trappevanger i lagerlængder med savsnit, og se hvor mange stænger du skal købe og hvor meget der bliver spild.
 keywords: tilskæringsliste, nesting, lagerlængde, stang, savsnit, sav, rest, afskær, spild, kombination, indkøb, flere
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Fanen {{ui:Tilskæringsliste}} under visningen regner ud, hvordan modellens lineære dele skæres af lagerstænger: hvor mange stænger af hver længde du skal købe til hver profil og hvert materiale, hvad der kommer på hver stang, og spildet.

@@ -2,7 +2,7 @@
 title: Grundkontroller
 summary: Kontrollera plintar, kombinerade plintar och plattor mot jordmånen du beskriver, sättning, flexibel platta på fjädrar, pålgrupper och stödmurar. Ett hjälpmedel för en ingenjör att granska.
 keywords: grund, plint, kombinerad plint, platta, sättning, bäddmodul, fjädrar, kantpelare, hörnpelare, bärighet, glidning, välting, genomstansning, ensidig skjuvning, böjning, förankring, minsta armering, pålgrupp, stödmur, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

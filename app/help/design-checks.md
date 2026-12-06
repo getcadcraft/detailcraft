@@ -29,14 +29,14 @@ For the Eurocode the factors are the **recommended values** of EN 1990 Annex A1 
 
 ## Check the members
 
-Press {{ui:Check members}}. For each steel I-shape the table shows its **utilisation** (demand over capacity: 100 % is the limit), whether it passes, which check governs, and which combination. Members are coloured on the model: blue little used, green about half, ochre near the limit, red over it, grey not checked. Click a member's name to select it.
+Press {{ui:Check members}}. For each steel I-shape the table shows its **utilization** (demand over capacity: 100 % is the limit), whether it passes, which check governs, and which combination. Members are colored on the model: blue little used, green about half, ochre near the limit, red over it, gray not checked. Click a member's name to select it.
 
 The checks, with the clause each one follows (they are listed in the report):
 
 - tension, compression with flexural and torsional buckling, bending about both axes with lateral-torsional buckling, shear, and bending with axial force;
 - deflection of the serviceability combinations against the {{ui:Deflection limit}} you set (L/360 to start; a project value, not a code value).
 
-**Lengths.** The braced length is a share of each analysed piece (1 = unbraced); braces are taken equally spaced from the start. K factors multiply the length for buckling. A joint where another member lands splits a member, and each piece is checked on its own length, as braced there.
+**Lengths.** The braced length is a share of each analyzed piece (1 = unbraced); braces are taken equally spaced from the start. K factors multiply the length for buckling. A joint where another member lands splits a member, and each piece is checked on its own length, as braced there.
 
 ## What is not checked
 
@@ -44,4 +44,4 @@ A member shows **not checked**, with the reason, instead of a number when its se
 
 ## The report
 
-{{ui:Report (PDF)}} and {{ui:Report (CSV)}} gain the design tables once you have checked: the code editions, the settings and National Annex values, utilisation by member, every clause used, and for each member the demand, capacity and utilisation of each check in its governing combination.
+{{ui:Report (PDF)}} and {{ui:Report (CSV)}} gain the design tables once you have checked: the code editions, the settings and National Annex values, utilization by member, every clause used, and for each member the demand, capacity and utilization of each check in its governing combination.

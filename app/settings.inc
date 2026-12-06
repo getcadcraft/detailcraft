@@ -16,7 +16,7 @@
  *   paper    sheet size for drawings and shop drawings (paper.js keys; default A3; the select is filled by detailcraft.js)
  */
 ?>
-<fieldset class="shell-set" data-dc-settings>
+<fieldset data-sec-group="edit" data-sec-group-label="<?= Lang::e('set.group.edit') ?>" class="shell-set" data-dc-settings>
   <legend><?= Lang::e('settings.steel.legend') ?></legend>
   <div class="shell-seg dc-set-seg2" role="radiogroup" aria-label="<?= Lang::e('settings.steel.label') ?>">
     <label><input type="radio" name="dcSteel" value="us"> <i class="bi bi-rulers" aria-hidden="true"></i> <?= Lang::e('settings.steel.us') ?></label>
@@ -24,7 +24,7 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('settings.steel.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
+<fieldset data-sec-group="edit" class="shell-set">
   <legend><?= Lang::e('settings.offset.legend') ?></legend>
   <div class="shell-row">
     <span id="dc-set-off-h"><?= Lang::e('settings.offset.label') ?></span>
@@ -38,12 +38,7 @@
   <label class="shell-check"><input type="checkbox" name="dcConns"> <?= Lang::e('settings.conns.label') ?></label>
   <p class="shell-hint-text"><?= Lang::e('settings.conns.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
-  <legend><?= Lang::e('settings.view.legend') ?></legend>
-  <label class="shell-check"><input type="checkbox" name="dcBolts"> <?= Lang::e('settings.bolts.label') ?></label>
-  <p class="shell-hint-text"><?= Lang::e('settings.bolts.hint') ?></p>
-</fieldset>
-<fieldset class="shell-set">
+<fieldset data-sec-group="edit" class="shell-set">
   <legend><?= Lang::e('set.drag.legend') ?></legend>
   <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('set.drag.legend') ?>">
     <label><input type="radio" name="dcDragSel" value="rect"> <i class="bi bi-bounding-box" aria-hidden="true"></i> <?= Lang::e('set.drag.rect') ?></label>
@@ -51,7 +46,12 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.drag.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
+<fieldset data-sec-group="screen" data-sec-group-label="<?= Lang::e('set.group.screen') ?>" class="shell-set">
+  <legend><?= Lang::e('settings.view.legend') ?></legend>
+  <label class="shell-check"><input type="checkbox" name="dcBolts"> <?= Lang::e('settings.bolts.label') ?></label>
+  <p class="shell-hint-text"><?= Lang::e('settings.bolts.hint') ?></p>
+</fieldset>
+<fieldset data-sec-group="screen" class="shell-set">
   <legend><?= Lang::e('settings.corner.legend') ?></legend>
   <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('settings.corner.legend') ?>">
     <label><input type="radio" name="dcCorner" value="cube"> <i class="bi bi-box" aria-hidden="true"></i> <?= Lang::e('settings.corner.cube') ?></label>
@@ -60,7 +60,7 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('settings.corner.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
+<fieldset data-sec-group="output" data-sec-group-label="<?= Lang::e('set.group.output') ?>" class="shell-set">
   <legend><?= Lang::e('set.paper.legend') ?></legend>
   <div class="shell-row">
     <label for="dc-set-paper"><?= Lang::e('set.paper.label') ?></label>
@@ -68,16 +68,7 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.paper.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
-  <legend><?= Lang::e('set.kiss.legend') ?></legend>
-  <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('set.kiss.legend') ?>">
-    <label><input type="radio" name="dcKiss" value="auto"> <?= Lang::e('set.kiss.auto') ?></label>
-    <label><input type="radio" name="dcKiss" value="imperial"> <?= Lang::e('set.kiss.imperial') ?></label>
-    <label><input type="radio" name="dcKiss" value="metric"> <?= Lang::e('set.kiss.metric') ?></label>
-  </div>
-  <p class="shell-hint-text"><?= Lang::e('set.kiss.hint') ?></p>
-</fieldset>
-<fieldset class="shell-set">
+<fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.rebar.legend') ?></legend>
   <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('set.rebar.names') ?>">
     <label><input type="radio" name="dcBarNames" value="imperial"> <?= Lang::e('set.rebar.names.imperial') ?></label>
@@ -90,4 +81,13 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.rebar.hint') ?></p>
 </fieldset>
-<div data-assistants-settings></div>
+<fieldset data-sec-group="output" class="shell-set">
+  <legend><?= Lang::e('set.kiss.legend') ?></legend>
+  <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('set.kiss.legend') ?>">
+    <label><input type="radio" name="dcKiss" value="auto"> <?= Lang::e('set.kiss.auto') ?></label>
+    <label><input type="radio" name="dcKiss" value="imperial"> <?= Lang::e('set.kiss.imperial') ?></label>
+    <label><input type="radio" name="dcKiss" value="metric"> <?= Lang::e('set.kiss.metric') ?></label>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.kiss.hint') ?></p>
+</fieldset>
+<div data-assistants-settings data-sec-group="help" data-sec-group-label="<?= Lang::e('set.group.help') ?>"></div>

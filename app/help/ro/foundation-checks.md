@@ -2,7 +2,7 @@
 title: Verificări de fundație
 summary: Verificări ale tălpilor, tălpilor combinate și plăcilor pe terenul descris, tasare, placă flexibilă pe resorturi, grupuri de piloți și ziduri de sprijin. Un ajutor pentru ca un inginer să verifice.
 keywords: fundație, talpă, talpă combinată, placă, tasare, modul de reacție al terenului, resorturi, stâlp de margine, stâlp de colț, presiune pe teren, alunecare, răsturnare, străpungere, forfecare într-o direcție, încovoiere, dezvoltare, armare minimă, grup de piloți, zid de sprijin, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

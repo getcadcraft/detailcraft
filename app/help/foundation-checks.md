@@ -35,7 +35,7 @@ From the factored column loads alone (ACI 318-19):
 
 - **Flexure** at the column face, with the minimum steel (0.0018 for 420 MPa bars) and the bars you drew.
 - **One-way shear** at d from the face.
-- **Punching shear** at d/2 around each column, with the column's moment. For a column near an edge the critical section is cut off by the footing's edge (three sides at an edge, two at a corner, ACI 318-19 22.6.4.1 and the smaller αs in Table 22.6.5.2), and the moment about the section's own centre includes the shift of the load.
+- **Punching shear** at d/2 around each column, with the column's moment. For a column near an edge the critical section is cut off by the footing's edge (three sides at an edge, two at a corner, ACI 318-19 22.6.4.1 and the smaller αs in Table 22.6.5.2), and the moment about the section's own center includes the shift of the load.
 - **Development** of the bars past the column face, straight or with their hooks.
 - **Depth** above the bottom bars (150 mm).
 
@@ -43,7 +43,7 @@ A combined footing or a mat is taken as rigid, and shear and moment come from st
 
 ## A flexible mat on springs
 
-Tick {{ui:Analyse this footing as a flexible mat on springs}} when the footing carries many columns and the rigid footing is too coarse. The footing becomes a plate of four-node elements on a bed of springs (the {{ui:ks}} you typed, lumped on the nodes), every column's load spread over the nodes of its own footprint. A second table gives the largest soil pressure and settlement (and the difference between the most and the least), the bending moment each way with the steel it needs, tension on top against the plain concrete's strength (a footing has no top bars), one-way shear at d from the columns, and punching on the springs' own pressure. The mesh is refined until a column is three elements wide; a big mat takes a few seconds. The mat's own weight and the soil above it cancel and are left out.
+Tick {{ui:Analyze this footing as a flexible mat on springs}} when the footing carries many columns and the rigid footing is too coarse. The footing becomes a plate of four-node elements on a bed of springs (the {{ui:ks}} you typed, lumped on the nodes), every column's load spread over the nodes of its own footprint. A second table gives the largest soil pressure and settlement (and the difference between the most and the least), the bending moment each way with the steel it needs, tension on top against the plain concrete's strength (a footing has no top bars), one-way shear at d from the columns, and punching on the springs' own pressure. The mesh is refined until a column is three elements wide; a big mat takes a few seconds. The mat's own weight and the soil above it cancel and are left out.
 
 Every failed check is in the {{ui:Problems}} panel with its clause.
 
@@ -51,6 +51,6 @@ Every failed check is in the {{ui:Problems}} panel with its clause.
 
 {{ui:Add a pile group}} puts a grid of piles under a rigid cap: type the load and moments and what one pile may carry in compression and in tension (the pile design's numbers, not this tab's). Each pile's reaction is P/n plus its share of the moments (the elastic method), and the largest compression and any tension are checked.
 
-{{ui:Add a retaining wall}} checks a cantilever wall on level backfill, per metre: Rankine active pressure, overturning about the toe, sliding and the base pressure. Passive pressure in front of the toe is left out. Your assistant can run the same checks with `pile_group_check` and `retaining_wall_check`.
+{{ui:Add a retaining wall}} checks a cantilever wall on level backfill, per meter: Rankine active pressure, overturning about the toe, sliding and the base pressure. Passive pressure in front of the toe is left out. Your assistant can run the same checks with `pile_group_check` and `retaining_wall_check`.
 
 Pile groups, walls and the mat switch are saved in the model file, and a failed check is in {{ui:Problems}}.

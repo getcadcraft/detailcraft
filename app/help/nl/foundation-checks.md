@@ -2,7 +2,7 @@
 title: Funderingscontroles
 summary: Controleer funderingen, gecombineerde funderingen en funderingsplaten op de grond die u beschrijft, zetting, een flexibele plaat op veren, paalgroepen en keerwanden. Een hulpmiddel voor een constructeur om na te kijken.
 keywords: fundering, gecombineerde fundering, funderingsplaat, ondergrondmodulus, zetting, veren, randkolom, hoekkolom, draagvermogen, schuiven, kantelen, doorponsing, afschuiving in één richting, buiging, verankering, minimale wapening, paalgroep, keerwand, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

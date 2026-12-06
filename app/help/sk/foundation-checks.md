@@ -2,7 +2,7 @@
 title: Kontroly základov
 summary: Kontrolujte pätky, kombinované pätky a rošty podľa pôdy, ktorú opíšete, sadanie, pružný rošt na pružinách, skupiny pilót a oporné múry. Pomôcka pre inžiniera na kontrolu.
 keywords: základ, pätka, kombinovaná pätka, rošt, sadanie, modul podložia, pružiny, okrajový stĺp, rohový stĺp, únosnosť, posuv, prevrátenie, priebojový šmyk, jednosmerný šmyk, ohyb, kotvenie, minimálna výstuž, skupina pilót, oporný múr, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

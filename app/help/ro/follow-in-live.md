@@ -2,7 +2,7 @@
 title: Urmărirea unei persoane într-o sesiune Live
 summary: Vedeți indicatorul și numele fiecărei persoane în model, urmăriți vizualizarea cuiva sau cereți tuturor să vă urmărească pe dumneavoastră.
 keywords: live, urmărire, persoane, cursor, indicator, nume, gazdă, cere tuturor să mă urmărească, clasă, prezentare
-from: 3801231d
+from: b54c13bf
 ---
 
 Într-o sesiune Live TeamWork, DetailCraft desenează indicatorul fiecărei persoane în model, cu numele și culoarea sa, și pune o casetă în jurul a ceea ce a selectat. Lista de persoane vă lasă să urmăriți una dintre ele.

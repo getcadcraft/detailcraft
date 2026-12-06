@@ -2,7 +2,7 @@
 title: Karkasni tahlil qilish
 summary: Chizilgan balkalar, ustunlar va bogʻlamalarning kuchlari, reaksiyalari va bukilishlari, siz belgilagan yuk holatlari va kombinatsiyalar ostida. Tahlil yordamchi vosita, kod tekshiruvi emas; loyihalash tekshiruvlari alohida bosqich.
 keywords: tahlil, konstruktiv tahlil, karkas tahlili, bikrlik usuli, yuklar, yuk holati, kombinatsiya, doimiy yuk, foydali yuk, oʻz ogʻirlik, reaksiyalar, egilish momenti, kesish, boʻylama kuch, bukilish, deformatsiyalangan shakl, tayanchlar, sharnirli, qotirilgan, boʻshatish, hisobot, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Pastdagi {{ui:Tahlil}} yorligʻi modelning har bir balkasi, ustuni va bogʻlamasidagi kuchlarni, ustun poydevorlaridagi reaksiyalarni va elementlarning qanchalik bukilishini siz bergan yuklar boʻyicha topadi.

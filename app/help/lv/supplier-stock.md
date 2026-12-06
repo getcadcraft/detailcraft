@@ -2,7 +2,7 @@
 title: Piegādātāja krājums un piegādes termiņi
 summary: Pārbaudiet griezumu saraksta stieņus pret piegādātāja krājuma sarakstu: vai ir pietiekami un cik ilgi jāgaida?
 keywords: piegādātājs, krājums, piegādes termiņš, metāla noliktava, rūpnīca, pieejamība, nepieejams, stieņi, iepirkums, piegāde
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Cilne {{ui:Piegāde}} meklē katru profilu, ko {{ui:Griezumu saraksts}} pērk, piegādātāja krājuma sarakstā. Fails paliek modelī; nekas nekur netiek nosūtīts.

@@ -2,7 +2,7 @@
 title: Provjera betonskih štapova i izrada potresnih opterećenja
 summary: Postavite armaturu betonskih greda i stupova, provjerite ih prema ACI 318-19, izradite ekvivalentne horizontalne sile prema ASCE 7-22 na krutim etažama i pogledajte međukatni pomak. Pomoć inženjeru za provjeru.
 keywords: beton, armirani beton, ACI 318, ACI 318-19, armatura, greda, stup, posmik, vezice, potres, ekvivalentna horizontalna sila, ELF, ASCE 7-22, pomak, međukatni pomak, etaže, kruta dijafragma, težina etaže, iskorištenost, utilisation, utilization, konstrukcija, inženjer
-from: 94d3001d
+from: 255e774d
 ---
 
 Blokovi {{ui:Betonski štapovi}} i {{ui:Potresna opterećenja}} na kartici {{ui:Analiza}} provjeravaju armiranobetonske grede i stupove te izrađuju bočne sile potresa na etažama okvira. Oba slijede pokretanje kartice {{ui:Analiza}} i spremaju se s modelom.

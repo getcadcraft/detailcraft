@@ -2,7 +2,7 @@
 title: Giunti a taglio a sbieco
 summary: Unire due membri a profilo a I che si incontrano con un angolo: entrambe le estremità tagliate sul piano che divide a metà l'angolo, con piastre di testa, bulloni e irrigidimenti se li si desidera.
 keywords: taglio a sbieco, sbieco, giunto a sbieco, ginocchio, anca, telaio a portale, colmo, angolo, taglio ad angolo, taglio obliquo, piastra di testa, piastra di testa bullonata, irrigidimento, collega
-from: cd8380d4
+from: 16f8e166
 ---
 
 Un taglio a sbieco unisce due membri a profilo a I le cui estremità si incontrano con un angolo, come il ginocchio di un telaio a portale, un colmo, o due travi che svoltano un angolo in pianta. DetailCraft taglia entrambe le estremità sul piano che divide a metà l'angolo tra loro, così che le due facce tagliate combacino. Se lo si desidera, aggiunge una piastra di testa a ciascuna estremità tagliata, unisce con bulloni le due piastre e inserisce una coppia di irrigidimenti d'anima in ciascun membro.

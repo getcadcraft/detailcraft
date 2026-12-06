@@ -2,7 +2,7 @@
 title: Comprova l'exportació IFC amb el IDS d'un client
 summary: Carregueu el fitxer .ids que us han donat i vegeu a Problemes cada peça exportada que no el compleix, abans d'enviar l'IFC.
 keywords: ids, information delivery specification, buildingsmart, requisits, lliurament, comprovació, validació, control de qualitat, exportació ifc, propietat, material, compres
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Què farà

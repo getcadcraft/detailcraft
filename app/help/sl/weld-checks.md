@@ -2,7 +2,7 @@
 title: Preverite vare, kjer se elementi stikajo
 summary: Po preverjanju dimenzioniranja preizkusite kotne in čelne vare okoli vsakega elementa tam, kjer se stika z drugim elementom ali podporo, po AISC 360-16, poglavje J, ali EN 1993-1-8 ter poglejte, katera skupina varov je najbolj izkoriščena in pri kateri kombinaciji. Pripomoček, dokler elemente ne pregleda inženir.
 keywords: var, vari, preverjanje varov, kotni var, čelni var, polna penetracija, AISC 360, EN 1993-1-8, skupina varov, izkoriščenost, nosilnost, spoj, povezava, konstrukcijsko, inženir
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Preverjanje varov}} na zavihku {{ui:Analiza}}, pod {{ui:Preverjanja dimenzioniranja}}, vzame sile zadnjega rešenega okvirja in kombinacije nosilnosti, ki ste jih sestavili, ter preizkusi var okoli vsakega elementa na vsakem spoju: tam, kjer element stika drug element ali stoji na podpori.

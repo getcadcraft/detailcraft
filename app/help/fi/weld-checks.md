@@ -2,7 +2,7 @@
 title: Tarkista hitsit sauvojen liitoskohdissa
 summary: Tarkista mitoituksen jälkeen pienahitsit ja tuntoliitoshitsit joka puolelta jokaista sauvaa siellä, missä se liittyy toiseen sauvaan tai tukeen, AISC 360-16 luvun J tai EN 1993-1-8 mukaan, ja katso, mikä hitsiryhmä on eniten käytetty ja millä yhdistelmällä. Apuväline, kunnes insinööri on tarkistanut sen.
 keywords: hitsi, hitsit, hitsitarkistus, pienahitsi, tuntoliitoshitsi, täysi läpihitsaus, AISC 360, EN 1993-1-8, hitsiryhmä, käyttöaste, utilisation, kapasiteetti, liitos, rakenteellinen, insinööri
-from: e8eebbe6
+from: ac05a949
 ---
 
 {{ui:Hitsitarkistukset}}-lohko välilehdellä {{ui:Analyysi}} kohdassa {{ui:Mitoitustarkastukset}} ottaa viimeksi ratkaistun rungon voimat ja tekemäsi lujuusyhdistelmät ja tarkistaa sauvan hitsin joka puolelta jokaisessa liitoksessa: siellä, missä sauva liittyy toiseen sauvaan tai seisoo tuen päällä.

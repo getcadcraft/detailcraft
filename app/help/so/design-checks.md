@@ -2,7 +2,7 @@
 title: Hubi xubnaha birta sida code-ka naqshadda
 summary: Samee isku-darka culeysyada ASCE 7 ama EN 1990, hubi tiir kasta oo I-shape birta ah oo AISC 360 ama EN 1993-1-1, oo eeg inta awoodda ah ee xubin kasta isticmaasho. Caawiye ilaa injineer uu dib u eego.
 keywords: naqshadda, hubinta naqshadda, naqshadda birta, utilisation, utilization, awood, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, isku-darka culeysyada, LRFD, National Annex, buckling, lateral-torsional buckling, shear, bending, interaction, qaab-dhismeed, ardayda, injineer
-from: 15685c4e
+from: d8a90e40
 ---
 
 Marka aad orodsiiso falanqaynta, block-ka {{ui:Hubinta naqshadda}} ee tab-ka {{ui:Falanqayn}} xoogagiisa wuxuu u beddelaa go'aan xubin kasta oo birta ah: inta awoodda ah ee ugu xun isku-darku isticmaalo.

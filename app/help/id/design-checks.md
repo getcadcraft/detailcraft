@@ -2,7 +2,7 @@
 title: Periksa batang baja sesuai standar desain
 summary: Buat kombinasi beban dari ASCE 7 atau EN 1990, periksa setiap profil I baja terhadap AISC 360 atau EN 1993-1-1, dan lihat berapa persen kapasitasnya dipakai oleh setiap batang. Ini adalah bantuan sampai seorang insinyur telah meninjaunya.
 keywords: desain, pemeriksaan desain, desain baja, utilisasi, utilization, kapasitas, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, kombinasi beban, LRFD, National Annex, tekuk, tekuk lateral-torsi, geser, lentur, interaksi, struktur, mahasiswa, insinyur
-from: 15685c4e
+from: d8a90e40
 ---
 
 Setelah Anda menjalankan analisis, blok {{ui:Pemeriksaan desain}} di tab {{ui:Analisis}} mengubah gayanya menjadi keputusan untuk setiap batang baja: seberapa besar kapasitas batang yang dipakai oleh kombinasi terburuknya.

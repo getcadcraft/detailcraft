@@ -2,7 +2,7 @@
 title: 클라이언트 IDS에 대해 IFC 내보내기 검사
 summary: 받은 .ids 파일을 불러와, IFC를 보내기 전에 기준에 맞지 않는 내보낸 부재를 문제 창에서 모두 확인합니다.
 keywords: ids, 정보 전달 사양, buildingsmart, 요구 사항, 전달, 검사, 검증, qa, ifc 내보내기, 속성, 재료, 조달
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## 할 작업

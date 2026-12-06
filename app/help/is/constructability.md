@@ -2,7 +2,7 @@
 title: Smíðanleikaathuganir
 summary: Vandamál fyrir það sem smiður sér með augunum: bolti sem skiptilykill nær ekki til, boltar of nærri hvor öðrum fyrir toppinn, hornsuður utan stærðarmarka þeirra, suður sem kyndill nær ekki til, og rör sem halda vatni.
 keywords: smíðanleiki, skiptilykill, toppur, aðgengi að bolta, herðing, stærð suðu, hornsuða, lágmarkssuða, hámarkssuða, vatn, loftgat, frárennslisgat, heitgalvanhúðun, holprófíll, vandamál
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft leitar að fjórum tegundum vandræða sem engin styrkuathugun finnur, og skráir þau í spjaldið {{ui:Vandamál}}. Þetta eru viðvaranir og athugasemdir til að líta á, ekki villur: líkanið er samt smíðað.

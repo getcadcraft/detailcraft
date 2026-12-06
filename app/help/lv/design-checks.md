@@ -2,7 +2,7 @@
 title: Tērauda elementu pārbaude pēc projektēšanas normas
 summary: Izveidojiet slodžu kombinācijas pēc ASCE 7 vai EN 1990, pārbaudiet katru tērauda I profilu pēc AISC 360 vai EN 1993-1-1 un redziet, cik lielu kapacitātes daļu izmanto katrs elements. Palīglīdzeklis, līdz inženieris to ir pārskatījis.
 keywords: projektēšana, projektēšanas pārbaude, tērauda projektēšana, noslodze, noslodzes pārbaude, kapacitāte, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eirokods, slodžu kombinācijas, LRFD, nacionālais pielikums, izliekšanās, sānu-vērpes izliekšanās, bīde, liece, mijiedarbība, konstrukcija, studenti, inženieris
-from: 15685c4e
+from: d8a90e40
 ---
 
 Pēc aprēķina palaišanas bloks {{ui:Projektēšanas pārbaudes}} cilnē {{ui:Aprēķins}} pārvērš tā spēkus slēdzienā katram tērauda elementam: cik lielu daļu no tā kapacitātes izmanto vissmagākā kombinācija.

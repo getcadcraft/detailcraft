@@ -2,7 +2,7 @@
 title: Analýza rámu
 summary: Síly, reakce a průhyby trámů, sloupů a ztužidel tak, jak jsou nakresleny, při zatěžovacích stavech a kombinacích, které nastavíte. Pomůcka pro analýzu, ne kontrola podle normy; návrhové kontroly jsou samostatný krok.
 keywords: analýza, konstrukční analýza, analýza rámu, metoda tuhosti, zatížení, zatěžovací stav, kombinace, stálé zatížení, užitné zatížení, vlastní tíha, vlastní váha, reakce, ohybový moment, smyková síla, normálová síla, průhyb, deformovaný tvar, podpory, kloubová, vetknutá, uvolnění, zpráva, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Záložka {{ui:Analýza}} ve spodní části najde síly v každém trámu, sloupu a ztužidle modelu, reakce v patách sloupů a to, jak moc se prvky prohýbají, pro zatížení, která zadáte.

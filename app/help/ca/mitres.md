@@ -2,7 +2,7 @@
 title: Unions a inglet
 summary: Uneix dues barres de perfil en I que es troben en un angle: les dues testes tallades sobre el pla que divideix l'angle per la meitat, amb plaques d'extrem, cargols i rigiditzadors si els voleu.
 keywords: inglet, miter, unió a inglet, genoll, encaix, pòrtic, carener, cantonada, tall angular, tall oblic, placa d'extrem, placa d'extrem cargolada, rigiditzador, connecta
-from: cd8380d4
+from: 16f8e166
 ---
 
 Un inglet uneix dues barres de perfil en I les testes de les quals es troben en un angle, com el genoll d'un pòrtic, un carener, o dues bigues que giren una cantonada en planta. DetailCraft talla les dues testes sobre el pla que divideix en dues parts iguals l'angle entre elles, de manera que les dues cares tallades coincideixen. Si ho voleu, hi afegeix una placa d'extrem a cada tall, uneix les dues plaques amb cargols i col·loca un parell de rigiditzadors d'ànima a cada barra.

@@ -2,7 +2,7 @@
 title: Lõikenimekiri
 summary: Paiguta talad, postid, diagonaalid ja trepikaared standardpikkustesse tükkidesse arvestusega saepilu järgi ning vaata, mitu varrast tuleb osta ja kui palju jääb praagiks.
 keywords: lõikenimekiri, paigutamine, standardpikkus, varras, saepilu, saag, tükijääk, praak, jääk, kokkupanek, ost, mitu
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Vaate all olev kaart {{ui:Lõikenimekiri}} arvutab, kuidas lõigata mudeli lineaarsed detailid standardvarrastest: mitu varrast igast pikkusest igale profiilile ja materjalile tuleb osta, mis läheb igale vardale ja kui palju praaki jääb.

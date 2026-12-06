@@ -2,7 +2,7 @@
 title: Verificar las soldaduras donde se unen las piezas
 summary: Después de la verificación de diseño, probar las soldaduras de filete y a tope alrededor de cada pieza donde se une con otra pieza o un apoyo, según AISC 360-16 Capítulo J o EN 1993-1-8, y ver qué grupo de soldadura está más usado y bajo qué combinación. Peteĩ ayuda hasta che ingeniero ohechaukávo peve.
 keywords: soldadura, soldaduras, verificación de soldadura, soldadura de filete, soldadura a tope, penetración completa, AISC 360, EN 1993-1-8, grupo de soldadura, utilización, utilization, capacidad, unión, conexión, estructural, ingeniero
-from: e8eebbe6
+from: ac05a949
 ---
 
 {{ui:Weld checks}} blóque {{ui:Analysis}} pestaña-pe, {{ui:Design checks}} rupi, última resuelta marco-pe fuerza-kuéra ha nde ojapo resistencia combinación-kuéra oipuru, ha soldadura opa-gui pieza peteĩ-peteĩ unión-pe ojehecha: umi pieza ojuhúva ótra pieza-pe térã apoyo-pe oñembohovái.

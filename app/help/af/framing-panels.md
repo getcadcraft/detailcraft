@@ -2,7 +2,7 @@
 title: Hout- en liggewig-raampanele
 summary: Raam muur-, vloer- en dakpanele in hout of liggewig-staal, met elke stuk, 'n snylys, 'n werkswinkeltekening en die voorraad om te koop.
 keywords: raamwerk, hout, bougoed, liggewig-staal, koudgevorm, stut, vloerbalk, dakspar, latei, koningstut, jakstut, kripstut, snylys, werkswinkeltekening, paneel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Die oortjie {{ui:Raamwerk}} raam panele wat jy beskryf en gee vir 'n raamspan en 'n houtwinkel wat hulle nodig het, wat hulle vra. Die panele word in die modellêer gestoor.

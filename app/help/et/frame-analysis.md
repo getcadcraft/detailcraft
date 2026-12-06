@@ -2,7 +2,7 @@
 title: Raamistiku analüüs
 summary: Talade, postide ja diagonaalide jõud, toereaktsioonid ja läbindid nii, nagu need on joonistatud, sinu seatud koormusjuhtude ja kombinatsioonide järgi. Analüüsi abivahend, mitte normikontroll; projekteerimiskontrollid on eraldi samm.
 keywords: analüüs, konstruktsioonianalüüs, raamistiku analüüs, jäikusmeetod, koormused, koormusjuht, kombinatsioon, püsikoormus, muutuv koormus, omakaal, toereaktsioonid, paindemoment, nihe, normaaljõud, läbind, deformeerunud kuju, toed, liigendatud, jäik, vabastus, aruanne, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Vahekaart {{ui:Analüüs}} all leiab mudeli iga talas, postis ja diagonaalis olevad jõud, posti aluste reaktsioonid ning selle, kui palju elemendid painduvad, sinu antud koormuste jaoks.

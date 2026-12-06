@@ -2,7 +2,7 @@
 title: 将钢结构模型导出为 USD
 summary: 将所有零件和装配体写为 USD，供渲染程序、场景组装及其他 3D 软件使用，并包含编号、型材和重量。
 keywords: usd, usda, usdc, usdz, openusd, 导出, 钢结构, 装配体, 编号, 型材, 渲染
-from: c3f67931
+from: b276806d
 ---
 
 1. 在{{ui:输出}}组中选择{{ui:USD}}。

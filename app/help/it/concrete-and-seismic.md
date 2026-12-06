@@ -2,7 +2,7 @@
 title: Verificare gli elementi in calcestruzzo e creare i carichi sismici
 summary: Impostare le armature di travi e pilastri in calcestruzzo, verificarli secondo ACI 318-19, creare le forze laterali equivalenti secondo ASCE 7-22 sui solai rigidi e vedere lo spostamento di piano. Un ausilio per un ingegnere da verificare.
 keywords: calcestruzzo, calcestruzzo armato, ACI 318, ACI 318-19, armatura, trave, pilastro, taglio, legature, sismico, terremoto, forza laterale equivalente, ELF, ASCE 7-22, spostamento, spostamento di piano, solai, diaframma rigido, peso di piano, utilizzo, rapporto di utilizzo, strutturale, ingegnere
-from: 94d3001d
+from: 255e774d
 ---
 
 I blocchi {{ui:Elementi in calcestruzzo}} e {{ui:Carichi sismici}} nella scheda {{ui:Analisi}} verificano le travi e i pilastri in calcestruzzo armato, e calcolano le forze orizzontali di un terremoto sui solai di un telaio. Entrambi seguono l'esecuzione della scheda {{ui:Analisi}} e vengono salvati con il modello.

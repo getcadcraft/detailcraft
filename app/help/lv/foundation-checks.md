@@ -2,7 +2,7 @@
 title: Pamatu pārbaudes
 summary: Pārbaudiet pamatus, savienotos pamatus un plātnes uz jūsu aprakstītās grunts, sēšanos, elastīgu plātni uz atsperēm, pāļu grupas un atbalsta sienas. Palīglīdzeklis inženierim pārbaudei.
 keywords: pamats, savienots pamats, plātne, sēšanās, pamatnes modulis, atsperes, malas kolonna, stūra kolonna, nesošā spēja, slīdēšana, apgāšanās, caursitums, vienvirziena bīde, lieces, iestrāde, minimālā armatūra, pāļu grupa, atbalsta siena, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

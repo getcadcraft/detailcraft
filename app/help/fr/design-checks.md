@@ -2,7 +2,7 @@
 title: Vérifier les barres en acier selon un code de calcul
 summary: Créez les combinaisons de charges selon ASCE 7 ou EN 1990, vérifiez chaque profilé en I en acier selon AISC 360 ou EN 1993-1-1, et voyez quelle part de sa capacité chaque barre utilise. Une aide en attendant la revue d'un ingénieur.
 keywords: calcul, vérification de calcul, calcul de l'acier, taux d'utilisation, capacité, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, combinaisons de charges, LRFD, annexe nationale, flambement, déversement, cisaillement, flexion, interaction, structure, étudiants, ingénieur
-from: 15685c4e
+from: d8a90e40
 ---
 
 Une fois l'analyse lancée, le bloc {{ui:Vérifications de calcul}} de l'onglet {{ui:Analyse}} transforme ses efforts en verdict pour chaque barre en acier : la part de sa capacité que consomme la combinaison la plus défavorable.

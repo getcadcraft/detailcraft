@@ -2,7 +2,7 @@
 title: Erection plan at movie
 summary: Magpasok ng crane at ng load chart nito, tingnan ang bawat lift na sinusuri laban sa chart ayon sa pagkakasunod ng phase, at mag-save ng erection movie na napapanood offline sa anumang telepono.
 keywords: erection, crane, lift, load chart, radius, kapasidad, rigging, pagkakasunod-sunod, movie, animation, telepono, offline, lift plan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Ginagawang erection order ng tab na {{ui:Erection}} ang model at sinusuri ang bawat lift laban sa crane na iyong inilarawan. Nagpaplano ito mula sa mga numerong iyong tinype. Hindi ito lift plan: ang rigger at ang crane operator ang gumagawa niyon.

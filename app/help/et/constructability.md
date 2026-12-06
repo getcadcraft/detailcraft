@@ -2,7 +2,7 @@
 title: Ehitatavuse kontrollid
 summary: Probleemid asjadele, mida detailija märkab silmaga: polt, kuhu mutrivõti ei ulatu, poldid liiga lähestikku tuubivõtme jaoks, nurkkeevised väljaspool suuruspiire, keevised, kuhu põleti ei ulatu, ja torud, mis hoiavad vett.
 keywords: ehitatavus, mutrivõti, tuubivõti, polti ligipääs, pingutamine, keevise suurus, nurkkeevis, minimaalne keevis, maksimaalne keevis, vesi, ventilatsiooniava, drenaažiava, tsinkimine, õõnesprofiil, probleemid
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft otsib nelja liiki probleeme, mida ükski tugevuskontroll ei leia, ja loetleb need paneelil {{ui:Probleemid}}. Need on hoiatused ja märkmed, mida tuleb vaadata, mitte vead: mudel ehitatakse ikka.

@@ -2,7 +2,7 @@
 title: Verificações de fundações
 summary: Verificar sapatas, sapatas combinadas e lajes de fundação no terreno que descreve, o assentamento, uma laje flexível sobre molas, grupos de estacas e muros de suporte. Uma ajuda para um engenheiro verificar.
 keywords: fundação, sapata, sapata combinada, laje de fundação, malha, assentamento, módulo de reação do terreno, molas, pilar de bordo, pilar de canto, pressão no terreno, deslizamento, derrubamento, punçoamento, esforço transverso numa direção, flexão, amarração, armadura mínima, grupo de estacas, muro de suporte, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

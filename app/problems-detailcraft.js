@@ -90,6 +90,26 @@ export function dcProblems(built, state, { strings = {}, labelOf = null } = {}) 
   return out;
 }
 
+/**
+ * 0.13 FX.745 (lane plant-joints): the connection checks over 1 as shared Problems (joint-check-ui.js; EN 1993-1-8, to be checked by an engineer).
+ * `res` is the engine's result (frame-joint-en.js checkConnection); one problem per component over 1, stable ids so an acceptance survives a re-run.
+ */
+export function jointProblems(conn, res, { t = null, labelOf = null, combo = '' } = {}) {
+  if (!res?.checked) return [];
+  const label = (labelOf ? labelOf(conn) : '') || conn.id;
+  const out = [];
+  for (const r of res.rows) {
+    if (!(r.ratio > 1)) continue;
+    const component = t ? t('frame.joint.row.' + r.id.toLowerCase()) : r.id, pct = Math.round(r.ratio * 100);
+    const vars = { label, component, pct };
+    out.push({ id: 'joint:' + conn.id + ':' + r.id, code: 'joint.over', severity: 'error', msg: { key: 'frame.joint.prob.over', vars },
+      text: t ? t('frame.joint.prob.over', vars) : [label, component, pct].join(' '),
+      about: [{ kind: 'conn', id: conn.id, label }], source: { kind: 'check', name: 'detailcraft.joints' },
+      found: { value: Math.round(r.ratio * 1000) / 1000, unit: 'Ed/Rd' }, req: { op: '<=', value: 1, unit: 'Ed/Rd' }, ...(combo ? { part: combo } : {}) });
+  }
+  return out;
+}
+
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 const endOf = (m, which) => (m ? (which === 'start' ? m.start : m.end) : null);
 export function anchorOf(state, ref) {

@@ -2,7 +2,7 @@
 title: Mga mitre joint
 summary: Pagdugtungin ang dalawang I-shape member na nagtatagpo sa isang anggulo: parehong dulo ay pinuputol sa eroplanong naghahati sa anggulo, may end plate, bolt at stiffener kung gusto mo.
 keywords: mitre, miter, mitre joint, knee, haunch, portal frame, ridge, sulok, angle cut, skew cut, end plate, bolted end plate, stiffener, connect
-from: cd8380d4
+from: 16f8e166
 ---
 
 Pinagdurugtong ng mitre ang dalawang I-shape member na ang mga dulo ay nagtatagpo sa isang anggulo, gaya ng knee ng portal frame, ridge, o dalawang beam na lumiliko ng sulok sa plan. Pinuputol ng DetailCraft ang parehong dulo sa eroplanong naghahati sa anggulo sa pagitan nila, kaya tugma ang dalawang cut face. Kung gusto mo, nagdaragdag ito ng end plate sa bawat dulong pinutol, binobolt ang dalawang plate nang magkasama, at naglalagay ng isang pares ng web stiffener sa bawat member.

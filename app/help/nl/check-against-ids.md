@@ -2,7 +2,7 @@
 title: De IFC-export controleren aan een IDS van de opdrachtgever
 summary: Laad het .ids-bestand dat u hebt ontvangen en bekijk in Problemen welke geëxporteerde onderdelen er niet aan voldoen, voordat u de IFC verstuurt.
 keywords: ids, information delivery specification, buildingsmart, eisen, levering, controle, validatie, kwaliteitscontrole, ifc-export, eigenschap, materiaal, inkoop
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Wat u gaat doen

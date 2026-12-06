@@ -25,6 +25,7 @@ import { frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
+import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
 import { t } from './i18n.js';
 
 export const IFC_CLASS = { beam: 'IfcBeam', column: 'IfcColumn', brace: 'IfcMember', plate: 'IfcPlate', stringer: 'IfcMember' };
@@ -232,6 +233,28 @@ export function build(state, opts = {}) {
       });
     }
     for (const w of g.welds) welds.push({ stair: st.id, kind: 'fillet', size: w.size, between: w.between.map((k) => st.id + '.' + k), length: w.length, where: w.where });
+  }
+  // 0.13 FX.745: plant steel. A rack's and a platform's members are real members (above); a platform's deck panels, every guard rail and every ladder are parts made here from the record.
+  if (state.plant && state.plant.length) {
+    const byPid = new Map(state.plant.map((x) => [x.id, x]));
+    const lookup = (id) => byPid.get(id) || null;
+    lookup.all = () => state.plant.map((x) => ({ id: x.id, kind: x.kind, rec: x.rec }));
+    const profileOf = (name) => getProfile(name, state.profiles);
+    for (const pl of state.plant) {
+      if (pl.kind === 'rack') continue;
+      const g = plantBuild(pl.rec, { profileOf, lookup });
+      for (const pr of g.problems) problems.push({ ref: pl.id, text: t('plant.prob.' + pr.code, pr.fills), hard: false });
+      for (const q of g.parts) {
+        const profile = getProfile(q.profileName, state.profiles);
+        if (!profile) continue;   // reported by the generator as a section problem
+        const f = frame(q.start, q.end, q.rotation);
+        finish({
+          id: pl.id + '.' + q.key, member: null, conn: null, plant: pl.id, type: q.type, role: q.role, ifc: IFC_CLASS[q.type] || 'IfcMember', name: q.role, markAs: q.markAs || null,
+          profile, profileName: profile.name, material: q.material, frame: f, voff: 0, length: f.len, start: q.start, end: q.end, position: q.position || 'middle', rotation: q.rotation,
+          holes: [], cuts: [], setback: { start: 0, end: 0 }, endCuts: null, attachTo: q.attachTo ? pl.id + '.' + q.attachTo : null, phase: pl.phase || 1,
+        });
+      }
+    }
   }
   for (let k = 0; k < worldHoles.length; k++) {
     const h = worldHoles[k], part = byId.get(h.target);

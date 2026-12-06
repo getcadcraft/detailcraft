@@ -2,7 +2,7 @@
 title: ကွန်ကရစ် အဖွဲ့ဝင်များ စစ်ဆေးပြီး ငလျင်အား ပြုလုပ်ရန်
 summary: ကွန်ကရစ် အဘောင်နှင့် ကော်လံ၏ သံချောင်းများကို သတ်မှတ်ပြီး ACI 318-19 ဖြင့် စစ်ဆေးကာ၊ rigid ကြမ်းပြင်များပေါ်တွင် ASCE 7-22 အတိုင်း equivalent lateral force များ ပြုလုပ်ပြီး storey drift ကို ကြည့်ပါ။ အင်ဂျင်နီယာ စစ်ဆေးရန် အကူအညီ။
 keywords: concrete, reinforced concrete, ACI 318, ACI 318-19, rebar, beam, column, shear, ties, seismic, earthquake, equivalent lateral force, ELF, ASCE 7-22, drift, storey drift, floors, rigid diaphragm, story weight, utilisation, utilization, structural, engineer
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:Analysis}} tab ရှိ {{ui:Concrete members}} နှင့် {{ui:Seismic loads}} block များသည် ကွန်ကရစ် အဘောင်နှင့် ကော်လံများကို စစ်ဆေးပြီး frame ကြမ်းပြင်များပေါ်ရှိ ငလျင်၏ ဘေးတိုက်အား ပြုလုပ်သည်။ နှစ်ခုစလုံးသည် {{ui:Analysis}} tab ၏ run ကို လိုက်ပြီး မော်ဒယ်နှင့်အတူ သိမ်းထားသည်။

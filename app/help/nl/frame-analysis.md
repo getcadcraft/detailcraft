@@ -2,7 +2,7 @@
 title: Het skelet analyseren
 summary: Krachten, reactiekrachten en doorbuigingen van de balken, kolommen en verbanden zoals getekend, onder belastinggevallen en combinaties die u instelt. Een hulpmiddel voor de analyse, geen normcontrole; de ontwerpcontroles zijn een aparte stap.
 keywords: analyse, constructieve analyse, skeletanalyse, stijfheidsmethode, belastingen, belastinggeval, combinatie, permanente belasting, veranderlijke belasting, eigen gewicht, reacties, buigend moment, dwarskracht, normaalkracht, doorbuiging, vervormde vorm, oplegging, scharnierend, ingeklemd, vrijgave, rapport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Het tabblad {{ui:Analyse}} onderaan berekent de krachten in elke balk, kolom en elk verband van het model, de reactiekrachten aan de kolomvoeten en hoe ver de staven doorbuigen, voor de belastingen die u ingeeft.

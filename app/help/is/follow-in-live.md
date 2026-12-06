@@ -2,7 +2,7 @@
 title: Fylgja einstaklingi í Live-lotu
 summary: Sjáðu bendil og nafn hvers og eins í líkaninu, fylgdu sýn einhvers, eða biddu alla um að fylgja þinni.
 keywords: live, fylgja, fólk, bendill, bendlar, nöfn, gestgjafi, biðja alla um að fylgja mér, kennslustofa, kynna
-from: 3801231d
+from: b54c13bf
 ---
 
 Í Live TeamWork-lotu teiknar DetailCraft bendil hvers og eins í líkaninu með nafni hans og lit, og setur kassa utan um það sem viðkomandi valdi. Listi yfir fólk gerir þér kleift að fylgja einhverjum þeirra.

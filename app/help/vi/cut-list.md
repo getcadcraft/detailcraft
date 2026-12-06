@@ -2,7 +2,7 @@
 title: Danh sách cắt
 summary: Xếp dầm, cột, thanh giằng và dầm thang vào các chiều dài thanh có sẵn, có tính rãnh cưa, rồi xem cần mua bao nhiêu thanh và phế liệu.
 keywords: danh sách cắt, xếp chỗ, chiều dài thanh có sẵn, thanh, rãnh cưa, cưa, đoạn thừa, phế liệu, ghép, mua, nhiều
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Thẻ {{ui:Cut list}}, nằm dưới khung nhìn, tính cách cắt các cấu kiện thẳng của mô hình từ các thanh có sẵn: cần mua bao nhiêu thanh mỗi chiều dài cho từng tiết diện và vật liệu, mỗi thanh chứa những đoạn nào, và phế liệu.

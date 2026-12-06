@@ -2,7 +2,7 @@
 title: Zapasy dostawcy i terminy dostaw
 summary: Sprawdź pręty z zapasów, które kupuje lista cięcia, względem listy zapasów dostawcy: czy jest ich wystarczająco i jak długo trwa oczekiwanie?
 keywords: dostawca, zapas, termin dostawy, skład stali, huta, dostępność, zaległość, pręty, zakupy, dostawa
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Karta {{ui:Dostawa}} wyszukuje każdy przekrój, który kupuje {{ui:Lista cięcia}}, na liście zapasów dostawcy. Plik pozostaje w modelu; nic nie jest nigdzie wysyłane.

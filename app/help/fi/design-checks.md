@@ -2,7 +2,7 @@
 title: Tarkista terässauvat mitoitusstandardin mukaan
 summary: Muodosta kuormitusyhdistelmät ASCE 7:n tai EN 1990:n mukaan, tarkista jokainen teräs-I-profiili AISC 360:n tai EN 1993-1-1:n mukaan ja katso, kuinka suuren osan kapasiteetistaan kukin sauva käyttää. Apuväline, kunnes insinööri on tarkistanut sen.
 keywords: mitoitus, mitoitustarkastus, teräsmitoitus, käyttöaste, utilisation, kapasiteetti, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, kuormitusyhdistelmät, LRFD, kansallinen liite, nurjahdus, kiepahdus, leikkaus, taivutus, yhteisvaikutus, rakenteellinen, opiskelijat, insinööri
-from: 15685c4e
+from: d8a90e40
 ---
 
 Kun olet suorittanut analyysin, {{ui:Mitoitustarkastukset}}-lohko välilehdellä {{ui:Analyysi}} muuntaa voimat tuomioksi jokaiselle terässauvalle: kuinka suuren osan kapasiteetistaan vaikein yhdistelmä käyttää.

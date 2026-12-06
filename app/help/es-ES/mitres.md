@@ -2,7 +2,7 @@
 title: Uniones a inglete
 summary: Una dos piezas de perfil en I que se encuentran en ángulo: ambos extremos cortados en el plano que divide el ángulo en dos, con placas de testa, tornillos y rigidizadores si los quiere.
 keywords: inglete, mitre, miter, unión a inglete, rodilla, cartela, pórtico, cumbrera, esquina, corte en ángulo, corte oblicuo, placa de testa, placa de testa atornillada, rigidizador, conectar
-from: cd8380d4
+from: 16f8e166
 ---
 
 Una unión a inglete une dos piezas de perfil en I cuyos extremos se encuentran en ángulo, como la rodilla de un pórtico, una cumbrera o dos vigas que giran una esquina en planta. DetailCraft corta ambos extremos en el plano que divide en dos el ángulo entre ellas, de modo que las dos caras de corte coinciden. Si lo desea, añade una placa de testa a cada extremo cortado, une las dos placas con tornillos y coloca un par de rigidizadores de alma en cada pieza.

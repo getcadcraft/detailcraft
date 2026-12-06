@@ -2,7 +2,7 @@
 title: Hubi laxaamadaha meelaha xubnaha isku-xidhan
 summary: Ka dib hubinta naqshadda, tijaabi laxaamadaha fillet iyo butt ee wareegga xubin kasta meelaha ay ku xidhan tahay xubin kale ama taageere, oo ka hubi AISC 360-16 Chapter J ama EN 1993-1-8, oo eeg kooxda laxaamadda ee ugu badan isticmaalka iyo isku-darka ay ku jirto. Caawiye ilaa injineer uu dib u eego.
 keywords: laxaamad, hubinta laxaamadda, fillet weld, butt weld, full penetration, AISC 360, EN 1993-1-8, kooxda laxaamadda, utilisation, utilization, awood, isku-xidhka, xidhiidh, qaab-dhismeed, injineer
-from: e8eebbe6
+from: ac05a949
 ---
 
 Block-ka {{ui:Hubinta laxaamadda}} ee tab-ka {{ui:Falanqayn}}, hoosta {{ui:Hubinta naqshadda}}, wuxuu qaadaa xoogagga frame-ka ee ugu dambeeya ee la xalliyay iyo isku-darka xoogagga aad samaysay, wuxuuna tijaabinayaa laxaamadda wareegga xubin kasta meel kasta oo isku-xidh ah: meesha xubin kale ay ku xidhan tahay, ama ay ku taagan tahay taageere.

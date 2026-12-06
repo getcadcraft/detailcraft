@@ -2,7 +2,7 @@
 title: Anàlisi del pòrtic
 summary: Esforços, reaccions i fletxes de les bigues, pilars i reforços diagonals tal com estan dibuixats, sota els casos de càrrega i les combinacions que definiu. Una ajuda d'anàlisi, no una comprovació normativa; les comprovacions de disseny són un pas a part.
 keywords: anàlisi, anàlisi estructural, anàlisi de pòrtic, mètode de la rigidesa, càrregues, cas de càrrega, combinació, càrrega permanent, sobrecàrrega, pes propi, reaccions, moment flector, tallant, esforç axial, fletxa, forma deformada, suports, articulat, encastat, alliberament, informe, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 La pestanya {{ui:Analysis}} de la part inferior troba els esforços de cada biga, pilar i reforç diagonal del model, les reaccions a les bases dels pilars i quant es deformen les barres, per a les càrregues que hi doneu.

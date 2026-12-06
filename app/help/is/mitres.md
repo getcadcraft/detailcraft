@@ -2,7 +2,7 @@
 title: Hornsamskeyti
 summary: Tengdu tvo I-prófílhluta sem mætast í horni: báðir endar skornir á plani sem helmingar hornið, með endaplötum, boltum og stífum ef þú vilt þá.
 keywords: hornsamskeyti, miter, skáskurður, hné, kinnarstykki, gáttarrammi, mænir, horn, hornskurður, endaplata, boltuð endaplata, stífa, tengja
-from: cd8380d4
+from: 16f8e166
 ---
 
 Hornsamskeyti tengir tvo I-prófílhluta sem enda þeirra mætast í horni, til dæmis hné gáttarramma, mæni, eða tvo bita sem beygja horn í grunnmynd. DetailCraft sker báða endana á plani sem helmingar hornið á milli þeirra, svo skurðflötin tvö passa saman. Ef þú vilt bætir það endaplötu við hvorn skurðenda, boltar plöturnar saman og setur par af sálarstífum í hvern hluta.

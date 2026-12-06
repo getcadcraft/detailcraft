@@ -2,7 +2,7 @@
 title: Elemanların birleştiği yerlerde kaynakları denetleyin
 summary: Tasarım denetiminden sonra, her elemanın başka bir eleman ya da mesnetle birleştiği yerde çevresindeki köşe ve alın kaynaklarını AISC 360-16 Bölüm J veya EN 1993-1-8'e göre sınayın; en çok kullanılan kaynak grubunu ve hangi birleşimde olduğunu görün. Bir mühendis gözden geçirene kadar yardımcı bir araçtır.
 keywords: kaynak, kaynaklar, kaynak denetimi, köşe kaynağı, alın kaynağı, tam nüfuziyet, AISC 360, EN 1993-1-8, kaynak grubu, kullanım oranı, kapasite, düğüm, bağlantı, yapısal, mühendis
-from: e8eebbe6
+from: ac05a949
 ---
 
 {{ui:Analiz}} sekmesindeki {{ui:Tasarım denetimleri}} altındaki {{ui:Kaynak kontrolleri}} bloğu, son çözülen çerçevenin kuvvetlerini ve oluşturduğunuz dayanım birleşimlerini alır; her düğüm noktasında, bir elemanın başka bir elemanla birleştiği ya da bir mesnet üzerinde durduğu yerde her elemanın çevresindeki kaynağı sınar.

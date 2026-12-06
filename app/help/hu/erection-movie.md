@@ -2,7 +2,7 @@
 title: Szerelési terv és film
 summary: Vigyen be egy darut és a teherbírási diagramját, nézze meg, hogy minden emelés a fázissorrendben a diagram szerint van-e ellenőrizve, és mentsen egy szerelési filmet, amely bármely telefonon offline is lejátszható.
 keywords: szerelés, daru, emelés, teherbírási diagram, sugár, teherbírás, kötözés, sorrend, film, animáció, telefon, offline, emelési terv
-from: fa7b0133
+from: b0fd0a91
 ---
 
 A {{ui:Szerelés}} lap a modellt szerelési sorrenddé alakítja, és minden emelést ellenőriz az Ön által megadott daruhoz képest. A megadott számokból tervez. Nem emelési terv: azt a kötöző és a darukezelő készíti el.

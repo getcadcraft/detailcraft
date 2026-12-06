@@ -2,7 +2,7 @@
 title: Qiyshiq birikmalar
 summary: Burchak ostida uchrashadigan ikki I-shakl elementni birlashtiring: ikkala uchi burchakni teng ikkiga boʻluvchi tekislikda kesiladi, xohlasangiz uchlik plastinalar, boltlar va qovurgʻalar bilan.
 keywords: qiyshiq birikma, mitra, tizza, tirgak, portal rama, tizma, burchak, qiyshiq kesim, burchakli kesim, uchlik plastina, boltli uchlik plastina, qovurgʻa, ulash
-from: cd8380d4
+from: 16f8e166
 ---
 
 Qiyshiq birikma ikki I-shakl elementni birlashtiradi, ularning uchlari burchak ostida uchrashadi, masalan portal ramaning tizzasi, tizma yoki rejada burchakni buruvchi ikki toʻsin. DetailCraft ikkala uchni ular orasidagi burchakni teng ikkiga boʻluvchi tekislikda kesadi, shuning uchun ikki kesim yuzasi mos keladi. Agar xohlasangiz, u har bir kesilgan uchga uchlik plastina qoʻshadi, ikkala plastinani boltlar bilan birlashtiradi va har bir elementga juft devor qovurgʻasi qoʻyadi.

@@ -2,7 +2,7 @@
 title: Seguir a una persona en una sesión Live
 summary: Vea el puntero y el nombre de cada persona en el modelo, siga la vista de alguien o pida a todos que sigan la suya.
 keywords: live, seguir, personas, cursor, puntero, nombres, anfitrión, pedir a todos que me sigan, aula, presentar
-from: 3801231d
+from: b54c13bf
 ---
 
 En una sesión de Live TeamWork, DetailCraft dibuja el puntero de cada persona en el modelo con su nombre y su color, y pone un recuadro alrededor de lo que ha seleccionado. La lista de personas le permite seguir a una de ellas.

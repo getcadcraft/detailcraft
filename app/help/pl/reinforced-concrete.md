@@ -2,7 +2,7 @@
 title: Detalowanie żelbetowych belek, słupów, płyt i ścian
 summary: Dodawaj belki, słupy, płyty i ściany żelbetowe według siatki, nadawaj im pręty, strzemiona i wiązania, sprawdzaj zakłady i zakotwienie według ACI 318-19 lub EN 1992-1-1 oraz twórz rysunki warsztatowe i zestawienia gięcia prętów.
 keywords: żelbet, pręty zbrojeniowe, zbrojenie, belka, słup, płyta, ściana, strzemiona, wiązania, łączniki, haki, zakłady, połączenie zakładowe, zakotwienie, długość zakotwienia, ld, ldh, lbd, otulina, rozstaw, pręty wzmacniające, otwory, siatki, znaczniki prętów, zestawienie gięcia, bbs, rysunek warsztatowy, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, import IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Karta {{ui:Beton}} pod widokiem opisuje pręty belek, słupów, płyt i ścian żelbetowych. Podajesz wymiary i pręty; DetailCraft rozmieszcza każdy pręt, numeruje go, sprawdza zakłady, zakotwienie, otulinę i rozstaw względem punktu normy, z którego wynikają, i rysuje go.

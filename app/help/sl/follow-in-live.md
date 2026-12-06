@@ -2,7 +2,7 @@
 title: Sledenje osebi v seji Live
 summary: Oglejte si kazalec in ime vsake osebe v modelu, sledite pogledu nekoga ali zahtevajte, naj vsi sledijo vašemu.
 keywords: live, sledi, udeleženci, kazalec, kurzor, imena, gostitelj, zahtevaj, naj vsi sledijo meni, učilnica, predstavi
-from: 3801231d
+from: b54c13bf
 ---
 
 V seji Live TeamWork DetailCraft nariše kazalec vsake osebe v modelu z njenim imenom in barvo ter okoli tega, kar je izbrala, nariše okvir. Seznam udeležencev vam omogoča, da sledite eni od njih.

@@ -2,7 +2,7 @@
 title: Existencias de provedores e prazos de entrega
 summary: Comprobe as barras en existencia que compra a lista de cortes contra a lista de existencias dun provedor: hai o suficiente, e canto hai que esperar?
 keywords: provedor, existencias, prazo de entrega, acerería, fábrica, dispoñibilidade, pedido pendente, barras, aprovisionamento, subministración
-from: 1373f5a3
+from: 2f82c045
 ---
 
 A lapela {{ui:Subministración}} busca cada perfil que a {{ui:Lista de cortes}} compra na lista de existencias dun provedor. O ficheiro permanece no modelo; non se envía nada a ningures.

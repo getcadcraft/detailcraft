@@ -2,7 +2,7 @@
 title: Esporta il modello in acciaio come USD
 summary: Scrive ogni pezzo e ogni assieme come USD per programmi di rendering, composizione di scene e altro software 3D, con marchi, profili e pesi.
 keywords: usd, usda, usdc, usdz, openusd, esporta, acciaio, assieme, marchi, profili, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Scegliere {{ui:USD}} nel gruppo {{ui:Uscita}}.

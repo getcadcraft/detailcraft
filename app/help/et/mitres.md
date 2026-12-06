@@ -2,7 +2,7 @@
 title: Vältliited
 summary: Ühenda kaks nurga all kohtuvat I-profiili liiget: mõlemad otsad on lõigatud tasandil, mis poolitab nurga, koos otsaplaatide, poltide ja jäikendusribidega, kui soovid.
 keywords: vältliide, nurgaühendus, vältliite, põlv, sarikas, portaalraam, hari, nurk, nurklõige, kaldlõige, otsaplaat, poldiga otsaplaat, jäikendusribi, ühenda
-from: cd8380d4
+from: 16f8e166
 ---
 
 Vältliide ühendab kaks I-profiili liiget, mille otsad kohtuvad nurga all, näiteks portaalraami põlve, hari või kaks tala, mis pööravad nurga plaanil. DetailCraft lõikab mõlemad otsad tasandil, mis poolitab nende vahelise nurga, nii et kaks lõikepinda sobivad kokku. Kui soovid, lisab ta iga lõigatud otsa külge otsaplaadi, ühendab kaks plaati poltidega ja paneb kummagi liikme sisse paari jäikendusribisid.

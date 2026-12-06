@@ -2,7 +2,7 @@
 title: Asennussuunnitelma ja elokuva
 summary: Lisää nosturi ja sen kuormituskaavio, katso jokainen nosto tarkistettuna kaavioon vaiheiden järjestyksessä ja tallenna asennuselokuva, joka toistuu ilman verkkoyhteyttä millä tahansa puhelimella.
 keywords: asennus, nosturi, nosto, kuormituskaavio, ulottuma, kapasiteetti, nostoliitteet, järjestys, elokuva, animaatio, puhelin, offline, nostosuunnitelma
-from: fa7b0133
+from: b0fd0a91
 ---
 
 {{ui:Erection}}-välilehti muuttaa mallin asennusjärjestykseksi ja tarkistaa jokaisen noston nosturia vastaan, jonka kuvaat. Se suunnittelee kirjoittamistasi numeroista. Se ei ole nostosuunnitelma: nostoliitoksen tekijä ja nosturinkuljettaja tekevät sen.

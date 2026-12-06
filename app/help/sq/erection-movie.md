@@ -2,7 +2,7 @@
 title: Plani i ngritjes dhe filmi
 summary: Fut një vinç dhe tabelën e tij të ngarkesës, shiko çdo ngritje të kontrolluar kundrejt tabelës sipas rendit të fazave, dhe ruaj një film montimi që luhet pa lidhje në çdo telefon.
 keywords: montim, ngritje, vinç, ngritje me vinç, tabelë ngarkese, rreze, kapacitet, lidhje ngarkese, sekuencë, film, animacion, telefon, pa lidhje, plan ngritjeje
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Skeda {{ui:Ngritja}} e kthen modelin në një urdhër montimi dhe kontrollon çdo ngritje kundrejt një vinçi që ti e përshkruan. Planifikon nga numrat që shkruan. Nuk është një plan ngritjeje: lidhësi dhe operatori i vinçit e bëjnë atë.

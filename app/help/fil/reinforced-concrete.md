@@ -2,7 +2,7 @@
 title: Idetalye ang reinforced concrete na beam, column, slab at wall
 summary: Magdagdag ng concrete beam, column, slab at wall ayon sa grid, bigyan ang mga ito ng bar, stirrup at tie, i-check ang lap at anchorage laban sa ACI 318-19 o EN 1992-1-1, at gumawa ng shop drawing at bar-bending sheet.
 keywords: reinforced concrete, rebar, reinforcement, beam, column, slab, wall, stirrups, ties, links, hooks, laps, lap splice, anchorage, development length, ld, ldh, lbd, cover, spacing, trimmers, openings, mats, bar marks, bending schedule, bar bending schedule, bbs, shop drawing, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Dinedetalye ng tab na {{ui:Kongkreto}} sa ibaba ng view ang mga bar ng concrete beam, column, slab at wall. Ikaw ang nagbibigay ng mga sukat at ng mga bar; inilalagay ng DetailCraft ang bawat bar, nilalagyan ito ng numero, chinecheck ang mga lap, ang anchorage, ang cover at ang spacing laban sa clause na pinagmulan ng mga ito, at iginuguhit ito.

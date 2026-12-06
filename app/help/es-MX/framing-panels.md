@@ -2,7 +2,7 @@
 title: Paneles de armazón de madera y acero ligero
 summary: Arme paneles de muro, piso y techo en madera o acero ligero, con cada pieza, una lista de cortes, un plano de taller y el material por comprar.
 keywords: armazón, madera, madera aserrada, acero ligero, conformado en frío, poste, vigueta, cabio, dintel, poste principal, poste de apoyo, poste corto, lista de cortes, plano de taller, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 La pestaña {{ui:Armazón}} arma los paneles que describa y le da lo que una cuadrilla de armado y un almacén de madera piden. Los paneles se guardan en el archivo del modelo.

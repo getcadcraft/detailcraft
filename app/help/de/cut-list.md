@@ -2,7 +2,7 @@
 title: Zuschnittsliste
 summary: Träger, Stützen, Verbände und Treppenwangen in Lagerlängen mit Sägeschnitt verschachteln und sehen, wie viele Stäbe Sie kaufen müssen und wie viel Verschnitt anfällt.
 keywords: Zuschnittsliste, Verschachtelung, Lagerlänge, Stab, Sägeschnitt, Schnittfuge, Säge, Reststück, Verschnitt, Kombinieren, Einkauf, mehrere
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Die Registerkarte {{ui:Cut list}} unter der Ansicht berechnet, wie die linearen Teile des Modells aus Lagerstäben geschnitten werden: wie viele Stäbe jeder Länge Sie für jedes Profil und Material kaufen müssen, was auf jeden Stab kommt und wie groß der Verschnitt ist.

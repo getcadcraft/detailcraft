@@ -2,7 +2,7 @@
 title: Hegesztések ellenőrzése a rúdelemek találkozásánál
 summary: A tervezési ellenőrzés után ellenőrizze a sarok- és tompavarratokat minden rúdelem körül, ahol másik rúdelemhez vagy támaszhoz csatlakozik, az AISC 360-16 J. fejezete vagy az EN 1993-1-8 szerint, és lássa, melyik varratcsoport a legterheltebb és melyik kombináció alatt. Segédeszköz, amíg mérnök át nem nézte.
 keywords: hegesztés, hegesztések, hegesztésellenőrzés, sarokvarrat, tompavarrat, teljes átolvadás, AISC 360, EN 1993-1-8, varratcsoport, kihasználtság, teherbírás, csomópont, kapcsolat, szerkezeti, mérnök
-from: e8eebbe6
+from: ac05a949
 ---
 
 Az {{ui:Analysis}} lap {{ui:Design checks}} alatti {{ui:Weld checks}} blokkja az utoljára megoldott keret erőit és az Ön által készített teherbírási kombinációkat veszi, és minden csomópontban ellenőrzi a hegesztést minden rúdelem körül: ahol a rúdelem másik rúdelemhez csatlakozik, vagy támaszon áll.

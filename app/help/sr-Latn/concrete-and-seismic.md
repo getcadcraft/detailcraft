@@ -2,7 +2,7 @@
 title: Proveri betonske elemente i napravi seizmička opterećenja
 summary: Podesi armaturu betonskih greda i stubova, proveri ih prema ACI 318-19, napravi ekvivalentne bočne sile prema ASCE 7-22 na krutim podovima i vidi međuspratni pomak. Pomoć inženjeru za proveru.
 keywords: beton, armirani beton, ACI 318, ACI 318-19, armatura, greda, stub, smicanje, veze, seizmika, zemljotres, ekvivalentna bočna sila, ELF, ASCE 7-22, pomak, međuspratni pomak, podovi, kruti diafragma, težina sprata, iskorišćenost, konstrukcija, inženjer
-from: 94d3001d
+from: 255e774d
 ---
 
 Blokovi {{ui:Betonski elementi}} i {{ui:Seizmička opterećenja}} u kartici {{ui:Analiza}} proveravaju armirano-betonske grede i stubove i prave bočne sile zemljotresa na spratovima rama. Oba prate pokretanje kartice {{ui:Analiza}} i čuvaju se uz model.

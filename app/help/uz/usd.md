@@ -2,7 +2,7 @@
 title: Poʻlat modelni USD sifatida eksport qilish
 summary: Har bir detal va yigʻmani render dasturlari, sahna yigʻish va boshqa 3D dasturlar uchun USD sifatida yozish, belgilar, profillar va ogʻirliklar bilan.
 keywords: usd, usda, usdc, usdz, openusd, eksport, poʻlat, yigʻma, belgilar, profillar, render
-from: c3f67931
+from: b276806d
 ---
 
 1. {{ui:Output}} guruhida {{ui:USD}} ni tanlang.

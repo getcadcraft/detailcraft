@@ -2,7 +2,7 @@
 title: Beton elementlarni tekshirish va seysmik yuklarni yaratish
 summary: Beton toʻsin va ustunlarning armaturasini sozlang, ularni ACI 318-19 boʻyicha tekshiring, ASCE 7-22 boʻyicha qattiq qavatlarda ekvivalent yonlama kuchlarni yarating va qavat siljishini koʻring. Muhandis tekshirishi uchun yordamchi vosita.
 keywords: beton, armirlangan beton, ACI 318, ACI 318-19, armatura, toʻsin, ustun, kesish, bogʻlovchilar, seysmik, zilzila, ekvivalent yonlama kuch, ELF, ASCE 7-22, siljish, qavat siljishi, qavatlar, qattiq diafragma, qavat ogʻirligi, konstruktiv, muhandis
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:Tahlil}} yorligʻidagi {{ui:Beton elementlar}} va {{ui:Seysmik yuklar}} bloklari armirlangan beton toʻsin va ustunlarni tekshiradi hamda ramkaning qavatlaridagi zilzilaning yonlama kuchlarini hisoblaydi. Ikkalasi ham {{ui:Tahlil}} yorligʻining ishga tushirilishiga boʻysunadi va model bilan birga saqlanadi.

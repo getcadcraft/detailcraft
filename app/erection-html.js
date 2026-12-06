@@ -29,7 +29,7 @@ const PLAYER = String.raw`
   var fmt = function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; }); };
   var total = D.minutes || 1, perSec = total / Math.max(20, Math.min(120, D.picks.length * 2.5)), speeds = [1, 2, 4, 8], si = 0;
   var T = 0, playing = false, last = 0, yaw = -0.8, pitch = 0.5, zoom = 1, panx = 0, pany = 0, dpr = 1, w = 0, h = 0;
-  // the model's centre and size
+  // the model's center and size
   var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   D.members.forEach(function (m) { [m.a, m.b].forEach(function (p) { for (var i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); } }); });
   D.cranes.forEach(function (c) { lo[0] = Math.min(lo[0], c.at[0]); hi[0] = Math.max(hi[0], c.at[0]); lo[1] = Math.min(lo[1], c.at[1]); hi[1] = Math.max(hi[1], c.at[1]); hi[2] = Math.max(hi[2], c.hookHeight || 0); });

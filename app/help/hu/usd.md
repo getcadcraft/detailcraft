@@ -2,7 +2,7 @@
 title: Az acélmodell exportálása USD formátumban
 summary: Minden alkatrészt és összeállítást USD-ként ír ki renderelő programokhoz, jelenetösszeállításhoz és más 3D szoftverekhez, jelekkel, szelvényekkel és tömegekkel.
 keywords: usd, usda, usdc, usdz, openusd, exportálás, acél, összeállítás, jelek, szelvények, renderelés
-from: c3f67931
+from: b276806d
 ---
 
 1. Válassza a {{ui:USD}} lehetőséget a {{ui:Output}} csoportban.

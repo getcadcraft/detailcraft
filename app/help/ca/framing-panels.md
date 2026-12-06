@@ -2,7 +2,7 @@
 title: Panells d'entramat de fusta i d'acer lleuger
 summary: Enquadreu panells de paret, de forjat i de coberta en fusta o acer lleuger, amb cada peça, una llista de talls, un plànol de taller i l'existència a comprar.
 keywords: entramat, fusta, fusta de construcció, acer lleuger, conformat en fred, muntant, bigueta, cabiró, llinda, muntant principal, muntant secundari, muntant curt, llista de talls, plànol de taller, panell
-from: 3e38ffb9
+from: ce57c234
 ---
 
 La pestanya {{ui:Framing}} enquadra els panells que descriviu i dona el que demanen una quadrilla d'entramat i un magatzem de fusta. Els panells es desen al fitxer del model.

@@ -2,7 +2,7 @@
 title: Verificar as soldas onde as barras se encontram
 summary: Depois da verificação de dimensionamento, teste as soldas de filete e de topo em todo o contorno de cada barra onde ela encontra outra barra ou um apoio, conforme a AISC 360-16 Capítulo J ou a EN 1993-1-8, e veja qual grupo de solda é mais utilizado e sob qual combinação. Um auxílio até que um engenheiro tenha revisado.
 keywords: solda, soldas, verificação de solda, solda de filete, solda de topo, penetração total, AISC 360, EN 1993-1-8, grupo de solda, utilização, capacidade, ligação, conexão, estrutural, engenheiro
-from: e8eebbe6
+from: ac05a949
 ---
 
 O bloco {{ui:Verificações de solda}} na guia {{ui:Análise}}, abaixo de {{ui:Verificações de dimensionamento}}, usa os esforços do último pórtico resolvido e as combinações de resistência que você criou, e verifica a solda em todo o contorno de cada barra em cada nó: onde uma barra encontra outra barra ou se apoia em um apoio.

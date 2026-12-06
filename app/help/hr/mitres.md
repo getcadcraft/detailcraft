@@ -2,7 +2,7 @@
 title: Zasječeni spojevi
 summary: Spojite dva I-profila štapa koji se sastaju pod kutom: oba kraja izrezana su na ravnini koja polovi kut, uz čeone ploče, vijke i ukrute ako ih želite.
 keywords: zasjek, mitre, miter, zasječeni spoj, koljeno, ugaono rebro, portalni okvir, sljeme, kut, kosi rez, čeona ploča, vijčana čeona ploča, ukruta, povezivanje
-from: cd8380d4
+from: 16f8e166
 ---
 
 Zasjek spaja dva I-profila štapa čiji se krajevi sastaju pod kutom, primjerice koljeno portalnog okvira, sljeme ili dvije grede koje skreću u kut u tlocrtu. DetailCraft reže oba kraja na ravnini koja polovi kut između njih, tako da se dvije izrezane površine podudaraju. Ako želite, dodaje čeonu ploču na svaki izrezani kraj, spaja dvije ploče vijcima i stavlja par rebrenih ukruta u svaki štap.

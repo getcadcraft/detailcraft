@@ -2,7 +2,7 @@
 title: Kontrolli terasest elemente projekteerimisnormi järgi
 summary: Koosta koormuskombinatsioonid ASCE 7 või EN 1990 järgi, kontrolli iga terasest I-profiili AISC 360 või EN 1993-1-1 järgi ja vaata, kui suure osa kandevõimest iga element kasutab. Abivahend, kuni insener on selle üle vaadanud.
 keywords: projekteerimine, projekteerimiskontroll, terasprojekteerimine, kasutusaste, kandevõime, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, koormuskombinatsioonid, LRFD, rahvuslik lisa, kumerdumine, külgpainde-väändekumerdumine, nihe, paine, koostis, konstruktsioon, üliõpilased, insener
-from: 15685c4e
+from: d8a90e40
 ---
 
 Pärast analüüsi käivitamist teeb vahekaardi {{ui:Analüüs}} plokk {{ui:Projekteerimiskontrollid}} oma jõududest otsuse iga terasest elemendi kohta: kui suure osa kandevõimest kõige ebasoodsam kombinatsioon kasutab.

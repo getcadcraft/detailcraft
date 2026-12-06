@@ -2,7 +2,7 @@
 title: Kontrollera betongdelar och ta fram seismiska laster
 summary: Ställ in armeringen i betongbalkar och -pelare, kontrollera dem enligt ACI 318-19, ta fram ekvivalenta horisontella krafter enligt ASCE 7-22 på styva bjälklag, och se våningsdrift. Ett hjälpmedel för en ingenjör att granska.
 keywords: betong, armerad betong, ACI 318, ACI 318-19, armering, balk, pelare, skjuvning, ringar, seismisk, jordbävning, ekvivalent horisontell kraft, ELF, ASCE 7-22, drift, våningsdrift, bjälklag, styvt diafragma, våningsvikt, utnyttjandegrad, utnyttjande, konstruktion, ingenjör
-from: 94d3001d
+from: 255e774d
 ---
 
 Blocken {{ui:Betongdelar}} och {{ui:Seismiska laster}} i fliken {{ui:Analys}} kontrollerar armerade betongbalkar och -pelare, och tar fram de horisontella krafterna från en jordbävning på bjälklagen i en ram. Båda följer körningen i fliken {{ui:Analys}} och sparas med modellen.

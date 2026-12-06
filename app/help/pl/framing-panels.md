@@ -2,7 +2,7 @@
 title: Panele szkieletowe z drewna i lekkiej stali
 summary: Układaj panele ścienne, stropowe i dachowe z drewna lub lekkiej stali formowanej na zimno, z każdym elementem, listą cięć, rysunkiem warsztatowym i materiałem do zakupu.
 keywords: szkielet, drewno, tarcica, drewno konstrukcyjne, lekka stal, formowana na zimno, słupek, legar, krokiew, nadproże, słupek skrajny, słupek podporowy, słupek krótki, lista cięć, rysunek warsztatowy, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Karta {{ui:Szkielety}} układa panele, które opisujesz, i podaje to, czego potrzebują ekipa cieśli i tartak. Panele są zapisywane w pliku modelu.

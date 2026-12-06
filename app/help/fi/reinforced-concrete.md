@@ -2,7 +2,7 @@
 title: Betonipalkkien, pilarien, laattojen ja seinien raudoitus
 summary: Lisää betonipalkkeja, pilareita, laattoja ja seiniä ruudukon mukaan, anna niille tangot, pystyraudoitus ja sidelenkit, tarkista limitykset ja ankkurointi ACI 318-19- tai EN 1992-1-1 -standardia vasten sekä tee valmistuspiirustukset ja taivutusluettelot.
 keywords: betoniraudoitus, tangot, palkki, pilari, laatta, seinä, pystyraudoitus, sidelenkit, koukut, limitykset, limityspituus, ankkurointi, kehityspituus, ld, ldh, lbd, betonipeite, väli, aukkojen reunatangot, verkot, tankonumerot, taivutusluettelo, bbs, valmistuspiirustus, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-tuonti
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Näkymän alla oleva {{ui:Betoni}}-välilehti esittää betonipalkkien, pilarien, laattojen ja seinien tankojen tiedot. Sinä annat koot ja tangot; DetailCraft sijoittaa jokaisen tangon, numeroi sen, tarkistaa limitykset, ankkuroinnin, betonipeitteen ja välit niitä koskevaa kohtaa vasten ja piirtää sen.

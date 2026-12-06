@@ -2,7 +2,7 @@
 title: Lista de corte
 summary: Agrupe las vigas, pilares, riostras y zancas en longitudes comerciales con ancho de corte, y vea cuántas barras comprar y el desperdicio.
 keywords: lista de corte, optimización de corte, anidado, longitud comercial, barra, ancho de corte, sierra, recorte, retal, desperdicio, combinar, compra, varias
-from: 81d06ce5
+from: 985ed36c
 ---
 
 La pestaña {{ui:Lista de corte}}, bajo la vista, calcula cómo cortar las piezas lineales del modelo a partir de barras comerciales: cuántas barras de cada longitud comprar para cada perfil y material, qué va en cada barra y el desperdicio.

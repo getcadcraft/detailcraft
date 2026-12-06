@@ -2,7 +2,7 @@
 title: Exportul modelului de oțel ca USD
 summary: Scrieți fiecare piesă și ansamblu ca USD pentru programe de randare, asamblare de scene și alt software 3D, cu mărci, profile și greutăți.
 keywords: usd, usda, usdc, usdz, openusd, export, oțel, ansamblu, mărci, profile, randare
-from: c3f67931
+from: b276806d
 ---
 
 1. Alegeți {{ui:USD}} din grupul {{ui:Ieșire}}.

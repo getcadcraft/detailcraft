@@ -2,7 +2,7 @@
 title: Stok pembekal dan masa penghantaran
 summary: Semak bar stok yang dibeli oleh senarai potongan anda dengan senarai stok pembekal: adakah cukup, dan berapa lama penantiannya?
 keywords: pembekal, stok, masa penghantaran, depoh keluli, kilang, ketersediaan, pesanan tertunggak, bar, perolehan, bekalan
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Tab {{ui:Supply}} mencari setiap keratan yang dibeli oleh {{ui:Cut list}} dalam senarai stok pembekal. Fail itu kekal dalam model; tiada apa-apa dihantar ke mana-mana.

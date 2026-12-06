@@ -2,7 +2,7 @@
 title: Fondasiekontroles
 summary: Kontroleer blokfondasies, gekombineerde fondasies en matte op die grond wat jy beskryf, versakking, 'n buigsame mat op vere, paalgroepe en keermure. 'n Hulpmiddel vir 'n ingenieur om na te kyk.
 keywords: fondasie, blokfondasie, gekombineerde fondasie, mat, versakking, substraatmodulus, vere, randkolom, hoekkolom, draagvermoë, gly, omkantel, ponsskuif, eenrigtingskuif, buiging, ontwikkeling, minimum staal, paalgroep, keermuur, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

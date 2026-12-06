@@ -2,7 +2,7 @@
 title: Flytja út stálslíkanið sem USD
 summary: Skrifa alla hluta og samsetningar sem USD fyrir myndgerðarforrit, sviðssamsetningu og annan þrívíddarhugbúnað, með merkjum, sniðum og þyngdum.
 keywords: usd, usda, usdc, usdz, openusd, útflutningur, stál, samsetning, merki, snið, myndgerð
-from: c3f67931
+from: b276806d
 ---
 
 1. Veldu {{ui:USD}} í hópnum {{ui:Útkoma}}.

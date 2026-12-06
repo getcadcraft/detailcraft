@@ -2,7 +2,7 @@
 title: Detalhar vigas, pilares, lajes e paredes de betão armado
 summary: Adicionar vigas, pilares, lajes e paredes de betão por eixo, dar-lhes varões, estribos e cintas, verificar emendas e amarrações segundo a ACI 318-19 ou a EN 1992-1-1, e fazer desenhos de fabrico e mapas de dobragem.
 keywords: betão armado, armadura, viga, pilar, laje, parede, estribos, cintas, ligaduras, ganchos, emenda, emenda por sobreposição, amarração, comprimento de amarração, ld, ldh, lbd, recobrimento, espaçamento, reforços de contorno, aberturas, malhas, posições, mapa de dobragem, lista de dobragem, bbs, desenho de fabrico, ACI 318, EN 1992, Eurocódigo 2, IfcReinforcingBar, importação IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 O separador {{ui:Betão}} abaixo da vista detalha os varões de vigas, pilares, lajes e paredes de betão. Indica as dimensões e os varões; o DetailCraft coloca cada varão, numera-o, verifica as emendas, a amarração, o recobrimento e o espaçamento contra a cláusula de onde vêm, e desenha-o.

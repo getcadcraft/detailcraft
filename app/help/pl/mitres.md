@@ -2,7 +2,7 @@
 title: Połączenia ukośne
 summary: Połącz dwa dwuteowe elementy spotykające się pod kątem: oba końce są cięte na płaszczyźnie dzielącej kąt na pół, z blachami czołowymi, śrubami i żebrami usztywniającymi, jeśli chcesz.
 keywords: połączenie ukośne, ukos, mitre, miter, kolanko, węzeł ramy, kalenica, narożnik, cięcie pod kątem, cięcie skośne, blacha czołowa, przykręcana blacha czołowa, żebro usztywniające, połącz
-from: cd8380d4
+from: 16f8e166
 ---
 
 Połączenie ukośne łączy dwa dwuteowe elementy, których końce spotykają się pod kątem, na przykład kolanko ramy portalowej, kalenicę albo dwie belki zmieniające kierunek w narożniku w rzucie. DetailCraft tnie oba końce na płaszczyźnie dzielącej kąt między nimi na pół, więc dwie powierzchnie cięcia do siebie pasują. Jeśli chcesz, dodaje blachę czołową do każdego ciętego końca, łączy obie blachy śrubami i wstawia parę żeber usztywniających w każdym elemencie.

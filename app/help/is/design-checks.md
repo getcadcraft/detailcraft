@@ -2,7 +2,7 @@
 title: Athuga stálstangir eftir hönnunarstaðli
 summary: Búa til álagssamsetningar úr ASCE 7 eða EN 1990, athuga hvert stál-I-snið gegn AISC 360 eða EN 1993-1-1 og sjá hversu stóran hluta burðargetu hverrar stangar hún nýtir. Hjálpartæki þar til verkfræðingur hefur yfirfarið það.
 keywords: hönnun, hönnunarathugun, stálhönnun, nýting, nýtingarhlutfall, burðargeta, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, álagssamsetningar, LRFD, landsviðauki, knésbeyging, hliðar-snúningsbeyging, skurður, beyging, samspil, burðarvirki, nemendur, verkfræðingur
-from: 15685c4e
+from: d8a90e40
 ---
 
 Eftir að þú keyrir greininguna breytir reiturinn {{ui:Design checks}} í flipanum {{ui:Analysis}} kröftunum í niðurstöðu fyrir hverja stálstöng: hversu stóran hluta burðargetu hennar versta samsetningin nýtir.

@@ -2,7 +2,7 @@
 title: Stoku i furnitorit dhe kohët e dorëzimit
 summary: Kontrollo shiritat e stokut që blen lista e prerjeve me listën e stokut të një furnitori: a ka mjaftueshëm, dhe sa duhet pritur?
 keywords: furnitor, stok, kohë dorëzimi, depo çeliku, fabrikë, disponueshmëri, porosi e prapambetur, shirita, prokurim, furnizim
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Skheda {{ui:Furnizimi}} kërkon çdo profil që blen {{ui:Listë prerjesh}} në listën e stokut të një furnitori. Skedari mbetet në model; asgjë nuk dërgohet askund.

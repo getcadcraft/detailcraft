@@ -2,7 +2,7 @@
 title: Leverantörslager och leveranstider
 summary: Kontrollera stängerna din kapplista köper mot en leverantörs lagerlista: finns det tillräckligt, och hur lång är väntetiden?
 keywords: leverantör, lager, leveranstid, stålgård, stålverk, tillgänglighet, restnotering, stänger, inköp, leverans
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Fliken {{ui:Leverans}} söker upp varje profil som {{ui:Kapplista}} köper i leverantörens lagerlista. Filen stannar i modellen; ingenting skickas någonstans.

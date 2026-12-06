@@ -2,7 +2,7 @@
 title: Eksport modelu stalowego do USD
 summary: Zapisz każdą część i złożenie jako USD dla programów do renderowania, składania scen i innego oprogramowania 3D, ze znakami, profilami i masami.
 keywords: usd, usda, usdc, usdz, openusd, eksport, stal, złożenie, znaki, profile, renderowanie
-from: c3f67931
+from: b276806d
 ---
 
 1. Wybierz {{ui:USD}} w grupie {{ui:Wyjście}}.

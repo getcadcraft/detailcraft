@@ -2,7 +2,7 @@
 title: Plan de montage et film
 summary: Saisir une grue et son tableau de charge, voir chaque levage vérifié par rapport au tableau dans l'ordre des phases, et enregistrer un film de montage qui se lit hors ligne sur n'importe quel téléphone.
 keywords: montage, grue, levage, tableau de charge, rayon, capacité, élingage, séquence, film, animation, téléphone, hors ligne, plan de levage
-from: fa7b0133
+from: b0fd0a91
 ---
 
 L'onglet {{ui:Montage}} transforme le modèle en ordre de montage et vérifie chaque levage par rapport à une grue que vous décrivez. Il planifie à partir de chiffres que vous saisissez. Ce n'est pas un plan de levage : le gréeur et le conducteur de grue l'établissent.

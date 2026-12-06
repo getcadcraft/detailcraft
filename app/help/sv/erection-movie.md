@@ -2,7 +2,7 @@
 title: Monteringsplan och film
 summary: Ange en kran och dess lastdiagram, se varje lyft kontrollerat mot diagrammet i fasordning, och spara en monteringsfilm som spelas upp offline på vilken telefon som helst.
 keywords: montering, kran, lyft, lastdiagram, radie, kapacitet, lyftredskap, sekvens, film, animation, telefon, offline, lyftplan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Fliken {{ui:Montage}} gör modellen till en monteringsorder och kontrollerar varje lyft mot en kran som du beskriver. Den planerar utifrån siffror du skriver in. Det är inte en lyftplan: riggaren och kranföraren gör den.

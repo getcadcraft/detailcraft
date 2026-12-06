@@ -2,7 +2,7 @@
 title: Stahlmodell als USD exportieren
 summary: Jedes Teil und jede Baugruppe als USD für Renderprogramme, Szenenaufbau und andere 3D-Software schreiben, mit Teilemarken, Profilen und Gewichten.
 keywords: usd, usda, usdc, usdz, OpenUSD, Export, Stahl, Baugruppe, Teilemarken, Profile, Rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Wählen Sie {{ui:USD}} in der Gruppe {{ui:Ausgabe}}.

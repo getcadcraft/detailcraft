@@ -2,7 +2,7 @@
 title: Paneler i træ og letstål
 summary: Konstruér væg-, gulv- og tagpaneler i træ eller letstål med alle emner, en tilskæringsliste, en værkstedstegning og det lager, der skal købes.
 keywords: konstruktion, træ, tømmer, træværk, letstål, koldvalset, stænder, strø, spær, overligger, kongestænder, jackstænder, korte stænder, tilskæringsliste, værkstedstegning, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Fanen {{ui:Konstruktion}} konstruerer paneler, du beskriver, og giver dig det, et tømrerhold og en trælasthandel spørger efter. Panelerne gemmes i modelfilen.

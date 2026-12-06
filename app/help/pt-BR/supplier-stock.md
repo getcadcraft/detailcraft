@@ -2,7 +2,7 @@
 title: Estoque do fornecedor e prazos de entrega
 summary: Confira as barras de estoque que sua lista de corte compra contra a lista de estoque de um fornecedor: há o suficiente, e quanto tempo é a espera?
 keywords: fornecedor, estoque, prazo de entrega, pátio de aço, usina, disponibilidade, pedido pendente, barras, compras, fornecimento
-from: 1373f5a3
+from: 2f82c045
 ---
 
 A aba {{ui:Fornecimento}} consulta cada seção que a {{ui:Lista de corte}} compra em uma lista de estoque de fornecedor. O arquivo fica no modelo; nada é enviado a lugar nenhum.

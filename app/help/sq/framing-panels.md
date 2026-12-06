@@ -2,7 +2,7 @@
 title: Panele skeleti prej druri dhe çeliku të lehtë
 summary: Vendos panele muresh, dyshemesh dhe çatish prej druri ose çeliku të lehtë, me çdo pjesë, listë prerjesh, vizatim pune dhe materialin për blerje.
 keywords: skelet, skeleti, dru, dru i prerë, çelik i lehtë, i formuar në të ftohtë, stud, trar dyshemeje, mbajtës çatie, architrav, stud mbret, stud xhaki, pjesë e shkurtër, listë prerjesh, vizatim pune, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Skeda {{ui:Skeleti}} krijon skeletin e paneleve që përshkruan dhe jep atë që kërkon një ekip skeleti dhe një depo druri. Panelet ruhen në skedarin e modelit.

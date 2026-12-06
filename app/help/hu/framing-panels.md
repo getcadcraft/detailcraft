@@ -2,7 +2,7 @@
 title: Fa és könnyű acél vázpanelek
 summary: Fa vagy könnyű hidegen hajlított acél fal-, padló- és tetőpanelek vázolása minden elemmel, vágólistával, gyártmányrajzzal és a megvásárolandó anyaggal.
 keywords: szerkezet, váz, fa, fűrészáru, könnyű acél, hidegen hajlított, borda, gerenda, szarufa, áthidaló, főborda, segédborda, rövid borda, vágólista, gyártmányrajz, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 A {{ui:Szerkezet}} lap a megadott paneleket vázolja, és megadja mindazt, amit egy szerelőcsapat és egy fűrészárukereskedés kér. A panelek a modellfájlban mentődnek.

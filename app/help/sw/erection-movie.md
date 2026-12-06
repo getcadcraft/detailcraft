@@ -2,7 +2,7 @@
 title: Mpango wa ufungaji na filamu
 summary: Ingiza kreni na jedwali lake la mzigo, ona kila kuinua kikikaguliwa dhidi ya jedwali kwa mpangilio wa awamu, kisha uhifadhi filamu ya ufungaji inayocheza nje ya mtandao kwenye simu yoyote.
 keywords: ufungaji, kreni, kuinua, jedwali la mzigo, radius, uwezo, kufunga mizigo, mpangilio, filamu, uhuishaji, simu, nje ya mtandao, mpango wa kuinua
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Kichupo cha {{ui:Erection}} kinageuza modeli kuwa agizo la ufungaji na kukagua kila kuinua dhidi ya kreni unayoielezea. Kinapanga kutoka namba unazoandika. Si mpango wa kuinua: mfungaji wa mizigo na mwendeshaji wa kreni ndio wanaoutengeneza.

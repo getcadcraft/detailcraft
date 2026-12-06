@@ -2,7 +2,7 @@
 title: Verificar barras de aço conforme uma norma de projeto
 summary: Crie combinações de carga a partir da ASCE 7 ou da EN 1990, verifique cada perfil I de aço conforme a AISC 360 ou a EN 1993-1-1 e veja quanto da capacidade de cada barra é utilizada. Um auxílio até que um engenheiro tenha revisado.
 keywords: dimensionamento, verificação de dimensionamento, projeto de aço, utilização, capacidade, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, combinações de carga, LRFD, Anexo Nacional, flambagem, flambagem lateral com torção, cisalhamento, flexão, interação, estrutural, estudantes, engenheiro
-from: 15685c4e
+from: d8a90e40
 ---
 
 Depois de executar a análise, o bloco {{ui:Verificações de dimensionamento}} na guia {{ui:Análise}} transforma os esforços em um veredito para cada barra de aço: quanto da capacidade dela a combinação mais desfavorável utiliza.

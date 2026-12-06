@@ -2,7 +2,7 @@
 title: Leverandørlager og leveringstider
 summary: Tjek de stænger din tilskæringsliste køber mod en leverandørs lagerliste: er der nok, og hvor lang er ventetiden?
 keywords: leverandør, lager, leveringstid, stållager, værk, tilgængelighed, restordre, stænger, indkøb, forsyning
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Fanen {{ui:Forsyning}} slår hver profil op, som {{ui:Tilskæringsliste}} køber, i en leverandørs lagerliste. Filen bliver i modellen; intet sendes nogen steder hen.

@@ -2,7 +2,7 @@
 title: Analyser l'ossature
 summary: Efforts, réactions et flèches des poutres, poteaux et contreventements tels que dessinés, sous les cas de charge et combinaisons que vous définissez. Une aide à l'analyse, et non une vérification réglementaire ; les vérifications de dimensionnement sont une étape séparée.
 keywords: analyse, analyse de structure, analyse d'ossature, méthode de rigidité, charges, cas de charge, combinaison, charge permanente, charge d'exploitation, poids propre, réactions, moment fléchissant, effort tranchant, effort normal, flèche, déformée, appuis, articulé, encastré, relâchement, rapport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 L'onglet {{ui:Analysis}} en bas calcule les efforts dans chaque barre du modèle (poutre, poteau et contreventement), les réactions aux pieds de poteaux et la flexion des barres, pour les charges que vous donnez.

@@ -2,7 +2,7 @@
 title: Den IFC-Export gegen die IDS eines Kunden prüfen
 summary: Laden Sie die erhaltene .ids-Datei und sehen Sie unter Probleme jedes exportierte Bauteil, das sie nicht erfüllt, bevor Sie die IFC-Datei senden.
 keywords: ids, Information Delivery Specification, buildingSMART, Anforderungen, Lieferung, Prüfung, Validierung, QS, IFC-Export, Eigenschaft, Material, Beschaffung
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Was Sie tun

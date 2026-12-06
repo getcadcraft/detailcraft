@@ -2,7 +2,7 @@
 title: Hubinta dhisme
 summary: Dhibaatooyinka ay dhaqdhaqaaqa indho ka qabta: boolka oo furaha aan la gaadhi karin, boolal aad u dhow socket-ka, laxaamadda kanbuuto cabbir xadka ka baxsan, laxaamadda aan mash-ka lagu gaadhin, iyo tuubooyin biyo ku hayaan.
 keywords: dhisme, constructability, furaha biridhka, socket, helitaanka boolka, adkaynta, cabbirka laxaamadda, laxaamadda kanbuuto, laxaamad ugu yar, laxaamad ugu weyn, biyo, god hawo, god biyo, galvanising, qaybta godan, dhibaatooyin
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft wuxuu raadiyaa afar nooc oo dhibaato ah oo aan hubin xoog ah helin, wuxuuna liistaa gudaha {{ui:Dhibaatooyinka}} daaqadda. Waa digniino iyo qoraalo la eego, ma aha khaladaad: moodeelku wuu dhisan yahay.

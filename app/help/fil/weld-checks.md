@@ -2,7 +2,7 @@
 title: I-check ang mga weld kung saan nagtatagpo ang mga member
 summary: Pagkatapos ng design check, subukan ang fillet at butt weld sa paligid ng bawat member kung saan ito nagtatagpo sa ibang member o sa support, ayon sa AISC 360-16 Chapter J o EN 1993-1-8, at tingnan kung aling weld group ang pinakagamit at sa ilalim ng aling combination. Isang tulong lamang hanggang may makapag-review na engineer.
 keywords: weld, welds, weld check, fillet weld, butt weld, full penetration, AISC 360, EN 1993-1-8, weld group, paggamit, utilization, kapasidad, joint, connection, structural, engineer
-from: e8eebbe6
+from: ac05a949
 ---
 
 Ang {{ui:Mga weld check}} block sa {{ui:Analysis}} tab, sa ilalim ng {{ui:Mga design check}}, ay kumukuha ng mga puwersa ng huling nasolusyunang frame at ng mga strength combination na ginawa mo, at sinusubok ang weld sa paligid ng bawat member sa bawat joint: kung saan nagtatagpo ang isang member sa ibang member, o nakapatong sa support.

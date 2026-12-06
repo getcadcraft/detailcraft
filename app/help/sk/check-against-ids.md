@@ -2,7 +2,7 @@
 title: Kontrola IFC exportu voči IDS klienta
 summary: Načítajte súbor .ids, ktorý ste dostali, a pred odoslaním IFC uvidíte v Problémoch každú exportovanú časť, ktorá mu nevyhovuje.
 keywords: ids, information delivery specification, buildingsmart, požiadavky, dodávka, kontrola, validácia, qa, export ifc, vlastnosť, materiál, obstarávanie
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Čo urobíte

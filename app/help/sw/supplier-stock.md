@@ -2,7 +2,7 @@
 title: Hisa ya msambazaji na muda wa kusubiri
 summary: Linganisha baa za hisa ambazo orodha yako ya kukata inanunua na orodha ya hisa ya msambazaji: je, zipo za kutosha, na muda wa kusubiri ni gani?
 keywords: msambazaji, hisa, muda wa kusubiri, yadi ya chuma, kiwanda, upatikanaji, agizo la nyuma, baa, ununuzi, ugavi
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Kichupo cha {{ui:Ugavi}} hutafuta kila sehemu ambayo {{ui:Orodha ya kukata}} inanunua kwenye orodha ya hisa ya msambazaji. Faili hubaki kwenye modeli; hakuna kinachotumwa popote.

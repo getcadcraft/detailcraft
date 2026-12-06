@@ -2,7 +2,7 @@
 title: Betonnen staven controleren en seismische belastingen maken
 summary: Stel de wapening van betonnen liggers en kolommen in, controleer ze volgens ACI 318-19, maak equivalente horizontale krachten volgens ASCE 7-22 op stijve vloeren, en bekijk de drift per verdieping. Een hulpmiddel voor een ingenieur om na te kijken.
 keywords: beton, gewapend beton, ACI 318, ACI 318-19, wapening, ligger, kolom, dwarskracht, beugels, seismisch, aardbeving, equivalente horizontale kracht, ELF, ASCE 7-22, drift, verdiepingsdrift, vloeren, stijve schijf, verdiepingsgewicht, benutting, utilisation, constructief, ingenieur
-from: 94d3001d
+from: 255e774d
 ---
 
 De blokken {{ui:Betonnen staven}} en {{ui:Seismische belastingen}} in het tabblad {{ui:Analyse}} controleren gewapende betonliggers en -kolommen, en maken de zijwaartse krachten van een aardbeving op de vloeren van een frame. Beide volgen de run van het tabblad {{ui:Analyse}} en worden met het model opgeslagen.

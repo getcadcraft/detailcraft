@@ -2,7 +2,7 @@
 title: Verificare le saldature nei punti di incontro delle aste
 summary: Dopo la verifica di progetto, controllare i cordoni d'angolo e le saldature di testa tutto intorno a ciascuna asta dove incontra un'altra asta o un appoggio, secondo AISC 360-16 capitolo J o EN 1993-1-8, e vedere quale gruppo di saldature è più utilizzato e in quale combinazione. Un ausilio finché un ingegnere non l'ha verificato.
 keywords: saldatura, saldature, verifica saldature, cordone d'angolo, saldatura di testa, penetrazione completa, AISC 360, EN 1993-1-8, gruppo di saldature, utilizzo, capacità, giunto, unione, strutturale, ingegnere
-from: e8eebbe6
+from: ac05a949
 ---
 
 Il blocco {{ui:Weld checks}} nella scheda {{ui:Analysis}}, sotto {{ui:Design checks}}, prende le forze dell'ultimo telaio risolto e le combinazioni di resistenza create, e verifica la saldatura tutto intorno a ciascuna asta in ogni nodo: dove un'asta incontra un'altra asta o poggia su un appoggio.

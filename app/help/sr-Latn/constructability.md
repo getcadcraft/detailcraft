@@ -2,7 +2,7 @@
 title: Provere izvodljivosti
 summary: Problemi za ono što detaljer uoči okom: zavrtanj do kog ključ ne dopire, zavrtnji previše blizu za nasadni ključ, ugaoni varovi van granica veličine, varovi do kojih gorionik ne dopire i cevi koje zadržavaju vodu.
 keywords: izvodljivost, ključ, nasadni ključ, pristup zavrtnju, zatezanje, veličina vara, ugaoni var, minimalni var, maksimalni var, voda, otvor za odzračivanje, otvor za odvod, cinkovanje, šuplji presek, problemi
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft traži četiri vrste problema koje nijedna provera čvrstoće ne nalazi, i navodi ih u panelu {{ui:Problemi}}. To su upozorenja i napomene na koje treba obratiti pažnju, a ne greške: model se i dalje pravi.

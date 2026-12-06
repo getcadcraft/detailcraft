@@ -2,7 +2,7 @@
 title: Cut list
 summary: I-nest ang mga beam, column, brace at stringer sa mga haba ng stock kasama ang saw kerf, at tingnan kung ilang bar ang bibilhin at ang basura.
 keywords: cut list, nesting, haba ng stock, bar, kerf, saw, drop, offcut, basura, pagsasama-sama, pagbili, marami
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Ang tab na {{ui:Cut list}}, sa ilalim ng view, ay kinukuwenta kung paano puputulin ang mga linear na piyesa ng model mula sa stock bar: ilang bar ng bawat haba ang bibilhin para sa bawat profile at materyal, ano ang mapupunta sa bawat bar, at ang basura.

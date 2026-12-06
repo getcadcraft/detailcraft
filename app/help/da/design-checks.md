@@ -2,7 +2,7 @@
 title: Kontrollér stålprofiler efter en dimensioneringsnorm
 summary: Lav lastkombinationer efter ASCE 7 eller EN 1990, kontrollér hver stål-I-profil mod AISC 360 eller EN 1993-1-1, og se, hvor stor en del af dens kapacitet hver stålprofil udnytter. En hjælp, indtil en ingeniør har gennemgået den.
 keywords: dimensionering, dimensioneringskontrol, stålkonstruktion, udnyttelse, udnyttelsesgrad, bæreevne, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, lastkombinationer, LRFD, nationalt anneks, knæk, sidelæns vippning, forskydning, bøjning, interaktion, konstruktion, studerende, ingeniør
-from: 15685c4e
+from: d8a90e40
 ---
 
 Når du har kørt analysen, omsætter blokken {{ui:Dimensioneringskontrol}} i fanen {{ui:Analyse}} kræfterne til en vurdering for hver stålprofil: hvor stor en del af dens bæreevne den ugunstigste kombination udnytter.

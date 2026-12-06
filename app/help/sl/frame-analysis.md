@@ -2,7 +2,7 @@
 title: Analiza okvira
 summary: Sile, reakcije in pomiki gred, stebrov in diagonal, kot so narisani, pod obtežnimi primeri in kombinacijami, ki jih nastavite. Pomoč pri analizi, ne kontrola predpisov; kontrole projektiranja so ločen korak.
 keywords: analiza, konstrukcijska analiza, analiza okvira, metoda togosti, obtežbe, obtežni primer, kombinacija, lastna teža, lastna teža elementa, reakcije, upogibni moment, strig, osna sila, pomik, deformirana oblika, podpore, členkasto, vpetje, sprostitev, poročilo, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Zavihek {{ui:Analiza}} na dnu poišče sile v vsaki gredi, stebru in diagonali modela, reakcije na stebrnih podstavkih ter to, kako se elementi upognejo, za obtežbe, ki jih vnesete.

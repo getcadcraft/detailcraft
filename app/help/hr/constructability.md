@@ -2,7 +2,7 @@
 title: Provjere izvedivosti
 summary: Problemi za stvari koje detaljist uoči okom: vijak do kojeg ključ ne dopire, vijci preblizu za nasadni ključ, kutni zavari izvan njihovih granica veličine, zavari do kojih plamenik ne može doći te cijevi koje zadržavaju vodu.
 keywords: izvedivost, ključ, nasadni ključ, pristup vijku, zatezanje, veličina zavara, kutni zavar, minimalni zavar, maksimalni zavar, voda, odzračni otvor, odvodni otvor, cinčanje, šuplji profil, problemi
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft traži četiri vrste problema koje nijedna provjera čvrstoće ne nalazi i navodi ih na panelu {{ui:Problemi}}. To su upozorenja i napomene koje treba pregledati, a ne pogreške: model se i dalje izrađuje.

@@ -2,7 +2,7 @@
 title: Ahşap ve hafif çelik çerçeve panelleri
 summary: Ahşap veya hafif soğuk şekillendirilmiş çelikten duvar, döşeme ve çatı panelleri çerçeveleyin; her parça, bir kesim listesi, bir imalat çizimi ve satın alınacak stok ile birlikte.
 keywords: çerçeveleme, ahşap, kereste, odun, hafif çelik, soğuk şekillendirilmiş, dikme, kiriş, makas, başlık, ana dikme, yardımcı dikme, kısa dikme, kesim listesi, imalat çizimi, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 {{ui:Framing}} sekmesi tarif ettiğiniz panelleri çerçeveler ve bir çerçeveleme ekibinin ve kereste deposunun istediği çıktıları verir. Paneller model dosyasına kaydedilir.

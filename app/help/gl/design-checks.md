@@ -2,7 +2,7 @@
 title: Comprobar barras de aceiro segundo unha norma de cálculo
 summary: Crear combinacións de cargas segundo ASCE 7 ou EN 1990, comprobar cada perfil en I de aceiro segundo AISC 360 ou EN 1993-1-1 e ver canta parte da súa capacidade usa cada barra. Unha axuda ata que un enxeñeiro a revise.
 keywords: deseño, comprobación de deseño, deseño de aceiro, aproveitamento, utilización, capacidade, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocódigo, combinacións de cargas, LRFD, Anexo Nacional, pandeo, pandeo lateral-torsional, cortante, flexión, interacción, estrutural, estudantes, enxeñeiro
-from: 15685c4e
+from: d8a90e40
 ---
 
 Despois de executar a análise, o bloque {{ui:Design checks}} da pestana {{ui:Analysis}} converte os esforzos nun veredicto para cada barra de aceiro: canta capacidade usa a combinación máis desfavorable.

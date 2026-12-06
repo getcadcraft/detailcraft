@@ -2,7 +2,7 @@
 title: Poʻlat elementlarni loyihalash normasi boʻyicha tekshirish
 summary: ASCE 7 yoki EN 1990 boʻyicha yuklama kombinatsiyalarini yarating, har bir poʻlat I-profilni AISC 360 yoki EN 1993-1-1 boʻyicha tekshiring va har bir elementning qarshiligining qancha qismidan foydalanilayotganini koʻring. Muhandis koʻrib chiqquncha yordamchi vosita.
 keywords: loyihalash, loyihalash tekshiruvi, poʻlat loyihalash, foydalanish darajasi, utilisation, utilization, qarshilik, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, yuklama kombinatsiyalari, LRFD, Milliy ilova, bo'ylama egilish, yon tomonga burilish bo'ylama egilishi, kesish, egilish, oʻzaro taʼsir, konstruktiv, talabalar, muhandis
-from: 15685c4e
+from: d8a90e40
 ---
 
 Tahlilni ishga tushirgandan soʻng {{ui:Tahlil}} yorlig'idagi {{ui:Loyihalash tekshiruvlari}} bloki kuchlarni har bir poʻlat element uchun xulosaga aylantiradi: eng og'ir kombinatsiyada uning qarshiligining qancha qismi ishlatilayotgani.

@@ -2,7 +2,7 @@
 title: Verificar peças de concreto e gerar cargas sísmicas
 summary: Defina as armaduras de vigas e pilares de concreto, verifique-os pela ACI 318-19, gere forças laterais equivalentes pela ASCE 7-22 em pisos rígidos e veja a deriva entre pavimentos. Um auxílio para um engenheiro verificar.
 keywords: concreto, concreto armado, ACI 318, ACI 318-19, armadura, viga, pilar, cisalhamento, grampos, sísmico, terremoto, força lateral equivalente, ELF, ASCE 7-22, deriva, deriva entre pavimentos, pisos, diafragma rígido, peso do pavimento, utilização, estrutural, engenheiro
-from: 94d3001d
+from: 255e774d
 ---
 
 Os blocos {{ui:Elementos de concreto}} e {{ui:Cargas sísmicas}} na guia {{ui:Análise}} verificam vigas e pilares de concreto armado, e geram as forças horizontais de um terremoto sobre os pavimentos de um pórtico. Ambos seguem a execução da análise e são salvos com o modelo.

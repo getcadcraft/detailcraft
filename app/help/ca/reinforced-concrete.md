@@ -2,7 +2,7 @@
 title: Detalla bigues, pilars, lloses i parets de formigó armat
 summary: Afegir per graella bigues, pilars, lloses i parets de formigó, definir-hi barres, estreps i lligadures, comprovar solapaments i ancoratges segons ACI 318-19 o EN 1992-1-1, i fer plànols de taller i quadres de doblegat.
 keywords: formigó armat, armadura, biga, pilar, llosa, paret, estreps, lligadures, ganxos, solapaments, solapament, longitud d'ancoratge, ld, ldh, lbd, recobriment, espaiat, riostres, obertures, malles, marques de barra, quadre de doblegat, bbs, plànol de taller, ACI 318, EN 1992, Eurocodi 2, IfcReinforcingBar, importació IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 La pestanya {{ui:Formigó}} que hi ha sota la vista detalla les barres de les bigues, els pilars, les lloses i les parets de formigó. Vosaltres en doneu les mides i les barres; DetailCraft col·loca cada barra, la numera, comprova els solapaments, l'ancoratge, el recobriment i l'espaiat segons la clàusula d'on provenen, i la dibuixa.

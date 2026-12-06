@@ -2,7 +2,7 @@
 title: 依客戶的 IDS 檢查 IFC 匯出
 summary: 載入你收到的 .ids 檔案，在問題面板中查看每個不符合規定的匯出構件，然後再送出 IFC。
 keywords: ids, 資訊交付規範, information delivery specification, buildingsmart, 需求, requirements, 交付, delivery, 檢查, check, 驗證, validation, 品管, qa, IFC 匯出, ifc export, 屬性, property, 材料, material, 採購, procurement
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## 作業內容

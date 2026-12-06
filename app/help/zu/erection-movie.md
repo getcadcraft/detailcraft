@@ -2,7 +2,7 @@
 title: Ipulani lokumisa nefilimu
 summary: Faka ikhreni nethebula yayo yomthwalo, bone ngayinye yokuphakamisa ihlolwa ngethebula ngokulandelana kwezigaba, bese ulondoloza ifilimu yokumisa edlala ngaphandle kwe-inthanethi kunoma yiliphi ifoni.
 keywords: ukumisa, ikhreni, crane, ukuphakamisa, lift, ithebula lomthwalo, load chart, ububanzi, amandla, ukubopha, rigging, ukulandelana, ifilimu, animation, ifoni, phone, ngaphandle kwe-inthanethi, offline, ipulani lokuphakamisa
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Ithebhu ethi {{ui:Ukumisa}} iguqula imodeli ibe yi-odolo yokumisa futhi ihlole ngayinye yokuphakamisa ngekhreni ochaza wena. Isebenzisa izinombolo othayipha kuphela. Akuyona ipulani lokuphakamisa: umbophi nomsebenzisi wekhreni yiwona benza leyo.

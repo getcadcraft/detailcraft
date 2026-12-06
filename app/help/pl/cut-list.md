@@ -2,7 +2,7 @@
 title: Lista cięcia
 summary: Rozłóż belki, słupy, stężenia i policzki schodów na długości handlowe, uwzględniając szczelinę cięcia, i sprawdź, ile prętów kupić oraz jaki jest naddatek.
 keywords: lista cięcia, rozkrój, długość handlowa, pręt, szczelina cięcia, piła, odpad, odcinek resztkowy, łączenie, zakup, wiele
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Karta {{ui:Lista cięcia}}, pod widokiem, oblicza, jak ciąć liniowe elementy modelu z prętów handlowych: ile prętów każdej długości kupić dla każdego profilu i materiału, co zmieści się na każdym pręcie oraz jaki jest naddatek.

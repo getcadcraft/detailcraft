@@ -2,7 +2,7 @@
 title: Painéis de estrutura em madeira e aço leve
 summary: Monte painéis de parede, piso e cobertura em madeira ou aço leve, com todas as peças, uma lista de corte, um desenho de fabricação e o material a comprar.
 keywords: estrutura, madeira, madeira serrada, aço leve, perfil formado a frio, montante, barrote, caibro, verga, montante de vão, montante de ombreira, montante curto, lista de corte, desenho de fabricação, painel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 A guia {{ui:Painéis de estrutura}} monta os painéis que você descreve e fornece o que uma equipe de montagem e uma madeireira pedem. Os painéis são salvos no arquivo do modelo.

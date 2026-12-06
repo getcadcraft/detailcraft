@@ -2,7 +2,7 @@
 title: Kontrollér IFC-eksporten mod en kundes IDS
 summary: Indlæs den .ids-fil, du har fået, og se hver eksporteret del, der ikke opfylder den, i Problemer, før du sender IFC'en.
 keywords: ids, information delivery specification, buildingsmart, krav, levering, kontrol, validering, kvalitetssikring, ifc-eksport, egenskab, materiale, indkøb
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Hvad du skal gøre

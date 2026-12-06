@@ -2,7 +2,7 @@
 title: Ukaguzi wa msingi
 summary: Kagua misingi, misingi ya pamoja na wavu kulingana na udongo unaoueleza, kutulia, wavu unaonyumbulika kwenye chemchemi, makundi ya marundo na kuta za kuzuia udongo. Msaada kwa mhandisi kukagua.
 keywords: msingi, msingi wa pamoja, wavu, kutulia, moduli ya msingi wa udongo, chemchemi, nguzo ya ukingoni, nguzo ya kona, kubeba, kuteleza, kupinduka, kukata kwa kubonyeza, ukataji wa mwelekeo mmoja, kupinda, maendelezo, chuma cha chini kabisa, kundi la marundo, ukuta wa kuzuia udongo, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

@@ -2,7 +2,7 @@
 title: Senarai potongan
 summary: Susun rasuk, tiang, pengejang dan rasuk tangga ke dalam panjang stok dengan kerf gergaji, dan lihat berapa bar yang perlu dibeli serta pembaziran.
 keywords: senarai potongan, nesting, panjang stok, bar, kerf, gergaji, baki, offcut, pembaziran, gabungan, pembelian, berbilang
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Tab {{ui:Cut list}}, di bawah paparan, mengira cara memotong bahagian linear model daripada bar stok: berapa bar bagi setiap panjang untuk dibeli bagi setiap profil dan bahan, apa yang diletakkan pada setiap bar, dan pembaziran.

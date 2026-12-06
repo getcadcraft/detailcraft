@@ -2,7 +2,7 @@
 title: Karkası analiz edin
 summary: Modelləşdirilmiş tir, sütun və bağların qüvvələri, reaksiyaları və əyilmələri, təyin etdiyiniz yük hallarına və kombinasiyalarına görə. Analiz köməkçisidir, kod yoxlaması deyil; layihə yoxlamaları ayrı addımdır.
 keywords: analiz, struktur analizi, karkas analizi, sərtlik üsulu, yüklər, yük halı, kombinasiya, daimi yük, faydalı yük, öz çəkisi, reaksiyalar, əyilmə momenti, kəsilmə, eksenel qüvvə, əyilmə, deformasiya forması, dayaqlar, menteşəli, bərkidilmiş, azad buraxılma, hesabat, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 {{ui:Analiz}} sekməsi aşağıda modelin hər tirinin, sütununun və bağının qüvvələrini, sütun bazalarındakı reaksiyaları və elementlərin nə qədər əyildiyini, verdiyiniz yüklər üzrə tapır.

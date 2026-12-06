@@ -2,7 +2,7 @@
 title: Sahausluettelo
 summary: Sijoita palkit, pilarit, jäykisteet ja portaiden kaiteet varastopituuksiin sahausrakoineen ja katso, montako tankoa on ostettava ja paljonko hukkaa syntyy.
 keywords: sahausluettelo, sijoittelu, varastopituus, tanko, sahausrako, sahaus, jäännös, hukka, yhdistäminen, osto, useita
-from: 81d06ce5
+from: 985ed36c
 ---
 
 {{ui:Cut list}}-välilehti näkymän alla selvittää, miten mallin suorat osat leikataan varastotangoista: montako tankoa kutakin pituutta ostetaan kullekin profiilille ja materiaalille, mitä kukin tanko sisältää ja paljonko hukkaa syntyy.

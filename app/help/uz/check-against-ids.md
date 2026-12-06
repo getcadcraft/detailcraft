@@ -2,7 +2,7 @@
 title: Eksport qilingan IFC ni mijozning IDS bilan tekshirish
 summary: Sizga berilgan .ids faylini yuklang va IFC ni yuborishdan oldin unga javob bermaydigan har bir eksport qilingan qismni Muammolar boʻlimida koʻring.
 keywords: ids, axborot yetkazish spetsifikatsiyasi, buildingsmart, talablar, yetkazib berish, tekshirish, validatsiya, sifat nazorati, ifc eksport, xususiyat, material, xarid
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Nima qilasiz

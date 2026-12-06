@@ -2,7 +2,7 @@
 title: Konstruktionsprüfungen
 summary: Probleme für das, was ein Detailer mit dem Auge erkennt: eine Schraube, die ein Schlüssel nicht erreicht, Schrauben zu eng für die Nuss, Kehlnähte außerhalb ihrer Größengrenzen, Schweißnähte, die der Brenner nicht erreicht, und Rohre, die Wasser halten.
 keywords: Konstruktion, Schlüssel, Nuss, Schraubenzugang, Anziehen, Schweißnahtgröße, Kehlnaht, Mindestnaht, Höchstnaht, Wasser, Entlüftungsbohrung, Entwässerungsbohrung, Feuerverzinken, Hohlprofil, Probleme
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft sucht nach vier Arten von Problemen, die keine Festigkeitsprüfung findet, und listet sie im Bereich {{ui:Probleme}} auf. Es sind Warnungen und Hinweise zum Ansehen, keine Fehler: Das Modell wird trotzdem gebaut.

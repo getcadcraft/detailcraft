@@ -2,7 +2,7 @@
 title: Popis za rezanje
 summary: Slažite grede, stupove, spregove i tetive stubišta u standardne duljine uz širinu reza pile te vidite koliko šipki treba kupiti i koliko je otpada.
 keywords: popis za rezanje, nesting, slaganje, standardna duljina, šipka, širina reza, pila, odrezak, otpad, kombiniranje, nabava, više
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Kartica {{ui:Popis za rezanje}}, ispod prikaza, računa kako linijske dijelove modela rezati iz standardnih šipki: koliko šipki svake duljine kupiti za svaki profil i materijal, što ide na koju šipku i koliki je otpad.

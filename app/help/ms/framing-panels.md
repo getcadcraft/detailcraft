@@ -2,7 +2,7 @@
 title: Panel rangka kayu dan keluli tolakan sejuk nipis
 summary: Rangka panel dinding, lantai dan bumbung daripada kayu atau keluli tolakan sejuk nipis, dengan setiap kepingan, senarai potongan, lukisan bengkel dan stok untuk dibeli.
 keywords: rangka, kayu, kayu balak, kayu, keluli nipis, tolakan sejuk, stud, gelegar, kasau, header, king stud, jack stud, cripple, senarai potongan, lukisan bengkel, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Tab {{ui:Framing}} merangka panel yang anda terangkan dan memberikan anda apa yang diperlukan oleh krew pembinaan rangka dan kedai kayu. Panel disimpan dalam fail model.

@@ -2,7 +2,7 @@
 title: Dřevěné a tenkostěnné ocelové rámové panely
 summary: Navrhněte stěnové, podlahové a střešní panely z dřeva nebo tenkostěnné oceli se všemi díly, seznamem řezů, dílenským výkresem a materiálem k nákupu.
 keywords: rámování, dřevo, řezivo, dřevěný, tenkostěnná ocel, za studena tvarovaná, sloupek, trám, krokev, překlad, krajní sloupek, podpěrný sloupek, krátký sloupek, seznam řezů, dílenský výkres, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Záložka {{ui:Rámování}} navrhuje panely, které popíšete, a dává to, co si řemeslná parta a prodejna řeziva vyžádají. Panely se ukládají do souboru modelu.

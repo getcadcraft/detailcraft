@@ -2,7 +2,7 @@
 title: Bucaq birləşmələri
 summary: Bucaqda bir-birinə çatan iki I-formalı elementi birləşdirin: hər iki ucu bucağı yarıya bölən müstəvidə kəsilir, istəsəniz uc lövhələri, boltlar və sərtləndiricilərlə.
 keywords: bucaq birləşməsi, mitr, bucaq birləşməsi, dirsək, haunç, portal çərçivə, dam zirvəsi, künc, bucaq kəsiyi, əyri kəsik, uc lövhəsi, boltlu uc lövhəsi, sərtləndirici, birləşdir
-from: cd8380d4
+from: 16f8e166
 ---
 
 Bucaq birləşməsi ucları bucaq altında görüşən iki I-formalı elementi birləşdirir, məsələn portal çərçivənin dirsəyi, dam zirvəsi, və ya planda künc dönən iki tir. DetailCraft hər iki ucu aralarındakı bucağı yarıya bölən müstəvidə kəsir, beləliklə iki kəsik üzü uyğun gəlir. İstəsəniz, hər kəsilmiş uca uc lövhəsi əlavə edir, lövhələri bir-birinə bolt edir və hər elementə bir cüt yan sərtləndirici qoyur.

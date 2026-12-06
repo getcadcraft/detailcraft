@@ -2,7 +2,7 @@
 title: Terasmudeli eksportimine USD-na
 summary: Kirjuta iga detail ja koost USD-na renderdusprogrammidele, stseenide kokkupanekuks ja muule 3D-tarkvarale, koos märgiste, profiilide ja kaaludega.
 keywords: usd, usda, usdc, usdz, openusd, eksport, teras, koost, märgised, profiilid, renderdamine
-from: c3f67931
+from: b276806d
 ---
 
 1. Vali rühmas {{ui:Väljund}} käsk {{ui:USD}}.

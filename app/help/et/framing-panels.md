@@ -2,7 +2,7 @@
 title: Puit- ja kergterasest karkassi paneelid
 summary: Koosta puidust või kergterasest seina-, põranda- ja katusepaneelid kõigi detailide, lõikenimekirja, töökoja joonise ja ostetava materjaliga.
 keywords: karkass, puit, saematerjal, puit, kergteras, külmvormitud, postik, laehari, sarikas, päistala, kuningpostik, abipostik, lühipostik, lõikenimekiri, töökoja joonis, paneel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Vahekaart {{ui:Karkass}} koostab sinu kirjeldatud paneelid ja annab sulle selle, mida karkassi meeskond ja saeveski küsivad. Paneelid salvestatakse mudelifaili.

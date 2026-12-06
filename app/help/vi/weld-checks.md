@@ -2,7 +2,7 @@
 title: Kiểm tra mối hàn tại nơi các cấu kiện gặp nhau
 summary: Sau kiểm tra thiết kế, kiểm tra mối hàn góc và mối hàn đối đầu quanh mỗi cấu kiện tại nơi nó gặp cấu kiện khác hoặc gối đỡ, theo AISC 360-16 Chương J hoặc EN 1993-1-8, và xem nhóm mối hàn nào được sử dụng nhiều nhất và theo tổ hợp nào. Chỉ là công cụ hỗ trợ cho đến khi kỹ sư đã xem xét.
 keywords: mối hàn, kiểm tra mối hàn, mối hàn góc, mối hàn đối đầu, ngấu hoàn toàn, AISC 360, EN 1993-1-8, nhóm mối hàn, tỷ lệ sử dụng, khả năng chịu lực, mối nối, liên kết, kết cấu, kỹ sư
-from: e8eebbe6
+from: ac05a949
 ---
 
 Khối {{ui:Kiểm tra mối hàn}} trong thẻ {{ui:Phân tích}}, dưới {{ui:Kiểm tra thiết kế}}, lấy nội lực của khung đã giải lần cuối và các tổ hợp cường độ bạn đã tạo, rồi kiểm tra mối hàn quanh mỗi cấu kiện tại mọi nút: nơi một cấu kiện gặp cấu kiện khác, hoặc đặt trên gối đỡ.

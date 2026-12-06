@@ -2,7 +2,7 @@
 title: အဖွဲ့ဝင် ဒီဇိုင်းကုဒ်ဖြင့် သံမဏိ အပိုင်းများ စစ်ဆေးရန်
 summary: ASCE 7 သို့မဟုတ် EN 1990 မှ load combination များ ပြုလုပ်ပြီး သံမဏိ I-shape တစ်ခုစီကို AISC 360 သို့မဟုတ် EN 1993-1-1 ဖြင့် စစ်ဆေးကာ အဖွဲ့ဝင်တစ်ခုစီ၏ စွမ်းရည် မည်မျှသုံးနေသည်ကို ကြည့်ရှုနိုင်သည်။ အင်ဂျင်နီယာက ပြန်လည်စစ်ဆေးသည်အထိ အကူအညီသာ ဖြစ်သည်။
 keywords: ဒီဇိုင်း, ဒီဇိုင်းစစ်ဆေးမှု, သံမဏိဒီဇိုင်း, အသုံးချမှု, စွမ်းရည်, capacity, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, load combinations, LRFD, National Annex, buckling, lateral-torsional buckling, shear, bending, interaction, structural, ကျောင်းသား, အင်ဂျင်နီယာ
-from: 15685c4e
+from: d8a90e40
 ---
 
 ခွဲခြမ်းစိတ်ဖြာမှု ပြီးသွားသည်နှင့် {{ui:Analysis}} tab ရှိ {{ui:Design checks}} block သည် အသုံးအများဆုံး combination က အသုံးပြုထားသော စွမ်းရည် ပမာဏကို သံမဏိအဖွဲ့ဝင်တစ်ခုစီအတွက် ဆုံးဖြတ်ချက် အဖြစ် ပြောင်းပေးသည်။

@@ -2,7 +2,7 @@
 title: Hubi qaybaha kaadhida iyo samee culeysyada jilicsanaanta
 summary: Deji birta biimaha iyo tiirarka kaadhida, hubi iyaga sida ACI 318-19, samee xoogagga dhinaca ah ee ASCE 7-22 ee dabaqyada adag, oo eeg dhaqdhaqaaqa dabaqa. Caawin injineer si uu u hubiyo.
 keywords: kaadhi, kaadhi birta, ACI 318, ACI 318-19, birta, biim, tiir, ties, dhulgariir, xoog dhinac u socda, ELF, ASCE 7-22, dhaqdhaqaaq, dabaq, dabaqyada, diaphragm adag, miisaanka dabaqa, utilisation, qaab-dhismeed, injineer
-from: 94d3001d
+from: 255e774d
 ---
 
 Qaybaha {{ui:Xubnaha kontaadada}} iyo {{ui:Culeysyada jilicsanaanta}} ee tab-ka {{ui:Falanqayn}} waxay hubiyaan biimaha kaadhida birta ah iyo tiirarka, waxayna sameeyaan xoogagga dhinaca ee dhulgariirka ee dabaqyada qaab-dhismeedka. Labaduba waxay raacaan socodka tab-ka {{ui:Falanqayn}} waana la kaydiyaa moodeelka.

@@ -2,7 +2,7 @@
 title: Gerovani spojevi
 summary: Spojite dva I-profila koji se sastaju pod uglom: oba kraja se seku na ravni koja polovi ugao, sa krajnjim pločama, zavrtnjima i ukrepama ako ih želite.
 keywords: gerovanje, miter, gerovani spoj, kosi spoj, koleno, portalni okvir, sleme, ugao, kosi rez, krajnja ploča, zavrtnji, ukrepa, poveži
-from: cd8380d4
+from: 16f8e166
 ---
 
 Gerovanje spaja dva I-profila čiji se krajevi sastaju pod uglom, kao koleno portalnog okvira, sleme ili dve grede koje skreću ugao u osnovi. DetailCraft seče oba kraja na ravni koja polovi ugao između njih, tako da se dve rezne površine poklapaju. Ako želite, dodaje krajnju ploču svakom presečenom kraju, spaja dve ploče zavrtnjima i stavlja par ukrepa rebra u svaki element.

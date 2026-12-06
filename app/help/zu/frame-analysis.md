@@ -2,7 +2,7 @@
 title: Hlaziya uhlaka
 summary: Amandla, ukuchithwa nokusonteka kwamabhimu, amakholomu nezinkomba njengoba zidwetshwe, ngaphansi kwezimo zomthwalo nezinhlanganisela ozisethayo. Isisekeli sokuhlaziya, hhayi ukuhlolwa kwekhodi; ukuhlolwa kwedizayini kuyisinyathelo esihlukile.
 keywords: ukuhlaziya, ukuhlaziya kwesakhiwo, ukuhlaziya kohlaka, indlela yokuqina, imithwalo, ikeyisi yomthwalo, inhlanganisela, umthwalo ongunaphakade, umthwalo oguqukayo, isisindo sokuzimela, isisindo sakho, izinkomba, ukugoba kwemizamo, ukushelela, amandla angeqondile, ukuchithwa, isimo esigobile, izimpendulo, ukubambezela, ukubopha, ukukhishwa, umbiko, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Ithebhu {{ui:Ukuhlaziya}} ngaphansi ithola amandla kuwo wonke amabhimu, amakholomu nezinkomba zemodeli, izimpendulo ezisezisekelweni zamakholomu, nokuthi amalungu agoba kangakanani, ngemithwalo oyinikeza yona.

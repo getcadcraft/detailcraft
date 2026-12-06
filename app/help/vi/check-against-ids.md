@@ -2,7 +2,7 @@
 title: Kiểm tra xuất IFC theo IDS của khách hàng
 summary: Tải tệp .ids bạn được cung cấp và xem mọi chi tiết xuất ra không đạt trong Vấn đề, trước khi bạn gửi IFC.
 keywords: ids, đặc tả bàn giao thông tin, buildingsmart, yêu cầu, bàn giao, kiểm tra, xác thực, qa, xuất ifc, thuộc tính, vật liệu, mua sắm
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Bạn sẽ làm gì

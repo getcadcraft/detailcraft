@@ -2,7 +2,7 @@
 title: Drevené a tenkostenné oceľové rámové panely
 summary: Vytvorte rámové panely stien, podláh a striech z dreva alebo tenkostennej ocele s každým kusom, rezným zoznamom, dielenským výkresom a materiálom na nákup.
 keywords: rámovanie, drevo, rezivo, tenkostenná oceľ, tvarovaná za studena, stojka, trám, krokva, prekladový nosník, hlavná stojka, podporná stojka, krátka stojka, rezný zoznam, dielenský výkres, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Karta {{ui:Rámovanie}} vytvorí rámy panelov, ktoré opíšete, a dá vám to, čo pýta rámová partia a sklad rezív. Panely sa uložia do súboru modelu.

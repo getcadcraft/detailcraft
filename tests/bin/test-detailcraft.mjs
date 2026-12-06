@@ -1019,6 +1019,15 @@ section('Brace gussets: angles and flats bolted, tubes slotted (D22)');
   ok(Cl.clashCheck(A.mm.state, A.b).clashes.length === 0, 'no clashes');
   const nc = Nc.readNc1(Nc.writeNc1(ab, { order: 'T', mark: 'a1', count: 1 }));
   const bo = nc.blocks.filter((x) => x.type === 'BO').flatMap((x) => x.rows);
+  {   // FX: header lines are positional. A blank line is an empty field (drawing or phase left empty), never dropped.
+    const L = Nc.writeNc1(ab, { order: 'T', mark: 'a1', count: 1 }).split('\r\n');
+    const at = L.findIndex((l) => l === 'ST') + (L[1].startsWith('**') ? 3 : 2);   // the drawing line
+    const blanked = L.slice(); blanked[at] = '';
+    const rb = Nc.readNc1(blanked.join('\r\n')).header;
+    ok(rb.drawing === '' && rb.piece === nc.header.piece && rb.code === nc.header.code && rb.quantity === nc.header.quantity && near(rb.length, nc.header.length, 1e-9)
+      && rb.profile === nc.header.profile && near(rb.kgPerM, nc.header.kgPerM, 1e-9), 'NC read: an empty header line is an empty field; the fields after it keep their places');
+    ok(Nc.readNc1('\r\n' + L.join('\r\n')).header.code === nc.header.code && Nc.readNc1(L.join('\n')).blocks.at(-1).type === 'EN', 'NC read: a leading blank line and LF line ends still read');
+  }
   ok(bo.length === 3 && bo.every((r) => r.face === 'u' && near(r.nums[1], L4.b / 2, 0.01)), 'NC: the angle\'s holes on DSTV face u (its leg along v), y = 50.8 from the heel');
   const A90 = mk('L4X4X3/8', 90);
   ok(A90.b.byId.get(A90.ids.b).holes.every((h) => h.face === 'bottom') && !A90.b.problems.some((x) => x.hard), 'rotation 90: the other leg (along u) is bolted');
@@ -2111,6 +2120,10 @@ section('Assistants and scripts: DetailCraft\'s live tools (X.12)');
   ok(!x.r.isError && bp.tp === 16 && bp.length === 320 && bp.width === 250 && bp.sx === 236 && !('bogus' in bp) && x.v.ignored.join() === 'bogus' && model.undoStack.length === s0 + 1 && model.undoStack.at(-1).label === 'Assistant: change 1 connection', 'connection_set: the base plate\'s new sizes in one step; a name it does not have is reported and not kept');
   x = await call('connection_set', { ids: [base.id], params: { tp: -5 } });
   ok(x.r.isError && model.state.connections.find((c) => c.id === base.id).params.tp === 16 && model.undoStack.length === s0 + 1, 'connection_set: a negative thickness is refused by the model; nothing changes');
+  x = await call('connection_set', { ids: [base.id], params: { constructor: 'x', toString: 'y', tp: 16 } });
+  bp = model.state.connections.find((c) => c.id === base.id).params;
+  ok(!x.r.isError && !Object.hasOwn(bp, 'constructor') && !Object.hasOwn(bp, 'toString') && x.v.ignored.sort().join() === 'constructor,toString', 'connection_set: inherited names (constructor, toString) are not parameters: reported, not kept');
+  model.undo();
   x = await call('connection_set', { ids: ['nope'], params: { tp: 10 } });
   ok(x.r.isError && /Unknown connections/.test(x.text), 'connection_set: an unknown connection is refused');
   const col = base.column;

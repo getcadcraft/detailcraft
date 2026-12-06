@@ -25,7 +25,7 @@ This is what changed in DetailCraft 0.9, compared with 0.8.1. 0.9 brings the UK 
 
 ### Working together
 
-- **Cursors and names.** In a Live session each person's pointer is drawn in the model with their name and colour, and what they selected gets a box.
+- **Cursors and names.** In a Live session each person's pointer is drawn in the model with their name and color, and what they selected gets a box.
 - **Follow a person.** Open {{ui:People}} in the session and choose {{ui:Follow}} on a name; your view moves with theirs. The host can choose {{ui:Ask everyone to follow me}}. See [Follow a person in a Live session](topic:follow-in-live).
 
 ### In every app

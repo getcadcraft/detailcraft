@@ -2,7 +2,7 @@
 title: Athuganir á undirstöðu
 summary: Athugið undirstöður, samsettar undirstöður og plötur á jarðvegi sem þú lýsir, setmyndun, sveigjanlega plötu á gormum, staurahópa og haldveggi. Hjálpargagn fyrir verkfræðing til yfirferðar.
 keywords: undirstaða, samsett undirstaða, plata, setmyndun, undirlagsstuðull, gormar, jaðarsúla, hornsúla, burður, skrið, velting, gegnumstunga, einátta skurður, beygja, festing, lágmarksstál, staurahópur, haldveggur, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

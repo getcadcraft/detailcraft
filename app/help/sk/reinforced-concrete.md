@@ -2,7 +2,7 @@
 title: Detailovanie železobetónových nosníkov, stĺpov, dosiek a stien
 summary: Pridajte betónové nosníky, stĺpy, dosky a steny podľa osí, priraďte im prúty, strmene a väzby, skontrolujte preplátovanie a ukotvenie podľa ACI 318-19 alebo EN 1992-1-1 a vytvorte dielenské výkresy a výkazy ohýbania.
 keywords: železobetón, výstuž, nosník, stĺp, doska, stena, strmene, väzby, háky, preplátovanie, preplátovanie spoja, ukotvenie, dĺžka ukotvenia, ld, ldh, lbd, krytie, rozstup, okrajové prúty, otvory, siete, značky prútov, výkaz ohýbania, výkaz výstuže, bbs, dielenský výkres, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, import IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Karta {{ui:Betón}} pod zobrazením podrobne popisuje prúty betónových nosníkov, stĺpov, dosiek a stien. Zadáte rozmery a prúty; DetailCraft umiestni každý prút, očísluje ho, skontroluje preplátovania, ukotvenie, krytie a rozstupy podľa ustanovenia, z ktorého pochádzajú, a vykreslí ho.

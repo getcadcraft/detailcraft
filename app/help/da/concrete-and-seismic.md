@@ -2,7 +2,7 @@
 title: Kontrollér betonelementer og lav jordskælvslaster
 summary: Opsæt jernene i betonbjælker og -søjler, kontrollér dem efter ACI 318-19, lav ækvivalente sidekræfter efter ASCE 7-22 på stive etager, og se etageforskydning. Et hjælpemiddel for en ingeniør at kontrollere.
 keywords: beton, armeret beton, ACI 318, ACI 318-19, armering, bjælke, søjle, forskydning, bindere, jordskælv, seismisk, ekvivalent sidekraft, ELF, ASCE 7-22, forskydning, etageforskydning, etager, stiv skive, etagevægt, udnyttelsesgrad, konstruktion, ingeniør
-from: 94d3001d
+from: 255e774d
 ---
 
 Blokkene {{ui:Betonstålprofiler}} og {{ui:Jordskælvslaster}} i fanen {{ui:Analyse}} kontrollerer armerede betonbjælker og -søjler og laver de vandrette jordskælvskræfter på etagerne i en ramme. Begge følger {{ui:Analyse}}-fanens kørsel og gemmes med modellen.

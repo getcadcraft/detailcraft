@@ -2,7 +2,7 @@
 title: Řezný plán
 summary: Rozmístěte nosníky, sloupy, ztužidla a schodnicové tyče do skladových délek se šířkou řezu pily a zjistěte, kolik tyčí koupit a kolik bude odpadu.
 keywords: řezný plán, rozmísťování, skladová délka, tyč, šířka řezu, pila, zbytek, odřezek, odpad, slučování, nákup, více
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Karta {{ui:Cut list}} pod pohledem určuje, jak nařezat lineární díly modelu z dostupných tyčí: kolik tyčí každé délky koupit pro každý profil a materiál, co se na každou tyč umístí a kolik bude odpadu.

@@ -2,7 +2,7 @@
 title: Tiekėjo atsargos ir pristatymo terminai
 summary: Patikrinkite strypus, kuriuos pjovimo sąrašas perka, pagal tiekėjo atsargų sąrašą: ar jų pakanka ir kiek reikės laukti?
 keywords: tiekėjas, atsargos, pristatymo terminas, plieno sandėlis, gamykla, prieinamumas, laukiantis užsakymas, strypai, pirkimai, tiekimas
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Skirtukas {{ui:Tiekimas}} ieško kiekvieno profilio, kurį perka {{ui:Pjovimo sąrašas}}, tiekėjo atsargų sąraše. Failas lieka modelyje; niekur nieko nesiunčiama.

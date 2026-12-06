@@ -2,7 +2,7 @@
 title: Rāmja aprēķins
 summary: Spēki, reakcijas un pārvietojumi sijām, kolonnām un saitēm tā, kā tās zīmētas, pie jūsu noteiktajiem slodžu gadījumiem un kombinācijām. Aprēķina palīglīdzeklis, nevis normu pārbaude; konstrukciju pārbaudes ir atsevišķs solis.
 keywords: aprēķins, konstrukcijas aprēķins, rāmja aprēķins, stingrības metode, slodzes, slodžu gadījums, kombinācija, pastāvīgā slodze, lietderīgā slodze, pašsvars, reakcijas, lieces moments, bīde, normālspēks, pārvietojums, deformētā forma, balsti, šarnīrs, iestiprinājums, atbrīvošana, atskaite, PDF, CSV, CraftScript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Cilne {{ui:Analysis}} apakšā atrod spēkus katrā modeļa sijā, kolonnā un saitē, reakcijas kolonnu pamatos un to, cik stipri elementi lokās, jūsu ievadītajām slodzēm.

@@ -2,7 +2,7 @@
 title: Drveni i lagani okvirni paneli
 summary: Sastavi zidne, podne i krovne panele od drveta ili lakog čeličnog profila, sa svakim komadom, spiskom sečenja, radioničkim crtežom i građom za kupovinu.
 keywords: okvir, drvo, građa, lagani čelik, hladno oblikovani čelik, stojka, greda, rogovi, nadvratnik, glavna stojka, pomoćna stojka, kratka stojka, spisak sečenja, radionički crtež, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Kartica {{ui:Okvir}} okvira panele koje opišeš i daje ti ono što traže ekipa za okvire i trgovina građom. Paneli se čuvaju u datoteci modela.

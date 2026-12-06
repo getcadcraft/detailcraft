@@ -2,7 +2,7 @@
 title: Analisar a estrutura
 summary: Esforços, reações e flechas das vigas, pilares e contraventamentos tal como estão desenhados, sob casos e combinações de carga que definir. Uma ajuda à análise, não uma verificação de norma; as verificações de dimensionamento são um passo à parte.
 keywords: análise, análise estrutural, análise de estrutura, método da rigidez, cargas, caso de carga, combinação, carga permanente, sobrecarga, peso próprio, reações, momento fletor, esforço transverso, esforço normal, flecha, deformada, apoios, articulado, encastrado, libertação, relatório, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 O separador {{ui:Análise}} na parte inferior encontra os esforços em cada viga, pilar e contraventamento do modelo, as reações nas bases dos pilares e a flecha das barras, para as cargas que indicar.

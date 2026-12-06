@@ -2,7 +2,7 @@
 title: Existencias de proveedores y plazos de entrega
 summary: Compruebe las barras de stock que compra su lista de corte frente a la lista de existencias de un proveedor: ¿hay suficientes y cuánto hay que esperar?
 keywords: proveedor, stock, plazo de entrega, almacén de acero, acería, disponibilidad, pedido pendiente, barras, compras, suministro
-from: 1373f5a3
+from: 2f82c045
 ---
 
 La pestaña {{ui:Supply}} busca cada perfil que compra la {{ui:Cut list}} en la lista de existencias de un proveedor. El archivo permanece en el modelo; no se envía nada a ningún sitio.

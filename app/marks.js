@@ -18,9 +18,11 @@
 import { toLocal, endX } from './geom.js';
 import { t } from './i18n.js';
 
-const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p' };
-const ASM_PREFIX = { beam: 'B', column: 'C', brace: 'BR', stringer: 'ST', plate: 'P' };
-const TYPE_ORDER = { column: 0, beam: 1, brace: 2, stringer: 3, plate: 4 };
+const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p', hr: 'hr', ld: 'ld' };   // 0.13 FX.745: hr guard rails, ld ladders (a part's `markAs`)
+const ASM_PREFIX = { beam: 'B', column: 'C', brace: 'BR', stringer: 'ST', plate: 'P', hr: 'HR', ld: 'LD' };
+const TYPE_ORDER = { column: 0, beam: 1, brace: 2, stringer: 3, plate: 4, hr: 5, ld: 6 };
+/** The mark family of a part: its `markAs` when that is one of the families above (guard rails, ladders), else its type. */
+const mt = (p) => (p.markAs && Object.hasOwn(PART_PREFIX, p.markAs) ? p.markAs : p.type);
 
 const VARIANTS = {
   all: ['id', 'rv', 'ru', 'rx'],
@@ -80,7 +82,7 @@ function partSig(p, v, tol) {
   const holes = p.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1)]).sort(cmpArr);
   const cuts = p.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol)]).sort(cmpArr);
   const ends = endTrims(p, v, tol);
-  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : [])]);
+  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
 }
 function cmpArr(a, b) { for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i] < b[i]) return -1; if (a[i] > b[i]) return 1; } return 0; }
 
@@ -103,7 +105,7 @@ export function markParts(built, { tol = 1, perPhase = false } = {}) {
     // 0.11 PERF.36: a part's own form depends on these fields only; found again by their text after an edit elsewhere
     const had = PART_SIG.get(p);
     if (had && had.tol === tol) { ownSig.set(p.id, had.best); sigOf.set(p.id, phased ? (p.phase || 1) + '|' + had.best : had.best); continue; }
-    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol]);
+    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p)]);
     let best = SIG_CACHE.get(fp);
     if (best === undefined) {
       best = null;
@@ -119,15 +121,15 @@ export function markParts(built, { tol = 1, perPhase = false } = {}) {
   const groups = new Map();
   for (const p of parts) {
     const s = sigOf.get(p.id);
-    if (!groups.has(s)) groups.set(s, { sig: s, type: p.type, profile: p.profileName, material: p.material, length: p.length, ids: [], weight: p.weight, first: p, phase: p.phase || 1 });
+    if (!groups.has(s)) groups.set(s, { sig: s, type: p.type, mtype: mt(p), profile: p.profileName, material: p.material, length: p.length, ids: [], weight: p.weight, first: p, phase: p.phase || 1 });
     groups.get(s).ids.push(p.id);
   }
-  const ordered = [...groups.values()].sort((a, b) => ph(a.first) - ph(b.first) || TYPE_ORDER[a.type] - TYPE_ORDER[b.type] || a.profile.localeCompare(b.profile, 'en', { numeric: true }) || b.length - a.length || (a.sig < b.sig ? -1 : 1));
+  const ordered = [...groups.values()].sort((a, b) => ph(a.first) - ph(b.first) || TYPE_ORDER[a.mtype] - TYPE_ORDER[b.mtype] || a.profile.localeCompare(b.profile, 'en', { numeric: true }) || b.length - a.length || (a.sig < b.sig ? -1 : 1));
   const counters = {};
   const partMark = new Map();
   const partRows = [];
   for (const g of ordered) {
-    const pre = pre0(g.first) + PART_PREFIX[g.type];
+    const pre = pre0(g.first) + PART_PREFIX[g.mtype];
     counters[pre] = (counters[pre] || 0) + 1;
     g.mark = pre + counters[pre];
     for (const id of g.ids) partMark.set(id, g.mark);
@@ -165,12 +167,12 @@ export function markParts(built, { tol = 1, perPhase = false } = {}) {
     if (!agroups.has(s)) agroups.set(s, { sig: s, ids: [], main: built.byId.get(id) });
     agroups.get(s).ids.push(id);
   }
-  const aordered = [...agroups.values()].sort((a, b) => ph(a.main) - ph(b.main) || TYPE_ORDER[a.main.type] - TYPE_ORDER[b.main.type] || partMark.get(a.main.id).localeCompare(partMark.get(b.main.id), 'en', { numeric: true }) || (a.sig < b.sig ? -1 : 1));
+  const aordered = [...agroups.values()].sort((a, b) => ph(a.main) - ph(b.main) || TYPE_ORDER[mt(a.main)] - TYPE_ORDER[mt(b.main)] || partMark.get(a.main.id).localeCompare(partMark.get(b.main.id), 'en', { numeric: true }) || (a.sig < b.sig ? -1 : 1));
   const acount = {};
   const asmMark = new Map();
   const asmRows = [];
   for (const g of aordered) {
-    const pre = pre0(g.main) + ASM_PREFIX[g.main.type];
+    const pre = pre0(g.main) + ASM_PREFIX[mt(g.main)];
     acount[pre] = (acount[pre] || 0) + 1;
     g.mark = pre + acount[pre];
     for (const id of g.ids) asmMark.set(id, g.mark);

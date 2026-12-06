@@ -2,7 +2,7 @@
 title: Lieferantenbestand und Lieferzeiten
 summary: Die Stangen Ihrer Zuschnittsliste mit der Bestandsliste eines Lieferanten abgleichen: Reicht der Bestand, und wie lange dauert die Lieferung?
 keywords: Lieferant, Bestand, Lieferzeit, Stahllager, Walzwerk, Verfügbarkeit, Nachlieferung, Stangen, Beschaffung, Lieferung
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Die Registerkarte {{ui:Lieferung}} sucht jedes Profil, das die {{ui:Zuschnittsliste}} einkauft, in der Bestandsliste eines Lieferanten. Die Datei bleibt im Modell; nichts wird irgendwohin gesendet.

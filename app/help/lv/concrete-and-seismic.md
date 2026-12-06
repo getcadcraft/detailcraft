@@ -2,7 +2,7 @@
 title: Pārbaudīt betona elementus un veidot seismiskās slodzes
 summary: Iestatiet betona sijų un kolonnu stiegrojumu, pārbaudiet to pēc ACI 318-19, veidojiet ekvivalentos horizontālos spēkus pēc ASCE 7-22 uz stingrām pārsegām un redziet stāvu nobīdi. Palīglīdzeklis inženierim pārbaudei.
 keywords: betons, dzelzsbetons, ACI 318, ACI 318-19, stiegrojums, sija, kolonna, bīde, saites, seismika, zemestrīce, ekvivalents horizontālais spēks, ELF, ASCE 7-22, nobīde, stāvu nobīde, pārsegi, stingrs diafragma, stāva svars, izmantojums, konstrukcija, inženieris
-from: 94d3001d
+from: 255e774d
 ---
 
 Bloki {{ui:Betona elementi}} un {{ui:Seismiskās slodzes}} cilnē {{ui:Aprēķins}} pārbauda dzelzsbetona sijas un kolonnas un veido zemestrīces sānu spēkus uz rāmja stāviem. Abi seko cilnes {{ui:Aprēķins}} palaišanai un tiek saglabāti kopā ar modeli.

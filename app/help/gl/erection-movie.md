@@ -2,7 +2,7 @@
 title: Plan de montaxe e vídeo
 summary: Introduza unha grúa e a súa táboa de cargas, vexa cada icamento comprobado contra a táboa por orde de fase, e garde un vídeo de montaxe que se reproduce sen conexión en calquera teléfono.
 keywords: montaxe, grúa, icamento, táboa de cargas, radio, capacidade, aparellaxe, secuencia, vídeo, animación, teléfono, sen conexión, plan de icamento
-from: fa7b0133
+from: b0fd0a91
 ---
 
 A pestana {{ui:Erection}} converte o modelo nunha orde de montaxe e comproba cada icamento contra unha grúa que vostede describe. Planifica a partir de números que escribe. Non é un plan de icamento: iso fano o aparelleador e o operador da grúa.

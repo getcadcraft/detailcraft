@@ -2,7 +2,7 @@
 title: Kontrolli IFC eksporti kliendi IDS-i vastu
 summary: Laadi sulle antud .ids-fail ja vaata Probleemides kõiki eksporditud osi, mis sellele ei vasta, enne kui saadad IFC-faili.
 keywords: ids, teabe edastamise spetsifikatsioon, buildingsmart, nõuded, üleandmine, kontroll, valideerimine, qa, ifc eksport, omadus, materjal, hange
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Mida sa teed

@@ -2,7 +2,7 @@
 title: Provjera zavara na mjestima spajanja štapova
 summary: Nakon provjere projekta ispitajte kutne i sučeone zavare oko svakog štapa tamo gdje se spaja s drugim štapom ili osloncem, prema AISC 360-16 poglavlju J ili EN 1993-1-8, i pogledajte koja je skupina zavara najviše iskorištena i pod kojom kombinacijom. Pomoćno sredstvo dok inženjer ne pregleda rezultate.
 keywords: zavar, zavari, provjera zavara, kutni zavar, sučeoni zavar, potpuni provar, AISC 360, EN 1993-1-8, skupina zavara, iskorištenost, nosivost, spoj, veza, konstrukcija, inženjer
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Provjere zavara}} na kartici {{ui:Analiza}}, ispod {{ui:Proračunske provjere}}, uzima sile zadnje riješene konstrukcije i kombinacije nosivosti koje ste izradili te provjerava zavar oko svakog štapa na svakom spoju: gdje štap spaja drugi štap ili stoji na osloncu.

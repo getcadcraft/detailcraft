@@ -2,7 +2,7 @@
 title: Schweißnähte prüfen, wo Stäbe zusammentreffen
 summary: Nach dem Nachweis die Kehlnähte und Stumpfnähte rundum an jedem Stab prüfen, wo er auf einen anderen Stab oder ein Auflager trifft, nach AISC 360-16 Kapitel J oder EN 1993-1-8. Außerdem sehen, welche Nahtgruppe am stärksten ausgelastet ist und unter welcher Kombination. Eine Hilfe, bis ein Ingenieur sie geprüft hat.
 keywords: Schweißnaht, Schweißnähte, Schweißnachweis, Kehlnaht, Stumpfnaht, Durchschweißung, AISC 360, EN 1993-1-8, Nahtgruppe, Auslastung, Ausnutzung, Tragfähigkeit, Verbindung, Anschluss, Tragwerk, Ingenieur
-from: e8eebbe6
+from: ac05a949
 ---
 
 Der Block {{ui:Schweißnachweise}} in der Registerkarte {{ui:Berechnung}}, unter {{ui:Nachweise}}, übernimmt die Schnittgrößen des zuletzt berechneten Rahmens und die Festigkeitskombinationen, die Sie gebildet haben. Er prüft die Schweißnaht rundum an jedem Stab an jeder Verbindung: dort, wo ein Stab auf einen anderen Stab trifft oder auf einem Auflager steht.

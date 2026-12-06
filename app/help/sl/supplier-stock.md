@@ -2,7 +2,7 @@
 title: Zaloge dobavitelja in dobavni roki
 summary: Preverite zaloge palic iz vašega seznama rezanja glede na seznam zalog dobavitelja: ali jih je dovolj in kako dolgo traja čakanje?
 keywords: dobavitelj, zaloga, dobavni rok, jeklarna, valjarna, razpoložljivost, zakasnitev, palice, nabava, dobava
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Zavihek {{ui:Dobava}} poišče vsak profil, ki ga {{ui:Seznam rezanja}} kupuje, v seznamu zalog dobavitelja. Datoteka ostane v modelu; nikamor se ne pošilja.

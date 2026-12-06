@@ -2,7 +2,7 @@
 title: Verifiche di costruibilità
 summary: Problemi per ciò che un dettagliante nota a colpo d'occhio: un bullone che una chiave non raggiunge, bulloni troppo vicini per la chiave a bussola, saldature d'angolo fuori dai loro limiti di dimensione, saldature che una torcia non raggiunge e tubi che trattengono acqua.
 keywords: costruibilità, chiave, chiave a bussola, accessibilità del bullone, serraggio, dimensione saldatura, saldatura d'angolo, saldatura minima, saldatura massima, acqua, foro di sfiato, foro di drenaggio, zincatura, profilo cavo, problemi
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft cerca quattro tipi di problemi che nessuna verifica di resistenza trova, e li elenca nel pannello {{ui:Problemi}}. Sono avvisi e note da controllare, non errori: il modello viene comunque costruito.

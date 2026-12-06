@@ -2,7 +2,7 @@
 title: Paneis de entramado de madeira e de aceiro lixeiro
 summary: Enmarcar paneis de muros, pisos e cubertas en madeira ou en aceiro lixeiro, con cada peza, unha lista de cortes, un debuxo de taller e o material a mercar.
 keywords: entramado, madeira, madeira aserrada, aceiro lixeiro, conformado en frío, montante, viguета, cabrio, dintel, montante de xamba, montante de apoio, peza curta, lista de cortes, debuxo de taller, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 A pestana {{ui:Entramado}} enmarca os paneis que describe e dálle a un equipo de carpintería e a un aserradeiro o que necesitan. Os paneis gárdanse no ficheiro do modelo.

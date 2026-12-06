@@ -2,7 +2,7 @@
 title: Montageplan en film
 summary: Voer een kraan en zijn belastingtabel in, zie elke hijs in fasevolgorde gecontroleerd tegen de tabel, en sla een montagefilm op die offline op elke telefoon speelt.
 keywords: montage, kraan, hijs, belastingtabel, radius, capaciteit, rigging, volgorde, film, animatie, telefoon, offline, hijsplan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Het tabblad {{ui:Erection}} zet het model om in een montageopdracht en controleert elke hijs tegen een kraan die u beschrijft. Het plant op basis van getallen die u typt. Het is geen hijsplan: de rigger en de kraanmachinist maken dat.

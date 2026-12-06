@@ -2,7 +2,7 @@
 title: Plan montażu i film montażowy
 summary: Wprowadź dźwig i jego tabelę nośności, zobacz, jak każde podniesienie jest sprawdzane względem tabeli w kolejności faz, i zapisz film montażowy, który odtwarza się offline na każdym telefonie.
 keywords: montaż, dźwig, podniesienie, tabela nośności, wysięg, nośność, osprzęt, kolejność, film, animacja, telefon, offline, plan podnoszenia
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Karta {{ui:Montaż}} przekształca model w zlecenie montażu i sprawdza każde podniesienie względem opisanego dźwigu. Planuje na podstawie liczb, które wpisujesz. Nie jest to plan podnoszenia: ten wykonują zawiesiarz i operator dźwigu.

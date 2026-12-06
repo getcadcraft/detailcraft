@@ -2,7 +2,7 @@
 title: Comprobacións de cimentación
 summary: Comprobar zapatas, zapatas combinadas e lousas sobre o terreo que describa, asentamento, unha lousa flexible sobre molas, grupos de pilotes e muros de contención. Unha axuda para que un enxeñeiro a revise.
 keywords: cimentación, zapata, zapata combinada, lousa, asentamento, módulo de reacción do terreo, molas, piar de borde, piar de esquina, presión sobre o terreo, deslizamento, vuelco, punzonamento, cortante en un sentido, flexión, anclaxe, armadura mínima, grupo de pilotes, muro de contención, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

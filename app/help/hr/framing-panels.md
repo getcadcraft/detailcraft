@@ -2,7 +2,7 @@
 title: Drveni i laki čelični okvirni paneli
 summary: Okvirite zidne, podne i krovne panele od drva ili laganog čelika, sa svakim dijelom, popisom za rezanje, radioničkim crtežom i zalihom za kupnju.
 keywords: okvir, drvo, građa, lagani čelik, hladno oblikovan, stup, greda, rog, nadvoj, glavni stup, pomoćni stup, kratki stup, popis za rezanje, radionički crtež, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Kartica {{ui:Okvir}} okvira panele koje opišete i daje ono što tesarska ekipa i trgovina građom traže. Paneli se spremaju u datoteku modela.

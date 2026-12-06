@@ -2,7 +2,7 @@
 title: Stock do fornecedor e prazos de entrega
 summary: Verifique se as barras de stock que a sua lista de corte compra constam da lista de stock de um fornecedor: há quantidade suficiente e quanto tempo é a espera?
 keywords: fornecedor, stock, prazo de entrega, siderurgia, fabricante, disponibilidade, encomenda pendente, barras, aprovisionamento, fornecimento
-from: 1373f5a3
+from: 2f82c045
 ---
 
 O separador {{ui:Fornecimento}} procura cada perfil que a {{ui:Lista de corte}} compra numa lista de stock do fornecedor. O ficheiro fica no modelo; nada é enviado para lado nenhum.

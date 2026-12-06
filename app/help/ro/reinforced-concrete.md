@@ -2,7 +2,7 @@
 title: Detaliați grinzi, stâlpi, planșee și pereți din beton armat
 summary: Adăugați grinzi, stâlpi, planșee și pereți din beton după grilă, dați-le bare, etrieri și legături, verificați suprapunerile și ancorarea conform ACI 318-19 sau EN 1992-1-1, și realizați desene de execuție și tabele de întinderi.
 keywords: beton armat, armătură, grindă, stâlp, planșeu, perete, etrieri, agrafe, legături, cârlige, suprapuneri, suprapunere, ancorare, lungime de dezvoltare, ld, ldh, lbd, strat de acoperire, distanță, bare de contur, deschideri, plase, marcă de bară, tabel de întinderi, tabel de întindere a barelor, bbs, desen de execuție, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, import IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Fila {{ui:Beton}} de sub vizualizare detaliază barele grinzilor, stâlpilor, planșeelor și pereților din beton. Dați dimensiunile și barele; DetailCraft plasează fiecare bară, o numerotează, verifică suprapunerile, ancorarea, stratul de acoperire și distanțele față de clauza din care provin, și o desenează.

@@ -2,7 +2,7 @@
 title: Kontrolli keevisõmblusi, kus elemendid kokku puutuvad
 summary: Pärast projekteerimiskontrolli kontrolli elemendi ümber kõiki nurk- ja stumpkeevisõmblusi seal, kus element puutub kokku teise elemendi või toega, AISC 360-16 peatüki J või EN 1993-1-8 järgi, ja vaata, milline keevisgrupp on kõige enam kasutatud ning millise kombinatsiooni all. Abivahend, kuni insener on selle üle vaadanud.
 keywords: keevis, keevisõmblused, keevisekontroll, nurkkeevis, stumpkeevis, täisläbikeevis, AISC 360, EN 1993-1-8, keevisgrupp, kasutusaste, kandevõime, liitekoht, ühendus, konstruktsioon, insener
-from: e8eebbe6
+from: ac05a949
 ---
 
 Plokk {{ui:Keevisõmbluste kontrollid}} vahekaardil {{ui:Analüüs}}, jaotises {{ui:Projekteerimiskontrollid}}, võtab viimati lahendatud raami jõud ja sinu koostatud tugevuskombinatsioonid ning kontrollib iga elemendi ümbritsevaid keevisõmblusi igas liitekohas: kus element puutub kokku teise elemendiga või toetub toele.

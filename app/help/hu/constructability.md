@@ -2,7 +2,7 @@
 title: Kivitelezhetőségi ellenőrzések
 summary: Problémák azokra a dolgokra, amelyeket a tervező szemmel észrevesz: olyan csavar, amelyet kulcs nem ér el, dugókulcshoz túl közeli csavarok, sarokhegesztések a méretkorlátjukon kívül, olyan hegesztések, amelyeket a pisztoly nem ér el, és vizet tartó csövek.
 keywords: kivitelezhetőség, kulcs, dugókulcs, csavar hozzáférés, meghúzás, hegesztés mérete, sarokhegesztés, minimális hegesztés, maximális hegesztés, víz, szellőzőnyílás, lecsapolónyílás, horganyzás, üreges szelvény, problémák
-from: 72315151
+from: 96ddff3f
 ---
 
 A DetailCraft négyféle olyan hibát keres, amelyet egyetlen szilárdsági ellenőrzés sem talál meg, és ezeket a {{ui:Problémák}} panelen sorolja fel. Ezek figyelmeztetések és figyelendő megjegyzések, nem hibák: a modell akkor is elkészül.

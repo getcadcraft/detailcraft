@@ -2,7 +2,7 @@
 title: Személy követése egy Live-munkamenetben
 summary: Lássa minden személy mutatóját és nevét a modellben, kövesse valaki nézetét, vagy kérje meg mindenkit a saját nézete követésére.
 keywords: live, követés, személyek, kurzor, mutató, nevek, házigazda, mindenki követését kérni, osztályterem, bemutatás
-from: 3801231d
+from: b54c13bf
 ---
 
 Egy Live TeamWork munkamenetben a DetailCraft minden személy mutatóját a modellben rajzolja ki a nevével és a színével, és dobozt rajzol arra, amit kijelöltek. A résztvevők listájából követhet egyet közülük.

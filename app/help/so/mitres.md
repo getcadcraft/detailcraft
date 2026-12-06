@@ -2,7 +2,7 @@
 title: Isku-xidhka mitre-ga
 summary: Isku xidh laba xubin oo qaab I ah oo isku dhamaada xagal: labada dhammaadba waxaa lagu goynayaa diyaarka xagalka kala badhaya, oo leh saxannada dhammaadka, boolasha iyo xoojiyeyaasha haddii aad rabto.
 keywords: mitre, miter, isku-xidhka mitre, lugta, qulqulka, qaabka portal, sare, geesta, goys xagal, goys isku-dhex, saxanka dhammaadka, saxanka dhammaadka ee boolta, xoojiye, xidh
-from: cd8380d4
+from: 16f8e166
 ---
 
 Mitre wuxuu isku xidhaa laba xubin oo qaab I ah oo dhammaadkooda isku dhufta xagal, sida lugta qaabka portal, sare, ama laba biim oo geesta ka leexda dhulka. DetailCraft wuxuu labada dhammaad ku goynayaa diyaarka kala badhaya xagalka dhexe, si labada wejiga goysku isu dhigmaan. Haddii aad rabto, wuxuu saxan dhammaad ku daraa dhammaad kasta oo la goynay, labada saxan wuu boolaa isla markaana wuxuu xubin kasta gudihiisa ku dhigaa labo xoojiye oo darbiga ah.

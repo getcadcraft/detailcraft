@@ -2,7 +2,7 @@
 title: Rakentamisen tarkistukset
 summary: Ongelmat asioille, jotka suunnittelija huomaa silmällä: pultti, johon momenttiavain ei yllä, pultit liian lähellä hylsylle, kulmahitsit kokorajojensa ulkopuolella, hitsit, joihin polttimella ei yllä, ja putket, jotka keräävät vettä.
 keywords: rakentamisen tarkistus, momenttiavain, hylsy, pultin saavutettavuus, kiristys, hitsin koko, kulmahitsi, pienin hitsi, suurin hitsi, vesi, tuuletusreikä, tyhjennysreikä, kuumasinkitys, ontto profiili, ongelmat
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft etsii neljää ongelmatyyppiä, joita mikään lujuustarkistus ei löydä, ja luettelee ne {{ui:Ongelmat}}-paneelissa. Ne ovat varoituksia ja huomautuksia, joihin kannattaa katsoa, eivät virheitä: malli rakentuu silti.

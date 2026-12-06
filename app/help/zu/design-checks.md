@@ -2,7 +2,7 @@
 title: Hlola izingxenye zensimbi ngekhodi yedizayini
 summary: Yenza izinhlanganiso zemithwalo ngokusuka ku-ASCE 7 noma ku-EN 1990, hlola i-I-shape ngayinye yensimbi ngokuya nge-AISC 360 noma i-EN 1993-1-1, bese ubona ukuthi yimaphi amandla ayo esetshenziswa yingxenye ngayinye. Isisiza kuze kube yilapho injiniyela iyiphenya.
 keywords: idizayini, ukuhlolwa kwedizayini, idizayini yensimbi, ukusetshenziswa, ukusebenza, amandla, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, izinhlanganiso zemithwalo, LRFD, National Annex, ukugoba, ukugoba okuhlangene, ukucindezela, ukusika, ukusebenzisana, isakhiwo, abafundi, injiniyela
-from: 15685c4e
+from: d8a90e40
 ---
 
 Ngemva kokuqalisa ukuhlaziya, ibhloko ye-{{ui:Design checks}} kuthebhu ye-{{ui:Analysis}} iguqula amandla ayo ibe yisinqumo sengxenye ngayinye yensimbi: amandla ayo esetshenziswa yinhlanganiso embi kakhulu.

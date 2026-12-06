@@ -2,7 +2,7 @@
 title: Analisis rangka
 summary: Daya, tindak balas dan pesongan rasuk, tiang dan tupang seperti yang dilukis, di bawah kes beban dan kombinasi yang anda tetapkan. Alat bantu analisis, bukan semakan kod; semakan reka bentuk ialah langkah berasingan.
 keywords: analisis, analisis struktur, analisis rangka, kaedah kekukuhan, beban, kes beban, kombinasi, beban mati, beban hidup, berat sendiri, berat anggota, tindak balas, momen lentur, ricihan, daya paksi, pesongan, bentuk pesongan, penyokong, berpin, tetap, pelepasan, laporan, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Tab {{ui:Analysis}} di bahagian bawah mencari daya dalam setiap rasuk, tiang dan tupang model, tindak balas di tapak tiang dan sejauh mana anggota melentur, bagi beban yang anda berikan.

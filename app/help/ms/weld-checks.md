@@ -2,7 +2,7 @@
 title: Semak kimpalan di tempat anggota bertemu
 summary: Selepas semakan reka bentuk, uji kimpalan fillet dan butt di sekeliling setiap anggota di tempat ia bertemu anggota lain atau penyokong, mengikut AISC 360-16 Bab J atau EN 1993-1-8, dan lihat kumpulan kimpalan yang paling banyak digunakan serta di bawah kombinasi yang mana. Bantuan sehingga jurutera telah menyemaknya.
 keywords: kimpalan, semakan kimpalan, kimpalan fillet, kimpalan butt, penembusan penuh, AISC 360, EN 1993-1-8, kumpulan kimpalan, penggunaan, utilisation, utilization, kapasiti, sambungan, struktur, jurutera
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Semakan kimpalan}} dalam tab {{ui:Analisis}}, di bawah {{ui:Semakan reka bentuk}}, mengambil daya bagi rangka yang terakhir diselesaikan dan kombinasi kekuatan yang anda buat, dan menguji kimpalan di sekeliling setiap anggota pada setiap sambungan: di tempat anggota bertemu anggota lain, atau berdiri di atas penyokong.

@@ -2,7 +2,7 @@
 title: Gjæringsskjøter
 summary: Kople sammen to I-profilmedlemmer som møtes i en vinkel: begge ender kuttes på planet som halverer vinkelen, med endeplater, bolter og avstivere hvis du vil ha dem.
 keywords: gjæring, miter, gjæringsskjøt, kne, knevinkel, portalramme, møne, hjørne, vinkelkutt, skjevkutt, endeplate, boltet endeplate, avstiver, forbind
-from: cd8380d4
+from: 16f8e166
 ---
 
 En gjæring kopler sammen to I-profilmedlemmer der endene møtes i en vinkel, for eksempel kneet i en portalramme, et møne, eller to bjelker som svinger et hjørne i plan. DetailCraft kutter begge ender på planet som halverer vinkelen mellom dem, slik at de to kuttflatene passer. Hvis du vil, legges en endeplate til hver kuttende, de to platene boltes sammen, og det settes et par stegavstivere i hvert medlem.

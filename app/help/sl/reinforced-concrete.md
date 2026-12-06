@@ -2,7 +2,7 @@
 title: Podrobno izdelajte armirane betonske nosilce, stebre, plošče in stene
 summary: Dodajajte betonske nosilce, stebre, plošče in stene po mreži, jim dodelite palice, stremena in vezi, preverite preklope in sidranje po ACI 318-19 ali EN 1992-1-1 ter izdelajte delavniške risbe in armaturne izvlečke.
 keywords: armirani beton, armatura, armiranje, nosilec, steber, plošča, stena, stremena, vezi, kljuke, preklop, dolžina preklopa, sidranje, dolžina razvitja, ld, ldh, lbd, zaščitni sloj, razmik, obrobne palice, odprtine, mreže, oznake palic, izvleček armature, bbs, delavniška risba, ACI 318, EN 1992, Evrokod 2, IfcReinforcingBar, uvoz IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Zavihek {{ui:Beton}} pod pogledom podrobno prikazuje palice betonskih nosilcev, stebrov, plošč in sten. Vi določite velikosti in palice; DetailCraft postavi vsako palico, jo oštevilči, preveri preklope, sidranje, zaščitni sloj in razmik glede na klavzulo, iz katere izhajajo, ter jo nariše.

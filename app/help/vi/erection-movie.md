@@ -2,7 +2,7 @@
 title: Sơ đồ lắp dựng và phim lắp dựng
 summary: Nhập một cần trục và biểu đồ tải của nó, xem mọi lần nâng được kiểm tra theo biểu đồ theo thứ tự pha, và lưu phim lắp dựng chạy ngoại tuyến trên mọi điện thoại.
 keywords: lắp dựng, cần trục, nâng, biểu đồ tải, bán kính, khả năng chịu tải, dây treo, trình tự, phim, hoạt hình, điện thoại, ngoại tuyến, kế hoạch nâng
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Thẻ {{ui:Erection}} biến mô hình thành một trình tự lắp dựng và kiểm tra từng lần nâng với một cần trục bạn mô tả. Nó lập kế hoạch từ các số bạn nhập. Đây không phải là kế hoạch nâng: người treo buộc và người vận hành cần trục lập kế hoạch đó.

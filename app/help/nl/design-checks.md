@@ -2,7 +2,7 @@
 title: Stalen staven controleren volgens een ontwerpnorm
 summary: Maak belastingcombinaties volgens ASCE 7 of EN 1990, controleer elk stalen I-profiel tegen AISC 360 of EN 1993-1-1, en zie hoeveel van de capaciteit elke staaf benut. Een hulpmiddel totdat een ingenieur het heeft gecontroleerd.
 keywords: ontwerp, ontwerpcontrole, staalontwerp, benutting, utilisatie, capaciteit, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, belastingcombinaties, LRFD, Nationale Bijlage, knik, zijdelings-torsieknik, dwarskracht, buiging, interactie, constructief, studenten, ingenieur
-from: 15685c4e
+from: d8a90e40
 ---
 
 Nadat u de analyse hebt uitgevoerd, zet het blok {{ui:Ontwerpcontroles}} in het tabblad {{ui:Analyse}} de krachten om in een oordeel voor elke stalen staaf: hoeveel van de capaciteit de zwaarste combinatie benut.

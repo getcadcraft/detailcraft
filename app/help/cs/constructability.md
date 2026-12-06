@@ -2,7 +2,7 @@
 title: Kontroly zhotovitelnosti
 summary: Problémy pro věci, které detailér zachytí pohledem: šroub, který klíč nedosáhne, šrouby příliš blízko pro nástrčný klíč, koutové svary mimo jejich mezní velikosti, svary, ke kterým hořák nedosáhne, a trubky, které drží vodu.
 keywords: zhotovitelnost, klíč, nástrčný klíč, přístup ke šroubu, utahování, velikost svaru, koutový svar, minimální svar, maximální svar, voda, odvzdušňovací otvor, odvodňovací otvor, žárové zinkování, duté profily, problémy
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft hledá čtyři druhy potíží, které žádná pevnostní kontrola nenajde, a vypisuje je v panelu {{ui:Problems}}. Jsou to varování a poznámky, na které se má podívat, ne chyby: model se postaví dál.

@@ -2,7 +2,7 @@
 title: Plan de montaje y película
 summary: Ingrese una grúa y su tabla de cargas, vea cada izaje revisado contra la tabla en orden de fases, y guarde una película de montaje que se reproduce sin conexión en cualquier teléfono.
 keywords: montaje, grúa, izaje, tabla de cargas, radio, capacidad, eslingado, secuencia, película, animación, teléfono, sin conexión, plan de izaje
-from: fa7b0133
+from: b0fd0a91
 ---
 
 La pestaña {{ui:Montaje}} convierte el modelo en una orden de montaje y revisa cada izaje contra una grúa que usted describe. Planifica a partir de números que usted escribe. No es un plan de izaje: eso lo hacen el señalero y el operador de la grúa.

@@ -32,14 +32,14 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 
 ## Connections
 
-DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:brace-gussets)); a bolted splice between two pieces of one I-shape (see [Splices](topic:splices)); a mitre between two I-shapes meeting at an angle, cut only or with bolted end plates (see [Mitre joints](topic:mitres)); a flush or extended bolted end plate from a level, upright I-shape beam to an I-shape column flange or web; a shear tab from a beam (square, skewed or sloped) to a column flange or web; and a column base plate with four anchor rods.
+DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:brace-gussets)); a bolted splice between two pieces of one I-shape (see [Splices](topic:splices)); a miter between two I-shapes meeting at an angle, cut only or with bolted end plates (see [Miter joints](topic:mitres)); a flush or extended bolted end plate from a level, upright I-shape beam to an I-shape column flange or web; a shear tab from a beam (square, skewed or sloped) to a column flange or web; and a column base plate with four anchor rods.
 
 | Not yet | Instead, today |
 |---|---|
 | Skewed or sloped end plates | Use [shear tabs](topic:shear-tabs), which take skewed and sloped beams |
 | Clip angles; splice fill plates and splices between different sizes; corner gussets welded to beam and column, chamfered gussets | Detail them in other software, or add plates and holes by hand as loose parts; see [Splices](topic:splices), [Brace gussets](topic:brace-gussets) |
 | Chamfered or tapered base stiffeners; grout holes; the footing pocket for a shear lug | Rectangular stiffeners; see [Base plates](topic:base-plates) |
-| Haunches; welded mitres with a butt weld; stiffeners in line with the other member's flanges | A [mitre](topic:mitres) with end plates and web stiffeners, or a plain mitre cut; add other plates by hand as loose parts |
+| Haunches; welded miters with a butt weld; stiffeners in line with the other member's flanges | A [miter](topic:mitres) with end plates and web stiffeners, or a plain miter cut; add other plates by hand as loose parts |
 | Connection design checks (strength) | Check connections with your engineer's calculations; DetailCraft only warns about edge distance and spacing |
 | Slotted holes | Round holes only |
 
@@ -51,7 +51,7 @@ DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:br
 | Buckling analysis, vibration | Second order is P-Delta only (elastic); no buckling analysis (modal, response spectrum, time history and pushover are in the Analysis tab) |
 | Design checks that an engineer has reviewed | They are an aid until then: check two or three members by hand or in your engineer's own software before you rely on them |
 | Floor, wind and snow loads made for you from areas | Put loads on members by hand, in kN/m or kN |
-| Member offsets, eccentric joints, tension-only braces, plates and footings in the frame | Members are analysed on their work lines; braces carry tension and compression |
+| Member offsets, eccentric joints, tension-only braces, plates and footings in the frame | Members are analyzed on their work lines; braces carry tension and compression |
 
 ## Rebar
 

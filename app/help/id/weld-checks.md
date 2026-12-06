@@ -2,7 +2,7 @@
 title: Periksa las di tempat batang bertemu
 summary: Setelah pemeriksaan desain, uji las fillet dan las tumpul di sekeliling setiap batang tempat ia bertemu batang lain atau tumpuan, terhadap AISC 360-16 Bab J atau EN 1993-1-8, dan lihat kelompok las mana yang paling banyak dipakai serta di bawah kombinasi mana. Ini adalah bantuan sampai seorang insinyur telah meninjaunya.
 keywords: las, pemeriksaan las, las fillet, las tumpul, penetrasi penuh, AISC 360, EN 1993-1-8, kelompok las, utilisasi, utilization, kapasitas, sambungan, connection, struktur, insinyur
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Pemeriksaan las}} di tab {{ui:Analisis}}, di bawah {{ui:Pemeriksaan desain}}, mengambil gaya dari rangka terakhir yang diselesaikan dan kombinasi kekuatan yang Anda buat, lalu menguji las di sekeliling setiap batang pada setiap sambungan: tempat batang bertemu batang lain, atau berdiri di atas tumpuan.

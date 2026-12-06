@@ -2,7 +2,7 @@
 title: Seguire una persona in una sessione Live
 summary: Vedi il puntatore e il nome di ogni persona nel modello, segui la vista di qualcuno, oppure chiedi a tutti di seguire la tua.
 keywords: live, segui, persone, cursore, puntatore, nomi, host, chiedi a tutti di seguirmi, aula, presenta
-from: 3801231d
+from: b54c13bf
 ---
 
 In una sessione Live TeamWork, DetailCraft disegna il puntatore di ogni persona nel modello con il suo nome e il suo colore, e mette un riquadro attorno a ciò che ha selezionato. L'elenco delle persone consente di seguire una di esse.

@@ -2,7 +2,7 @@
 title: Pārbaudiet metinājumus vietās, kur elementi saskaras
 summary: Pēc projektēšanas pārbaudes pārbaudiet stūra un sviedru metinājumus visapkārt katram elementam tur, kur tas saskaras ar citu elementu vai balstu, pēc AISC 360-16 J nodaļas vai EN 1993-1-8, un redziet, kura metinājumu grupa tiek izmantota visvairāk un kurā kombinācijā. Palīglīdzeklis, līdz inženieris to ir pārskatījis.
 keywords: metinājums, metinājumi, metinājumu pārbaude, stūra metinājums, sviedru metinājums, pilna penetrācija, AISC 360, EN 1993-1-8, metinājumu grupa, noslodze, kapacitāte, savienojums, konstrukcija, inženieris
-from: e8eebbe6
+from: ac05a949
 ---
 
 Bloks {{ui:Metinājumu pārbaudes}} cilnē {{ui:Aprēķins}} zem {{ui:Projektēšanas pārbaudes}} ņem pēdējā atrisinātā rāmja spēkus un jūsu veidotās stiprības kombinācijas un pārbauda metinājumu visapkārt katram elementam katrā mezglā: tur, kur elements saskaras ar citu elementu vai stāv uz balsta.

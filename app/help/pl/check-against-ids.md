@@ -2,7 +2,7 @@
 title: Sprawdzanie eksportu IFC według IDS klienta
 summary: Wczytaj otrzymany plik .ids i zobacz w Problemach każdą wyeksportowaną część, która go nie spełnia, zanim wyślesz IFC.
 keywords: ids, information delivery specification, buildingsmart, wymagania, dostawa, sprawdzanie, walidacja, qa, eksport ifc, właściwość, materiał, zamówienia
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Co zrobisz

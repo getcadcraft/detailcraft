@@ -2,7 +2,7 @@
 title: Drveni i laki čelični okvirni paneli
 summary: Okvirni paneli zidova, podova i krovova od drveta ili lakog čelika, sa svakim komadom, spiskom rezanja, radioničkim crtežom i zalihom za kupovinu.
 keywords: okvir, drvo, građa, lagani čelik, hladnooblikovani čelik, stub, greda, rog, nadvratnik, glavni stub, pomoćni stub, kratki stub, spisak rezanja, radionički crtež, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Kartica {{ui:Okvir}} uokviruje panele koje opišete i daje ono što traže ekipa za okvire i drvna trgovina. Paneli se čuvaju u datoteci modela.

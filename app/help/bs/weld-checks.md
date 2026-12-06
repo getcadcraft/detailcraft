@@ -2,7 +2,7 @@
 title: Provjeri zavare tamo gdje se elementi spajaju
 summary: Nakon provjere projekta, ispitaj ugaone i sučeone zavare oko svakog elementa tamo gdje se spaja s drugim elementom ili osloncem, prema AISC 360-16 poglavlju J ili EN 1993-1-8, i vidi koja grupa zavara je najviše iskorištena i pod kojom kombinacijom. Pomoćno sredstvo dok ga ne pregleda inženjer.
 keywords: zavar, zavari, provjera zavara, ugaoni zavar, sučeoni zavar, potpuno provarivanje, AISC 360, EN 1993-1-8, grupa zavara, iskorištenost, iskorištenje, nosivost, spoj, veza, konstrukcija, inženjer
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Provjere varova}} u kartici {{ui:Analiza}}, pod {{ui:Provjere projekta}}, uzima sile posljednjeg riješenog okvira i kombinacije nosivosti koje ste napravili, i ispituje zavar oko cijelog svakog elementa na svakom spoju: gdje se element spaja s drugim elementom ili stoji na osloncu.

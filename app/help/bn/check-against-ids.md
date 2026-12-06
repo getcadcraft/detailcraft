@@ -2,7 +2,7 @@
 title: ক্লায়েন্টের IDS-এর সঙ্গে IFC রপ্তানি মিলিয়ে দেখুন
 summary: আপনাকে দেওয়া .ids ফাইলটি লোড করুন এবং IFC পাঠানোর আগে Problems-এ প্রতিটি রপ্তানি করা অংশ দেখুন যা এটি মেটায় না।
 keywords: ids, information delivery specification, buildingsmart, প্রয়োজনীয়তা, ডেলিভারি, যাচাই, ভ্যালিডেশন, qa, ifc রপ্তানি, প্রপার্টি, উপাদান, সংগ্রহ
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## আপনি যা করবেন

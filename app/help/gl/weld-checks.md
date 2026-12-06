@@ -2,7 +2,7 @@
 title: Comprobar as soldaduras onde se unen as barras
 summary: Despois da comprobación de deseño, probe as soldaduras de filete e a tope en todo o contorno de cada barra onde se une a outra barra ou a un apoio, segundo AISC 360-16 Capítulo J ou EN 1993-1-8, e vexa que grupo de soldadura é o máis usado e baixo que combinación. Unha axuda ata que un enxeñeiro a revise.
 keywords: soldadura, soldaduras, comprobación de soldadura, soldadura de filete, soldadura a tope, penetración completa, AISC 360, EN 1993-1-8, grupo de soldadura, aproveitamento, utilización, capacidade, unión, conexión, estrutural, enxeñeiro
-from: e8eebbe6
+from: ac05a949
 ---
 
 O bloque {{ui:Weld checks}} da pestana {{ui:Analysis}}, baixo {{ui:Design checks}}, toma os esforzos do último pórtico resolto e as combinacións de resistencia que fixo, e proba a soldadura en todo o contorno de cada barra en cada nodo: onde unha barra se une a outra barra ou se apoia nun apoio.

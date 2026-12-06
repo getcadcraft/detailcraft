@@ -2,7 +2,7 @@
 title: A keret elemzése
 summary: A gerendák, oszlopok és merevítők erői, reakciói és lehajlásai a megrajzolt állapotban, a beállított teheresetek és kombinációk szerint. Elemzési segédeszköz, nem szabványellenőrzés; a tervezési ellenőrzések külön lépést jelentenek.
 keywords: elemzés, szerkezeti elemzés, keretelemzés, merevségi módszer, terhek, teheresetek, kombináció, állandó teher, hasznos teher, saját súly, önsúly, támaszerők, hajlítónyomaték, nyíró erő, normálerő, lehajlás, alakváltozott alak, megtámasztások, csuklós, befogott, feloldás, jelentés, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Az alul található {{ui:Analízis}} lap megadja a modell minden gerendájának, oszlopának és merevítőjének erőit, az oszlopalapok reakcióit és azt, hogy a rudak mennyire hajlanak meg a megadott terhekre.

@@ -2,7 +2,7 @@
 title: Detallar vigas, columnas, losas y muros de hormigón armado
 summary: Agregá vigas, columnas, losas y muros de hormigón por grilla, dales barras, estribos y amarres, verificá empalmes y anclajes según ACI 318-19 o EN 1992-1-1, y hacé planos de taller y planillas de doblado.
 keywords: hormigón armado, hierro de refuerzo, armadura, viga, columna, losa, muro, estribos, amarres, ganchos, empalmes, traslape, anclaje, longitud de desarrollo, ld, ldh, lbd, recubrimiento, separación, barras de cierre, aberturas, mallas, marcas de barra, planilla de doblado, bbs, plano de taller, ACI 318, EN 1992, Eurocódigo 2, IfcReinforcingBar, importación IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 La pestaña {{ui:Hormigón}} debajo de la vista detalla las barras de vigas, columnas, losas y muros de hormigón. Vos das los tamaños y las barras; DetailCraft ubica cada barra, la numera, verifica empalmes, anclaje, recubrimiento y separación contra la cláusula de la que vienen, y la dibuja.

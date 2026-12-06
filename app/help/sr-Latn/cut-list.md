@@ -2,7 +2,7 @@
 title: Lista sečenja
 summary: Složi grede, stubove, dijagonale i stringere u standardne dužine sa širinom reza i vidi koliko šipki treba kupiti i koliki je otpad.
 keywords: lista sečenja, slaganje, standardna dužina, šipka, širina reza, testera, ostatak, odsečak, otpad, kombinovanje, nabavka, više
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Kartica {{ui:Lista sečenja}}, ispod prikaza, računa kako da se linijski delovi modela seku iz šipki: koliko šipki svake dužine treba kupiti za svaki profil i materijal, šta ide na svaku šipku i koliki je otpad.

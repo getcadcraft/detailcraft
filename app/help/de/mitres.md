@@ -2,7 +2,7 @@
 title: Gehrungsverbindungen
 summary: Verbinden Sie zwei I-Profil-Bauteile, die in einem Winkel aufeinandertreffen: beide Enden werden auf der Ebene geschnitten, die den Winkel halbiert, mit Kopfplatten, Schrauben und Steifen, wenn Sie sie möchten.
 keywords: Gehrung, Gehrungsverbindung, Knoten, Voute, Portalrahmen, First, Ecke, Winkelschnitt, schiefer Schnitt, Kopfplatte, geschraubte Kopfplatte, Steife, verbinden, Anschluss
-from: cd8380d4
+from: 16f8e166
 ---
 
 Eine Gehrung verbindet zwei I-Profil-Bauteile, deren Enden in einem Winkel zusammentreffen, etwa den Knoten eines Portalrahmens, einen First oder zwei Träger, die im Grundriss eine Ecke bilden. DetailCraft schneidet beide Enden auf der Ebene, die den Winkel zwischen ihnen halbiert, sodass die beiden Schnittflächen übereinstimmen. Wenn Sie möchten, fügt es jedem geschnittenen Ende eine Kopfplatte hinzu, verschraubt die beiden Platten miteinander und setzt in jedes Bauteil ein Paar Stegsteifen.

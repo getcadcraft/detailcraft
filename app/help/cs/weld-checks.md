@@ -2,7 +2,7 @@
 title: Kontrola svarů v místech styku prvků
 summary: Po kontrole návrhu zkontrolujte koutové a tupé svary po celém obvodu každého prvku v místě styku s jiným prvkem nebo podporou podle AISC 360-16 kapitoly J nebo EN 1993-1-8 a zjistěte, která skupina svarů je nejvíce využita a při které kombinaci. Pomůcka, dokud ji nezkontroluje inženýr.
 keywords: svar, svary, kontrola svarů, koutový svar, tupý svar, plný průvar, AISC 360, EN 1993-1-8, skupina svarů, vyťaženost, využití, únosnost, spoj, styk, konstrukce, inženýr
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Kontrola svarů}} na kartě {{ui:Analýza}} pod {{ui:Kontroly návrhu}} převezme působící síly z posledně vypočteného rámu a kombinace únosnosti, které jste vytvořili, a zkontroluje svar po celém obvodu každého prvku v každém uzlu: tam, kde prvek narází na jiný prvek, nebo stojí na podpoře.

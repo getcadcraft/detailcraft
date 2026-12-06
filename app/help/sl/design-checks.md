@@ -2,7 +2,7 @@
 title: Preverite jeklene elemente po projektnem predpisu
 summary: Sestavite kombinacije obremenitev po ASCE 7 ali EN 1990, preverite vsak jekleni I-profil po AISC 360 ali EN 1993-1-1 in poglejte, kolikšen del nosilnosti uporablja vsak element. Pripomoček, dokler elemente ne pregleda inženir.
 keywords: projektiranje, preverjanje dimenzioniranja, projektiranje jekla, izkoriščenost, nosilnost, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, kombinacije obremenitev, LRFD, nacionalni dodatek, uklon, bočno-torzijski uklon, strig, upogib, interakcija, konstrukcijsko, študenti, inženir
-from: 15685c4e
+from: d8a90e40
 ---
 
 Po zagonu analize blok {{ui:Preverjanja dimenzioniranja}} na zavihku {{ui:Analiza}} pretvori njegove sile v oceno za vsak jekleni element: kolikšen del nosilnosti uporablja najneugodnejša kombinacija.

@@ -2,7 +2,7 @@
 title: Lidhjet me mitër
 summary: Bashko dy elemente me formë I që takohen në një kënd: të dy skajet prerë në planin që përgjysmon këndin, me pllaka skaji, bulona dhe ngurtësues nëse i dëshiron.
 keywords: mitër, lidhje mitër, gjunjë, mbështetës, kornizë portali, kulm, qoshe, prerje këndi, prerje e pjerrët, pllakë skaji, pllakë skaji me bulona, ngurtësues, lidh
-from: cd8380d4
+from: 16f8e166
 ---
 
 Një mitër bashkon dy elemente me formë I, skajet e të cilëve takohen në një kënd, si gjunjëza e një kornize portali, një kulm, ose dy trarë që kthejnë një qoshe në plan. DetailCraft i pret të dy skajet në planin që përgjysmon këndin midis tyre, kështu që dy sipërfaqet e prera përputhen. Nëse dëshiron, shton një pllakë skaji në secilin skaj të prerë, lidh me bulona të dy pllakat, dhe vendos një çift ngurtësuesish të trupit në çdo element.

@@ -2,7 +2,7 @@
 title: Pannelli di ossatura in legno e acciaio leggero
 summary: Ossatura di pareti, solai e falde in legno o acciaio leggero, con ogni pezzo, una distinta di taglio, un disegno di officina e il materiale da acquistare.
 keywords: ossatura, legno, legname, acciaio leggero, formato a freddo, montante, travetto, puntone, architrave, montante principale, montante di sostegno, montante corto, distinta di taglio, disegno di officina, pannello
-from: 3e38ffb9
+from: ce57c234
 ---
 
 La scheda {{ui:Ossatura}} crea l'ossatura dei pannelli che descrivi e fornisce ciò che servono una squadra di carpenteria e una rivendita di legname. I pannelli sono salvati nel file del modello.

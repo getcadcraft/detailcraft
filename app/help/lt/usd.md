@@ -2,7 +2,7 @@
 title: Eksportuoti plieninį modelį į USD
 summary: Įrašykite visas detales ir surinkimus kaip USD, skirtą atvaizdavimo programoms, scenų sudarymui ir kitai 3D programinei įrangai, su žymomis, profiliais ir svoriais.
 keywords: usd, usda, usdc, usdz, openusd, eksportas, plienas, surinkimas, žymos, profiliai, atvaizdavimas
-from: c3f67931
+from: b276806d
 ---
 
 1. Pasirinkite {{ui:USD}} grupėje {{ui:Išvestis}}.

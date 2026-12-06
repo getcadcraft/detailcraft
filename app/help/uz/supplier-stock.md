@@ -2,7 +2,7 @@
 title: Taʼminotchi zaxirasi va yetkazib berish muddatlari
 summary: Kesish roʻyxati sotib oladigan zaxira tayoqchalarini taʼminotchi zaxira roʻyxati bilan tekshiring: yetarlimi va kutish qancha davom etadi?
 keywords: taʼminotchi, zaxira, yetkazib berish muddati, poʻlat ombori, prokat zavodi, mavjudlik, buyurtma kutilmoqda, tayoqchalar, xarid, taʼminot
-from: 1373f5a3
+from: 2f82c045
 ---
 
 {{ui:Supply}} yorligʻi {{ui:Cut list}} sotib oladigan har bir kesimni taʼminotchining zaxira roʻyxatidan qidiradi. Fayl modelda qoladi; hech narsa hech qayerga yuborilmaydi.

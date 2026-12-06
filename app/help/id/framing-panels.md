@@ -2,7 +2,7 @@
 title: Panel rangka kayu dan baja ringan
 summary: Rangkai panel dinding, lantai, dan atap dari kayu atau baja ringan, dengan setiap potongan, daftar potong, gambar kerja, dan stok yang harus dibeli.
 keywords: rangka, kayu, kayu gergaji, baja ringan, canai dingin, stud, balok lantai, kasau, header, king stud, jack stud, cripple, daftar potong, gambar kerja, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Tab {{ui:Rangka}} merangkai panel yang Anda deskripsikan dan memberikan apa yang dibutuhkan tim pemasangan rangka dan toko kayu. Panel disimpan di berkas model.

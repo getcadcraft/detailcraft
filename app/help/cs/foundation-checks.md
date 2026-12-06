@@ -2,7 +2,7 @@
 title: Kontroly základů
 summary: Kontrolujte patky, spojené patky a základové desky na půdě, kterou popíšete, sedání, pružnou desku na pružinách, skupiny pilot a opěrné zdi. Pomůcka pro inženýra ke kontrole.
 keywords: základ, patka, spojená patka, základová deska, sedání, modul podloží, pružiny, okrajový sloup, rohový sloup, únosnost, posun, překlopení, průraz, smyk v jednom směru, ohyb, vývoj, minimální výztuž, skupina pilot, opěrná zeď, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

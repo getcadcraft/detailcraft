@@ -30,14 +30,14 @@ A browser tab can't open a connection for an assistant: in the browser apps the 
 
 ## You stay in charge
 
-- **Every change is one undo step**, labelled as the assistant's (for example "Assistant: add beam", "Assistant: add gussets"). {{key:Mod+Z}} takes back the assistant's last change as a whole. The assistant's own `undo` only takes back its own steps, never yours, unless it asks for that explicitly.
+- **Every change is one undo step**, labeled as the assistant's (for example "Assistant: add beam", "Assistant: add gussets"). {{key:Mod+Z}} takes back the assistant's last change as a whole. The assistant's own `undo` only takes back its own steps, never yours, unless it asks for that explicitly.
 - **It waits for you.** While you are placing a member, moving parts or pasting, DetailCraft refuses the assistant's changes and tells it to try again.
 - **You know when one is connected.** A button in the app bar names the assistant while it is connected; click it to see what it may do, or to **Disconnect** it.
 - **Activity.** {{ui:Settings}} › {{ui:DetailCraft}} › {{ui:Assistants}} › {{ui:Activity}} lists every call: when, which tool, done or refused. {{ui:Save the log}} keeps a copy.
 
 ## What an assistant can ask for
 
-All lengths are millimetres, points `[x, y, z]` with z up, as in the model.
+All lengths are millimeters, points `[x, y, z]` with z up, as in the model.
 
 | Tool | Permission | What it does |
 |---|---|---|
@@ -49,10 +49,22 @@ All lengths are millimetres, points `[x, y, z]` with z up, as in the model.
 | `selection_set` | Edit | Selects members, connections, footings or stairs (by id or part mark) to show them to you; changes nothing |
 | `member_add` | Edit | A beam, column, brace or plate between two points |
 | `connection_add` | Edit | End plates, shear tabs, base plates, splices or gussets where the given members meet, as the {{ui:Connect}} buttons do |
+| `connection_get` | Read | One connection by id: its type, the members it joins and every parameter as the panel on the right shows it (millimeters, grades); use these names with `connection_set` |
+| `connection_set` | Edit | Changes parameters of one or more connections by id, as the panel on the right does. Names it does not know for that connection are listed as ignored, and the problems found on the changed connections come back |
+| `connection_delete` | Edit | Deletes connections by id; the members stay |
+| `member_set` | Edit | Changes one member: start and end points, profile, material, rotation, position (top, middle, bottom), name or phase. Fields left out are kept |
+| `member_delete` | Edit | Deletes members by id; their connections go with them |
+| `footing_add` | Edit | A reinforced-concrete pad footing, as the {{ui:Footing}} tool makes it: middle point, top, length, width, depth, rotation, concrete, mat bars and starters |
+| `footing_set` | Edit | Changes one footing (the fields of `footing_add`; mat and starters are merged into what it has) |
+| `bolt_add` | Edit | Loose bolts or anchor rods: for each, its diameter, length, grade, kind (bolt or anchor bolt), head point and axis (the direction from the head to the tip) |
 | `undo` | Edit | Takes back the assistant's last steps |
-| `model_save` | Save | DetailCraft's own Save |
+| `model_save` | Save | DetailCraft's own {{ui:Save}}. With a `path` (a `.detailcraft` file in an allowed folder) it is Save as, and later saves go there; a model with no file yet needs a path |
 | `model_export` | Export | IFC, NC files, BOM, bending schedule, KISS file or cut list, as the {{ui:Output}} buttons make them |
 | `usd_export` | Export | The steel model as USD (.usda, .usdc or .usdz), as {{ui:Output}} › {{ui:USD}} writes it (see [Export the steel model as USD](topic:usd)); in Studio it can write the file to a folder you allowed |
+
+## On a server with no display
+
+Studio can run on a Linux computer with no screen: `cadcraft-studio --headless --root ~/jobs --allow read,edit,save,export`. Settings do not need to be opened and no folder needs picking: the apps come on by themselves. Your assistant opens DetailCraft with `studio_apps_open`, reads the model (`model_describe`, `parts_list`), adds members and connections, and writes OpenUSD (`usd_export`) into the `--root` folder. It can reach only that folder, and only what `--allow` names. The full steps, the command line and how an assistant connects are in Studio's help: **Run Studio on a server with no display** (on Studio's home window, press {{key:F1}}).
 
 ## If something doesn't work
 

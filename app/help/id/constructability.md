@@ -2,7 +2,7 @@
 title: Pemeriksaan kemudahan konstruksi
 summary: Masalah untuk hal-hal yang dilihat detailer dengan mata: baut yang tidak terjangkau kunci, baut terlalu rapat untuk soket, ukuran las sudut di luar batasnya, las yang tidak terjangkau obor, dan tabung yang menampung air.
 keywords: kemudahan konstruksi, kunci, soket, akses baut, pengencangan, ukuran las, las sudut, las minimum, las maksimum, air, lubang ventilasi, lubang drainase, galvanisasi, penampang berongga, masalah
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft mencari empat jenis masalah yang tidak ditemukan oleh pemeriksaan kekuatan mana pun, dan mencantumkannya di panel {{ui:Masalah}}. Itu adalah peringatan dan catatan untuk diperiksa, bukan kesalahan: model tetap dibangun.

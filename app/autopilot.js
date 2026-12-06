@@ -11,7 +11,10 @@
  *          reactionKN: { beamId: kN } | number   the end shear of each beam, when known
  *          uniformKNm: number            or a uniform load on every beam (kN per metre): end shear = w·L/2 (statics)
  *          mitres: true                  also put mitres where two members meet end to end at an angle (off: a mitre is the person's choice)
- *          grade: 'A325' | 'A490' }
+ *          grade: 'A325' | 'A490'
+ *          code: 'en'                   0.13 FX.745: the bolt count from EN 1993-1-8 Table 3.4 (JRC Table 2.4): the smaller of the bolt's single shear and the bearing on the
+ *                                       web (shear tab) or plate (end plate), class opts.boltClass (default 8.8), steel opts.steel (default S355); the connections get
+ *                                       boltClass, grade and plateGrade as EN values, so Check to EN 1993-1-8 reads them }
  *
  * What it is: the starting values a detailer would pick, from the shapes and (when given) the end shear — not a connection design.
  * DetailCraft checks no connection strength (connections.js header), and neither does this. Where an end shear is given the bolt count
@@ -21,6 +24,8 @@
  */
 import { getProfile } from './profiles.js';
 import { SHEARTAB_DEFAULTS, ENDPLATE_DEFAULTS, BASEPLATE_DEFAULTS, GUSSET_DEFAULTS, SPLICE_DEFAULTS, MITRE_DEFAULTS, findJoints, pointGrid, freeSplices, freeBraceEnds, freeMitres, isBeamEnd, dg1Row } from './connections.js';
+import { boltClass as enBoltClass, boltStressArea, boltShear as enBoltShear, boltBearing as enBoltBearing, cleanJointNA } from './frame/frame-joint-en.js';   // 0.13 FX.745: the EN bolt count
+import { GRADES, cleanDesign } from './frame/frame-design.js';
 import { dist3 as dist } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 
 const FNV = { A325: 372, A490: 457 };   // MPa, threads in the shear plane (AISC 360-16 Table J3.2)
@@ -32,6 +37,18 @@ export function boltShearKN(boltD, grade = 'A325') {
   const fnv = FNV[grade] || FNV.A325;
   return PHI * fnv * (Math.PI * boltD * boltD / 4) / 1000;
 }
+/** EN 1993-1-8: one bolt's resistance in kN, the smaller of single shear (Table 3.4) and bearing on a part of thickness `t` and steel `steel` with end distance `edge` and pitch `pitch`. */
+export function boltEnKN(boltD, { cls = '8.8', t = 0, steel = 'S355', edge = 38, pitch = 75, hole = null } = {}) {
+  const na = cleanJointNA({});
+  const c = enBoltClass(cls), As = boltStressArea(boltD);
+  if (!c || !As) return null;
+  const shear = enBoltShear({ cls: c, A: As }, na).FvRd;
+  const fu = (GRADES.en[steel] || GRADES.en.S355).fu;
+  const bearing = t > 0 ? enBoltBearing({ d: boltD, d0: hole || boltD + 2, t, fu, fub: c.fub, e1: edge, p1: pitch, conservative: true }, na).FbRd : Infinity;
+  return Math.min(shear, bearing) / 1000;
+}
+const perBoltKN = (boltD, opts, o) => (opts.code === 'en' ? boltEnKN(boltD, { cls: opts.boltClass || '8.8', steel: opts.steel || 'S355', ...o }) : boltShearKN(boltD, opts.grade));
+const enParams = (opts) => (opts.code === 'en' ? { boltClass: opts.boltClass || '8.8', grade: opts.boltClass || '8.8', plateGrade: opts.steel || 'S355' } : {});
 /** Bolt diameter by the beam's depth: 16 to 250 mm, 20 to 450, 22 to 700, then 24. */
 export function boltFor(depth) { return depth <= 250 ? 16 : depth <= 450 ? 20 : depth <= 700 ? 22 : 24; }
 const holeFor = (d) => d + (d >= 24 ? 3 : 2);
@@ -55,11 +72,11 @@ export function sizeShearTab(beam, opts, custom) {
   const clear = s.d - 2 * (s.tf + s.r);                      // the straight part of the web
   const maxRows = Math.max(1, Math.floor((clear - 2 * edge) / pitch) + 1);
   const R = reactionOf(beam, opts);
-  const per = boltShearKN(boltD, opts.grade);
+  const per = perBoltKN(boltD, opts, { t: s.tw, edge, pitch, hole: holeFor(boltD) });
   const need = R == null ? Math.max(2, Math.min(maxRows, Math.round((clear - 2 * edge) / 150) + 1)) : Math.max(2, Math.ceil(R / per));
   const fits = need <= maxRows;
   const rows = Math.min(need, maxRows);
-  return { fits, need, maxRows, R, per, params: { ...SHEARTAB_DEFAULTS, boltD, hole: holeFor(boltD), edge, pitch, rows, tp: Math.max(8, Math.min(16, 2 * Math.round(boltD / 4))), grade: opts.grade || 'A325' } };
+  return { fits, need, maxRows, R, per, params: { ...SHEARTAB_DEFAULTS, boltD, hole: holeFor(boltD), edge, pitch, rows, tp: Math.max(8, Math.min(16, 2 * Math.round(boltD / 4))), grade: opts.grade || 'A325', ...enParams(opts) } };
 }
 /** An end plate: as wide as the beam's flange (rounded up to 10); rows of two bolts, four rows at least, more when the end shear needs them and the depth takes them. */
 export function sizeEndPlate(beam, opts, custom) {
@@ -67,11 +84,12 @@ export function sizeEndPlate(beam, opts, custom) {
   if (!s) return null;
   const boltD = boltFor(s.d), pitch = 75;
   const R = reactionOf(beam, opts);
-  const per = boltShearKN(boltD, opts.grade);
+  const tpl = Math.max(16, up(boltD, 2));
+  const per = perBoltKN(boltD, opts, { t: tpl, edge: 40, pitch, hole: holeFor(boltD) });
   const maxRows = Math.max(2, Math.floor((s.d - 2 * 40) / pitch) + 1);
   const wanted = Math.max(4, R == null ? 4 : 2 * Math.ceil(R / per / 4));   // two bolts a row
   const rows = Math.min(maxRows - (maxRows % 2), wanted);
-  return { fits: wanted <= maxRows - (maxRows % 2), need: wanted, maxRows, R, per, params: { ...ENDPLATE_DEFAULTS, boltD, hole: holeFor(boltD), pitch, rows: Math.max(2, rows), tp: Math.max(16, up(boltD, 2)), width: Math.max(150, up(s.bf, 10)), gauge: Math.max(90, Math.round((s.bf * 0.55) / 5) * 5), grade: opts.grade || 'A325' } };
+  return { fits: wanted <= maxRows - (maxRows % 2), need: wanted, maxRows, R, per, params: { ...ENDPLATE_DEFAULTS, boltD, hole: holeFor(boltD), pitch, rows: Math.max(2, rows), tp: Math.max(16, up(boltD, 2)), width: Math.max(150, up(s.bf, 10)), gauge: Math.max(90, Math.round((s.bf * 0.55) / 5) * 5), grade: opts.grade || 'A325', ...enParams(opts) } };
 }
 /** A base plate: the column's footprint plus 75 mm each way (rounded up to 25), rods inside it. */
 export function sizeBasePlate(col, custom) {
@@ -95,7 +113,9 @@ function baseColumns(state) {
   });
 }
 
-export function propose(state, opts = {}) {
+export function propose(state, optsIn = {}) {
+  // 0.13 FX.745: no code named = the project's: a project that designs to EN (Analysis > Design checks) gets EN bolt counts and EN grades
+  const opts = optsIn.code ? optsIn : { ...optsIn, code: cleanDesign(state.analysis?.design).code === 'en' ? 'en' : 'aisc' };
   const custom = state.customProfiles || [];
   const byId = new Map(state.members.map((m) => [m.id, m]));
   const moment = new Set(opts.moment || []);
@@ -125,18 +145,19 @@ export function propose(state, opts = {}) {
   for (const c of baseColumns(state)) {
     if (based.has(c.id)) continue;
     const params = sizeBasePlate(c, custom);
+    if (params && opts.code === 'en') Object.assign(params, enParams(opts), { concrete: 'C25/30' });
     if (!params) { note(c.id, 'no-profile', {}); continue; }
     items.push({ conn: { type: 'baseplate', column: c.id, params }, about: c.id, rule: 'baseplate', vars: { length: params.length, width: params.width, tp: params.tp, rodD: params.rodD } });
   }
   for (const j of freeSplices(state)) items.push({ conn: { type: 'splice', a: j.a, aEnd: j.aEnd, b: j.b, params: { ...SPLICE_DEFAULTS } }, about: j.a, rule: 'splice', vars: {} });
-  for (const j of freeBraceEnds(state)) items.push({ conn: { type: 'gusset', brace: j.brace, end: j.end, support: j.support, params: { ...GUSSET_DEFAULTS } }, about: j.brace, rule: 'gusset', vars: {} });
+  for (const j of freeBraceEnds(state)) items.push({ conn: { type: 'gusset', brace: j.brace, end: j.end, support: j.support, params: { ...GUSSET_DEFAULTS, ...enParams(opts) } }, about: j.brace, rule: 'gusset', vars: {} });
   if (opts.mitres) {   // a mitre is a design choice (a knee, a ridge): only when asked for, and never on an end that already has its connection here
     const used = new Set(items.filter((i) => i.conn.beam).map((i) => i.conn.beam + ':' + i.conn.end));
     for (const j of freeMitres(state)) if (!used.has(j.a + ':' + j.aEnd) && !used.has(j.b + ':' + j.bEnd)) items.push({ conn: { type: 'mitre', a: j.a, aEnd: j.aEnd, b: j.b, bEnd: j.bEnd, params: { ...MITRE_DEFAULTS } }, about: j.a, rule: 'mitre', vars: {} });
   }
   const counts = {};
   for (const i of items) counts[i.conn.type] = (counts[i.conn.type] || 0) + 1;
-  return { items, left, counts, opts: { grade: opts.grade || 'A325', moment: [...moment], uniformKNm: opts.uniformKNm || 0, withShear: items.some((i) => i.rule.endsWith('-shear') || i.rule === 'upgrade') } };
+  return { items, left, counts, opts: { grade: opts.grade || 'A325', ...(opts.code === 'en' ? { code: 'en' } : {}), moment: [...moment], uniformKNm: opts.uniformKNm || 0, withShear: items.some((i) => i.rule.endsWith('-shear') || i.rule === 'upgrade') } };
 }
 
 /** Adds the proposal in the open change; returns the new connection ids. */

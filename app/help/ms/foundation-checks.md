@@ -2,7 +2,7 @@
 title: Semakan asas
 summary: Semak tapak asas, tapak asas gabungan dan rakit pada tanah yang anda terangkan, mendapan, rakit fleksibel atas spring, kumpulan cerucuk dan dinding penahan. Alat bantu untuk jurutera menyemak.
 keywords: asas, tapak asas, tapak asas gabungan, rakit, mendapan, modulus tanah dasar, spring, tiang tepi, tiang penjuru, tekanan galas, gelongsor, guling, tebukan, ricihan sehala, lenturan, panjang pembangunan, tetulang minimum, kumpulan cerucuk, dinding penahan, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

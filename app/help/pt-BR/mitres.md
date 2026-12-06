@@ -2,7 +2,7 @@
 title: Ligações em esquadria
 summary: Una duas barras de perfil I que se encontram em um ângulo: as duas extremidades cortadas no plano que divide o ângulo ao meio, com chapas de extremidade, parafusos e enrijecedores, se você quiser.
 keywords: esquadria, meia-esquadria, ligação em esquadria, joelho, mísula, pórtico, cumeeira, canto, corte em ângulo, corte oblíquo, chapa de extremidade, chapa de extremidade parafusada, enrijecedor, ligar
-from: cd8380d4
+from: 16f8e166
 ---
 
 Uma esquadria une duas barras de perfil I cujas extremidades se encontram em um ângulo, como o joelho de um pórtico, uma cumeeira ou duas vigas fazendo uma curva em planta. O DetailCraft corta as duas extremidades no plano que divide ao meio o ângulo entre elas, de modo que as duas faces cortadas coincidam. Se você quiser, ele adiciona uma chapa de extremidade a cada extremidade cortada, parafusa as duas chapas entre si e coloca um par de enrijecedores de alma em cada barra.

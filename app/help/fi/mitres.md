@@ -2,7 +2,7 @@
 title: Jiiriliitokset
 summary: Liitä kaksi I-profiilista sauvaa, jotka kohtaavat kulmassa: molemmat päät leikataan kulman puolittavalle tasolle, ja halutessasi mukaan päätylevyt, pultit ja jäykisteet.
 keywords: jiiri, jiiriliitos, mitre, miter, polvi, kulmalaajennus, portaalikehä, harja, kulma, kulmaleikkaus, vinoleikkaus, päätylevy, pultattu päätylevy, jäykiste, liitä
-from: cd8380d4
+from: 16f8e166
 ---
 
 Jiiri liittää kaksi I-profiilista sauvaa, joiden päät kohtaavat kulmassa, kuten portaalikehän polven, harjan tai kaksi palkkia, jotka kääntyvät kulmaa pohjakuvassa. DetailCraft leikkaa molemmat päät kulman puolittavalle tasolle, joten kaksi leikkauspintaa sopivat yhteen. Halutessasi se lisää jokaiseen leikkauspäähän päätylevyn, pultittaa kaksi levyä yhteen ja asettaa kuhunkin sauvaan parin uumajäykisteitä.

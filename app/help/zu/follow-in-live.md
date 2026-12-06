@@ -2,7 +2,7 @@
 title: Landela umuntu ku-Live session
 summary: Bona isikhombi negama lomuntu ngamunye emodelini, landela ukubuka kwesithile, noma cela wonke umuntu ukuthi akulandele kwakho.
 keywords: live, landela, abantu, isikhombi, amagama, umphathi, cela wonke umuntu, ikilasi, ukwethula
-from: 3801231d
+from: b54c13bf
 ---
 
 Ku-Live TeamWork session, i-DetailCraft idweba isikhombi somuntu ngamunye emodelini negama lakhe nombala wakhe, bese ibeka ibhokisi ozungeze okukhethwe yiye. Uhlu lwabantu lukuvumela ukulandela omunye wabo.

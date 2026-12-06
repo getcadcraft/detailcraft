@@ -2,7 +2,7 @@
 title: Kiểm tra khả năng thi công
 summary: Các vấn đề mà người triển khai chi tiết nhận ra bằng mắt: một bulông mà cờ lê không với tới, bulông quá gần cho đầu tuýp, mối hàn góc ngoài giới hạn kích thước, mối hàn mỏ hàn không với tới, và ống giữ nước.
 keywords: khả năng thi công, cờ lê, đầu tuýp, khả năng tiếp cận bulông, siết, kích thước mối hàn, mối hàn góc, mối hàn tối thiểu, mối hàn tối đa, nước, lỗ thông khí, lỗ thoát nước, mạ kẽm, tiết diện rỗng, vấn đề
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft tìm bốn loại vấn đề mà không kiểm tra cường độ nào tìm thấy, và liệt kê chúng trong bảng {{ui:Vấn đề}}. Chúng là cảnh báo và ghi chú để xem xét, không phải lỗi: mô hình vẫn được tạo.

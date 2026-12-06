@@ -2,7 +2,7 @@
 title: Fuata mtu katika kipindi cha Live TeamWork
 summary: Ona kiashiria na jina la kila mtu kwenye modeli, fuata mwonekano wa mtu, au waambie wote wafuate wako.
 keywords: live, fuata, watu, kiashiria, kielekezi, majina, mwenyeji, waambie wote wanifuate, darasa, wasilisha
-from: 3801231d
+from: b54c13bf
 ---
 
 Kwenye kipindi cha Live TeamWork, DetailCraft inachora kiashiria cha kila mtu kwenye modeli pamoja na jina lake na rangi yake, na inaweka kisanduku kuzunguka kile alichochagua. Orodha ya watu inakuruhusu kumfuata mmoja wao.

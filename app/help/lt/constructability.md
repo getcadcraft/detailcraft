@@ -2,7 +2,7 @@
 title: Konstruktyvumo patikrinimai
 summary: Problemos dalykams, kuriuos detalizuotojas pastebi akimi – varžtas, į kurį neprieinama veržliaraktis, varžtai per arti lizdinei galvutei, kampiniai suvirinimai už savo dydžio ribų, suvirinimai, kurių nepasiekia degiklis, ir vamzdžiai, kuriuose kaupiasi vanduo.
 keywords: konstruktyvumas, veržliaraktis, lizdinė galvutė, prieiga prie varžto, veržimas, suvirinimo dydis, kampinis suvirinimas, mažiausias suvirinimas, didžiausias suvirinimas, vanduo, ventiliacijos skylė, drenažo skylė, cinkavimas, tuščiavidurys profilis, problemos
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft ieško keturių tipų problemų, kurių nerado jokia stiprumo patikra, ir jas išvardija skydelyje {{ui:Problemos}}. Tai įspėjimai ir pastabos, į kurias reikia pažvelgti, o ne klaidos: modelis vis tiek sukuriamas.

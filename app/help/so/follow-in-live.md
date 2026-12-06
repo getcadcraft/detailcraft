@@ -2,7 +2,7 @@
 title: Raac qof fadhi Live ah
 summary: Eeg indhaha qof kasta iyo magiciisa moodeelka, raac muuqaalka qof, ama weydii dhammaan inay raacaan muuqaalkaaga.
 keywords: live, raac, dadka, cursor, indhaha, magacyada, martigeliyaha, weydii dhammaan inay i raacaan, fasalka, soo bandhig
-from: 3801231d
+from: b54c13bf
 ---
 
 Fadhi Live TeamWork ah, DetailCraft wuxuu muujiyaa indhaha qof kasta moodeelka oo leh magiciisa iyo midabkiisa, wuxuuna ku wareeriyaa sanduuq wax kasta oo uu doortay. Liiska dadka ayaa kuu ogolaanaya inaad raacdo mid ka mid ah.

@@ -2,7 +2,7 @@
 title: Panelada qaab-dhismeedka alwaaxa iyo bir khafiifka ah
 summary: Samee panelada derbiga, sagxadda iyo saqafka oo alwaax ah ama bir khafiif ah, oo leh qayb kasta, liis gooyaan, naqshad dukaan iyo stock-ka la iibsanayo.
 keywords: qaab-dhismeed, alwaax, alwaax, bir khafiif ah oo qabow la qaabeeyey, dhuumo, joist, kurdiin, madax-albaab, dhuumaha boqorka, dhuumaha jack, dhuumaha gooyan, liiska gooyaanka, naqshadda dukaanka, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Tab-ka {{ui:Qaab-dhismeed}} wuxuu qaabeeyaa panelada aad tilmaamtay, wuxuuna siinayaa waxa kooxda qaab-dhismeedka iyo kaydka alwaaxa u baahan yihiin. Panelada waxaa lagu kaydiyaa faylka moodeelka.

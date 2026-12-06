@@ -2,7 +2,7 @@
 title: Kontrollera svetsarna där stänger möts
 summary: Efter dimensioneringskontrollen, testa käl- och stumsvetsarna runt varje stång där den möter en annan stång eller ett stöd, enligt AISC 360-16 kapitel J eller EN 1993-1-8, och se vilken svetsgrupp som är mest utnyttjad och under vilken kombination. Ett hjälpmedel tills en ingenjör har granskat det.
 keywords: svets, svetsar, svetskontroll, kälsvets, stumsvets, fullgenomsvetsning, AISC 360, EN 1993-1-8, svetsgrupp, utnyttjande, kapacitet, led, förband, konstruktion, ingenjör
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blocket {{ui:Svetskontroller}} på fliken {{ui:Analys}}, under {{ui:Dimensioneringskontroller}}, tar krafterna från den senast lösta ramen och kombinationerna för hållfasthet som du skapat, och testar svetsen runt varje stång i varje knut: där en stång möter en annan stång, eller står på ett stöd.

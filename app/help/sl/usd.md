@@ -2,7 +2,7 @@
 title: Izvoz jeklenega modela v USD
 summary: Zapišite vse dele in sestave v USD za upodabljalne programe, sestavljanje prizorov in drugo 3D programsko opremo, z oznakami, profili in težami.
 keywords: usd, usda, usdc, usdz, openusd, izvoz, jeklo, sestava, oznake, profili, upodabljanje
-from: c3f67931
+from: b276806d
 ---
 
 1. Izberite {{ui:USD}} v skupini {{ui:Izhod}}.

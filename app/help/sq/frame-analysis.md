@@ -2,7 +2,7 @@
 title: Analizo skeletin
 summary: Forcat, reagimet dhe lakimet e trarëve, kolonave dhe diagonaleve siç janë vizatuar, nën raste ngarkese dhe kombinime që cakton. Një ndihmë analize, jo një kontroll kodi; kontrollet e projektimit janë një hap i veçantë.
 keywords: analizë, analizë strukturore, analizë skeleti, metoda e ngurtësisë, ngarkesa, rast ngarkese, kombinim, ngarkesë e vdekur, ngarkesë e gjallë, peshë e vetë, reagime, moment përkulës, prerje, forcë boshtore, lakim, formë e lakuar, mbështetje, artikuluar, e ngulitur, lirim, raport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Skeda {{ui:Analiza}} në fund gjen forcat në çdo tra, kolonë dhe diagonale të modelit, reagimet te bazat e kolonave dhe sa përkulen elementët, për ngarkesat që jep.

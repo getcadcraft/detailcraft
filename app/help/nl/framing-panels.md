@@ -2,7 +2,7 @@
 title: Panelen van hout en dunwandig staal
 summary: Wand-, vloer- en dakpanelen in hout of dunwandig staal, met elk onderdeel, een snijlijst, een werkplaatstekening en de voorraad die u moet kopen.
 keywords: skeletbouw, hout, bouwhout, dunwandig staal, koudgevormd, stijl, vloerbalk, spar, latei, hoofdstijl, ondersteunende stijl, korte stijl, snijlijst, werkplaatstekening, paneel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Het tabblad {{ui:Skeletbouw}} maakt het skelet van de panelen die u beschrijft en geeft wat een skeletbouwploeg en een houthandel nodig hebben. De panelen worden opgeslagen in het modelbestand.

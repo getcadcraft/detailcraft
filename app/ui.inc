@@ -51,6 +51,7 @@ $__tools = [
         ['tool:plate', 'square', Lang::t('page.tool.plate'), Lang::t('page.tool.plate.title', ['key' => 'P'])],
         ['tool:footing', 'bricks', Lang::t('page.tool.footing'), Lang::t('page.tool.footing.title', ['key' => 'F'])],
         ['tool:stair', 'bar-chart-steps', Lang::t('page.tool.stair'), Lang::t('page.tool.stair.title', ['key' => 'S'])],
+        ['plant', 'diagram-3', Lang::t('page.tool.plant'), Lang::t('page.tool.plant.title')],   // 0.13 FX.745: pipe racks, platforms, guard rails, ladders
     ]],
     'connect' => [Lang::t('page.group.connect'), [
         ['endplates', 'layout-sidebar-inset', Lang::t('page.tool.endplates'), Lang::t('page.tool.endplates.title')],

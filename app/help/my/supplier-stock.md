@@ -2,7 +2,7 @@
 title: ပေးသွင်းသူ လက်ကျန်နှင့် ပို့ဆောင်ချိန်များ
 summary: သင့် cut list က ဝယ်မည့် stock bar များကို ပေးသွင်းသူ၏ stock စာရင်းနှင့် စစ်ဆေးပါ: လုံလောက်သလား၊ စောင့်ရမည့်ကာလ ဘယ်လောက်ရှိသလဲ?
 keywords: supplier, stock, lead time, steel yard, mill, availability, backorder, bars, procurement, supply, ပေးသွင်းသူ, လက်ကျန်, ပို့ဆောင်ချိန်, ဝယ်ယူမှု
-from: 1373f5a3
+from: 2f82c045
 ---
 
 {{ui:Supply}} tab သည် {{ui:Cut list}} ဝယ်မည့် section တစ်ခုစီကို ပေးသွင်းသူ၏ stock စာရင်းတွင် ရှာသည်။ ဖိုင်သည် မော်ဒယ်တွင်သာ ရှိနေပြီး ဘယ်သို့မျှ ပို့ခြင်း မရှိပါ။

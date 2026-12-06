@@ -2,7 +2,7 @@
 title: Uhlu lokusika
 summary: Hlanganisa amabhimu, izinsika, izinkapha nezinsimbi zezitebhisi zibe yizinde zesitoko, ubheke ububanzi besaw, bese ubona amabha okufanele uwathenge nokuchitheka.
 keywords: uhlu lokusika, ukuhlanganisa, ubude besitoko, ibha, ububanzi besaw, kerf, saw, isiqephu, offcut, imfucuza, ukuhlanganisa, ukuthenga, okuningi
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Ithebhu ethi {{ui:Uhlu lokusika}}, ingaphansi kombono, ibala indlela yokusika amalunga emugqa emodelini kumabha esitoko: amabha amaningi ngobude ngabunye ngephrofayili nempahla ngayinye, okuzofakwa kuleli ngalinye, kanye nokuchitheka.

@@ -2,7 +2,7 @@
 title: Tarnija laovaru ja tarneajad
 summary: Kontrolli lõikenimekirja ostetavaid varraste laovaru tarnija laonimekirja vastu: kas seda on piisavalt ja kui pikk on ooteaeg?
 keywords: tarnija, laovaru, tarneaeg, terveladu, tehas, saadavus, ettetellimus, varras, hankimine, tarne
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Vahekaart {{ui:Tarnija}} otsib iga lõikenimekirjas ostetava lõigu üles tarnija laonimekirjast. Fail jääb mudelisse; midagi ei saadeta kuhugi.

@@ -2,7 +2,7 @@
 title: Verificações de fundação
 summary: Verifique sapatas, sapatas combinadas e radiers no solo que você descreve, recalque, radier flexível sobre molas, grupos de estacas e muros de arrimo. Um auxílio para o engenheiro revisar.
 keywords: fundação, sapata, sapata combinada, radier, recalque, módulo de reação do solo, molas, pilar de borda, pilar de canto, pressão no solo, deslizamento, tombamento, punção, cisalhamento em uma direção, flexão, ancoragem, armadura mínima, grupo de estacas, muro de arrimo, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

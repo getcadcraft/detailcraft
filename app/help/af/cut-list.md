@@ -2,7 +2,7 @@
 title: Snylys
 summary: Rangskik die balke, kolomme, skoringe en trappestringers in voorraadlengtes met saagsnit, en sien hoeveel stawe om te koop en die afval.
 keywords: snylys, rangskikking, voorraadlengte, staaf, saagsnit, saag, afsnit, afval, kombinering, aankoop, veelvuldig
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Die {{ui:Snylys}}-oortjie, onder die aansig, bepaal hoe die model se lynêre onderdele uit voorraadstawe gesny word: hoeveel stawe van elke lengte om vir elke profiel en materiaal te koop, wat op elke staaf gaan, en die afval.

@@ -2,7 +2,7 @@
 title: 可施工性检查
 summary: 问题列表中针对人工目测可发现的情况：扳手无法到达的螺栓、间距过近而无法放置套筒的螺栓、超出尺寸限制的角焊缝、焊枪无法到达的焊缝，以及会积水的钢管。
 keywords: 可施工性, constructability, 扳手, wrench, 套筒, socket, 螺栓可达性, bolt access, 拧紧, tightening, 焊缝尺寸, weld size, 角焊缝, fillet weld, 最小焊缝, minimum weld, 最大焊缝, maximum weld, 积水, water, 排气孔, vent hole, 排水孔, drain hole, 热镀锌, galvanising, 空心型材, hollow section, 问题, problems
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft 会查找四类任何强度校核都无法发现的问题，并将其列入{{ui:问题}}面板。这些是需要查看的警告和注释，而非错误：模型仍会生成。

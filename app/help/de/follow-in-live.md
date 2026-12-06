@@ -2,7 +2,7 @@
 title: Einer Person in einer Live-Sitzung folgen
 summary: Den Zeiger und den Namen jeder Person im Modell sehen, der Ansicht einer Person folgen oder alle bitten, Ihrer Ansicht zu folgen.
 keywords: Live, folgen, Personen, Cursor, Zeiger, Namen, Host, alle um Folgen bitten, Unterricht, präsentieren
-from: 3801231d
+from: b54c13bf
 ---
 
 In einer Live-TeamWork-Sitzung zeichnet DetailCraft den Zeiger jeder Person mit ihrem Namen und ihrer Farbe in das Modell und setzt einen Rahmen um das, was sie gewählt hat. Die Personenliste lässt Sie einer dieser Personen folgen.

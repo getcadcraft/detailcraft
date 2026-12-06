@@ -2,7 +2,7 @@
 title: Gérvágású csatlakozások
 summary: Két, szögben találkozó I-szelvényű tag összekötése: mindkét vég a szöget felező síkban van vágva, véglemezekkel, csavarokkal és merevítőkkel, ha kéri.
 keywords: gérvágás, gérvágású csatlakozás, könyök, könyökerősítés, portálkeret, gerinc, sarok, szögvágás, ferdevágás, véglemez, csavarozott véglemez, merevítő, csatlakoztatás
-from: cd8380d4
+from: 16f8e166
 ---
 
 A gérvágás két I-szelvényű tagot köt össze, amelyek végei szögben találkoznak, például egy portálkeret könyökénél, egy gerincnél, vagy két, alaprajzban sarkot alkotó gerendánál. A DetailCraft mindkét végét a két tag közötti szöget felező síkban vágja, így a két vágási felület illeszkedik. Ha kéri, minden vágott végre véglemezt tesz, a két lemezt összecsavarozza, és mindkét tagba gerincmerevítő-párt helyez.

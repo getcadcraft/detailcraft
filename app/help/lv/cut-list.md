@@ -2,7 +2,7 @@
 title: Griezumu saraksts
 summary: Sakārtojiet sijas, kolonnas, diagonāles un kāpņu sānsijas krājuma garumos, ņemot vērā zāģēšanas platumu, un redziet, cik stieņus vajag nopirkt un cik ir atlikums.
 keywords: griezumu saraksts, sakārtošana, krājuma garums, stienis, zāģēšanas platums, zāģis, atlikums, atgriezums, atkritumi, apvienošana, iegāde, vairāki
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Cilne {{ui:Griezumu saraksts}} zem skata aprēķina, kā modeļa lineārās detaļas griezt no krājuma stieņiem: cik stieņu katra garuma vajag nopirkt katram profilam un materiālam, kas ietilpst katrā stienī, un atlikumu.

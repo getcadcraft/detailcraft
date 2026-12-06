@@ -2,7 +2,7 @@
 title: Tedarikçi stoğu ve teslim süreleri
 summary: Kesim listenizin satın aldığı stok çubuklarını bir tedarikçinin stok listesiyle karşılaştırın; yeterli mi ve bekleme süresi ne kadar?
 keywords: tedarikçi, stok, teslim süresi, çelik depo, fabrika, bulunabilirlik, bekleme, çubuklar, satın alma, besleme
-from: 1373f5a3
+from: 2f82c045
 ---
 
 {{ui:Besleme}} sekmesi, {{ui:Kesim listesi}} içinde satın alınan her kesiti bir tedarikçinin stok listesinde arar. Dosya modelde kalır; hiçbir yere gönderilmez.

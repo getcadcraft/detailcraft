@@ -142,7 +142,7 @@ export function detailTools(app) {
     {
       name: 'clash_check', group: 'read', title: 'Check clashes',
       description: 'The clash check: steel parts and footings that reach into each other by more than the tolerance (mm), leaving out what a connection means to meet. Optionally only some phases.',
-      inputSchema: obj({ tolerance: { description: 'Overlap smaller than this (millimetres) is not a clash.', type: 'number', minimum: 0, maximum: 50 }, phases: { description: 'Only check parts of these phase numbers.', type: 'array', items: { type: 'integer', minimum: 1 }, maxItems: 999 } }),
+      inputSchema: obj({ tolerance: { description: 'Overlap smaller than this (millimeters) is not a clash.', type: 'number', minimum: 0, maximum: 50 }, phases: { description: 'Only check parts of these phase numbers.', type: 'array', items: { type: 'integer', minimum: 1 }, maxItems: 999 } }),
       run: (a) => {
         const r = clashCheck(M().state, app.built(), { tol: a.tolerance ?? 1, phases: a.phases ? new Set(a.phases) : null });
         const mk = app.marks();
@@ -182,23 +182,23 @@ export function detailTools(app) {
     },
     {
       name: 'retaining_wall_check', group: 'read', title: 'Check a retaining wall',
-      description: 'Overturning, sliding and base pressure of a cantilever retaining wall on level backfill with Rankine active pressure, per metre of wall. Passive pressure in front is left out. Returns the factors of safety and the base pressure; the soil values are yours.',
-      inputSchema: obj({ H: { description: 'Retained height of soil above the base, millimetres.', type: 'number', minimum: 500, maximum: 20000 }, baseThickness: { description: 'Base slab thickness, millimetres.', type: 'number', minimum: 150, maximum: 3000 }, stem: { description: 'Stem thickness, millimetres.', type: 'number', minimum: 150, maximum: 3000 }, toe: { description: 'Toe length in front of the stem, millimetres.', type: 'number', minimum: 0, maximum: 10000 }, heel: { description: 'Heel length behind the stem, millimetres.', type: 'number', minimum: 0, maximum: 20000 },
-        gamma: { description: 'Soil unit weight, kN per cubic metre.', type: 'number', minimum: 5, maximum: 30 }, phi: { description: 'Soil friction angle, degrees.', type: 'number', minimum: 0, maximum: 50 }, surcharge: { description: 'Surcharge on the backfill, kPa.', type: 'number', minimum: 0, maximum: 500 }, qa: { description: 'Allowable bearing pressure, kPa (0 = not entered).', type: 'number', minimum: 0, maximum: 100000 }, mu: { description: 'Base friction coefficient (0 = not entered).', type: 'number', minimum: 0, maximum: 2 } }, ['H', 'baseThickness', 'stem', 'toe', 'heel']),
+      description: 'Overturning, sliding and base pressure of a cantilever retaining wall on level backfill with Rankine active pressure, per meter of wall. Passive pressure in front is left out. Returns the factors of safety and the base pressure; the soil values are yours.',
+      inputSchema: obj({ H: { description: 'Retained height of soil above the base, millimeters.', type: 'number', minimum: 500, maximum: 20000 }, baseThickness: { description: 'Base slab thickness, millimetres.', type: 'number', minimum: 150, maximum: 3000 }, stem: { description: 'Stem thickness, millimetres.', type: 'number', minimum: 150, maximum: 3000 }, toe: { description: 'Toe length in front of the stem, millimetres.', type: 'number', minimum: 0, maximum: 10000 }, heel: { description: 'Heel length behind the stem, millimeters.', type: 'number', minimum: 0, maximum: 20000 },
+        gamma: { description: 'Soil unit weight, kN per cubic meter.', type: 'number', minimum: 5, maximum: 30 }, phi: { description: 'Soil friction angle, degrees.', type: 'number', minimum: 0, maximum: 50 }, surcharge: { description: 'Surcharge on the backfill, kPa.', type: 'number', minimum: 0, maximum: 500 }, qa: { description: 'Allowable bearing pressure, kPa (0 = not entered).', type: 'number', minimum: 0, maximum: 100000 }, mu: { description: 'Base friction coefficient (0 = not entered).', type: 'number', minimum: 0, maximum: 2 } }, ['H', 'baseThickness', 'stem', 'toe', 'heel']),
       run: (a) => { const w = retainingWall({ H: a.H, hb: a.baseThickness, t: a.stem, toe: a.toe, heel: a.heel }, { gamma: a.gamma, phi: a.phi, surcharge: a.surcharge, qa: a.qa, mu: a.mu }); return { Ka: Math.round(w.Ka * 1e4) / 1e4, PaKNperM: Math.round(w.Pa * 100) / 100, weightKNperM: Math.round(w.W * 100) / 100, eccentricityM: Math.round(w.e * 1000) / 1000, baseQmaxKPa: w.field.ok ? Math.round(w.field.qmax * 10) / 10 : null, checks: w.checks }; },
     },
     {
       name: 'framing_panels', group: 'read', untrusted: true, title: 'List framing panels',
-      description: 'The timber and light-gauge steel framing panels in the model (Framing tab): each panel\'s spec, its piece count and its cut list by mark (size, length in millimetres, count), and the issues that stop it being framed. Returns none until panels are added with framing_panel_add.',
+      description: 'The timber and light-gauge steel framing panels in the model (Framing tab): each panel\'s spec, its piece count and its cut list by mark (size, length in millimeters, count), and the issues that stop it being framed. Returns none until panels are added with framing_panel_add.',
       run: () => ({ panels: (M().state.framing?.panels || []).map((p) => { const pn = panelOf(p); return { id: p.id, name: p.name, kind: p.kind, material: p.material, spec: p, summary: pn.summary, cutList: framingCutList(pn).map((r) => ({ mark: r.mark, piece: r.kind, size: r.size, lengthMm: r.length, count: r.count })), issues: pn.issues.map((i) => i.code) }; }) }),
     },
     {
       name: 'framing_panel_add', group: 'edit', title: 'Add a framing panel',
-      description: 'Adds a wall, floor or roof framing panel in timber or light-gauge steel (millimetres) with the Framing tab\'s defaults for what you leave out. Walls take openings (x from the left, width, rough-opening top and bottom measured from the subfloor). Returns the panel as kept, its piece count and any issue. The sizes are yours: nothing here checks them against a code.',
+      description: 'Adds a wall, floor or roof framing panel in timber or light-gauge steel (millimeters) with the Framing tab\'s defaults for what you leave out. Walls take openings (x from the left, width, rough-opening top and bottom measured from the subfloor). Returns the panel as kept, its piece count and any issue. The sizes are yours: nothing here checks them against a code.',
       inputSchema: obj({ kind: { description: 'wall, floor or roof.', type: 'string', enum: ['wall', 'floor', 'roof'] }, name: { description: 'A name for the panel.', type: 'string', maxLength: 60 }, material: { description: 'timber or lgs (light-gauge steel).', type: 'string', enum: ['timber', 'lgs'] }, size: { description: 'Member size such as 2x4 or C92-1.2.', type: 'string', maxLength: 20 },
         length: { description: 'Wall or roof length in millimetres.', type: 'number', minimum: 300, maximum: 30000 }, height: { description: 'Wall height in millimetres.', type: 'number', minimum: 600, maximum: 8000 }, width: { description: 'Floor width in millimetres.', type: 'number', minimum: 300, maximum: 30000 }, span: { description: 'Floor span in millimetres.', type: 'number', minimum: 600, maximum: 12000 },
         run: { description: 'Roof run (half the span) in millimetres.', type: 'number', minimum: 600, maximum: 12000 }, rise: { description: 'Roof rise in millimetres.', type: 'number', minimum: 100, maximum: 12000 }, spacing: { description: 'Stud, joist or rafter spacing in millimetres.', type: 'number', minimum: 200, maximum: 1200 },
-        openings: { description: 'Wall openings.', type: 'array', maxItems: 40, items: obj({ x: { description: 'Left edge from the wall\'s left end, millimetres.', type: 'number', minimum: 0, maximum: 30000 }, width: { description: 'Opening width in millimetres.', type: 'number', minimum: 200, maximum: 10000 }, height: { description: 'Rough-opening top from the subfloor, millimetres.', type: 'number', minimum: 200, maximum: 6000 }, sill: { description: 'Rough-opening bottom from the subfloor, millimetres (0 for a door).', type: 'number', minimum: 0, maximum: 6000 } }, ['x', 'width', 'height']) } }, ['kind']),
+        openings: { description: 'Wall openings.', type: 'array', maxItems: 40, items: obj({ x: { description: 'Left edge from the wall\'s left end, millimeters.', type: 'number', minimum: 0, maximum: 30000 }, width: { description: 'Opening width in millimetres.', type: 'number', minimum: 200, maximum: 10000 }, height: { description: 'Rough-opening top from the subfloor, millimeters.', type: 'number', minimum: 200, maximum: 6000 }, sill: { description: 'Rough-opening bottom from the subfloor, millimeters (0 for a door).', type: 'number', minimum: 0, maximum: 6000 } }, ['x', 'width', 'height']) } }, ['kind']),
       preview: (a) => { const spec = cleanPanelSpec({ ...a, id: 'preview' }); const pn = panelOf(spec); return { wouldAdd: spec, summary: pn.summary, issues: pn.issues.map((i) => i.code) }; },
       run: (a) => {
         const spec = cleanPanelSpec({ ...a, id: 'p' + ((M().state.framing?.panels.length || 0) + 1) + a.kind[0] });
@@ -210,14 +210,14 @@ export function detailTools(app) {
     {
       name: 'constructability_check', group: 'read', title: 'Check constructability',
       description: 'The constructability rules of the Problems panel: bolts a socket wrench cannot reach, bolts too close for the socket, fillet welds outside the AISC 360-16 size limits, all-round fillet welds a torch cannot reach, and hollow sections that collect water or need a vent. Returns each problem with the connection or member it is about. The socket size is a typical impact socket and can be changed.',
-      inputSchema: obj({ socketLength: { description: 'Room a socket and wrench need along the bolt, millimetres (default 60).', type: 'number', minimum: 10, maximum: 500 }, socketWall: { description: 'Socket wall around the nut\'s corners, millimetres (default 4).', type: 'number', minimum: 0, maximum: 20 },
+      inputSchema: obj({ socketLength: { description: 'Room a socket and wrench need along the bolt, millimeters (default 60).', type: 'number', minimum: 10, maximum: 500 }, socketWall: { description: 'Socket wall around the nut\'s corners, millimeters (default 4).', type: 'number', minimum: 0, maximum: 20 },
         rules: { description: 'Only these rules: access, bolts, weld, weldaccess, water.', type: 'array', maxItems: 5, items: { description: 'A rule name.', type: 'string', enum: ['access', 'bolts', 'weld', 'weldaccess', 'water'] } },
-        torchRadius: { description: 'Radius of the welding torch\'s nozzle path for the weld access rule, millimetres (default 10).', type: 'number', minimum: 2, maximum: 50 }, torchReach: { description: 'How far past the nozzle\'s start the path runs, millimetres (default 30).', type: 'number', minimum: 2, maximum: 200 } }),
+        torchRadius: { description: 'Radius of the welding torch\'s nozzle path for the weld access rule, millimeters (default 10).', type: 'number', minimum: 2, maximum: 50 }, torchReach: { description: 'How far past the nozzle\'s start the path runs, millimeters (default 30).', type: 'number', minimum: 2, maximum: 200 } }),
       run: (a) => ({ problems: constructability(M().state, app.built(), a).slice(0, LIMIT).map((p) => ({ code: p.code, severity: p.severity, about: p.about, ...p.msg.vars })) }),
     },
     {
       name: 'frame_break', group: 'read', title: 'What breaks first',
-      description: 'Finds what gives way first in the analysed frame: the strength combination that governs, the weakest member, how far the loads can grow before the first member reaches its limit, and the weakest end plate or shear tab where its bolts\' shear strength is known (AISC 360-16 J3.6). Needs a design code and strength combinations in the Analysis tab; runs the analysis if needed. Findings come worst first. Changes nothing.',
+      description: 'Finds what gives way first in the analyzed frame: the strength combination that governs, the weakest member, how far the loads can grow before the first member reaches its limit, and the weakest end plate or shear tab where its bolts\' shear strength is known (AISC 360-16 J3.6). Needs a design code and strength combinations in the Analysis tab; runs the analysis if needed. Findings come worst first. Changes nothing.',
       inputSchema: obj({}),
       run: async () => {
         const an = app.analysis ? app.analysis() : null;
@@ -262,7 +262,7 @@ export function detailTools(app) {
     },
     {
       name: 'connection_add', group: 'edit', rollbackPreview: true, title: 'Add connections',
-      description: 'Connect where the given members meet, as the Connect buttons do: endplate or sheartab (at every free end of the beams that meets a column), baseplate (under each column), splice (where the pieces meet another of their profile end to end), gusset (at every brace end on a column or beam), mitre (where two of the I-shaped members meet end to end at an angle). Default parameters; one undo step. Returns the new connection ids and any problems they report.',
+      description: 'Connect where the given members meet, as the Connect buttons do: endplate or sheartab (at every free end of the beams that meets a column), baseplate (under each column), splice (where the pieces meet another of their profile end to end), gusset (at every brace end on a column or beam), miter (where two of the I-shaped members meet end to end at an angle). Default parameters; one undo step. Returns the new connection ids and any problems they report.',
       inputSchema: obj({ type: { description: 'endplate, sheartab, baseplate, splice, gusset or mitre.', type: 'string', enum: ['endplate', 'sheartab', 'baseplate', 'splice', 'gusset', 'mitre'] }, members: { description: 'Member ids (or marks) to connect where they meet.', type: 'array', items: { type: 'string', maxLength: 255 }, minItems: 1, maxItems: 1000 } }, ['type', 'members']),
       run: (a) => {
         const s = M().state;
@@ -297,10 +297,10 @@ export function detailTools(app) {
     },
     {
       name: 'erection_crane_set', group: 'edit', title: 'Set a crane and its chart',
-      description: 'Adds a crane, or changes the one with the same id: where it stands (millimetres), its highest hook and its load chart as rows of radius (metres) and capacity (kg). Returns the crane as kept. Use erection_describe afterwards to see every lift against the chart.',
+      description: 'Adds a crane, or changes the one with the same id: where it stands (millimeters), its highest hook and its load chart as rows of radius (meters) and capacity (kg). Returns the crane as kept. Use erection_describe afterwards to see every lift against the chart.',
       inputSchema: obj({ id: { description: 'The crane\'s id, such as c1; a new id adds a crane.', type: 'string', minLength: 1, maxLength: 40 }, name: { description: 'A name for the crane.', type: 'string', maxLength: 80 }, x: { description: 'Slew centre X in millimetres.', type: 'number', minimum: -1e7, maximum: 1e7 }, y: { description: 'Slew centre Y in millimetres.', type: 'number', minimum: -1e7, maximum: 1e7 },
-        hookHeight: { description: 'The highest the hook goes, millimetres (0 = no limit).', type: 'number', minimum: 0, maximum: 500000 },
-        chart: { description: 'The load chart: capacity in kg that holds out to each radius in metres.', type: 'array', minItems: 1, maxItems: 200, items: obj({ radius: { description: 'Radius in metres.', type: 'number', minimum: 0.1, maximum: 500 }, kg: { description: 'Capacity in kilograms at that radius.', type: 'number', minimum: 0, maximum: 5000000 } }, ['radius', 'kg']) } }, ['id', 'chart']),
+        hookHeight: { description: 'The highest the hook goes, millimeters (0 = no limit).', type: 'number', minimum: 0, maximum: 500000 },
+        chart: { description: 'The load chart: capacity in kg that holds out to each radius in meters.', type: 'array', minItems: 1, maxItems: 200, items: obj({ radius: { description: 'Radius in metres.', type: 'number', minimum: 0.1, maximum: 500 }, kg: { description: 'Capacity in kilograms at that radius.', type: 'number', minimum: 0, maximum: 5000000 } }, ['radius', 'kg']) } }, ['id', 'chart']),
       preview: (a) => ({ wouldSet: cleanCrane({ id: a.id, name: a.name, at: [a.x ?? 0, a.y ?? 0], hookHeight: a.hookHeight, chart: a.chart }) }),
       run: (a) => {
         let kept = null;
@@ -321,7 +321,7 @@ export function detailTools(app) {
       inputSchema: obj({ moment: { description: 'Ids of beams whose ends are moment connections (end plates).', type: 'array', items: { type: 'string', maxLength: 40 }, maxItems: 500 },
         uniformKNm: { description: 'A uniform load on every beam in kilonewtons per metre: end shear = w times length over two.', type: 'number', minimum: 0, maximum: 100000 },
         reactionKN: { description: 'One end shear for every beam in kilonewtons.', type: 'number', minimum: 0, maximum: 1000000 },
-        grade: { description: 'Bolt grade.', type: 'string', enum: ['A325', 'A490'] }, mitres: { description: 'true also adds mitres where members meet end to end at an angle (default false).', type: 'boolean' } }),
+        grade: { description: 'Bolt grade.', type: 'string', enum: ['A325', 'A490'] }, mitres: { description: 'true also adds miters where members meet end to end at an angle (default false).', type: 'boolean' } }),
       preview: (a) => { const p = autopilotPropose(M().state, a); return { wouldAdd: p.counts, left: p.left.map((l) => ({ about: l.about[0].id, reason: l.code })) }; },
       run: (a) => {
         const p = autopilotPropose(M().state, a);
@@ -332,7 +332,7 @@ export function detailTools(app) {
     },
     {
       name: 'undo', group: 'edit', title: 'Undo',
-      description: 'Undo the assistant\'s last steps (labelled "Assistant: …"); steps the person made are only undone with any: true.',
+      description: 'Undo the assistant\'s last steps (labeled "Assistant: …"); steps the person made are only undone with any: true.',
       inputSchema: obj({ steps: { description: 'How many steps to undo (default 1).', type: 'integer', minimum: 1, maximum: 50 }, any: { description: 'true also undoes steps the person made, not only the assistant\'s (default false).', type: 'boolean' } }),
       preview: (a) => ({ wouldUndo: peekUndo(M().undoStack, a.steps || 1, a.any) }),
       run: (a) => {
@@ -348,8 +348,21 @@ export function detailTools(app) {
     },
     {
       name: 'model_save', group: 'save', title: 'Save the model',
-      description: 'DetailCraft\'s own Save: the model as .detailcraft (desktop: in place; browser: downloaded).',
-      run: async () => { await app.save(); return { saved: M().state.name, unsaved: M().dirty }; },
+      description: 'DetailCraft\'s own Save: the model as .detailcraft (desktop: in place; browser: downloaded). With a path (Studio) it is Save as: written there, and later saves go there too. In Studio a model with no file yet needs a path.',
+      inputSchema: obj({ path: { type: 'string', minLength: 1, maxLength: 4096, description: 'Studio: a .detailcraft file inside the folders the person allowed (Settings › Assistants › Folders).' }, overwrite: { description: 'true replaces an existing file at the path (default false: an existing file is never overwritten).', type: 'boolean', default: false } }),
+      run: async (a) => {
+        const F = getHost({ app: 'detailcraft' }).control.files;
+        if (a.path) {
+          if (!F.available) throw new Error('File paths work only in CadCraft Studio (the desktop app).');
+          if (!/\.detailcraft$/i.test(a.path)) throw new ToolError('invalid_argument', 'A DetailCraft model is a .detailcraft file.', { next: ['Give a path ending in .detailcraft.'] });
+          const r = await F.into(a.path, () => app.save(), { overwrite: a.overwrite });
+          if (!r.written.length) throw new ToolError('failed', r.errors[0] || 'Nothing was written to ' + a.path + '.', { next: ['If the file exists, call model_save again with overwrite true.', 'Check the path is inside the allowed folders.'] });
+          return { saved: true, path: r.written[0], unsaved: M().dirty };
+        }
+        if (F.available && app.hasFile && !app.hasFile()) throw new ToolError('invalid_argument', 'The model has no file yet, so there is nowhere to save it.', { next: ['Call model_save with a path ending in .detailcraft inside the allowed folders.'] });
+        if ((await app.save()) === false) throw new ToolError('failed', 'The model was not saved.', { next: ['Call model_save with a path.'] });
+        return { saved: M().state.name, unsaved: M().dirty };
+      },
     },
     {
       name: 'model_export', group: 'export', title: 'Export',
@@ -375,7 +388,7 @@ export function detailTools(app) {
     // Edits the Details panel and the Place commands already make, through the Model's own methods (the model checks the input).
     {
       name: 'connection_get', group: 'read', untrusted: true, title: 'Read a connection',
-      description: 'One connection by id: its type, the members it joins and every parameter (millimetres, grades) as the Details panel shows them. Use these parameter names with connection_set.',
+      description: 'One connection by id: its type, the members it joins and every parameter (millimeters, grades) as the Details panel shows them. Use these parameter names with connection_set.',
       inputSchema: obj({ id: { description: 'Connection id (j…).', type: 'string', maxLength: 80 } }, ['id']),
       run: (a) => {
         const c = M().state.connections.find((x) => x.id === a.id);
@@ -385,7 +398,7 @@ export function detailTools(app) {
     },
     {
       name: 'connection_set', group: 'edit', rollbackPreview: true, title: 'Change connection parameters',
-      description: 'Changes parameters of one or more connections, as the Details panel does. params uses the names from connection_get; for a baseplate: tp, length (along the column depth), width, rodD, hole, grade, sx (rod spacing along the depth), sy (across), projection, embed, weld, plateGrade, grout, stiffeners (0, 2 or 4), stiffT, stiffH, lugD, lugT, lugW, washers (0/1), washerSize, washerT. Numbers are millimetres (0 to 10000). Names the connection does not have are reported and ignored. One undo step.',
+      description: 'Changes parameters of one or more connections, as the Details panel does. params uses the names from connection_get; for a baseplate: tp, length (along the column depth), width, rodD, hole, grade, sx (rod spacing along the depth), sy (across), projection, embed, weld, plateGrade, grout, stiffeners (0, 2 or 4), stiffT, stiffH, lugD, lugT, lugW, washers (0/1), washerSize, washerT. Numbers are millimeters (0 to 10000). Names the connection does not have are reported and ignored. One undo step.',
       inputSchema: obj({
         ids: { description: 'Connection ids.', type: 'array', items: { type: 'string', maxLength: 80 }, minItems: 1, maxItems: 500 },
         params: { description: 'Parameter names and their new values.', type: 'object' },
@@ -394,7 +407,7 @@ export function detailTools(app) {
         const s = M().state;
         const bad = a.ids.filter((id) => !s.connections.some((c) => c.id === id));
         if (bad.length) throw new Error('Unknown connections: ' + bad.slice(0, 10).join(', ') + '.');
-        const ignored = [...new Set(a.ids.flatMap((id) => Object.keys(a.params).filter((k) => !(k in s.connections.find((c) => c.id === id).params))))];
+        const ignored = [...new Set(a.ids.flatMap((id) => Object.keys(a.params).filter((k) => !Object.hasOwn(s.connections.find((c) => c.id === id).params, k))))];
         step('change ' + a.ids.length + ' connection' + (a.ids.length > 1 ? 's' : ''), (tx) => { for (const id of a.ids) tx.updateConnection(id, a.params); });
         const st = M().state;
         const probs = app.built().problems.filter((p) => a.ids.includes(p.ref)).map((p) => ({ connection: p.ref, text: p.text, hard: !!p.hard }));

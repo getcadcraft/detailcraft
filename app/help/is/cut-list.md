@@ -2,7 +2,7 @@
 title: Skurðarlisti
 summary: Raðaðu bitum, súlum, skástífum og stigabitum í lagerlengdir með sagarrauf, og sjáðu hversu margar stangir á að kaupa og úrganginn.
 keywords: skurðarlisti, röðun, lagerlengd, stöng, sagarrauf, sög, afgangur, afskurður, úrgangur, sameining, innkaup, margar
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Flipinn {{ui:Skurðarlisti}}, undir sýninni, reiknar út hvernig best er að skera línulega hluta líkansins úr lagerstöngum: hversu margar stangir af hverri lengd á að kaupa fyrir hvern prófíl og efni, hvað fer á hverja stöng, og úrganginn.

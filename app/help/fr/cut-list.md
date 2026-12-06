@@ -2,7 +2,7 @@
 title: Liste de débit
 summary: Caler les poutres, poteaux, contreventements et limons dans les longueurs commerciales, en tenant compte du trait de scie, et voir combien de barres acheter et les chutes.
 keywords: liste de débit, calepinage, longueur commerciale, barre, trait de scie, scie, chute, retour, rebut, regroupement, achat, multiple
-from: 81d06ce5
+from: 985ed36c
 ---
 
 L'onglet {{ui:Liste de débit}}, sous la vue, calcule comment débiter les pièces linéaires du modèle dans des barres commerciales : combien de barres de chaque longueur acheter pour chaque profilé et matériau, ce qui va sur chaque barre, et les chutes.

@@ -2,7 +2,7 @@
 title: Lista e prerjeve
 summary: Vendos trarët, kolonat, diagonalet dhe shtyllat e shkallëve në gjatësi stoku me gjerësinë e prerjes së sharrës, dhe shiko sa shirita të blesh dhe mbetjet.
 keywords: lista e prerjeve, vendosje, gjatësi stoku, shirit, prerje sharre, gjerësia e prerjes, mbetje, skarto, kombinim, blerje, shumëfish
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Skeda {{ui:Listë prerjesh}}, nën pamjen, llogarit se si të priten elementët linearë të modelit nga shirita të stokut: sa shirita të çdo gjatësie të blesh për çdo profil dhe material, çfarë shkon në çdo shirit, dhe mbetjet.

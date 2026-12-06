@@ -168,6 +168,17 @@ body.app-shell .sp-tab { bottom: 15rem; }
 /* ---- Dialogs ---- */
 .dc-dialog { width: min(60rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; color: var(--ink); background: var(--sheet-2); border: var(--pen-2) solid var(--ink); border-radius: var(--radius); }
 .dc-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* Compact type in every dialog, the shell Settings size (owner 2026-12-03, after CivilCraft FX.806): labels, fields and buttons
+   took the page's base size (up to 125% on wide screens). Touch screens keep finger-sized buttons. */
+.dc-dialog { font-size: .8125rem; line-height: 1.4; }
+.dc-dialog :is(label, input, select, textarea) { font-size: .8125rem; }
+@media (pointer: fine) { .dc-dialog .btn-sm-cc { min-height: 2rem; padding: .3rem .75rem; font-size: .8125rem; } }
+/* One close button size in every dialog's title bar (owner 2026-12-03: "not consistent ... the same universal size"):
+   a 1.5rem square with a .8125rem x (owner: "large and ugly", made smaller), wherever the app drew it; finger-sized on touch screens. */
+.dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; padding: 0; margin: 0 -.25rem 0 auto; font-size: .8125rem; line-height: 1; color: var(--ink); background: transparent; border: var(--pen-1) solid transparent; border-radius: var(--radius); cursor: pointer; }
+.dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child):hover { border-color: var(--line); background: var(--sheet); }
+.dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) > .bi { font-size: .8125rem; line-height: 1; }
+@media (pointer: coarse) { .dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { width: 2.25rem; height: 2.25rem; min-width: 2.25rem; min-height: 2.25rem; } }
 .dc-dlg { display: flex; flex-direction: column; max-height: calc(100vh - 2.5rem); }
 .dc-dlg-head, .dc-dlg-foot { display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem; }
 .dc-dlg-head { justify-content: space-between; border-bottom: var(--pen-1) solid var(--line); }
@@ -330,3 +341,16 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .vp3-label { position: absolute; z-index: 4; pointer-events: none; font-size: .78rem; line-height: 1; padding: .2rem .4rem; background: color-mix(in srgb, var(--sheet) 80%, transparent); color: var(--ink-2, #34404e); border-radius: 2px; }
 .vp3-label.is-active { color: var(--action, #1e48c8); font-weight: 600; }
 .vp3-four { background: var(--line, #8a949e); }
+/* 0.13 FX.745: the Plant steel window (plant-ui.js) */
+.dc-plant { width: min(72rem, calc(100vw - 2rem)); }
+.dc-plant-body { padding: .75rem 1rem; overflow: auto; max-height: calc(100vh - 9rem); }
+.dc-plant-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 52rem) { .dc-plant-cols { grid-template-columns: minmax(0, 1fr); } }
+.dc-plant-fig { margin: 0; }
+.dc-plant-svg { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--sheet); border: var(--pen-1) solid var(--line); border-radius: var(--radius); }
+.dc-plant-svg line { stroke: var(--ink); stroke-linecap: round; }
+.dc-plant-svg .dc-plant-column { stroke: var(--layer-blue); }
+.dc-plant-svg .dc-plant-brace { stroke: var(--layer-ochre); }
+.dc-plant-svg .dc-plant-hr { stroke: var(--layer-green); }
+.dc-plant-svg .dc-plant-ld { stroke: var(--layer-red); }
+.dc-plant-svg .dc-plant-plate { stroke: var(--ink-2); }

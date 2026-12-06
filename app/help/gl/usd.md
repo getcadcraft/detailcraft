@@ -2,7 +2,7 @@
 title: Exportar o modelo de aceiro como USD
 summary: Escriba cada peza e conxunto como USD para programas de render, montaxe de escenas e outro software 3D, con marcas, perfís e pesos.
 keywords: usd, usda, usdc, usdz, openusd, exportar, aceiro, conxunto, marcas, perfís, render
-from: c3f67931
+from: b276806d
 ---
 
 1. Escolla {{ui:USD}} no grupo {{ui:Saída}}.

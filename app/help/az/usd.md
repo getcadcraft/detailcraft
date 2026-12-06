@@ -2,7 +2,7 @@
 title: Polad modelini USD kimi ixrac edin
 summary: Hər hissəni və yığımı render proqramları, səhnə yığımı və digər 3D proqramlar üçün USD kimi yazın, işarələr, profillər və çəkilərlə birlikdə.
 keywords: usd, usda, usdc, usdz, openusd, ixrac, polad, yığım, işarələr, profillər, render
-from: c3f67931
+from: b276806d
 ---
 
 1. {{ui:Çıxış}} qrupunda {{ui:USD}} seçin.

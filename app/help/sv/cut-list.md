@@ -2,7 +2,7 @@
 title: Kapplista
 summary: Nästla balkar, pelare, stag och trappvangor i lagerlängder med sågspår, och se hur många stänger som ska köpas och hur mycket spill det blir.
 keywords: kapplista, nesting, lagerlängd, stång, sågspår, såg, restbit, spill, kombinering, inköp, flera
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Fliken {{ui:Kapplista}}, under vyn, räknar ut hur modellens linjära delar ska kapas från lagerstänger: hur många stänger av varje längd som ska köpas för varje profil och material, vad som ska ligga på varje stång, och spillet.

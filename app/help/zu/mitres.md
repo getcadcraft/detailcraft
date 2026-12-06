@@ -2,7 +2,7 @@
 title: Izixhumanisi ze-mitre
 summary: Xhumanisa izingxenye ezimbili ze-I ezihlangana nge-engeli: zombili iziphetho zisikwa endizeni ehlukanisa i-engeli ngesigamu, ngamapuleti okuphela, amabhawodi namaseyili uma uyafuna.
 keywords: mitre, miter, ixhumanisi le-mitre, ideli, haunch, uhlaka lwesango, umgogodla, ikhona, ukusika i-engeli, ukusika okuvundlile, ipuleti lokuphela, ipuleti lokuphela elibotshwe, iseyili, xhuma
-from: cd8380d4
+from: 16f8e166
 ---
 
 I-mitre ixhumanisa izingxenye ezimbili ze-I ezihlangana ngengalo, njengedeli lohlaka lwesango, umgogodla, noma amabhimu amabili aguqula ikhona ku-plan. I-DetailCraft isika womabili amakhanda endizeni ehlukanisa i-engeli phakathi kwawo, ukuze izinkundla ezisikiwe zifane. Uma ufuna, yengeza ipuleti lokuphela kuleso siphetho ngasinye esisikiwe, ibotshe amapuleti ndawonye, futhi ubeke ipheya yamaseyili ewebhu kuleli lungu ngalinye.

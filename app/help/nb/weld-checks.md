@@ -2,7 +2,7 @@
 title: Kontroller sveisene der stavene møtes
 summary: Etter dimensjoneringskontrollen, test kjeve- og stumpsveisene rundt hver stav der den møter en annen stav eller en understøtning, mot AISC 360-16 kapittel J eller EN 1993-1-8, og se hvilken sveisegruppe som er mest brukt og under hvilken kombinasjon. Et hjelpemiddel inntil en ingeniør har gjennomgått det.
 keywords: sveis, sveiser, sveisekontroll, kjeveveis, stumpsveis, fullgjennomsveiset, AISC 360, EN 1993-1-8, sveisegruppe, utnyttelse, utilisation, utilization, kapasitet, knutepunkt, forbindelse, konstruksjon, ingeniør
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blokken {{ui:Sveisekontroller}} i {{ui:Analyse}}-fanen, under {{ui:Dimensjoneringskontroller}}, tar kreftene fra den sist løste rammen og lastkombinasjonene du laget, og tester sveisen rundt hver stav i hvert knutepunkt: der en stav møter en annen stav, eller står på en understøtning.

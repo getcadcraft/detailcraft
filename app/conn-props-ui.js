@@ -5,7 +5,8 @@
  * accessors for the variables start() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
 import { t as tr, has as hasKey } from './i18n.js';
-import { isBeamEnd, PARAM_LABELS, PARAM_CHOICES, PARAM_HELP, dg1Row, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
+import { jointBlock } from './joint-check-ui.js';   // 0.13 FX.745: the EN 1993-1-8 check of this connection
+import { isBeamEnd, CHECK_KEYS, EN_EXTRA, PARAM_LABELS, PARAM_CHOICES, PARAM_HELP, dg1Row, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
 import { el, fillDl } from './ui-util.js';
 import { shopRefusal } from './shop.js';
 import { nodeName } from './model.js';
@@ -26,7 +27,8 @@ export function mountConnProps(ctx) {
     for (const [k, v] of joined) dl.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
     out.push(dl);
     const p = el('div', { className: 'dc-props dc-block' }, el('p', { className: 'dc-sub' }, tr('app.conn.params')));
-    for (const [k, v] of Object.entries(c.params)) {
+    for (const [k, v] of Object.entries({ ...EN_EXTRA[c.type], ...c.params })) {
+      if (CHECK_KEYS.has(k)) continue;   // the typed forces of the EN check live in the check block below
       const set = (val) => edit(tr('app.undo.change', { what: (PARAM_LABELS[k] || k).toLowerCase() }), (tx) => tx.updateConnection(c.id, { [k]: val }));
       const choices = PARAM_CHOICES[k];
       const input = choices ? selectIn(choices.map((n) => [String(n), tr('app.conn.choice.' + k.toLowerCase() + '.' + n)]), String(v), (val) => set(Number(val)))
@@ -52,6 +54,7 @@ export function mountConnProps(ctx) {
     for (const [k, v] of rows) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
     if (rows.length) out.push(info);
     out.push(el('p', { className: 'dc-note' }, tr('app.conn.note')));
+    if (['sheartab', 'endplate', 'baseplate', 'gusset', 'splice', 'mitre'].includes(c.type)) out.push(jointBlock({ ST, edit, field, numIn, selectIn }, c));
     const probs = ST.built.problems.filter((x) => x.ref === c.id);
     if (probs.length) out.push(el('ul', { className: 'dc-msgs' }, ...probs.map((x) => el('li', { className: x.hard ? 'is-hard' : '' }, x.text))));
     const n = c.type === 'mitre' ? similarMitres(ST.model.state, c).length : c.type === 'gusset' ? similarBraceEnds(ST.model.state, c).length : c.type === 'splice' ? similarSplices(ST.model.state, c).length : isBeamEnd(c) ? similarJoints(ST.model.state, c).length : similarColumns(ST.model.state, c).length;

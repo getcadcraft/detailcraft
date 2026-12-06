@@ -2,7 +2,7 @@
 title: Çerçeveyi analiz etme
 summary: Tanımladığınız yük durumları ve birleşimler altında, çizildiği gibi kiriş, kolon ve çaprazların kuvvetleri, mesnet tepkileri ve sehimleri. Bir analiz yardımcısıdır, tasarım kontrolü değildir; tasarım kontrolleri ayrı bir adımdır.
 keywords: analiz, yapısal analiz, çerçeve analizi, rijitlik yöntemi, yükler, yük durumu, birleşim, ölü yük, hareketli yük, öz ağırlık, mesnet tepkileri, eğilme momenti, kesme kuvveti, eksenel kuvvet, sehim, sehimli biçim, mesnetler, mafsallı, ankastre, serbest bırakma, rapor, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Alttaki {{ui:Analysis}} sekmesi, verdiğiniz yükler için modeldeki her kiriş, kolon ve çaprazdaki kuvvetleri, kolon tabanlarındaki tepkileri ve elemanların ne kadar eğildiğini bulur.

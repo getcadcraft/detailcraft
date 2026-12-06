@@ -2,7 +2,7 @@
 title: Ikut seseorang dalam sesi Live
 summary: Lihat penunjuk dan nama setiap orang dalam model, ikut paparan seseorang, atau minta semua orang mengikut paparan anda.
 keywords: live, ikut, orang, kursor, penunjuk, nama, hos, minta semua orang mengikut saya, bilik darjah, bentang
-from: 3801231d
+from: b54c13bf
 ---
 
 Dalam sesi Live TeamWork, DetailCraft melukis penunjuk setiap orang dalam model dengan nama dan warnanya, dan meletakkan kotak di sekeliling apa yang mereka pilih. Senarai orang membolehkan anda mengikut salah seorang daripada mereka.

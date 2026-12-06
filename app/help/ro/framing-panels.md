@@ -2,7 +2,7 @@
 title: Panouri de structură din lemn și din oțel ușor
 summary: Panouri de pereți, planșee și acoperiș din lemn sau oțel ușor, cu fiecare piesă, o listă de tăiere, un desen de execuție și stocul de cumpărat.
 keywords: structură, lemn, cherestea, lemn de construcție, oțel ușor, profil format la rece, montant, grindă de planșeu, căprior, grindă de peste gol, montant de gol, montant de sprijin, montant scurt, listă de tăiere, desen de execuție, panou
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Fila {{ui:Structură}} structurează panourile descrise și oferă ce cer o echipă de montaj și un depozit de cherestea. Panourile sunt salvate în fișierul modelului.

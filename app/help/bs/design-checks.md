@@ -2,7 +2,7 @@
 title: Provjeri čelične elemente prema projektnom normativu
 summary: Napravi kombinacije opterećenja prema ASCE 7 ili EN 1990, provjeri svaki čelični I-profil prema AISC 360 ili EN 1993-1-1 i vidi koliki dio nosivosti svaki element koristi. Pomoćno sredstvo dok ga ne pregleda inženjer.
 keywords: projekt, provjera projekta, projektovanje čelika, iskorištenost, iskorištenje, nosivost, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, kombinacije opterećenja, LRFD, Nacionalni aneks, izvijanje, bočno-torziono izvijanje, smicanje, savijanje, interakcija, konstrukcija, studenti, inženjer
-from: 15685c4e
+from: d8a90e40
 ---
 
 Nakon što pokrenete analizu, blok {{ui:Provjere projekta}} na kartici {{ui:Analiza}} pretvara njene sile u ocjenu za svaki čelični element: koliki dio njegove nosivosti koristi najnepovoljnija kombinacija.

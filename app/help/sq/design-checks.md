@@ -2,7 +2,7 @@
 title: Kontrollo elementët e çelikut sipas një kodi projektimi
 summary: Bëj kombinimet e ngarkesave sipas ASCE 7 ose EN 1990, kontrollo çdo profil I çeliku sipas AISC 360 ose EN 1993-1-1 dhe shiko sa nga kapaciteti i tij përdor çdo element. Një ndihmës derisa një inxhinier ta shqyrtojë.
 keywords: projektim, kontroll projektimi, projektim çeliku, shfrytëzim, kapacitet, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurokod, kombinime ngarkesash, LRFD, Shtojca Kombëtare, humbje stabiliteti, humbje stabiliteti anësore-torsionale, prerje, përkulje, ndërveprim, strukturor, studentë, inxhinier
-from: 15685c4e
+from: d8a90e40
 ---
 
 Pasi ekzekutoni analizën, blloku {{ui:Kontrollet e projektimit}} në skedën {{ui:Analiza}} i kthen forcat e tij në një vendim për çdo element çeliku: sa nga kapaciteti i tij përdor kombinimi më i rëndë.

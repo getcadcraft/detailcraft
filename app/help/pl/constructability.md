@@ -2,7 +2,7 @@
 title: Sprawdzenia wykonalności
 summary: Problemy wykrywane gołym okiem przez detalistę, na przykład śruba, do której klucz nie dosięgnie, śruby zbyt blisko dla nasadki, spoiny pachwinowe poza limitami rozmiaru, spoiny, do których nie dosięgnie palnik, oraz rury zatrzymujące wodę.
 keywords: wykonalność, klucz, nasadka, dostęp do śrub, dokręcanie, rozmiar spoiny, spoina pachwinowa, minimalna spoina, maksymalna spoina, woda, otwór wentylacyjny, otwór odpływowy, cynkowanie, profil zamknięty, problemy
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft szuka czterech rodzajów kłopotów, których żadne sprawdzenie wytrzymałości nie znajdzie, i wypisuje je w panelu {{ui:Problemy}}. To ostrzeżenia i uwagi do obejrzenia, a nie błędy: model nadal się buduje.

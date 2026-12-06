@@ -2,7 +2,7 @@
 title: Verificar elementos de betão e criar cargas sísmicas
 summary: Defina as armaduras de vigas e pilares de betão, verifique-os segundo o ACI 318-19, crie forças laterais equivalentes segundo o ASCE 7-22 em pisos rígidos e veja o deslocamento entre pisos. Um apoio para um engenheiro verificar.
 keywords: betão, betão armado, ACI 318, ACI 318-19, armadura, viga, pilar, esforço transverso, cintas, sísmico, sismo, força lateral equivalente, ELF, ASCE 7-22, deslocamento entre pisos, pisos, diafragma rígido, peso do piso, utilização, estrutural, engenheiro
-from: 94d3001d
+from: 255e774d
 ---
 
 Os blocos {{ui:Elementos de betão}} e {{ui:Ações sísmicas}} no separador {{ui:Análise}} verificam vigas e pilares de betão armado, e criam as forças horizontais de um sismo nos pisos de um pórtico. Ambos seguem a execução do separador {{ui:Análise}} e são guardados com o modelo.

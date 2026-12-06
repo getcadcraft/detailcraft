@@ -2,7 +2,7 @@
 title: Kontrola betónových prvkov a seizmické zaťaženia
 summary: Nastavte výstuž betónových trámov a stĺpov, skontrolujte ich podľa ACI 318-19, vytvorte ekvivalentné bočné sily podľa ASCE 7-22 na tuhých podlažiach a pozrite posun podlaží. Pomôcka pre inžiniera na kontrolu.
 keywords: betón, železobetón, ACI 318, ACI 318-19, výstuž, trám, stĺp, šmyk, strmene, seizmika, zemetrasenie, ekvivalentná bočná sila, ELF, ASCE 7-22, posun, posun podlažia, podlahy, tuhá membrána, hmotnosť podlažia, využitie, konštrukcia, inžinier
-from: 94d3001d
+from: 255e774d
 ---
 
 Bloky {{ui:Betónové prvky}} a {{ui:Seizmické zaťaženia}} na karte {{ui:Analýza}} kontrolujú železobetónové trámy a stĺpy a vytvárajú bočné sily zemetrasenia na podlažiach rámu. Obe sa riadia behom karty {{ui:Analýza}} a ukladajú sa spolu s modelom.

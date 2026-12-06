@@ -2,7 +2,7 @@
 title: Seznam krojenja
 summary: Razporedite nosilce, stebre, diagonale in stopniščne nosilce v zalogne dolžine s širino reza ter preberite, koliko palic kupiti in koliko je odpadka.
 keywords: seznam krojenja, razporejanje, zalogna dolžina, palica, širina reza, žaga, odrezek, odpadek, združevanje, nakup, več
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Zavihek {{ui:Seznam krojenja}} pod pogledom izračuna, kako rezati linearne dele modela iz zalogovnih palic: koliko palic vsake dolžine kupiti za vsak profil in material, kaj gre na vsako palico in koliko odpadka nastane.

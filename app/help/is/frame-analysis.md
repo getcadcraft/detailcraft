@@ -2,7 +2,7 @@
 title: Greinið rammann
 summary: Kraftar, viðbrögð og beygjur bita, súlna og spelkna eins og þær eru teiknaðar, undir álagstilvikum og samsetningum sem þú setur. Hjálpartæki við greiningu, ekki kóðaathugun; hönnunarathuganir eru sérstakt skref.
 keywords: greining, burðargreining, greining ramma, stífnisaðferð, álag, álagstilvik, samsetning, eigin þyngd, sjálfsþyngd, viðbrögð, beygjumoment, skurðkraftur, ásálag, durður, beygð lögun, stuðningar, lamaður, fastur, losun, skýrsla, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Flipinn {{ui:Greining}} neðst finnur kraftana í hverjum bita, súlu og spelku líkansins, viðbrögð við súlufætur og hversu mikið stangirnar beygjast, fyrir álögin sem þú gefur.

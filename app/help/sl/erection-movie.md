@@ -2,7 +2,7 @@
 title: Tloris montaže in film
 summary: Vnesite žerjav in njegov diagram nosilnosti, preverite vsak dvig glede na diagram v vrstnem redu faz ter shranite film montaže, ki se predvaja brez povezave na vsakem telefonu.
 keywords: montaža, žerjav, dvig, diagram nosilnosti, polmer, nosilnost, vezanje, zaporedje, film, animacija, telefon, brez povezave, načrt dvigovanja
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Zavihek {{ui:Montaža}} pretvori model v nalog za montažo in preveri vsak dvig glede na žerjav, ki ga opišete. Načrtuje iz številk, ki jih vnesete. Ni načrt dvigovanja: to naredita vezalec in upravljalec žerjava.

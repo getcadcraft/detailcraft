@@ -2,7 +2,7 @@
 title: Útfæra styrkingu í steyptum bitum, súlum, plötum og veggjum
 summary: Bættu steyptum bitum, súlum, plötum og veggjum við eftir ás, gefðu þeim stangir, bindingar og stigbyglur, athugaðu skaranir og festingu samkvæmt ACI 318-19 eða EN 1992-1-1, og gerðu verkstæðisteikningar og beygjulista.
 keywords: steypustyrking, steypustyrktarstál, bitar, súlur, plötur, veggir, stigbyglur, bindingar, skaranir, skörun, festing, þróunarlengd, ld, ldh, lbd, steypuþekja, bil, jaðarstengur, göt, lagnet, merkingar stanga, beygjulisti, verkstæðisteikning, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-innflutningur
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Flipinn {{ui:Steypa}} undir myndinni sýnir stangir í steyptum bitum, súlum, plötum og veggjum í smáatriðum. Þú gefur stærðirnar og stangirnar; DetailCraft staðsetur hverja stöng, númerar hana, athugar skaranir, festingu, þekju og bil gegn greininni sem þau koma úr, og teiknar hana.

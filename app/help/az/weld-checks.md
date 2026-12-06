@@ -2,7 +2,7 @@
 title: Elementlərin birləşdiyi yerdə qaynaqları yoxlayın
 summary: Layihə yoxlamasından sonra hər elementin başqa element və ya dayaqla birləşdiyi yerdə bütün ətrafdakı künc və ucluq qaynaqlarını AISC 360-16 Fəsil J və ya EN 1993-1-8 üzrə yoxlayın və hansı qaynaq qrupunun ən çox istifadə olunduğunu və hansı birləşmədə olduğunu görün. Mühəndis yoxlayana qədər köməkçi vasitə.
 keywords: qaynaq, qaynaqlar, qaynaq yoxlaması, künc qaynağı, ucluq qaynağı, tam nüfuzlu, AISC 360, EN 1993-1-8, qaynaq qrupu, istifadə dərəcəsi, tutum, birləşmə, qovşaq, konstruksiya, mühəndis
-from: e8eebbe6
+from: ac05a949
 ---
 
 {{ui:Analysis}} sekmesində, {{ui:Design checks}} altında olan {{ui:Weld checks}} bloku son həll olunmuş çərçivənin qüvvələrini və yaratdığınız möhkəmlik birləşmələrini götürür və hər qovşaqda — elementin başqa elementlə birləşdiyi və ya dayağa oturduğu yerdə — elementin ətrafındakı qaynağı yoxlayır.

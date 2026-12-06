@@ -2,7 +2,7 @@
 title: Analysér rammen
 summary: Kræfter, reaktioner og nedbøjninger i bjælker, søjler og afstivninger som tegnet, under lasttilfælde og kombinationer, du angiver. Et analysehjælpemiddel, ikke en normkontrol; dimensioneringskontrollerne er et særskilt trin.
 keywords: analyse, konstruktionsanalyse, rammeanalyse, stivhedsmetode, laster, lasttilfælde, kombination, egenlast, nyttelast, egenvægt, reaktioner, bøjningsmoment, forskydning, normalkraft, nedbøjning, deformeret form, understøtninger, ledforbundet, indspændt, frigørelse, rapport, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Fanen {{ui:Analyse}} nederst finder kræfterne i hver bjælke, søjle og afstivning i modellen, reaktionerne ved søjlefødderne og hvor meget elementerne bøjer, for de laster, du giver den.

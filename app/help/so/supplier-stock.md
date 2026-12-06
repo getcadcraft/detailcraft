@@ -2,7 +2,7 @@
 title: Bakhaarka bixiyaha iyo waqtiga sugitaanka
 summary: Hubi bakhaarrada birta ee liiska goynta ku iibsado marka loo eego liiska bakhaarka bixiyaha: ma ku filan yihiin, oo sugitaanku immisa uu qaadanayaa?
 keywords: bixiye, bakhaar, waqtiga sugitaanka, bakhaarka birta, warshad, la heli karo, dib u dalbasho, bakhaarro, iibsasho, bixin
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Tab-ka {{ui:Supply}} wuxuu eegaa qayb kasta oo {{ui:Cut list}} iibsanayso liiska bakhaarka bixiyaha. Faylku wuxuu ku sii jiraa moodeelka; waxba looma diro meel kale.

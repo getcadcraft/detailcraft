@@ -2,7 +2,7 @@
 title: Stok pemasok dan waktu tunggu
 summary: Periksa batang stok yang dibeli daftar potong Anda terhadap daftar stok pemasok: apakah cukup, dan berapa lama waktu tunggunya?
 keywords: pemasok, stok, waktu tunggu, gudang baja, pabrik baja, ketersediaan, pesanan tertunda, batang, pengadaan, pasokan
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Tab {{ui:Pasokan}} mencari setiap profil yang dibeli {{ui:Daftar potong}} dalam daftar stok pemasok. File tetap berada di model; tidak ada yang dikirim ke mana pun.

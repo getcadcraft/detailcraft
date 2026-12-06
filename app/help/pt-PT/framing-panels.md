@@ -2,7 +2,7 @@
 title: Painéis de estrutura em madeira e aço leve
 summary: Enquadrar painéis de paredes, pisos e coberturas em madeira ou em aço leve, com todas as peças, uma lista de cortes, um desenho de fabrico e o material a comprar.
 keywords: estrutura, estrutura leve, madeira, madeira serrada, aço leve, enformado a frio, montante, vigota, varedo, padieira, montante principal, montante secundário, montante curto, lista de cortes, desenho de fabrico, painel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 O separador {{ui:Estrutura leve}} enquadra os painéis que descreve e dá aquilo que uma equipa de montagem e um armazém de madeiras pedem. Os painéis ficam guardados no ficheiro do modelo.

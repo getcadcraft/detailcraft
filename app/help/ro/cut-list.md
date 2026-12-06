@@ -2,7 +2,7 @@
 title: Listă de debitare
 summary: Dispuneți grinzile, stâlpii, contravântuirile și limoanele scărilor în lungimi de bară standard, cu lățimea tăieturii fierăstrăului, și aflați câte bare trebuie cumpărate și cât deșeu rezultă.
 keywords: listă de debitare, dispunere, nesting, lungime standard, bară, tăietură, fierăstrău, capăt rămas, deșeu, rest, combinare, achiziție, mai multe
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Fila {{ui:Listă de debitare}}, sub vizualizare, calculează cum se taie barele liniare ale modelului din bare standard: câte bare de fiecare lungime trebuie cumpărate pentru fiecare profil și material, ce intră pe fiecare bară și cât deșeu rezultă.

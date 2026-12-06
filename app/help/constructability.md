@@ -3,7 +3,7 @@ title: Constructability checks
 summary: Problems for the things a detailer catches by eye: a bolt a wrench cannot reach, bolts too close for the socket, fillet welds outside their size limits, welds a torch cannot reach, and tubes that hold water.
 section: reference
 order: 30
-keywords: constructability, wrench, socket, bolt access, tightening, weld size, fillet weld, minimum weld, maximum weld, water, vent hole, drain hole, galvanising, hollow section, problems
+keywords: constructability, wrench, socket, bolt access, tightening, weld size, fillet weld, minimum weld, maximum weld, water, vent hole, drain hole, galvanising, hollow section, problems, galvanizing
 ---
 
 DetailCraft looks for four kinds of trouble that no strength check finds, and lists them in the {{ui:Problems}} panel. They are warnings and notes to look at, not errors: the model still builds.
@@ -16,7 +16,7 @@ The socket is a typical impact socket. A spanner needs less room and a bigger to
 
 ## Bolts too close for the socket
 
-A socket over one bolt must not touch the head of the next. The bolts of a connection that are nearer than the socket's width plus the neighbour's head are listed with the spacing found and the spacing needed.
+A socket over one bolt must not touch the head of the next. The bolts of a connection that are nearer than the socket's width plus the neighbor's head are listed with the spacing found and the spacing needed.
 
 ## Fillet weld sizes
 
@@ -27,8 +27,8 @@ The thickness used is the thinnest part named by the weld, so an 8 mm weld all r
 ## Water and vents
 
 - An **open upper end** of a hollow section that stands upright or slopes by more than 10° lets rain in.
-- A hollow section **closed at both ends** needs a vent and a drain hole; hot-dip galvanising and the pressure of heated air both ask for one.
+- A hollow section **closed at both ends** needs a vent and a drain hole; hot-dip galvanizing and the pressure of heated air both ask for one.
 
 ## Can the welder reach it
 
-A fillet weld is made with the torch half way between the two faces it joins. For each all-round fillet weld (an end plate, a base plate, a mitre plate) the check takes the member's section outline at the plate and, every 20 mm, runs a torch path out at 45° from where its nozzle (10 mm radius to start) first clears both faces, for another 30 mm. If the path meets the beam's own flange or another part, that share of the weld is listed with the part and the distance. These numbers are typical, not a standard's: ask your fabricator for the process and nozzle. Welds along two edges (a shear tab) are not located and are not checked.
+A fillet weld is made with the torch half way between the two faces it joins. For each all-round fillet weld (an end plate, a base plate, a miter plate) the check takes the member's section outline at the plate and, every 20 mm, runs a torch path out at 45° from where its nozzle (10 mm radius to start) first clears both faces, for another 30 mm. If the path meets the beam's own flange or another part, that share of the weld is listed with the part and the distance. These numbers are typical, not a standard's: ask your fabricator for the process and nozzle. Welds along two edges (a shear tab) are not located and are not checked.

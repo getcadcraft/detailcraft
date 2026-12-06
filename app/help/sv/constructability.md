@@ -2,7 +2,7 @@
 title: Konstruktionskontroller
 summary: Problem för sådant en detaljkonstruktör upptäcker med blicken: en bult som en nyckel inte når, bultar för tätt för hylsan, filsvetsar utanför deras storleksgränser, svetsar som en brännare inte når, och rör som håller vatten.
 keywords: konstruktionskontroll, nyckel, hylsa, bultåtkomst, åtdragning, svetsstorlek, filsvets, minsta svets, största svets, vatten, ventilationshål, dräneringshål, varmgalvanisering, ihålig profil, problem
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft letar efter fyra slags problem som ingen hållfasthetskontroll hittar, och listar dem i panelen {{ui:Problem}}. De är varningar och noteringar att titta på, inte fel: modellen byggs ändå.

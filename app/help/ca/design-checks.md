@@ -2,7 +2,7 @@
 title: Comprova les barres d'acer segons un codi de disseny
 summary: Fes les combinacions de càrregues segons ASCE 7 o EN 1990, comprova cada perfil en I d'acer segons AISC 360 o EN 1993-1-1, i veu quanta capacitat utilitza cada barra. Una ajuda fins que un enginyer l'hagi revisat.
 keywords: disseny, comprovació de disseny, disseny d'acer, utilització, aprofitament, capacitat, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocodi, combinacions de càrregues, LRFD, Annex Nacional, vinclament, vinclament lateral-torsional, tallant, flexió, interacció, estructural, estudiants, enginyer
-from: 15685c4e
+from: d8a90e40
 ---
 
 Després d'executar l'anàlisi, el bloc {{ui:Comprovacions de disseny}} de la pestanya {{ui:Anàlisi}} converteix els seus esforços en un veredicte per a cada barra d'acer: quanta capacitat utilitza la combinació més desfavorable.

@@ -2,7 +2,7 @@
 title: Kagua vipengele vya chuma kwa kanuni ya muundo
 summary: Tengeneza michanganyiko ya mizigo kutoka ASCE 7 au EN 1990, kagua kila I-shape ya chuma dhidi ya AISC 360 au EN 1993-1-1, na uone ni kiasi gani cha uwezo wake kila kipengele kinatumia. Ni msaada hadi mhandisi aikague.
 keywords: muundo, ukaguzi wa muundo, muundo wa chuma, matumizi, utumiaji, uwezo, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, michanganyiko ya mizigo, LRFD, Kiambatisho cha Kitaifa, kujikunja, kujikunja kwa kando, kukata, kupinda, mwingiliano, muundo, wanafunzi, mhandisi
-from: 15685c4e
+from: d8a90e40
 ---
 
 Baada ya kuendesha uchanganuzi, kizuizi cha {{ui:Design checks}} katika kichupo cha {{ui:Analysis}} kinageuza nguvu zake kuwa hukumu kwa kila kipengele cha chuma: ni kiasi gani cha uwezo wake mchanganyiko mbaya zaidi unatumia.

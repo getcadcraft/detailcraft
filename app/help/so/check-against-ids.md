@@ -2,7 +2,7 @@
 title: Hubi wax-soo-saarka IFC marka loo eego IDS-ka macmiilka
 summary: Soo rar faylka .ids ee la siiyay oo arag qayb kasta oo la soo saaray oo aan u oggolaan shuruudda ku jirta Dhibaatooyinka, ka hor intaadan u dirin IFC.
 keywords: ids, information delivery specification, buildingsmart, shuruudo, gaarsiin, hubin, xaqiijin, qa, soo saarista ifc, sifo, agab, soo iibsi
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Waxa aad samayn doontaa

@@ -2,7 +2,7 @@
 title: Kagua uchomeleaji mahali vipengele vinapokutana
 summary: Baada ya ukaguzi wa muundo, jaribu uchomeleaji wa kona na wa tundu kamili kuzunguka kila kipengele mahali kinapokutana na kipengele kingine au msaada, dhidi ya AISC 360-16 Sura J au EN 1993-1-8, na uone kikundi cha uchomeleaji kinachotumika zaidi na chini ya mchanganyiko upi. Ni msaada hadi mhandisi aikague.
 keywords: weld, uchomeleaji, ukaguzi wa weld, weld ya kona, weld ya tundu kamili, AISC 360, EN 1993-1-8, kikundi cha weld, matumizi, utumiaji, uwezo, kiungo, muunganiko, muundo, mhandisi
-from: e8eebbe6
+from: ac05a949
 ---
 
 Kizuizi cha {{ui:Weld checks}} katika kichupo cha {{ui:Analysis}}, chini ya {{ui:Design checks}}, huchukua nguvu za fremu iliyotatuliwa mwisho na michanganyiko ya nguvu uliyotengeneza, na kujaribu uchomeleaji kuzunguka kila kipengele kwenye kila kiungo: mahali kipengele kinapokutana na kipengele kingine, au kinaposimama juu ya msaada.

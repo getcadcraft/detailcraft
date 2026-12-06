@@ -2,7 +2,7 @@
 title: Kosi spojevi
 summary: Spojite dva I-profila koji se sastaju pod uglom: oba kraja su zasječena na ravni koja polovi ugao, uz krajnje limove, vijke i ukrućenja ako ih želite.
 keywords: kosi spoj, gerung, miter, koljeno, pojačanje, portalni okvir, sljeme, ugao, rez pod uglom, koso sječenje, krajnji lim, vijčani krajnji lim, ukrućenje, povezivanje
-from: cd8380d4
+from: 16f8e166
 ---
 
 Kosi spoj spaja dva I-profila čiji se krajevi sastaju pod uglom, kao koljeno portalnog okvira, sljeme ili dvije grede koje skreću u uglu u tlocrtu. DetailCraft reže oba kraja na ravni koja polovi ugao između njih, pa se dvije rezne površine poklapaju. Ako želite, dodaje krajnji lim na svaki rezni kraj, spaja dva lima vijcima i stavlja par rebara u svaki element.

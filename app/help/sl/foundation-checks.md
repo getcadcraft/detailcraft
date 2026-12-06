@@ -2,7 +2,7 @@
 title: Preverjanje temeljev
 summary: Preverite temeljne stope, združene temeljne stope in plošče na tleh, ki jih opišete, posedek, prožno ploščo na vzmeteh, skupine pilotov in oporne stene. Pomoč inženirju pri pregledu.
 keywords: temelj, temeljna stopa, združena temeljna stopa, plošča, posedek, modul podlage, vzmeti, robni steber, vogalni steber, nosilnost, zdrsavanje, prevrnitev, predrtje, strig v eni smeri, upogib, sidranje, najmanjša armatura, skupina pilotov, oporni zid, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

@@ -2,7 +2,7 @@
 title: Pelan pendirian dan filem
 summary: Masukkan kren dan carta bebannya, lihat setiap angkatan disemak terhadap carta mengikut susunan fasa, dan simpan filem pendirian yang boleh dimainkan luar talian pada mana-mana telefon.
 keywords: pendirian, kren, angkat, carta beban, jejari, kapasiti, rigging, urutan, filem, animasi, telefon, luar talian, pelan angkat
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Tab {{ui:Erection}} menukar model kepada perintah pendirian dan menyemak setiap angkatan terhadap kren yang anda terangkan. Ia merancang daripada nombor yang anda taip. Ia bukan pelan angkat: rigger dan operator kren yang membuatnya.

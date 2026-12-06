@@ -2,7 +2,7 @@
 title: Mối ghép vát
 summary: Nối hai thanh tiết diện chữ I gặp nhau theo một góc: cả hai đầu được cắt trên mặt phẳng chia đôi góc, với bản đầu, bulông và sườn tăng cứng nếu bạn muốn.
 keywords: mối ghép vát, mitre, mối ghép vát, nút góc, vai, khung cổng, nóc mái, góc, cắt góc, cắt xiên, bản đầu, bản đầu có bulông, sườn tăng cứng, liên kết
-from: cd8380d4
+from: 16f8e166
 ---
 
 Mối ghép vát nối hai thanh chữ I có các đầu gặp nhau theo một góc, như nút góc của khung cổng, nóc mái, hoặc hai dầm rẽ góc trên mặt bằng. DetailCraft cắt cả hai đầu trên mặt phẳng chia đôi góc giữa chúng, nên hai mặt cắt khớp nhau. Nếu muốn, nó thêm một bản đầu vào mỗi đầu cắt, bắt hai bản với nhau bằng bulông, và đặt một cặp sườn bụng vào mỗi thanh.

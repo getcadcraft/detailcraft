@@ -2,7 +2,7 @@
 title: I-check ang mga steel member ayon sa design code
 summary: Gumawa ng load combination mula sa ASCE 7 o EN 1990, i-check ang bawat steel I-shape ayon sa AISC 360 o EN 1993-1-1, at tingnan kung gaano karami ng kapasidad nito ang ginagamit ng bawat member. Isang tulong lamang hanggang may makapag-review na engineer.
 keywords: design, design check, steel design, paggamit, utilization, kapasidad, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, load combination, LRFD, National Annex, buckling, lateral-torsional buckling, shear, bending, interaction, structural, estudyante, engineer
-from: 15685c4e
+from: d8a90e40
 ---
 
 Pagkatapos mong patakbuhin ang analysis, ang {{ui:Design checks}} block sa {{ui:Analysis}} tab ay ginagawang hatol ang mga puwersa para sa bawat steel member: kung gaano karami ng kapasidad nito ang ginagamit ng pinakamabigat na combination.

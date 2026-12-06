@@ -2,7 +2,7 @@
 title: Kontrola ocelových prvků podle návrhové normy
 summary: Vytvořte kombinace zatížení podle ASCE 7 nebo EN 1990, zkontrolujte každý ocelový I-profil podle AISC 360 nebo EN 1993-1-1 a zjistěte, jakou část únosnosti každý prvek využívá. Pomůcka, dokud prvky nezkontroluje inženýr.
 keywords: návrh, kontrola návrhu, navrhování oceli, vyťaženost, únosnost, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurokód, kombinace zatížení, LRFD, národní příloha, vzpěr, klopení, smyk, ohyb, interakce, konstrukce, studenti, inženýr
-from: 15685c4e
+from: d8a90e40
 ---
 
 Po spuštění analýzy přemění blok {{ui:Kontroly návrhu}} na kartě {{ui:Analýza}} působící síly na výsledek pro každý ocelový prvek: jakou část jeho únosnosti využívá nejhorší kombinace.

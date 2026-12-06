@@ -2,7 +2,7 @@
 title: Kiểm tra nền móng
 summary: Kiểm tra móng, móng liên hợp và bản móng trên nền đất bạn mô tả, độ lún, bản móng mềm trên lò xo, nhóm cọc và tường chắn. Công cụ hỗ trợ kỹ sư kiểm tra.
 keywords: nền móng, móng, móng liên hợp, bản móng, độ lún, hệ số nền, lò xo, cột biên, cột góc, sức chịu tải, trượt, lật, chọc thủng, cắt một phương, uốn, neo, thép tối thiểu, nhóm cọc, tường chắn, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

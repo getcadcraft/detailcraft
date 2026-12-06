@@ -2,7 +2,7 @@
 title: Preverjanje izvoza IFC glede na IDS naročnika
 summary: Naložite datoteko .ids, ki ste jo dobili, in v Težavah poglejte vsak izvoženi del, ki ji ne ustreza, še preden pošljete IFC.
 keywords: ids, specifikacija za dostavo informacij, buildingsmart, zahteve, dostava, preverjanje, validacija, qa, izvoz ifc, lastnost, material, nabava
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Kaj boste naredili

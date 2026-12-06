@@ -2,7 +2,7 @@
 title: Geringsskarvar
 summary: Förbind två I-profiler som möts i en vinkel: båda ändar kapas i planet som halverar vinkeln, med ändplattor, bultar och avstyvningar om du vill ha dem.
 keywords: gering, geringsskarv, knut, knutbalk, portalram, nock, hörn, vinkelkapning, snedkapning, ändplatta, bultad ändplatta, avstyvning, förbind
-from: cd8380d4
+from: 16f8e166
 ---
 
 En gering förbinder två I-profiler vars ändar möts i en vinkel, till exempel knuten i en portalram, en nock eller två balkar som vänder runt ett hörn i plan. DetailCraft kapar båda ändarna i planet som halverar vinkeln mellan dem, så att de två kapytorna passar. Om du vill lägger den till en ändplatta på varje kapad ände, bultar ihop de två plattorna och lägger ett par livavstyvningar i varje del.

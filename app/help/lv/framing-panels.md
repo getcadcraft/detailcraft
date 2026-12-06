@@ -2,7 +2,7 @@
 title: Koka un plānsienu tērauda karkasa paneļi
 summary: Veidojiet sienu, grīdu un jumta paneļus no koka vai plānsienu tērauda, ar katru detaļu, griezumu sarakstu, darbnīcas rasējumu un pērkamajiem materiāliem.
 keywords: karkass, koks, kokmateriāls, plānsienu tērauds, aukstā formēšana, stenderis, grīdas sija, spāre, pārsedze, galvenais stenderis, palīgstenderis, īsais stenderis, griezumu saraksts, darbnīcas rasējums, panelis
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Cilne {{ui:Framing}} veido jūsu aprakstītos paneļus un dod to, ko prasa karkasa brigāde un kokmateriālu noliktava. Paneļi tiek saglabāti modeļa failā.

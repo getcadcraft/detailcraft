@@ -2,7 +2,7 @@
 title: Konstrueerbaarheidskontroles
 summary: Probleme vir die dinge wat 'n detailleerder met die oog vang: 'n bout wat 'n skroefsleutel nie kan bereik nie, bolte te naby vir die dop, hoeklasse buite hul groottegrense, lasse wat 'n brander nie kan bereik nie, en buise wat water hou.
 keywords: konstrueerbaarheid, skroefsleutel, dop, boutbereik, aandraai, lasgrootte, hoeklas, minimum las, maksimum las, water, ontluchtingsgat, dreineergat, galvanisering, holprofiel, probleme
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft soek na vier soorte moeilikheid wat geen sterktekontrole vind nie, en lys hulle in die {{ui:Probleme}}-paneel. Dit is waarskuwings en notas om na te kyk, nie foute nie: die model bou steeds.

@@ -2,7 +2,7 @@
 title: Plieniniai elementai tikrinami pagal projektavimo normą
 summary: Sudarykite apkrovų derinius pagal ASCE 7 arba EN 1990, tikrinkite kiekvieną plieninį dvitėjį profilį pagal AISC 360 arba EN 1993-1-1 ir matykite, kiek jo atsparumo panaudoja kiekvienas elementas. Tai pagalba, kol inžinierius neperžiūrės rezultatų.
 keywords: projektavimas, projektavimo patikrinimas, plieno projektavimas, panaudojimo koeficientas, panaudojimas, atsparumas, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurokodas, apkrovų deriniai, LRFD, Nacionalinis priedas, išsilenkimas, šoninis sukamasis išsilenkimas, šlytis, lenkimas, sąveika, konstrukcinis, studentai, inžinierius
-from: 15685c4e
+from: d8a90e40
 ---
 
 Atlikę skaičiavimą, skirtuke „{{ui:Analizė}}“ esantis blokas „{{ui:Projektavimo patikrinimai}}“ jo jėgas paverčia išvada apie kiekvieną plieninį elementą: kiek jo atsparumo panaudoja blogiausias derinys.

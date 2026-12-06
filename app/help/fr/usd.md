@@ -2,7 +2,7 @@
 title: Exporter le modèle acier en USD
 summary: Écrit chaque pièce et chaque assemblage en USD pour les logiciels de rendu, l'assemblage de scènes et les autres logiciels 3D, avec repères, profilés et poids.
 keywords: usd, usda, usdc, usdz, openusd, export, acier, assemblage, repères, profilés, rendu
-from: c3f67931
+from: b276806d
 ---
 
 1. Choisissez {{ui:USD}} dans le groupe {{ui:Sortie}}.

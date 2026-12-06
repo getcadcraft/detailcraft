@@ -2,7 +2,7 @@
 title: Skontrolujte zvary v miestach stretnutia prvkov
 summary: Po kontrole návrhu otestujte rohové a tupé zvary po obvode každého prvku v mieste, kde sa stretáva s iným prvkom alebo podperou, podľa AISC 360-16 kapitola J alebo EN 1993-1-8, a zistite, ktorá skupina zvarov je najviac využitá a pri akej kombinácii. Pomôcka, kým výsledky neskontroluje inžinier.
 keywords: zvar, zvary, kontrola zvarov, rohový zvar, tupý zvar, úplné prievarenie, AISC 360, EN 1993-1-8, skupina zvarov, využitie, využívanie, únosnosť, spoj, pripojenie, konštrukcia, inžinier
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blok {{ui:Kontroly zvarov}} na karte {{ui:Analýza}}, pod {{ui:Kontroly návrhu}}, prevezme sily z posledného vyriešeného rámu a kombinácie na únosnosť, ktoré ste vytvorili, a overí zvar po obvode každého prvku v každom uzle: kde sa prvok stretáva s iným prvkom alebo stojí na podpore.

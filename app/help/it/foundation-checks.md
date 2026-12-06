@@ -2,7 +2,7 @@
 title: Verifiche delle fondazioni
 summary: Verifica plinti, plinti combinati e platee sul terreno che descrivi, cedimento, una platea flessibile su molle, gruppi di pali e muri di sostegno. Un ausilio per l'ingegnere che controlla.
 keywords: fondazione, plinto, plinto combinato, platea, cedimento, modulo di sottofondo, molle, pilastro di bordo, pilastro d'angolo, portanza, scorrimento, ribaltamento, punzonamento, taglio a una direzione, flessione, ancoraggio, armatura minima, gruppo di pali, muro di sostegno, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

@@ -2,7 +2,7 @@
 title: Verificarea sudurilor acolo unde se întâlnesc barele
 summary: După verificarea de proiectare, testați sudurile de colț și cap la cap de-a lungul fiecărei bare acolo unde se întâlnește cu o altă bară sau cu un reazem, conform AISC 360-16 Capitolul J sau EN 1993-1-8, și vedeți ce grup de sudură este cel mai folosit și sub ce combinație. Un instrument de ajutor până când un inginer l-a verificat.
 keywords: sudură, sudури, verificare sudură, cordon de sudură, sudură cap la cap, penetrare totală, AISC 360, EN 1993-1-8, grup de sudură, utilizare, capacitate, îmbinare, conexiune, structural, inginer
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blocul {{ui:Verificări sudură}} din fila {{ui:Analiză}}, sub {{ui:Verificări de proiectare}}, preia forțele ultimului cadru rezolvat și combinațiile de rezistență pe care le-ați creat și verifică sudura de-a lungul fiecărei bare la fiecare îmbinare: unde o bară se întâlnește cu o altă bară sau stă pe un reazem.

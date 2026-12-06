@@ -2,7 +2,7 @@
 title: Verificações de construtibilidade
 summary: Problemas para aquilo que um detalhista apanha à vista: um parafuso que a chave não alcança, parafusos demasiado próximos para a chave de caixa, soldaduras de ângulo fora dos seus limites de tamanho, soldaduras que a tocha não alcança e tubos que retêm água.
 keywords: construtibilidade, chave, chave de caixa, acesso ao parafuso, aperto, tamanho da soldadura, soldadura de ângulo, soldadura mínima, soldadura máxima, água, furo de ventilação, furo de drenagem, galvanização, perfil oco, problemas
-from: 72315151
+from: 96ddff3f
 ---
 
 O DetailCraft procura quatro tipos de problemas que nenhuma verificação de resistência encontra, e lista-os no painel {{ui:Problemas}}. São avisos e notas a observar, não erros: o modelo continua a ser construído.

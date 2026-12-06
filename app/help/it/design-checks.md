@@ -2,7 +2,7 @@
 title: Verificare le aste in acciaio secondo una norma di progetto
 summary: Creare le combinazioni di carico secondo ASCE 7 o EN 1990, verificare ogni profilo a I in acciaio secondo AISC 360 o EN 1993-1-1 e vedere quanta parte della sua capacità utilizza ciascuna asta. Un ausilio finché un ingegnere non l'ha verificato.
 keywords: progetto, verifica di progetto, progetto in acciaio, utilizzo, capacità, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocodice, combinazioni di carico, LRFD, Appendice Nazionale, instabilità, instabilità flesso-torsionale, taglio, flessione, interazione, strutturale, studenti, ingegnere
-from: 15685c4e
+from: d8a90e40
 ---
 
 Dopo aver eseguito l'analisi, il blocco {{ui:Design checks}} nella scheda {{ui:Analysis}} trasforma le sue forze in un esito per ogni asta in acciaio: quanta parte della sua capacità utilizza la combinazione più gravosa.

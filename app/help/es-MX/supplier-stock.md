@@ -2,7 +2,7 @@
 title: Existencias del proveedor y tiempos de entrega
 summary: Revise las barras de inventario que compra su lista de corte contra la lista de existencias de un proveedor: ¿hay suficiente y cuánto hay que esperar?
 keywords: proveedor, existencias, tiempo de entrega, patio de acero, acería, disponibilidad, pedido pendiente, barras, compras, suministro
-from: 1373f5a3
+from: 2f82c045
 ---
 
 La pestaña {{ui:Suministro}} busca cada perfil que compra la {{ui:Lista de corte}} en la lista de existencias de un proveedor. El archivo permanece en el modelo; no se envía nada a ningún lugar.

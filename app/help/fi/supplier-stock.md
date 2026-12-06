@@ -2,7 +2,7 @@
 title: Toimittajan varasto ja toimitusajat
 summary: Tarkista sahausluettelon ostettavat tangot toimittajan varastoluetteloa vasten: onko niitä tarpeeksi ja kuinka pitkä odotusaika on?
 keywords: toimittaja, varasto, toimitusaika, terästehdas, saatavuus, takatilaus, tangot, hankinta, toimitus
-from: 1373f5a3
+from: 2f82c045
 ---
 
 {{ui:Toimitus}}-välilehti etsii jokaisen {{ui:Sahausluettelo}}-luettelon ostaman poikkileikkauksen toimittajan varastoluettelosta. Tiedosto pysyy mallissa, eikä mitään lähetetä minnekään.

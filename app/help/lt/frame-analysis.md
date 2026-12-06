@@ -2,7 +2,7 @@
 title: Rėmo analizė
 summary: Sijų, kolonų ir įstrižainių jėgos, reakcijos ir įlinkiai, kaip nubraižyta, pagal jūsų nustatytus apkrovų atvejus ir derinius. Analizės pagalba, o ne kodo tikrinimas; projektavimo tikrinimai yra atskiras žingsnis.
 keywords: analizė, konstrukcinė analizė, rėmo analizė, standumo metodas, apkrovos, apkrovos atvejis, derinys, savasis svoris, naudinga apkrova, reakcijos, lenkimo momentas, šlytis, ašinė jėga, įlinkis, deformuota forma, atramos, įsmeigtas, įtvirtintas, atlaisvinimas, ataskaita, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Apačioje esantis skirtukas {{ui:Analizė}} randa jėgas kiekvienoje modelio sijoje, kolonoje ir įstrižainėje, reakcijas kolonų pagrinduose ir tai, kiek elementai lenkiasi, pagal jūsų nurodytas apkrovas.

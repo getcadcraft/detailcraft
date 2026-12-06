@@ -2,7 +2,7 @@
 title: Kontrollet e ndërtueshmërisë
 summary: Probleme për gjërat që detajuesi i kap me sy: një bulon që çelësi nuk e arrin, bulona shumë afër për çelësin me kanaçe, saldime këndore jashtë kufijve të përmasës, saldime që pistoleta nuk i arrin, dhe tuba që mbajnë ujë.
 keywords: ndërtueshmëri, çelës, kanaçe, qasja te bulonat, shtrëngim, përmasa e saldimit, saldim këndor, saldim minimal, saldim maksimal, ujë, vrimë ventilimi, vrimë kullimi, galvanizim, profil i zbrazët, probleme
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft kërkon katër lloje probleme që asnjë kontroll forcash nuk i gjen, dhe i liston te paneli {{ui:Problemet}}. Janë paralajmërime dhe shënime për t'i parë, jo gabime: modeli ndërtohet akoma.

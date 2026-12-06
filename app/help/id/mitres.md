@@ -2,7 +2,7 @@
 title: Sambungan mitre
 summary: Gabungkan dua anggota I-profil yang bertemu pada sudut: kedua ujung dipotong pada bidang yang membagi dua sudut, dengan pelat ujung, baut, dan pengaku jika Anda menginginkannya.
 keywords: mitre, miter, sambungan mitre, siku, lutut, haunch, rangka portal, rabung, sudut, potongan sudut, potongan miring, pelat ujung, pelat ujung berbaut, pengaku, sambungkan
-from: cd8380d4
+from: 16f8e166
 ---
 
 Mitre menyambungkan dua anggota I-profil yang ujungnya bertemu pada sudut, seperti lutut rangka portal, rabung, atau dua balok yang berbelok di sudut denah. DetailCraft memotong kedua ujung pada bidang yang membagi dua sudut di antara keduanya, sehingga kedua permukaan potong sesuai. Jika Anda mau, ia menambahkan pelat ujung ke setiap ujung yang dipotong, menyambung kedua pelat dengan baut, dan memasang sepasang pengaku badan di setiap anggota.

@@ -2,7 +2,7 @@
 title: Kagua vipengele vya zege na utengeneze mizigo ya tetemeko
 summary: Weka nondo za boriti na nguzo za zege, zikague kwa ACI 318-19, tengeneza nguvu sawa za upande kwa ASCE 7-22 kwenye sakafu ngumu, na uone mteremko wa ghorofa. Msaada kwa mhandisi kukagua.
 keywords: zege, zege iliyoimarishwa, ACI 318, ACI 318-19, nondo, boriti, nguzo, shear, mafungo, tetemeko, tetemeko la ardhi, nguvu sawa ya upande, ELF, ASCE 7-22, mteremko, mteremko wa ghorofa, sakafu, diaphragm ngumu, uzito wa ghorofa, utilisation, utilization, miundo, mhandisi
-from: 94d3001d
+from: 255e774d
 ---
 
 Vizuizi vya {{ui:Vipengele vya zege}} na {{ui:Mizigo ya tetemeko}} kwenye kichupo cha {{ui:Uchanganuzi}} vinakagua boriti na nguzo za zege iliyoimarishwa, na kutengeneza nguvu za kando za tetemeko la ardhi kwenye sakafu za fremu. Zote mbili hufuata uendeshaji wa kichupo cha {{ui:Uchanganuzi}} na huhifadhiwa pamoja na modeli.

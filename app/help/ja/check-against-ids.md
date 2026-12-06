@@ -2,7 +2,7 @@
 title: IFC書き出しを発注者のIDSでチェック
 summary: 受け取った .ids ファイルを読み込み、IFC を送信する前に、基準を満たさない書き出し部材をすべて問題欄で確認します。
 keywords: IDS, 情報提供仕様, buildingSMART, 要求事項, 納品, チェック, 検証, QA, IFC書き出し, プロパティ, 材料, 調達
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## 作業内容

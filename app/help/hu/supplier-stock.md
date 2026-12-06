@@ -2,7 +2,7 @@
 title: Beszállítói készlet és szállítási idők
 summary: Ellenőrizze, hogy a vágási listában szereplő rudakból van-e elegendő a beszállító készletlistája szerint, és mennyit kell várni.
 keywords: beszállító, készlet, szállítási idő, acélraktár, hengermű, elérhetőség, visszarendelés, rudak, beszerzés, ellátás
-from: 1373f5a3
+from: 2f82c045
 ---
 
 A {{ui:Supply}} lap minden olyan szelvényt megkeres a beszállító készletlistájában, amelyet a {{ui:Cut list}} vásárol. A fájl a modellben marad; semmi sem kerül elküldésre.

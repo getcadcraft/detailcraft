@@ -2,7 +2,7 @@
 title: Plan montaže i film
 summary: Unesite dizalicu i njezin dijagram nosivosti, pogledajte svako dizanje provjereno prema dijagramu po redoslijedu faza i spremite film montaže koji se reproducira izvan mreže na bilo kojem telefonu.
 keywords: montaža, dizalica, dizanje, dijagram nosivosti, radijus, nosivost, vezanje, slijed, film, animacija, telefon, izvan mreže, plan dizanja
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Kartica {{ui:Montaža}} pretvara model u nalog za montažu i provjerava svako dizanje prema dizalici koju opišete. Planira iz brojeva koje upišete. Nije plan dizanja: to izrađuju vezač i rukovatelj dizalicom.

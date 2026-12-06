@@ -2,7 +2,7 @@
 title: Panneaux d'ossature bois et acier léger
 summary: Concevoir des panneaux de mur, de plancher et de toiture en bois ou en acier léger, avec chaque pièce, une liste de débit, un plan d'atelier et les matériaux à acheter.
 keywords: ossature, bois, bois d'œuvre, acier léger, formé à froid, montant, solive, chevron, linteau, montant de rive, chandelle, montant court, liste de débit, plan d'atelier, panneau
-from: 3e38ffb9
+from: ce57c234
 ---
 
 L'onglet {{ui:Framing}} dimensionne les panneaux que vous décrivez et donne ce qu'une équipe de charpente et un négoce de bois demandent. Les panneaux sont enregistrés dans le fichier du modèle.

@@ -2,7 +2,7 @@
 title: Een persoon volgen in een Live-sessie
 summary: Zie de aanwijzer en naam van elke persoon in het model, volg iemands weergave, of vraag iedereen de uwe te volgen.
 keywords: live, volgen, personen, cursor, aanwijzer, namen, host, iedereen vragen mij te volgen, klas, presenteren
-from: 3801231d
+from: b54c13bf
 ---
 
 In een Live TeamWork-sessie tekent DetailCraft de aanwijzer van elke persoon in het model, met hun naam en kleur, en zet een kader om wat zij hebben geselecteerd. In de lijst met personen kunt u een van hen volgen.

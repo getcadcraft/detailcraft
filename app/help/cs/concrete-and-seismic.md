@@ -2,7 +2,7 @@
 title: Kontrola betonových prvků a seismická zatížení
 summary: Nastavte výztuž betonových nosníků a sloupů, zkontrolujte je podle ACI 318-19, vytvořte ekvivalentní vodorovné síly podle ASCE 7-22 na tuhých podlažích a sledujte mezipodlažní posun. Pomůcka pro kontrolu inženýrem.
 keywords: beton, železobeton, ACI 318, ACI 318-19, výztuž, nosník, sloup, smyk, třmínky, seismika, zemětřesení, ekvivalentní vodorovná síla, ELF, ASCE 7-22, posun, mezipodlažní posun, podlaží, tuhá deska, hmotnost podlaží, vytížení, využití, konstrukční, inženýr
-from: 94d3001d
+from: 255e774d
 ---
 
 Bloky {{ui:Concrete members}} a {{ui:Seismic loads}} na kartě {{ui:Analysis}} kontrolují železobetonové nosníky a sloupy a vytvářejí vodorovné síly zemětřesení na podlažích rámu. Oba navazují na běh karty {{ui:Analysis}} a ukládají se spolu s modelem.

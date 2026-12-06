@@ -2,7 +2,7 @@
 title: Suriin ang IFC export laban sa IDS ng kliyente
 summary: I-load ang .ids file na ibinigay sa iyo at tingnan sa Mga problema ang bawat na-export na piyesang hindi tumutugon dito, bago mo ipadala ang IFC.
 keywords: ids, information delivery specification, buildingsmart, mga kinakailangan, delivery, check, validation, qa, ifc export, property, material, procurement
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Ang gagawin mo

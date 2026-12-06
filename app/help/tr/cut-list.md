@@ -2,7 +2,7 @@
 title: Kesim listesi
 summary: Kirişleri, kolonları, çaprazları ve merdiven kirişlerini testere payıyla stok uzunluklarına yerleştirin; kaç çubuk satın alınacağını ve fireyi görün.
 keywords: kesim listesi, yerleştirme, stok uzunluğu, çubuk, testere payı, testere, artık, parça artığı, fire, birleştirme, satın alma, çoklu
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Görünümün altındaki {{ui:Kesim listesi}} sekmesi, modelin doğrusal parçalarının stok çubuklardan nasıl kesileceğini hesaplar: her profil ve malzeme için her uzunluktan kaç çubuk satın alınacağını, her çubuğa neyin gideceğini ve fireyi.

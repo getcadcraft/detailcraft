@@ -2,7 +2,7 @@
 title: Vie teräsmalli USD-muodossa
 summary: Kirjoita jokainen osa ja kokoonpano USD-muodossa renderöintiohjelmille, kohtausten kokoamiseen ja muille 3D-ohjelmille, merkintöineen, profiileineen ja painoineen.
 keywords: usd, usda, usdc, usdz, openusd, vienti, teräs, kokoonpano, merkinnät, profiilit, renderöinti
-from: c3f67931
+from: b276806d
 ---
 
 1. Valitse {{ui:USD}} ryhmästä {{ui:Tuloste}}.

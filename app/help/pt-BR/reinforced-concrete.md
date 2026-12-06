@@ -2,7 +2,7 @@
 title: Detalhar vigas, pilares, lajes e paredes de concreto armado
 summary: Adicione vigas, pilares, lajes e paredes de concreto por linha de grade, defina as barras, estribos e amarrações, verifique transpasses e ancoragem pela ACI 318-19 ou EN 1992-1-1, e gere desenhos de fabricação e tabelas de dobramento.
 keywords: concreto armado, armadura, viga, pilar, laje, parede, estribos, amarrações, ganchos, transpasses, emenda por transpasse, ancoragem, comprimento de ancoragem, ld, ldh, lbd, cobrimento, espaçamento, barras de reforço, vãos, malhas, posições das barras, tabela de dobramento, bbs, desenho de fabricação, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, importação IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 A guia {{ui:Concreto}} abaixo da vista detalha as barras de vigas, pilares, lajes e paredes de concreto. Você informa as bitolas e as barras; o DetailCraft posiciona cada barra, numera, verifica os transpasses, a ancoragem, o cobrimento e o espaçamento contra a cláusula de onde vêm, e desenha tudo.

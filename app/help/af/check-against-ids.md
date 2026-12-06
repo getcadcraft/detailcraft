@@ -2,7 +2,7 @@
 title: Kontroleer die IFC-uitvoer teen 'n kliënt se IDS
 summary: Laai die .ids-lêer wat jy gekry het en sien onder Probleme elke uitgevoerde onderdeel wat daaraan nie voldoen nie, voordat jy die IFC stuur.
 keywords: ids, inligtingsleweringspesifikasie, buildingsmart, vereistes, aflewering, kontrole, validering, qa, ifc-uitvoer, eienskap, materiaal, verkryging
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Wat jy sal doen

@@ -2,7 +2,7 @@
 title: Pokosové spoje
 summary: Spojte dva I-profily, které se stýkají pod úhlem: oba konce řezány v rovině, která půlí úhel, s koncovými plechy, šrouby a výztuhami, pokud je chcete.
 keywords: pokos, miter, pokosový spoj, koleno, náběh, portálová rámová konstrukce, hřeben, roh, šikmý řez, koncový plech, šroubovaný koncový plech, výztuha, spojit
-from: cd8380d4
+from: 16f8e166
 ---
 
 Pokos spojuje dva I-profily, jejichž konce se stýkají pod úhlem, například koleno portálové rámové konstrukce, hřeben nebo dva nosníky zatáčející roh v půdorysu. DetailCraft řeže oba konce v rovině, která půlí úhel mezi nimi, takže se obě řezné plochy shodují. Pokud chcete, přidá ke každému řezanému konci koncový plech, spojí oba plechy šrouby a do každého prvku vloží dvojici výztuh stojiny.

@@ -2,7 +2,7 @@
 title: Lista de corte
 summary: Organize as vigas, pilares, contraventamentos e longarinas de escada em comprimentos de material bruto, com a espessura do corte da serra, e veja quantas barras comprar e a perda.
 keywords: lista de corte, encaixe, comprimento de material bruto, barra, espessura do corte, serra, sobra, retalho, perda, combinação, compra, múltiplos
-from: 81d06ce5
+from: 985ed36c
 ---
 
 A guia {{ui:Lista de corte}}, sob a vista, calcula como cortar as peças lineares do modelo a partir de barras de material bruto: quantas barras de cada comprimento comprar para cada perfil e material, o que vai em cada barra, e a perda.

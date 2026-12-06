@@ -2,7 +2,7 @@
 title: Uniones a inglete
 summary: Una dos piezas de perfil en I que se encuentran en un ángulo, con ambos extremos cortados en el plano que divide el ángulo en dos, con placas de extremo, pernos y atiesadores si los quiere.
 keywords: inglete, ingletes, unión a inglete, rodilla, acartelamiento, pórtico, cumbrera, esquina, corte en ángulo, corte oblicuo, placa de extremo, placa de extremo atornillada, atiesador, conectar
-from: cd8380d4
+from: 16f8e166
 ---
 
 Un inglete une dos miembros de perfil en I cuyos extremos se encuentran en un ángulo, como la rodilla de un pórtico, una cumbrera o dos vigas que giran una esquina en planta. DetailCraft corta ambos extremos en el plano que divide en dos el ángulo entre ellos, de modo que las dos caras cortadas coinciden. Si lo quiere, agrega una placa de extremo a cada extremo cortado, une las dos placas con pernos y coloca un par de atiesadores de alma en cada miembro.

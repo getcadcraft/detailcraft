@@ -2,7 +2,7 @@
 title: Vérifications de constructibilité
 summary: Problèmes pour ce qu'un détailleur repère à l'œil : un boulon qu'une clé ne peut pas atteindre, des boulons trop rapprochés pour la douille, des cordons d'angle hors de leurs limites de taille, des cordons qu'une torche ne peut pas atteindre, et des tubes qui retiennent l'eau.
 keywords: constructibilité, clé, douille, accès aux boulons, serrage, dimension de cordon, cordon d'angle, cordon minimal, cordon maximal, eau, trou d'évent, trou de purge, galvanisation, profil creux, problèmes
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft recherche quatre types de problèmes qu'aucune vérification de résistance ne trouve, et les liste dans le panneau {{ui:Problèmes}}. Ce sont des avertissements et des remarques à examiner, pas des erreurs : le modèle se construit quand même.

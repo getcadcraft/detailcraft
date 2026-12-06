@@ -2,7 +2,7 @@
 title: Konstruktionskontroller
 summary: Problemer for det, en detaljeringsingeniør opdager med øjet: en bolt en skruenøgle ikke kan nå, bolte for tæt på til topnøglen, hjørnesvejsninger uden for deres størrelsesgrænser, svejsninger en brænder ikke kan nå, og rør der kan samle vand.
 keywords: konstruktion, skruenøgle, topnøgle, boltadgang, spænding, svejsestørrelse, hjørnesvejsning, mindste svejsning, største svejsning, vand, udluftningshul, dræningshul, varmforzinkning, hulprofil, problemer
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft leder efter fire slags problemer, som ingen styrkekontrol finder, og lister dem i panelet {{ui:Problemer}}. De er advarsler og noter, du skal kigge på, ikke fejl: modellen bygges stadig.

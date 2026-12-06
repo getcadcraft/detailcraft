@@ -2,7 +2,7 @@
 title: O que ainda não está implementado
 summary: O que esta versão inicial do DetailCraft ainda não faz, e o que fazer no lugar hoje.
 keywords: limites, limitações, faltando, roteiro, não suportado, em breve, planejado, alternativa, pendência
-from: 0286fd4c
+from: 4128e89b
 ---
 
 O DetailCraft é uma versão inicial. Esta página lista o que ele ainda não faz, para que você possa planejar em torno disso. Nada aqui é uma promessa de data.

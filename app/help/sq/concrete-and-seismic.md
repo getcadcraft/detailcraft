@@ -2,7 +2,7 @@
 title: Kontrollo elementët e betonit dhe bëj ngarkesat sizmike
 summary: Cakto armaturën e trarëve dhe kolonave të betonit, kontrolloji sipas ACI 318-19, bëj forcat ekuivalente anësore sipas ASCE 7-22 mbi dysheme të ngurta, dhe shiko zhvendosjen e kateve. Një ndihmë për inxhinierin që kontrollon.
 keywords: beton, beton i armuar, ACI 318, ACI 318-19, armaturë, trarë, kolona, prerje, lidhëse, sizmik, tërmet, forcë ekuivalente anësore, ELF, ASCE 7-22, zhvendosje, zhvendosje katesh, dysheme, diafragmë e ngurtë, pesha e katit, shfrytëzim, utilization, strukturor, inxhinier
-from: 94d3001d
+from: 255e774d
 ---
 
 Blloqet {{ui:Elemente betoni}} dhe {{ui:Ngarkesat sizmike}} te skeda {{ui:Analiza}} kontrollojnë trarët dhe kolonat e betonit të armuar, dhe bëjnë forcat anësore të një tërmeti mbi katet e një korniza. Të dyja ndjekin ekzekutimin e skedës {{ui:Analiza}} dhe ruhen me modelin.

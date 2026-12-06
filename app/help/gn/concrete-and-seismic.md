@@ -2,7 +2,7 @@
 title: Chequear miembro de hormigón ha ajoko sísmica carga
 summary: Ajustá viga ha columna de hormigón armado varilla, chequeá ACI 318-19-pe, ajoko fuerza lateral equivalente ASCE 7-22 losa rígida-pe ha ehecha piso deriva. Engeniero rekuaa-pe ayuda.
 keywords: hormigón, hormigón armado, ACI 318, ACI 318-19, varilla, viga, columna, corte, ligaduras, sísmico, terremoto, fuerza lateral equivalente, ELF, ASCE 7-22, deriva, deriva de piso, pisos, diafragma rígido, peso de piso, utilización, utilization, estructural, ingeniero
-from: 94d3001d
+from: 255e774d
 ---
 
 {{ui:Concrete members}} ha {{ui:Seismic loads}} bloque {{ui:Analysis}} pestaña-pe chequea hormigón armado viga ha columna, ha ajoko terremoto lateral fuerza piso-kuéra marco-pe. Ambue ojapo {{ui:Analysis}} pestaña corrida rehe ha modelo rupi oñongatu.

@@ -2,7 +2,7 @@
 title: Verificare l'esportazione IFC rispetto all'IDS del committente
 summary: Caricare il file .ids ricevuto e vedere in Problemi ogni elemento esportato che non lo soddisfa, prima di inviare l'IFC.
 keywords: ids, information delivery specification, buildingsmart, requisiti, consegna, verifica, controllo, validazione, qa, esportazione ifc, proprietà, materiale, approvvigionamento
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Cosa si farà

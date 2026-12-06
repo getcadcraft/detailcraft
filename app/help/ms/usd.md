@@ -2,7 +2,7 @@
 title: Eksport model keluli sebagai USD
 summary: Tulis setiap bahagian dan himpunan sebagai USD untuk program render, gabungan adegan dan perisian 3D lain, dengan tanda, profil dan berat.
 keywords: usd, usda, usdc, usdz, openusd, eksport, keluli, himpunan, tanda, profil, render
-from: c3f67931
+from: b276806d
 ---
 
 1. Pilih {{ui:USD}} dalam kumpulan {{ui:Output}}.

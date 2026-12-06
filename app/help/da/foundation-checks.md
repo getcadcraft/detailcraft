@@ -2,7 +2,7 @@
 title: Kontrol af fundamenter
 summary: Kontrollér punktfundamenter, kombinerede fundamenter og plader på den jord, du beskriver, sætning, en fleksibel plade på fjedre, pælegrupper og støttemure. Et hjælpemiddel for en ingeniør at kontrollere.
 keywords: fundament, punktfundament, kombineret fundament, plade, sætning, undergrundsmodul, fjedre, randsøjle, hjørnesøjle, bæretryk, glidning, væltning, gennemstansning, ensrettet forskydning, bøjning, forankring, minimumsarmering, pælegruppe, støttemur, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

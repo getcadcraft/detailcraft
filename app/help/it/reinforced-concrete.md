@@ -2,7 +2,7 @@
 title: Dettagliare travi, pilastri, solai e pareti in cemento armato
 summary: Aggiungere travi, pilastri, solai e pareti in calcestruzzo per griglia, assegnare barre, staffe e legature, verificare sovrapposizioni e ancoraggi secondo ACI 318-19 o EN 1992-1-1, e produrre disegni di officina e distinte di piegatura.
 keywords: cemento armato, armatura, travi, pilastro, solaio, parete, staffe, legature, uncini, sovrapposizioni, giunzione per sovrapposizione, ancoraggio, lunghezza di sviluppo, ld, ldh, lbd, copriferro, interasse, ferri di bordatura, aperture, reti, posizioni delle barre, distinta di piegatura, bbs, disegno di officina, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, importazione IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 La scheda {{ui:Calcestruzzo}} sotto la vista dettaglia le barre di travi, pilastri, solai e pareti in calcestruzzo. Si danno le dimensioni e le barre; DetailCraft colloca ogni barra, la numera, verifica sovrapposizioni, ancoraggi, copriferro e interassi rispetto alla clausola da cui provengono, e la disegna.

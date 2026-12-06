@@ -2,7 +2,7 @@
 title: Eleza mihimili, nguzo, bamba na kuta za zege iliyoimarishwa
 summary: Ongeza mihimili, nguzo, bamba na kuta za zege kwa gridi, ipe nondo, vifungo na ndoano, angalia miingiliano na nanga dhidi ya ACI 318-19 au EN 1992-1-1, kisha tengeneza michoro ya warsha na karatasi za kupinda nondo.
 keywords: zege iliyoimarishwa, nondo, uimarishaji, boriti, nguzo, bamba, ukuta, vifungo, viunganishi, ndoano, miingiliano, kuingiliana kwa nondo, nanga, urefu wa ukuzaji, ld, ldh, lbd, kifuniko, nafasi, nondo za kuzungushia, matundu, alama za nondo, ratiba ya kupinda, ratiba ya kupinda nondo, bbs, mchoro wa warsha, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, uingizaji wa IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Kichupo cha {{ui:Zege}} chini ya mwonekano kinaeleza nondo za mihimili, nguzo, bamba na kuta za zege. Wewe unatoa ukubwa na nondo; DetailCraft huweka kila nondo, huihesabu, huangalia miingiliano, nanga, kifuniko na nafasi dhidi ya kifungu kinachotoka, kisha huichora.

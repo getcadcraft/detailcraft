@@ -2,7 +2,7 @@
 title: Hamisha modeli ya chuma kama USD
 summary: Andika kila sehemu na mkusanyiko kama USD kwa programu za uonyeshaji, kuunganisha eneo na programu nyingine za 3D, pamoja na alama, wasifu na uzito.
 keywords: usd, usda, usdc, usdz, openusd, hamisha, chuma, mkusanyiko, alama, wasifu, uonyeshaji
-from: c3f67931
+from: b276806d
 ---
 
 1. Chagua {{ui:USD}} katika kikundi cha {{ui:Matokeo}}.

@@ -2,7 +2,7 @@
 title: Provjera IFC izvoza prema IDS-u naručitelja
 summary: Učitajte .ids datoteku koju ste dobili i prije slanja IFC-a pogledajte u Problemima svaki izvezeni dio koji ne ispunjava zahtjeve.
 keywords: ids, information delivery specification, buildingsmart, zahtjevi, isporuka, provjera, kontrola kvalitete, qa, izvoz ifc, svojstvo, materijal, nabava
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Što ćete učiniti

@@ -2,7 +2,7 @@
 title: Canlı oturumda bir kişiyi takip edin
 summary: Her kişinin işaretçisini ve adını modelde görün, birinin görünümünü takip edin ya da herkesten sizinkini takip etmesini isteyin.
 keywords: canlı, takip et, kişiler, imleç, işaretçi, adlar, ev sahibi, herkesten beni takip etmesini iste, sınıf, sunum
-from: 3801231d
+from: b54c13bf
 ---
 
 Bir Canlı TeamWork oturumunda DetailCraft, her kişinin işaretçisini adı ve rengiyle modelde çizer ve seçtiği şeyin etrafına bir kutu koyar. Kişi listesi, bunlardan birini takip etmenize olanak verir.

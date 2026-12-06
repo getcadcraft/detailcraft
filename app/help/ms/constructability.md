@@ -2,7 +2,7 @@
 title: Semakan kebolehbinaan
 summary: Masalah bagi perkara yang diperhatikan pemerinci dengan mata: bolt yang pemutar tidak dapat capai, bolt terlalu rapat untuk soket, kimpalan fillet di luar had saiznya, kimpalan yang obor tidak dapat capai, dan tiub yang menakung air.
 keywords: kebolehbinaan, pemutar, soket, akses bolt, pengetatan, saiz kimpalan, kimpalan fillet, kimpalan minimum, kimpalan maksimum, air, lubang udara, lubang saliran, penggalvanian, keratan berongga, masalah
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft mencari empat jenis masalah yang tiada semakan kekuatan jumpa, dan menyenaraikannya dalam panel {{ui:Masalah}}. Ia ialah amaran dan nota untuk diperhatikan, bukan ralat: model masih dibina.

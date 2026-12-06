@@ -2,7 +2,7 @@
 title: Plán montáže a film o montáži
 summary: Zadejte jeřáb a jeho tabulku nosnosti, zkontrolujte každý zdvih proti tabulce v pořadí fází a uložte film o montáži, který se přehraje offline v libovolném telefonu.
 keywords: montáž, jeřáb, zdvih, tabulka nosnosti, vzdálenost, nosnost, úvazová výstroj, pořadí, film, animace, telefon, offline, plán zdvihů
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Karta {{ui:Erection}} převádí model na pořadí montáže a kontroluje každý zdvih proti jeřábu, který popíšete. Plánuje podle čísel, která zadáte. Není to plán zdvihů: ten vypracuje vazač a obsluha jeřábu.

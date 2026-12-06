@@ -2,7 +2,7 @@
 title: Rezný plán
 summary: Rozmiestnite nosníky, stĺpy, diagonály a schodiskové nosníky na tyče skladových dĺžok so šírkou rezu a zistite, koľko tyčí kúpiť a aký je odpad.
 keywords: rezný plán, rozmiestňovanie, skladová dĺžka, tyč, šírka rezu, píla, odrezok, zvyšok, odpad, spájanie, nákup, viac
-from: 81d06ce5
+from: 985ed36c
 ---
 
 Karta {{ui:Rezný plán}} pod pohľadom spočíta, ako zo skladových tyčí narezať lineárne diely modelu: koľko tyčí každej dĺžky kúpiť pre každý profil a materiál, čo pôjde na každú tyč a aký je odpad.

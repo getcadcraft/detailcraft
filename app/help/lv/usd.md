@@ -2,7 +2,7 @@
 title: Eksportēt tērauda modeli kā USD
 summary: Rakstiet katru detaļu un montāžu kā USD renderēšanas programmām, ainu salikšanai un citai 3D programmatūrai, ar marķējumiem, profiliem un svariem.
 keywords: usd, usda, usdc, usdz, openusd, eksports, tērauds, montāža, marķējumi, profili, renderēšana
-from: c3f67931
+from: b276806d
 ---
 
 1. Izvēlieties {{ui:USD}} grupā {{ui:Izvade}}.

@@ -2,7 +2,7 @@
 title: Sprawdzanie elementów żelbetowych i obciążeń sejsmicznych
 summary: Ustaw zbrojenie belek i słupów żelbetowych, sprawdź je według ACI 318-19, wyznacz zastępcze siły poziome według ASCE 7-22 na sztywnych stropach i zobacz dryf kondygnacji. Pomoc dla inżyniera do sprawdzenia.
 keywords: żelbet, beton zbrojony, ACI 318, ACI 318-19, zbrojenie, belka, słup, ścinanie, strzemiona, sejsmika, trzęsienie ziemi, zastępcza siła boczna, ELF, ASCE 7-22, dryf, dryf kondygnacji, stropy, sztywna tarcza, ciężar kondygnacji, wykorzystanie, konstrukcja, inżynier
-from: 94d3001d
+from: 255e774d
 ---
 
 Bloki {{ui:Elementy żelbetowe}} i {{ui:Obciążenia sejsmiczne}} w karcie {{ui:Analiza}} sprawdzają żelbetowe belki i słupy oraz wyznaczają poziome siły trzęsienia ziemi na stropach ramy. Oba idą za przebiegiem karty {{ui:Analiza}} i są zapisywane z modelem.

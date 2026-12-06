@@ -2,7 +2,7 @@
 title: Quraşdırma planı və filmi
 summary: Kran və onun yük cədvəlini daxil edin, hər qaldırışın faza sırası ilə cədvələ görə yoxlandığını görün və istənilən telefonda oflayn oynayan quraşdırma filmini saxlayın.
 keywords: quraşdırma, kran, qaldırış, yük cədvəli, radius, tutum, bağlama, ardıcıllıq, film, animasiya, telefon, oflayn, qaldırış planı
-from: fa7b0133
+from: b0fd0a91
 ---
 
 {{ui:Quraşdırma}} sekmesi modeli quraşdırma sifarişinə çevirir və hər qaldırışı təsvir etdiyiniz kranla yoxlayır. O, yazdığınız rəqəmlərdən planlaşdırır. Bu qaldırış planı deyil: onu bağlayıcı və kran operatoru hazırlayır.

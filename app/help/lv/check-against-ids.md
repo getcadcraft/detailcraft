@@ -2,7 +2,7 @@
 title: Pārbaudīt IFC eksportu pret klienta IDS
 summary: Ielādējiet jums sniegto .ids failu un pirms IFC nosūtīšanas redziet sadaļā Problēmas katru eksportēto detaļu, kas tam neatbilst.
 keywords: ids, informācijas piegādes specifikācija, buildingsmart, prasības, piegāde, pārbaude, validācija, kvalitātes kontrole, ifc eksports, īpašība, materiāls, iepirkums
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## Ko jūs darīsiet

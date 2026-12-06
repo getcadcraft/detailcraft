@@ -1,5 +1,7 @@
 {
   "@locale": "gn",
+  "@name": "Avañeʼẽ",
+  "@note": "Draft translation, not yet reviewed by a native speaker",
   "zeman.name": "Exportación Zeman",
   "zeman.label": "Zeman (XML + NC)",
   "zeman.done": "Archivos Zeman escritos para {marks}: un XML y sus archivos NC en una carpeta para cada uno, guardados como {file}.",

@@ -2,7 +2,7 @@
 title: Het staalmodel exporteren als USD
 summary: Schrijf elk onderdeel en elke montage als USD voor renderprogramma's, scèneopbouw en andere 3D-software, met merken, profielen en gewichten.
 keywords: usd, usda, usdc, usdz, openusd, export, staal, montage, merken, profielen, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Kies {{ui:USD}} in de groep {{ui:Uitvoer}}.

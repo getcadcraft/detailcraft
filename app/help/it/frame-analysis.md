@@ -2,7 +2,7 @@
 title: Analizza il telaio
 summary: Sforzi, reazioni e frecce di travi, pilastri e controventi così come disegnati, sotto casi di carico e combinazioni che imposti. Un ausilio all'analisi, non una verifica normativa; le verifiche di progetto sono un passo a parte.
 keywords: analisi, analisi strutturale, analisi di telaio, metodo della rigidezza, carichi, caso di carico, combinazione, carico permanente, carico variabile, peso proprio, reazioni, momento flettente, taglio, sforzo normale, freccia, deformata, vincoli, cerniera, incastro, svincolo, rapporto, pdf, csv, CraftScript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 La scheda {{ui:Analisi}} in basso trova le forze in ogni trave, pilastro e controvento del modello, le reazioni alle basi dei pilastri e quanto si inflettono le aste, per i carichi che assegni.

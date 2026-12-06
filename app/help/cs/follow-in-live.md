@@ -2,7 +2,7 @@
 title: Sledování osoby v relaci Live
 summary: Vidíte ukazatel a jméno každého člověka v modelu, sledujte pohled někoho nebo požádejte všechny, aby sledovali ten váš.
 keywords: live, sledovat, lidé, kurzor, ukazatel, jména, hostitel, požádat všechny, aby mě sledovali, třída, prezentovat
-from: 3801231d
+from: b54c13bf
 ---
 
 V relaci Live TeamWork DetailCraft kreslí ukazatel každého člověka v modelu s jeho jménem a barvou a kolem toho, co vybral, nakreslí rámeček. Seznam lidí vám umožní sledovat jednoho z nich.

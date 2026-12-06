@@ -1,12 +1,12 @@
 ---
-title: Mitre joints
+title: Miter joints
 summary: Join two I-shape members that meet at an angle: both ends cut on the plane that halves the angle, with end plates, bolts and stiffeners if you want them.
 section: tasks
 order: 35
-keywords: mitre, miter, mitre joint, knee, haunch, portal frame, ridge, corner, angle cut, skew cut, end plate, bolted end plate, stiffener, connect
+keywords: mitre, miter, mitre joint, knee, haunch, portal frame, ridge, corner, angle cut, skew cut, end plate, bolted end plate, stiffener, connect, miter joint
 ---
 
-A mitre joins two I-shape members whose ends meet at an angle, such as the knee of a portal frame, a ridge, or two beams turning a corner in plan. DetailCraft cuts both ends on the plane that halves the angle between them, so the two cut faces match. If you want, it adds an end plate to each cut end, bolts the two plates together, and puts a pair of web stiffeners in each member.
+A miter joins two I-shape members whose ends meet at an angle, such as the knee of a portal frame, a ridge, or two beams turning a corner in plan. DetailCraft cuts both ends on the plane that halves the angle between them, so the two cut faces match. If you want, it adds an end plate to each cut end, bolts the two plates together, and puts a pair of web stiffeners in each member.
 
 ## Where it works
 
@@ -15,14 +15,14 @@ A mitre joins two I-shape members whose ends meet at an angle, such as the knee 
 - The plain cut (no plates) works however the members meet. **End plates** need the two members to meet in the plane of their webs, as at a portal knee or a ridge. Two beams turning a corner in plan meet in the plane of their flanges, so they get the plain cut only.
 - Members of different sizes are joined, but with a warning: their cut faces do not match.
 
-## Add a mitre
+## Add a miter
 
 1. Select the two members: click one, then {{key:Shift}}+click the other.
-2. Choose {{ui:Mitre}} in the {{ui:Connect}} group's {{ui:More}} menu. The Mitre dialog opens.
+2. Choose {{ui:Miter}} in the {{ui:Connect}} group's {{ui:More}} menu. The Miter dialog opens.
 3. Set the numbered fields. The drawing beside them is made from your numbers as you type, and its numbered circles show what each field sets.
-4. Choose {{ui:Add the mitre}}. If you selected more than two members, every free joint among them gets the same mitre.
+4. Choose {{ui:Add the miter}}. If you selected more than two members, every free joint among them gets the same miter.
 
-To change a mitre later, select it (click one of its plates) and choose {{ui:Mitre dialog with preview}} in the right panel, or change its settings there directly. A plain cut has no plates to click: select its two members and choose {{ui:Mitre}} again, and the dialog opens on that mitre. {{ui:Apply to similar (n)}} copies it to every free joint between members of the same two profiles at the same angle.
+To change a miter later, select it (click one of its plates) and choose {{ui:Miter dialog with preview}} in the right panel, or change its settings there directly. A plain cut has no plates to click: select its two members and choose {{ui:Miter}} again, and the dialog opens on that miter. {{ui:Apply to similar (n)}} copies it to every free joint between members of the same two profiles at the same angle.
 
 ## The numbered fields (mm)
 
@@ -42,13 +42,13 @@ Under {{ui:Bolts}}: bolt diameter, hole, grade and length allowance (20, 22, A32
 
 - **The cuts.** Each member's end is cut on its plane. Its length in lists, drawings and NC files is the **overall length**, from its square end to the farthest point of the cut.
 - **The plates** belong to their own member: each member's assembly is the member, its end plate and its stiffeners. The bolts are site bolts of the joint: the bill of materials counts them once, and each member's assembly drawing lists them as loose bolts.
-- **Drawings** show the slanted ends and the plates; the shop drawing of a mitred member notes each cut's angle from square.
+- **Drawings** show the slanted ends and the plates; the shop drawing of a mitered member notes each cut's angle from square.
 - **NC files** (DSTV) carry the skew cut angles in the header, as the standard asks, and contours that follow the cut. Check them in your shop's own NC viewer before cutting, as for every NC file.
 - **IFC** clips each member's extrusion by its cut plane, so other programs show the true cut.
-- **Marks:** a mitred member is a different piece from a square-cut one of the same length. Two members with the same cuts share a mark, as the two rafters of a ridge do.
+- **Marks:** a mitered member is a different piece from a square-cut one of the same length. Two members with the same cuts share a mark, as the two rafters of a ridge do.
 
 ## Good to know
 
-- The mitre stays live. Move or resize either member and the cut, plates and bolts follow. Delete either member and the mitre goes, and the other member's end is square again.
+- The miter stays live. Move or resize either member and the cut, plates and bolts follow. Delete either member and the miter goes, and the other member's end is square again.
 - Warnings use the same EN 1993-1-8 minimums as the other connections (end and edge distance 1.2 × hole, pitch 2.2 × hole, gauge 2.4 × hole), plus bolt rows too close to a flange, plates narrower than the flanges and stiffeners with no room.
-- The values are starting values, not a design. DetailCraft does not check the connection's strength, and it makes no haunch, no welded mitre with a butt weld, and no stiffeners in line with the other member's flanges.
+- The values are starting values, not a design. DetailCraft does not check the connection's strength, and it makes no haunch, no welded miter with a butt weld, and no stiffeners in line with the other member's flanges.

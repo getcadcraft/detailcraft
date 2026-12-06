@@ -2,7 +2,7 @@
 title: 강재 모델을 USD로 내보내기
 summary: 모든 부품과 조립품을 마크, 프로파일과 무게 정보와 함께 렌더링 프로그램, 장면 조합 및 기타 3D 소프트웨어용 USD로 기록합니다.
 keywords: usd, usda, usdc, usdz, openusd, 내보내기, 강재, 조립품, 마크, 프로파일, 렌더링
-from: c3f67931
+from: b276806d
 ---
 
 1. {{ui:출력}} 그룹에서 {{ui:USD}}를 선택합니다.

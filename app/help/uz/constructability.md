@@ -2,7 +2,7 @@
 title: Konstruktiv tekshiruvlar
 summary: Muammolar panelidagi koʻz bilan ilgʻanadigan narsalar uchun ogohlantirishlar: kalit yeta olmaydigan bolt, soket uchun juda yaqin boltlar, burchak payvand oʻlchamlari chegaradan tashqarida, mashʼala yeta olmaydigan payvandlar va suv yigʻadigan quvurlar.
 keywords: konstruktivlik, kalit, boltga yetish, yigʻish, payvand oʻlchami, burchak payvandi, minimal payvand, maksimal payvand, suv, shamollatish teshigi, drenaj teshigi, rux qoplash, boʻsh profil, muammolar
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft hech qanday mustahkamlik tekshiruvi topmaydigan toʻrt xil muammoni izlaydi va ularni {{ui:Muammolar}} panelida roʻyxatlaydi. Bular koʻrib chiqish uchun ogohlantirish va eslatmalar, xatolar emas: model baribir quriladi.

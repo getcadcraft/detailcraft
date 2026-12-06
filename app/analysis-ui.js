@@ -18,6 +18,7 @@ import { showResults, clearResults, showUtilisation, clearUtilisation } from './
 import * as B from './study/breakit.js';   // 0.8 round 3 (EG.31): findings, reserve, Problems (lib/study, copied by tools/study/sync.mjs)
 import { frameLive } from './study/live.js';   // 0.8 round 3 (EG.29): live re-solve
 import { boltShearKN } from './autopilot.js';
+import { jointAllBlock, jointProblemList, onJointProblems } from './joint-check-ui.js';   // 0.13 FX.745 (P3): Check connections, forces from the solved frame
 
 /**
  * The joints Break it can speak of: the end plates and shear tabs, by what their bolts carry in shear (autopilot.js boltShearKN: AISC 360-16 J3.6, φ = 0.75). A shear tab has one
@@ -48,7 +49,10 @@ export function breakAbout(list) {
 
 export function mountAnalysis(app) {
   const model = () => app.getModel();
-  return framePanel({
+  let lastFrameProblems = [];     // the panel's own Problems list; the connection checks over 1 (joint-check-ui.js) are added to it
+  const sendProblems = () => app.setFrameProblems?.([...lastFrameProblems, ...jointProblemList()]);
+  onJointProblems(sendProblems);
+  const panelObj = framePanel({
     el, t,
     cls: { block: 'dc-block', note: 'dc-note', head: 'dc-rep-head', table: 'dc-table fa-table', btn: 'btn-line btn-sm-dc', primary: 'btn-plot btn-sm-dc', link: 'dc-linkbtn', select: 'select-cc fa-select', input: 'form-control fa-input', error: 'fa-error' },
     version: () => model().version,
@@ -71,9 +75,19 @@ export function mountAnalysis(app) {
     fem: { modal: modalOfFrame, modeSolution, note: MODAL_NOTE, dyn: DYN },   // 0.9 SU.908: the Finite elements block (natural frequencies)
     concrete: true,     // 0.8 SU.1056: the Concrete and Seismic blocks
     sections: () => sectionsOf(model().state),
-    problems: (list) => app.setFrameProblems?.(list),
+    problems: (list) => { lastFrameProblems = list || []; sendProblems(); },
     breakit: { B, source: 'detailcraft.breakit', connections: (frame) => breakConnections(model().state, frame), setProblems: (list) => app.setBreakProblems?.(breakAbout(list)) },
     live: { frameLive },
     rerender: app.rerender,
   });
+  // 0.13 FX.745 (P3): "Check connections" sits right after the Weld checks block
+  const basePanel = panelObj.panel;
+  panelObj.panel = () => {
+    const nodes = basePanel();
+    const block = jointAllBlock({ getResult: () => panelObj.result, getModel: model, getBuilt: () => app.getBuilt?.() || (typeof window !== 'undefined' ? window.detailcraft?.built : null) || null, version: () => model().version });
+    const i = nodes.findIndex((n) => n?.classList?.contains('fa-weld'));
+    if (i >= 0) nodes.splice(i + 1, 0, block); else nodes.push(block);
+    return nodes;
+  };
+  return panelObj;
 }

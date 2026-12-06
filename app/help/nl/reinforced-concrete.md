@@ -2,7 +2,7 @@
 title: Gewapend betonnen balken, kolommen, vloeren en wanden detailleren
 summary: Voeg betonnen balken, kolommen, vloeren en wanden toe via het raster, geef ze staven, beugels en haken, controleer stooklengten en verankering tegen ACI 318-19 of EN 1992-1-1, en maak werkplaatstekeningen en buigstaten.
 keywords: gewapend beton, wapening, wapeningsstaal, balk, kolom, vloer, wand, beugels, haken, stooklengte, stoklas, verankering, verankeringslengte, ld, ldh, lbd, dekking, tussenafstand, omlijstingen, matten, staafmerken, buigstaat, bbs, werkplaatstekening, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC importeren
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Het tabblad {{ui:Beton}} onder de weergave toont de staven van betonnen balken, kolommen, vloeren en wanden in detail. U geeft de maten en de staven; DetailCraft plaatst elke staaf, nummert hem, controleert de stooklengten, de verankering, de dekking en de tussenafstand tegen de clausule waaruit ze komen, en tekent hem.

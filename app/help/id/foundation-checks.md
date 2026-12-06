@@ -2,7 +2,7 @@
 title: Pemeriksaan fondasi
 summary: Periksa fondasi telapak, fondasi gabungan dan pelat rakit pada tanah yang Anda deskripsikan, penurunan, pelat rakit lentur di atas pegas, grup tiang, dan dinding penahan. Alat bantu bagi insinyur untuk memeriksa.
 keywords: fondasi, fondasi telapak, fondasi gabungan, pelat rakit, penurunan, modulus tanah dasar, pegas, kolom tepi, kolom sudut, daya dukung, geser, guling, geser pons, geser satu arah, lentur, penyaluran, tulangan minimum, grup tiang, dinding penahan, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

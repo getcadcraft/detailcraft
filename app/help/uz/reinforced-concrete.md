@@ -2,7 +2,7 @@
 title: Temir-beton balkalar, ustunlar, plitalar va devorlarni batafsil chizish
 summary: Beton balkalar, ustunlar, plitalar va devorlarni toʻr boʻyicha qoʻshing, ularga armatura, xomutlar va bogʻlovchi xomutlar bering, ulanmalar va langarlashni ACI 318-19 yoki EN 1992-1-1 boʻyicha tekshiring hamda ishlab chiqarish chizmalari va armatura egish varaqlarini tayyorlang.
 keywords: temir-beton, armatura, armaturalash, balka, ustun, plita, devor, xomutlar, bogʻlovchi xomutlar, ilgaklar, ulanmalar, ulanma, langarlash, langarlash uzunligi, ld, ldh, lbd, himoya qatlami, oraliq, trimmerlar, teshiklar, toʻrlar, armatura belgilari, egish jadvali, armatura egish jadvali, bbs, ishlab chiqarish chizmasi, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 {{ui:Beton}} yorligʻi koʻrinish pastida temir-beton balkalar, ustunlar, plitalar va devorlarning armaturasini batafsil koʻrsatadi. Siz oʻlchamlar va armaturalarni berasiz; DetailCraft har bir armaturani joylashtiradi, raqamlaydi, ulanmalar, langarlash, himoya qatlami va oraliqni ularni keltirib chiqargan band boʻyicha tekshiradi va chizadi.

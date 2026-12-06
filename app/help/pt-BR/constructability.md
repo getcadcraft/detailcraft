@@ -2,7 +2,7 @@
 title: Verificações de construtibilidade
 summary: Problemas para o que um detalhista percebe a olho: um parafuso que a chave não alcança, parafusos próximos demais para o soquete, soldas de filete fora dos limites de tamanho, soldas que o maçarico não alcança e tubos que retêm água.
 keywords: construtibilidade, chave, soquete, acesso ao parafuso, aperto, tamanho da solda, solda de filete, solda mínima, solda máxima, água, furo de ventilação, furo de drenagem, galvanização, seção oca, problemas
-from: 72315151
+from: 96ddff3f
 ---
 
 O DetailCraft procura quatro tipos de problema que nenhuma verificação de resistência encontra, e os lista no painel {{ui:Problemas}}. São avisos e notas para olhar, não erros: o modelo continua sendo construído.

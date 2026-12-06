@@ -2,7 +2,7 @@
 title: Rinci balok, kolom, pelat lantai dan dinding beton bertulang
 summary: Tambah balok, kolom, pelat lantai dan dinding beton berdasarkan grid, beri tulangan, sengkang dan pengikat, periksa lewatan dan angkur terhadap ACI 318-19 atau EN 1992-1-1, serta buat gambar kerja dan lembar pembengkokan batang.
 keywords: beton bertulang, tulangan, penulangan, balok, kolom, pelat lantai, dinding, sengkang, pengikat, kait, lewatan, sambungan lewatan, angkur, panjang penyaluran, ld, ldh, lbd, selimut beton, jarak, tulangan pembantu, bukaan, anyaman, tanda tulangan, daftar pembengkokan, bbs, gambar kerja, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, impor IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Tab {{ui:Beton}} di bawah tampilan merinci tulangan balok, kolom, pelat lantai, dan dinding beton. Anda memberikan ukuran dan tulangannya; DetailCraft menempatkan setiap batang, memberinya nomor, memeriksa lewatan, angkur, selimut beton, dan jarak terhadap klausul asalnya, lalu menggambarkannya.

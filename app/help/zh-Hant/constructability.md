@@ -2,7 +2,7 @@
 title: 施工性檢查
 summary: 「問題」中列出細部設計師以肉眼即可發現的問題：扳手無法到達的螺栓、螺栓過近而無法容納套筒、超出尺寸限制的角焊縫、焊槍無法到達的焊縫，以及會積水的管件。
 keywords: 施工性, constructability, 扳手, wrench, 套筒, socket, 螺栓可及性, bolt access, 鎖緊, tightening, 焊縫尺寸, weld size, 角焊縫, fillet weld, 最小焊縫, minimum weld, 最大焊縫, maximum weld, 積水, water, 通氣孔, vent hole, 排水孔, drain hole, 熱浸鍍鋅, galvanising, 中空斷面, hollow section, 問題, problems
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft 會尋找四類任何強度檢查都找不到的問題，並列在 {{ui:問題}} 面板中。它們是警告與需要留意的注意事項，而非錯誤：模型仍會建立。

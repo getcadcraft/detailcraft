@@ -2,7 +2,7 @@
 title: Kontrollo saldimet aty ku elementët takohen
 summary: Pasi bëhet kontrolli i projektimit, testo saldimet këndore dhe ato me skaj rreth çdo elementi aty ku takon një element tjetër ose një mbajtës, sipas AISC 360-16 Kapitulli J ose EN 1993-1-8, dhe shiko cili grup saldimesh përdoret më shumë dhe nën cilin kombinim. Një ndihmës derisa një inxhinier ta shqyrtojë.
 keywords: saldim, saldime, kontroll saldimi, saldim këndor, saldim me skaj, penetrim i plotë, AISC 360, EN 1993-1-8, grup saldimi, shfrytëzim, kapacitet, nyje, lidhje, strukturor, inxhinier
-from: e8eebbe6
+from: ac05a949
 ---
 
 Blloku {{ui:Kontrollet e saldimeve}} në skedën {{ui:Analiza}}, nën {{ui:Kontrollet e projektimit}}, merr forcat e kornizës së fundit të zgjidhur dhe kombinimet e forcave që ke bërë, dhe teston saldimin rreth çdo elementi në çdo nyje: aty ku një element takon një element tjetër, ose qëndron mbi një mbajtës.

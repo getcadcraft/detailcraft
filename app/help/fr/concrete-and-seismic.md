@@ -2,7 +2,7 @@
 title: Vérifier les éléments en béton et créer les charges sismiques
 summary: Régler les armatures des poutres et poteaux en béton, les vérifier selon l'ACI 318-19, établir les forces latérales équivalentes selon l'ASCE 7-22 sur planchers rigides, et voir la dérive d'étage. Une aide pour l'ingénieur qui la vérifie.
 keywords: béton, béton armé, ACI 318, ACI 318-19, armatures, poutre, poteau, cisaillement, cadres, sismique, séisme, force latérale équivalente, ELF, ASCE 7-22, dérive, dérive d'étage, planchers, diaphragme rigide, poids d'étage, taux d'utilisation, structure, ingénieur
-from: 94d3001d
+from: 255e774d
 ---
 
 Les blocs {{ui:Éléments en béton}} et {{ui:Charges sismiques}} de l'onglet {{ui:Analyse}} vérifient les poutres et poteaux en béton armé, et établissent les efforts horizontaux d'un séisme sur les planchers d'un portique. Les deux suivent l'exécution de l'onglet {{ui:Analyse}} et sont enregistrés avec le modèle.

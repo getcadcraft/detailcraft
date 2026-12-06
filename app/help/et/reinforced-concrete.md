@@ -2,7 +2,7 @@
 title: Armeeritud betoontalade, postide, plaatide ja seinte armatuuri detailid
 summary: Lisa betoontalad, postid, plaadid ja seinad ruudustiku järgi, anna neile varrased, vöötrauad ja sidemed, kontrolli ülekatteid ja ankurdust ACI 318-19 või EN 1992-1-1 järgi ning koosta tööjoonised ja painutusloendid.
 keywords: armeeritud betoon, armatuur, armeerimine, tala, post, plaat, sein, vöötrauad, sidemed, ülekatted, ankurdus, ankurdusepikkus, ld, ldh, lbd, kate, samm, äärerauad, avad, võrgud, varraste märgised, painutusloend, varrasepainutusloend, tööjoonis, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC import
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Vaate all olev vahekaart {{ui:Betoon}} detailiseerib betoontalade, postide, plaatide ja seinte varrased. Sina annad mõõdud ja varrased; DetailCraft paigutab iga varda, nummerdab selle, kontrollib ülekatteid, ankurdust, katet ja sammu vastava punkti järgi, millest need pärinevad, ning joonistab selle.

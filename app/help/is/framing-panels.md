@@ -2,7 +2,7 @@
 title: Timbur- og léttstálsgrindareiningar
 summary: Rammið veggi, gólf og þök úr timbri eða léttstáli, með hverju stykki, skurðarlista, verkstæðisteikningu og lagerinn sem þarf að kaupa.
 keywords: grind, timbur, viður, léttstál, kaldmótað, stoð, gólfbiti, sperra, yfirbiti, aðalstoð, tjakkstoð, stutt stoð, skurðarlisti, verkstæðisteikning, eining
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Flipinn {{ui:Rammi}} rammar einingar sem þú lýsir og gefur þér það sem grindarflokkur og timburverslun biðja um. Einingarnar eru vistaðar í líkanaskránni.

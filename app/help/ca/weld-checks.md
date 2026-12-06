@@ -2,7 +2,7 @@
 title: Comprova les soldadures on es troben les barres
 summary: Després de la comprovació de disseny, prova les soldadures de cordó d'angle i a topall per tot el perímetre de cada barra on es troba amb una altra barra o amb un suport, segons AISC 360-16 capítol J o EN 1993-1-8, i veu quin grup de soldadures és el més utilitzat i amb quina combinació. Una ajuda fins que un enginyer l'hagi revisat.
 keywords: soldadura, soldadures, comprovació de soldadures, soldadura de cordó d'angle, soldadura a topall, penetració completa, AISC 360, EN 1993-1-8, grup de soldadures, utilització, aprofitament, capacitat, unió, connexió, estructural, enginyer
-from: e8eebbe6
+from: ac05a949
 ---
 
 El bloc {{ui:Comprovacions de soldadures}} de la pestanya {{ui:Anàlisi}}, sota {{ui:Comprovacions de disseny}}, pren els esforços de l'últim pòrtic resolt i les combinacions de resistència que heu fet, i prova la soldadura per tot el perímetre de cada barra a cada unió: on una barra es troba amb una altra barra o descansa sobre un suport.

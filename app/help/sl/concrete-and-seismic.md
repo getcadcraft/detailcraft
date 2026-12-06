@@ -2,7 +2,7 @@
 title: Preverjanje betonskih elementov in potresne obtežbe
 summary: Nastavite armaturo betonskih nosilcev in stebrov, jih preverite po ACI 318-19, naredite ekvivalentne vodoravne sile po ASCE 7-22 na togih ploščah in poglejte medetažni zamik. Pripomoček za inženirja, da preveri.
 keywords: beton, armirani beton, ACI 318, ACI 318-19, armatura, nosilec, steber, striženje, vezi, potres, potresni, ekvivalentna vodoravna sila, ELF, ASCE 7-22, zamik, medetažni zamik, etaže, toga diafragma, teža etaže, izkoriščenost, konstrukcijski, inženir
-from: 94d3001d
+from: 255e774d
 ---
 
 Bloka {{ui:Betonski elementi}} in {{ui:Potresne obtežbe}} v zavihku {{ui:Analiza}} preverjata armiranobetonske nosilce in stebre ter ustvarita vodoravne sile potresa na etažah okvirja. Oba sledita zagonu zavihka {{ui:Analiza}} in se shranita z modelom.

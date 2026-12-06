@@ -2,7 +2,7 @@
 title: Semak anggota konkrit dan buat beban seismik
 summary: Sediakan bar rasuk dan tiang konkrit, semak mengikut ACI 318-19, buat daya sisi setara ASCE 7-22 pada lantai tegar, dan lihat hanyutan tingkat. Bantuan untuk jurutera menyemak.
 keywords: konkrit, konkrit bertetulang, ACI 318, ACI 318-19, tetulang, rasuk, tiang, ricih, tali, seismik, gempa bumi, daya sisi setara, ELF, ASCE 7-22, hanyutan, hanyutan tingkat, lantai, diafragma tegar, berat tingkat, utilisasi, utilization, struktur, jurutera
-from: 94d3001d
+from: 255e774d
 ---
 
 Blok {{ui:Anggota konkrit}} dan {{ui:Beban seismik}} dalam tab {{ui:Analisis}} menyemak rasuk dan tiang konkrit bertetulang, dan membuat daya sisi gempa bumi pada lantai sesebuah rangka. Kedua-duanya mengikut larian tab {{ui:Analisis}} dan disimpan bersama model.

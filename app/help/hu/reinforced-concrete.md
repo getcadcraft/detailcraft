@@ -2,7 +2,7 @@
 title: Vasbeton gerendák, oszlopok, födémek és falak részletezése
 summary: Betongerendák, oszlopok, födémek és falak hozzáadása rács szerint, rudak, kengyelek és kötőkengyelek megadása, átfedések és bekötések ellenőrzése az ACI 318-19 vagy az EN 1992-1-1 szerint, valamint gyártmányrajzok és hajlítási lapok készítése.
 keywords: vasbeton, vasalás, gerenda, oszlop, födém, fal, kengyelek, kötőkengyelek, kampók, átfedések, átfedési hossz, bekötés, fejlesztési hossz, ld, ldh, lbd, betonfedés, távolság, keretvasak, nyílások, hálózatok, rúdjelek, hajlítási kimutatás, bbs, gyártmányrajz, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC-importálás
-from: 3835b7ec
+from: 93d0325c
 ---
 
 A nézet alatti {{ui:Beton}} fül a betongerendák, oszlopok, födémek és falak rúdjait részletezi. Ön megadja a méreteket és a rudakat; a DetailCraft elhelyezi és megszámozza az összes rudat, ellenőrzi az átfedéseket, a bekötést, a betonfedést és a távolságokat az azokat megadó szakasz szerint, majd megrajzolja őket.

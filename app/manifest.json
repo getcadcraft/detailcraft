@@ -35,11 +35,12 @@
     "live"
   ],
   "input": "input-detailcraft.js",
+  "inputGroup": "keys",
   "workspaces": {
     "layouts": [
       "docked",
       "toolbox",
-      "autorev", "duncan", "vector", "sketch", "rhino", "pro-cad1", "pro-cad2", "pro-cad3", "pro-cad4", "drafting", "simple-detailcraft"
+      "autorev", "duncan", "vector", "sketch", "rhino", "pro-cad1", "pro-cad2", "pro-cad3", "pro-cad4", "drafting", "simple"
     ],
     "adapter": "workspace-detailcraft.js"
   },

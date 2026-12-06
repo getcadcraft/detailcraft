@@ -2,7 +2,7 @@
 title: Plán montáže a film
 summary: Zadajte žeriav a jeho tabuľku nosnosti, pozrite si každý zdvih skontrolovaný voči tabuľke v poradí fáz a uložte film montáže, ktorý sa prehrá offline na ľubovoľnom telefóne.
 keywords: montáž, žeriav, zdvih, tabuľka nosnosti, polomer, nosnosť, viazanie, sekvencia, film, animácia, telefón, offline, plán zdvihu
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Karta {{ui:Montáž}} premení model na príkaz montáže a skontroluje každý zdvih voči žeriavu, ktorý opíšete. Plánuje z čísel, ktoré zadáte. Nie je to plán zdvihu: ten vypracujú viazač bremien a obsluha žeriava.

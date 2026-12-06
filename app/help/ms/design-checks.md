@@ -2,7 +2,7 @@
 title: Semak anggota keluli mengikut kod reka bentuk
 summary: Buat gabungan beban daripada ASCE 7 atau EN 1990, semak setiap bentuk I keluli mengikut AISC 360 atau EN 1993-1-1, dan lihat berapa banyak kapasitinya yang digunakan oleh setiap anggota. Bantuan sehingga jurutera telah menyemaknya.
 keywords: reka bentuk, semakan reka bentuk, reka bentuk keluli, penggunaan, utilisation, utilization, kapasiti, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, gabungan beban, LRFD, Annex Negara, lengkokan, lengkokan sisi-kilasan, ricihan, lenturan, interaksi, struktur, pelajar, jurutera
-from: 15685c4e
+from: d8a90e40
 ---
 
 Selepas anda menjalankan analisis, blok {{ui:Semakan reka bentuk}} dalam tab {{ui:Analisis}} menukar dayanya kepada keputusan bagi setiap anggota keluli: berapa banyak kapasitinya yang digunakan oleh kombinasi terburuk.

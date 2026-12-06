@@ -2,7 +2,7 @@
 title: Bünövrə yoxlamaları
 summary: Təsvir etdiyiniz torpaq üzərində bünövrələri, birləşmiş bünövrələri və şəbəkələri, oturmanı, yaylar üzərində əyilən şəbəkəni, qazıq qruplarını və saxlayıcı divarları yoxlayın. Mühəndisin nəzərdən keçirməsi üçün köməkçi vasitədir.
 keywords: bünövrə, təməl, birləşmiş bünövrə, şəbəkə, oturma, torpaq modulu, yaylar, kənar sütun, künc sütunu, dayaq, sürüşmə, aşırılma, deşilmə, bir istiqamətli kəsilmə, əyilmə, ankraj, minimum polad, qazıq qrupu, saxlayıcı divar, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

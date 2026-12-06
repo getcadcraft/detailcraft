@@ -2,7 +2,7 @@
 title: Exportera stålmodellen som USD
 summary: Skriv varje del och monteringsenhet som USD för renderingsprogram, scenmontering och annan 3D-programvara, med märkningar, profiler och vikter.
 keywords: usd, usda, usdc, usdz, openusd, export, stål, monteringsenhet, märkning, profiler, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Välj {{ui:USD}} i gruppen {{ui:Utdata}}.

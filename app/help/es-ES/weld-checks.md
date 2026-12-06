@@ -2,7 +2,7 @@
 title: Comprobar las soldaduras donde se unen los miembros
 summary: Tras la comprobación de cálculo, compruebe las soldaduras en ángulo y a tope alrededor de cada miembro donde se une a otro miembro o a un apoyo, según AISC 360-16 capítulo J o EN 1993-1-8, y vea qué grupo de soldadura es el más utilizado y con qué combinación. Es una ayuda hasta que un ingeniero la haya revisado.
 keywords: soldadura, soldaduras, comprobación de soldadura, soldadura en ángulo, soldadura a tope, penetración completa, AISC 360, EN 1993-1-8, grupo de soldadura, aprovechamiento, utilización, capacidad, unión, conexión, estructural, ingeniero
-from: e8eebbe6
+from: ac05a949
 ---
 
 El bloque {{ui:Weld checks}} de la pestaña {{ui:Analysis}}, bajo {{ui:Design checks}}, toma los esfuerzos del último pórtico resuelto y las combinaciones de resistencia que haya generado, y comprueba la soldadura alrededor de cada miembro en cada nudo: donde un miembro se une a otro o descansa sobre un apoyo.

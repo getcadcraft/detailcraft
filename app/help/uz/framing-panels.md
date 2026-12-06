@@ -2,7 +2,7 @@
 title: Yogʻoch va yengil poʻlat karkasli panellar
 summary: Yogʻoch yoki yengil poʻlat karkasli devor, pol va tom panellarini har bir boʻlak, kesish roʻyxati, sex chizmasi va sotib olinadigan material bilan yarating.
 keywords: karkas, yogʻoch, taxta, yengil poʻlat, sovuq shakllantirilgan, stoyka, lag, stropila, tirgak, asosiy stoyka, yordamchi stoyka, qisqa stoyka, kesish roʻyxati, sex chizmasi, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 {{ui:Karkas}} yorligʻi siz tavsiflagan panellarni karkaslaydi va qurilish brigadasi hamda yogʻoch doʻkoni soʻraydigan narsalarni beradi. Panellar model faylida saqlanadi.

@@ -2,7 +2,7 @@
 title: Qorshaha rakibidda iyo filimka
 summary: Geli kireen iyo jadwalkiisa culeyska, eeg kor kasta oo la hubiyay jadwalka marxaladda, oo kaydi filim rakibid oo ku ciyaara telefoon kasta internet la'aan.
 keywords: rakibid, kireen, kor, jadwalka culeyska, radius, awood, rigging, dalabka, filim, dhaqdhaqaaq, telefoon, internet la'aan, qorshaha kor
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Tabka {{ui:Rakibidda}} wuxuu moodeelka u beddelaa amar rakibid, wuxuuna hubiyaa kor kasta oo kireen aad sharaxday. Wuxuu qorshaynayaa lambarada aad ku qortay. Ma aha qorshe kor oo dhab ah: riggerka iyo shaqaalaha kireenka ayaa sameeya.

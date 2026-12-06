@@ -2,7 +2,7 @@
 title: Hlengeza imodeli yensimbi njenge-USD
 summary: Bhala zonke izingxenye nezinhlanganisela njenge-USD yezinhlelo zokwenza ukubonakala, ukuhlanganisa isiteji nezinye izinhlelo ze-3D, kanye nezimpawu, iphrofayili nezisindo.
 keywords: usd, usda, usdc, usdz, openusd, hlengeza, insimbi, inhlanganisela, izimpawu, iphrofayili, ukwenza ukubonakala
-from: c3f67931
+from: b276806d
 ---
 
 1. Khetha {{ui:USD}} kweqembu {{ui:Okukhiphayo}}.

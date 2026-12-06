@@ -2,7 +2,7 @@
 title: Estoc del proveïdor i terminis de lliurament
 summary: Comprova les barres d'estoc que compra la llista de talls amb la llista d'estoc d'un proveïdor: n'hi ha prou i quant s'ha d'esperar?
 keywords: proveïdor, estoc, termini de lliurament, magatzem d'acer, laminadora, disponibilitat, comanda pendent, barres, aprovisionament, subministrament
-from: 1373f5a3
+from: 2f82c045
 ---
 
 La pestanya {{ui:Subministrament}} busca cada perfil que compra la {{ui:Llista de talls}} a la llista d'estoc d'un proveïdor. El fitxer es queda al model; no s'envia res enlloc.

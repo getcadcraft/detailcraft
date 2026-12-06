@@ -2,7 +2,7 @@
 title: Analizar o pórtico
 summary: Esforzos, reaccións e frechas das vigas, piares e contraventos tal como se debuxaron, baixo casos de carga e combinacións que lle indique. Unha axuda para a análise, non unha comprobación de norma; as comprobacións de deseño son un paso aparte.
 keywords: análise, análise estrutural, análise de pórtico, método da rixidez, cargas, caso de carga, combinación, carga permanente, sobrecarga de uso, peso propio, reaccións, momento flector, cortante, esforzo axil, frecha, deformada, apoios, articulado, empotrado, liberación, informe, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 A pestana {{ui:Análise}} na parte inferior calcula os esforzos de cada viga, piar e contravento do modelo, as reaccións nas bases dos piares e canto se dobran as barras, para as cargas que lle indique.

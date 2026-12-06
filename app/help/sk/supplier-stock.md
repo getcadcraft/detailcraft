@@ -2,7 +2,7 @@
 title: Zásoby dodávateľa a dodacie lehoty
 summary: Skontrolujte tyče, ktoré váš rezný plán kupuje, podľa zoznamu zásob dodávateľa, teda či ich je dosť a ako dlho sa čaká?
 keywords: dodávateľ, zásoby, dodacia lehota, oceliareň, valcovňa, dostupnosť, nedoplnené, tyče, nákup, dodávky
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Karta {{ui:Dodávky}} vyhľadá každý profil, ktorý {{ui:Rezný plán}} kupuje, v zozname zásob dodávateľa. Súbor zostáva v modeli; nič sa nikam neposiela.

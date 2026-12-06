@@ -2,7 +2,7 @@
 title: Armuoto betono sijų, kolonų, perdangų ir sienų detalizavimas
 summary: Pridėkite betonines sijas, kolonas, perdangas ir sienas pagal ašis, nurodykite jų strypus, kilpas ir sąvaržas, patikrinkite persiklojimus ir įtvirtinimą pagal ACI 318-19 arba EN 1992-1-1 ir sukurkite dirbtuvių brėžinius bei lenkimo žiniaraščius.
 keywords: armuotas betonas, armatūra, armavimas, sija, kolona, perdanga, siena, kilpos, sąvaržos, kabliukai, persiklojimai, persiklojimo ilgis, įtvirtinimas, ld, ldh, lbd, apsauginis sluoksnis, tarpas, angų apvadai, tinklai, strypų žymės, lenkimo žiniaraštis, bbs, dirbtuvių brėžinys, ACI 318, EN 1992, Eurokodas 2, IfcReinforcingBar, IFC importas
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Skirtukas {{ui:Betonas}} po rodiniu detalizuoja betoninių sijų, kolonų, perdangų ir sienų strypus. Jūs nurodote dydžius ir strypus; DetailCraft išdėsto kiekvieną strypą, sunumeruoja jį, patikrina persiklojimus, įtvirtinimą, apsauginį sluoksnį ir tarpus pagal punktą, iš kurio jie kyla, ir jį nubraižo.

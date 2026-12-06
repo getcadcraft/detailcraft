@@ -2,7 +2,7 @@
 title: Hlaziya amabhimu, amakholomu, amaslebhu nodonga lwekhonkolithi eqinisiwe
 summary: Engeza amabhimu, amakholomu, amaslebhu nodonga lwekhonkolithi ngegridi, unikeze izinti, izinti zokubopha nezibopho, uhlole ukugxuma nokubamba ngokuya ku-ACI 318-19 noma i-EN 1992-1-1, bese wenza imidwebo yokukhiqiza nemishidi yokugoba izinti.
 keywords: ikhonkolithi eqinisiwe, insimbi yokuqinisa, ukuqiniswa, ibhimu, ikholomu, islebhu, udonga, izinti zokubopha, izibopho, ukugxuma, ukubamba, ubude bokuthuthukisa, ld, ldh, lbd, ukumbozwa, ibanga, izinti zokuqinisa, ukuvulwa, imethi, amamaki wenti, uhlelo lokugoba, bbs, umdwebo wokukhiqiza, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, ukungenisa i-IFC
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Ithebhu {{ui:Concrete}} ngaphansi kombono iyasho izinti zamabhimu ekhonkolithi, amakholomu, amaslebhu nodonga. Unikeza usayizi nezinti; i-DetailCraft ibeka yonke into, iyinombolo, ihlole ukugxuma, ukubamba, ukumbozwa nebanga ngokuya esigabeni esivela kso, futhi iyidwebe.

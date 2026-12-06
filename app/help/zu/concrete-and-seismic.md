@@ -2,7 +2,7 @@
 title: Hlola izakhi zekhonkrithi bese wenza imithwalo yokuzamazama
 summary: Setha izinti zamabhimu ekhonkrithi namakholomu, uwahlole ngo-ACI 318-19, wenze amandla asecaleni ngokuya ku-ASCE 7-22 ophahleni oqinile, bese ubona ukudonsela ezitezini. Usizo lokuhlola kwenjiniyela.
 keywords: ikhonkrithi, ikhonkrithi eqinisiwe, ACI 318, ACI 318-19, insimbi yokudweba, ibhimu, ikholomu, ukusika, izibopho, ukuzamazama, amandla asecaleni, ELF, ASCE 7-22, ukudonsela, ukudonsela ezitezini, amaphansi, isilabhu esiqinile, isisindo sesitezi, ukusetshenziswa, isakhiwo, injiniyela
-from: 94d3001d
+from: 255e774d
 ---
 
 Amabhulokhi {{ui:Izakhi zekhonkrithi}} no-{{ui:Imithwalo yokuzamazama}} ethebhini {{ui:Ukuhlaziya}} ahlola amabhimu nezinsika zekhonkrithi eqinisiwe, futhi enze amandla asecaleni alandelwa yisiyaluyalu ezitezini zefreyimu. Zombili zilandela ukusebenza kwethebhu {{ui:Ukuhlaziya}} futhi zigcinwa ndawonye nemodeli.

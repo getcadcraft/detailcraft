@@ -2,7 +2,7 @@
 title: 依据客户的 IDS 检查 IFC 导出
 summary: 载入客户提供的 .ids 文件，在“问题”中查看每个不符合要求的导出构件，然后再发送 IFC。
 keywords: ids, 信息交付规范, information delivery specification, buildingsmart, 要求, requirements, 交付, delivery, 检查, check, 验证, validation, qa, IFC 导出, ifc export, 属性, property, 材料, material, 采购, procurement
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## 本主题的操作内容

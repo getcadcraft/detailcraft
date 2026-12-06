@@ -2,7 +2,7 @@
 title: I-export ang steel model bilang USD
 summary: Isulat ang bawat piyesa at assembly bilang USD para sa rendering programs, scene assembly, at iba pang 3D software, kasama ang mga mark, profile, at bigat.
 keywords: usd, usda, usdc, usdz, openusd, export, steel, assembly, marks, profiles, rendering
-from: c3f67931
+from: b276806d
 ---
 
 1. Piliin ang {{ui:USD}} sa grupong {{ui:Output}}.

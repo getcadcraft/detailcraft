@@ -2,7 +2,7 @@
 title: Canlı sessiyada bir şəxsi izləyin
 summary: Hər şəxsin göstəricisini və adını modeldə görün, birinin görünüşünü izləyin və ya hamıdan öz görünüşünüzü izləməsini xahiş edin.
 keywords: canlı, izləmə, insanlar, kursor, göstərici, adlar, aparıcı, hamıdan məni izləmələrini istə, sinif, təqdimat
-from: 3801231d
+from: b54c13bf
 ---
 
 Canlı TeamWork sessiyasında DetailCraft hər şəxsin göstəricisini onun adı və rəngi ilə modeldə çəkir və onun seçdiyi hər şeyin ətrafına çərçivə qoyur. İnsanlar siyahısı sizə onlardan birini izləməyə imkan verir.

@@ -1,5 +1,7 @@
 {
   "@locale": "gl",
+  "@name": "Galego",
+  "@note": "Draft translation, not yet reviewed by a native speaker",
   "zeman.name": "Exportación Zeman",
   "zeman.label": "Zeman (XML + NC)",
   "zeman.done": "Ficheiros Zeman gardados para {marks}: un XML e os seus ficheiros NC nun cartafol para cada un, gardados como {file}.",

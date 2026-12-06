@@ -2,7 +2,7 @@
 title: Provjere izvodljivosti
 summary: Problemi za stvari koje projektant uoči okom: vijak do kojeg ključ ne može doći, vijci previše blizu za nasadni ključ, ugaoni zavari van granica veličine, zavari do kojih baklja ne može doći i cijevi koje zadržavaju vodu.
 keywords: izvodljivost, ključ, nasadni ključ, pristup vijku, zatezanje, veličina vara, ugaoni var, minimalni var, maksimalni var, voda, odzračna rupa, drenažna rupa, galvanizacija, šuplji profil, problemi
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft traži četiri vrste problema koje nijedna provjera čvrstoće ne nalazi i navodi ih u panelu {{ui:Problemi}}. To su upozorenja i napomene koje treba pogledati, a ne greške: model se i dalje gradi.

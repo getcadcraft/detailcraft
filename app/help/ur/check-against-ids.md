@@ -2,7 +2,7 @@
 title: IFC ایکسپورٹ کو کلائنٹ کے IDS کے خلاف جانچیں
 summary: آپ کو دی گئی .ids فائل لوڈ کریں اور IFC بھیجنے سے پہلے مسائل میں ہر ایکسپورٹ شدہ حصہ دیکھیں جو اس پر پورا نہیں اترتا۔
 keywords: ids، Information Delivery Specification، buildingsmart، تقاضے، ترسیل، جانچ، توثیق، qa، IFC ایکسپورٹ، پراپرٹی، مواد، خریداری
-from: 50d0f785
+from: 792c64ae
 ---
 
 ## آپ کیا کریں گے

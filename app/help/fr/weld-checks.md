@@ -2,7 +2,7 @@
 title: Vérifier les soudures aux nœuds des barres
 summary: Après la vérification de calcul, contrôlez les cordons d'angle et les soudures bout à bout tout autour de chaque barre là où elle rencontre une autre barre ou un appui, selon AISC 360-16 chapitre J ou EN 1993-1-8, et voyez quel groupe de soudures est le plus utilisé et sous quelle combinaison. Une aide en attendant la revue d'un ingénieur.
 keywords: soudure, soudures, vérification des soudures, cordon d'angle, soudure bout à bout, pénétration complète, AISC 360, EN 1993-1-8, groupe de soudures, taux d'utilisation, capacité, assemblage, nœud, structure, ingénieur
-from: e8eebbe6
+from: ac05a949
 ---
 
 Le bloc {{ui:Vérification des soudures}} de l'onglet {{ui:Analyse}}, sous {{ui:Vérifications de calcul}}, reprend les efforts du dernier portique résolu et les combinaisons de résistance que vous avez créées, et teste la soudure tout autour de chaque barre à chaque nœud : là où une barre rencontre une autre barre, ou repose sur un appui.

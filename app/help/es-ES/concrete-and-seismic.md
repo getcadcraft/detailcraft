@@ -2,7 +2,7 @@
 title: Comprobar miembros de hormigón y generar cargas sísmicas
 summary: Defina las armaduras de vigas y pilares de hormigón, compruébelos según ACI 318-19, genere las fuerzas horizontales equivalentes de ASCE 7-22 sobre forjados rígidos y vea la deriva por planta. Una ayuda para que la revise un ingeniero.
 keywords: hormigón, hormigón armado, ACI 318, ACI 318-19, armadura, viga, pilar, cortante, cercos, sísmico, terremoto, fuerza lateral equivalente, ELF, ASCE 7-22, deriva, deriva de planta, forjados, diafragma rígido, peso de planta, aprovechamiento, utilización, estructural, ingeniero
-from: 94d3001d
+from: 255e774d
 ---
 
 Los bloques {{ui:Miembros de hormigón}} y {{ui:Cargas sísmicas}} de la pestaña {{ui:Análisis}} comprueban vigas y pilares de hormigón armado, y generan las fuerzas horizontales de un terremoto sobre los forjados de un pórtico. Ambos siguen la ejecución de la pestaña {{ui:Análisis}} y se guardan con el modelo.

@@ -2,7 +2,7 @@
 title: Verificar piezas de acero según un código de diseño
 summary: Armar combinaciones de carga desde ASCE 7 o EN 1990, verificar cada perfil de doble T de acero según AISC 360 o EN 1993-1-1, y ver cuánto de su capacidad usa cada pieza. Peteĩ ayuda hasta che ingeniero ohechaukávo peve.
 keywords: diseño, verificación de diseño, diseño de acero, utilización, utilization, capacidad, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocódigo, combinaciones de carga, LRFD, Anexo Nacional, pandeo, pandeo lateral-torsional, corte, flexión, interacción, estructural, estudiantes, ingeniero
-from: 15685c4e
+from: d8a90e40
 ---
 
 Análisis ojapo rire, {{ui:Analysis}} pestaña-pe {{ui:Design checks}} blóque ombohasa hague fuerza-kuéra veredicto-pe opavave pieza de acero-pe: mboapa capacidad peor combinación-pegua oipuru.

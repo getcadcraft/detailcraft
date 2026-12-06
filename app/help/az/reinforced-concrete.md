@@ -2,7 +2,7 @@
 title: Beton tirləri, sütunları, plitələri və divarları detallaşdırın
 summary: Şəbəkə ilə beton tirləri, sütunları, plitələri və divarları əlavə edin, armatur, üzəngi və bağlayıcılar verin, bindirmələri və ankerləməni ACI 318-19 və ya EN 1992-1-1 ilə yoxlayın, sex çertyojları və armatur əyilmə vərəqləri hazırlayın.
 keywords: dəmir-beton, armatur, armaturlaşdırma, tir, sütun, plitə, divar, üzəngilər, bağlayıcılar, qarmaqlar, bindirmə, ankerləmə, ld, ldh, lbd, örtük, addım, kənar armaturu, açılış, şəbəkə, armatur nişanı, əyilmə cədvəli, armatur əyilmə cədvəli, bbs, sex çertyoju, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC idxalı
-from: 3835b7ec
+from: 93d0325c
 ---
 
 Görünüşün altındakı {{ui:Beton}} vərəqi beton tirlərin, sütunların, plitələrin və divarların armaturunu təfsilatla göstərir. Siz ölçüləri və armaturları verirsiniz; DetailCraft hər armaturu yerləşdirir, nömrələyir, bindirmələri, ankerləməni, örtüyü və addımı onların mənbə bəndinə görə yoxlayır və çəkir.

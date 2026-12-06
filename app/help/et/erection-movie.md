@@ -2,7 +2,7 @@
 title: Montaažiplaan ja montaaživideo
 summary: Sisesta kraana ja selle koormustabel, vaata iga tõstet kontrollituna tabeli vastu faaside järjekorras ning salvesta montaaživideo, mida saab mängida võrguühenduseta igal telefonil.
 keywords: montaaž, kraana, tõste, koormustabel, raadius, kandevõime, kinnitamine, järjestus, video, animatsioon, telefon, võrguühenduseta, tõsteplaan
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Vahekaart {{ui:Montaaž}} muudab mudeli montaažijärjekorraks ja kontrollib iga tõstet kraana vastu, mille sa kirjeldad. See planeerib sinu sisestatud arvude järgi. See ei ole tõsteplaan: selle teevad kinnitaja ja kraanajuht.

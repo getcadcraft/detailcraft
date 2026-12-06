@@ -2,7 +2,7 @@
 title: Izvoz čeličnog modela kao USD
 summary: Upišite svaki deo i sklop kao USD za programe za renderovanje, sastavljanje scene i drugi 3D softver, sa oznakama, profilima i težinama.
 keywords: usd, usda, usdc, usdz, openusd, izvoz, čelik, sklop, oznake, profili, renderovanje
-from: c3f67931
+from: b276806d
 ---
 
 1. Izaberite {{ui:USD}} u grupi {{ui:Izlaz}}.

@@ -2,7 +2,7 @@
 title: Alapozás ellenőrzése
 summary: Talpalapok, összevont alapok és lemezalapok ellenőrzése a megadott talajon, süllyedés, rugókon álló rugalmas lemezalap, cölöpcsoportok és támfalak. Mérnöki átnézéshez készült segédeszköz.
 keywords: alapozás, alap, összevont alap, lemezalap, süllyedés, ágyazási modulus, rugók, szélső oszlop, sarokoszlop, talajnyomás, csúszás, felborulás, átütés, egyirányú nyírás, hajlítás, kifejtés, minimális acél, cölöpcsoport, támfal, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

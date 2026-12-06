@@ -2,7 +2,7 @@
 title: Hubinta aasaaska
 summary: Hubi aasaasyada, aasaasyada isku-dhafan iyo dhex-biirarka dhulka aad sharaxday, dhaqaaqa hoos u dhaca, dhex-biir dabacsan oo ku saaran dhuumo-xajiyayaal, kooxaha dhuumaha iyo derbiyada ilaalinta. Caawimo injineer hubinaysa.
 keywords: aasaas, aasaas isku-dhafan, dhex-biir, dhaqaaqa hoos u dhaca, modulus-ka dhulka, dhuumo-xajiyayaal, tiir geeska, tiir gees, adkaysi, siibasho, rogmasho, dhuumaha, jiidista dillaaca, jiidista hal-jihada, qallooc, horumar, birta ugu yar, kooxda dhuumaha, derbi ilaalin, ACI 318-19
-from: 6961ad52
+from: 85790112
 ---
 
 :::warning

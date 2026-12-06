@@ -2,7 +2,7 @@
 title: Medinių ir plonasienių karkaso sienelių paneliai
 summary: Įrenkite sienų, perdangų ir stogų panelius iš medienos ar plonasienio plieno su kiekvienu gabalu, pjovimo sąrašu, dirbtuvių brėžiniu ir reikalinga medžiaga.
 keywords: karkasas, mediena, pjautinė mediena, mediena, plonasienis plienas, šaltai formuotas, stovas, sija, kraigas, perdaba, pagrindinis stovas, papildomas stovas, trumpas stovas, pjovimo sąrašas, dirbtuvių brėžinys, panelis
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Skirtukas {{ui:Karkasas}} įrengia jūsų aprašytus panelius ir pateikia tai, ko reikia karkaso brigadai bei medienos sandėliui. Paneliai įrašomi modelio faile.

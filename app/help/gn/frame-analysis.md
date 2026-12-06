@@ -2,7 +2,7 @@
 title: Analizar el entramado
 summary: Fuerzas, reacciones y deformaciones de las vigas, columnas y riostras tal como están dibujadas, bajo casos de carga y combinaciones que definís. Una ayuda de análisis, no una verificación de norma; las verificaciones de diseño son un paso aparte.
 keywords: análisis, análisis estructural, análisis de entramado, método de rigidez, cargas, caso de carga, combinación, carga permanente, sobrecarga, peso propio, reacciones, momento flector, corte, esfuerzo axil, deformación, forma deformada, apoyos, articulado, empotrado, liberación, informe, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 La pestaña {{ui:Análisis}} al pie encuentra las fuerzas en cada viga, columna y riostra del modelo, las reacciones en las bases de las columnas y cuánto se doblan los miembros, para las cargas que le des.

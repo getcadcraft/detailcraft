@@ -2,7 +2,7 @@
 title: Amapaneli okwakha ngokhuni nangensimbi ekhanyayo
 summary: Akha amapaneli odonga, wamaphansi nophahla ngokhuni noma ngensimbi ekhanyayo, enezingxenye zonke, uhlu lokusika, udwebo lwesitolo kanye nezitoko zokuthenga.
 keywords: ukwakha, ukhuni, izinkuni, ukhuni lwezakhiwo, insimbi ekhanyayo, ebandayo, isigxobo, ijoyisi, irafta, ihedala, isigxobo sokuqala, isigxobo sejack, isigxobo esifushane, uhlu lokusika, udwebo lwesitolo, ipaneli
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Ithebhu {{ui:Izinhlaka}} yakha amapaneli oshikashika ngokuya ngalokho okuchazayo, inikeze ozakhayo kanye nomuthi wezinkuni okudingayo. Amapaneli agcinwa efayelweni lemodeli.

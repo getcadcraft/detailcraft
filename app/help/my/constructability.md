@@ -2,7 +2,7 @@
 title: Constructability စစ်ဆေးမှုများ
 summary: Detailer များ မျက်စိဖြင့် ဖမ်းမိသော အရာများအတွက် Problems: ဘောလ်ကို ကြိတ်ဖြင့် မရောက်နိုင်ခြင်း၊ socket အတွက် အလွန်နီးသော ဘော့လ်များ၊ fillet weld အရွယ်ကန့်သတ်ချက်ပြင်ပ ဂဟေများ၊ torch မရောက်နိုင်သော ဂဟေများနှင့် ရေကိုင်ထားသော ပိုက်များ။
 keywords: constructability, wrench, socket, bolt access, tightening, weld size, fillet weld, minimum weld, maximum weld, water, vent hole, drain hole, galvanising, hollow section, problems
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft သည် strength စစ်ဆေးမှု မတွေ့နိုင်သော အမျိုးအစား လေးမျိုး ပြဿနာများကို ရှာပြီး {{ui:Problems}} panel တွင် စာရင်းပြုသည်။ ၎င်းတို့သည် အမှား မဟုတ်ဘဲ ကြည့်ရန် သတိပေးချက်နှင့် မှတ်ချက်များ ဖြစ်သည်: မော်ဒယ်သည် ဆက်ဆောက်နိုင်သည်။

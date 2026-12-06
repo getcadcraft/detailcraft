@@ -2,7 +2,7 @@
 title: Okvirji panelov iz lesa in lahkih profilov
 summary: Okvirjite stenske, talne in strešne panele iz lesa ali lahkega jeklenega profila, z vsakim kosom, seznamom rezov, delavniško risbo in zalogo za nakup.
 keywords: okvir, les, hlodovina, lahko jeklo, hladno oblikovano, steber, nosilec, glava, kraljevi steber, pomožni steber, kratek steber, seznam rezov, delavniška risba, panel
-from: 3e38ffb9
+from: ce57c234
 ---
 
 Zavihek {{ui:Okvirje}} okvirja panele, ki jih opišete, in poda, kar ekipa za okvirje in lesna trgovina zahtevata. Paneli se shranijo v datoteko modela.

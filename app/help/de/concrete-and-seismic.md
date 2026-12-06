@@ -2,7 +2,7 @@
 title: Betonbauteile nachweisen und Erdbebenlasten bilden
 summary: Die Bewehrung von Betonträgern und -stützen festlegen, nach ACI 318-19 nachweisen, Ersatzkräfte nach ASCE 7-22 auf starre Decken bilden und die Geschossverschiebung ansehen. Eine Hilfe für einen Ingenieur zur Prüfung.
 keywords: Beton, Stahlbeton, ACI 318, ACI 318-19, Bewehrung, Träger, Stütze, Querkraft, Bügel, Erdbeben, Erdbebenlast, Ersatzkraft, ELF, ASCE 7-22, Verschiebung, Geschossverschiebung, Decken, starre Scheibe, Geschossgewicht, Ausnutzung, Tragwerk, Ingenieur
-from: 94d3001d
+from: 255e774d
 ---
 
 Die Blöcke {{ui:Betonbauteile}} und {{ui:Erdbebenlasten}} auf der Registerkarte {{ui:Berechnung}} prüfen Stahlbetonträger und -stützen und bilden die horizontalen Kräfte eines Erdbebens auf den Geschossen eines Rahmens. Beide folgen dem Lauf der Registerkarte {{ui:Berechnung}} und werden mit dem Modell gespeichert.

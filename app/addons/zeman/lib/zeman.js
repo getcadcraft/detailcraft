@@ -131,7 +131,7 @@ export function readWia(text) {
   const s = String(text).replace(/^﻿/, '');
   const at = (tag, src) => { const o = {}; const m = src.match(new RegExp('<' + tag + '\\b([^>]*)>')); if (!m) return null; for (const q of m[1].matchAll(/([A-Z_a-z]+)="([^"]*)"/g)) o[q[1]] = q[2].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); return o; };
   const head = at('HEAD', s);
-  if (!/<WIA VERSION="1\.0">/.test(s) || !head) throw new Error('not a WIA 1.0 file');
+  if (!/<WIA VERSION="1\.0">/.test(s) || !head) throw new Error('not a WIA 1.0 file');   // i18n-ignore: developer assertion, checked beforehand by zemanRefusal, whose words are the add-on's zeman.refuse keys
   const val = (kind, name) => { const m = s.match(new RegExp('<' + kind + ' NAME="' + name + '" VALUE="([^"]*)" />')); return m ? m[1] : null; };
   const v3 = (o) => [Number(o.X), Number(o.Y), Number(o.Z)];
   const parts = [...s.matchAll(/<PART\b[\s\S]*?<\/PART>/g)].map((m) => {
@@ -263,7 +263,7 @@ export function zemanRefusal(main, subs, ncRefusal) {
  */
 export function zemanAssembly(o) {
   const lead = ncFrame(o.main);
-  if (!lead) throw new Error('zeman: the leading part must be an I-shape');
+  if (!lead) throw new Error('zeman: the leading part must be an I-shape');   // i18n-ignore: developer assertion, checked beforehand by zemanRefusal, whose words are the add-on's zeman.refuse keys
   const folder = fileSafe(o.mark);
   const files = [], parts = [], placed = [{ part: o.main, frame: lead }];
   const qty = Math.max(1, Math.round(Number(o.quantity) || 1));
@@ -288,7 +288,7 @@ export function zemanAssembly(o) {
     let turn = 'id';
     if (p !== ref) { const b = bestTurn(ref, p); turn = b.turn; if (Number.isFinite(b.misfit)) misfit = Math.max(misfit, b.misfit); else { turn = 'id'; misfit = Infinity; } if (turn !== 'id') turned++; }
     const f = ncFrame(p, turn);
-    if (!f) throw new Error('zeman: an attached part must be a plate');
+    if (!f) throw new Error('zeman: an attached part must be a plate');   // i18n-ignore: developer assertion, checked beforehand by zemanRefusal, whose words are the add-on's zeman.refuse keys
     placed.push({ part: p, frame: f });
     parts.push({ name: o.name(p), id: id(p), leading: false, ...relFrame(lead, f), file: fileOf.get(m) });
   }

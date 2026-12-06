@@ -2,7 +2,7 @@
 title: Birgðir frá birgja og afgreiðslutímar
 summary: Athugaðu stálbúta sem skurðarlistinn kaupir gegn birgðalista birgja: er nóg til, og hversu lengi er biðin?
 keywords: birgir, birgðir, afgreiðslutími, stálgeymsla, verksmiðja, framboð, biðpöntun, bútar, innkaup, birgðir
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Flipinn {{ui:Birgðir}} flettir upp hverjum prófíl sem {{ui:Skurðarlisti}} kaupir í birgðalista birgja. Skráin er áfram í líkaninu; ekkert er sent neitt.

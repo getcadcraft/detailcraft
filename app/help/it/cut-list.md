@@ -2,7 +2,7 @@
 title: Distinta di taglio
 summary: Disponi travi, pilastri, controventi e cosciali in lunghezze di magazzino tenendo conto del taglio della sega, e vedi quante barre acquistare e lo sfrido.
 keywords: distinta di taglio, nesting, lunghezza di magazzino, barra, taglio della sega, sfrido, ritaglio, combinazione, acquisto, multiplo
-from: 81d06ce5
+from: 985ed36c
 ---
 
 La scheda {{ui:Cut list}}, sotto la vista, calcola come tagliare le parti lineari del modello dalle barre di magazzino: quante barre di ciascuna lunghezza acquistare per ogni profilo e materiale, cosa va su ogni barra, e lo sfrido.

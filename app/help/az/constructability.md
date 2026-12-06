@@ -2,7 +2,7 @@
 title: Tikintiyə yararlılığın yoxlanması
 summary: Detallaşdırıcının gözlə tutduğu şeylər üçün problemlər: açar çatmayan bolt, yuvaya sığmayan sıx boltlar, ölçü limitlərindən kənar künc qaynaqları, məşəl çatmayan qaynaqlar və su saxlayan borular.
 keywords: tikintiyə yararlılıq, açar, yuva, bolt girişi, bərkitmə, qaynaq ölçüsü, künc qaynağı, minimal qaynaq, maksimal qaynaq, su, havalandırma deşiyi, drenaj deşiyi, sink örtüyü, boş kəsik, problemlər
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft heç bir möhkəmlik yoxlamasının tapmadığı dörd növ problemi axtarır və onları {{ui:Problemlər}} panelində siyahıya alır. Bunlar xəta deyil, baxmalı olduğunuz xəbərdarlıq və qeydlərdir: model yenə qurulur.

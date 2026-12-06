@@ -2,7 +2,7 @@
 title: Plano de montagem e filme
 summary: Informe um guindaste e sua tabela de carga, veja cada içamento verificado contra a tabela na ordem das fases, e salve um filme de montagem que roda offline em qualquer celular.
 keywords: montagem, guindaste, içamento, tabela de carga, raio, capacidade, amarração, sequência, filme, animação, celular, offline, plano de içamento
-from: fa7b0133
+from: b0fd0a91
 ---
 
 A guia {{ui:Montagem}} transforma o modelo em uma ordem de montagem e verifica cada içamento contra um guindaste que você descreve. Ela planeja a partir de números que você digita. Não é um plano de içamento: o amarrador e o operador do guindaste o fazem.

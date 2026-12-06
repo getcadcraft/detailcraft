@@ -33,11 +33,11 @@ import { t } from './i18n.js';
 export const ENDPLATE_DEFAULTS = Object.freeze({
   tp: 20, width: 180, extTop: 0, extBottom: 0,
   boltD: 20, hole: 22, grade: 'A325', rows: 4, pitch: 75, gauge: 100, allowance: 30,
-  weld: 8, plateGrade: 'A36',
+  weld: 8, plateGrade: 'A36'
 });
 export const SHEARTAB_DEFAULTS = Object.freeze({
   tp: 10, width: 115, boltD: 20, hole: 22, grade: 'A325', rows: 3, pitch: 75, edge: 38, ev: 0, gap: 13, eh: 65, allowance: 30,
-  weld: 6, plateGrade: 'A36',
+  weld: 6, plateGrade: 'A36'
 });
 export const BASEPLATE_DEFAULTS = Object.freeze({
   tp: 25, length: 450, width: 400, rodD: 20, hole: 33, grade: 'F1554 Gr 36', sx: 350, sy: 300,
@@ -79,6 +79,18 @@ export function dg1Row(rodD) {
   const r = DG1_TABLE_2_3.find(([d]) => d * 25.4 >= rodD - 0.5);
   return r ? { rod: r[0] * 25.4, hole: r[1] * 25.4, washer: r[2] * 25.4, washerT: r[3] * 25.4, inch: r } : null;
 }
+/**
+ * 0.13 FX.745: parameters of the EN 1993-1-8 check. They are NOT in the defaults, so a connection's saved shape is unchanged until one is set
+ * (boltClass '' = the project's, 8.8 under an EN design code; force* = the person's typed forces in kN, kN, kNm, forceNc 1 = compression; no geometry).
+ */
+export const EN_EXTRA = Object.freeze({
+  endplate: { boltClass: '', forceV: 0, forceN: 0, forceNc: 0, forceM: 0 },
+  sheartab: { boltClass: '', forceV: 0, forceN: 0, forceNc: 0, forceM: 0 },
+  gusset: { boltClass: '', forceV: 0, forceN: 0, forceNc: 0, forceM: 0 },
+  baseplate: { boltClass: '', anchorFuk: 0, concrete: '', concMargin: 0, concDepth: 0, forceV: 0, forceN: 0, forceNc: 0, forceM: 0 },
+});
+/** The typed forces of the EN check: kept in the connection's params (undoable, saved) but shown by the check block, not in the parameter list. */
+export const CHECK_KEYS = new Set(['forceV', 'forceN', 'forceNc', 'forceM']);
 export const PARAM_CHOICES = { stiffeners: [0, 2, 4], washers: [0, 1], plates: [0, 1], outRow: [0, 1], stiffs: [0, 1] };
 // labels and help read the language file when asked (the table is looked up by key on the page)
 const byKey = (keys) => Object.defineProperties({}, Object.fromEntries(Object.entries(keys).map(([k, key]) => [k, { get: () => t(key), enumerable: true }])));
@@ -99,12 +111,14 @@ export const PARAM_LABELS = byKey({
   grout: 'conn.param.grout', stiffeners: 'conn.param.stiffeners', stiffT: 'conn.param.stiff-t', stiffH: 'conn.param.stiff-h',
   lugD: 'conn.param.lug-d', lugT: 'conn.param.lug-t', lugW: 'conn.param.lug-w', washers: 'conn.param.washers', washerSize: 'conn.param.washer-size', washerT: 'conn.param.washer-t',
   edge: 'conn.param.edge', ev: 'conn.param.ev', gap: 'conn.param.gap', eh: 'conn.param.eh',
+  boltClass: 'conn.param.bolt-class', anchorFuk: 'conn.param.anchor-fuk', concrete: 'conn.param.concrete', concMargin: 'conn.param.conc-margin', concDepth: 'conn.param.conc-depth',
 });
 export const PARAM_HELP = byKey({
   allowance: 'conn.help.allowance',
   hole: 'conn.help.hole',
   grout: 'conn.help.grout', stiffeners: 'conn.help.stiffeners', lugD: 'conn.help.lug-d', washers: 'conn.help.washers', washerSize: 'conn.help.washer-size', washerT: 'conn.help.washer-size',
   ev: 'conn.help.ev', gap: 'conn.help.gap', eh: 'conn.help.eh',
+  boltClass: 'conn.help.bolt-class', anchorFuk: 'conn.help.anchor-fuk', concrete: 'conn.help.concrete', concMargin: 'conn.help.conc-margin', concDepth: 'conn.help.conc-depth',
   lap: 'conn.help.lap', bolts: 'conn.help.gu-bolts', braceGap: 'conn.help.brace-gap', braceGauge: 'conn.help.brace-gauge',
   mGap: 'conn.help.m-gap', mWidth: 'conn.help.m-width', mPitch: 'conn.help.m-pitch', mGauge: 'conn.help.m-gauge', outRow: 'conn.help.out-row', stiffDist: 'conn.help.stiff-dist',
   extOuter: 'conn.help.ext-outer', extInner: 'conn.help.ext-inner',

@@ -2,7 +2,7 @@
 title: Vágási lista
 summary: Rendezze el a gerendákat, oszlopokat, merevítőket és lépcsőkarokat készletes hosszakba a fűrészrés figyelembevételével, és nézze meg, hány rudat kell vásárolni, és mennyi a hulladék.
 keywords: vágási lista, elrendezés, készletes hossz, rúd, fűrészrés, fűrész, lemaradt darab, levágási maradék, hulladék, összevonás, vásárlás, több
-from: 81d06ce5
+from: 985ed36c
 ---
 
 A {{ui:Vágási lista}} lap a nézet alatt azt számítja ki, hogyan lehet a modell lineáris elemeit készletrudakból kivágni: szelvényenként és anyagonként hány rudat érdemes megvásárolni az egyes hosszakból, mi kerül az egyes rudakra, és mennyi a hulladék.

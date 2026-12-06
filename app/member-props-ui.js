@@ -15,8 +15,22 @@ export function mountMemberProps(ctx) {
 
   function memberProps(m) {
     const part = ST.built.byId.get(m.id);
-    const upd = (label, patch) => edit(label, (tx) => tx.updateMember(m.id, patch));
+    // 0.13 FX.745: a member a rack or platform made follows that record; changing its size or place by hand asks to detach it first (a name or phase change does not)
+    const upd = (label, patch) => {
+      if (m.gen && ['start', 'end', 'rotation', 'position', 'profile', 'material'].some((k) => k in patch)) {
+        if (!window.confirm(tr('plant.detach.ask'))) { ctx.renderProps(); return null; }
+        return edit(label, (tx) => { tx.detachMember(m.id); tx.updateMember(m.id, patch); });
+      }
+      return edit(label, (tx) => tx.updateMember(m.id, patch));
+    };
     const out = [];
+    if (m.gen) {
+      const pid = m.gen.slice(0, m.gen.indexOf(':')), pl = ST.model.plant(pid);
+      if (pl) out.push(el('div', { className: 'dc-block', dataset: { plantPart: pid } }, el('p', { className: 'dc-sub' }, tr('plant.props.part', { kind: tr('plant.kind.' + pl.kind).toLowerCase(), id: pid })),
+        el('div', { className: 'dc-actions' },
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { plantEditRack: '' }, onclick: () => ctx.openPlant({ id: pid }) }, tr('plant.props.edit')),
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { plantDetach: '' }, onclick: () => { if (edit(tr('plant.props.detach'), (tx) => tx.detachMember(m.id)) !== null) print(tr('plant.detached')); } }, tr('plant.props.detach')))));
+    }
     const p = el('div', { className: 'dc-props' });
     p.append(...field(tr('app.f.name'), textIn(m.name, (v) => upd(tr('app.undo.rename'), { name: v }))));
     if (m.type === 'plate') {

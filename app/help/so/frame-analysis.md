@@ -2,7 +2,7 @@
 title: Falanqee qaabka
 summary: Xoogagga, falcelinta iyo gooyaanka beamyada, tiirarka iyo xidhidhka sida loo sawiray, iyadoo la adeegsanayo kiisaska culeyska iyo isku-darrada aad dejisay. Caawimo falanqeyn, ma aha hubin xeer; hubinta naqshadda waa tallaabo kale.
 keywords: falanqayn, falanqaynta qaabka, falanqaynta qaabka, habka adkaysiga, culeysyo, kiiska culeyska, isku-dar, culeyska joogtada ah, culeyska hawlgalka, miisaanka iskiis, falcelinta, momentka qallooca, jiidista, xoogga tooska ah, gooyaanka, qaabka gooyaanka, taageerooyin, xidhan, go'an, sii-deyn, warbixin, pdf, csv, craftscript, frame3d
-from: ba0081bc
+from: 07d38491
 ---
 
 Tab-ka {{ui:Falanqayn}} ee hoosta wuxuu helaa xoogagga beam kasta, tiir kasta iyo brace kasta ee moodeelka, falcelinta saldhigyada tiirarka, iyo sida xubnuhu u gooyaan, iyadoo loo eegayo culeysyada aad siisay.

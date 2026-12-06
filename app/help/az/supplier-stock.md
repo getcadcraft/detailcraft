@@ -2,7 +2,7 @@
 title: Təchizatçı ehtiyatı və tədarük müddətləri
 summary: Kəsim siyahınızın aldığı ehtiyat çubuqlarını təchizatçının ehtiyat siyahısı ilə yoxlayın: kifayət qədər varmı və gözləmə nə qədər çəkəcək?
 keywords: təchizatçı, ehtiyat, tədarük müddəti, polad anbar, zavod, mövcudluq, geriyə sifariş, çubuqlar, satınalma, təchizat
-from: 1373f5a3
+from: 2f82c045
 ---
 
 {{ui:Təchizat}} sekmesi kəsim siyahısının aldığı hər profili təchizatçının ehtiyat siyahısında axtarır. Fayl modeldə qalır; heç yerə göndərilmir.

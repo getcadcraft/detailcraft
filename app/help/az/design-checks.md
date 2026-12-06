@@ -2,7 +2,7 @@
 title: Polad elementləri layihə norması üzrə yoxlayın
 summary: ASCE 7 və ya EN 1990 üzrə yük birləşmələri yaradın, hər polad I-kəsiyi AISC 360 və ya EN 1993-1-1 üzrə yoxlayın və hər elementin tutumunun nə qədərindən istifadə etdiyini görün. Mühəndis yoxlayana qədər köməkçi vasitə.
 keywords: layihə, layihə yoxlaması, polad layihəsi, istifadə dərəcəsi, tutum, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, yük birləşmələri, LRFD, Milli Əlavə, burkulma, yanal-burulma burkulması, kəsmə, əyilmə, qarşılıqlı təsir, konstruksiya, tələbələr, mühəndis
-from: 15685c4e
+from: d8a90e40
 ---
 
 {{ui:Analysis}} işə salındıqdan sonra {{ui:Analysis}} sekmesindəki {{ui:Design checks}} bloku qüvvələri hər polad element üçün nəticəyə çevirir: ən ağır birləşmə onun tutumunun nə qədərindən istifadə edir.

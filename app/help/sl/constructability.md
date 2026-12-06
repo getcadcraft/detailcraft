@@ -2,7 +2,7 @@
 title: Preverjanja izdelljivosti
 summary: Težave za stvari, ki jih detajlist opazi s pogledom: vijak, do katerega ne seže ključ, vijaki preblizu za nasadni ključ, kotni vari zunaj mej velikosti, vari, do katerih gorilnik ne seže, in cevi, ki zadržujejo vodo.
 keywords: izdelljivost, ključ, nasadni ključ, dostop do vijaka, zategovanje, velikost vara, kotni var, najmanjši var, največji var, voda, odprtina za zračenje, odprtina za odtok, vroče cinkanje, votli profil, težave
-from: 72315151
+from: 96ddff3f
 ---
 
 DetailCraft išče štiri vrste težav, ki jih nobeno preverjanje nosilnosti ne najde, in jih našteje v podoknu {{ui:Težave}}. So opozorila in opombe za pregled, ne napake: model še vedno nastane.

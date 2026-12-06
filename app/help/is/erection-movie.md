@@ -2,7 +2,7 @@
 title: Uppsetningaráætlun og myndband
 summary: Settu inn krana og álagstöflu hans, sjáðu hverja lyftingu athugaða gegn töflunni í fasaröð, og vistaðu uppsetningarmyndband sem spilast án nettengingar í hvaða síma sem er.
 keywords: uppsetning, krani, lyfting, álagstafla, radíus, burðargeta, festibúnaður, röð, myndband, hreyfimynd, sími, án nettengingar, lyftiáætlun
-from: fa7b0133
+from: b0fd0a91
 ---
 
 Flipinn {{ui:Uppsetning}} breytir líkaninu í uppsetningarskipun og athugar hverja lyftingu gegn krana sem þú lýsir. Hann reiknar út frá tölum sem þú slærð inn. Þetta er ekki lyftiáætlun: stroffumaðurinn og kranastjórinn gera hana.

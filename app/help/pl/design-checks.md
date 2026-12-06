@@ -2,7 +2,7 @@
 title: Sprawdzanie elementów stalowych według normy projektowej
 summary: Twórz kombinacje obciążeń według ASCE 7 lub EN 1990, sprawdzaj każdy dwuteownik stalowy według AISC 360 lub EN 1993-1-1 i zobacz, jaką część nośności wykorzystuje każdy element. Pomoc do czasu sprawdzenia przez inżyniera.
 keywords: projektowanie, sprawdzenie projektowe, projektowanie stali, wykorzystanie, nośność, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, Eurokod, kombinacje obciążeń, LRFD, załącznik krajowy, wyboczenie, zwichrzenie, ścinanie, zginanie, interakcja, konstrukcyjny, studenci, inżynier
-from: 15685c4e
+from: d8a90e40
 ---
 
 Po uruchomieniu analizy blok {{ui:Sprawdzenia projektowe}} w karcie {{ui:Analiza}} zamienia jej siły na werdykt dla każdego elementu stalowego: jaką część nośności wykorzystuje najbardziej niekorzystna kombinacja.

@@ -2,7 +2,7 @@
 title: Leveranciersvoorraad en levertijden
 summary: Controleer de staven die uw snijlijst inkoopt tegen de voorraadlijst van een leverancier: is er genoeg, en hoe lang duurt het wachten?
 keywords: leverancier, voorraad, levertijd, staalopslag, walserij, beschikbaarheid, nalevering, staven, inkoop, levering
-from: 1373f5a3
+from: 2f82c045
 ---
 
 Het tabblad {{ui:Levering}} zoekt elk profiel dat de {{ui:Snijlijst}} inkoopt op in de voorraadlijst van een leverancier. Het bestand blijft in het model; er wordt niets ergens naartoe gestuurd.
