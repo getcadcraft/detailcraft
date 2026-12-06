@@ -6,9 +6,9 @@ Model it once. Every shop drawing follows.
 
 **[Website](https://getcadcraft.com/apps/detailcraft) | [Use it in your browser](https://getcadcraft.com/use/detailcraft) | [Download CadCraft Studio](https://getcadcraft.com/download#studio) | [Help and tutorials](https://getcadcraft.com/tutorials/detailcraft) | [News](https://getcadcraft.com/news) | [Suggest a feature](https://getcadcraft.com/suggest)**
 
-[![DetailCraft 0.12.1](screenshots/paper.png)](https://getcadcraft.com/use/detailcraft)
+[![DetailCraft 0.13](screenshots/paper.png)](https://getcadcraft.com/use/detailcraft)
 
-<sub>DetailCraft 0.12.1 in the browser, dark theme. [A second view](screenshots/model.png).</sub>
+<sub>DetailCraft 0.13 in the browser, dark theme. [A second view](screenshots/model.png).</sub>
 
 DetailCraft is the steel & rebar detailing app in the [CadCraft](https://getcadcraft.com) family: Structural steel members and connections, rebar placement and bending schedules, shop drawings and NC files from one model.
 
@@ -26,9 +26,9 @@ CadCraft Studio carries all eight apps on the desktop. The browser edition is th
 
 | Platform | Status |
 |---|---|
-| [Browser](web/) | 0.12.1: `detailcraft-browser-edition-v0.12.1.zip` in [Releases](https://github.com/getcadcraft/detailcraft/releases), or build it from a clone ([BUILDING.md](BUILDING.md#the-browser-edition)) |
-| Desktop: [Windows](windows/), [Linux](linux/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (installer, `.deb`, AppImage); not code-signed yet |
-| [macOS](macos/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (universal disk image, signed and notarized by Apple) |
+| [Browser](web/) | 0.13: `detailcraft-browser-edition-v0.13.0.zip` in [Releases](https://github.com/getcadcraft/detailcraft/releases), or build it from a clone ([BUILDING.md](BUILDING.md#the-browser-edition)) |
+| Desktop: [Windows](windows/), [Linux](linux/) | In [CadCraft Studio 0.13](https://github.com/getcadcraft/studio/releases/tag/studio-v0.13.0) (installer, `.deb`, AppImage); not code-signed yet |
+| [macOS](macos/) | In [CadCraft Studio 0.13](https://github.com/getcadcraft/studio/releases/tag/studio-v0.13.0) (universal disk image, signed and notarized by Apple) |
 | [Android](android/) | The Studio APK, on the [download page](https://getcadcraft.com/download#studio) |
 | [iPad](ios/) | From the App Store when it is released; not in the store yet |
 
