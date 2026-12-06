@@ -12,9 +12,17 @@ Model it once. Every shop drawing follows.
 
 DetailCraft is the steel & rebar detailing app in the [CadCraft](https://getcadcraft.com) family: Structural steel members and connections, rebar placement and bending schedules, shop drawings and NC files from one model.
 
-## Use it
+## Try it in a minute
 
-Use it now at https://getcadcraft.com/use/detailcraft, or install CadCraft Studio, which carries all eight apps. Your files stay on your computer either way.
+Nothing to install: it runs in the browser, and your files stay on your computer.
+
+1. Open [getcadcraft.com/use/detailcraft](https://getcadcraft.com/use/detailcraft).
+2. Choose **Sample** in the **File** group of the toolbar: a two-bay steel frame opens in 3D.
+3. Click a beam: the **Properties** panel shows its part mark, cut length, weight and holes.
+
+## Get it
+
+CadCraft Studio carries all eight apps on the desktop. The browser edition is the same app as plain files for your own server.
 
 | Platform | Status |
 |---|---|
@@ -23,6 +31,10 @@ Use it now at https://getcadcraft.com/use/detailcraft, or install CadCraft Studi
 | [macOS](macos/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (universal disk image, signed and notarized by Apple) |
 | [Android](android/) | The Studio APK, on the [download page](https://getcadcraft.com/download#studio) |
 | [iPad](ios/) | From the App Store when it is released; not in the store yet |
+
+## The rest of the family
+
+DetailCraft is one of eight apps that share one desktop program, [CadCraft Studio](https://github.com/getcadcraft/studio): [CadCraft](https://github.com/getcadcraft/cadcraft), [BimCraft](https://github.com/getcadcraft/bimcraft), [ModelCraft](https://github.com/getcadcraft/modelcraft), [MarkupCraft](https://github.com/getcadcraft/markupcraft), [TakeoffCraft](https://github.com/getcadcraft/takeoffcraft), [CivilCraft](https://github.com/getcadcraft/civilcraft) and [PartCraft](https://github.com/getcadcraft/partcraft).
 
 ## Work on it
 
