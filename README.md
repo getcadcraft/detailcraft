@@ -20,6 +20,8 @@ Nothing to install: it runs in the browser, and your files stay on your computer
 2. Choose **Sample** in the **File** group of the toolbar: a two-bay steel frame opens in 3D.
 3. Click a beam: the **Properties** panel shows its part mark, cut length, weight and holes.
 
+Want something to run? [EXAMPLES.md](EXAMPLES.md) has 2 examples with the file, the steps and what you should see ([bill of materials of the sample frame](examples/detail-bill-of-materials/) is a good first one).
+
 ## Get it
 
 CadCraft Studio carries all eight apps on the desktop. The browser edition is the same app as plain files for your own server.
