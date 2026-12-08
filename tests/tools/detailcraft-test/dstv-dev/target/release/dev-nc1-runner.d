@@ -1,0 +1,1 @@
+/home/user/getdetailcraft/tests/tools/detailcraft-test/dstv-dev/target/release/dev-nc1-runner: /home/user/getdetailcraft/tests/tools/detailcraft-test/dstv-dev/src/main.rs /home/user/getdetailcraft/tests/tools/detailcraft-test/dstv-dev/vendor/nc1.rs
