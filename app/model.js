@@ -51,7 +51,7 @@
  * Every edit goes through `change(label, fn)` — one undo step (JSON snapshots, 200 deep).
  * `load(json)` checks an untrusted file field by field.
  */
-import { getProfile, cleanCustom } from './profiles.js';
+import { getProfile, cleanCustom, holeFaces } from './profiles.js';
 import { BASEPLATE_DEFAULTS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, membersOf, mainOf } from './connections.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
@@ -822,7 +822,8 @@ export function modelFromImport(got) {
         profile = p.fallback.name;
       }
       const id = tx.addMember({ type: p.type, profile, material: p.material, name: p.name, start: [x0, 0, 0], end: [x0 + Number(p.length), 0, 0] });
-      const faces = IMPORT_FACES[getProfile(profile, m.state.profiles)?.kind] || [];
+      const pr = getProfile(profile, m.state.profiles);
+      const faces = pr?.kind === 'L' ? ['web', 'bottom'] : holeFaces(pr);   // an angle's legs take holes from files and connections, not from the hole tool
       for (const h of p.holes || []) {
         if (h && !faces.includes(h.face)) { dropped++; lose('hole-face'); continue; }   // e.g. a flange (u, o) hole on a plate: kept, it drew nowhere
         try { tx.addHole(id, h); if (h && (h.slot || h.run)) lose('hole-slot'); } catch { dropped++; lose(importLossCode('hole', h)); }
@@ -834,8 +835,6 @@ export function modelFromImport(got) {
   m.state = m.state;   // the import is the starting point: no undo step back to an empty model
   return { model: m, dropped, losses: [...lost].map(([code, n]) => ({ code, n })) };
 }
-/** The faces an imported hole may be on, by profile kind (an angle: 'web' the leg along v, 'bottom' the leg along u; nc1.js). */
-const IMPORT_FACES = { PL: ['plate'], I: ['web', 'top', 'bottom'], C: ['web', 'top', 'bottom'], RHS: ['web', 'top', 'bottom'], L: ['web', 'bottom'], CHS: ['web', 'top', 'bottom'] };
 /**
  * Why an imported hole or cut was not kept (cleanHole / cleanCut said no): the code of its message, 'import.loss.<code>' in the language
  * files. A hole with a slot run is kept as a round hole and reported as 'hole-slot' by modelFromImport (the model has no slots yet).
