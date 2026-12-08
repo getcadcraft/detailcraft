@@ -805,11 +805,14 @@ function cleanIssue(x) {
  * 0.12: a part an add-on importer read (api.files.importer on this app, e.g. Steel shop files; asked from detailcraft.js openFile).
  * got = { name, members: [{ type, profile, fallback?, material, name, length, holes: [{face, x, y, d}], cuts: [cope] }], notes: [text] }.
  * `fallback` is a custom profile (addProfile) for a profile name the catalogue does not know. The members stand end to end along x, 1 m apart.
- * → { model, dropped } with `dropped` = how many holes and cuts the model refused. Throws a plain message when a member cannot be made.
+ * → { model, dropped, losses } with `dropped` = how many holes and cuts the model refused, and `losses` = what was not kept as the file
+ * had it, by reason: [{ code, n }] (importLossCode; nothing dropped or changed silently). Throws a plain message when a member cannot be made.
  */
 export function modelFromImport(got) {
   const m = new Model(emptyState(cleanText(got && got.name, 60) || undefined));
   let dropped = 0, x0 = 0;
+  const lost = new Map();
+  const lose = (code) => lost.set(code, (lost.get(code) || 0) + 1);
   m.change('import', (tx) => {
     for (const p of (got && got.members) || []) {
       let profile = String(p.profile || '');
@@ -819,13 +822,34 @@ export function modelFromImport(got) {
         profile = p.fallback.name;
       }
       const id = tx.addMember({ type: p.type, profile, material: p.material, name: p.name, start: [x0, 0, 0], end: [x0 + Number(p.length), 0, 0] });
-      for (const h of p.holes || []) { try { tx.addHole(id, h); } catch { dropped++; } }
-      for (const c of p.cuts || []) { try { tx.addCut(id, c); } catch { dropped++; } }
+      const faces = IMPORT_FACES[getProfile(profile, m.state.profiles)?.kind] || [];
+      for (const h of p.holes || []) {
+        if (h && !faces.includes(h.face)) { dropped++; lose('hole-face'); continue; }   // e.g. a flange (u, o) hole on a plate: kept, it drew nowhere
+        try { tx.addHole(id, h); if (h && (h.slot || h.run)) lose('hole-slot'); } catch { dropped++; lose(importLossCode('hole', h)); }
+      }
+      for (const c of p.cuts || []) { try { tx.addCut(id, c); } catch { dropped++; lose(importLossCode('cut', c)); } }
       x0 += Number(p.length) + 1000;
     }
   });
   m.state = m.state;   // the import is the starting point: no undo step back to an empty model
-  return { model: m, dropped };
+  return { model: m, dropped, losses: [...lost].map(([code, n]) => ({ code, n })) };
+}
+/** The faces an imported hole may be on, by profile kind (an angle: 'web' the leg along v, 'bottom' the leg along u; nc1.js). */
+const IMPORT_FACES = { PL: ['plate'], I: ['web', 'top', 'bottom'], C: ['web', 'top', 'bottom'], RHS: ['web', 'top', 'bottom'], L: ['web', 'bottom'], CHS: ['web', 'top', 'bottom'] };
+/**
+ * Why an imported hole or cut was not kept (cleanHole / cleanCut said no): the code of its message, 'import.loss.<code>' in the language
+ * files. A hole with a slot run is kept as a round hole and reported as 'hole-slot' by modelFromImport (the model has no slots yet).
+ */
+export function importLossCode(what, v) {
+  if (what === 'cut') return v && v.kind && v.kind !== 'cope' ? 'cut-kind' : 'cut-other';
+  if (!v || !['web', 'top', 'bottom', 'plate'].includes(v.face)) return 'hole-face';
+  const d = Number(v.d);
+  if (d === 0) return 'hole-mark';
+  return 'hole-size';
+}
+/** The losses of modelFromImport as one line of text (empty when nothing was lost). */
+export function importLossText(losses) {
+  return (losses || []).length ? t('import.loss.lead', { list: losses.map((l) => t('import.loss.' + l.code, { n: l.n })).join('; ') }) : '';
 }
 function cleanHole(h) {
   if (!h || !['web', 'top', 'bottom', 'plate'].includes(h.face)) return null;

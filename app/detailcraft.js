@@ -33,7 +33,7 @@
  * window.detailcraft exposes the model and actions for the browser check.
  */
 import { el, fillDl } from './ui-util.js';
-import { Model, modelFromImport, olderCopy, starterState, gridsFromSpacings, spacingsOf, nodeName, pointAt, MATERIALS, defaultsFor, connPhase, recoverText } from './model.js';
+import { Model, modelFromImport, importLossText, olderCopy, starterState, gridsFromSpacings, spacingsOf, nodeName, pointAt, MATERIALS, defaultsFor, connPhase, recoverText } from './model.js';
 import { followJournal } from './history/index.js';   // 0.10 PERF.24
 import { getProfile, catalogGroups, plateName, CUSTOM_KINDS, describe, holeFaces, cleanCustom, cleanLibrary } from './profiles.js';
 import { build } from './build.js';
@@ -1206,9 +1206,9 @@ async function start(root) {
     try {
       const got = await imp.read(file);
       if (!got || !got.detailcraft) throw new Error(tr('app.file.wrong-type.native'));
-      const { model } = modelFromImport(got.detailcraft);
+      const { model, losses } = modelFromImport(got.detailcraft);
       setModel(model); setTool('select');
-      print([tr('app.file.opened', { file: file.name }), ...(got.detailcraft.notes || [])].join(' '));
+      print([tr('app.file.opened', { file: file.name }), ...(got.detailcraft.notes || []), importLossText(losses)].filter(Boolean).join(' '));
     } catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); await refuseFile(file); }
   }
   async function openFile(file) {

@@ -35,6 +35,10 @@ jobs:
         with:
           path: devshell/vendor
           key: vendor-${{ hashFiles('devshell/vendor.json') }}
+      # D.E.V.'s NC1 reader (MIT OR Apache-2.0), a third black-box check on the DSTV files (bin/test-detailcraft-nc1.mjs;
+      # test-only, never shipped). Without it the test skips that section, so a failed build does not stop the run.
+      - name: NC1 reference reader
+        run: bash tests/tools/detailcraft-test/dstv-dev/build.sh || echo "NC1 reference reader not built: its checks are skipped"
       # --oracles: also the copyleft reference readers some checks compare against (test-only black boxes, never shipped;
       # PROVENANCE.md). Some apps' tests need them.
       - name: npm test
