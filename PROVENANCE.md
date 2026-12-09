@@ -21,5 +21,9 @@ schemas. web-ifc (MPL-2.0) is used only as a test oracle (counts, bounding boxes
 
 ### DSTV NC
 
-Written from the DSTV NC standard. Two independent readers check the output in the tests, as black boxes. Check
-every file in your shop's own viewer before cutting.
+Written from the DSTV NC standard. Two independent readers check the output in the tests, as black boxes, and a third,
+D.E.V.'s NC1 reader (MIT OR Apache-2.0, fetched at test time by `tests/tools/detailcraft-test/dstv-dev/build.sh`, never
+kept here). Where real files differ from the standard (header fields with spaces, short headers, the saw-length form,
+number flags, a face letter stuck to its number), `readNc1` follows the reading rules D.E.V. published from about
+14,000 real plate files; the test fixtures in `fixtures/nc1/` are made up in those forms. Check every file in your
+shop's own viewer before cutting.
