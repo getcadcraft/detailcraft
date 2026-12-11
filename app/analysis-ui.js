@@ -10,7 +10,7 @@
  */
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
-import { ANALYSIS_DEFAULTS, cleanAnalysis, analyse, sectionsOf, MEMBER_KINDS } from './analysis.js';
+import { ANALYSIS_DEFAULTS, cleanAnalysis, analyse, analysedLength, sectionsOf, MEMBER_KINDS } from './analysis.js';
 import { framePanel } from './frame/frame-panel.js';
 import { modalOfFrame, modeSolution, MODAL_NOTE } from './fem/frame-fem.js';
 import { DYN } from './fem/frame-dyn.js';   // 0.9 SU.1056: response spectrum, time history, pushover (lib/fem)   // 0.9 SU.908: natural frequencies (lib/fem)
@@ -64,6 +64,7 @@ export function mountAnalysis(app) {
       const m = model().member(id);
       return m ? { label: m.name || id, type: m.type, profile: m.profile, start: m.start, end: m.end } : null;
     },
+    memberLength: (id) => analysedLength(model().state, id),
     select: (id) => app.select({ kind: 'member', id }),
     print: app.print,
     download: app.download,

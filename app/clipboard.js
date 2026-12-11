@@ -101,6 +101,8 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
     ids.set(m.id, id);
     refs.push({ kind: 'member', id });
   }
+  // FX.852: welded-on parts go to the copy of their main part; one copied without it comes in loose
+  for (const m of clip.members) if (m.attach && ids.has(m.attach)) tx.setAttach([ids.get(m.id)], ids.get(m.attach), m.weld || 0);
   for (const c of clip.connections) {
     if (!membersOf(c).every((m) => ids.has(m))) continue;
     const id = c.type === 'splice' ? tx.addConnection({ type: 'splice', a: ids.get(c.a), aEnd: c.aEnd, b: ids.get(c.b), params: c.params })

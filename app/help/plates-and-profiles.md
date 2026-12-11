@@ -17,7 +17,7 @@ A plate is placed like a beam: it runs between two intersections, with its width
 
 The plate's profile name is written `PL<thickness>x<width>`, for example PL20x200. Its length is the distance between the two points.
 
-To resize a placed plate, select it and change {{ui:Thickness (mm)}} or {{ui:Width (mm)}}.
+To resize a placed plate, select it and change {{ui:Thickness (mm)}} or {{ui:Width (mm)}}. For any other shape, see [Plates of any shape](topic:shaped-plates).
 
 Plates you place are parts of their own (mark p, assembly P). End plates and base plates made by connections are plates too, but you change them through their connection; see [End plates](topic:end-plates).
 

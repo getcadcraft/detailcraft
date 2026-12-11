@@ -3,7 +3,7 @@ title: Detail reinforced concrete beams, columns, slabs and walls
 summary: Add concrete beams, columns, slabs and walls by grid, give them bars, stirrups and ties, check laps and anchorage against ACI 318-19 or EN 1992-1-1, and make shop drawings and bar-bending sheets.
 section: tasks
 order: 91
-keywords: reinforced concrete, rebar, reinforcement, beam, column, slab, wall, stirrups, ties, links, hooks, laps, lap splice, anchorage, development length, ld, ldh, lbd, cover, spacing, trimmers, openings, mats, bar marks, bending schedule, bar bending schedule, bbs, shop drawing, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC import
+keywords: welded mesh, mesh sheets, wire mesh, fabric, reinforced concrete, rebar, reinforcement, beam, column, slab, wall, stirrups, ties, links, hooks, laps, lap splice, anchorage, development length, ld, ldh, lbd, cover, spacing, trimmers, openings, mats, bar marks, bending schedule, bar bending schedule, bbs, shop drawing, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC import
 ---
 
 The {{ui:Concrete}} tab below the view details the bars of concrete beams, columns, slabs and walls. You give the sizes and the bars; DetailCraft places every bar, numbers it, checks the laps, the anchorage, the cover and the spacing against the clause they come from, and draws it.
@@ -38,21 +38,46 @@ Select the element (in the view, or its name in the {{ui:Concrete}} tab). The {{
 |---|---|
 | Beam | Width, depth, clear cover; top and bottom bars (size, number, straight or 90° hook at the ends); side bars; stirrups (size, 135° or 90° hooks, the first one's distance from the support face, the end zone length and spacing, the spacing between); support lengths; lap lengths |
 | Column | Width, depth across, rotation, cover; longitudinal bars on each face; ties as for stirrups; what the bars do at the top (lap with the column above, hook into the floor, or stop) |
-| Slab | Thickness, size, top, covers; bottom mat and top mat each way (size and spacing); U-bars round the edges; trimmer bars; openings |
-| Wall | Thickness, cover, one or two layers, horizontal and vertical bars, U-bars at the ends, vertical bars lapped above or not, trimmer bars, openings |
+| Slab | Thickness, size, top, covers; bottom mat and top mat each way (size and spacing) or welded mesh sheets in either layer; U-bars round the edges; trimmer bars; openings |
+| Wall | Thickness, cover, one or two layers, horizontal and vertical bars (or welded mesh sheets on the near or far face), U-bars at the ends, vertical bars lapped above or not, trimmer bars, openings |
 
 Each change is one undo step. A change that cannot be built is refused and the status bar says why, for example "The opening does not fit inside the element with its cover."
 
 Stirrups and ties are closed, with both hooks at one corner. A beam's bars run into a concrete column at its ends to the column's far face less cover; where no column is there, give the {{ui:Support length at the start (mm)}} and at the end.
 
+### Set out by a rule
+
+Beside each spacing field, **Set out by** says how the bars are placed over the width (or, for stirrups and ties, over an end zone or the middle):
+
+- **Largest spacing**: the fewest bars with the spacing no more than the number you type. This is how bars were always placed, so files saved before this open unchanged.
+- **Fixed number**: that many bars, evenly from the first to the last. A mat needs at least two; a zone may have one.
+- **Number at a spacing**: that many bars at the typed spacing from the start. If they do not fit, the form says how many do and the typed spacing is used meanwhile.
+- **Smallest clear gap**: the most bars that fit with at least that gap between them (the bar's diameter is taken into account). If not even two bars fit, the typed spacing is used and a message says so.
+
+The line **Result** shows the count and the true spacing, for example "7 bars at 183 mm". When the slab or beam changes size, the count follows the rule. The clear-spacing and maximum-spacing checks run on the true spacing, and the schedule shows the weight of each mark. The rule is saved in the file only when it is not the usual largest spacing. Placing bars by hand in 3D or along a 3D path is not built yet.
+
 ## Laps and anchorage
 
-Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut into pieces of equal length, lapped. The table {{ui:Laps and anchorage}} lists every lap and every anchorage: what is needed, with the clause and its terms, and what the detail has.
+Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut into pieces, lapped. {{ui:Laps of the bar groups}} below the element's properties sets where the laps go (see "Where the laps go"). The table {{ui:Laps and anchorage}} lists every lap and every anchorage: what is needed, with the clause and its terms, and what the detail has.
 
 - A lap length of 0 means "as needed": the length the code gives, rounded up to 25 mm.
 - Type your own lap length to use it instead. If it is shorter than needed, it is a problem (see below), and it is marked * in the table.
 - Anchorage is measured from the support face to the bar's end inside the support. A beam with no known support says so instead of checking it.
 - A column standing on a footing laps with the footing's starter bars, and on another column with that column's bars: their lap is checked too.
+
+### Where the laps go
+
+{{ui:Laps on a group of bars}} offers three patterns. They apply to a beam's top and bottom bars, a column's bars, and the bars of a slab or wall.
+
+- {{ui:At equal steps}}: every bar of the group laps at the same sections, spread evenly along the run (how it was before).
+- {{ui:Staggered}}: every other bar laps further along, 1.3 lap lengths from its neighbor, so no more than half the bars lap at one section. The lap length is worked out for that share. In EN 1992-1-1 that is ρ1 and α6 of 8.7.3 (half the bars: α6 = 1.41 instead of 1.5). In ACI 318-19 the share does not change the length: the class set in Settings stays, and Class A is yours to choose only when at most half the bars lap and the steel provided is at least twice what is needed (DetailCraft does not know the steel needed). The schedule then lists the two cut lengths with a mark each, and the weight counts every lap.
+- {{ui:At positions}}: type the places of the lap centers, in millimeters along the member from its start (a beam from its start, a column from its base, a slab or wall along the bar from the edge). Every bar laps there. A place outside the bars or closer than one lap to another is not used and is listed under the checks; if the pieces are still longer than the stock length, that is listed too.
+
+{{ui:Mark a zone with no laps}} adds a zone (from, to, and the bars it covers: all, top or bottom), for the middle of a beam's bottom bars or the ends of a column. Laps keep out of it: a lap that touches a zone moves to the nearest place, in 25 mm steps, where every piece is still within the stock length. A lap that cannot is listed under the checks with its place, and stays where it was. A zone can bring the laps of two neighbors closer than the stagger distance.
+
+{{ui:Lapped bars are drawn}} chooses {{ui:Side by side}} (the lapped piece sits one bar diameter beside the other), {{ui:One line, a tick at each end of the lap}} or {{ui:One line, a lap mark}}. This also sets where the bars sit in the 3-D view and the IFC file, and the marks are drawn in the view and on the shop drawing; cut lengths and weights do not change.
+
+Not covered: bars cranked into a lap, mechanical couplers and welded splices, laps in bars that follow a curve or a free shape.
 
 **ACI 318-19** (SI): straight bars in tension 25.4.2.3 (the table, with ψt, ψe, ψg, λ), standard hooks 25.4.3.1 (ψr 1.6 and ψo 1.25 taken unless known otherwise), bars in compression 25.4.9.2, tension laps 25.5.2.1 (Class B, or Class A in the settings), compression laps 25.5.5.1.
 
@@ -82,6 +107,20 @@ The aggregate size is not known, so the clear spacing is checked without it.
 Choose {{ui:Add an opening}} under a selected slab or wall and set where it is and its size. Bars it crosses stop at cover from its edge. Trimmer bars are added each side, in the same layer, carrying half the area of the bars cut, one anchorage length past the opening. That is DetailCraft's starting rule, not a code clause: change the {{ui:Trimmer bars}} to the engineer's. Corner bars are not added.
 
 U-bars round a slab's free edges and at a wall's ends have legs one lap length long.
+
+## Mesh sheets
+
+A slab's bottom or top layer, and a wall's near or far face, can hold welded mesh sheets instead of bars. Under the selected element, choose {{ui:Mesh}} in {{ui:Reinforcement}} for the layer. The layer's bars are not made while the mesh is there; choose {{ui:Bars}} again and they come back.
+
+Type the sheet: the diameter and pitch of the wires along its length and across it, its length and width, how far each set of wires sticks out past the last wire of the other set, and which wires lie nearest the face. The values start as plain examples (8 mm wires at 200 mm both ways, a sheet 4800 by 2400 mm, laps of 250 mm). Set them to the sheet and the laps your engineer chose: DetailCraft has no table of standard sheets and applies no code rule for the lap, so what you type is what is laid. {{ui:Save as}} keeps a sheet type with the structure for the next layer; {{ui:Delete}} takes it away.
+
+The sheets are laid from the {{ui:Start corner}} in rows, each lapped over the last by the lap along the length and across. They are cut at the concrete's edge less the cover and round openings, and a piece narrower than one wire pitch is left out (the tab says how many). {{ui:Every second row starts with a half sheet}} staggers the joints; {{ui:Shift of all sheets}} moves every sheet, and the edges are cut again. The outer wire's centre lies the cover plus half its diameter from the face, and the inner wire sits against it.
+
+The plan under the form shows each sheet's outline, a diagonal and its mark: M1 for a full sheet, M1a, M1b for the cut sizes. Click a sheet to {{ui:Move}} it by a typed distance or {{ui:Take out}}; {{ui:Put back}} brings a sheet taken out back. Each change is one undo step. The 3D view draws every wire as a thin line, or only each sheet's outline above 500 sheets.
+
+{{ui:Mesh sheets to order}} lists the full sheets and the cut pieces by size with the number, the area laid, the area bought (each piece comes from one whole sheet; offcuts are not reused) and the weight of the wires laid at 7,850 kg/m³. {{ui:Mesh list as CSV}} or {{ui:Output}} › {{ui:More}} › {{ui:Mesh list (CSV)}} saves it as a spreadsheet file. The slab's or wall's shop drawing shows the sheets with their marks, the laps dimensioned once along and once across, and the cover. The bending schedule does not list mesh.
+
+The cover check reads the mesh at its face and at the edges and names the layer. The spacing and lap checks of the design code are not applied to mesh: the laps are as typed. Not covered: slabs that are not rectangles, sloped slabs, bent mesh and cages, mesh in beams, columns and footings, mesh in the IFC export (the sheets are left out of it).
 
 ## Bar marks and the bending schedule
 

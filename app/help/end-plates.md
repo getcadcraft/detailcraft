@@ -82,6 +82,32 @@ The connection still builds, but these appear under it and in the {{ui:Problems}
 - A plate wider than the column flange, or (on a web) wider than the space between the flanges; beam flanges that do not fit between them.
 - A bolt row too close to a beam flange, or a gauge too tight for the beam web and its weld.
 
+## Stiffeners in the column, in line with the beam flanges
+
+An end plate on a column flange can add stiffeners inside the column, between its flanges, at the levels of the beam's top and bottom flanges. In the Details panel set **Column stiffeners** to one side or both sides of the web.
+
+| Setting | Starting value | What it does |
+|---|---|---|
+| Column stiffeners | None | None, one side of the web, or both sides |
+| Column stiffener thickness | 12 | Plate thickness, centered on the beam flange |
+| Column stiffener width | 0 (full) | How far each plate reaches from the web, in mm. 0 = out to the flange tip |
+| Column stiffener corner clip | 20 | Corners cut off where the plate meets the web and the flange fillet |
+| Column stiffener weld | 6 | Fillet size, both sides of the plate |
+
+A stiffener is as long as the clear distance between the column flanges. It belongs to the column's assembly, so it shows in the parts list, the welds, the drawings, the shop drawing of the column, the IFC and NC files, and the clash check. A number that does not fit is changed to the nearest that does and listed in the Problems tab: a width past the flange tip is cut back to it, a clip smaller than the column's fillet is raised to the fillet, a clip larger than half the width or a quarter of the length is cut back.
+
+Stiffeners are for a beam into a column flange. At a joint to a column web none are added, and the Problems tab says so. If two beams frame into the column at one level, turn the stiffeners on at one of the two joints only. DetailCraft does not check the strength of the stiffened column.
+
+## Keep a connection's settings as a template
+
+Select a connection and use the **Templates** block in the Details panel. The full steps are in [Connection templates](topic:connection-templates).
+
+1. Type a name, choose where to keep it, and select {{ui:Save as template}}. **This project** saves it with the file and it can be undone. **My list on this computer** stays in this browser, for every project. A template of the same kind and name is replaced.
+2. To use one, pick it under **Use a template** and select {{ui:Use on this joint}}. To put it on several joints, select them all (they must be the same kind of connection) and use the Templates block that shows for the selection.
+3. {{ui:Save templates to file}} writes the project's list and your own list to one file; {{ui:Load templates from file}} adds the file's templates to the project.
+
+A template keeps every number and choice of its kind of connection. At each joint the numbers are fitted to the members there. A number that does not fit (a plate wider than the flange, a bolt gauge that puts the holes off the flange) is changed to the nearest that fits and listed under the block. If no value fits, that joint is skipped and named. For end plates the fit covers the plate width, the bolt gauge and the stiffeners; other kinds of connection take the numbers as they are.
+
 ## Copy it to every similar joint
 
 1. Select the connection you have set up.

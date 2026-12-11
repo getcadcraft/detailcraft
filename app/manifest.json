@@ -6,11 +6,11 @@
   ],
   "module": "detailcraft.js",
   "imports": {
-    "three": "/assets/vendor/three/current/three.module.js",
-    "three/addons/": "/assets/vendor/three/current/addons/",
-    "@noble/curves/": "/assets/vendor/noble-curves/current/",
-    "@noble/hashes/": "/assets/vendor/noble-hashes/current/",
-    "@noble/ciphers/": "/assets/vendor/noble-ciphers/current/"
+    "three": "/assets/vendor/three/0.186.1/three.module.js",
+    "three/addons/": "/assets/vendor/three/0.186.1/addons/",
+    "@noble/curves/": "/assets/vendor/noble-curves/2.4.0/",
+    "@noble/hashes/": "/assets/vendor/noble-hashes/2.4.0/",
+    "@noble/ciphers/": "/assets/vendor/noble-ciphers/2.4.0/"
   },
   "phone": true,
   "devices": true,

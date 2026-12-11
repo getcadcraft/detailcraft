@@ -38,10 +38,10 @@ export function mountPlant(ctx) {
 
   function openPlant({ id = null, kind = null } = {}) {
     ST.lastFocus = document.activeElement;
-    const body = el('div', { className: 'dc-plant-body' });
+    const body = el('div', { className: 'dc-plant-body dlg-body-cc' });
     const dlg = el('dialog', { className: 'dc-dialog dc-plant', 'aria-labelledby': 'dc-plant-h', dataset: { plant: '' } },
       el('div', { className: 'dc-dlg' },
-        el('div', { className: 'dc-dlg-head' }, el('h2', { className: 'dc-h', id: 'dc-plant-h' }, tr('plant.dlg.title')),
+        el('div', { className: 'dc-dlg-head dlg-head-cc' }, el('h2', { className: 'dc-h', id: 'dc-plant-h' }, tr('plant.dlg.title')),
           el('button', { type: 'button', className: 'dc-x', 'aria-label': tr('plant.dlg.close'), onclick: () => dlg.close() }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }))),
         body));
     dlg.addEventListener('close', () => { dlg.remove(); restoreFocus(); });
@@ -52,7 +52,7 @@ export function mountPlant(ctx) {
         const n = x.kind === 'rack' ? tr('plant.sum.rack', { bays: x.rec.bays.length, tiers: x.rec.tiers.length }) : x.kind === 'platform' ? tr('plant.sum.platform', { x: x.rec.spansX.reduce((a, b) => a + b, 0), y: x.rec.spansY.reduce((a, b) => a + b, 0) }) : x.kind === 'guard' ? tr('plant.sum.guard', { host: x.rec.host.plant || '-' }) : tr('plant.sum.ladder', { host: x.rec.host.plant || '-' });
         return el('li', { dataset: { plantRow: x.id } }, el('span', {}, label(x) + ' — ' + n),
           el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { plantEdit: x.id }, onclick: () => form(x.id, x.kind) }, tr('plant.btn.edit')),
-          el('button', { type: 'button', className: 'btn-line btn-sm-dc dc-danger', dataset: { plantDelete: x.id }, onclick: () => { const r = edit(tr('app.undo.plant.remove'), (tx) => { tx.removePlant(x.id); syncPiping(tx); }); if (r !== null) { print(tr('plant.removed', { id: x.id })); list(); } } }, tr('plant.btn.delete')));
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', dataset: { plantDelete: x.id }, onclick: () => { const r = edit(tr('app.undo.plant.remove'), (tx) => { tx.removePlant(x.id); syncPiping(tx); }); if (r !== null) { print(tr('plant.removed', { id: x.id })); list(); } } }, tr('plant.btn.delete')));
       });
       body.replaceChildren(
         el('p', { className: 'dc-note' }, tr('plant.dlg.lede')),
@@ -104,7 +104,7 @@ export function mountPlant(ctx) {
           const tiers = el('div', { className: 'dc-block' }, el('p', { className: 'dc-sub' }, tr('plant.f.tiers')));
           draft.tiers.forEach((t, i) => tiers.append(el('div', { className: 'dc-props', dataset: { plantTier: String(i) } },
             ...n('plant.f.tier.z', () => t.z, (v) => { t.z = v; }, { min: 500 }), ...sec('plant.f.tier.beam', () => t.beamSection, (v) => { t.beamSection = v; }), ...n('plant.f.tier.load', () => t.load || 0, (v) => { t.load = v; }, { min: 0 }),
-            draft.tiers.length > 1 ? el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => { draft.tiers.splice(i, 1); update(true); } }, tr('plant.btn.tier-del')) : '')));
+            draft.tiers.length > 1 ? el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: () => { draft.tiers.splice(i, 1); update(true); } }, tr('plant.btn.tier-del')) : '')));
           tiers.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { plantTierAdd: '' }, onclick: () => { const l = draft.tiers[draft.tiers.length - 1]; draft.tiers.push({ z: l.z + 2000, beamSection: l.beamSection, load: l.load || 0 }); update(true); } }, tr('plant.btn.tier-add')));
           p0.append(tiers);
           const more = el('div', { className: 'dc-props' },
@@ -142,7 +142,7 @@ export function mountPlant(ctx) {
           p0.append(tick('plant.f.knee', () => draft.kneeRail, (v) => { draft.kneeRail = v; }));
           const gaps = el('div', { className: 'dc-block' }, el('p', { className: 'dc-sub' }, tr('plant.f.gaps')), el('p', { className: 'dc-note' }, tr('plant.f.gaps.note')));
           draft.gaps.forEach((g, i) => gaps.append(el('div', { className: 'dc-props' }, ...n('plant.f.gap.edge', () => g.edge + 1, (v) => { g.edge = Math.max(0, Math.min(3, Math.round(v) - 1)); }), ...n('plant.f.gap.at', () => g.at, (v) => { g.at = v; }), ...n('plant.f.gap.width', () => g.width, (v) => { g.width = v; }, { min: 100 }),
-            el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => { draft.gaps.splice(i, 1); update(true); } }, tr('plant.btn.gap-del')))));
+            el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: () => { draft.gaps.splice(i, 1); update(true); } }, tr('plant.btn.gap-del')))));
           gaps.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => { draft.gaps.push({ edge: 0, at: 500, width: 1000 }); update(true); } }, tr('plant.btn.gap-add')));
           p0.append(gaps);
         } else {
@@ -219,7 +219,7 @@ export function mountPlant(ctx) {
         el('div', { className: 'dc-plant-cols' },
           el('div', { className: 'dc-plant-left' }, el('h3', { className: 'dc-sub' }, kindWord(kind) + (pid ? ' ' + pid : '')), fields),
           el('div', { className: 'dc-plant-right' }, el('figure', { className: 'dc-plant-fig' }, fig, el('figcaption', { className: 'dc-note' }, tr('plant.preview'))), out, msgs)),
-        el('div', { className: 'dc-dlg-foot' }, el('span', { className: 'dc-note' }, tr('plant.dlg.check')),
+        el('div', { className: 'dc-dlg-foot dlg-foot-cc' }, el('span', { className: 'dc-note' }, tr('plant.dlg.check')),
           el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { plantBack: '' }, onclick: list }, tr('plant.btn.back')), btnConn, btnOk));
       update(true);
     }

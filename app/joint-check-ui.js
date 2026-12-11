@@ -40,13 +40,14 @@ const noteText = (n) => word(('frame.joint.note.' + n).toLowerCase(), n);
 
 /** The table of components: Component | Clause | JRC page | Ed | Rd | Ed / Rd. */
 export function resultTable(res, attrs = {}) {
-  const head = el('tr', {}, ...['component', 'clause', 'page', 'ed', 'rd', 'ratio'].map((k) => el('th', { scope: 'col' }, t('frame.joint.col.' + k))));
+  const head = el('tr', {}, ...['component', 'clause', 'page', 'ed', 'rd', 'ratio'].map((k) => el('th', { scope: 'col', className: k === 'clause' || k === 'page' ? 'dc-joint-wide' : '' }, t('frame.joint.col.' + k))));
   const rows = res.rows.map((r) => el('tr', { className: r.ratio > 1 ? 'is-hard' : '', 'data-joint-row': r.id, 'data-ratio': r.ratio.toFixed(4) },
-    el('td', {}, word(('frame.joint.row.' + r.id).toLowerCase(), r.id) + (r.unverified ? ' (' + t('frame.joint.unverified') + ')' : r.simplified ? ' (' + t('frame.joint.simplified') + ')' : '')),
-    el('td', {}, r.clause), el('td', {}, 'p. ' + r.page),
+    el('td', {}, word(('frame.joint.row.' + r.id).toLowerCase(), r.id) + (r.unverified ? ' (' + t('frame.joint.unverified') + ')' : r.simplified ? ' (' + t('frame.joint.simplified') + ')' : ''),
+      el('small', { className: 'dc-joint-clause' }, r.clause + ', p. ' + r.page)),
+    el('td', { className: 'dc-joint-wide' }, r.clause), el('td', { className: 'dc-joint-wide' }, 'p. ' + r.page),
     el('td', { className: 'dc-num-cell' }, fmt(r.Ed, r.unit) + ' ' + r.unit), el('td', { className: 'dc-num-cell' }, fmt(r.Rd, r.unit) + ' ' + r.unit),
     el('td', { className: 'dc-num-cell' }, Number.isFinite(r.ratio) ? r.ratio.toFixed(3) : '∞')));
-  return el('table', { className: 'dc-table fa-table', 'data-joint-table': '', ...attrs }, el('thead', {}, head), el('tbody', {}, ...rows));
+  return el('table', { className: 'dc-table fa-table dc-joint-table', 'data-joint-table': '', ...attrs }, el('thead', {}, head), el('tbody', {}, ...rows));
 }
 
 // ------------------------------------------------------------------------------------------------------------- P1: one connection
@@ -54,7 +55,7 @@ export function resultTable(res, attrs = {}) {
 export function jointBlock(ctx, conn) {
   const { ST, edit, field, numIn, selectIn } = ctx;
   const state = ST.model.state;
-  const box = el('div', { className: 'dc-props dc-block', 'data-joint-check': conn.id });
+  const box = el('div', { className: 'dc-block dc-joint', 'data-joint-check': conn.id });
   box.append(el('p', { className: 'dc-sub' }, t('frame.joint.title')), el('p', { className: 'dc-note', 'data-joint-aid': '' }, t('frame.joint.aid')));
   const set = (patch) => edit(t('frame.joint.title'), (tx) => tx.updateConnection(conn.id, patch));
   const f = typedForces(conn), p = { ...EN_EXTRA[conn.type], ...conn.params };
@@ -77,8 +78,8 @@ export function jointBlock(ctx, conn) {
   if (res.skip === 'geometry') { box.append(el('p', { className: 'dc-note is-hard' }, t('frame.joint.geometry', { why: word(('frame.joint.geo.' + res.why).toLowerCase(), res.why || '') }))); return box; }
   if (!res.checked) { box.append(el('p', { className: 'dc-note', 'data-joint-state': 'not-checked' }, t('frame.joint.not-checked')), ...res.notes.map((n) => el('p', { className: 'dc-note' }, noteText(n)))); return box; }
   if (res.VRd != null) box.append(el('p', { className: 'dc-sub', 'data-joint-vrd': (res.VRd / 1000).toFixed(1) }, t('frame.joint.vrd', { v: (res.VRd / 1000).toFixed(1) })));
-  box.append(resultTable(res));
-  box.append(el('p', { className: res.ok ? 'dc-note' : 'dc-note is-hard', 'data-joint-state': res.ok ? 'ok' : 'fail', 'data-joint-governing': res.governing.id },
+  box.append(el('div', { className: 'dc-joint-scroll', 'data-joint-scroll': '' }, resultTable(res)));
+  box.append(el('p', { className: res.ok ? 'dc-note dc-joint-verdict is-pass' : 'dc-note is-hard dc-joint-verdict is-fail', 'data-joint-state': res.ok ? 'ok' : 'fail', 'data-joint-governing': res.governing.id },
     (res.ok ? t('frame.joint.pass') : t('frame.joint.fail')) + ' ' + t('frame.joint.gov', { name: word(('frame.joint.row.' + res.governing.id).toLowerCase(), res.governing.id), r: res.governing.ratio.toFixed(3) })));
   box.append(el('ul', { className: 'dc-msgs' }, ...[...new Set(res.notes)].map((n) => el('li', {}, noteText(n)))));
   return box;

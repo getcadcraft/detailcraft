@@ -34,6 +34,7 @@
  *      width b, both thicknesses t, radius = the outside corner radius.
  *   RO round HSS: the p. 9 header has no column for tubes; written as height D, flange width D, both thicknesses t,
  *      radius 0, and one contour, the tube seen from the front (v): L × D. No holes (DetailCraft has no tube holes).
+ * A plate with an outline (FX.852) has its true contour in AK (arcs by their radius) and its cutouts in IK.
  * Copes on channels and RHS are notched like an I's; an angle or a round tube with a cope is refused, and so is a round tube with holes.
  * Mitre ends (0.7.1 71.20, I-shapes only: DetailCraft makes them only on I-shapes): the header's skew cut angles (p. 9: "must be
  * given in any case"; web cuts as seen on the front face, flange cuts on the bottom face; positive anti-clockwise, p. 6 — from the
@@ -48,6 +49,7 @@
 import { STEEL_DENSITY as STEEL_KG_PER_M3 } from './profiles.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
+import { radiusOf, reverseLoop } from './plate.js';
 
 const f2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
 const pad = (s, n = 12) => String(s).padStart(n);
@@ -124,7 +126,20 @@ export function writeNc1(part, info) {
   };
   const copes = (part.cuts || []).filter((c) => c.kind === 'cope');
   const rect = (face, x0, x1, w) => ak(face, [[x0, 0], [x1, 0], [x1, w], [x0, w]]);
-  if (isPlate) rect('v', 0, L, p.b);
+  if (isPlate && part.outline) {
+    // FX.852: the true contour, y from the −u edge. A row's radius is the arc from that point to the next, + counter-clockwise
+    // (the standard's "Bloc external & internal contour"); the outer contour runs counter-clockwise, cutouts (IK) clockwise.
+    const contour = (type, loop) => {
+      lines.push(type);
+      for (let i = 0; i <= loop.length; i++) {
+        const a = loop[i % loop.length], b = loop[(i + 1) % loop.length];
+        const rad = i < loop.length ? radiusOf(a, b, a[2] || 0) : 0;
+        lines.push('  v' + pad(f2(a[0])) + pad(f2(a[1] + p.b / 2)) + pad(f2(rad)));
+      }
+    };
+    contour('AK', part.outline.pts);
+    for (const l of part.outline.inner || []) contour('IK', reverseLoop(l));
+  } else if (isPlate) rect('v', 0, L, p.b);
   else if (k === 'L') { rect('v', 0, L, p.b); rect('u', 0, L, p.h ?? p.b); }
   else if (k === 'CHS') rect('v', 0, L, p.D);
   else if (k === 'C') {

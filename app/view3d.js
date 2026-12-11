@@ -35,6 +35,7 @@
  *     state); textures are kept by hash between rebuilds and let go when no picture uses them.
  * ref = { kind: 'member'|'conn'|'footing'|'stair'|'picture', id }.
  */
+import { tessellate as tessellateOutline } from './plate.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { clipLoopV, endX } from './geom.js';
@@ -42,6 +43,7 @@ import { nodes as gridNodes } from './model.js';
 import { barPolyline, BARS } from './rebar.js';
 import { barOf as rcBarOf } from './rc-detail.js';   // 0.9 RC.1
 import { tessellate } from './rc/bars.js';
+import { meshWires, MESH_OUTLINE_ABOVE } from './rc/mesh.js';   // MW.407
 import { lassoMode, nextMode, thin } from './lasso-core.js';
 import { snapOffset } from './transform.js';
 import { onMouse, panButton } from './input-mouse.js';   // 0.5 IP.3: the menu style's wheel and buttons (input-detailcraft.js)
@@ -390,6 +392,27 @@ export class View3D {
           const bar = rcBarOf(g.bar);
           for (const pts of g.polys) drawBar(tessellate(pts, g.rc, 4), bar.db / 2, { kind: 'rc', id: el.id });
         }
+        // MW.501: lap marks (a tick at each end of a lap, or a bracket along it) when laps are drawn as one line
+        if (it.res.marks?.length) {
+          const segs = [];
+          for (const mk of it.res.marks) segs.push(v3(mk.pts[0]), v3(mk.pts[1]));
+          const ls = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs), this.mats.lapMark || (this.mats.lapMark = new THREE.LineBasicMaterial({ color: this.colors.bar })));
+          ls.userData.lapMarks = it.res.marks.length;
+          this.root.add(ls);
+        }
+        // welded mesh (MW.407): every wire as a thin line; above MESH_OUTLINE_ABOVE sheets only each sheet's outline (the tab says so)
+        for (const L of it.res.info?.mesh || []) {
+          const F = it.res.info.frame, segs = [], outline = rcb.mesh.laids.reduce((n, x) => n + x.pieces.length, 0) > MESH_OUTLINE_ABOVE;
+          const P = (u, v, n) => v3([F.O[0] + F.eu[0] * u + F.ev[0] * v + F.en[0] * n, F.O[1] + F.eu[1] * u + F.ev[1] * v + F.en[1] * n, F.O[2] + F.eu[2] * u + F.ev[2] * v + F.en[2] * n]);
+          for (const p of L.pieces) {
+            if (outline) { const [u0, v0, u1, v1] = p.rect, n = L.n.outer; const c = [P(u0, v0, n), P(u1, v0, n), P(u1, v1, n), P(u0, v1, n)]; for (let i = 0; i < 4; i++) segs.push(c[i], c[(i + 1) % 4]); }
+            else for (const w of meshWires(F, L, p)) segs.push(v3(w[0]), v3(w[1]));
+          }
+          if (!segs.length) continue;
+          const geo = new THREE.BufferGeometry().setFromPoints(segs);
+          const ls = new THREE.LineSegments(geo, this.mats.barLine || (this.mats.barLine = new THREE.LineBasicMaterial({ color: this.colors.bar })));
+          this.root.add(ls);
+        }
       }
       for (const g of rcb.loose) {
         const bar = rcBarOf(g.bar);
@@ -579,7 +602,7 @@ export class View3D {
     const pr = p.profile, loops = pr.loops;
     // the profile is told apart by its name and its measured shape (a model's own profile may share a catalog name): width, depth, area and the outline's size
     const key = pr.name + '|' + pr.width + '|' + pr.depth + '|' + pr.area + '|' + loops.length + '|' + loops.reduce((n, l) => n + l.length, 0) + '|' + Math.round(p.length * 1000)
-      + '|' + (p.cuts.length ? JSON.stringify(p.cuts) : '') + '|' + (p.endCuts ? JSON.stringify(p.endCuts) : '');
+      + '|' + (p.cuts.length ? JSON.stringify(p.cuts) : '') + '|' + (p.endCuts ? JSON.stringify(p.endCuts) : '') + (p.outline ? '|' + JSON.stringify(p.outline) : '');
     let ent = this.geoCache.get(key);
     if (!ent) {
       if (this.geoCache.size > 6000) this.geoCache.clear();
@@ -842,6 +865,7 @@ export class View3D {
   }
 
   nearestNode(px, py, touch = false) {
+    if (this.free) return this.freePoint(px, py, touch);   // FX.852: a point anywhere on a plane
     let best = null, bd = touch ? SNAP_TOUCH : SNAP_PX;
     for (const n of this.activeNodes()) {
       const s = this.toScreen(n.p);
@@ -852,6 +876,21 @@ export class View3D {
     return best;
   }
 
+  /** FX.852: the point under the pointer on this.free's plane { n, p, step }: a grid node there when close, else rounded to the step. */
+  freePoint(px, py, touch = false) {
+    const { n, p, step } = this.free, k = n.findIndex((v) => Math.abs(v) > 0.5);
+    let best = null, bd = touch ? SNAP_TOUCH : SNAP_PX;
+    for (const nd of this.nodeList || []) {
+      if (Math.abs(nd.p[k] - p[k]) > 0.5) continue;
+      const s = this.toScreen(nd.p), d = Math.hypot(s.x - px, s.y - py);
+      if (!s.behind && d < bd) { bd = d; best = nd; }
+    }
+    if (best) return best;
+    const r = this.canvas.getBoundingClientRect();
+    const hit = this.rayPlane({ x: px, y: py, w: r.width, h: r.height }, n, p);
+    if (!hit) return null;
+    return { p: hit.map((v, i) => (i === k ? p[i] : Math.round(v / step) * step + 0)), free: true };
+  }
   updateHover() {
     if (!this.placing || !this.lastPointer) { this.setHover(null); return; }
     this.setHover(this.nearestNode(this.lastPointer.x, this.lastPointer.y));
@@ -863,12 +902,14 @@ export class View3D {
   }
   drawOverlay() {
     this.clearGroup(this.overlay);
-    if (this.placing && this.hoverNode) {
+    if (this.placing && this.hoverNode && !this.free) {
       const s = new THREE.Mesh(new THREE.SphereGeometry(140, 16, 12), this.mats.hover);
       s.position.set(...this.hoverNode.p);
       s.renderOrder = 20;
       this.overlay.add(s);
     }
+    if (this.placing && this.free) this.drawSketch();   // FX.852
+    for (const c of this.cornerMarks?.at || []) { const l = this.label(c.text, c.p, 'center', this.cornerMarks.size); l.renderOrder = 21; l.material.depthTest = false; this.overlay.add(l); }
     if (this.placing && this.ghost && this.hoverNode) {
       const o = this.hoverNode.p;
       const pts = this.ghost.flatMap(([a, b]) => [v3([a[0] + o[0], a[1] + o[1], a[2] + o[2]]), v3([b[0] + o[0], b[1] + o[1], b[2] + o[2]])]);
@@ -905,6 +946,18 @@ export class View3D {
       }
     }
     this.render();
+  }
+
+  /** FX.852: the outline being drawn: its corners as dots of a fixed screen size, its edges, and a dashed edge to the pointer. */
+  drawSketch() {
+    const pts = (this.sketch || []).map(v3), to = this.hoverNode ? v3(this.hoverNode.p) : null;
+    const color = this.mats.hover.color;
+    const dots = (list, size) => { if (!list.length) return; const m = new THREE.Points(new THREE.BufferGeometry().setFromPoints(list), new THREE.PointsMaterial({ color, size, sizeAttenuation: false, depthTest: false })); m.renderOrder = 21; this.overlay.add(m); };
+    dots(pts, 8);
+    if (to) dots([to], 11);
+    const line = (list) => { if (list.length < 2) return; const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(list), new THREE.LineBasicMaterial({ color, depthTest: false })); l.renderOrder = 20; this.overlay.add(l); };
+    line(pts);
+    if (to && pts.length) line([pts[pts.length - 1], to]);
   }
 
   /** The part under a canvas point (CSS px) and where the ray meets it (mm), clipping respected. */
@@ -1121,6 +1174,7 @@ function transformed(src, m) {
 }
 
 export function partGeometry(p) {
+  if (p.outline) return shapedGeometry(p);   // FX.852
   const pr = p.profile, L = p.length;
   const copes = p.cuts.filter((c) => c.kind === 'cope');
   const cuts = new Set([0, L]);
@@ -1147,6 +1201,16 @@ export function partGeometry(p) {
   }
   const g = geos.length === 1 ? geos[0] : mergeSimple(geos);
   if (p.endCuts) cutEnds(g, p);
+  return g;
+}
+
+/** A shaped plate (FX.852): its outline (x along, y = u) extruded through the thickness, put into the part's (u, v, x) axes. */
+function shapedGeometry(p) {
+  const t = p.profile.t, vec = (l) => tessellateOutline(l).map(([x, y]) => new THREE.Vector2(x, y));
+  const shape = new THREE.Shape(vec(p.outline.pts));
+  for (const h of p.outline.inner || []) shape.holes.push(new THREE.Path(vec(h)));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, steps: 1, curveSegments: 1 });
+  g.applyMatrix4(new THREE.Matrix4().set(0, 1, 0, 0, 0, 0, 1, -t / 2, 1, 0, 0, 0, 0, 0, 0, 1));   // (x, y, depth) → (u = y, v = depth − t/2, x)
   return g;
 }
 

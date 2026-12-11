@@ -85,6 +85,10 @@ For BS 4449 bars the cut length is the BS 8666 formula of the bar's shape code (
 | Hook depth | Hook leg fits in the depth inside the cover | Warning, leg shortened |
 | Starter hooks | Hooks stay out of the cover | Warning |
 
+## Laps in long bars
+
+A bar longer than the stock length is cut into pieces that lap. The lap length is the code's: ACI 318-19 25.5.2.1 (Class A or Class B by the share of bars lapped at one section and the steel provided) and EN 1992-1-1 8.7.3 (α6 from the share lapped, 1.0 to 1.5). With the staggered pattern at most half the bars lap at one section, so the length is worked out for that share. Pieces of different length get their own bar marks, and the schedule weighs every lap. See "Where the laps go" in [Detail reinforced concrete](topic:reinforced-concrete#where-the-laps-go).
+
 ## Bending schedule columns
 
 The {{ui:Bending schedule}} tab and its CSV have these columns: Bar mark, Size, Shape, A (mm), B (mm), C (mm), Count, Cut length (mm), Total length (m), kg/m, Weight each (kg), Total weight (kg), Used for. The last row totals the count, length and weight.

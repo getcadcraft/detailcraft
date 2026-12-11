@@ -23,6 +23,12 @@ My objects is your own list of Library objects. Only you (and staff, for takedow
 
 {{ui:Place as a picture}} lays the object's plan drawing on a level as a reference picture at the object's own size, in the middle of the grid (on the plan's level in Plan, otherwise the lowest). Drag it into place; one {{ui:Undo}} takes it back. A reference picture is drawn in 3D and in Plan and is never part of the steel.
 
+## Folders and keeping a folder on this computer
+
+Sort your objects into folders (up to four levels): choose {{ui:New folder}}, then drag an object or a folder onto a folder row, or use {{ui:Move to}} on a card. {{ui:Rename}} and {{ui:Remove folder}} work on a folder; removing a folder moves its objects up one level and deletes none. Search looks through every folder. Folders are saved on your account, so they show in every app that has My objects.
+
+On a folder, {{ui:Keep on this computer}} stores its object files in this browser, with a mark that shows the room taken. With no connection the kept folders still list and their objects can still be used. {{ui:Refresh}} brings in changes and {{ui:Stop keeping}} frees the room. If the browser has no room or refuses to store files, nothing is stored and the panel says so.
+
 ## Good to know
 
 - Objects stay on your account, not in the file you are working on.

@@ -44,3 +44,9 @@ This is what changed in DetailCraft 0.12.1, a patch release to 0.12. It switches
 - The add-ons on your account load in every app when you are signed in, and an add-on can no longer start twice after a reload.
 - An add-on that opens its own screen clears the start card.
 - A new version of the Problems panel, one shared pen and stylus handler, About › Report a problem that can add the steps you took, the icon set on every button, and larger icons in the browser tab.
+
+## In the 0.14 lab build
+
+- DetailCraft: add column stiffeners in line with the beam's flanges at an end plate, and keep a connection's settings as a named template to put on many joints.
+- DetailCraft: stagger the laps in long bars or put them where you choose, keep zones free of laps, and pick how lapped bars are drawn.
+- Every app: Esc stops slow work, the same as the Stop button on the working card.

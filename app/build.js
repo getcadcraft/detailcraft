@@ -11,6 +11,8 @@
  *          main part an end/base plate is welded to), weight (kg) }
  * part.stair: the stair a stringer or tread belongs to (0.4 D23; ids "<stair>.stringerL", "<stair>.tread3" …; type
  * 'stringer' or 'plate'; the treads and the right stringer are attached to the left one, so a stair is one assembly).
+ * part.outline: a shaped plate's outline (plate.js; FX.852): its weight is that face × thickness, not the box.
+ * part.attachTo also comes from a member's own `attach` (a built-up member, an imported assembly); `weld` makes a fillet.
  * part.phase: the member's phase; a plate's is its main member's (0.4 D13). bolt.phase: its connection's (the main
  * member's). footing.phase likewise.
  * Hole x is measured along the part from its cut start; y is across the face (u on flanges and
@@ -27,6 +29,8 @@ import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
 import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
 import { t } from './i18n.js';
+import { outlineArea } from './plate.js';   // FX.852: plates with any outline
+import { STEEL_DENSITY } from './profiles.js';
 
 export const IFC_CLASS = { beam: 'IfcBeam', column: 'IfcColumn', brace: 'IfcMember', plate: 'IfcPlate', stringer: 'IfcMember' };
 const ROLE = { beam: 'build.role.beam', column: 'build.role.column', brace: 'build.role.brace', plate: 'build.role.plate' };
@@ -141,7 +145,7 @@ export function build(state, opts = {}) {
     // a member's part is a function of the member, its section, the cuts connections made on it and the holes they drilled (0.11 PERF.36)
     let pk = null;
     if (cache) {
-      pk = cache.mver.get(id) + '|' + d.setback.start + '|' + d.setback.end + '|' + (d.plane.start ? JSON.stringify(d.plane.start) : '') + '|' + (d.plane.end ? JSON.stringify(d.plane.end) : '') + '|' + (holeSrc.has(id) ? holeSrc.get(id).join('|') : '');
+      pk = cache.mver.get(id) + '|' + (d.m.attach && drafts.has(d.m.attach) ? 'a' : '') + '|' + d.setback.start + '|' + d.setback.end + '|' + (d.plane.start ? JSON.stringify(d.plane.start) : '') + '|' + (d.plane.end ? JSON.stringify(d.plane.end) : '') + '|' + (holeSrc.has(id) ? holeSrc.get(id).join('|') : '');
       const had = cache.parts.get(id);
       if (had && had.pk === pk) { keep(had.part); seenParts.set(id, had); continue; }
     }
@@ -170,10 +174,15 @@ export function build(state, opts = {}) {
       profile: d.profile, profileName: d.profile.name, material: d.m.material, frame: f, voff: d.voff, length: f.len,
       start: o, end: add(o, mul(f.x, f.len)), position: d.m.position, rotation: d.m.rotation, phase: d.m.phase || 1,
       holes: d.m.holes.map((h) => ({ face: h.face, x: h.x, y: h.y, d: h.d, id: h.id })), cuts: d.m.cuts.map((c) => ({ ...c })),
-      setback: { ...d.setback }, endCuts, attachTo: null,
+      setback: { ...d.setback }, endCuts, attachTo: d.m.attach && drafts.has(d.m.attach) ? d.m.attach : null,
+      ...(d.m.outline ? { outline: d.m.outline } : {}), ...(d.m.asmAs ? { asmAs: d.m.asmAs } : {}), ...(d.m.role ? { builtRole: d.m.role } : {}),
     };
     finish(made);
     if (cache) seenParts.set(id, { pk, part: made });
+  }
+  for (const [id, d] of drafts) {   // FX.852: the fillets of parts welded on by hand or by a built-up member
+    if (!(d.m.weld > 0) || !d.m.attach || !byId.has(id) || !byId.has(d.m.attach)) continue;
+    welds.push({ member: d.m.attach, kind: 'fillet', size: d.m.weld, between: [d.m.attach, id], length: byId.get(id).length, where: t('build.weld.both-sides') });
   }
   const plSeen = cache ? new Map() : null;
   for (const p of plates) {
@@ -188,7 +197,7 @@ export function build(state, opts = {}) {
     const madeP = {
       id: p.key, member: null, conn: p.conn, type: 'plate', role: p.role, ifc: 'IfcPlate', name: p.role,
       profile, profileName: profile.name, material: p.material, frame: f, voff: 0, length: f.len, start: p.start, end: p.end,
-      position: 'middle', rotation: p.rotation, holes: [], cuts: [], setback: { start: 0, end: 0 }, attachTo: p.attachTo, loose: !!p.loose,
+      position: 'middle', rotation: p.rotation, holes: [], cuts: [], setback: { start: 0, end: 0 }, attachTo: p.attachTo, loose: !!p.loose, ...(p.outline ? { outline: p.outline } : {}),   // 0.14 MW.502: a clipped stiffener
       phase: drafts.get(p.attachTo)?.m.phase || 1,
     };
     finish(madeP);
@@ -265,7 +274,8 @@ export function build(state, opts = {}) {
   for (const p of parts) {
     if (fresh.has(p)) {
       p.holes.sort((a, b) => a.x - b.x || a.y - b.y);
-      p.weight = p.profile.mass * p.length / 1000;        // gross: holes and copes are not deducted
+      p.weight = p.outline ? outlineArea(p.outline) * p.profile.t * (p.profile.density || STEEL_DENSITY) * 1e-9   // FX.852: the true face
+        : p.profile.mass * p.length / 1000;        // gross: holes and copes are not deducted
     }
     for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: p.role + ' ' + (p.name || '') }) });
   }

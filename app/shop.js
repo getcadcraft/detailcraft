@@ -11,6 +11,8 @@
  * side (web holes as circles, flange holes as hidden lines, copes notched), a top-flange plan when there are flange
  * holes, a section, hole and cope dimensions, a title block. A hollow section's walls and the hidden side of an angle are
  * hidden lines. Plates: the plate face with its holes, and its edge as the section.
+ * A plate with an outline (FX.852): the true shape with its corners numbered, the corner positions chained along the bottom
+ * and up the right side from the lower left corner, a point table (X, Y, edge radius), hole positions, cutouts.
  *
  *   shopSet(built, marks, info) → { sheets: [one sheet per part mark, with .mark and .partId], refused: [marks] }
  * makes the whole set at once, as the GA drawings are made: one sheet per mark, not per piece, in the marks' order.
@@ -21,6 +23,7 @@ import { textWidth } from './pdf.js';
 import { paperOf } from './paper.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
+import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200];
 const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
@@ -82,6 +85,11 @@ export function shopDrawing(part, info = {}) {
   if (H / nx < 30 * Math.min(k, 1)) ny = pickScale(H, Math.min(60 * k, roomH));
   const sx = 1 / nx, sy = 1 / ny;
   const ex = (x) => X0 + x * sx, ey = (y) => Y0 + (y + H / 2) * sy;
+  // a shaped plate (FX.852) is drawn at one scale, to its true outline
+  if (part.outline) {
+    const n = Math.max(pickScale(L, Math.max(120, SHEET.w - 150 - 55 * k)), pickScale(H, roomH));
+    return shapedDrawing(part, info, { SHEET, k, items, dims, P, T, C, dimH, dimV, uniq, X0, n, thin, center });
+  }
   const viewName = isPlate ? t('shopdwg.view.plate') : t('shopdwg.view.elevation');
   T(viewName + (nx === ny ? ' ' + ratio(nx) : ' — ' + t('shopdwg.view.two-scales', { length: ratio(nx), depth: ratio(ny) })), X0, Math.min(ey(H / 2) + 14, SHEET.h - 37), 3, { bold: true });
 
@@ -126,7 +134,7 @@ export function shopDrawing(part, info = {}) {
   dimH(ex(0), ex(L), yAll, ey(-h2) - 1, L);
   // face hole heights on the right, from the underside
   const ys = uniq(faceHoles.map((h) => h.y));
-  if (ys.length) {
+  if (ys.length && !part.outline) {
     const chain = [-h2, ...ys, h2];
     for (let i = 1; i < chain.length; i++) dimV(ey(chain[i - 1]), ey(chain[i]), ex(L) + 10, ex(L) + 1, chain[i] - chain[i - 1]);
   }
@@ -194,7 +202,13 @@ export function shopDrawing(part, info = {}) {
     T(t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
   }
 
-  // title block
+  titleBlock(part, info, { SHEET, P, T, thin });
+  return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: nx, depth: ny } };
+}
+
+/** The title block, sheet heading and sheet number of a part's drawing. */
+function titleBlock(part, info, { SHEET, P, T, thin }) {
+  const L = part.length;
   const tb = [SHEET.w - 190, 10, SHEET.w - 10, 64];
   P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
   const rows = [
@@ -216,8 +230,94 @@ export function shopDrawing(part, info = {}) {
   T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: part.profileName, length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
 
   T((info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + SHEET.key.replace('-', ' '), tb[2] - 2, tb[1] + 2.5, 1.9, { align: 'right' });
-  return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: nx, depth: ny } };
 }
+
+/** The sheet of a plate with an outline (FX.852). Coordinates are from the lower left corner of its box, as in its NC and DXF. */
+function shapedDrawing(part, info, g) {
+  const { SHEET, k, items, dims, P, T, C, dimH, dimV, uniq, X0, n, thin, center } = g;
+  const o = part.outline, L = part.length, w = part.profile.b, tk = part.profile.t, s = 1 / n;
+  const top = SHEET.h - 52, Y0 = top - Math.max(w * s, 20) - 4;       // the face hangs under its heading
+  const ex = (x) => X0 + x * s, ey = (y) => Y0 + (y + w / 2) * s;
+  T(t('shopdwg.view.plate') + ' ' + ratio(n), X0, top + 6, 3, { bold: true });
+  const loops = [o.pts, ...(o.inner || [])];
+  for (const l of loops) P(tessellate(l, 3).map(([x, y]) => [ex(x), ey(y)]), { w: 0.5, closed: true });
+  // corner numbers, just outside each corner (the same numbers as in the point table and in the app)
+  let no = 0;
+  const rows = [];
+  loops.forEach((l, li) => l.forEach((p, i) => {
+    no++;
+    const prev = l[(i + l.length - 1) % l.length], next = l[(i + 1) % l.length];
+    const a = [p[0] - prev[0], p[1] - prev[1]], b = [p[0] - next[0], p[1] - next[1]];
+    const al = Math.hypot(...a) || 1, bl = Math.hypot(...b) || 1;
+    let d = [a[0] / al + b[0] / bl, a[1] / al + b[1] / bl];
+    const dl = Math.hypot(...d);
+    d = dl > 1e-6 ? [d[0] / dl, d[1] / dl] : [0, 1];
+    const convex = (p[0] - prev[0]) * (next[1] - p[1]) - (p[1] - prev[1]) * (next[0] - p[0]) > 0;
+    const sg = (convex ? 1 : -1) * (li ? -1 : 1);
+    if (no <= 60) T(String(no), ex(p[0]) + sg * d[0] * 3, ey(p[1]) + sg * d[1] * 3 - 0.8, 2, { align: 'center', bold: true });
+    const r = radiusOf(p, next, p[2] || 0);
+    rows.push([String(no), fmt1(p[0]), fmt1(p[1] + w / 2), r ? fmt1(r) : '']);
+  }));
+  for (const h of part.holes) {
+    const r = Math.max(0.6, h.d / 2 * s);
+    C([ex(h.x), ey(h.y)], r, { w: 0.3 });
+    P([[ex(h.x) - r - 1, ey(h.y)], [ex(h.x) + r + 1, ey(h.y)]], center);
+    P([[ex(h.x), ey(h.y) - r - 1], [ex(h.x), ey(h.y) + r + 1]], center);
+  }
+  // positions along: every corner and hole, chained, then the overall length; up the right side the same for the heights
+  const pts = loops.flat();
+  // positions closer than their figures are left to the point and hole lists; too many: the overall only
+  const spaced = (vals) => { const out = [vals[0]], end = vals[vals.length - 1]; for (const v of vals.slice(1, -1)) if ((v - out[out.length - 1]) * s >= 4 && (end - v) * s >= 4) out.push(v); out.push(end); return out; };
+  const thinOut = (all, room) => { const vals = spaced(all); return vals.length > 2 && vals.length <= room ? vals : [vals[0], vals[vals.length - 1]]; };
+  const xs = thinOut(uniq([0, L, ...pts.map((p) => p[0]), ...part.holes.map((h) => h.x)]), 24);
+  const ys = thinOut(uniq([-w / 2, w / 2, ...pts.map((p) => p[1]), ...part.holes.map((h) => h.y)]), 16);
+  const yChain = ey(-w / 2) - 9;
+  if (xs.length > 2) for (let i = 1; i < xs.length; i++) dimH(ex(xs[i - 1]), ex(xs[i]), yChain, ey(-w / 2) - 1, xs[i] - xs[i - 1]);
+  dimH(ex(0), ex(L), yChain - 8, ey(-w / 2) - 1, L);
+  if (ys.length > 2) for (let i = 1; i < ys.length; i++) dimV(ey(ys[i - 1]), ey(ys[i]), ex(L) + 10, ex(L) + 1, ys[i] - ys[i - 1]);
+  dimV(ey(-w / 2), ey(w / 2), ex(L) + (ys.length > 2 ? 19 : 10), ex(L) + 1, w);
+  // the height of the left end too when it differs from the width (a tapered web: its two depths)
+  const left = uniq(pts.filter((p) => p[0] < 0.5).map((p) => p[1]));
+  if (left.length >= 2 && Math.abs(left[left.length - 1] - left[0] - w) > 0.5) dimV(ey(left[0]), ey(left[left.length - 1]), X0 - 8, ex(0) - 1, left[left.length - 1] - left[0]);
+
+  // point table, in columns under the face
+  let ly = yChain - 20;
+  T(t('shopdwg.points'), 30, ly, 2.8, { bold: true });
+  ly -= 5;
+  const head = [t('shopdwg.points.no'), 'X', 'Y', t('shopdwg.points.r')], colW = [10, 18, 18, 16], block = colW.reduce((a, c) => a + c, 0) + 6;
+  const perCol = Math.max(3, Math.floor((ly - 24) / 3.8) - 1), cols = Math.max(1, Math.min(Math.floor((SHEET.w - 225) / block), Math.ceil(rows.length / perCol)));
+  for (let c = 0; c < cols; c++) {
+    let x = 30 + c * block, y = ly;
+    head.forEach((h, i) => { T(h, x + colW.slice(0, i).reduce((a, q) => a + q, 0), y, 2.2, { bold: true }); });
+    P([[x, y - 1.2], [x + block - 6, y - 1.2]], thin);
+    for (const r of rows.slice(c * perCol, (c + 1) * perCol)) { y -= 3.8; r.forEach((v, i) => T(v, x + colW.slice(0, i).reduce((a, q) => a + q, 0), y, 2.2)); }
+  }
+  if (rows.length > cols * perCol) T(t('shopdwg.points.more', { n: rows.length - cols * perCol }), 30, 18, 2.2);
+
+  // section (the thickness), holes, notes
+  const CX = SHEET.w - 48 * Math.max(k, 1), CY = SHEET.h - 62;
+  const ns = pickScale(Math.max(w, tk), 40 * k), ss = 1 / ns;
+  T(t('shopdwg.view.section', { scale: ratio(ns) }), CX, CY + Math.max(tk * ss, 8) / 2 + 8, 3, { bold: true, align: 'center' });
+  P([[CX - w / 2 * ss, CY - tk / 2 * ss], [CX + w / 2 * ss, CY - tk / 2 * ss], [CX + w / 2 * ss, CY + tk / 2 * ss], [CX - w / 2 * ss, CY + tk / 2 * ss]], { w: 0.5, closed: true });
+  dimH(CX - w / 2 * ss, CX + w / 2 * ss, CY - tk / 2 * ss - 8, CY - tk / 2 * ss - 1, w);
+  T('t = ' + fmt1(tk), CX, CY - tk / 2 * ss - 15, 2.4, { align: 'center' });
+
+  let ny = yChain - 20;
+  const nx0 = Math.max(30 + cols * block + 8, SHEET.w - 185);
+  T(t('shopdwg.holes'), nx0, ny, 2.8, { bold: true });
+  const groups = new Map();
+  for (const h of part.holes) groups.set(h.d, (groups.get(h.d) || 0) + 1);
+  if (!groups.size) { ny -= 4.5; T(t('shopdwg.holes.none'), nx0, ny, 2.5); }
+  for (const [d, count] of groups) { ny -= 4.5; T(t('shopdwg.holes.plate', { n: count, d }), nx0, ny, 2.5); }
+  for (const h of part.holes.slice(0, 8)) { ny -= 3.8; T(t('shopdwg.hole.at', { d: fmt1(h.d), x: fmt1(h.x), y: fmt1(h.y + w / 2) }), nx0, ny, 2.2); }
+  if (info.weld) { ny -= 6; T(t('shopdwg.weld', { weld: info.weld }), nx0, ny, 2.5); }
+  ny -= 6; T(t('shopdwg.area', { area: (outlineArea(o) / 1e6).toFixed(4), cut: Math.round(outlinePerimeter(o)) }), nx0, ny, 2.4);
+  ny -= 4.5; T(t('shopdwg.origin'), nx0, ny, 2.2);
+
+  titleBlock(part, info, g);
+  return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: n, depth: n } };
+}
+const fmt1 = (v) => String(Math.round(v * 10) / 10 + 0);
 
 /**
  * Every part mark's shop drawing, in the marks' order: what would otherwise be made one selection at a time.

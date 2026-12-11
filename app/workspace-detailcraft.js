@@ -29,9 +29,9 @@ const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, 
   ['file', ['file.new', 'file.open', 'file.import', 'file.save']],
   ['edit', ['edit.undo', 'edit.redo', 'edit.move', 'edit.duplicate', 'edit.copy', 'edit.paste', 'edit.delete']],
   ['view', ['view.fit', 'view.3d', 'view.plan', 'view.elevation']],
-  ['place',['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.footing', 'place.stair', 'place.plant', 'place.concrete']],
+  ['place',['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.shape', 'place.taper', 'place.footing', 'place.stair', 'place.plant', 'place.concrete']],
   ['connect', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
-  ['output',['output.drawings', 'output.shop', 'output.rc-sheets', 'output.bom', 'output.report']],
+  ['output',['output.drawings', 'output.shop', 'output.rc-sheets', 'output.bom', 'output.report', 'output.cutdxf']],
 ];
 const MEMBER_KINDS = ['beam', 'column', 'brace', 'plate'];
 const CONN_KINDS = ['endplate', 'baseplate', 'sheartab', 'splice', 'gusset', 'mitre'];
@@ -202,8 +202,18 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
   const toolLabel = (t) => (t === 'select' ? '' : byId.has('place.' + t) ? label('place.' + t) : t === 'move' ? label('edit.move') : t === 'paste' ? label('edit.paste') : t);
   const vp3 = createViewports({ stage, getView: () => dc.view, getCanvas: () => stage.querySelector('.dc-canvas'), t: tr });
   window.detailcraftViewports = vp3;   // tests: layout, views (1 or 4), active
+  // 0.14 FX.993 (as CivilCraft's FX.971): with Properties in the left panel's palette the right panel holds nothing and steps aside, but an add-on's panel
+  // (api.ui.panelTab / panelSection draw in the right panel) is something to hold: the panel stays on screen while an add-on section is in it and is named Add-ons.
+  let propsAside = false;
+  const addonSections = () => right.querySelectorAll(':scope > .shell-addon-section');
+  function rightSync() {
+    const aside = propsAside && !addonSections().length;
+    root.classList.toggle('dc-ws-noright', aside); right.classList.toggle('ws-hide', aside);
+  }
+  new MutationObserver(() => { if (propsAside) { rightSync(); soon(); } }).observe(right, { childList: true });
   const adapter = {
     ...base,
+    panelNames: { rest: { el: right, name: tr('shell.ws.addons') } },
     viewports: vp3,   // 0.12 FX.306: the Multi-view style's four views of the 3D model (viewports-detailcraft.js)
     t: (k, v) => tr(k, v),
     actions: Object.keys(MAP),
@@ -262,13 +272,12 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     entered(c) {
       ctx = c;
       // Properties moved into the left panel's palette: the right panel steps aside. In the right panel (the toolbox layout's navigator) it stays.
-      const onLeft = c.block('palettes')?.place === 'left-panel';
-      root.classList.toggle('dc-ws-noright', onLeft);
-      if (onLeft) right.classList.add('ws-hide');
+      propsAside = c.block('palettes')?.place === 'left-panel';
+      rightSync();   // 0.14 FX.993: steps aside only while no add-on section is in it
       browserSig = ''; soon();
     },
-    leaving() { root.classList.remove('dc-ws-noright'); right.classList.remove('ws-hide'); },
-    left() { ctx = null; },
+    leaving() { propsAside = false; rightSync(); },
+    left() { ctx = null; propsAside = false; rightSync(); },
     resized() { dc.view?.resize?.(); },
     refresh(c) {
       if (c.has('palettes')) {

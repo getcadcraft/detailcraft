@@ -18,6 +18,7 @@
  */
 
 import { t } from './i18n.js';
+import { outlineArea } from './plate.js';
 
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
@@ -67,6 +68,24 @@ export function nestBars(pieces, { stock = [6000, 12000], kerf = 3, trim = 0, ke
 /** The bill of materials' part rows → nesting pieces (linear parts only: plates are cut from sheet, not bars). */
 export function piecesFromMarks(marks) {
   return marks.parts.filter((p) => p.type !== 'plate').map((p) => ({ mark: p.mark, profile: p.profile, material: p.material, length: p.length, count: p.count }));
+}
+
+/**
+ * FX.852: the plates to cut, one row per plate mark (header first, total last): thickness, material, the blank (the plate's
+ * box) and the true face area and weight. Plates are not nested: [] when there are none.
+ */
+export function plateCutTable(built, marks) {
+  const rows = marks.parts.filter((p) => p.type === 'plate' && built.byId.get(p.ids[0])?.profile.kind === 'PL');
+  if (!rows.length) return [];
+  let count = 0, area = 0, weight = 0;
+  const out = rows.map((r) => {
+    const p = built.byId.get(r.ids[0]);
+    const a = (p.outline ? outlineArea(p.outline) : p.length * p.profile.b) / 1e6;
+    count += r.count; area += a * r.count; weight += p.weight * r.count;
+    return [r.mark, String(p.profile.t), p.material, String(Math.round(p.length)), String(Math.round(p.profile.b)), t(p.outline ? 'nest.plate.shaped' : 'nest.plate.rect'), String(r.count), a.toFixed(4), p.weight.toFixed(2), (p.weight * r.count).toFixed(2)];
+  });
+  return [['mark', 'thickness', 'material', 'length', 'width', 'shape', 'count', 'area', 'each', 'total'].map((k) => t('nest.plate.' + k)), ...out,
+    [t('nest.total'), '', '', '', '', '', String(count), area.toFixed(4), '', weight.toFixed(2)]];
 }
 
 /**

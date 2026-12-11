@@ -121,3 +121,7 @@ Shortcuts reach DetailCraft only when the page has the keyboard. If a key does n
 ## Where Move lives
 
 There is no Move command: select a part and drag it across the level (hold {{key:Mod}} to drag up and down), or edit its {{ui:Start}} and {{ui:End}} in {{ui:Properties}}.
+
+## When the working card is up
+
+While the working card is on screen, {{key:Esc}} does what its Stop button does: it stops that job (the newest card, if several are up). It does nothing to a card that has no Stop button, and a text box or a dialog that has the focus keeps its own {{key:Esc}}. Work that never opens the card is not covered.

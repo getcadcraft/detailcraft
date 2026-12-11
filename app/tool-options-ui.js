@@ -18,6 +18,8 @@ export function mountToolOptions(ctx) {
 
   function toolOptions() {
     const out = [];
+    if (ST.tool === 'shape') return ctx.plateUi.shapeOptions();   // FX.852
+    if (ST.tool === 'taper') return [...ctx.plateUi.taperOptions(), addByGridForm()];
     if (ST.tool === 'footing') return ctx.footingForm(opts.footing, (patch) => { deepAssign(opts.footing, patch); renderProps(); }, true);
     if (ST.tool === 'stair') return ctx.stairForm(opts.stair, (patch) => { deepAssign(opts.stair, patch); renderProps(); }, true);
     const o = opts[ST.tool];
@@ -125,13 +127,15 @@ export function mountToolOptions(ctx) {
     const rows = [[tr('app.k.members'), mem.length ? mem.length + ' (' + typeText + ')' : ''], [tr('app.k.connections'), conns.length || ''], [tr('app.k.footings'), foots.length || ''], [tr('pic.k.pictures'), of('picture').length || ''], [tr('app.k.steel'), steel ? tr('app.multi.steel', { kg: ctx.kg(steel) }) : '']];
     for (const [k, v] of rows) if (v !== '') dl.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, String(v)));
     const copyable = mem.length + foots.length > 0;
+    const cobjs = conns.map((id) => ST.model.connection(id)).filter(Boolean);
+    const tplBlock = cobjs.length > 1 && cobjs.every((c) => c.type === cobjs[0].type) ? [ctx.templateBlock(cobjs)] : [];   // 0.14 MW.502: Use a template on every selected joint of one kind
     const acts = el('div', { className: 'dc-actions' },
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => act('copy'), disabled: !copyable }, tr('app.btn.copy')),
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => act('duplicate'), disabled: !copyable }, tr('app.btn.duplicate')),
-      el('button', { type: 'button', className: 'btn-line btn-sm-dc dc-danger', onclick: deleteSelection }, tr('app.btn.delete')));
+      el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: deleteSelection }, tr('app.btn.delete')));
     const phs = new Set([...mem.map((m) => m.phase || 1), ...foots.map((id) => ST.model.footing(id)?.phase || 1)]);
     const phaseRow = mem.length + foots.length ? [el('div', { className: 'dc-props dc-block' }, ...phaseField(ST.multi, phs.size === 1 ? [...phs][0] : null))] : [];
-    return [dl, ...phaseRow, ...ctx.manyEditor(mem.map((m) => m.id)), ...ctx.xfBlock(ST.multi), acts, el('p', { className: 'dc-note' }, tr('app.multi.note'))];
+    return [dl, ...phaseRow, ...ctx.plateUi.multiAssembly(mem.map((m) => m.id)), ...ctx.manyEditor(mem.map((m) => m.id)), ...tplBlock, ...ctx.xfBlock(ST.multi), acts, el('p', { className: 'dc-note' }, tr('app.multi.note'))];
   }
 
   return { profileOptions, materialOptions, positionOptions, toolOptions, addByGridForm, pasteOptions, multiProps };

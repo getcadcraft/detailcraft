@@ -33,7 +33,7 @@
  *   bolt_add         edit    loose bolts or anchor rods (Model.addBolt)
  *   undo             edit    undoes the assistant's last steps (others' only with any: true)
  *   model_save       save    the app's own Save
- *   model_export     export  IFC, NC files, BOM, bending schedule, KISS or cut list: the app's own download
+ *   model_export     export  IFC, NC files, BOM, bending schedule, KISS or cut list: to a path in Studio (no window) or the app's own download
  *   usd_export       export  the steel model as OpenUSD (.usda, .usdc, .usdz), to a path in Studio or a download (0.7 AS.6)
  * (app.usd(format) → { data, report, name, type } and app.download(name, data, type) are the page's)
  */
@@ -366,9 +366,22 @@ export function detailTools(app) {
     },
     {
       name: 'model_export', group: 'export', title: 'Export',
-      description: 'One of DetailCraft\'s own exports, downloaded as the Output buttons do: ifc (IFC4), nc (DSTV NC files, zipped), bom (CSV), bending (bending schedule CSV), kiss (KISS file), cutlist (cut list CSV).',
-      inputSchema: obj({ format: { description: 'ifc, nc, bom, bending, kiss or cutlist.', type: 'string', enum: ['ifc', 'nc', 'bom', 'bending', 'kiss', 'cutlist'] } }, ['format']),
-      run: async (a) => { await app.exports[a.format](); return { exported: a.format }; },
+      description: 'One of DetailCraft\'s own exports: ifc (IFC4, a .ifc file), nc (DSTV NC files, a .zip), bom (CSV), bending (bending schedule CSV), kiss (KISS file), cutlist (cut list CSV). With a path (Studio) the file is written there with no window, inside the folders the person allowed (Settings › Assistants › Folders). WITHOUT a path it downloads the way the Output buttons do, and in Studio that opens a Save As window and waits for a person: give a path in Studio.',
+      inputSchema: obj({
+        format: { description: 'ifc, nc, bom, bending, kiss or cutlist.', type: 'string', enum: ['ifc', 'nc', 'bom', 'bending', 'kiss', 'cutlist'] },
+        path: { type: 'string', minLength: 1, maxLength: 4096, description: 'Studio: the file to write (.ifc for ifc, .zip for nc, .csv for bom, bending and cutlist) inside the folders the person allowed; without it the export downloads (a Save As window in Studio).' },
+        overwrite: { description: 'true replaces an existing file at the path (default false: an existing file is never overwritten).', type: 'boolean', default: false },
+      }, ['format']),
+      run: async (a) => {
+        if (!a.path) { await app.exports[a.format](); return { exported: a.format, downloaded: true }; }
+        const F = getHost({ app: 'detailcraft' }).control.files;
+        if (!F.available) throw new Error('File paths work only in CadCraft Studio (the desktop app).');
+        const EXT = { ifc: 'ifc', nc: 'zip', bom: 'csv', bending: 'csv', cutlist: 'csv' }[a.format];
+        if (EXT && !new RegExp('\\.' + EXT + '$', 'i').test(a.path)) throw new ToolError('invalid_argument', 'A ' + a.format + ' export is a .' + EXT + ' file.', { next: ['Give a path ending in .' + EXT + '.'] });
+        const r = await F.into(a.path, () => app.exports[a.format](), { overwrite: a.overwrite });
+        if (!r.written.length) throw new ToolError('failed', r.errors[0] || 'Nothing was written to ' + a.path + '.', { next: ['If the file exists, call model_export again with overwrite true.', 'Check the path is inside the allowed folders.'] });
+        return { exported: a.format, path: r.written[0], written: r.written };
+      },
     },
     {
       name: 'usd_export', group: 'export', title: 'Export USD',

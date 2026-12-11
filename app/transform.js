@@ -26,6 +26,7 @@
 import { frame, voffFor, dot, sub } from './geom.js';
 import { getProfile, plateName } from './profiles.js';
 import { membersOf } from './connections.js';
+import { mirrorOutline } from './plate.js';
 
 const R = Math.PI / 180;
 const I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
@@ -139,7 +140,8 @@ export function transformRefs(tx, state, refs, xf) {
     const prof = getProfile(m.profile, state.profiles);
     const out = transformMember(m, xf, prof?.kind, prof?.kind === 'L' && prof.h !== undefined && prof.h !== prof.b);
     if (out.note === 'angle-offset' && prof) angleShift(m, prof, out, xf);
-    tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts });
+    tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts,
+      ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}) });   // FX.852: the outline turns over with its holes
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end
     n++;
   }
@@ -256,7 +258,7 @@ export function manyPatchable(state, ids) {
   const plateDim = (m, k) => getProfile(m.profile, state.profiles)?.[k];
   gather('profile', (m) => m.type !== 'plate', (m) => m.profile);
   gather('plateT', (m) => m.type === 'plate', (m) => plateDim(m, 't'));
-  gather('plateW', (m) => m.type === 'plate', (m) => plateDim(m, 'b'));
+  gather('plateW', (m) => m.type === 'plate' && !m.outline, (m) => plateDim(m, 'b'));   // a shaped plate's width is its outline's
   gather('material', () => true, (m) => m.material);
   gather('position', (m) => m.type !== 'plate', (m) => m.position);
   gather('rotation', () => true, (m) => m.rotation);
@@ -272,7 +274,7 @@ export function applyToMany(tx, state, ids, field, value) {
     if (!set.has(m.id)) continue;
     let patch = null;
     if (field === 'profile' && m.type !== 'plate') patch = { profile: value };
-    else if ((field === 'plateT' || field === 'plateW') && m.type === 'plate') {
+    else if ((field === 'plateT' || field === 'plateW') && m.type === 'plate' && !(field === 'plateW' && m.outline)) {
       const p = getProfile(m.profile, state.profiles);
       const t = field === 'plateT' ? Number(value) : p?.t ?? 20, w = field === 'plateW' ? Number(value) : p?.b ?? 200;
       if (!(t > 0 && w > 0)) throw new Error('bad-plate');

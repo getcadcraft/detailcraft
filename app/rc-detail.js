@@ -17,6 +17,7 @@
 import { BARS } from './rebar.js';
 import { cleanElement, cleanSettings, elementBars, checkElement, bodyOf, SETTINGS_DEFAULTS, DEFAULTS, KINDS } from './rc/elements.js';
 import { rcSchedule } from './rc/schedule.js';
+import { cleanSheetType, assignMarks, meshList } from './rc/mesh.js';
 import { cleanLoose, classify } from './rc/loose.js';
 import { outDims, centerLength } from './rc/bars.js';
 import { t } from './i18n.js';
@@ -55,6 +56,8 @@ export function cleanRc(j, uid = (id, p) => id || p + '1') {
   if (!j || typeof j !== 'object') return null;
   const out = { settings: cleanSettings(j.settings), elements: [], loose: [] };
   const warnings = [];
+  const mt = cleanMeshTypes(j.meshTypes);   // MW.407: saved mesh sheet types (kept with the structure; a file from before has none)
+  if (mt.length) out.meshTypes = mt;
   for (const e of (Array.isArray(j.elements) ? j.elements : []).slice(0, MAX_ELEMENTS)) {
     const r = cleanElement(e, barsMap);
     if (!r.ok) { warnings.push(errText(r)); continue; }
@@ -70,7 +73,18 @@ export function cleanRc(j, uid = (id, p) => id || p + '1') {
   }
   if (dropped) warnings.push(t('rc.warn.loose-dropped', { n: dropped }));
   out.warnings = warnings;
-  return out.elements.length || out.loose.length || j.settings ? out : null;
+  return out.elements.length || out.loose.length || j.settings || mt.length ? out : null;
+}
+
+/** The saved sheet types of a file: named, each cleaned, no repeated name, at most 100. */
+export function cleanMeshTypes(list) {
+  const out = [], seen = new Set();
+  for (const x of (Array.isArray(list) ? list : []).slice(0, 100)) {
+    const r = cleanSheetType(x);
+    if (!r.ok || !r.type.name || seen.has(r.type.name)) continue;
+    seen.add(r.type.name); out.push(r.type);
+  }
+  return out;
 }
 
 /** Element labels: its name, else "Concrete beam 2" (numbered per kind in the model's order). */
@@ -118,8 +132,21 @@ export function rcBuild(state) {
     items.push(it); byId.set(el.id, it);
   }
   const loose = looseGroups(rc?.loose || []);
+  // mesh sheets: marked over the whole structure, one list (MW.407)
+  const meshLaids = items.flatMap((i) => i.res.info?.mesh || []);
+  assignMarks(meshLaids);
+  const mesh = { ...meshList(meshLaids), laids: meshLaids };
   const schedule = rcSchedule([...items.map((i) => ({ el: i.el, groups: i.res.groups })), ...(loose.length ? [{ el: { id: 'loose', kind: 'loose' }, groups: loose }] : [])], { bars: barsMap, barOf, roleLabel: roleText });
-  return { items, loose, schedule, byId, settings, labels: rcLabels(rc) };
+  return { items, loose, schedule, byId, settings, mesh, labels: rcLabels(rc) };
+}
+
+/** The mesh list as a table (header, rows, total) for the tab and the CSV: sizes in mm, areas in m², weight in kg. */
+export function meshTable(mesh) {
+  const m2 = (v) => Math.round(v / 1e4) / 100, kg = (v) => Math.round(v * 100) / 100;
+  const head = ['rc.mesh.col.mark', 'rc.mesh.col.kind', 'rc.mesh.col.length', 'rc.mesh.col.width', 'rc.mesh.col.count', 'rc.mesh.col.wl', 'rc.mesh.col.wc', 'rc.mesh.col.laid', 'rc.mesh.col.bought', 'rc.mesh.col.kg'].map((k) => t(k));
+  const rows = mesh.rows.map((r) => [r.mark, t(r.full ? 'rc.mesh.kind.full' : 'rc.mesh.kind.cut'), Math.round(r.length), Math.round(r.width), r.count, r.nL, r.nC, m2(r.areaLaid), m2(r.areaBought), kg(r.weight)]);
+  const T = mesh.totals;
+  return [head, ...rows, [t('rc.mesh.col.total'), '', '', '', T.count, '', '', m2(T.areaLaid), m2(T.areaBought), kg(T.weight)]];
 }
 
 export function mergeSchedule(foot, rcs) {
@@ -137,6 +164,7 @@ export function checkText(c) {
   if (vars.from) vars.from = t('rc.from.' + vars.from);
   if (vars.dir) vars.dir = vars.dir.toUpperCase();
   if (vars.kind) vars.kind = t('rc.lapkind.' + vars.kind);
+  if (vars.layer && /^(bottom|top|near|far)$/.test(vars.layer)) vars.layer = t('rc.mesh.layer.' + vars.layer);
   return t('rc.chk.' + c.code, vars);
 }
 /** The checks the Problems panel shows: failures, and anchorage nobody can check because the support is not known. */

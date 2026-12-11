@@ -15,6 +15,7 @@
  * Words come from the app's language file (t()).
  */
 import { t } from './i18n.js';
+import { outlineArea, outlinePerimeter } from './plate.js';
 import { BARS } from './rebar.js';
 import { boltList } from './marks.js';
 import { toCsv } from './csv.js';
@@ -23,7 +24,7 @@ import { paperOf } from './paper.js';
 
 const kg1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 const m2 = (v) => (Math.round(v * 100) / 100).toFixed(2);
-export const paintArea = (part) => part.profile.perimeter * part.length / 1e6;
+export const paintArea = (part) => (part.outline ? (2 * outlineArea(part.outline) + outlinePerimeter(part.outline) * part.profile.t) / 1e6 : part.profile.perimeter * part.length / 1e6);
 
 export function phaseReport(state, built, marks, schedule) {
   const phases = (state.phases?.length ? state.phases : [{ n: 1, name: '' }]).map((p) => ({ n: p.n, name: p.name, rows: [], bolts: [], rebar: 0, totals: { parts: 0, weight: 0, paint: 0, bolts: 0, rebar: 0 } }));

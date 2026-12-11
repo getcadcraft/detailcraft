@@ -48,9 +48,9 @@ export function mountIfcImport(ctx) {
     body.push(el('p', { className: 'dc-note' }, tr('app.ifc.rep.note')));
     const dlg = el('dialog', { className: 'dc-dialog dc-report-dlg', 'aria-labelledby': 'dc-rep-h' },
       el('div', { className: 'dc-dlg' },
-        el('div', { className: 'dc-dlg-head' }, el('h2', { className: 'dc-h', id: 'dc-rep-h' }, tr('app.ifc.rep.title', { file: fileName }))),
-        el('div', { className: 'dc-report-body', dataset: { importReport: '' } }, ...body),
-        el('div', { className: 'dc-dlg-foot' }, el('button', { type: 'button', className: 'btn-plot btn-sm-dc', dataset: { key: 'ok' } }, tr('app.ok')))));
+        el('div', { className: 'dc-dlg-head dlg-head-cc' }, el('h2', { className: 'dc-h', id: 'dc-rep-h' }, tr('app.ifc.rep.title', { file: fileName }))),
+        el('div', { className: 'dc-report-body dlg-body-cc', dataset: { importReport: '' } }, ...body),
+        el('div', { className: 'dc-dlg-foot dlg-foot-cc' }, el('button', { type: 'button', className: 'btn-plot btn-sm-dc', dataset: { key: 'ok' } }, tr('app.ok')))));
     dlg.addEventListener('click', (e) => { if (e.target.closest('button[data-key]')) dlg.close(); });
     dlg.addEventListener('close', () => { dlg.remove(); restoreFocus(); });
     root.append(dlg);

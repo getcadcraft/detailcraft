@@ -25,7 +25,7 @@ export function mountFootingStair(ctx) {
       el('p', { className: 'dc-note' }, tr(BARS.get(f.mat.barX)?.set === 'bs' ? 'app.bars.note.bs' : 'app.bars.note', { m3: footingVolume(f).toFixed(2), source: BARS.get(f.mat.barX)?.set === 'bs' ? BAR_SOURCE_BS : BAR_SOURCE }))));
     if (ft?.problems.length) out.push(el('ul', { className: 'dc-msgs' }, ...ft.problems.map((x) => el('li', {}, x.text))));
     out.push(...xfBlock([{ kind: 'footing', id: f.id }]));
-    out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc dc-danger', onclick: deleteSelection }, tr('app.btn.delete'))));
+    out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: deleteSelection }, tr('app.btn.delete'))));
     return out;
   }
   /** 0.8 PANEL-COMPACT: the footing's fields in the shared property grid (assets/js/app-propgrid.js, manifest "propgrid"): categories,
@@ -129,7 +129,7 @@ export function mountFootingStair(ctx) {
       out.push(el('p', { className: 'dc-note' }, tr('app.stair.props-note')));
     }
     out.push(...xfBlock([{ kind: 'stair', id: x.id }]));
-    const acts = el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc dc-danger', onclick: deleteSelection }, tr('app.btn.delete')));
+    const acts = el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: deleteSelection }, tr('app.btn.delete')));
     out.push(acts);
     return out;
   }

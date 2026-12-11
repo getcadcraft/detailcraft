@@ -17,6 +17,11 @@
  */
 // more actions in a group's "More" menu, so the toolbar stays one row at 1440 px: group id → [summary title, items]
 $__groupMore = [
+    // FX.852: plates by their outline and the tapered welded beam
+    'place' => [Lang::t('tool.place.more.title'), [
+        ['tool:shape', Lang::t('page.tool.shape'), Lang::t('page.tool.shape.title')],
+        ['tool:taper', Lang::t('page.tool.taper'), Lang::t('page.tool.taper.title')],
+    ]],
     'connect' => [Lang::t('tool.conn.more.title'), [
         ['sheartabs', Lang::t('page.tool.sheartabs'), Lang::t('page.tool.sheartabs.title')],
         ['splice', Lang::t('page.tool.splice'), Lang::t('page.tool.splice.title')],
@@ -27,8 +32,10 @@ $__groupMore = [
     'output' => [Lang::t('tool.out.more.title'), [
         ['bending', Lang::t('page.tool.bending'), Lang::t('page.tool.bending.title')],
         ['rc-sheets', Lang::t('rc.menu.sheets'), Lang::t('rc.menu.sheets.title')],   // 0.9 RC.1: reinforcement shop drawings (rc-ui.js)
+        ['rc-mesh', Lang::t('rc.mesh.menu'), Lang::t('rc.mesh.menu.title')],   // MW.407: the mesh list as CSV
         ['report', Lang::t('tool.report'), Lang::t('tool.report.title')],
         ['kiss', Lang::t('tool.kiss'), Lang::t('tool.kiss.title')],
+        ['cutdxf', Lang::t('page.tool.cutdxf'), Lang::t('page.tool.cutdxf.title')],   // FX.852
         ['ids', Lang::t('ids.menu'), Lang::t('ids.menu.title')],   // 0.7.1 71.25: Check against IDS… (ids-ui.js); in More so the toolbar stays one row
     ]],
 ];
@@ -194,9 +201,9 @@ $__tools = [
   <section class="dc-stage" aria-label="<?= Lang::e('page.stage.label') ?>" data-stage>
     <div class="dc-viewbar" role="group" aria-label="<?= Lang::e('page.view.label') ?>">
       <div class="dc-seg" role="radiogroup" aria-label="<?= Lang::e('page.view.label') ?>">
-        <button type="button" role="radio" aria-checked="true" data-view="3d"><?= Lang::e('page.view.3d') ?></button>
-        <button type="button" role="radio" aria-checked="false" data-view="plan"><?= Lang::e('page.view.plan') ?></button>
-        <button type="button" role="radio" aria-checked="false" data-view="elevation"><?= Lang::e('page.view.elevation') ?></button>
+        <button type="button" class="btn-line btn-xs-cc" role="radio" aria-checked="true" data-view="3d"><?= Lang::e('page.view.3d') ?></button>
+        <button type="button" class="btn-line btn-xs-cc" role="radio" aria-checked="false" data-view="plan"><?= Lang::e('page.view.plan') ?></button>
+        <button type="button" class="btn-line btn-xs-cc" role="radio" aria-checked="false" data-view="elevation"><?= Lang::e('page.view.elevation') ?></button>
       </div>
       <label class="visually-hidden" for="dc-vlevel"><?= Lang::e('page.view.level') ?></label>
       <select id="dc-vlevel" class="dc-select dc-vsel" data-vlevel hidden></select>
@@ -207,7 +214,7 @@ $__tools = [
         <input type="text" inputmode="decimal" id="dc-vdepth" class="dc-input" data-vdepth autocomplete="off" aria-label="<?= Lang::e('page.view.depth.title') ?>">
         <span class="dc-muted"><?= Lang::e('page.view.depth.unit') ?></span>
       </span>
-      <button type="button" class="dc-vbtn" data-act="fit" title="<?= Lang::e('page.view.fit.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.fit') ?></span></button>
+      <button type="button" class="dc-vbtn btn-icon-cc" data-act="fit" title="<?= Lang::e('page.view.fit.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.fit') ?></span></button>
     </div>
     <canvas class="dc-canvas" data-canvas aria-label="<?= Lang::e('page.stage.canvas') ?>"></canvas>
     <div class="dc-hint" data-hint>
@@ -254,7 +261,7 @@ $__tools = [
 
   <dialog class="dc-dialog" data-shop aria-labelledby="dc-shop-h">
     <div class="dc-dlg">
-      <div class="dc-dlg-head">
+      <div class="dc-dlg-head dlg-head-cc">
         <h2 class="dc-h" id="dc-shop-h" data-shop-h><?= Lang::e('page.tool.shop') ?></h2>
         <label class="visually-hidden" for="dc-shop-sheet"><?= Lang::e('page.dlg.shop.sheet') ?></label>
         <select id="dc-shop-sheet" class="dc-select dc-paper-sel" data-shop-sheet title="<?= Lang::e('page.dlg.shop.sheet') ?>"></select>
@@ -263,7 +270,7 @@ $__tools = [
         <button type="button" class="dc-x" data-shop-close aria-label="<?= Lang::e('page.dlg.close') ?>"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </div>
       <div class="dc-shop-body"><canvas data-shop-canvas aria-label="<?= Lang::e('page.dlg.shop.preview') ?>"></canvas></div>
-      <div class="dc-dlg-foot">
+      <div class="dc-dlg-foot dlg-foot-cc">
         <span class="dc-note" data-shop-note></span>
         <button type="button" class="btn-plot btn-sm-dc" data-shop-pdf><i class="bi bi-download" aria-hidden="true"></i> <?= Lang::e('page.dlg.shop.pdf') ?></button>
         <button type="button" class="btn-plot btn-sm-dc" data-shop-all><i class="bi bi-files" aria-hidden="true"></i><span></span></button>
@@ -273,7 +280,7 @@ $__tools = [
 
   <dialog class="dc-dialog" data-dwg aria-labelledby="dc-dwg-h">
     <div class="dc-dlg">
-      <div class="dc-dlg-head">
+      <div class="dc-dlg-head dlg-head-cc">
         <h2 class="dc-h" id="dc-dwg-h"><?= Lang::e('page.dlg.drawings.title') ?></h2>
         <label class="visually-hidden" for="dc-dwg-sheet"><?= Lang::e('page.dlg.drawings.sheet') ?></label>
         <select id="dc-dwg-sheet" class="dc-select dc-dwg-sel" data-dwg-sheet></select>
@@ -289,7 +296,7 @@ $__tools = [
         <button type="button" class="btn-line btn-sm-dc" data-issue-all></button>
       </div>
       <div class="dc-shop-body"><canvas data-dwg-canvas aria-label="<?= Lang::e('page.dlg.drawings.preview') ?>"></canvas></div>
-      <div class="dc-dlg-foot">
+      <div class="dc-dlg-foot dlg-foot-cc">
         <span class="dc-note" data-dwg-note></span>
         <label class="visually-hidden" for="dc-dwg-format"><?= Lang::e('dwg.format.label') ?></label>
         <select id="dc-dwg-format" class="dc-select dc-paper-sel" data-dwg-format title="<?= Lang::e('dwg.format.title') ?>">

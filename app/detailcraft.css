@@ -73,21 +73,10 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-note { color: var(--ink-2); font-size: .875rem; margin: .5rem 0 0; }
 .dc-note:first-child { margin-top: 0; }
 .dc kbd { font-family: inherit; font-size: .8125rem; font-weight: 700; padding: 0 .3rem; color: var(--ink); background: var(--sheet); border: var(--pen-1) solid var(--line); border-radius: var(--radius); }
-.dc-linkbtn { font: inherit; font-size: .875rem; font-weight: 600; color: var(--action); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.dc-linkbtn:hover { text-decoration-thickness: 2px; }
-.dc-linkbtn:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 2px; }
-.btn-sm-dc { min-height: 2.1rem; padding: .3rem .75rem; font-size: .875rem; }
+/* .dc-linkbtn: the site's link-button (site.css) */
 .dc-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; margin-top: .4rem; min-width: 0; }
 .dc-row.start { justify-content: flex-start; }
 
-.dc-input, .dc-select {
-  width: 100%; min-width: 0;
-  font: inherit; font-size: .875rem; font-weight: 500; color: var(--ink);
-  background: var(--sheet); border: var(--pen-1) solid var(--line); border-radius: var(--radius);
-  padding: .2rem .4rem; font-variant-numeric: tabular-nums;
-}
-.dc-input:focus, .dc-select:focus { outline: var(--pen-2) solid var(--action); outline-offset: 0; border-color: var(--action); }
-.dc-input[aria-invalid="true"] { border-color: var(--layer-red); }
 
 .dc-props { display: grid; grid-template-columns: fit-content(48%) minmax(0, 1fr); gap: .35rem .6rem; align-items: center; font-size: .875rem; margin: 0; }
 .dc-props label, .dc-props .k { color: var(--ink-2); font-weight: 500; }
@@ -97,13 +86,10 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-props + .dc-props, .dc-block + .dc-block { margin-top: .9rem; padding-top: .75rem; border-top: var(--pen-1) solid var(--grid); }
 .dc-xyz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
 .dc-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
-.dc-danger { color: var(--layer-red); }
+.dc-actions:not(:last-child) { margin-bottom: .6rem; }   /* a button row keeps a gap above the block under it */
 
 .dc-levels { list-style: none; margin: 0 0 .25rem; padding: 0; display: grid; gap: .3rem; }
 .dc-levels li { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 1.6rem; gap: .3rem; align-items: center; }
-.dc-x, .dc-icon-btn { font: inherit; background: none; border: var(--pen-1) solid transparent; border-radius: var(--radius); color: var(--ink-2); cursor: pointer; padding: .1rem .3rem; line-height: 1.2; }
-.dc-x:hover, .dc-icon-btn:hover { border-color: var(--line); color: var(--ink); }
-.dc-x:focus-visible, .dc-icon-btn:focus-visible { outline: var(--pen-2) solid var(--action); }
 
 .dc-list, .dc-marks { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
 .dc-list li, .dc-marks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; padding: .2rem 0; border-top: var(--pen-1) solid var(--grid); }
@@ -118,20 +104,15 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-msgs { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
 .dc-msgs li { padding: .3rem .5rem; border-left: var(--pen-3) solid var(--layer-ochre); background: var(--sheet); margin-top: .3rem; }
 .dc-msgs li.is-hard { border-left-color: var(--layer-red); }
-.dc-msgs button { font: inherit; background: none; border: 0; padding: 0; color: var(--action); cursor: pointer; text-decoration: underline; margin-left: .35rem; }
+.dc-msgs .dc-linkbtn { margin-left: .35rem; }
 
 /* ---- Stage ---- */
 .dc-stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--sheet); }
 .dc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .dc-stage.is-placing .dc-canvas { cursor: crosshair; }
 .dc-viewbar { position: absolute; z-index: 3; top: .6rem; right: .6rem; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 1.2rem); }
-.dc-seg { display: inline-flex; border: var(--pen-1) solid var(--line); border-radius: var(--radius); background: var(--sheet-2); }
-.dc-seg button { font: inherit; font-size: .8125rem; font-weight: 600; padding: .25rem .6rem; background: transparent; border: 0; color: var(--ink-2); cursor: pointer; }
-.dc-seg button + button { border-left: var(--pen-1) solid var(--line); }
-.dc-seg button[aria-checked="true"] { color: var(--on-action); background: var(--action); }
-.dc-seg button:focus-visible, .dc-vbtn:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 1px; }
+.dc-seg { display: inline-flex; gap: .25rem; }
 .dc-vsel { width: auto; max-width: 11rem; background: var(--sheet-2); }
-.dc-vbtn { font: inherit; padding: .2rem .45rem; background: var(--sheet-2); border: var(--pen-1) solid var(--line); border-radius: var(--radius); color: var(--ink); cursor: pointer; }
 .dc-hint {
   position: absolute; z-index: 2; top: 3.2rem; left: 1rem;
   max-width: min(30rem, calc(100% - 2rem)); padding: .75rem 1rem; font-size: .875rem;
@@ -163,32 +144,17 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-table th { color: var(--ink-2); font-weight: 600; font-size: .8125rem; }
 .dc-table td.n, .dc-table th.n { text-align: right; padding-right: 1rem; }
 .dc-table tr.total td { font-weight: 700; border-bottom: 0; }
-.dc-table button { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; color: var(--action); cursor: pointer; text-decoration: underline; }
 
 /* ---- Dialogs ---- */
-.dc-dialog { width: min(60rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; color: var(--ink); background: var(--sheet-2); border: var(--pen-2) solid var(--ink); border-radius: var(--radius); }
-.dc-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
-/* Compact type in every dialog, the shell Settings size (owner 2026-12-03, after CivilCraft FX.806): labels, fields and buttons
-   took the page's base size (up to 125% on wide screens). Touch screens keep finger-sized buttons. */
-.dc-dialog { font-size: .8125rem; line-height: 1.4; }
-.dc-dialog :is(label, input, select, textarea) { font-size: .8125rem; }
-@media (pointer: fine) { .dc-dialog .btn-sm-cc { min-height: 2rem; padding: .3rem .75rem; font-size: .8125rem; } }
-/* One close button size in every dialog's title bar (owner 2026-12-03: "not consistent ... the same universal size"):
-   a 1.5rem square with a .8125rem x (owner: "large and ugly", made smaller), wherever the app drew it; finger-sized on touch screens. */
-.dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; padding: 0; margin: 0 -.25rem 0 auto; font-size: .8125rem; line-height: 1; color: var(--ink); background: transparent; border: var(--pen-1) solid transparent; border-radius: var(--radius); cursor: pointer; }
-.dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child):hover { border-color: var(--line); background: var(--sheet); }
-.dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) > .bi { font-size: .8125rem; line-height: 1; }
-@media (pointer: coarse) { .dc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { width: 2.25rem; height: 2.25rem; min-width: 2.25rem; min-height: 2.25rem; } }
+:is(.dc-dialog, .dc-ids-dlg, .dc-report-dlg) { --btn: var(--layer); }   /* this app's own dialogs: their buttons take the app's color (site.css) */
+.dc-dialog { width: min(60rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; }
 .dc-dlg { display: flex; flex-direction: column; max-height: calc(100vh - 2.5rem); }
-.dc-dlg-head, .dc-dlg-foot { display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem; }
-.dc-dlg-head { justify-content: space-between; border-bottom: var(--pen-1) solid var(--line); }
-.dc-dlg-head .dc-h { margin: 0; }
-.dc-dlg-foot { justify-content: flex-end; border-top: var(--pen-1) solid var(--line); flex-wrap: wrap; }
+.dc-dlg-head { justify-content: space-between; }
 .dc-dlg-foot .dc-note { margin: 0 auto 0 0; }
 .dc-shop-body { position: relative; aspect-ratio: 420 / 297; max-height: calc(100vh - 9rem); background: color-mix(in srgb, var(--ink) 12%, var(--sheet)); }
 .dc-shop-body canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the Mitre dialog (0.7.1 71.20): our own drawing of the joint beside the numbered fields */
-.dc-mitre-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem; padding: .75rem 1rem; overflow: auto; }
+.dc-mitre-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem; overflow: auto; }
 .dc-mitre-lede { margin: 0 0 .5rem; color: var(--ink); }
 .dc-mitre-fig { margin: 0; }
 .dc-mitre-svg { display: block; width: 100%; aspect-ratio: 1; background: var(--sheet); border: var(--pen-1) solid var(--line); border-radius: var(--radius); }
@@ -213,10 +179,10 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-msgs li.is-ok { border-left-color: var(--layer-green); }
 @media (max-width: 760px) { .dc-mitre-body { grid-template-columns: minmax(0, 1fr); } }
 .dc-ask { width: min(30rem, calc(100vw - 2rem)); }
-.dc-ask-text { margin: 0; padding: 1rem; }
+.dc-ask-text { margin: 0; }
 .dc-dwg-sel { flex: 1 1 auto; min-width: 0; max-width: 28rem; }
 .dc-report-dlg { width: min(44rem, calc(100vw - 2rem)); }
-.dc-report-body { padding: .75rem 1rem; overflow: auto; }
+.dc-report-body { overflow: auto; }
 .dc-report-body p { margin: 0 0 .5rem; }
 .dc-report-body .dc-table { min-width: 0; }
 .dc-report-body .dc-table td { white-space: normal; }
@@ -279,8 +245,7 @@ body.app-shell .sp-tab { bottom: 15rem; }
   .dc-tool { min-height: 2.75rem; min-width: 2.75rem; }
   .dc-menu-list [role="menuitem"] { min-height: 2.75rem; }
   .dc-input, .dc-select { min-height: 2.5rem; }
-  .dc-icon-btn { min-width: 2.5rem; min-height: 2.5rem; }
-  .dc-seg [role="radio"], .dc-vbtn, .dc-tab { min-height: 2.5rem; }
+  .dc-vbtn, .dc-tab { min-height: 2.5rem; }
   .dc-phases input[type="checkbox"], .dc-props input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
   .dc-linkbtn { min-height: 2.25rem; }
 }
@@ -311,11 +276,10 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-ws-br-item:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 0; }
 
 /* the sheet-size picker in a dialog's head: a real control even before a model gives it sizes (owner 2026-10-24, dialog audit: 26 px stub) */
-.dc-dlg-head .dc-paper-sel { min-height: 2.25rem; min-width: 9rem; }
+.dc-dlg-head .dc-paper-sel { min-width: 9rem; }
 .dc-dlg-head [data-shop-sheet] { max-width: 24rem; }
-.dc-dlg-head .dc-x { min-width: 2.25rem; min-height: 2.25rem; font-size: 1rem; }   /* a dialog's close button, not a row's small × */
 /* Check against IDS (0.7.1 71.25): ids-ui.js */
-.dc-ids-body { padding: .75rem 1rem; overflow: auto; }
+.dc-ids-body { overflow: auto; }
 .dc-ids-body .dc-h { margin: .5rem 0 0; }
 .dc-ids-specs { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .4rem; }
 .dc-ids-specs li { border-left: var(--pen-3) solid var(--line); padding-left: .5rem; }
@@ -343,7 +307,7 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .vp3-four { background: var(--line, #8a949e); }
 /* 0.13 FX.745: the Plant steel window (plant-ui.js) */
 .dc-plant { width: min(72rem, calc(100vw - 2rem)); }
-.dc-plant-body { padding: .75rem 1rem; overflow: auto; max-height: calc(100vh - 9rem); }
+.dc-plant-body { overflow: auto; max-height: calc(100vh - 9rem); }
 .dc-plant-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
 @media (max-width: 52rem) { .dc-plant-cols { grid-template-columns: minmax(0, 1fr); } }
 .dc-plant-fig { margin: 0; }
@@ -354,3 +318,26 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-plant-svg .dc-plant-hr { stroke: var(--layer-green); }
 .dc-plant-svg .dc-plant-ld { stroke: var(--layer-red); }
 .dc-plant-svg .dc-plant-plate { stroke: var(--ink-2); }
+
+/* FX.852: a plate's points */
+.dc-points { width: 100%; font-size: .8125rem; border-collapse: collapse; margin-top: .5rem; }
+.dc-points th { color: var(--ink-2); font-weight: 500; text-align: left; padding: 0 .2rem .2rem 0; }
+.dc-points td { padding: 0 .2rem .2rem 0; }
+.dc-points td .dc-input { width: 100%; min-width: 0; }
+.dc-points-acts { white-space: nowrap; text-align: right; width: 1%; }
+textarea.dc-input { width: 100%; resize: vertical; }
+
+/* The connection check (EN 1993-1-8): a block of its own, not the label / value grid of .dc-props, so the verdict line sits below the table and never beside it (FX.871). */
+.dc-joint { display: block; min-width: 0; }
+.dc-joint-scroll { container-type: inline-size; overflow-x: auto; max-width: 100%; margin: .5rem 0 0; }
+.dc-joint-scroll .dc-table { margin-bottom: .25rem; }
+.dc-joint-table td:nth-child(1), .dc-joint-table td:nth-child(2) { white-space: normal; min-width: 7rem; }
+/* narrow panel: the clause and JRC page go under the component name, so Ed, Rd and Ed / Rd stay in view; wide panel: their own columns */
+.dc-joint-wide { display: none; }
+.dc-joint-clause { display: block; color: var(--ink-2); font-size: .75rem; }
+.dc-joint-table td, .dc-joint-table th { padding-right: .4rem; }
+@container (min-width: 34rem) { .dc-joint-wide { display: table-cell; } .dc-joint-clause { display: none; } }
+.dc-joint-verdict { clear: both; display: block; margin: .5rem 0 .6rem; padding: .35rem .6rem; border-left: .25rem solid var(--layer-green, #2e7d32); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.dc-joint-verdict::before { content: "\2713  "; font-weight: 700; }
+.dc-joint-verdict.is-fail { border-left-width: .5rem; border-left-color: var(--layer-red, #c62828); background: var(--sheet); }
+.dc-joint-verdict.is-fail::before { content: "\2715  "; font-weight: 700; }

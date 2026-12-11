@@ -53,9 +53,9 @@ export function mountIds({ root, el, t, print = () => {}, ifc, readRecord, write
     const before = document.activeElement;
     dlg = el('dialog', { className: 'dc-dialog dc-ids-dlg', 'aria-labelledby': 'dc-ids-h', dataset: { idsDialog: '' } },
       el('div', { className: 'dc-dlg' },
-        el('div', { className: 'dc-dlg-head' }, el('h2', { className: 'dc-h', id: 'dc-ids-h' }, t('ids.title'))),
-        el('div', { className: 'dc-ids-body', dataset: { idsBody: '' } }),
-        el('div', { className: 'dc-dlg-foot', dataset: { idsFoot: '' } })));
+        el('div', { className: 'dc-dlg-head dlg-head-cc' }, el('h2', { className: 'dc-h', id: 'dc-ids-h' }, t('ids.title'))),
+        el('div', { className: 'dc-ids-body dlg-body-cc', dataset: { idsBody: '' } }),
+        el('div', { className: 'dc-dlg-foot dlg-foot-cc', dataset: { idsFoot: '' } })));
     dlg.addEventListener('close', () => { dlg.remove(); dlg = null; try { before?.focus?.(); } catch (e) { /* gone */ } });
     root.append(dlg);
     render();

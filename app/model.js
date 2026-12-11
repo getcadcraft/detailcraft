@@ -13,6 +13,10 @@
  *               rotation (deg), position: top|middle|bottom, name,
  *               cuts:  [{ id, kind: 'cope', end: start|end, side: top|bottom, length, depth }],
  *               holes: [{ id, face: web|top|bottom|plate, x, y, d }] }]   x from the part's cut start, y across
+ *               FX.852, all optional: outline { pts, inner? } (a plate of any shape, plate.js; the file is then written as version 3,
+ *               so an older build refuses it rather than cutting a rectangle) · attach (the id of the member this one is welded to: one
+ *               assembly) · weld (that fillet's size, mm) · asmAs beam|column (the assembly mark family of a built-up main part) ·
+ *               builtup { d0, d1, bf, tf, tw } on the web of a tapered welded I-beam, and role web|top|bottom on its three plates
  *   connections: [{ id, type: 'endplate', beam, end: start|end, column, params }
  *                 { id, type: 'baseplate', column, params }
  *                 { id, type: 'splice', a, aEnd: start|end, b, params }   (0.4 D21)
@@ -51,7 +55,7 @@
  * Every edit goes through `change(label, fn)` — one undo step (JSON snapshots, 200 deep).
  * `load(json)` checks an untrusted file field by field.
  */
-import { getProfile, cleanCustom, holeFaces } from './profiles.js';
+import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { BASEPLATE_DEFAULTS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, membersOf, mainOf } from './connections.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
@@ -64,14 +68,22 @@ import { cleanSetup as cleanErection } from './erection.js';   // 0.8 EG.72: the
 import { cleanAcceptedDc } from './problems-detailcraft.js';
 import { cleanIdsRecord, cleanIdsRef, idsHash, idsTextStore } from './ids/record.js';   // 0.7.1 71.25 (cc-ids, lib/ids synced)
 import { cleanPicture, readPictures, MAX_PICTURES } from './picture.js';   // 0.8 D8.15: reference pictures (a copied area of a sheet)
-import { cleanRc, cleanOne, mergeInto, cleanSettingsRc, MAX_ELEMENTS } from './rc-detail.js';   // 0.9 RC.1: reinforced concrete detailing
+import { cleanRc, cleanOne, mergeInto, cleanSettingsRc, MAX_ELEMENTS } from './rc-detail.js';
+import { cleanSheetType } from './rc/mesh.js';   // 0.9 RC.1: reinforced concrete detailing
 import { t } from './i18n.js';
+import { cleanTemplate, withTemplate, MAX_TEMPLATES } from './conn-templates.js';   // 0.14 MW.502: connection templates kept in the project
+import { cleanOutline, fitOutline, isRectangle } from './plate.js';   // FX.852: plates with any outline
+import { cleanBuiltup } from './builtup.js';   // FX.852: the tapered welded I-beam
+import { frame, add, mul } from './geom.js';
 import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';   // DC.132: how deep an elevation looks
 import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
 
 export const FORMAT = 'detailcraft';
 export const VERSION = 2;              // 2: phases (0.4 D13)
+export const VERSION_SHAPED = 3;       // FX.852: written only when the model holds a plate with an outline
+export const VERSION_RULES = 4;        // MW.586: written only when a concrete element sets its bars out by a rule; an older build says it cannot read the file
+const usesRules = (rc) => /"rule":/.test(JSON.stringify((rc && rc.elements) || []));
 export const MAX_PHASE = 999;
 export const MEMBER_TYPES = ['beam', 'column', 'brace', 'plate'];
 export const MATERIALS = ['A992', 'A36', 'A572 Gr 50', 'A500 Gr C', 'S235', 'S275', 'S355'];
@@ -278,6 +290,8 @@ export class Model {
     const out = text ? { ...this.state, ids: { ...this.state.ids, text } } : { ...this.state };
     out.seq = savedCounter(this, this.state.seq);   // 0.11 DC.27: the file's own counter while this session handed out nothing from its block
     out.formatVersion = FILE_IDS;                    // 0.11 DC.27 (b): ids from session blocks; older builds ignore it
+    if (this.state.members.some((m) => m.outline)) out.version = VERSION_SHAPED;   // FX.852
+    if (usesRules(this.state.rc)) out.version = VERSION_RULES;   // MW.586
     // the pictures carry their PNG in the file (0.8 D8.15); one whose PNG went missing is left out rather than saved blank
     if (this.state.pictures) out.pictures = this.state.pictures.filter((p) => this.pictureSrcs.has(p.hash)).map((p) => ({ ...p, src: this.pictureSrcs.get(p.hash) }));
     return JSON.stringify(out, null, 1);
@@ -324,7 +338,7 @@ export class Model {
 }
 
 /** The Tx methods that say which chunks they touch (`keys`); a call to any other method, or to `tx.s`, makes the history look at everything. */
-const HINTED = new Set(['nextId', 'ensurePhase', 'addMember', 'updateMember', 'removeMembers', 'addConnection', 'addHole', 'removeHole', 'addCut', 'removeCut']);
+const HINTED = new Set(['nextId', 'ensurePhase', 'addMember', 'updateMember', 'removeMembers', 'addConnection', 'addHole', 'removeHole', 'addCut', 'removeCut', 'setAttach', 'dropBuiltup']);
 function hintedTx(tx) {
   return new Proxy(tx, { get(target, k) {
     const v = target[k];
@@ -464,6 +478,8 @@ class Tx {
     };
     if (m.panel) mem.panel = cleanText(m.panel, 40);   // 0.8 round 3 (EG.6): a piece of a placed framing panel
     if (m.gen) mem.gen = cleanText(m.gen, 60);   // 0.13 FX.745: '<plant id>:<key>', a member a plant steel record made
+    shapeFields(mem, m);   // FX.852
+    if (mem.attach && !this._mem(mem.attach)) delete mem.attach;
     checkMember(mem, this._s.profiles);
     this.ensurePhase(mem.phase);
     this._s.members.push(mem);
@@ -475,17 +491,49 @@ class Tx {
     const m = this._mem(id);
     if (!m) throw new Error(t('model.err.member-gone'));
     const next = { ...m, ...patch };
+    delete next.rigid;
+    if (next.holes && patch.outline !== undefined) next.holes = next.holes.map((h) => ({ ...h }));
     if (patch.start) next.start = vec(patch.start);
     if (patch.end) next.end = vec(patch.end);
     if (patch.name !== undefined) next.name = cleanText(patch.name, 40);
     if (patch.rotation !== undefined) next.rotation = Number(patch.rotation);
     if (patch.phase !== undefined) { next.phase = cleanPhase(patch.phase); if (!next.phase) throw new Error(t('phase.err.number', { max: MAX_PHASE })); this.ensurePhase(next.phase); }
     checkMember(next, this._s.profiles);
+    // FX.852: a built-up beam stops following its sizes once one of its plates is reshaped or resized by hand (a move keeps them)
+    const reshaped = !patch.rigid && (patch.outline !== undefined || (patch.profile !== undefined && patch.profile !== m.profile));
     Object.assign(m, next);
+    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs']) if (next[k] === undefined || next[k] === null) delete m[k];
     this.keys.add('e:members:' + id);
+    if (reshaped && m.role) this.dropBuiltup(m.attach || m.id);
+  }
+  /** FX.852: the sizes a tapered beam was made from are forgotten; the plates and their assembly stay. */
+  dropBuiltup(mainId) {
+    const main = this._mem(mainId);
+    if (main && main.builtup) { delete main.builtup; this.keys.add('e:members:' + mainId); }
+  }
+  /** FX.852: welds members to a main one (one assembly), or takes them out of theirs (main null). */
+  setAttach(ids, mainId, weld = 0) {
+    const main = mainId ? this._mem(mainId) : null;
+    if (mainId && !main) throw new Error(t('model.err.member-gone'));
+    if (main && main.attach) { delete main.attach; delete main.weld; this.keys.add('e:members:' + mainId); }
+    for (const id of ids) {
+      const m = this._mem(id);
+      if (!m || id === mainId) continue;
+      if (main) {
+        m.attach = mainId;
+        if (weld > 0) m.weld = weld; else delete m.weld;
+        for (const o of this._s.members) if (o.attach === id) { o.attach = mainId; this.keys.add('e:members:' + o.id); }   // one level: what was on it moves to the main part
+      } else { if (m.attach && m.role) this.dropBuiltup(m.attach); delete m.attach; delete m.weld; delete m.role; delete m.builtup; }
+      this.keys.add('e:members:' + id);
+    }
   }
   removeMembers(ids) {
     const set = new Set(ids);
+    // FX.852: an assembly loses the parts that go; a tapered beam with a part gone is no longer one
+    for (const m of this._s.members) {
+      if (set.has(m.id) && m.attach && m.role && !set.has(m.attach)) this.dropBuiltup(m.attach);
+      if (!set.has(m.id) && m.attach && set.has(m.attach)) { delete m.attach; delete m.weld; delete m.role; this.keys.add('e:members:' + m.id); }
+    }
     this._s.members = this._s.members.filter((m) => !set.has(m.id));
     // a connection without its parts goes too
     const gone = this._s.connections.filter((c) => membersOf(c).some((id) => set.has(id)));
@@ -566,6 +614,18 @@ class Tx {
     }
     c.params = next;
   }
+  /** 0.14 MW.502: keeps a connection's settings under a name in the project (same type and name: replaced). Returns the template's id. */
+  addTemplate(tpl) {
+    const c = cleanTemplate(tpl);
+    if (!c) throw new Error(t('model.err.template'));
+    const list = this._s.connTemplates || [];
+    const had = list.find((x) => x.type === c.type && x.name.toLowerCase() === c.name.toLowerCase());
+    if (!had && list.length >= MAX_TEMPLATES) throw new Error(t('model.err.template'));
+    const id = had ? had.id : this.nextId('t');
+    this._s.connTemplates = withTemplate(list, { ...c, id });
+    return id;
+  }
+  removeTemplate(id) { this._s.connTemplates = (this._s.connTemplates || []).filter((x) => x.id !== id); }
   swapConnectionEnd(id) { const c = this._s.connections.find((x) => x.id === id); if (c) c.end = c.end === 'start' ? 'end' : 'start'; }
   removeConnections(ids) { const set = new Set(ids); this._s.connections = this._s.connections.filter((c) => !set.has(c.id)); }
 
@@ -615,6 +675,9 @@ class Tx {
     rc.elements[i] = { id, phase, ...el };
   }
   removeRc(ids) { if (!this._s.rc || !ids.length) return; const set = new Set(ids); this._s.rc.elements = this._s.rc.elements.filter((x) => !set.has(x.id)); this.dropRcIfEmpty(); }
+  /** MW.407: a mesh sheet type saved with the structure (same name replaces), or taken away. */
+  saveMeshType(type) { const rc = this.rcState(); const r = cleanSheetType(type); if (!r.ok || !r.type.name) throw new Error(t('rc.err.' + (r.code || 'mesh-type'), r.vars || {})); rc.meshTypes = [...(rc.meshTypes || []).filter((x) => x.name !== r.type.name), r.type].slice(0, 100); rc.touched = true; }
+  deleteMeshType(name) { const rc = this.rcState(); rc.meshTypes = (rc.meshTypes || []).filter((x) => x.name !== name); if (!rc.meshTypes.length) delete rc.meshTypes; rc.touched = true; }
   setRcSettings(patch) { const rc = this.rcState(); rc.settings = cleanSettingsRc({ ...rc.settings, ...patch }); rc.touched = true; }
   /** Bars read from a file (already checked by cleanRc / the importer). */
   addLoose(list) { const rc = this.rcState(); const ids = []; for (const b of list) { const id = this.nextId('x'); rc.loose.push({ id, ...b }); ids.push(id); } return ids; }
@@ -770,6 +833,41 @@ function checkMember(m, custom) {
   m.rotation = ((m.rotation % 360) + 360) % 360;
   const dx = m.end[0] - m.start[0], dy = m.end[1] - m.start[1], dz = m.end[2] - m.start[2];
   if (Math.hypot(dx, dy, dz) < 1) throw new Error(t('model.err.same-points'));
+  if (m.outline) shapeMember(m, custom);
+}
+/** FX.852: the optional shaped-plate and assembly fields of an untrusted member. */
+function shapeFields(mem, src) {
+  if (src.outline && mem.type === 'plate') mem.outline = src.outline;
+  if (typeof src.attach === 'string' && /^[a-z]\d+$/.test(src.attach) && src.attach !== mem.id) mem.attach = src.attach;
+  const w = Number(src.weld);
+  if (w > 0 && w <= 100) mem.weld = w;
+  if (src.asmAs === 'beam' || src.asmAs === 'column') mem.asmAs = src.asmAs;
+  if (['web', 'top', 'bottom'].includes(src.role)) mem.role = src.role;
+  const b = src.builtup && cleanBuiltup(src.builtup);
+  if (b && b.ok) mem.builtup = b.spec;
+}
+/**
+ * FX.852: a plate with an outline is checked and its line and width are made the outline's box (holes keep their place on the
+ * steel). A rectangle that fills the box is stored as an ordinary plate.
+ */
+function shapeMember(m, custom) {
+  if (m.type !== 'plate') { delete m.outline; return; }
+  const c = cleanOutline(m.outline);
+  if (c.error) throw new Error(t('plate.err.' + c.error));
+  const prof = getProfile(m.profile, custom);
+  if (!prof || prof.kind !== 'PL') throw new Error(t('plate.err.profile'));
+  const fit = fitOutline(c.outline);
+  const f = frame(m.start, m.end, m.rotation);
+  const r3 = (v) => Math.round(v * 1000) / 1000 + 0;
+  const start = add(add(m.start, mul(f.x, fit.dx)), mul(f.u, fit.dy)), end = add(start, mul(f.x, fit.L));
+  const name = plateName(prof.t, fit.w);
+  if (!(fit.L >= 1) || !getProfile(name, custom)) throw new Error(t('plate.err.size'));
+  const moved = Math.abs(fit.dx) > 0 || Math.abs(fit.dy) > 0 || Math.abs(f.len - fit.L) > 0.002;
+  if (moved) { m.start = start.map(r3); m.end = end.map(r3); }
+  if ((fit.dx || fit.dy) && m.holes) m.holes = m.holes.map((h) => ({ ...h, x: r3(h.x - fit.dx), y: r3(h.y - fit.dy) }));
+  m.profile = name;
+  m.position = m.position || 'middle';
+  if (isRectangle(fit.outline, fit.L, fit.w)) delete m.outline; else m.outline = fit.outline;
 }
 export function cleanText(s, max) {
   return String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
@@ -811,6 +909,7 @@ function cleanIssue(x) {
 export function modelFromImport(got) {
   const m = new Model(emptyState(cleanText(got && got.name, 60) || undefined));
   let dropped = 0, x0 = 0;
+  const drawn = new Set();
   const lost = new Map();
   const lose = (code) => lost.set(code, (lost.get(code) || 0) + 1);
   m.change('import', (tx) => {
@@ -821,19 +920,28 @@ export function modelFromImport(got) {
         tx.addProfile(p.fallback);
         profile = p.fallback.name;
       }
-      const id = tx.addMember({ type: p.type, profile, material: p.material, name: p.name, start: [x0, 0, 0], end: [x0 + Number(p.length), 0, 0] });
+      // FX.852: a plate with its true contour: the outline's box is the part; holes keep their place on the steel
+      let length = Number(p.length), outline = null, off = [0, 0];
+      const pr0 = p.type === 'plate' && p.outline ? getProfile(profile, m.state.profiles) : null;
+      if (pr0) {
+        const c = cleanOutline(p.outline);
+        if (!c.error) { const fit = fitOutline(c.outline); outline = fit.outline; length = fit.L; off = [fit.dx, fit.dy]; profile = plateName(pr0.t, fit.w); drawn.add(p); }
+      }
+      const id = tx.addMember({ type: p.type, profile, material: p.material, name: p.name, start: [x0, 0, 0], end: [x0 + length, 0, 0], ...(outline ? { outline } : {}) });
       const pr = getProfile(profile, m.state.profiles);
       const faces = pr?.kind === 'L' ? ['web', 'bottom'] : holeFaces(pr);   // an angle's legs take holes from files and connections, not from the hole tool
       for (const h of p.holes || []) {
         if (h && !faces.includes(h.face)) { dropped++; lose('hole-face'); continue; }   // e.g. a flange (u, o) hole on a plate: kept, it drew nowhere
-        try { tx.addHole(id, h); if (h && (h.slot || h.run)) lose('hole-slot'); } catch { dropped++; lose(importLossCode('hole', h)); }
+        try { tx.addHole(id, { ...h, x: Number(h.x) - off[0], y: Number(h.y) - off[1] }); if (h && (h.slot || h.run)) lose('hole-slot'); } catch { dropped++; lose(importLossCode('hole', h)); }
       }
       for (const c of p.cuts || []) { try { tx.addCut(id, c); } catch { dropped++; lose(importLossCode('cut', c)); } }
-      x0 += Number(p.length) + 1000;
+      x0 += length + 1000;
     }
   });
   m.state = m.state;   // the import is the starting point: no undo step back to an empty model
-  return { model: m, dropped, losses: [...lost].map(([code, n]) => ({ code, n })) };
+  // FX.852: the notes that said a contour was lost, for the parts whose contour came in
+  const kept = new Set([...drawn].map((p) => p.contourNote).filter(Boolean));
+  return { model: m, dropped, notes: ((got && got.notes) || []).filter((n) => !kept.has(n)), losses: [...lost].map(([code, n]) => ({ code, n })) };
 }
 /**
  * Why an imported hole or cut was not kept (cleanHole / cleanCut said no): the code of its message, 'import.loss.<code>' in the language
@@ -881,7 +989,7 @@ export function readModel(text) {
   try { j = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new Error(t('model.err.not-json')); }
   if (!j || j.format !== FORMAT) throw new Error(t('model.err.not-model'));
   if (!Number.isInteger(j.version) || j.version < 1) throw new Error(t('model.err.no-version'));
-  if (j.version > VERSION) throw new Error(t('model.err.newer', { version: j.version }));
+  if (j.version > VERSION_RULES) throw new Error(t('model.err.newer', { version: j.version }));
   const warnings = [];
   const s = emptyState(cleanText(j.name, 80) || t('model.name.untitled'));
   const gl = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
@@ -909,12 +1017,16 @@ export function readModel(text) {
       };
       if (m.panel) mem.panel = cleanText(m.panel, 40);
       if (typeof m.gen === 'string' && plantIds.has(m.gen.split(':')[0])) mem.gen = cleanText(m.gen, 60);   // 0.13 FX.745
+      shapeFields(mem, m);   // FX.852
       checkMember(mem, s.profiles);
       s.members.push(mem);
     } catch { dropped++; }
   }
   if (dropped) warnings.push(t('model.warn.members', { n: dropped }));
   const memberIds = new Set(s.members.map((m) => m.id));
+  // FX.852: an assembly link must name a member of this file that is not itself welded to another
+  const heads = new Map(s.members.map((m) => [m.id, m]));
+  for (const m of s.members) if (m.attach && (!heads.has(m.attach) || heads.get(m.attach).attach)) { delete m.attach; delete m.weld; delete m.role; }
   let droppedC = 0;
   for (const c of (Array.isArray(j.connections) ? j.connections : []).slice(0, 20000)) {
     const base = DEFAULTS_OF[c?.type] || null;
@@ -968,6 +1080,9 @@ export function readModel(text) {
   }
   s.phases = withUsedPhases(ph.length ? ph : [{ n: 1, name: '' }], s);
   s.numbering = { perPhase: j.numbering?.perPhase !== false };
+  s.connTemplates = [];   // 0.14 MW.502
+  for (const x of (Array.isArray(j.connTemplates) ? j.connTemplates : []).slice(0, MAX_TEMPLATES)) { const c = cleanTemplate(x); if (c) s.connTemplates = withTemplate(s.connTemplates, { ...c, id: uid(x.id, 't') }); }
+  if (!s.connTemplates.length) delete s.connTemplates;
   s.issues = (Array.isArray(j.issues) ? j.issues : []).slice(0, 20000).map(cleanIssue).filter(Boolean);
   if (typeof j.regs === 'string' && j.regs.length < 2e5) s.regs = j.regs;   // 0.8 REG.1 step 4: the model's own regulation ticks (JSON text, add-on regs)
   const pa = cleanAcceptedDc(j.problems?.accepted);   // 0.7.1 → 0.8: accepted problems (docs/0.8-PROBLEMS-SPEC.md § File)

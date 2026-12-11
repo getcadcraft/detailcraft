@@ -44,6 +44,7 @@ import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
 import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
+import { worldCorners, worldLoops } from './plate.js';   // FX.852
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
@@ -246,6 +247,7 @@ function drawHidden(S, pts, style, closed, occluders, hidden) {
 }
 
 function boxCorners(part, t0 = 0, t1 = part.length) {
+  if (part.outline && t0 < 1e-3 && t1 > part.length - 1e-3) return worldCorners(part);   // FX.852: the plate's own corners
   const w = part.profile.width / 2, d = part.profile.depth / 2, out = [];
   // a plane-cut end (mitre) puts each corner on its cut face
   const at = (t, u, v) => (part.endCuts?.start && Math.abs(t) < 1e-9 ? endX(part, 'start', u, v) : part.endCuts?.end && Math.abs(t - part.length) < 1e-9 ? endX(part, 'end', u, v) : t);
@@ -329,6 +331,10 @@ function gaContent(state, built, marks, view) {
     if (par >= 0.98) {
       const tm = (r[0] + r[1]) / 2;
       for (const loop of part.profile.loops) prims.push({ kind: 'loop', pts: loop.map(([u, v]) => P(toWorld(part.frame, tm, u, v, part.voff))), style: STYLE.outline, part, tag, section: true, depth });
+      continue;
+    }
+    if (part.outline && Math.abs(dot(part.frame.v, view.N)) > 0.99) {   // FX.852: seen face on: the true outline (and its cutouts)
+      for (const loop of worldLoops(part)) prims.push({ kind: 'loop', pts: loop.map(P), style: STYLE.outline, part, tag, depth });
       continue;
     }
     const pts = hull(boxCorners(part, r[0], r[1]).map(P));
@@ -515,8 +521,11 @@ export function assemblyGeometry(built, marks, mainId) {
   const main = built.byId.get(mainId);
   const subs = built.parts.filter((p) => p.id !== mainId && marks.asmOf.get(p.id) === mainId);
   const f = main.frame;
-  const loc = (w) => { const l = toLocal(f, w, main.voff); return [l.x, l.u, l.v]; };
-  const dir = (a) => [dot(a, f.x), dot(a, f.u), dot(a, f.v)];
+  // FX.852: a plate that is the main part of a built-up member (or has its own outline) is drawn with its face to the front:
+  // the view's (x, u, v) is the plate's (x, −v, u)
+  const face = main.type === 'plate' && !main.conn && !!(main.outline || (subs.length && main.asmAs));
+  const loc = (w) => { const l = toLocal(f, w, main.voff); return face ? [l.x, -l.v, l.u] : [l.x, l.u, l.v]; };
+  const dir = (a) => (face ? [dot(a, f.x), -dot(a, f.v), dot(a, f.u)] : [dot(a, f.x), dot(a, f.u), dot(a, f.v)]);
   const boxes = subs.map((p) => ({ part: p, pts: boxCorners(p).map(loc), mark: marks.partMark.get(p.id), center: loc(toWorld(p.frame, p.length / 2, 0, 0, p.voff)) }));
   const holes = [];
   for (const p of [main, ...subs]) for (const h of p.holes) { const g = holeGeom(p, h); holes.push({ part: p, c: loc(g.c), a: dir(g.axis), t: g.t, d: g.d }); }
@@ -524,16 +533,22 @@ export function assemblyGeometry(built, marks, mainId) {
   const bolts = built.bolts.filter((b) => conns.has(b.conn));
   const ids = new Set([mainId, ...subs.map((p) => p.id)]);
   const welds = built.welds.filter((w) => w.between.every((x) => ids.has(x)));
-  const pd = main.profile;
+  const pd = face ? faceSection(main.profile.t, -main.profile.b / 2, main.profile.b / 2) : main.profile;
   const all = [[0, -pd.width / 2, -pd.depth / 2], [main.length, pd.width / 2, pd.depth / 2], ...boxes.flatMap((b) => b.pts)];
   const ext = [0, 1, 2].map((k) => [Math.min(...all.map((p) => p[k])), Math.max(...all.map((p) => p[k]))]);
-  return { main, subs, boxes, holes, bolts, welds, ext };
+  return { main, subs, boxes, holes, bolts, welds, ext, face, section: pd };
 }
+/** A plate's cross-section seen along it, for the face-on assembly views: t wide, from v = lo to hi. */
+const faceSection = (t, lo, hi) => ({ kind: 'PL', width: t, depth: hi - lo, t, loops: [[[-t / 2, lo], [t / 2, lo], [t / 2, hi], [-t / 2, hi]]] });
 
 export function assemblySheet(built, marks, row, i) {
   const G = assemblyGeometry(built, marks, row.ids[0]);
-  const { main, boxes, holes, ext } = G;
-  const p = main.profile, L = main.length;
+  const { main, boxes, holes, ext, face } = G;
+  const p = G.section, L = main.length;
+  // FX.852: a face-on main plate's own corners (x, height), and the heights it has at its two ends
+  const faceLoops = face ? worldLoops(main, 0, 3).map((l) => l.map((w) => { const q = toLocal(main.frame, w, main.voff); return [q.x, q.u]; })) : null;
+  const corners = face ? (main.outline ? [main.outline.pts, ...(main.outline.inner || [])].flat() : [[0, -p.depth / 2], [L, p.depth / 2]]) : [];
+  const endSpan = (end) => { const at = corners.filter((q) => (end === 'start' ? q[0] < 0.5 : q[0] > L - 0.5)).map((q) => q[1]); return at.length > 1 ? [Math.min(...at), Math.max(...at)] : [-p.depth / 2, p.depth / 2]; };
   const S = sheetBuilder();
   frameOfSheet(S);
   const [ex, eu, ev] = ext;
@@ -564,7 +579,8 @@ export function assemblySheet(built, marks, row, i) {
   if (be) out.push([L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else out.push([xs1(-h2), -h2]);
   if (te) out.push([L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else out.push([xs1(h2), h2]);
   if (ts) out.push([ts.length, h2], [ts.length, h2 - ts.depth], [0, h2 - ts.depth]); else out.push([xs0(h2), h2]);
-  S.P(out.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
+  if (face) for (const loop of faceLoops) S.P(loop.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
+  else S.P(out.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
   S.region('part:' + main.id, out.map(([x, v]) => [X(x), Yf(v)]));
   const inner = p.kind === 'I' || p.kind === 'C' ? p.tf : p.kind === 'RHS' || p.kind === 'CHS' ? p.t : 0;
   if (inner) for (const side of ['top', 'bottom']) {
@@ -589,7 +605,9 @@ export function assemblySheet(built, marks, row, i) {
     const top = Math.max(...pts.map((q) => q[1])), cx = pts.reduce((s, q) => s + q[0], 0) / pts.length;
     S.label(b.mark, cx, top + 2, 2.2, { align: 'center' });
   }
-  S.label(mainMark, X((ex[0] + ex[1]) / 2), Yf(ev[1]) + 2.5, 2.6, { align: 'center', bold: true });
+  // a face-on main plate carries its mark inside its face (above it sits the flange's)
+  if (face) { const a = main.outline ? corners.filter((q) => q[0] < 0.5).map((q) => q[1]) : [-h2, h2]; S.label(mainMark, X(L * 0.7), Yf((Math.min(...a) + (a.length ? Math.max(...a) : h2)) / 2), 2.6, { align: 'center', bold: true }); }
+  else S.label(mainMark, X((ex[0] + ex[1]) / 2), Yf(ev[1]) + 2.5, 2.6, { align: 'center', bold: true });
   drawHoles(S, holes, 0, 2, 1, X, Yf, 1 / nv);
   // weld symbols: at each welded part's joint with the main part (the top corner where they meet), one per part
   const xMidPaper = (X(ex[0]) + X(ex[1])) / 2;
@@ -599,7 +617,11 @@ export function assemblySheet(built, marks, row, i) {
     const xs = b.pts.map((q) => q[0]), vs = b.pts.map((q) => q[2]);
     const bx0 = Math.min(...xs), bx1 = Math.max(...xs), bv1 = Math.max(...vs), bv0 = Math.min(...vs);
     let tip;
-    if (bx0 >= -0.5 && bx1 <= L + 0.5) {                         // beside the main part (a tab on a column face): at the face
+    if (face && bx1 - bx0 > L / 2) {                              // a flange along a built-up member: on the flange itself
+      const e = main.outline ? [endSpan('start'), endSpan('end')] : [[-h2, h2], [-h2, h2]];
+      const f = b.center[2] > 0 ? 0.35 : 0.65, side = b.center[2] > 0 ? 1 : 0;
+      tip = [X(L * f), Yf(e[0][side] + (e[1][side] - e[0][side]) * f)];
+    } else if (bx0 >= -0.5 && bx1 <= L + 0.5) {                         // beside the main part (a tab on a column face): at the face
       const above = bv0 >= h2 - 0.5;
       tip = [X((bx0 + bx1) / 2), Yf(above ? h2 : bv1 <= -h2 + 0.5 ? -h2 : Math.min(bv1, h2))];
     } else {                                                       // at an end (end plate, base plate): the end's top corner
@@ -610,11 +632,21 @@ export function assemblySheet(built, marks, row, i) {
   }
 
   // dimensions: stations along x (holes seen in this or the top view, plate edges), overall below
+  const few = (list) => (list.length <= 12 ? list : []);   // a many-cornered outline is dimensioned on its own part drawing
   const xs = uniq([ex[0], ex[1], ...boxes.flatMap((b) => { const v = b.pts.map((q) => q[0]); return [Math.min(...v), Math.max(...v)]; }),
-    ...holes.filter((h) => Math.abs(h.a[0]) < 0.5).map((h) => h.c[0])]);
+    ...holes.filter((h) => Math.abs(h.a[0]) < 0.5).map((h) => h.c[0]), ...few(corners.map((q) => q[0]))], face ? 2 : 0.5);
   S.chainH(xs, X, Yf(ev[0]) - 8, Yf(ev[0]) - 1, -7, 'front');
-  const vsFront = uniq([ev[0], ev[1], ...holes.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...boxes.flatMap((b) => { const v = b.pts.map((q) => q[2]); return [Math.min(...v), Math.max(...v)]; })]);
-  S.chainV(vsFront, Yf, X(ex[1]) + 8, X(ex[1]) + 1, 7, 'front');
+  // the main plate's own length too, when a flange's square end reaches past it
+  if (face && Math.round(ex[1] - ex[0]) !== Math.round(L)) S.dimH(X(0), X(L), Yf(ev[0]) - (xs.length > 2 ? 22 : 15), Yf(ev[0]) - 1, L, 'front');
+  if (face) {   // the web's depth at each end, and the overall height
+    const a = endSpan('start'), b = endSpan('end');
+    S.dimV(Yf(a[0]), Yf(a[1]), X(ex[0]) - 7, X(0) - 1, a[1] - a[0], 'front');
+    S.dimV(Yf(b[0]), Yf(b[1]), X(ex[1]) + 8, X(L) + 1, b[1] - b[0], 'front');
+    S.dimV(Yf(ev[0]), Yf(ev[1]), X(ex[1]) + 15, X(ex[1]) + 1, ev[1] - ev[0], 'front');
+  } else {
+    const vsFront = uniq([ev[0], ev[1], ...holes.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...boxes.flatMap((b) => { const v = b.pts.map((q) => q[2]); return [Math.min(...v), Math.max(...v)]; })]);
+    S.chainV(vsFront, Yf, X(ex[1]) + 8, X(ex[1]) + 1, 7, 'front');
+  }
   const fTitle = nx === nv ? ratio(nx) : t('sheet.view.two-scales', { length: ratio(nx), depth: ratio(nv) });
   S.T(t('sheet.view.front') + '  ' + fTitle, X0, Yf(ev[1]) + 4 + 5 * Math.min(k, 1), 2.8, { bold: true });
 
@@ -635,7 +667,8 @@ export function assemblySheet(built, marks, row, i) {
   // ---- end views: one per end that carries plates (or one section view) ----
   const ends = [];
   const half = L / 2;
-  const at = (end) => boxes.filter((b) => (end === 'start' ? b.center[0] < half : b.center[0] >= half));
+  const long = (b) => face && Math.max(...b.pts.map((q) => q[0])) - Math.min(...b.pts.map((q) => q[0])) > L / 2;   // a flange shows at both ends
+  const at = (end) => boxes.filter((b) => long(b) || (end === 'start' ? b.center[0] < half : b.center[0] >= half));
   if (at('start').length) ends.push('start');
   if (at('end').length) ends.push('end');
   if (!ends.length) ends.push('section');
@@ -646,14 +679,17 @@ export function assemblySheet(built, marks, row, i) {
     const bx = end === 'section' ? [] : at(end);
     const hs = holes.filter((h) => h.part !== main && bx.some((b) => b.part === h.part));
     const mir = end === 'start' ? -1 : 1;                                    // seen from −x: u runs right to left
-    const pts = [...p.loops[0].map(([u, v]) => [mir * u, v]), ...bx.flatMap((b) => b.pts.map((q) => [mir * q[1], q[2]]))];
+    // a built-up member's end view shows that end only: the web's depth there and each flange where it crosses it
+    const sec = face && end !== 'section' ? faceSection(main.profile.t, ...endSpan(end)) : p;
+    const atEnd = (b) => { if (!long(b)) return b.pts; const xs = b.pts.map((q) => q[0]), x = end === 'start' ? Math.min(...xs) : Math.max(...xs); return b.pts.filter((q) => Math.abs(q[0] - x) < Math.abs(Math.max(...xs) - Math.min(...xs)) / 4); };
+    const pts = [...sec.loops[0].map(([u, v]) => [mir * u, v]), ...bx.flatMap((b) => atEnd(b).map((q) => [mir * q[1], q[2]]))];
     const ux0 = Math.min(...pts.map((q) => q[0])), ux1 = Math.max(...pts.map((q) => q[0])), vy0 = Math.min(...pts.map((q) => q[1])), vy1 = Math.max(...pts.map((q) => q[1]));
     const ne = pickScale(Math.max((ux1 - ux0) / (62 * SHEET.k), (vy1 - vy0) / (56 * SHEET.k)), 1);
     const cx = W - 58 * SHEET.k, cy = slots[k];
     const U = (u) => cx + (u - (ux0 + ux1) / 2) / ne, V = (v) => cy + (v - (vy0 + vy1) / 2) / ne;
-    for (const loop of p.loops) S.P(loop.map(([u, v]) => [U(mir * u), V(v)]), { ...STYLE.outline, closed: true });
+    for (const loop of sec.loops) S.P(loop.map(([u, v]) => [U(mir * u), V(v)]), { ...STYLE.outline, closed: true });
     for (const b of bx) {
-      const q = hull(b.pts.map((r) => [U(mir * r[1]), V(r[2])]));
+      const q = hull(atEnd(b).map((r) => [U(mir * r[1]), V(r[2])]));
       S.P(q, { ...STYLE.thick, closed: true });
     }
     drawHoles(S, hs.map((h) => ({ ...h, c: [h.c[0], mir * h.c[1], h.c[2]], a: [h.a[0], mir * h.a[1], h.a[2]] })), 1, 2, 0, U, V, 1 / ne);

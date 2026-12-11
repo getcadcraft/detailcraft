@@ -11,7 +11,9 @@
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { BARS, BAR_SETS, BAR_SOURCE, BAR_SOURCE_BS } from './rebar.js';
-import { DEFAULTS, checkText, barOf } from './rc-detail.js';
+import { DEFAULTS, checkText, barOf, meshTable } from './rc-detail.js';
+import { SHEET_EXAMPLE, MESH_EXAMPLE, MESH_LAYERS } from './rc/mesh.js';
+import { toCsv } from './csv.js';
 import { elementSheet, bendingSheets } from './rc/sheets.js';
 import { textWidth } from './pdf.js';
 import { paperOf } from './paper.js';
@@ -109,7 +111,7 @@ export function mountRc(app) {
       const fails = it.checks.filter((c) => c.status === 'fail').length;
       const kg = it.res.groups.reduce((s, g) => s + barOf(g.bar).mass * g.length / 1000 * g.count, 0), n = it.res.groups.reduce((s, g) => s + g.count, 0);
       return el('tr', { dataset: { rcRow: it.el.id } },
-        el('td', {}, el('button', { type: 'button', onclick: () => app.select({ kind: 'rc', id: it.el.id }) }, rb.labels.get(it.el.id))),
+        el('td', {}, el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => app.select({ kind: 'rc', id: it.el.id }) }, rb.labels.get(it.el.id))),
         el('td', {}, sizeText(it.el)), el('td', { className: 'n' }, String(n)), el('td', { className: 'n' }, kgs(kg)),
         el('td', { className: 'n' }, fails ? String(fails) : '—'),
         el('td', {}, el('button', { type: 'button', className: 'dc-linkbtn', dataset: { rcSheet: it.el.id }, onclick: () => openSheets(it.el.id) }, t('rc.sheet.one'))));
@@ -126,8 +128,9 @@ export function mountRc(app) {
       for (const g of rb.loose) hosts.set(g.hostName || t('rc.loose.nohost'), (hosts.get(g.hostName || t('rc.loose.nohost')) || 0) + g.count);
       out.push(el('h4', { className: 'dc-sub' }, t('rc.loose.title', { n: nl })),
         el('p', { className: 'dc-note', dataset: { rcLoose: String(nl) } }, t('rc.loose.note', { hosts: [...hosts].slice(0, 12).map(([h, n]) => h + ' (' + n + ')').join(', ') })),
-        el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcLooseRemove: '' }, onclick: () => { if (app.edit(t('rc.undo.loose-remove'), (tx) => tx.removeLoose(null))) app.print(t('rc.loose.removed', { n: nl })); } }, t('rc.loose.remove'))));
+        el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', dataset: { rcLooseRemove: '' }, onclick: () => { if (app.edit(t('rc.undo.loose-remove'), (tx) => tx.removeLoose(null))) app.print(t('rc.loose.removed', { n: nl })); } }, t('rc.loose.remove'))));
     }
+    out.push(...meshListBlock(rb));
     out.push(...settingsBlock());
     out.push(el('p', { className: 'dc-note' }, t('rc.engineer')));
     return out;
@@ -143,6 +146,27 @@ export function mountRc(app) {
     const B = (label, v, fn, id) => app.field(label, app.selectIn(barOptions(), v, fn, { id: 'dc-rc-' + id }));
     const C = (label, v, fn, id) => { const i = el('input', { type: 'checkbox', checked: !!v, id: 'dc-rc-' + id }); i.addEventListener('change', () => fn(i.checked)); return app.field(label, i); };
     const E = (label, opts, v, fn, id) => app.field(label, app.selectIn(opts, v, fn, { id: 'dc-rc-' + id }));
+    // MW.586: a spacing field with the rule that sets the bars out, and the count and true spacing that follow
+    const hasS = (r) => !(r && (r.k === 'fixed' || r.k === 'clear'));
+    const RU = (spec, mk, id, found) => {
+      const r = spec.rule, k = r ? r.k : 'max', cur = found && found.n ? found.n : 2;
+      const kinds = [['max', t('rc.rule.max')], ['fixed', t('rc.rule.fixed')], ['nAt', t('rc.rule.nat')], ['clear', t('rc.rule.clear')]];
+      const out = [...app.field(t('rc.rule.by'), app.selectIn(kinds, k, (v) => set(mk(v === 'max' ? null : v === 'clear' ? { k: 'clear', g: 25 } : { k: v, n: cur })), { id: 'dc-rc-' + id + '-rule' }))];
+      if (k === 'fixed' || k === 'nAt') out.push(...N(t('rc.rule.n'), r.n, (v) => set(mk({ k, n: Math.round(v) })), id + '-rule-n'));
+      if (k === 'clear') out.push(...N(t('rc.rule.g'), r.g, (v) => set(mk({ k, g: v })), id + '-rule-g'));
+      if (found && found.n) out.push(...app.field(t('rc.rule.result'), el('span', { className: 'dc-note', id: 'dc-rc-' + id + '-result', dataset: { rcRuleResult: id } }, t('rc.rule.line', { n: found.n, s: Math.round(found.s * 10) / 10 }))));
+      return out;
+    };
+    const matOf = (face, dir) => { const L = it.res?.info?.layers?.find((l) => l.face === face); const D = L && L.dirs[dir]; return D ? { n: D.n, s: D.spacing } : null; };
+    const mat = (spec, mk, id, face, dir) => [...(hasS(spec.rule) ? N(t('rc.f.s'), spec.s, (v) => set(mk({ s: v })), id) : []), ...RU(spec, (rule) => mk({ rule }), id, matOf(face, dir))];
+    const zoneOf = (arr, len, x0, which) => {   // the stations in the start end zone, or in the middle, and the true spacing there
+      const xs = arr || [], ts = it.res?.info?.trueS || {};
+      if (!xs.length) return null;
+      const inEnd = xs.filter((x) => x <= xs[0] + len + 1e-6).length;
+      const whole = inEnd * 2 > xs.length;
+      return which === 'ends' ? { n: inEnd, s: ts.ends } : { n: Math.max(0, xs.length - 2 * inEnd), s: ts.mid, skip: whole };
+    };
+    const zone = (sp, which, mk, id) => { const f = zoneOf(it.res?.info?.stations, sp.ends.len, 0, which); const spec = which === 'ends' ? { rule: sp.ends.rule, s: sp.ends.s } : { rule: sp.rule, s: sp.s }; return [...(hasS(spec.rule) ? N(t(which === 'ends' ? 'rc.f.stir.ends' : 'rc.f.stir.s'), spec.s, (v) => set(mk({ s: v })), id) : []), ...RU(spec, (rule) => mk({ rule }), id, f && !f.skip && f.s ? f : which === 'ends' ? f : null)]; };
     const rows = [...app.field(t('rc.f.name'), app.textIn(e.name, (v) => set({ name: v }), { id: 'dc-rc-name' })), ...(app.phaseField ? app.phaseField([{ kind: 'rc', id: e.id }], e.phase || 1) : [])];
     if (e.kind === 'beam') {
       rows.push(...N(t('rc.f.w'), e.w, (v) => set({ w: v }), 'w'), ...N(t('rc.f.h'), e.h, (v) => set({ h: v }), 'h'), ...N(t('rc.f.cover'), e.cover, (v) => set({ cover: v }), 'cover'),
@@ -153,7 +177,7 @@ export function mountRc(app) {
         ...B(t('rc.f.skin.bar'), e.skin.bar, (v) => set({ skin: { bar: v } }), 'skin-bar'), ...N(t('rc.f.skin.n'), e.skin.n, (v) => set({ skin: { n: v } }), 'skin-n'),
         ...B(t('rc.f.stir.bar'), e.stir.bar, (v) => set({ stir: { bar: v } }), 'stir-bar'), ...E(t('rc.f.stir.hook'), [['135', '135°'], ['90', '90°']], String(e.stir.hook), (v) => set({ stir: { hook: Number(v) } }), 'stir-hook'),
         ...N(t('rc.f.stir.first'), e.stir.first, (v) => set({ stir: { first: v } }), 'stir-first'), ...N(t('rc.f.stir.endlen'), e.stir.ends.len, (v) => set({ stir: { ends: { len: v } } }), 'stir-endlen'),
-        ...N(t('rc.f.stir.ends'), e.stir.ends.s, (v) => set({ stir: { ends: { s: v } } }), 'stir-ends'), ...N(t('rc.f.stir.s'), e.stir.s, (v) => set({ stir: { s: v } }), 'stir-s'),
+        ...zone(e.stir, 'ends', (o) => ({ stir: { ends: o } }), 'stir-ends'), ...zone(e.stir, 'mid', (o) => ({ stir: o }), 'stir-s'),
         ...N(t('rc.f.sup0'), e.sup[0], (v) => set({ sup: [v, e.sup[1]] }), 'sup0'), ...N(t('rc.f.sup1'), e.sup[1], (v) => set({ sup: [e.sup[0], v] }), 'sup1'),
         ...N(t('rc.f.lap.top'), e.lap.top, (v) => set({ lap: { top: v } }), 'lap-top'), ...N(t('rc.f.lap.bot'), e.lap.bot, (v) => set({ lap: { bot: v } }), 'lap-bot'));
     } else if (e.kind === 'column') {
@@ -161,36 +185,63 @@ export function mountRc(app) {
         ...B(t('rc.f.long.bar'), e.long.bar, (v) => set({ long: { bar: v } }), 'long-bar'), ...N(t('rc.f.long.nw'), e.long.nw, (v) => set({ long: { nw: v } }), 'long-nw'), ...N(t('rc.f.long.nd'), e.long.nd, (v) => set({ long: { nd: v } }), 'long-nd'),
         ...B(t('rc.f.tie.bar'), e.ties.bar, (v) => set({ ties: { bar: v } }), 'tie-bar'), ...E(t('rc.f.stir.hook'), [['135', '135°'], ['90', '90°']], String(e.ties.hook), (v) => set({ ties: { hook: Number(v) } }), 'tie-hook'),
         ...N(t('rc.f.stir.first'), e.ties.first, (v) => set({ ties: { first: v } }), 'tie-first'), ...N(t('rc.f.stir.endlen'), e.ties.ends.len, (v) => set({ ties: { ends: { len: v } } }), 'tie-endlen'),
-        ...N(t('rc.f.stir.ends'), e.ties.ends.s, (v) => set({ ties: { ends: { s: v } } }), 'tie-ends'), ...N(t('rc.f.stir.s'), e.ties.s, (v) => set({ ties: { s: v } }), 'tie-s'),
+        ...zone(e.ties, 'ends', (o) => ({ ties: { ends: o } }), 'tie-ends'), ...zone(e.ties, 'mid', (o) => ({ ties: o }), 'tie-s'),
         ...E(t('rc.f.coltop'), [['splice', t('rc.coltop.splice')], ['hook', t('rc.coltop.hook')], ['straight', t('rc.coltop.straight')]], e.top, (v) => set({ top: v }), 'top'),
         ...N(t('rc.f.lap'), e.lap, (v) => set({ lap: v }), 'lap'));
     } else if (e.kind === 'slab') {
       rows.push(...N(t('rc.f.t'), e.t, (v) => set({ t: v }), 't'), ...N(t('rc.f.len'), e.L, (v) => set({ L: v }), 'L'), ...N(t('rc.f.wid'), e.B, (v) => set({ B: v }), 'B'), ...N(t('rc.f.z'), e.z, (v) => set({ z: v }), 'z'),
         ...N(t('rc.f.cover.bot'), e.cover.bot, (v) => set({ cover: { bot: v } }), 'cover-bot'), ...N(t('rc.f.cover.top'), e.cover.top, (v) => set({ cover: { top: v } }), 'cover-top'),
-        ...B(t('rc.f.bot.u'), e.bot.u.bar, (v) => set({ bot: { u: { bar: v } } }), 'bot-u'), ...N(t('rc.f.s'), e.bot.u.s, (v) => set({ bot: { u: { s: v } } }), 'bot-us'),
-        ...B(t('rc.f.bot.v'), e.bot.v.bar, (v) => set({ bot: { v: { bar: v } } }), 'bot-v'), ...N(t('rc.f.s'), e.bot.v.s, (v) => set({ bot: { v: { s: v } } }), 'bot-vs'),
+        ...(e.mesh?.bottom ? [] : [...B(t('rc.f.bot.u'), e.bot.u.bar, (v) => set({ bot: { u: { bar: v } } }), 'bot-u'), ...mat(e.bot.u, (o) => ({ bot: { u: o } }), 'bot-us', 0, 'u'),
+          ...B(t('rc.f.bot.v'), e.bot.v.bar, (v) => set({ bot: { v: { bar: v } } }), 'bot-v'), ...mat(e.bot.v, (o) => ({ bot: { v: o } }), 'bot-vs', 0, 'v')]),   // MW.407: a layer with mesh has no bar mat to set
         ...C(t('rc.f.top.on'), e.top.on, (v) => set({ top: { on: v } }), 'top-on'));
-      if (e.top.on) rows.push(...B(t('rc.f.top.u'), e.top.u.bar, (v) => set({ top: { u: { bar: v } } }), 'top-u'), ...N(t('rc.f.s'), e.top.u.s, (v) => set({ top: { u: { s: v } } }), 'top-us'),
-        ...B(t('rc.f.top.v'), e.top.v.bar, (v) => set({ top: { v: { bar: v } } }), 'top-v'), ...N(t('rc.f.s'), e.top.v.s, (v) => set({ top: { v: { s: v } } }), 'top-vs'));
+      if (e.top.on && !e.mesh?.top) rows.push(...B(t('rc.f.top.u'), e.top.u.bar, (v) => set({ top: { u: { bar: v } } }), 'top-u'), ...mat(e.top.u, (o) => ({ top: { u: o } }), 'top-us', 1, 'u'),
+        ...B(t('rc.f.top.v'), e.top.v.bar, (v) => set({ top: { v: { bar: v } } }), 'top-v'), ...mat(e.top.v, (o) => ({ top: { v: o } }), 'top-vs', 1, 'v'));
       rows.push(...C(t('rc.f.edges'), e.edges.on, (v) => set({ edges: { on: v } }), 'edges'));
       if (e.edges.on) rows.push(...B(t('rc.f.edge.bar'), e.edges.bar, (v) => set({ edges: { bar: v } }), 'edge-bar'), ...N(t('rc.f.s'), e.edges.s, (v) => set({ edges: { s: v } }), 'edge-s'));
       rows.push(...B(t('rc.f.trim'), e.trim.bar, (v) => set({ trim: { bar: v } }), 'trim'), ...N(t('rc.f.lap'), e.lap, (v) => set({ lap: v }), 'lap'));
     } else {
       rows.push(...N(t('rc.f.t'), e.t, (v) => set({ t: v }), 't'), ...N(t('rc.f.cover'), e.cover, (v) => set({ cover: v }), 'cover'),
         ...E(t('rc.f.faces'), [['2', t('rc.faces.2')], ['1', t('rc.faces.1')]], String(e.faces), (v) => set({ faces: Number(v) }), 'faces'),
-        ...B(t('rc.f.wall.u'), e.u.bar, (v) => set({ u: { bar: v } }), 'u'), ...N(t('rc.f.s'), e.u.s, (v) => set({ u: { s: v } }), 'us'),
-        ...B(t('rc.f.wall.v'), e.v.bar, (v) => set({ v: { bar: v } }), 'v'), ...N(t('rc.f.s'), e.v.s, (v) => set({ v: { s: v } }), 'vs'),
+        ...B(t('rc.f.wall.u'), e.u.bar, (v) => set({ u: { bar: v } }), 'u'), ...mat(e.u, (o) => ({ u: o }), 'us', 0, 'u'),
+        ...B(t('rc.f.wall.v'), e.v.bar, (v) => set({ v: { bar: v } }), 'v'), ...mat(e.v, (o) => ({ v: o }), 'vs', 0, 'v'),
         ...C(t('rc.f.wall.ends'), e.ends.on, (v) => set({ ends: { on: v } }), 'ends'), ...(e.ends.on ? B(t('rc.f.edge.bar'), e.ends.bar, (v) => set({ ends: { bar: v } }), 'ends-bar') : []),
         ...E(t('rc.f.walltop'), [['straight', t('rc.coltop.straight')], ['splice', t('rc.coltop.splice')]], e.top, (v) => set({ top: v }), 'top'),
         ...B(t('rc.f.trim'), e.trim.bar, (v) => set({ trim: { bar: v } }), 'trim'), ...N(t('rc.f.lap'), e.lap, (v) => set({ lap: v }), 'lap'));
     }
     const out = [el('div', { className: 'dc-props', dataset: { rcProps: e.id } }, ...rows)];
-    if (e.kind === 'slab' || e.kind === 'wall') out.push(...openingsBlock(e));
-    out.push(...lapsBlock(it), ...checksBlock(it), ...barsBlock(it));
+    if (e.kind === 'slab' || e.kind === 'wall') out.push(...openingsBlock(e), ...meshBlock(e, it));
+    out.push(...lapPlanBlock(e), ...lapsBlock(it), ...checksBlock(it), ...barsBlock(it));
     out.push(el('div', { className: 'dc-actions' },
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcSheet: e.id }, onclick: () => openSheets(e.id) }, t('rc.sheet.one')),
-      el('button', { type: 'button', className: 'btn-line btn-sm-dc dc-danger', onclick: () => app.deleteSelection() }, t('app.btn.delete'))));
+      el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: () => app.deleteSelection() }, t('app.btn.delete'))));
     return out;
+  }
+  /** MW.501: how the laps of a bar group are placed (equal steps, staggered, at positions), the zones kept free of laps, how a lap is drawn. */
+  function lapPlanBlock(e) {
+    const lp = e.lapPlan || { mode: 'equal', at: [], free: [], draw: 'side' };
+    const set = (patch, label = t('rc.undo.lapplan')) => editEl(e.id, { lapPlan: patch }, label);
+    const rows = [
+      ...app.field(t('rc.lp.mode'), app.selectIn([['equal', t('rc.lp.mode.equal')], ['stagger', t('rc.lp.mode.stagger')], ['at', t('rc.lp.mode.at')]], lp.mode, (v) => set({ mode: v }), { id: 'dc-rc-lp-mode' })),
+    ];
+    if (lp.mode === 'at') rows.push(...app.field(t('rc.lp.at'), app.textIn(lp.at.join(', '), (v) => set({ at: String(v).split(/[\s,;]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x)) }), { id: 'dc-rc-lp-at' })));
+    rows.push(...app.field(t('rc.lp.draw'), app.selectIn([['side', t('rc.lp.draw.side')], ['ticks', t('rc.lp.draw.ticks')], ['mark', t('rc.lp.draw.mark')]], lp.draw, (v) => set({ draw: v }), { id: 'dc-rc-lp-draw' })));
+    const roles = (e.kind === 'beam' || e.kind === 'slab') ? [['all', t('rc.lp.free.all')], ['top', t('rc.lp.free.top')], ['bot', t('rc.lp.free.bot')]] : [['all', t('rc.lp.free.all')]];
+    const zset = (next) => editEl(e.id, { lapPlan: { free: next } }, t('rc.undo.lapzone'));
+    const zrows = lp.free.map((z, i) => el('tr', { dataset: { rcLapFree: String(i) } },
+      el('td', {}, app.numIn(z.from, (v) => zset(lp.free.map((x, j) => (j === i ? { ...x, from: v } : x))), { id: 'dc-rc-lpz' + i + '-from' })),
+      el('td', {}, app.numIn(z.to, (v) => zset(lp.free.map((x, j) => (j === i ? { ...x, to: v } : x))), { id: 'dc-rc-lpz' + i + '-to' })),
+      el('td', {}, app.selectIn(roles, z.role, (v) => zset(lp.free.map((x, j) => (j === i ? { ...x, role: v } : x))), { id: 'dc-rc-lpz' + i + '-role' })),
+      el('td', {}, el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => zset(lp.free.filter((_, j) => j !== i)) }, t('rc.lp.free.remove')))));
+    const addZone = () => {
+      const len = e.kind === 'beam' ? Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1], e.b[2] - e.a[2]) : e.kind === 'column' ? e.z1 - e.z0 : e.kind === 'slab' ? e.L : Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]);
+      const z = { from: Math.round(len / 3), to: Math.round(2 * len / 3), role: e.kind === 'beam' ? 'bot' : 'all' };
+      if (zset([...lp.free, z]) !== undefined) app.print(t('rc.lp.free.added'));
+    };
+    return [el('h4', { className: 'dc-sub' }, t('rc.lp.title')), el('div', { className: 'dc-props', dataset: { rcLapPlan: e.id } }, ...rows),
+      el('h4', { className: 'dc-sub' }, t('rc.lp.free.title', { n: lp.free.length })),
+      lp.free.length ? el('table', { className: 'dc-table', dataset: { rcLapFree: e.id } }, el('thead', {}, el('tr', {}, ...['from', 'to', 'role'].map((k) => el('th', { scope: 'col' }, t('rc.lp.free.' + k))), el('th', {}, ''))), el('tbody', {}, ...zrows)) : null,
+      el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcLapFreeAdd: '' }, onclick: addZone }, t('rc.lp.free.add'))),
+      el('p', { className: 'dc-note' }, t('rc.lp.note'))];
   }
   function openingsBlock(e) {
     const list = e.open || [];
@@ -207,14 +258,123 @@ export function mountRc(app) {
       el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcOpenAdd: '' }, onclick: addOne }, t('rc.open.add'))),
       el('p', { className: 'dc-note' }, t(wall ? 'rc.open.note.wall' : 'rc.open.note.slab'))];
   }
+  // ---------------------------------------------------------------- mesh sheets (MW.407)
+  const meshSel = { id: '', key: '', idx: -1 };   // the sheet picked in the plan (not saved)
+  const moveBy = { dx: 0, dy: 0 };
+  const sameType = (a, b) => ['dL', 'dC', 'pL', 'pC', 'length', 'width', 'ohL0', 'ohL1', 'ohC0', 'ohC1', 'outer'].every((k) => a[k] === b[k]);
+  const SVG = 'http://www.w3.org/2000/svg';
+  const svgEl = (name, attrs = {}, ...kids) => { const n = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v)); n.append(...kids); return n; };
+  function meshBlock(e, it) {
+    const out = [];
+    const types = S().rc?.meshTypes || [];
+    for (const key of MESH_LAYERS[e.kind]) {
+      const m = e.mesh?.[key];
+      const layerWord = t('rc.mesh.layer.' + key);
+      const setLayer = (patch, label = t('rc.mesh.undo.change')) => editEl(e.id, { mesh: { [key]: patch } }, label);
+      const id = (k) => 'dc-rc-mesh-' + key + '-' + k;
+      out.push(el('h4', { className: 'dc-sub' }, t('rc.mesh.title', { layer: layerWord })));
+      const mode = app.selectIn([['bars', t('rc.mesh.mode.bars')], ['mesh', t('rc.mesh.mode.mesh')]], m ? 'mesh' : 'bars',
+        (v) => { if (v === 'mesh' && !m) editEl(e.id, { mesh: { [key]: { type: { ...SHEET_EXAMPLE }, ...MESH_EXAMPLE } } }, t('rc.mesh.undo.on', { layer: layerWord })); else if (v === 'bars' && m) editEl(e.id, { mesh: { [key]: null } }, t('rc.mesh.undo.off', { layer: layerWord })); },
+        { id: id('mode') });
+      const rows = [...app.field(t('rc.mesh.mode'), mode)];
+      if (!m) { out.push(el('div', { className: 'dc-props', dataset: { rcMesh: key } }, ...rows)); continue; }
+      const T = m.type;
+      const N = (label, v, fn, k) => app.field(label, app.numIn(v, fn, { id: id(k) }));
+      const saved = types.find((x) => sameType(x, T));
+      let typeName = saved?.name || T.name || '';
+      rows.push(...app.field(t('rc.mesh.saved'), app.selectIn([['', t('rc.mesh.saved.custom')], ...types.map((x) => [x.name, x.name])], saved?.name || '',
+        (v) => { const x = types.find((q) => q.name === v); if (x) setLayer({ type: { ...x } }); }, { id: id('saved') })));
+      rows.push(...N(t('rc.mesh.dl'), T.dL, (v) => setLayer({ type: { dL: v } }), 'dL'), ...N(t('rc.mesh.pl'), T.pL, (v) => setLayer({ type: { pL: v } }), 'pL'),
+        ...N(t('rc.mesh.dc'), T.dC, (v) => setLayer({ type: { dC: v } }), 'dC'), ...N(t('rc.mesh.pc'), T.pC, (v) => setLayer({ type: { pC: v } }), 'pC'),
+        ...N(t('rc.mesh.length'), T.length, (v) => setLayer({ type: { length: v } }), 'length'), ...N(t('rc.mesh.width'), T.width, (v) => setLayer({ type: { width: v } }), 'width'),
+        ...N(t('rc.mesh.ohl0'), T.ohL0, (v) => setLayer({ type: { ohL0: v } }), 'ohL0'), ...N(t('rc.mesh.ohl1'), T.ohL1, (v) => setLayer({ type: { ohL1: v } }), 'ohL1'),
+        ...N(t('rc.mesh.ohc0'), T.ohC0, (v) => setLayer({ type: { ohC0: v } }), 'ohC0'), ...N(t('rc.mesh.ohc1'), T.ohC1, (v) => setLayer({ type: { ohC1: v } }), 'ohC1'),
+        ...app.field(t('rc.mesh.outer'), app.selectIn([['L', t('rc.mesh.outer.l')], ['C', t('rc.mesh.outer.c')]], T.outer, (v) => setLayer({ type: { outer: v } }), { id: id('outer') })),
+        ...N(t('rc.mesh.lapend'), m.lapEnd, (v) => setLayer({ lapEnd: v }), 'lapEnd'), ...N(t('rc.mesh.lapside'), m.lapSide, (v) => setLayer({ lapSide: v }), 'lapSide'),
+        ...app.field(t('rc.mesh.corner'), app.selectIn([0, 1, 2, 3].map((c) => [String(c), t('rc.mesh.corner.' + c)]), String(m.startCorner), (v) => setLayer({ startCorner: Number(v) }), { id: id('corner') })));
+      const stag = el('input', { type: 'checkbox', checked: !!m.stagger, id: id('stagger') });
+      stag.addEventListener('change', () => setLayer({ stagger: stag.checked }));
+      rows.push(...app.field(t('rc.mesh.stagger'), stag), ...N(t('rc.mesh.shiftx'), m.shift[0], (v) => setLayer({ shift: [v, m.shift[1]] }), 'shiftx'), ...N(t('rc.mesh.shifty'), m.shift[1], (v) => setLayer({ shift: [m.shift[0], v] }), 'shifty'));
+      out.push(el('div', { className: 'dc-props', dataset: { rcMesh: key } }, ...rows));
+      // saved sheet types: Save as, Delete
+      const nameIn = app.textIn(typeName, (v) => { typeName = v; }, { id: id('typename') });
+      out.push(el('div', { className: 'dc-props', dataset: { rcMeshTypes: key } }, ...app.field(t('rc.mesh.typename'), nameIn)),
+        el('div', { className: 'dc-actions' },
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcMeshSave: key }, onclick: () => {
+            const name = (document.getElementById(id('typename'))?.value ?? typeName).trim();
+            if (!name) { app.print(t('rc.mesh.typename.none')); return; }
+            if (app.edit(t('rc.mesh.undo.save', { name }), (tx) => tx.saveMeshType({ ...T, name })) !== undefined) app.print(t('rc.mesh.saved.done', { name }));
+          } }, t('rc.mesh.save')),
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', dataset: { rcMeshDelete: key }, disabled: !saved, onclick: () => { if (saved) app.edit(t('rc.mesh.undo.delete', { name: saved.name }), (tx) => tx.deleteMeshType(saved.name)); } }, t('rc.mesh.delete'))));
+      out.push(el('p', { className: 'dc-note' }, t('rc.mesh.note')));
+      // the laid layer: the plan with each sheet's outline, diagonal and mark; click one to move it, take it out or put it back
+      const L = it.res.info.mesh?.find((x) => x.key === key);
+      if (L) out.push(...meshLayerBlock(e, key, m, L, setLayer, id));
+    }
+    return out;
+  }
+  function meshLayerBlock(e, key, m, L, setLayer, id) {
+    const out = [];
+    const U = it0(e).res.body.size[0], V = it0(e).res.body.size[1];
+    const fs = Math.max(U, V) / 45;
+    const svg = svgEl('svg', { viewBox: [-fs, -fs, U + 2 * fs, V + 2 * fs].join(' '), class: 'dc-mesh-plan', role: 'img', 'aria-label': t('rc.mesh.plan.label', { layer: t('rc.mesh.layer.' + key) }), 'data-rc-mesh-plan': key });
+    svg.style.cssText = 'width:100%;max-height:260px;background:#fff;border:1px solid #bbb';
+    const Y = (v) => V - v;
+    svg.append(svgEl('rect', { x: 0, y: 0, width: U, height: V, fill: 'none', stroke: '#444', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
+    for (const [u0, v0, u1, v1] of it0(e).res.body.openings || []) svg.append(svgEl('rect', { x: u0, y: Y(v1), width: u1 - u0, height: v1 - v0, fill: '#ddd', stroke: '#444', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }));
+    const picked = meshSel.id === e.id && meshSel.key === key ? meshSel.idx : -1;
+    for (const p of L.pieces) {
+      const [u0, v0, u1, v1] = p.rect, on = p.sheet === picked;
+      const g = svgEl('g', { 'data-rc-mesh-sheet': p.sheet, 'data-mark': p.mark, style: 'cursor:pointer' });
+      g.append(svgEl('rect', { x: u0, y: Y(v1), width: u1 - u0, height: v1 - v0, fill: on ? 'rgba(255,170,0,.35)' : 'rgba(40,120,200,.12)', stroke: on ? '#d80' : '#27a', 'stroke-width': on ? 2 : 1, 'vector-effect': 'non-scaling-stroke' }),
+        svgEl('line', { x1: u0, y1: Y(v1), x2: u1, y2: Y(v0), stroke: '#27a', 'stroke-width': 0.6, 'vector-effect': 'non-scaling-stroke' }));
+      const tx = svgEl('text', { x: (u0 + u1) / 2, y: Y((v0 + v1) / 2), 'font-size': fs, 'text-anchor': 'middle', fill: '#124' }); tx.textContent = p.mark;
+      g.append(tx);
+      g.addEventListener('click', () => { meshSel.id = e.id; meshSel.key = key; meshSel.idx = p.sheet; app.select({ kind: 'rc', id: e.id }); });
+      svg.append(g);
+    }
+    out.push(svg);
+    if (app.rb().mesh.laids.reduce((n, x) => n + x.pieces.length, 0) > 500) out.push(el('p', { className: 'dc-note' }, t('rc.mesh.outline')));
+    out.push(el('p', { className: 'dc-note', dataset: { rcMeshCount: key } }, t('rc.mesh.count', { n: L.pieces.length, taken: L.removed, dropped: L.dropped })));
+    // the sheet picked
+    if (picked >= 0) {
+      const mv = m.moved[picked] || [0, 0], pcs = L.pieces.filter((p) => p.sheet === picked);
+      out.push(el('p', { className: 'dc-note', dataset: { rcMeshPicked: String(picked) } }, t('rc.mesh.picked', { n: picked + 1, mark: pcs[0]?.mark || '', dx: mv[0], dy: mv[1] })),
+        el('div', { className: 'dc-props' }, ...app.field(t('rc.mesh.move.x'), app.numIn(moveBy.dx, (v) => { moveBy.dx = v; }, { id: id('movex') })), ...app.field(t('rc.mesh.move.y'), app.numIn(moveBy.dy, (v) => { moveBy.dy = v; }, { id: id('movey') }))),
+        el('div', { className: 'dc-actions' },
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcMeshMove: key }, onclick: () => {
+            const dx = Number(document.getElementById(id('movex'))?.value ?? moveBy.dx) || 0, dy = Number(document.getElementById(id('movey'))?.value ?? moveBy.dy) || 0;
+            setLayer({ moved: { [picked]: [mv[0] + dx, mv[1] + dy] } }, t('rc.mesh.undo.move', { n: picked + 1 }));
+          } }, t('rc.mesh.move')),
+          el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcMeshTake: key }, onclick: () => { setLayer({ removed: [...new Set([...m.removed, picked])] }, t('rc.mesh.undo.take', { n: picked + 1 })); meshSel.idx = -1; } }, t('rc.mesh.take'))));
+    } else out.push(el('p', { className: 'dc-note' }, t('rc.mesh.pick')));
+    if (m.removed.length) out.push(el('div', { className: 'dc-actions', dataset: { rcMeshRemoved: key } }, ...m.removed.map((i) => el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcMeshBack: String(i) }, onclick: () => setLayer({ removed: m.removed.filter((x) => x !== i) }, t('rc.mesh.undo.back', { n: i + 1 })) }, t('rc.mesh.back', { n: i + 1 })))));
+    return out;
+  }
+  const it0 = (e) => app.rb().byId.get(e.id);
+  /** The mesh list of the whole structure as a CSV file. */
+  function meshCsv() {
+    const rb = app.rb();
+    if (!rb.mesh.rows.length) { app.print(t('rc.mesh.csv.none')); return; }
+    app.download(app.safeName() + ' ' + t('rc.mesh.csv.file') + '.csv', '﻿' + toCsv(meshTable(rb.mesh)), 'text/csv');
+    app.print(t('rc.mesh.csv.done', { n: rb.mesh.rows.length }));
+  }
+  function meshListBlock(rb) {
+    if (!rb.mesh.rows.length) return [];
+    const table = meshTable(rb.mesh);
+    return [el('h4', { className: 'dc-sub' }, t('rc.mesh.list.title')),
+      el('table', { className: 'dc-table', dataset: { rcMeshList: '' } }, el('thead', {}, el('tr', {}, ...table[0].map((h, i) => el('th', { className: i >= 2 ? 'n' : '', scope: 'col' }, h)))),
+        el('tbody', {}, ...table.slice(1).map((r) => el('tr', { dataset: { rcMeshRow: String(r[0]) } }, ...r.map((c, i) => el(i >= 2 ? 'td' : 'td', { className: i >= 2 ? 'n' : '' }, String(c))))))),
+      el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcMeshCsv: '' }, onclick: meshCsv }, t('rc.mesh.csv')))];
+  }
   /** Laps and anchorage: required (with the clause and its terms), what the detail has, and where the person typed their own. */
   function lapsBlock(it) {
     const rows = [];
-    for (const l of it.res.laps) rows.push(el('tr', { dataset: { rcLap: l.role } }, el('td', {}, t('rc.role.' + l.role.replace(/:.*$/, ''))), el('td', {}, t('rc.lapkind.' + l.kind)), el('td', { className: 'n' }, mm(l.req)), el('td', { className: 'n' }, mm(l.provided) + (l.auto ? '' : ' *')), el('td', {}, l.clause), el('td', { className: 'dc-terms' }, termsText(l.terms))));
-    for (const a of it.res.anchors) rows.push(el('tr', { dataset: { rcAnchor: a.role + ':' + a.end } }, el('td', {}, t('rc.role.' + a.role) + ', ' + t(a.end ? 'rc.end.end' : 'rc.end.start')), el('td', {}, t(a.hooked ? 'rc.anchor.hook' : 'rc.anchor.straight')), el('td', { className: 'n' }, mm(a.req)), el('td', { className: 'n' }, a.provided === null ? '—' : mm(a.provided)), el('td', {}, a.clause), el('td', { className: 'dc-terms' }, termsText(a.terms))));
+    for (const l of it.res.laps) rows.push(el('tr', { dataset: { rcLap: l.role } }, el('td', {}, t('rc.role.' + l.role.replace(/:.*$/, ''))), el('td', {}, t('rc.lapkind.' + l.kind)), el('td', { className: 'n' }, mm(l.at)), el('td', { className: 'n' }, String(l.n || 1)), el('td', { className: 'n' }, mm(l.req)), el('td', { className: 'n' }, mm(l.provided) + (l.auto ? '' : ' *')), el('td', {}, l.clause), el('td', { className: 'dc-terms' }, termsText(l.terms))));
+    for (const a of it.res.anchors) rows.push(el('tr', { dataset: { rcAnchor: a.role + ':' + a.end } }, el('td', {}, t('rc.role.' + a.role) + ', ' + t(a.end ? 'rc.end.end' : 'rc.end.start')), el('td', {}, t(a.hooked ? 'rc.anchor.hook' : 'rc.anchor.straight')), el('td', { className: 'n' }, '—'), el('td', { className: 'n' }, '—'), el('td', { className: 'n' }, mm(a.req)), el('td', { className: 'n' }, a.provided === null ? '—' : mm(a.provided)), el('td', {}, a.clause), el('td', { className: 'dc-terms' }, termsText(a.terms))));
     if (!rows.length) return [];
     return [el('h4', { className: 'dc-sub' }, t('rc.laps.title')),
-      el('table', { className: 'dc-table', dataset: { rcLaps: it.el.id } }, el('thead', {}, el('tr', {}, ...['rc.laps.what', 'rc.laps.kind', 'rc.laps.req', 'rc.laps.has', 'rc.laps.clause', 'rc.laps.terms'].map((k, i) => el('th', { className: i === 2 || i === 3 ? 'n' : '', scope: 'col' }, t(k))))), el('tbody', {}, ...rows)),
+      el('table', { className: 'dc-table', dataset: { rcLaps: it.el.id } }, el('thead', {}, el('tr', {}, ...['rc.laps.what', 'rc.laps.kind', 'rc.laps.at', 'rc.laps.bars', 'rc.laps.req', 'rc.laps.has', 'rc.laps.clause', 'rc.laps.terms'].map((k, i) => el('th', { className: i >= 2 && i <= 5 ? 'n' : '', scope: 'col' }, t(k))))), el('tbody', {}, ...rows)),
       el('p', { className: 'dc-note' }, t('rc.laps.note'))];
   }
   const termsText = (o) => Object.entries(o || {}).map(([k, v]) => k + ' ' + v).join(', ');   // i18n-ignore: symbols and numbers
@@ -275,11 +435,11 @@ export function mountRc(app) {
     };
     dlg = el('dialog', { className: 'dc-dialog', 'aria-labelledby': 'dc-rc-sheets-h', dataset: { rcSheets: '' } },
       el('div', { className: 'dc-dlg' },
-        el('div', { className: 'dc-dlg-head' }, el('h2', { className: 'dc-h', id: 'dc-rc-sheets-h' }, t('rc.sheets.title')),
+        el('div', { className: 'dc-dlg-head dlg-head-cc' }, el('h2', { className: 'dc-h', id: 'dc-rc-sheets-h' }, t('rc.sheets.title')),
           el('label', { className: 'visually-hidden', for: 'dc-rc-sheet' }, t('rc.sheets.sheet')), sel,
           el('button', { type: 'button', className: 'dc-x', dataset: { rcClose: '' }, 'aria-label': t('page.dlg.close'), onclick: () => dlg.close() }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }))),
         el('div', { className: 'dc-shop-body' }, canvas),
-        el('div', { className: 'dc-dlg-foot' }, note,
+        el('div', { className: 'dc-dlg-foot dlg-foot-cc' }, note,
           el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcPdfOne: '' }, onclick: () => pdf(false) }, t('rc.sheets.pdf-one')),
           el('button', { type: 'button', className: 'btn-plot btn-sm-dc', dataset: { rcPdfAll: '' }, onclick: () => pdf(true) }, t('rc.sheets.pdf-all')))));
     off = model().on(() => { if (dlg?.open) fill(); });   // a change while the window is open: the sheets are made again
@@ -289,5 +449,5 @@ export function mountRc(app) {
     fill();
     sel.focus();
   }
-  return { panel, props, openSheets, sheets, get dialog() { return dlg; } };
+  return { panel, props, openSheets, sheets, meshCsv, get dialog() { return dlg; } };
 }

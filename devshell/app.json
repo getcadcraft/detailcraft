@@ -23,11 +23,12 @@
         "noble-ciphers": "2.4.0",
         "noble-curves": "2.4.0",
         "noble-hashes": "2.4.0",
-        "three": "0.186.1"
+        "three": "0.186.1",
+        "wasmoon": "1.16.0"
     },
     "origin": "https://getcadcraft.com",
     "packed": {
-        "at": "2026-12-06T19:57:16Z",
-        "build": "dev"
+        "at": "2026-12-11T08:53:47Z",
+        "build": "0.14"
     }
 }

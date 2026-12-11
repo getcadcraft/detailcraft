@@ -39,7 +39,7 @@ DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:br
 | Skewed or sloped end plates | Use [shear tabs](topic:shear-tabs), which take skewed and sloped beams |
 | Clip angles; splice fill plates and splices between different sizes; corner gussets welded to beam and column, chamfered gussets | Detail them in other software, or add plates and holes by hand as loose parts; see [Splices](topic:splices), [Brace gussets](topic:brace-gussets) |
 | Chamfered or tapered base stiffeners; grout holes; the footing pocket for a shear lug | Rectangular stiffeners; see [Base plates](topic:base-plates) |
-| Haunches; welded miters with a butt weld; stiffeners in line with the other member's flanges | A [miter](topic:mitres) with end plates and web stiffeners, or a plain miter cut; add other plates by hand as loose parts |
+| Haunches; welded miters with a butt weld; stiffeners at a miter in line with the other member's flanges | A [miter](topic:mitres) with end plates and web stiffeners, or a plain miter cut; add other plates by hand as loose parts |
 | Connection design checks (strength) | Check connections with your engineer's calculations; DetailCraft only warns about edge distance and spacing |
 | Slotted holes | Round holes only |
 
@@ -58,7 +58,8 @@ DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:br
 | Not yet | Instead, today |
 |---|---|
 | Round columns, spirals, sloped or curved beams, slabs other than rectangles, walls that are not straight | Rectangular beams, columns, slabs and walls ([Detail reinforced concrete](topic:reinforced-concrete)) |
-| Bars cranked into a lap, staggered laps, laps placed where you choose | Laps at equal steps, every bar lapped at one section (ACI Class B, EN α6 = 1.5) |
+| Bars placed by hand in 3D, or spread along a 3D path | Bars set out by a rule over a width or a zone: fixed number, largest spacing, number at a spacing, smallest clear gap ([Set out by a rule](topic:reinforced-concrete#set-out-by-a-rule)) |
+| Bars cranked into a lap | Laps staggered, at equal steps or at positions you type, with zones kept free of laps ([Where the laps go](topic:reinforced-concrete#where-the-laps-go)) |
 | Corner bars at openings, punching shear reinforcement, seismic detailing (ACI 318-19 chapter 18) | Trimmers each side of an opening; check the rest yourself |
 | Reading a structural design program's own files | Export IFC from it: its IfcReinforcingBar come in as bars ([Bars from an IFC file](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Shape codes beyond straight, one bend and a U; ACI 315 types for straight and one-hook bars | The three shapes print as BS 8666 00, 11, 21 or ACI Type 2; see [Rebar reference](topic:rebar-reference) |

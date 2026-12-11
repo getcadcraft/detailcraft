@@ -16,6 +16,7 @@
  *   load = { type: 'udl', member, dir, w, w2?, a?, b? }      along a drawn member (a, b from its start, mm; N/mm)
  *        | { type: 'point', member, dir, P, a }               (N)
  *        | { type: 'node', at: [x, y, z], F: [6] }           at a point of the frame (N, N·mm)
+ *        | { type: 'total', members: [id…], dir, F, share }  one total force (N) shared over drawn members (frame-model.js totalRows)
  *
  * Building the analytical model (`frameOf`):
  *   - beams, columns and braces, on their work lines (start → end); plates, stairs, footings, bolts are not in it;
@@ -40,7 +41,7 @@
  */
 import { getProfile, outline } from './profiles.js';
 import { isBeamEnd } from './connections.js';
-import { cleanFrame, sectionOf, STEEL, RELEASES, FORMAT, VERSION } from './frame/frame-model.js';
+import { cleanFrame, sectionOf, STEEL, RELEASES, FORMAT, VERSION, totalLines, totalsOf, totalNotes } from './frame/frame-model.js';
 import { solveFrame } from './frame/frame-solve.js';
 import { defaultAnalysis, cleanAnalysis } from './frame/frame-panel.js';
 import { diaphragmsOf, cleanConcrete, concreteMaterial, stiffnessFactor } from './frame/frame-concrete.js';
@@ -175,10 +176,12 @@ export function frameOf(state, analysis) {
     if (!n) continue;
     if (s.fix.some(Boolean)) supports.set(n.id, s.fix); else supports.delete(n.id);
   }
-  // loads
+  // loads (a total force over several members becomes a line load on each, then goes the way of any line load)
+  const lengthOf = (id) => parts.get(id)?.at(-1)?.s1 ?? 0;
+  const totals = totalsOf(A.cases, lengthOf, (id) => state.members.find((m) => m.id === id)?.name || id);
   const cases = A.cases.map((c) => {
     const loads = [];
-    for (const l of c.loads) {
+    for (const l of totalLines(c.loads, lengthOf)) {
       if (l.type === 'node') {
         const n = nodes.find((x) => dist(x.p, l.at) <= MERGE_TOL);
         if (n) loads.push({ type: 'node', node: n.id, F: l.F });
@@ -221,7 +224,15 @@ export function frameOf(state, analysis) {
   notes.push({ key: 'frame.note.worklines', n: drawn.length }, { key: nConc < drawn.length || !nConc ? 'frame.note.steel' : 'frame.note.concrete', n: 0 });
   if (nConc) notes.push({ key: nCracked ? 'frame.note.concrete-cracked' : 'frame.note.concrete-gross', n: nConc });
   if (skipped.length) notes.push({ key: 'frame.note.skipped', n: skipped.length });
-  return { model, parts, nodes, skipped, notes, warnings };
+  notes.push(...totalNotes(totals));
+  return { model, parts, nodes, skipped, notes, warnings, totals };
+}
+
+/** The length (mm) a drawn member has in the analysis, or null when it is not part of it (frameOf's own rules). */
+export function analysedLength(state, id) {
+  const m = state.members.find((x) => x.id === id);
+  if (!m || !MEMBER_KINDS.includes(m.type) || m.panel || dist(m.start, m.end) < 1) return null;
+  return getProfile(m.profile, state.profiles || [])?.loops ? dist(m.start, m.end) : null;
 }
 
 /** The sections the drawn members use, with their properties (the Concrete block sets up a rectangle from A and Iy). */

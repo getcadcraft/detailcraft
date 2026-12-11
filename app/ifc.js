@@ -17,6 +17,9 @@
  * CrossSectionArea, BarLength and an IfcSweptDiskSolid along an IfcIndexedPolyCurve (lines + true arcs).
  * Reinforced concrete (0.9 RC.1): IfcBeam / IfcColumn / IfcSlab (.FLOOR.) / IfcWall with openings, the "DetailCraft" property set
  * holding the element's definition (Definition, JSON), and their IfcReinforcingBar (.MAIN. / .LIGATURE. / .EDGE.) aggregated to them; loose bars in their storey.
+ * A plate with an outline (FX.852): an IfcArbitraryClosedProfileDef (…WithVoids for cutouts), straight edges as
+ * IfcPolyline, arcs as IfcIndexedPolyCurve, extruded through the thickness. Welded-on members (a built-up beam) are in an
+ * IfcElementAssembly like connection plates; their weld size and the tapered beam's sizes go in the "DetailCraft" set.
  * Grids: IfcGrid with IfcGridAxis polylines. Materials: IfcMaterial per grade. Properties: a "DetailCraft"
  * property set (part mark, assembly mark, profile, weight).
  * GlobalIds are derived from the model name + part ids, so exporting the same model twice gives the same ids.
@@ -29,6 +32,7 @@ import { centerline2d, BARS } from './rebar.js';
 import { barOf as rcBarOf } from './rc-detail.js';   // 0.9 RC.1
 import { segments as rcSegments } from './rc/bars.js';
 import { t } from './i18n.js';
+import { arcOf } from './plate.js';
 import { stepString as S } from './ifc/step.js';   // 0.11 PERF.73: one copy of the string token
 
 const B64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
@@ -127,6 +131,34 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     }
   };
 
+  /** One closed loop of a plate's outline as a bounded curve. */
+  const loopCurve = (loop) => {
+    if (!loop.some((q) => q[2])) { const pts = loop.map((q) => w.pt([q[0], q[1]])); return w.add('IFCPOLYLINE((' + [...pts, pts[0]].join(',') + '))'); }
+    const pts = [], idx = [];
+    for (let i = 0; i < loop.length; i++) {
+      const a = loop[i], b = loop[(i + 1) % loop.length], g = arcOf(a, b, a[2] || 0);
+      const i0 = pts.push([a[0], a[1]]);
+      if (!g) { idx.push(['IFCLINEINDEX', i0, 1]); continue; }
+      const m = g.a0 + g.sweep / 2;
+      pts.push([g.c[0] + g.r * Math.cos(m), g.c[1] + g.r * Math.sin(m)]);
+      idx.push(['IFCARCINDEX', i0, 2]);
+    }
+    const n = pts.length;
+    const segs = idx.map(([k, i0, len]) => k + '((' + Array.from({ length: len + 1 }, (_, j) => ((i0 - 1 + j) % n) + 1).join(',') + '))');
+    const list = w.add('IFCCARTESIANPOINTLIST2D((' + pts.map((p) => '(' + p.map(R).join(',') + ')').join(',') + '),$)');
+    return w.add('IFCINDEXEDPOLYCURVE(' + list + ',(' + segs.join(',') + '),.F.)');
+  };
+  /** A shaped plate's solid in the part's placement (X = u, Y = v, Z = x): profile (x, u) extruded along v. */
+  const outlineSolid = (part) => {
+    const o = part.outline, nm = S(part.profileName), t2 = part.profile.t;
+    const profile = o.inner?.length
+      ? w.add('IFCARBITRARYPROFILEDEFWITHVOIDS(.AREA.,' + nm + ',' + loopCurve(o.pts) + ',(' + o.inner.map(loopCurve).join(',') + '))')
+      : w.add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,' + nm + ',' + loopCurve(o.pts) + ')');
+    const pos = w.add('IFCAXIS2PLACEMENT3D(' + w.pt([0, part.voff - t2 / 2, 0]) + ',' + w.dir([0, 1, 0]) + ',' + w.dir([0, 0, 1]) + ')');
+    return w.add('IFCEXTRUDEDAREASOLID(' + profile + ',' + pos + ',' + DZ + ',' + R(t2) + ')');
+  };
+  const memberRec = new Map((state.members || []).map((m) => [m.id, m]));
+
   const voids = [], voidsRc = [];
   const materials = new Map();
   const psets = [];
@@ -136,7 +168,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     const st = storeyFor(Math.min(part.start[2], part.end[2]));   // lowest point of the part's reference line
     const f = part.frame;
     const lp = place(st, f.o, f.x, f.u);
-    let solid = extrude(profileDef(part.profile, part.voff), part.length);
+    let solid = part.outline ? outlineSolid(part) : extrude(profileDef(part.profile, part.voff), part.length);
     // mitre ends: clip the extrusion by each cut plane (local X = u, Y = v + voff, Z = x; the face is x = x0 + ku·u + kv·v)
     for (const end of ['start', 'end']) {
       const c = part.endCuts && part.endCuts[end];
@@ -152,6 +184,9 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     if (!materials.has(part.material)) materials.set(part.material, []);
     materials.get(part.material).push(id);
     psets.push([id, [['PartMark', 'IFCLABEL', mark], ['AssemblyMark', 'IFCLABEL', marks.asmMark.get(marks.asmOf.get(part.id)) || ''], ['Profile', 'IFCLABEL', part.profileName], ['Length', 'IFCLENGTHMEASURE', part.length], ['Weight', 'IFCMASSMEASURE', part.weight], ['Phase', 'IFCINTEGER', part.phase || 1]]]);
+    const rec = part.member && memberRec.get(part.member);   // FX.852
+    if (rec?.weld > 0 && part.attachTo) psets[psets.length - 1][1].push(['WeldSize', 'IFCLENGTHMEASURE', rec.weld]);
+    if (rec?.role) psets[psets.length - 1][1].push(['BuiltUp', 'IFCTEXT', JSON.stringify({ role: rec.role, ...(rec.builtup || {}) })]);
     // holes
     const p = part.profile;
     part.holes.forEach((h, i) => {

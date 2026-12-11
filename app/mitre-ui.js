@@ -56,12 +56,12 @@ export function mountMitre(ctx) {
         el('div', { className: 'dc-props' }, ...pair('mWidth'), ...pair('weld'), lab('plateGrade'), text_('plateGrade'))));
     const dlg = el('dialog', { className: 'dc-dialog dc-mitre', 'aria-labelledby': 'dc-mitre-h', dataset: { mitre: '' } },
       el('div', { className: 'dc-dlg' },
-        el('div', { className: 'dc-dlg-head' }, el('h2', { className: 'dc-h', id: 'dc-mitre-h' }, tr('mitre.dlg.title')),
+        el('div', { className: 'dc-dlg-head dlg-head-cc' }, el('h2', { className: 'dc-h', id: 'dc-mitre-h' }, tr('mitre.dlg.title')),
           el('button', { type: 'button', className: 'dc-x', 'aria-label': tr('mitre.dlg.close'), onclick: () => dlg.close() }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }))),
-        el('div', { className: 'dc-mitre-body' },
+        el('div', { className: 'dc-mitre-body dlg-body-cc' },
           el('div', { className: 'dc-mitre-left' }, lede, el('figure', { className: 'dc-mitre-fig' }, fig, el('figcaption', { className: 'dc-note' }, tr('mitre.dlg.preview'))), msgs),
           fields),
-        el('div', { className: 'dc-dlg-foot' }, el('span', { className: 'dc-note' }, tr('mitre.dlg.note')),
+        el('div', { className: 'dc-dlg-foot dlg-foot-cc' }, el('span', { className: 'dc-note' }, tr('mitre.dlg.note')),
           el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => dlg.close() }, tr('mitre.dlg.cancel')), applyBtn)));
     let ok = false;
     function update() {

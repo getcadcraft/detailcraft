@@ -29,9 +29,9 @@
   <div class="shell-row">
     <span id="dc-set-off-h"><?= Lang::e('settings.offset.label') ?></span>
     <span class="dc-set-xyz" role="group" aria-labelledby="dc-set-off-h">
-      <label>x <input type="number" name="dcOffX" step="any" inputmode="decimal"></label>
-      <label>y <input type="number" name="dcOffY" step="any" inputmode="decimal"></label>
-      <label>z <input type="number" name="dcOffZ" step="any" inputmode="decimal"></label>
+      <label>x <input type="number" class="field-cc" name="dcOffX" step="any" inputmode="decimal"></label>
+      <label>y <input type="number" class="field-cc" name="dcOffY" step="any" inputmode="decimal"></label>
+      <label>z <input type="number" class="field-cc" name="dcOffZ" step="any" inputmode="decimal"></label>
     </span>
   </div>
   <p class="shell-hint-text"><?= Lang::e('settings.offset.hint', ['key' => 'Ctrl+D']) ?></p>

@@ -33,7 +33,9 @@ import { t } from './i18n.js';
 export const ENDPLATE_DEFAULTS = Object.freeze({
   tp: 20, width: 180, extTop: 0, extBottom: 0,
   boltD: 20, hole: 22, grade: 'A325', rows: 4, pitch: 75, gauge: 100, allowance: 30,
-  weld: 8, plateGrade: 'A36'
+  weld: 8, plateGrade: 'A36',
+  // 0.14 MW.502: column stiffeners in line with the beam flanges (off by default; a joint to a column flange only)
+  cstSides: 0, cstT: 12, cstWidth: 0, cstClip: 20, cstWeld: 6,   // sides 0 none, 1 one side of the web, 2 both; width 0 = out to the flange tip
 });
 export const SHEARTAB_DEFAULTS = Object.freeze({
   tp: 10, width: 115, boltD: 20, hole: 22, grade: 'A325', rows: 3, pitch: 75, edge: 38, ev: 0, gap: 13, eh: 65, allowance: 30,
@@ -91,7 +93,7 @@ export const EN_EXTRA = Object.freeze({
 });
 /** The typed forces of the EN check: kept in the connection's params (undoable, saved) but shown by the check block, not in the parameter list. */
 export const CHECK_KEYS = new Set(['forceV', 'forceN', 'forceNc', 'forceM']);
-export const PARAM_CHOICES = { stiffeners: [0, 2, 4], washers: [0, 1], plates: [0, 1], outRow: [0, 1], stiffs: [0, 1] };
+export const PARAM_CHOICES = { cstSides: [0, 1, 2], stiffeners: [0, 2, 4], washers: [0, 1], plates: [0, 1], outRow: [0, 1], stiffs: [0, 1] };
 // labels and help read the language file when asked (the table is looked up by key on the page)
 const byKey = (keys) => Object.defineProperties({}, Object.fromEntries(Object.entries(keys).map(([k, key]) => [k, { get: () => t(key), enumerable: true }])));
 const PARAM_LABEL_KEYS = {
@@ -108,6 +110,7 @@ export const PARAM_LABELS = byKey({
   boltD: 'conn.param.bolt-d', hole: 'conn.param.hole', grade: 'conn.param.grade', rows: 'conn.param.rows', pitch: 'conn.param.pitch', gauge: 'conn.param.gauge',
   allowance: 'conn.param.allowance', weld: 'conn.param.weld', rodD: 'conn.param.rod-d', sx: 'conn.param.sx', sy: 'conn.param.sy',
   projection: 'conn.param.projection', embed: 'conn.param.embed', plateGrade: 'conn.param.plate-grade',
+  cstSides: 'conn.param.cst-sides', cstT: 'conn.param.cst-t', cstWidth: 'conn.param.cst-width', cstClip: 'conn.param.cst-clip', cstWeld: 'conn.param.cst-weld',
   grout: 'conn.param.grout', stiffeners: 'conn.param.stiffeners', stiffT: 'conn.param.stiff-t', stiffH: 'conn.param.stiff-h',
   lugD: 'conn.param.lug-d', lugT: 'conn.param.lug-t', lugW: 'conn.param.lug-w', washers: 'conn.param.washers', washerSize: 'conn.param.washer-size', washerT: 'conn.param.washer-t',
   edge: 'conn.param.edge', ev: 'conn.param.ev', gap: 'conn.param.gap', eh: 'conn.param.eh',
@@ -116,6 +119,7 @@ export const PARAM_LABELS = byKey({
 export const PARAM_HELP = byKey({
   allowance: 'conn.help.allowance',
   hole: 'conn.help.hole',
+  cstSides: 'conn.help.cst-sides', cstWidth: 'conn.help.cst-width', cstClip: 'conn.help.cst-clip',
   grout: 'conn.help.grout', stiffeners: 'conn.help.stiffeners', lugD: 'conn.help.lug-d', washers: 'conn.help.washers', washerSize: 'conn.help.washer-size', washerT: 'conn.help.washer-size',
   ev: 'conn.help.ev', gap: 'conn.help.gap', eh: 'conn.help.eh',
   boltClass: 'conn.help.bolt-class', anchorFuk: 'conn.help.anchor-fuk', concrete: 'conn.help.concrete', concMargin: 'conn.help.conc-margin', concDepth: 'conn.help.conc-depth',
@@ -360,12 +364,66 @@ export function buildEndPlate(conn, ctx) {
     if (inBeam && (Math.abs(z - (beamTop - bp.d / 2)) + d0 / 2 > bp.d / 2 - bp.tf - p.weld)) problems.push(t('conn.warn.row-near-flange', { row: i + 1 }));
     if (inBeam && p.gauge / 2 - d0 / 2 < bp.tw / 2 + p.weld) problems.push(t('conn.warn.gauge-tight'));
   }
+  const plates = [plate], welds = [{ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.beam, plate.key], length: bp.perimeter, where: t('conn.weld.beam-end'), allRound: true }];
+  if (p.cstSides) {
+    if (onWeb) problems.push(t('conn.warn.cst-web'));
+    else { const cs = columnStiffeners(conn, p, B, C, beamTop, problems); plates.push(...cs.plates); welds.push(...cs.welds); }
+  }
   return {
     setbacks: [{ member: conn.beam, end: conn.end, by: faceOff + p.tp }],
-    plates: [plate], holes, bolts,
-    welds: [{ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.beam, plate.key], length: bp.perimeter, where: t('conn.weld.beam-end'), allRound: true }],
+    plates, holes, bolts, welds,
     problems: [...new Set(problems)],
   };
+}
+
+/** The full width of a column stiffener: from the web face to the flange tip, to 0.1 mm down (the plate's section name carries one decimal). */
+export const stiffFull = (cp) => Math.floor((cp.bf - cp.tw) * 5 + 1e-9) / 10;
+/** Largest clip of a column stiffener's corners at the web: half its width and a quarter of its length (leaves a land to weld). */
+export const maxStiffClip = (w, L) => Math.min(w / 2, L / 4);
+/**
+ * 0.14 MW.502: stiffeners inside a column, between its flanges, at the levels of a beam's two flanges (each centered on its flange).
+ * A pair (both sides of the web) or one plate (the +u side) at each level; each is `cstT` thick, `cstWidth` wide from the web face
+ * (0 = out to the flange tip), as long as the clear distance between the flanges, with `cstClip` cut off its two corners at the web
+ * (the fillet). A number that does not fit is changed to the nearest that does, and listed. Plates belong to the column.
+ * ctx: B, C the beam's and column's drafts; beamTop the level of the beam's top. Pushes the notes into `problems`.
+ */
+function columnStiffeners(conn, p, B, C, beamTop, problems) {
+  const out = { plates: [], welds: [] };
+  const cp = C.profile, bp = B.profile, fc = C.frame;
+  const L = cp.d - 2 * cp.tf, full = stiffFull(cp);
+  if (!(L > 1) || !(full > 1)) { problems.push(t('conn.warn.cst-small')); return out; }
+  let w = p.cstWidth > 0 ? Math.floor(p.cstWidth * 10 + 1e-9) / 10 : full;
+  if (w > full + 1e-6) { problems.push(t('conn.warn.cst-width', { from: num(w), to: num(full) })); w = full; }
+  let c = p.cstClip;
+  const cMax = maxStiffClip(w, L);
+  if (c > cMax + 1e-6) { problems.push(t('conn.warn.cst-clip-max', { from: num(c), to: num(cMax) })); c = cMax; }
+  else if (c > 0 && c < cp.r - 1e-6) { problems.push(t('conn.warn.cst-clip-min', { from: num(c), to: num(Math.min(cp.r, cMax)), r: num(cp.r) })); c = Math.min(cp.r, cMax); }
+  if (p.cstWeld > p.cstT + 1e-6) problems.push(t('conn.warn.cst-weld', { weld: num(p.cstWeld), t: num(p.cstT) }));
+  const cv = norm([fc.v[0], fc.v[1], 0]), cu = norm([fc.u[0], fc.u[1], 0]);
+  const z0 = Math.min(C.m.start[2], C.m.end[2]), z1 = Math.max(C.m.start[2], C.m.end[2]);
+  const levels = [[beamTop - bp.tf / 2, 't'], [beamTop - bp.d + bp.tf / 2, 'b']];
+  const ax = [C.m.start[0], C.m.start[1]];
+  const sides = p.cstSides >= 2 ? [1, -1] : [1];
+  const tag = { t: t('conn.cst.top'), b: t('conn.cst.bottom') };
+  levels.forEach(([z, lv], li) => {
+    if (z - p.cstT / 2 < z0 - 1e-6 || z + p.cstT / 2 > z1 + 1e-6) { problems.push(t('conn.warn.cst-off', { at: tag[lv] })); return; }
+    sides.forEach((sg, si) => {
+      const mid = [ax[0] + cu[0] * sg * (cp.tw / 2 + w / 2), ax[1] + cu[1] * sg * (cp.tw / 2 + w / 2), z];
+      const st = [mid[0] - cv[0] * L / 2, mid[1] - cv[1] * L / 2, z], en = [mid[0] + cv[0] * L / 2, mid[1] + cv[1] * L / 2, z];
+      const f0 = frame(st, en, 0);
+      const webAtMinus = dot(f0.u, cu) * sg > 0;       // the plate's own y runs away from the web unless this is false
+      const hw = w / 2;
+      const outline = c > 1e-6 ? { pts: webAtMinus
+        ? [[0, -hw + c], [c, -hw], [L - c, -hw], [L, -hw + c], [L, hw], [0, hw]]
+        : [[0, -hw], [L, -hw], [L, hw - c], [L - c, hw], [c, hw], [0, hw - c]] } : null;
+      const key = conn.id + '.cs' + (li * 2 + si + 1);
+      out.plates.push({ key, role: t('conn.role.col-stiffener'), profileName: 'PL' + num(p.cstT) + 'x' + num(w), material: p.plateGrade || 'A36',
+        start: st, end: en, rotation: 0, position: 'middle', attachTo: conn.column, ...(outline ? { outline } : {}) });
+      // fillets both sides of the plate: along the web (its length less the clips) and along each flange (its width less the clip)
+      out.welds.push({ conn: conn.id, kind: 'fillet', size: p.cstWeld, between: [conn.column, key], length: 2 * (L - 2 * c) + 4 * (w - c), where: t('conn.weld.col-stiffener') });
+    });
+  });
+  return out;
 }
 
 /**

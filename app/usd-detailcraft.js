@@ -13,6 +13,7 @@
  * `cadcraft:profile`, `cadcraft:grade`, `cadcraft:length` (m) and `cadcraft:weight` (kg, gross). Not in the meshes: bolt
  * holes, bolts, welds and footings (they are in the IFC, NC and BOM outputs) — the report says so.
  */
+import { tessellate } from './plate.js';
 import { UsdBuilder, V } from './usd/index.js';
 import { earcut } from './usd/earcut.js';
 import { toWorld, clipLoopV, endX } from './geom.js';
@@ -57,6 +58,9 @@ export function steelUsd(built, marks, { format = 'usda', name = 'model' } = {})
 
 /** A part's solid: its section loops extruded from x = 0 to its length, split where copes start, in metres. */
 function partMesh(p) {
+  // FX.852: a shaped plate is its outline extruded through the thickness (the same frame turn as clash.js)
+  if (p.outline) p = { ...p, outline: null, cuts: [], endCuts: null, length: p.profile.t, voff: 0, profile: { ...p.profile, loops: [p.outline.pts, ...(p.outline.inner || [])].map((l) => tessellate(l)) },
+    frame: { o: [0, 1, 2].map((i) => p.frame.o[i] + p.frame.v[i] * ((p.voff || 0) - p.profile.t / 2)), x: p.frame.v, u: p.frame.x, v: p.frame.u } };
   const pr = p.profile, L = p.length, f = p.frame, voff = p.voff || 0;
   if (!pr || !pr.loops || !pr.loops.length || !(L > 0)) return null;
   const copes = (p.cuts || []).filter((c) => c.type === undefined || c.type === 'cope' || c.length);
