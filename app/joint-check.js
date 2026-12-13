@@ -22,6 +22,9 @@ export const EN_BOLT = '8.8', EN_PLATE = 'S355';
 const isEN = (g) => Boolean(g && GRADES.en[g]);
 const Nmm = (kN) => kN * 1000;
 
+/** FX.1101: the bolt class a connection is checked with: its own, else the project's 8.8 under an EN design code, else '' (none; the check says so). */
+export const effectiveBoltClass = (state, params) => (params?.boltClass ? String(params.boltClass) : (designOf(state).code === 'en' ? EN_BOLT : ''));
+
 export const designOf = (state) => cleanDesign(state?.analysis?.design);
 /** Params that turn a connection into an EN one (the "Use EN values" button; the autopilot's EN option). */
 export const enValues = (state) => ({ boltClass: EN_BOLT, grade: EN_BOLT, plateGrade: isEN(designOf(state).grade) && designOf(state).code === 'en' ? designOf(state).grade : EN_PLATE });

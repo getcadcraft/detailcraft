@@ -73,6 +73,7 @@ import { mountSupply } from './supply-ui.js';   // 0.8 round 3, EG.51: the Suppl
 import { mountFraming } from './framing-ui.js';   // 0.8 EG.6: the Framing tab (timber / light-gauge panels, cut lists, shop drawings)
 import { mountFoundation } from './foundation-ui.js';   // 0.8 EG.5: the Foundation tab (footing design checks)
 import { mountCongestion } from './congestion-ui.js';   // 0.8 EG.74: the Congestion tab (rebar heat map per footing)
+import { lapPlace } from './rc/laps.js';
 import { rcBuild, mergeSchedule, rcProblems, rcAnchor, barOf as rcBarOf } from './rc-detail.js';
 import { dcInterfaces } from './interfaces-detailcraft.js';   // 0.10 BK.20 (bk-r3-checks-10): LOD 350 interface rules on walls with openings (lib/modelaudit)   // 0.9 RC.1: reinforced concrete detailing (cc-rc in ./rc/)
 import { mountRc } from './rc-ui.js';   // 0.9 RC.1: the Concrete tab, an element's properties, reinforcement shop drawings
@@ -97,6 +98,7 @@ import { mountToolOptions } from './tool-options-ui.js';
 import { mountConnAdd } from './conn-add-ui.js';
 import { mountPlace } from './place-ui.js';
 import { mountPlateUi } from './plate-ui.js';   // FX.852: plates by their outline, the tapered beam, welded assemblies
+import { mountReportsSplitter } from './reports-splitter.js';   // 0.15 FX.1115
 import { mountPlant } from './plant-ui.js';   // 0.13 FX.745: Place > Plant steel
 
 const root = document.querySelector('[data-detailcraft]');
@@ -293,6 +295,39 @@ async function start(root) {
       },
       cancel: () => { dragRefs = null; print(tr('drag.cancel')); },
     };
+    // MW.631: a grip on each lap of the selected beam: drag along the bar (length kept; stops at a zone free of laps and at the bar's ends)
+    let lapNow = null;
+    const lapItem = () => { const r = ST.tool === 'select' && !ST.multi.length ? ST.sel : null; const it = r && r.kind === 'rc' ? ST.rcb?.byId.get(r.id) : null; return it && it.el.kind === 'beam' && it.res.info ? it : null; };
+    ST.view.lapGrips = {
+      list: () => {
+        const it = lapItem(), out = [];
+        if (!it) return out;
+        for (const l of it.res.laps) {
+          const I = it.res.info[l.role];
+          if (!I || !I.o || l.above) continue;
+          const ex = it.res.info.ex;
+          out.push({ key: it.el.id + ':' + l.role + ':' + l.at, id: it.el.id, role: l.role, at: l.at, p: [I.o[0] + ex[0] * l.at, I.o[1] + ex[1] * l.at, I.o[2] + ex[2] * l.at], a: [ex[0], ex[1], ex[2]], r: Math.max(25, Math.min(120, I.lapL / 6)) });
+        }
+        return out;
+      },
+      begin: (g) => { lapNow = { at: g.at, stop: null }; print(tr('rc.lapdrag.grip')); },
+      move: (g, delta) => {
+        const it = lapItem(); if (!it) return null;
+        const I = it.res.info[g.role], ex = it.res.info.ex;
+        const q = lapPlace({ x0: I.x0, x1: I.x1, lapL: I.lapL, role: g.role, from: g.at, want: g.at + delta, others: it.res.laps.filter((l) => l.role === g.role && l !== it.res.laps.find((m) => m.role === g.role && m.at === g.at)).map((l) => l.at), free: (it.el.lapPlan?.free) || [] });
+        lapNow = q;
+        print(q.stop === 'zone' ? tr('rc.lapdrag.hint.zone') : q.stop === 'end' ? tr('rc.lapdrag.hint.end') : q.stop === 'lap' ? tr('rc.lapdrag.hint.lap') : tr('rc.lapdrag.at', { at: Math.round(q.at) }));
+        return { p: [I.o[0] + ex[0] * q.at, I.o[1] + ex[1] * q.at, I.o[2] + ex[2] * q.at] };
+      },
+      end: (g) => {
+        const it = lapItem(), q = lapNow; lapNow = null;
+        if (!it || !q || Math.abs(q.at - g.at) < 0.05) return;
+        const cs = it.res.laps.filter((l) => l.role === g.role).map((l) => (l.at === g.at ? q.at : l.at));
+        edit(tr('rc.undo.lapdrag'), (tx) => tx.updateRc(g.id, { lapPlan: { mode: 'at', at: cs } }));
+        print(tr('rc.lapdrag.done', { at: Math.round(q.at) }));
+      },
+      cancel: () => { lapNow = null; },
+    };
     // 0.8 Track ID: hand the view to the input-device layer (assets/js/app-devices-ui.js) — one canvas for 3D, Plan and Elevation
     // (kind follows view.mode; Plan / Elevation don't orbit, their controls have rotate off). Moves go through the view's OrbitControls
     // as its own drag and wheel do (_pan × panSpeed, _rotateLeft/_rotateUp at 2π·px/height × rotateSpeed, _dollyIn(1 / f), then
@@ -320,7 +355,7 @@ async function start(root) {
 
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, corner: 'cube', paper: DEFAULT_PAPER, kiss: 'auto', barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500 } };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, kiss: 'auto', barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500 } };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -335,6 +370,7 @@ async function start(root) {
         if (Array.isArray(v.offset) && v.offset.length === 3 && v.offset.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 1e6)) out.offset = v.offset.slice();
         if (typeof v.conns === 'boolean') out.conns = v.conns;
         if (typeof v.bolts === 'boolean') out.bolts = v.bolts;
+        if (['show', 'soft', 'hide'].includes(v.bars3d)) out.bars3d = v.bars3d;   // FX.1116
         if (['cube', 'axes', 'none'].includes(v.corner)) out.corner = v.corner;
         if (PAPER_KEYS.includes(v.paper)) out.paper = v.paper;
         if (['auto', 'imperial', 'metric'].includes(v.kiss)) out.kiss = v.kiss;
@@ -366,6 +402,7 @@ async function start(root) {
   function applyBolts() {
     if (!ST.view) return;
     ST.view.showBolts = ST.settings.bolts;
+    if (ST.view.barsMode !== ST.settings.bars3d) { ST.view.barsMode = ST.settings.bars3d; ST.view.styleBars(); }   // FX.1116
     if (ST.built) { ST.view.setModel(ST.model.state, ST.built, ST.marks); ST.view.setSelection(selected()); }
   }
   function syncSettingsForm() {
@@ -376,6 +413,7 @@ async function start(root) {
     const c = q('dcConns'), b = q('dcBolts');
     if (c) c.checked = ST.settings.conns;
     if (b) b.checked = ST.settings.bolts;
+    settingsDlg.querySelectorAll('input[name="dcBars3d"]').forEach((r) => { r.checked = r.value === ST.settings.bars3d; });
     settingsDlg.querySelectorAll('input[name="dcCorner"]').forEach((r) => { r.checked = r.value === ST.settings.corner; });
     settingsDlg.querySelectorAll('input[name="dcKiss"]').forEach((r) => { r.checked = r.value === ST.settings.kiss; });
     settingsDlg.querySelectorAll('input[name="dcDragSel"]').forEach((r) => { r.checked = r.value === ST.settings.dragSel; });
@@ -403,7 +441,7 @@ async function start(root) {
     const prev = ST.settings;
     ST.settings = readSettings();
     if (ST.settings.steel !== prev.steel) { applySteel(); if (ST.tool !== 'select') renderProps(); }
-    if (ST.settings.bolts !== prev.bolts) applyBolts();
+    if (ST.settings.bolts !== prev.bolts || ST.settings.bars3d !== prev.bars3d) applyBolts();
     if (ST.settings.corner !== prev.corner) syncCorner();
     syncSettingsForm();
   }
@@ -425,6 +463,7 @@ async function start(root) {
       else if (t.name === 'dcDragSel') { setSetting('dragSel', t.value === 'lasso' ? 'lasso' : 'rect'); if (ST.view) ST.view.lasso = ST.settings.dragSel === 'lasso'; }
       else if (t.name === 'dcKiss') setSetting('kiss', ['auto', 'imperial', 'metric'].includes(t.value) ? t.value : 'auto');
       else if (t.name === 'dcPaper') setSetting('paper', PAPER_KEYS.includes(t.value) ? t.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(t.value) }));
+      else if (t.name === 'dcBars3d') { setSetting('bars3d', ['show', 'soft', 'hide'].includes(t.value) ? t.value : 'show', tr('app.set.bars3d.' + t.value)); applyBolts(); }
       else if (t.name === 'dcBolts') setSetting('bolts', t.checked, tr(t.checked ? 'app.set.bolts.on' : 'app.set.bolts.off'));
     });
     settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); });
@@ -460,7 +499,7 @@ async function start(root) {
     ST.multi = ST.multi.filter(exists);
     if (ST.multi.length === 1) { ST.sel = ST.multi[0]; ST.multi = []; }
     recompute();
-    if (ST.view) { ST.view.setModel(ST.model.state, ST.built, ST.marks); ST.view.setSelection(selected()); ST.view.cornerMarks = plateUi.cornerMarks(); ST.view.drawOverlay(); }
+    if (ST.view) { ST.view.setModel(ST.model.state, ST.built, ST.marks); ST.view.setSelection(selected()); ST.view.cornerMarks = plateUi.cornerMarks(); ST.view.cranes = ST.erection?.cranesForView() || []; ST.view.drawOverlay(); }   // FX.1098: the Erection tab's cranes in 3D
     announcePick();   // SC.5: a selection set without setSelection (a connection just added) and one that lost its object end here
     renderLeft();
     // while someone is typing or tabbing in the properties panel, redraw it once focus has settled
@@ -1079,7 +1118,7 @@ async function start(root) {
     get settings() { return ST.settings; },
   });
   // ---- reports ----
-  ST.erection = mountErection({ getModel: () => ST.model, built: () => ST.built, marks: () => ST.marks, edit, print, download, safeName, rerender: renderReport, setProblems: (list) => { ST.extraProblems = list; ST.extraSet?.(list); } });
+  ST.erection = mountErection({ getModel: () => ST.model, view: () => ST.view, built: () => ST.built, marks: () => ST.marks, edit, print, download, safeName, rerender: renderReport, setProblems: (list) => { ST.extraProblems = list; ST.extraSet?.(list); } });
   window.detailcraftIssues = mountDetailIssues({ root, t: tr, model: () => ST.model, download: (data, name, type) => download(name, data, type) });   // 0.10 BK.48; tests
   ST.supply = mountSupply({ getModel: () => ST.model, edit, print, nest: nestResult, built: () => ST.built, rerender: renderReport, setProblems: (list) => ST.supplySet?.(list) });
   ST.framing = mountFraming({ getModel: () => ST.model, edit, print, download, safeName, rerender: renderReport, setProblems: (list) => ST.frmSet?.(list) });
@@ -1092,6 +1131,7 @@ async function start(root) {
   ST.congestion = mountCongestion({ getModel: () => ST.model, rerender: renderReport, print, select, label: (id) => { const m = ST.marks?.footingMark?.get(id); return m || id; }, setProblems: (list) => ST.congSet?.(list) });
   ST.autopilot = mountAutopilot({ getModel: () => ST.model, edit, print, selected, rerender: renderReport, label: (id) => ST.marks?.partMark.get(id) || ST.model.member(id)?.name || id, setProblems: (list) => { ST.autoProblems = list; ST.autoSet?.(list); } });
   ST.analysis = mountAnalysis({ getModel: () => ST.model, getView: () => ST.view, edit, selected, select, print, download, safeName, rerender: renderReport, setFrameProblems: (list) => { ST.frameProblems = list; ST.frameProblemsSet?.(list); }, setBreakProblems: (list) => { ST.breakProblems = list; ST.breakSet?.(list); } });
+  mountReportsSplitter(root.querySelector('.dc-reports'), { label: tr('page.rep.resize') });
   root.querySelector('.dc-tabs').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (t) { ST.reportTab = t.dataset.tab; renderReport(); } });
   root.querySelector('.dc-tabs').addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;

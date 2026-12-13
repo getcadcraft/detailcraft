@@ -175,7 +175,7 @@ export function build(state, opts = {}) {
       start: o, end: add(o, mul(f.x, f.len)), position: d.m.position, rotation: d.m.rotation, phase: d.m.phase || 1,
       holes: d.m.holes.map((h) => ({ face: h.face, x: h.x, y: h.y, d: h.d, id: h.id })), cuts: d.m.cuts.map((c) => ({ ...c })),
       setback: { ...d.setback }, endCuts, attachTo: d.m.attach && drafts.has(d.m.attach) ? d.m.attach : null,
-      ...(d.m.outline ? { outline: d.m.outline } : {}), ...(d.m.asmAs ? { asmAs: d.m.asmAs } : {}), ...(d.m.role ? { builtRole: d.m.role } : {}),
+      ...(d.m.outline ? { outline: d.m.outline } : {}), ...(d.m.asmAs ? { asmAs: d.m.asmAs } : {}), ...(d.m.noLift ? { noLift: true } : {}), ...(d.m.role ? { builtRole: d.m.role } : {}),
     };
     finish(made);
     if (cache) seenParts.set(id, { pk, part: made });

@@ -70,14 +70,14 @@ export function writeLocal(storage, list) {
  * Fits the numbers of an end plate to its joint. Returns { params, changes: [{ key, from, to, why }], skip } — `skip` is a reason code
  * ('no-room-gauge', 'not-i' …) when no value fits. why is a key for the language file. `state` is the model state.
  */
-export function fitEndPlate(state, conn, params) {
+export function fitEndPlate(state, conn, params, ctx = null) {
   const p = { ...params }, changes = [];
-  const by = new Map(state.members.map((m) => [m.id, m]));
+  const by = ctx?.by || new Map(state.members.map((m) => [m.id, m]));   // FX.1102: planUse hands these over, made once for all the joints
   const B = by.get(conn.beam), C = by.get(conn.column);
   if (!B || !C) return { params: p, changes, skip: 'missing' };
   const cp = getProfile(C.profile, state.profiles), bp = getProfile(B.profile, state.profiles);
   if (!cp || !bp || cp.kind !== 'I' || bp.kind !== 'I') return { params: p, changes, skip: 'not-i' };
-  const j = findJoints(state).find((x) => x.beam === conn.beam && x.end === conn.end);
+  const j = ctx ? ctx.joint(conn.beam, conn.end) : findJoints(state).find((x) => x.beam === conn.beam && x.end === conn.end);
   const onWeb = j ? j.face === 'web' : false;
   const set = (key, to, why) => { if (Math.abs(p[key] - to) > TOL) { changes.push({ key, from: p[key], to: r3(to), why }); p[key] = r3(to); } };
   // plate width: not wider than the flange (or than the clear space between the flanges for a joint to the web)
@@ -91,6 +91,8 @@ export function fitEndPlate(state, conn, params) {
     else if (p.gauge < gMin - TOL) set('gauge', gMin, 'tpl.why.gauge-min');
   }
   // column stiffeners (flange joints): width out to the flange tip at most, clip within what leaves a land to weld
+  // FX.1117: column stiffeners are made for a beam into a column flange only; on a joint to the web the template turns them off (said in the list), not a Problems message
+  if (p.cstSides && onWeb) set('cstSides', 0, 'tpl.why.cst-web');
   if (p.cstSides && !onWeb) {
     const L = cp.d - 2 * cp.tf, full = stiffFull(cp);
     if (!(L > 1) || !(full > 1)) return { params: p, changes, skip: 'no-room-stiff' };
@@ -109,13 +111,20 @@ const FIT = { endplate: fitEndPlate };
  */
 export function planUse(state, tpl, connIds) {
   const set = [], skipped = [];
+  // FX.1102: the members and the joints of the model are read once for all the connections (findJoints scans the whole model: once per connection took about 60 s for 1,900 joints)
+  let by = null, byEnd = null;
+  const ctx = {
+    get by() { return by || (by = new Map(state.members.map((m) => [m.id, m]))); },
+    joint(beam, end) { if (!byEnd) { byEnd = new Map(); for (const x of findJoints(state)) { const k = x.beam + ':' + x.end; if (!byEnd.has(k)) byEnd.set(k, x); } } return byEnd.get(beam + ':' + end); },
+  };
+  const byId = new Map(state.connections.map((x) => [x.id, x]));
   for (const id of connIds) {
-    const c = state.connections.find((x) => x.id === id);
+    const c = byId.get(id);
     if (!c) { skipped.push({ id, reason: 'missing' }); continue; }
     if (c.type !== tpl.type) { skipped.push({ id, reason: 'type' }); continue; }
     const base = { ...c.params };
     for (const k of Object.keys(DEFAULTS_OF[c.type])) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k];
-    const fit = FIT[c.type] ? FIT[c.type](state, c, base) : { params: base, changes: [], skip: null };
+    const fit = FIT[c.type] ? FIT[c.type](state, c, base, ctx) : { params: base, changes: [], skip: null };
     if (fit.skip) skipped.push({ id, reason: fit.skip }); else set.push({ id, params: fit.params, changes: fit.changes });
   }
   return { set, skipped };

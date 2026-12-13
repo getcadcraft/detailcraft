@@ -85,4 +85,4 @@ The browser tab title starts with a dot (•) while the model has changes you ha
 
 ## On a narrow screen
 
-Below about 760 pixels wide, the columns stack: toolbar, view, status bar, {{ui:Properties}}, report tabs, then the {{ui:Model}} panel last. Scroll the page to reach them. DetailCraft is laid out for a desktop or laptop screen; a phone works for looking, not for detailing.
+Below about 760 pixels wide, the 3D view keeps the whole screen and the page does not scroll. The toolbar is one row that you swipe sideways. A bar at the bottom has {{ui:Model}}, {{ui:Properties}} and {{ui:Reports}} (the report tabs); tap one and that panel opens as a sheet over the view. Only one sheet is open at a time, so tapping another button swaps it. Close a sheet with the X in its corner, by tapping its button again, or by tapping the view. DetailCraft is laid out for a desktop or laptop screen; a phone works for looking, not for detailing.

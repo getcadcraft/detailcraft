@@ -240,6 +240,7 @@ $__tools = [
   </aside>
 
   <section class="dc-reports" aria-label="<?= Lang::e('page.rep.label') ?>">
+    <div class="dc-reports-split" data-reports-split role="separator" aria-orientation="horizontal" tabindex="0"></div>
     <div class="dc-tabs" role="tablist" aria-label="<?= Lang::e('page.rep.label') ?>">
       <button type="button" role="tab" class="dc-tab" aria-selected="true" aria-controls="dc-rep" data-tab="problems"><?= Lang::e('page.rep.problems') ?> <span data-count-problems></span></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="bom" tabindex="-1"><?= Lang::e('page.rep.bom') ?></button>

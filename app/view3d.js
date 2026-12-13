@@ -80,8 +80,11 @@ export class View3D {
     this.selection = [];
     this.placing = false;
     this.rubberFrom = null;
+    this.cranes = [];     // FX.1098: the Erection tab's cranes [{ name, at: [x, y], hookHeight (mm, 0 = none), reach (mm, the chart's last radius) }], drawn in the overlay
+    this.movie = null;    // FX.1098: the erection movie's frame: { segs: [[[x,y,z],[x,y,z]], ...] } (boom, hook line, the load's boxes), in mm
     this.ghost = null;
     this.showBolts = true;
+    this.barsMode = 'show';   // FX.1116: 'show' (the layer color), 'soft' (quiet gray, see-through) or 'hide' reinforcement bars and mesh in 3D
     this.hiddenPhases = new Set();
     try { if (localStorage.getItem('detailcraft.nobatch') === '1') this.batchParts = false; } catch (e) { /* no storage: batched */ }   // a switch for telling a drawing problem from a batching one (0.10 PERF.36)
     this.hoverNode = null;
@@ -189,8 +192,20 @@ export class View3D {
     this.mats.hover = new THREE.MeshBasicMaterial({ color: new THREE.Color(this.colors.pick), depthTest: false, transparent: true, opacity: 0.9 });
     this.mats.pickLine = new THREE.LineBasicMaterial({ color: new THREE.Color(this.colors.pick) });
     this.mats.rubber = new THREE.LineDashedMaterial({ color: new THREE.Color(this.colors.pick), dashSize: 150, gapSize: 90, depthTest: false });
+    this.styleBars();
     if (this.clipPlanes) this.applyClipping();
     this.render();
+  }
+
+  /** FX.1116: the bars' material by display mode (the bar lines and lap marks are made again from it). */
+  styleBars() {
+    delete this.mats.barLine; delete this.mats.lapMark;
+    if (this.barsMode === 'soft') {
+      const soft = new THREE.Color(this.colors.grid);
+      this.mats.bar = new THREE.MeshLambertMaterial({ color: soft, side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false });
+      this.mats.barLine = new THREE.LineBasicMaterial({ color: soft, transparent: true, opacity: 0.45 });
+      this.mats.lapMark = this.mats.barLine;
+    } else this.mats.bar = new THREE.MeshLambertMaterial({ color: new THREE.Color(this.colors.bar), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   }
 
   resize() {
@@ -343,7 +358,7 @@ export class View3D {
       this.root.add(e);
       m.updateMatrixWorld();
       this.box.union(new THREE.Box3().setFromObject(m).applyMatrix4(new THREE.Matrix4().makeScale(1 / MM, 1 / MM, 1 / MM)));
-      for (const g of ft.bars) {
+      for (const g of this.barsMode === 'hide' ? [] : ft.bars) {
         const r = BARS.get(g.bar).db / 2;
         for (const set of g.sets) {
           const pts = barPolyline(g, set, 4).map((p) => v3(p));
@@ -362,6 +377,7 @@ export class View3D {
       const nBars = rcb.items.reduce((s, it) => s + it.res.groups.reduce((t2, g) => t2 + g.polys.length, 0), 0) + rcb.loose.reduce((s, g) => s + g.polys.length, 0);
       const tubes = nBars <= 3000;
       const drawBar = (pts, r, ref) => {
+        if (this.barsMode === 'hide') return;
         const v = pts.map((p) => v3(p));
         if (!tubes) { const geo = new THREE.BufferGeometry().setFromPoints(v); const l = new THREE.Line(geo, this.mats.barLine || (this.mats.barLine = new THREE.LineBasicMaterial({ color: this.colors.bar }))); this.root.add(l); return; }
         const path = new THREE.CurvePath();
@@ -393,7 +409,7 @@ export class View3D {
           for (const pts of g.polys) drawBar(tessellate(pts, g.rc, 4), bar.db / 2, { kind: 'rc', id: el.id });
         }
         // MW.501: lap marks (a tick at each end of a lap, or a bracket along it) when laps are drawn as one line
-        if (it.res.marks?.length) {
+        if (it.res.marks?.length && this.barsMode !== 'hide') {
           const segs = [];
           for (const mk of it.res.marks) segs.push(v3(mk.pts[0]), v3(mk.pts[1]));
           const ls = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs), this.mats.lapMark || (this.mats.lapMark = new THREE.LineBasicMaterial({ color: this.colors.bar })));
@@ -401,7 +417,7 @@ export class View3D {
           this.root.add(ls);
         }
         // welded mesh (MW.407): every wire as a thin line; above MESH_OUTLINE_ABOVE sheets only each sheet's outline (the tab says so)
-        for (const L of it.res.info?.mesh || []) {
+        for (const L of this.barsMode === 'hide' ? [] : it.res.info?.mesh || []) {
           const F = it.res.info.frame, segs = [], outline = rcb.mesh.laids.reduce((n, x) => n + x.pieces.length, 0) > MESH_OUTLINE_ABOVE;
           const P = (u, v, n) => v3([F.O[0] + F.eu[0] * u + F.ev[0] * v + F.en[0] * n, F.O[1] + F.eu[1] * u + F.ev[1] * v + F.en[1] * n, F.O[2] + F.eu[2] * u + F.ev[2] * v + F.en[2] * n]);
           for (const p of L.pieces) {
@@ -441,7 +457,7 @@ export class View3D {
   /** What a scene holds besides the steel parts and bolts: when this text is the same, an update may keep all of it (0.11 PERF.36). */
   staticKey(state) {
     return JSON.stringify([state.grids, state.levels, state.footings, state.rc || null, (state.pictures || []).map((p) => [p.id, p.hash, p.x, p.y, p.z, p.px, p.mmPerPx, p.opacity, !!this.pictureSrc?.(p.hash)]),
-      [...this.hiddenPhases].sort(), this.showBolts, this.mode]);
+      [...this.hiddenPhases].sort(), this.showBolts, this.barsMode, this.mode]);
   }
 
   /**
@@ -945,7 +961,47 @@ export class View3D {
         this.overlay.add(l);
       }
     }
+    // MW.631: a grip on each lap of the selected concrete element (the one being dragged follows the pointer)
+    if (this.lapGrips) {
+      const gm = this.mats.lapGrip || (this.mats.lapGrip = new THREE.MeshBasicMaterial({ color: 0xe67e22, depthTest: false })), gh = this.mats.lapGripOn || (this.mats.lapGripOn = new THREE.MeshBasicMaterial({ color: 0xc0392b, depthTest: false }));
+      for (const g of this.lapGrips.list()) {
+        const on = this.lapDrag && this.lapDrag.g.key === g.key;
+        const sp = new THREE.Mesh(new THREE.SphereGeometry(g.r || 120, 14, 10), on ? gh : gm);
+        sp.position.set(...(on ? this.lapDrag.p : g.p)); sp.renderOrder = 22; sp.userData.lapGrip = g.key; this.overlay.add(sp);
+      }
+    }
+    this.drawCranes();
     this.render();
+  }
+
+  /**
+   * FX.1098: the Erection tab's cranes: the mast up to the highest hook, a small square at that height, the working radius (the chart's last
+   * radius) as a dashed ring on the ground, the center, and the crane's name; and the movie's frame (boom, hook line, the load) when it plays.
+   */
+  drawCranes() {
+    const COL = [0xc0392b, 0x2471a3, 0x1e8449, 0xb9770e];
+    const top = this.box && !this.box.isEmpty() ? this.box.max.z : 3000;
+    (this.cranes || []).forEach((c, i) => {
+      const col = COL[i % COL.length], [x, y] = c.at, hh = c.hookHeight > 0 ? c.hookHeight : top + 3000;
+      const solid = new THREE.LineBasicMaterial({ color: col, depthTest: false });
+      const add = (obj, ord = 19) => { obj.renderOrder = ord; this.overlay.add(obj); return obj; };
+      add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([v3([x, y, 0]), v3([x, y, hh])]), solid));
+      const q = 500;   // the highest hook: a square at that height, and a short cross on the ground at the center
+      add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([v3([x - q, y - q, hh]), v3([x + q, y - q, hh]), v3([x + q, y + q, hh]), v3([x - q, y + q, hh])]), solid));
+      add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([v3([x - 900, y, 0]), v3([x + 900, y, 0]), v3([x, y - 900, 0]), v3([x, y + 900, 0])]), solid));
+      if (c.reach > 0) {
+        const pts = []; for (let k = 0; k < 96; k++) { const a = k / 96 * Math.PI * 2; pts.push(v3([x + c.reach * Math.cos(a), y + c.reach * Math.sin(a), 0])); }
+        const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: col, dashSize: 300, gapSize: 200, depthTest: false }));
+        ring.computeLineDistances(); add(ring);
+      }
+      const lab = this.label(c.name || ('Crane ' + (i + 1)), [x, y, hh + 700], 'center', 340);
+      lab.renderOrder = 21; lab.material.depthTest = false; this.overlay.add(lab);
+    });
+    if (this.movie?.segs?.length) {
+      const pts = this.movie.segs.flatMap(([a, b]) => [v3(a), v3(b)]);
+      const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xe67e22, depthTest: false }));
+      l.renderOrder = 22; this.overlay.add(l);
+    }
   }
 
   /** FX.852: the outline being drawn: its corners as dots of a fixed screen size, its edges, and a dashed edge to the pointer. */
@@ -1044,7 +1100,21 @@ export class View3D {
           if (hit.ref) this.onLongPress?.(hit.ref);
         }, LONG_MS) };
       }
-      if (this.placing || !this._boxSelect || !e.isPrimary) return;
+      if (this.placing || !e.isPrimary) return;
+      // MW.631: a press on a lap grip drags that lap along its bar
+      if (this.lapGrips && !e.shiftKey && !e.altKey) {
+        const l = local(e), gs = this.lapGrips.list(), px = touch ? 18 : 10;
+        let best = null, bd = px;
+        for (const g of gs) { const q = this.toScreen(g.p); if (q.behind) continue; const d = Math.hypot(q.x - l.x, q.y - l.y); if (d <= bd) { bd = d; best = g; } }
+        if (best) {
+          this.lapDrag = { id: e.pointerId, g: best, start: { x: l.x, y: l.y }, moved: false, delta: 0, p: best.p };
+          this.lapGrips.begin?.(best);
+          e.stopImmediatePropagation();
+          try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
+          return;
+        }
+      }
+      if (!this._boxSelect) return;
       // a press on a selected part: drag it (and the rest of the selection)
       if (this.dragParts && !e.shiftKey && !e.altKey) {
         const l = local(e);
@@ -1074,6 +1144,19 @@ export class View3D {
       const l = local(e);
       if (e.pointerType !== 'touch') this.lastPointer = l;
       if (long && Math.hypot(e.clientX - long.x, e.clientY - long.y) > TAP_TOUCH) stopLong();
+      if (this.lapDrag && e.pointerId === this.lapDrag.id) {
+        const D = this.lapDrag;
+        if (!D.moved && Math.hypot(l.x - D.start.x, l.y - D.start.y) > 3) { D.moved = true; this.canvas.classList.add('is-dragging'); }
+        if (!D.moved) return;
+        const s0 = this.toScreen(D.g.p), s1 = this.toScreen([D.g.p[0] + D.g.a[0] * 1000, D.g.p[1] + D.g.a[1] * 1000, D.g.p[2] + D.g.a[2] * 1000]);
+        const ux = (s1.x - s0.x) / 1000, uy = (s1.y - s0.y) / 1000, uu = ux * ux + uy * uy;
+        if (uu < 1e-9) return;   // the bar points at the eye: no way to read a distance
+        D.delta = ((l.x - D.start.x) * ux + (l.y - D.start.y) * uy) / uu;
+        const r = this.lapGrips.move(D.g, D.delta);
+        if (r && r.p) D.p = r.p;
+        this.drawOverlay();
+        return;
+      }
       if (drag && e.pointerId === drag.id) {
         if (!drag.moved && Math.hypot(l.x - drag.start.x, l.y - drag.start.y) > (e.pointerType === 'touch' ? TAP_TOUCH : TAP_PX)) { drag.moved = true; this.partDrag.moved = true; this.canvas.classList.add('is-dragging'); }
         if (!drag.moved) return;
@@ -1121,7 +1204,7 @@ export class View3D {
       this.drawOverlay();
       return { d, off };
     };
-    this.canvas.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); stopLong(); if (win) endWindow(e, true); if (drag) { endDrag(e); this.dragParts?.cancel(); } down = null; });
+    this.canvas.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); stopLong(); if (this.lapDrag) { const D = this.lapDrag; this.lapDrag = null; this.canvas.classList.remove('is-dragging'); this.lapGrips?.cancel?.(D.g); this.drawOverlay(); } if (win) endWindow(e, true); if (drag) { endDrag(e); this.dragParts?.cancel(); } down = null; });
     /** Esc while dragging a window: drop it. */
     this.cancelWindow = () => { if (!win) return false; win = null; box.hidden = true; hideLasso(); return true; };
     /** Esc while dragging parts: put them back (nothing was changed yet). */
@@ -1129,6 +1212,14 @@ export class View3D {
     this.canvas.addEventListener('pointerup', (e) => {
       touches.delete(e.pointerId);
       stopLong();
+      if (this.lapDrag && e.pointerId === this.lapDrag.id) {
+        const D = this.lapDrag; this.lapDrag = null; down = null;
+        this.canvas.classList.remove('is-dragging');
+        try { this.canvas.releasePointerCapture(e.pointerId); } catch { /* fine */ }
+        if (D.moved) this.lapGrips.end(D.g); else this.lapGrips.cancel?.(D.g);
+        this.drawOverlay();
+        return;
+      }
       if (drag && e.pointerId === drag.id) {
         const { d, off } = endDrag(e);
         down = null;

@@ -17,7 +17,7 @@ export function mountConnAdd(ctx) {
     const joints = findJoints(ST.model.state).filter((j) => j.beam === id);
     const taken = new Set(ST.model.state.connections.filter(isBeamEnd).map((c) => c.beam + ':' + c.end));
     const free = joints.filter((j) => !taken.has(j.beam + ':' + j.end));
-    const flange = free.filter((j) => j.face === 'flange' || j.face === 'web');   // square joints (D6: a column web too)
+    const flange = free;   // FX.1100: square or at an angle (the end is cut on the plate), on a column flange or its web (D6)
     if (!joints.length) { print(tr('app.endplate.no-joint')); return; }
     if (!flange.length) { print(tr(free.length ? 'app.endplate.skew' : 'app.endplate.both')); return; }
     const ids = edit(tr('app.undo.endplates'), (tx) => flange.map((j) => tx.addConnection({ type: 'endplate', beam: j.beam, end: j.end, column: j.column })));

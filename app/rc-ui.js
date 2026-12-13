@@ -167,11 +167,20 @@ export function mountRc(app) {
       return which === 'ends' ? { n: inEnd, s: ts.ends } : { n: Math.max(0, xs.length - 2 * inEnd), s: ts.mid, skip: whole };
     };
     const zone = (sp, which, mk, id) => { const f = zoneOf(it.res?.info?.stations, sp.ends.len, 0, which); const spec = which === 'ends' ? { rule: sp.ends.rule, s: sp.ends.s } : { rule: sp.rule, s: sp.s }; return [...(hasS(spec.rule) ? N(t(which === 'ends' ? 'rc.f.stir.ends' : 'rc.f.stir.s'), spec.s, (v) => set(mk({ s: v })), id) : []), ...RU(spec, (rule) => mk({ rule }), id, f && !f.skip && f.s ? f : which === 'ends' ? f : null)]; };
+    // MW.631: beam main bars: the typed number, or the most bars that keep a smallest clear gap over the width inside cover and stirrups
+    const BN = (role) => {
+      const sp = e[role], r = sp.rule, f = it.res?.info?.[role], out = [];
+      out.push(...app.field(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n') + ' · ' + t('rc.rule.by'), app.selectIn([['n', t('rc.rule.typed')], ['clear', t('rc.rule.clear')]], r ? 'clear' : 'n', (v) => set({ [role]: { rule: v === 'clear' ? { k: 'clear', g: 40 } : null } }), { id: 'dc-rc-' + role + '-rule' })));
+      if (r) out.push(...N(t('rc.rule.g'), r.g, (v) => set({ [role]: { rule: { k: 'clear', g: v } } }), role + '-rule-g'));
+      else out.push(...N(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n'), sp.n, (v) => set({ [role]: { n: v } }), role + '-n'));
+      if (r && f && f.n) out.push(...app.field(t('rc.rule.result'), el('span', { className: 'dc-note', id: 'dc-rc-' + role + '-result', dataset: { rcRuleResult: role } }, t('rc.rule.line', { n: f.n, s: Math.round(f.spacing * 10) / 10 }))));
+      return out;
+    };
     const rows = [...app.field(t('rc.f.name'), app.textIn(e.name, (v) => set({ name: v }), { id: 'dc-rc-name' })), ...(app.phaseField ? app.phaseField([{ kind: 'rc', id: e.id }], e.phase || 1) : [])];
     if (e.kind === 'beam') {
       rows.push(...N(t('rc.f.w'), e.w, (v) => set({ w: v }), 'w'), ...N(t('rc.f.h'), e.h, (v) => set({ h: v }), 'h'), ...N(t('rc.f.cover'), e.cover, (v) => set({ cover: v }), 'cover'),
-        ...B(t('rc.f.top.bar'), e.top.bar, (v) => set({ top: { bar: v } }), 'top-bar'), ...N(t('rc.f.top.n'), e.top.n, (v) => set({ top: { n: v } }), 'top-n'),
-        ...B(t('rc.f.bot.bar'), e.bot.bar, (v) => set({ bot: { bar: v } }), 'bot-bar'), ...N(t('rc.f.bot.n'), e.bot.n, (v) => set({ bot: { n: v } }), 'bot-n'),
+        ...B(t('rc.f.top.bar'), e.top.bar, (v) => set({ top: { bar: v } }), 'top-bar'), ...BN('top'),
+        ...B(t('rc.f.bot.bar'), e.bot.bar, (v) => set({ bot: { bar: v } }), 'bot-bar'), ...BN('bot'),
         ...E(t('rc.f.ends.top'), [['hook', t('rc.end.hook')], ['straight', t('rc.end.straight')]], e.ends.top, (v) => set({ ends: { top: v } }), 'ends-top'),
         ...E(t('rc.f.ends.bot'), [['hook', t('rc.end.hook')], ['straight', t('rc.end.straight')]], e.ends.bot, (v) => set({ ends: { bot: v } }), 'ends-bot'),
         ...B(t('rc.f.skin.bar'), e.skin.bar, (v) => set({ skin: { bar: v } }), 'skin-bar'), ...N(t('rc.f.skin.n'), e.skin.n, (v) => set({ skin: { n: v } }), 'skin-n'),

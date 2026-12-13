@@ -50,6 +50,12 @@
   <legend><?= Lang::e('settings.view.legend') ?></legend>
   <label class="shell-check"><input type="checkbox" name="dcBolts"> <?= Lang::e('settings.bolts.label') ?></label>
   <p class="shell-hint-text"><?= Lang::e('settings.bolts.hint') ?></p>
+  <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('settings.bars3d.legend') ?>">
+    <label><input type="radio" name="dcBars3d" value="show"> <?= Lang::e('settings.bars3d.show') ?></label>
+    <label><input type="radio" name="dcBars3d" value="soft"> <?= Lang::e('settings.bars3d.soft') ?></label>
+    <label><input type="radio" name="dcBars3d" value="hide"> <?= Lang::e('settings.bars3d.hide') ?></label>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('settings.bars3d.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="screen" class="shell-set">
   <legend><?= Lang::e('settings.corner.legend') ?></legend>

@@ -497,12 +497,13 @@ class Tx {
     if (patch.end) next.end = vec(patch.end);
     if (patch.name !== undefined) next.name = cleanText(patch.name, 40);
     if (patch.rotation !== undefined) next.rotation = Number(patch.rotation);
+    if (patch.noLift !== undefined) next.noLift = patch.noLift === true ? true : undefined;   // FX.1099
     if (patch.phase !== undefined) { next.phase = cleanPhase(patch.phase); if (!next.phase) throw new Error(t('phase.err.number', { max: MAX_PHASE })); this.ensurePhase(next.phase); }
     checkMember(next, this._s.profiles);
     // FX.852: a built-up beam stops following its sizes once one of its plates is reshaped or resized by hand (a move keeps them)
     const reshaped = !patch.rigid && (patch.outline !== undefined || (patch.profile !== undefined && patch.profile !== m.profile));
     Object.assign(m, next);
-    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs']) if (next[k] === undefined || next[k] === null) delete m[k];
+    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs', 'noLift']) if (next[k] === undefined || next[k] === null) delete m[k];
     this.keys.add('e:members:' + id);
     if (reshaped && m.role) this.dropBuiltup(m.attach || m.id);
   }
@@ -843,6 +844,7 @@ function shapeFields(mem, src) {
   if (w > 0 && w <= 100) mem.weld = w;
   if (src.asmAs === 'beam' || src.asmAs === 'column') mem.asmAs = src.asmAs;
   if (['web', 'top', 'bottom'].includes(src.role)) mem.role = src.role;
+  if (src.noLift === true) mem.noLift = true;   // FX.1099: left out of the erection plan
   const b = src.builtup && cleanBuiltup(src.builtup);
   if (b && b.ok) mem.builtup = b.spec;
 }

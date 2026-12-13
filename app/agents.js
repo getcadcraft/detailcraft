@@ -271,7 +271,7 @@ export function detailTools(app) {
         let todo = [];
         if (a.type === 'endplate' || a.type === 'sheartab') {
           const taken = new Set(s.connections.filter(isBeamEnd).map((c) => c.beam + ':' + c.end));
-          todo = findJoints(s).filter((j) => a.members.includes(j.beam) && !taken.has(j.beam + ':' + j.end) && (a.type === 'sheartab' || j.face !== 'skew')).map((j) => ({ type: a.type, beam: j.beam, end: j.end, column: j.column }));
+          todo = findJoints(s).filter((j) => a.members.includes(j.beam) && !taken.has(j.beam + ':' + j.end)).map((j) => ({ type: a.type, beam: j.beam, end: j.end, column: j.column }));
         } else if (a.type === 'baseplate') {
           todo = a.members.filter((id) => s.members.find((m) => m.id === id).type === 'column' && !s.connections.some((c) => c.type === 'baseplate' && c.column === id)).map((id) => ({ type: 'baseplate', column: id }));
         } else if (a.type === 'splice') todo = freeSplices(s, a.members).map((j) => ({ type: 'splice', a: j.a, aEnd: j.aEnd, b: j.b }));

@@ -42,6 +42,11 @@ export function mountMemberProps(ctx) {
     if (m.type !== 'plate') p.append(...field(tr('app.f.position'), selectIn(positionOptions, m.position, (v) => upd(tr('app.undo.position'), { position: v }))));
     p.append(...field(tr('app.f.rotation'), numIn(m.rotation, (v) => upd(tr('app.undo.rotate'), { rotation: v }))));
     p.append(...phaseField([{ kind: 'member', id: m.id }], m.phase || 1));
+    // FX.1099: left out of the Erection plan (temporary works, a crane modeled as steel); it stays in the drawing, the parts list and the exports
+    const lift = el('input', { type: 'checkbox', className: 'dc-check', id: 'dc-no-lift', checked: !!m.noLift });
+    lift.addEventListener('change', () => upd(tr('app.undo.no-lift'), { noLift: lift.checked }));
+    lift.title = tr('app.f.no-lift-help');
+    p.append(...field(tr('app.f.no-lift'), lift));
     out.push(p);
     const ends = el('div', { className: 'dc-props dc-block' }, el('p', { className: 'dc-sub' }, tr('app.member.ends')));
     for (const end of ['start', 'end']) {

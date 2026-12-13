@@ -58,8 +58,8 @@ DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:br
 | Not yet | Instead, today |
 |---|---|
 | Round columns, spirals, sloped or curved beams, slabs other than rectangles, walls that are not straight | Rectangular beams, columns, slabs and walls ([Detail reinforced concrete](topic:reinforced-concrete)) |
-| Bars placed by hand in 3D, or spread along a 3D path | Bars set out by a rule over a width or a zone: fixed number, largest spacing, number at a spacing, smallest clear gap ([Set out by a rule](topic:reinforced-concrete#set-out-by-a-rule)) |
-| Bars cranked into a lap | Laps staggered, at equal steps or at positions you type, with zones kept free of laps ([Where the laps go](topic:reinforced-concrete#where-the-laps-go)) |
+| Bars placed by hand in 3D, or spread along a 3D path | Bars set out by a rule over a width or a zone: fixed number, largest spacing, number at a spacing, smallest clear gap; a beam's main bars by smallest clear gap ([Set out by a rule](topic:reinforced-concrete#set-out-by-a-rule)) |
+| Bars cranked into a lap | Laps staggered, at equal steps or at positions you type (or dragged along the bar of a beam), with zones kept free of laps ([Where the laps go](topic:reinforced-concrete#where-the-laps-go)) |
 | Corner bars at openings, punching shear reinforcement, seismic detailing (ACI 318-19 chapter 18) | Trimmers each side of an opening; check the rest yourself |
 | Reading a structural design program's own files | Export IFC from it: its IfcReinforcingBar come in as bars ([Bars from an IFC file](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Shape codes beyond straight, one bend and a U; ACI 315 types for straight and one-hook bars | The three shapes print as BS 8666 00, 11, 21 or ACI Type 2; see [Rebar reference](topic:rebar-reference) |

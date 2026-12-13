@@ -150,5 +150,25 @@ const L = cp.d - 2 * cp.tf, full = Math.floor((cp.bf - cp.tw) * 5) / 10;   // (b
   const bpTpl = Tp.cleanTemplate({ name: 'b', type: 'baseplate', params: {} });
   ok(Tp.planUse(s.m.state, bpTpl, [s.j]).skipped[0].reason === 'type', 'other kind of connection skipped');
 }
+// FX.1117: a stiffener at a column's top end, and on a joint to the column web
+{
+  const mk = (zTop, beamAxis, extra) => {
+    const m = new Md.Model(Md.starterState('S'));
+    const c = m.change('C', (tx) => tx.addMember({ type: 'column', profile: 'W12x50', start: [0, 0, 0], end: [0, 0, 6000], rotation: 0 }));
+    const b = m.change('B', (tx) => tx.addMember({ type: 'beam', profile: 'W16x26', start: [0, 0, zTop], end: beamAxis === 'y' ? [0, 6000, zTop] : [6000, 0, zTop] }));
+    const j = m.change('EP', (tx) => tx.addConnection({ type: 'endplate', beam: b, end: 'start', column: c, params: extra }));
+    return { m, c, b, j };
+  };
+  const ex = { cstSides: 2, cstT: 20, cstWidth: 0, cstClip: 20, cstWeld: 6 };
+  const top = mk(6000, 'x', ex), rt = build(top.m.state), pt = rt.problems.filter((x) => x.ref === top.j);
+  ok(!pt.some((x) => /outside the column/.test(x.text)), 'FX.1117: a beam at the column top end raises no "outside the column" message (' + pt.map((x) => x.text).join(' | ') + ')');
+  const sp = stiff(rt, top.j);
+  ok(sp.length === 4 && sp.every((q) => q.start[2] + 10 <= 6000 + 1e-6), 'FX.1117: all four stiffeners lie inside the column top (' + sp.map((q) => q.start[2]).join(',') + ')');
+  // to the web: the template turns the stiffeners off (no Problems message), saying why
+  const web = mk(4000, 'y', ex), wr = build(web.m.state);
+  const tpl = Tp.cleanTemplate({ name: 'w', type: 'endplate', params: { ...ex, tp: 20 } });
+  const plan = Tp.planUse(web.m.state, tpl, [web.j]);
+  ok(plan.set.length === 1 && plan.set[0].params.cstSides === 0 && plan.set[0].changes.some((x) => x.key === 'cstSides'), 'FX.1117: a template on a web joint sets the stiffeners to none and lists it');
+}
 console.log(`detailcraft cstiff: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

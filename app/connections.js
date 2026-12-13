@@ -308,12 +308,17 @@ export function buildEndPlate(conn, ctx) {
   if (Math.abs(N[0] - C.m.start[0]) > TOL || Math.abs(N[1] - C.m.start[1]) > TOL || N[2] < z0 - TOL || N[2] > z1 + TOL) return { problems: [t('conn.err.beam-off-column')] };
   if (Math.abs(N[2] - O[2]) > TOL) return { problems: [t('conn.err.ep-level-only')] };
   if (Math.abs(B.frame.v[2] - 1) > 1e-6) return { problems: [t('conn.err.ep-upright')] };
-  const away = norm([O[0] - N[0], O[1] - N[1], 0]);
+  const beamAway = norm([O[0] - N[0], O[1] - N[1], 0]);
   const fc = C.frame;
+  // FX.1100: the plate lies on the column face the beam points at (flange outside, or web), square to the COLUMN; a beam that meets it at an angle
+  // (a ring beam of a polygon plan) is cut on the plate's plane, so `away` below is the face's outward normal, and the beam's own direction is beamAway
+  const dvB = dot(beamAway, fc.v), duB = dot(beamAway, fc.u);
+  const onWeb = Math.abs(duB) > Math.abs(dvB);
+  const away = onWeb ? mul(fc.u, Math.sign(duB)) : mul(fc.v, Math.sign(dvB));
   const dv = dot(away, fc.v);
-  const du = dot(away, fc.u);
-  const onWeb = Math.abs(du) > 0.9999;
-  if (Math.abs(dv) < 0.9999 && !onWeb) return { problems: [t('conn.err.skew')] };
+  const cosA = dot(beamAway, away);
+  if (cosA < 0.5) return { problems: [t('conn.err.st-too-skewed')] };
+  const square = cosA > 0.9999;
   const problems = [];
   const bp = B.profile, cp = C.profile;
   const faceOff = onWeb ? cp.tw / 2 : cp.d / 2;            // column axis → the face the plate bears on (flange outside, or web)
@@ -369,10 +374,20 @@ export function buildEndPlate(conn, ctx) {
     if (onWeb) problems.push(t('conn.warn.cst-web'));
     else { const cs = columnStiffeners(conn, p, B, C, beamTop, problems); plates.push(...cs.plates); welds.push(...cs.welds); }
   }
+  if (!square) {
+    // the beam's end section, seen on the plate, is wider by 1 / cos of the angle; its web and bolts keep their centerline on the column axis
+    const spread = bp.bf / cosA;
+    if (spread > p.width + 1e-6) problems.push(t('conn.warn.ep-skew-wide', { w: num(p.width), need: num(spread) }));
+    if (p.gauge / 2 - d0 / 2 < bp.tw / (2 * cosA) + p.weld) problems.push(t('conn.warn.gauge-tight'));
+  }
+  const skewDeg = Math.acos(Math.min(1, cosA)) * 180 / Math.PI;
+  // square: the beam stops square at the plate; at an angle: its end is cut on the plate's outer face (a plane cut, as a mitre is)
   return {
-    setbacks: [{ member: conn.beam, end: conn.end, by: faceOff + p.tp }],
+    setbacks: square ? [{ member: conn.beam, end: conn.end, by: faceOff + p.tp }] : [],
+    ...(square ? {} : { planes: [{ member: conn.beam, end: conn.end, n: mul(away, -1), p: add(N, mul(away, faceOff + p.tp)) }] }),
     plates, holes, bolts, welds,
     problems: [...new Set(problems)],
+    info: { face: onWeb ? 'web' : 'flange', skew: skewDeg },
   };
 }
 
@@ -405,7 +420,11 @@ function columnStiffeners(conn, p, B, C, beamTop, problems) {
   const ax = [C.m.start[0], C.m.start[1]];
   const sides = p.cstSides >= 2 ? [1, -1] : [1];
   const tag = { t: t('conn.cst.top'), b: t('conn.cst.bottom') };
-  levels.forEach(([z, lv], li) => {
+  levels.forEach(([zLv, lv], li) => {
+    // FX.1117: a flange level inside the column but so near its end that the plate would stick out: the plate slides in to lie within the column
+    // (the beam's flange mid-plane is within a plate thickness of the end); a level outside the column still has no stiffener, and says so
+    let z = zLv;
+    if (z >= z0 - 1e-6 && z <= z1 + 1e-6) z = Math.min(Math.max(z, z0 + p.cstT / 2), z1 - p.cstT / 2);
     if (z - p.cstT / 2 < z0 - 1e-6 || z + p.cstT / 2 > z1 + 1e-6) { problems.push(t('conn.warn.cst-off', { at: tag[lv] })); return; }
     sides.forEach((sg, si) => {
       const mid = [ax[0] + cu[0] * sg * (cp.tw / 2 + w / 2), ax[1] + cu[1] * sg * (cp.tw / 2 + w / 2), z];

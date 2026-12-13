@@ -98,6 +98,7 @@ export function picks(state, built, marks) {
   const out = [];
   for (const [mainId, parts] of groups) {
     const main = built.byId.get(mainId) || parts[0];
+    if (main.noLift) continue;   // FX.1099: temporary works, or a crane modeled as steel: in the drawing and the lists, not a lift
     const bx = parts.map(boxOf);
     const pts = bx.flatMap((b) => [b.a, b.b]);
     const lo = [0, 1, 2].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1, 2].map((i) => Math.max(...pts.map((q) => q[i])));
