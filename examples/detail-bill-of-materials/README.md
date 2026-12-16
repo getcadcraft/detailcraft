@@ -1,7 +1,7 @@
 # Bill of materials of the sample frame
 
 app: detailcraft
-version: 0.13
+version: 0.15
 status: ready
 license: Apache-2.0
 
@@ -40,4 +40,4 @@ Total                                         25  3082.2 kg
 
 and the fasteners are 24 anchor rods (20 x 575, F1554 Gr 36) and 64 bolts (20 x 70, A325): 88 in all.
 
-![Totals and the fastener table of the sample frame in DetailCraft 0.13](screenshot.png)
+![Totals and the fastener table of the sample frame in DetailCraft 0.15](screenshot.png)
