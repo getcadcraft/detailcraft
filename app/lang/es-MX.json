@@ -4913,7 +4913,7 @@
   "frame.ui.am-ifc-again": "Escribir de nuevo el modelo analítico en el archivo IFC",
   "frame.ui.am-ifc-remove": "Quitar el modelo analítico del archivo IFC",
   "frame.ui.am-ifc-done": "El modelo analítico ya está en el archivo IFC; se guarda con él.",
-  "frame.ui.am-ifc-about": "Al escribir se reemplazan los registros de una vez anterior, y Deshacer lo revierte en un paso. Lleva los miembros, apoyos y resortes, los casos de carga y sus cargas, las combinaciones, y las losas y muros como miembros de superficie. Las cargas de área sobre losas y muros no se escriben.",
+  "frame.ui.am-ifc-about": "Al escribir se reemplazan los registros de una vez anterior, y Deshacer lo revierte en un paso. Lleva los miembros, apoyos y resortes, los casos de carga y sus cargas (también las cargas de área sobre losas y muros), las combinaciones, y las losas y muros como miembros de superficie.",
   "frame.ui.am-undo-ifc": "Escribir el modelo analítico en el IFC",
   "frame.ui.am-undo-ifc-remove": "Quitar el modelo analítico del IFC",
   "frame.note.from-file": {
@@ -4925,5 +4925,21 @@
     "one": "No se pudo colocar {n} registro R10 / R12: {what}",
     "other": "No se pudieron colocar {n} registros R10 / R12: {what}"
   },
-  "frame.ui.am-file-left-out": "{n} elementos del archivo son de un tipo que este programa no lee (como cargas de temperatura) y se dejaron fuera."
+  "frame.ui.am-file-left-out": "{n} elementos del archivo son de un tipo que este programa no lee (como cargas de temperatura) y se dejaron fuera.",
+  "frame.ui.src-label": "Este archivo tiene vigas y columnas propias y un modelo analítico. Analizar:",
+  "frame.ui.src-records": "El modelo analítico del archivo",
+  "frame.ui.src-beams": "Las vigas y columnas",
+  "frame.ui.src-about": "El modelo analítico del archivo es lo que se escribió entonces: no contiene los cambios posteriores en vigas, columnas, losas o muros. Las cargas que se cambien aquí mientras se trabaja con él se guardan aparte de las cargas de las vigas y columnas. Su elección se guarda con el archivo.",
+  "frame.ui.src-undo": "Elegir qué usa el análisis de pórticos",
+  "frame.note.file-area": {
+    "one": "1 carga de área sobre una losa o un muro viene del modelo analítico del archivo; se aplica, pero no aparece en la lista de cargas.",
+    "other": "{n} cargas de área sobre losas y muros vienen del modelo analítico del archivo; se aplican, pero no aparecen en la lista de cargas."
+  },
+  "frame.ui.undo-load-move": "Mover una carga puntual",
+  "frame.ui.load-bad-at": "La distancia debe estar sobre el miembro: de 0 a {L}.",
+  "frame.ui.drag-title": "Carga puntual de {p} kN en {name}, a {a} del inicio. Arrástrala a lo largo del miembro.",
+  "frame.ui.drag-at": "Carga puntual a {a} de {L}",
+  "frame.ui.f-spring": "Resorte en la base, kN/mm (X, Y, Z)",
+  "frame.ui.spring-dir": "Resorte de la base en {dir}, kN/mm (0 = fijo o libre según la base)",
+  "frame.ui.undo-spring": "Cambiar el resorte de la base de una columna"
 }

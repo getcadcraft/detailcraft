@@ -21,6 +21,8 @@ $__groupMore = [
     'place' => [Lang::t('tool.place.more.title'), [
         ['tool:shape', Lang::t('page.tool.shape'), Lang::t('page.tool.shape.title')],
         ['tool:taper', Lang::t('page.tool.taper'), Lang::t('page.tool.taper.title')],
+        ['tool:bolt', Lang::t('page.tool.bolt'), Lang::t('page.tool.bolt.title')],
+        ['tool:weld', Lang::t('page.tool.weld'), Lang::t('page.tool.weld.title')],
     ]],
     'connect' => [Lang::t('tool.conn.more.title'), [
         ['sheartabs', Lang::t('page.tool.sheartabs'), Lang::t('page.tool.sheartabs.title')],
@@ -33,6 +35,7 @@ $__groupMore = [
         ['bending', Lang::t('page.tool.bending'), Lang::t('page.tool.bending.title')],
         ['rc-sheets', Lang::t('rc.menu.sheets'), Lang::t('rc.menu.sheets.title')],   // 0.9 RC.1: reinforcement shop drawings (rc-ui.js)
         ['rc-mesh', Lang::t('rc.mesh.menu'), Lang::t('rc.mesh.menu.title')],   // MW.407: the mesh list as CSV
+        ['weldlist', Lang::t('weld.menu'), Lang::t('weld.menu.title')],   // MW.659: the Welds tab (weld-ui.js)
         ['report', Lang::t('tool.report'), Lang::t('tool.report.title')],
         ['kiss', Lang::t('tool.kiss'), Lang::t('tool.kiss.title')],
         ['cutdxf', Lang::t('page.tool.cutdxf'), Lang::t('page.tool.cutdxf.title')],   // FX.852
@@ -247,6 +250,7 @@ $__tools = [
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="bending" tabindex="-1"><?= Lang::e('page.rep.bending') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="rc" tabindex="-1"><?= Lang::e('rc.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="phases" tabindex="-1"><?= Lang::e('rep.tab') ?></button>
+      <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="welds" tabindex="-1"><?= Lang::e('weld.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="nest" tabindex="-1"><?= Lang::e('nest.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="clashes" tabindex="-1"><?= Lang::e('clash.tab') ?> <span data-count-clashes></span></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="analysis" tabindex="-1"><?= Lang::e('frame.ui.tab') ?></button>

@@ -39,6 +39,8 @@ export const COMMANDS = [
   C('place.plate', 'place', 'bi-square', T('tool:plate'), { defKeys: ['P'] }),
   C('place.shape', 'place', 'bi-pentagon', M('data-place-menu', 'tool:shape')),   // FX.852: a plate by its outline
   C('place.taper', 'place', 'bi-triangle-half', M('data-place-menu', 'tool:taper')),   // FX.852: tapered welded I-beam
+  C('place.bolt', 'place', 'bi-record-circle', M('data-place-menu', 'tool:bolt')),   // FX.852: one bolt placed freely
+  C('place.weld', 'place', 'bi-lightning-charge', M('data-place-menu', 'tool:weld')),   // FX.852: one spot weld placed freely
   C('place.footing', 'place', 'bi-bricks', T('tool:footing'), { defKeys: ['F'] }),
   C('place.stair', 'place', 'bi-bar-chart-steps', T('tool:stair'), { defKeys: ['S'] }),
   C('place.plant', 'place', 'bi-diagram-3', T('plant')),   // 0.13 FX.745: Plant steel (pipe racks, platforms, guard rails, ladders)
@@ -116,7 +118,7 @@ export const STYLES = {
     quick: ['file.new', 'file.open', 'file.save', 'output.drawings', 'edit.undo', 'edit.redo'],
     tabs: [
       tab('home', [
-        ['draw', ['place.beam', 'place.column', 'place.brace', 'place.plate', 'place.shape', 'place.taper', 'place.footing', 'place.stair', 'place.concrete', 'place.plant']],
+        ['draw', ['place.beam', 'place.column', 'place.brace', 'place.plate', 'place.shape', 'place.taper', 'place.bolt', 'place.weld', 'place.footing', 'place.stair', 'place.concrete', 'place.plant']],
         ['modify', ['place.select', 'edit.move', 'edit.copy', 'edit.paste', 'edit.duplicate', 'edit.delete']],
         ['connections', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
         ['clipboard', ['edit.cut', 'edit.paste-in-place', 'edit.my-objects', 'edit.select-all', 'edit.select-none']],
@@ -128,7 +130,7 @@ export const STYLES = {
     keys: { ...CTRL_KEYS },
     typed: {
       'place.select': ['SELECT'], 'place.beam': ['BEAM', 'BM'], 'place.column': ['COLUMN', 'COL'], 'place.brace': ['BRACE', 'BR'],
-      'place.plate': ['PLATE', 'PL'], 'place.shape': ['PLATEOUTLINE', 'PO'], 'place.taper': ['TAPERBEAM', 'TB'], 'place.footing': ['FOOTING', 'FTG'], 'place.stair': ['STAIR'], 'place.concrete': ['CONCRETE', 'RCDETAIL'], 'output.rc-sheets': ['RCSHEETS', 'BBS'],
+      'place.plate': ['PLATE', 'PL'], 'place.shape': ['PLATEOUTLINE', 'PO'], 'place.taper': ['TAPERBEAM', 'TB'], 'place.bolt': ['BOLT', 'FREEBOLT'], 'place.weld': ['SPOTWELD', 'FREEWELD'], 'place.footing': ['FOOTING', 'FTG'], 'place.stair': ['STAIR'], 'place.concrete': ['CONCRETE', 'RCDETAIL'], 'output.rc-sheets': ['RCSHEETS', 'BBS'],
       'connect.endplates': ['ENDPLATE', 'EP'], 'connect.baseplate': ['BASEPLATE', 'BP'], 'connect.sheartabs': ['SHEARTAB', 'ST'],
       'connect.splice': ['SPLICE'], 'connect.gusset': ['GUSSET'], 'connect.mitre': ['MITRE', 'MITER'], 'connect.similar': ['SIMILAR', 'MATCH'],
       'edit.undo': ['U', 'UNDO'], 'edit.redo': ['REDO'], 'edit.copy': ['COPYCLIP', 'CP'], 'edit.paste': ['PASTECLIP'], 'edit.cut': ['CUTCLIP'],
@@ -147,7 +149,7 @@ export const STYLES = {
     menus: [m('file', FILE_MENU)],
     quick: ['file.open', 'file.save', 'edit.undo', 'edit.redo'],
     tabs: [
-      tab('modeling', [['select', ['place.select']], ['members', ['place.beam', sm('place.column'), sm('place.brace'), sm('place.plate')]], ['plates', ['place.shape', 'place.taper']], ['concrete', ['place.footing', 'place.concrete']], ['stairs', ['place.stair', 'place.plant']]]),
+      tab('modeling', [['select', ['place.select']], ['members', ['place.beam', sm('place.column'), sm('place.brace'), sm('place.plate')]], ['plates', ['place.shape', 'place.taper', 'place.bolt', 'place.weld']], ['concrete', ['place.footing', 'place.concrete']], ['stairs', ['place.stair', 'place.plant']]]),
       tab('detailing', [['connections', ['connect.endplates', sm('connect.baseplate'), sm('connect.sheartabs'), { split: ['connect.splice', 'connect.gusset', 'connect.mitre'], size: 'sm' }]], ['apply', ['connect.similar']]]),
       tab('edit', [['clipboard', ['edit.paste', sm('edit.cut'), sm('edit.copy'), sm('edit.delete')], ['edit.paste-in-place', 'edit.duplicate']], ['transform', ['edit.move']], ['selection', ['edit.select-all', 'edit.select-none', 'edit.my-objects']]]),
       tab('drawings', [['drawings', ['output.drawings', 'output.shop', 'output.rc-sheets']], ['reports', ['output.bom', 'output.bending', 'output.rc-mesh', 'output.report']]]),

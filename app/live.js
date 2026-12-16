@@ -24,7 +24,7 @@ import { threeFollow } from './live-follow.js';   // 0.9 ED.1: follow a view (th
 export const SCHEMA = 1;
 export const ID_BLOCK = 1e6;
 const CORE = stateCore({
-  lists: { members: 'id', 'members/*/holes': 'id', 'members/*/cuts': 'id', connections: 'id', footings: 'id', stairs: 'id', bolts: 'id', profiles: 'name', issues: 'guid' },
+  lists: { members: 'id', 'members/*/holes': 'id', 'members/*/cuts': 'id', connections: 'id', footings: 'id', stairs: 'id', bolts: 'id', profiles: 'name', issues: 'guid', spotWelds: 'id' },
   personal: ['seq'],
   depth: 2,
   // a connection, bolt group or stair names the members it is made on: they must still be there
@@ -40,14 +40,14 @@ export function createLive(getModel) {
     const s = M().state, lo = client.c * ID_BLOCK, hi = lo + ID_BLOCK;
     let next = lo + 1;
     const see = (id) => { const n = num(id); if (n > lo && n < hi && n >= next) next = n + 1; };
-    for (const k of ['members', 'connections', 'footings', 'stairs', 'bolts']) for (const x of s[k] || []) { see(x.id); for (const h of x.holes || []) see(h.id); for (const c of x.cuts || []) see(c.id); }
+    for (const k of ['members', 'connections', 'footings', 'stairs', 'bolts', 'spotWelds']) for (const x of s[k] || []) { see(x.id); for (const h of x.holes || []) see(h.id); for (const c of x.cuts || []) see(c.id); }
     s.seq = Math.max(next, s.seq > lo && s.seq < hi ? s.seq : 0);
     adopt(['k:seq']);
   }
   function releaseIds() {
     const s = M().state;
     let top = s.seq || 1;
-    for (const k of ['members', 'connections', 'footings', 'stairs', 'bolts']) for (const x of s[k] || []) { top = Math.max(top, num(x.id) + 1 || 0); for (const h of [...(x.holes || []), ...(x.cuts || [])]) top = Math.max(top, num(h.id) + 1 || 0); }
+    for (const k of ['members', 'connections', 'footings', 'stairs', 'bolts', 'spotWelds']) for (const x of s[k] || []) { top = Math.max(top, num(x.id) + 1 || 0); for (const h of [...(x.holes || []), ...(x.cuts || [])]) top = Math.max(top, num(h.id) + 1 || 0); }
     s.seq = top;
     adopt(['k:seq']);
   }

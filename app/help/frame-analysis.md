@@ -47,7 +47,8 @@ The analysis starts with three: **Dead** (the members' own weight, from their dr
 - A member is split where another member's end lands on it, so a beam framing into a column at mid-height joins the column there.
 - **Column bases**: fixed (the start) or pinned (held in place and against twisting, free to turn). A base plate always makes a support.
 - **Beam ends**: an end plate is rigid, a shear tab is pinned. {{ui:Beam ends with no connection}} sets the rest. **Braces** are pinned at both ends.
-- Select one member to give its ends, or a column's base, a rule of its own.
+- Select one member, or several (a whole floor of beams), to give their ends, or the bases of columns, a rule of their own. A field reads **Mixed** when the picked members differ and changes nothing until you choose; a choice is written to every picked member in one undo step (in the lab build).
+- A point load's distance from the start of its member can be typed: select the member and change the field beside the load in the list under the Loads block (in the lab build).
 - Steel everywhere: E = 200 GPa, G = 77 GPa.
 
 If the frame can move without bending anything — a mechanism, such as pinned bases with no bracing in one direction — the run stops and says where and which way; hold it there with a support, a rigid joint or a brace.

@@ -529,7 +529,7 @@ function convert(W, api, mid, fallbackName) {
     for (let i = 0; i < list.length; i++) skip(cls, why);
   }
 
-  let clippedN = 0;
+  let clippedN = 0, plateGroups = 0, builtUpN = 0, weldedN = 0;   // FX.1152: what the report says about plate groups
   const rcReport = { elements: 0, openings: 0, regenerated, loose: 0, sizes: {}, unknownSize: 0, lengthDiff: 0, hosts: new Map() };
   model.change(t('ifcimp.undo'), (tx) => {
     if (levels.length) tx.setLevels(levels);
@@ -646,8 +646,10 @@ function convert(W, api, mid, fallbackName) {
       for (const r of rows.slice(1)) {
         const w = Number(ownProps.get(r.src)?.WeldSize);
         tx.setAttach([r.id], main.id, w > 0 && w <= 100 ? w : 0);
+        if (w > 0 && w <= 100) weldedN++;
       }
       if (rows.length < 2) continue;
+      if (main.plate && rows.every((r) => r.plate)) plateGroups++;
       const tag = String(val(el.Tag) || val(el.Name) || '');
       const patch = {};
       if (main.plate && /^(\d+-)?B\d+$/.test(tag)) patch.asmAs = 'beam';
@@ -662,15 +664,16 @@ function convert(W, api, mid, fallbackName) {
         const spec = b.role === 'web' ? cleanBuiltup(b) : null;
         if (b.role === 'web' ? r.id !== main.id || !spec.ok : r.id === main.id) continue;
         q.role = b.role;
-        if (spec) q.builtup = spec.spec;
+        if (spec) { q.builtup = spec.spec; builtUpN++; }
       }
     }
   }
   if (clippedN) warnings.push(t('ifcimp.warn.clipped', { n: clippedN }));
+  if (plateGroups > builtUpN) warnings.push(t('ifcimp.warn.plate-groups', { n: plateGroups - builtUpN }));   // FX.1152
   const notList = [...notConverted].map(([k, nn]) => { const [cls, why] = k.split('|'); return { cls, n: nn, why }; }).sort((a, b) => b.n - a.n || a.cls.localeCompare(b.cls));
   return {
     state: model.state,
-    report: { schema, unit: unitName, toMm, converted, notConverted: notList, rc: { ...rcReport, hosts: [...rcReport.hosts].map(([name, n]) => ({ name, n })) }, grids: model.state.grids.x.length + model.state.grids.y.length, levels: levels.length, customProfiles: [...customs.values()].map((c) => c.profile.name), warnings: [...new Set(warnings)] },
+    report: { schema, unit: unitName, toMm, converted, notConverted: notList, rc: { ...rcReport, hosts: [...rcReport.hosts].map(([name, n]) => ({ name, n })) }, grids: model.state.grids.x.length + model.state.grids.y.length, levels: levels.length, customProfiles: [...customs.values()].map((c) => c.profile.name), builtUp: builtUpN, welded: weldedN, warnings: [...new Set(warnings)] },
   };
 }
 
@@ -727,6 +730,7 @@ export function reportLines(report) {
   if (report.customProfiles.length) lines.push(t('ifcimp.rep.custom', { list: report.customProfiles.join(', ') }));
   const holes = (report.converted.IfcOpeningElement || 0) + (report.converted.IfcOpeningStandardCase || 0) - (report.rc?.openings || 0), bolts = (report.converted.IfcMechanicalFastener || 0) + (report.converted.IfcFastener || 0);
   if (holes || bolts) lines.push(t('ifcimp.rep.holes', { holes, bolts }));
+  if (report.builtUp) lines.push(t('ifcimp.rep.builtup', { n: report.builtUp, welds: report.welded || 0 }));   // FX.1152
   const rc = report.rc;   // 0.9 RC.1: what was read of the reinforcement
   if (rc && (rc.elements || rc.loose || rc.regenerated)) {
     if (rc.elements) lines.push(t('ifcimp.rep.rc-elements', { n: rc.elements, bars: rc.regenerated }));

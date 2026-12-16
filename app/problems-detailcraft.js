@@ -34,6 +34,8 @@ let cache = { strings: null, list: [] };
 function templates(strings) {
   if (cache.strings === strings) return cache.list;
   const list = [];
+  // 0.15 PERF.55: `strings` may be i18n.js lazyStrings(), which reads a group when a key of it is asked for (Object.entries sees only what is loaded), so ask for each prefix's group first
+  if (strings) for (const p of PREFIXES) void strings[p];
   for (const [key, tpl] of Object.entries(strings || {})) {
     if (typeof tpl !== 'string' || !PREFIXES.some((p) => key.startsWith(p))) continue;
     const names = [];

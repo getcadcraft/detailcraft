@@ -5,7 +5,8 @@
  * accessors for the variables start() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
 import { dcProblems } from './problems-detailcraft.js';
-import { catalog as langCatalog } from './i18n.js';
+import { lazyStrings as langStrings } from './i18n.js';
+let langStringsOnce = null;
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { bomTables } from './marks.js';
@@ -22,7 +23,7 @@ export function mountReportPanel(ctx) {
     const out = [];
     if (ST.reportTab === 'problems') {
       // 0.7.1 → 0.8: with the shell's Problems panel, a line that opens it, and the problems accepted there marked here
-      const sharedIds = window.ccProblems && ST.problemsSync ? dcProblems(ST.built, ST.model.state, { strings: langCatalog().strings }).map((p) => 'detailcraft.build:' + p.code + ':' + (p.about[0] ? p.about[0].kind + ':' + p.about[0].id : '') + (p.part ? '#' + p.part : '')) : null;
+      const sharedIds = window.ccProblems && ST.problemsSync ? dcProblems(ST.built, ST.model.state, { strings: (langStringsOnce ||= langStrings()) }).map((p) => 'detailcraft.build:' + p.code + ':' + (p.about[0] ? p.about[0].kind + ':' + p.about[0].id : '') + (p.part ? '#' + p.part : '')) : null;
       if (sharedIds && ST.built.problems.length) out.push(el('p', { className: 'dc-note', dataset: { problemsShared: '' } }, tr('problems.tab.shared'), ' ', el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => window.ccProblems.open() }, tr('problems.tab.open'))));
       if (!ST.built.problems.length) out.push(el('p', { className: 'dc-note' }, tr('app.rep.problems.none')));
       else out.push(el('ul', { className: 'dc-msgs' }, ...ST.built.problems.map((x, i) => {
@@ -36,6 +37,8 @@ export function mountReportPanel(ctx) {
       out.push(table(t.parts, [4, 5, 6, 7], (row) => { const p = ST.marks.parts.find((x) => x.mark === row[0]); return p ? refForPart(p.ids[0]) : null; }));
       out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, tr('app.rep.assemblies'))), table(t.assemblies, [3, 4, 5]));
       out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, tr('app.rep.bolts'))), table(t.bolts, [1, 2, 4]));
+    } else if (ST.reportTab === 'welds') {
+      out.push(...(ST.welds ? ST.welds.panel() : []));   // MW.659
     } else if (ST.reportTab === 'clashes') {
       out.push(...ctx.clashPanel());
     } else if (ST.reportTab === 'nest') {

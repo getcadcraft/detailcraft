@@ -31,7 +31,7 @@ Field by field, with the face and coordinate rules: [NC file fields](topic:nc1-f
 
 - Angles and round tubes with a cope: no NC file. Their marks are listed in the status bar.
 - Holes in round tubes (DetailCraft does not make any).
-- Bevels, inner contours, part markings (scribing) and saw angles other than square.
+- Inner contours, part markings (scribing) and saw angles other than square. A plate's weld edge preparation is written as the standard's angle and distance and as header text; a countersunk hole is a plain hole with a header text line ([Weld edge preparation](topic:weld-preparation)).
 - Slotted holes (DetailCraft has round holes only).
 
 ## Check before machining

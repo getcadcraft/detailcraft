@@ -27,6 +27,7 @@ import { frame, voffFor, dot, sub } from './geom.js';
 import { getProfile, plateName } from './profiles.js';
 import { membersOf } from './connections.js';
 import { mirrorOutline } from './plate.js';
+import { mirrorPreps } from './prep.js';   // FX.1153
 
 const R = Math.PI / 180;
 const I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
@@ -141,7 +142,8 @@ export function transformRefs(tx, state, refs, xf) {
     const out = transformMember(m, xf, prof?.kind, prof?.kind === 'L' && prof.h !== undefined && prof.h !== prof.b);
     if (out.note === 'angle-offset' && prof) angleShift(m, prof, out, xf);
     tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts,
-      ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}) });   // FX.852: the outline turns over with its holes
+      ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}),
+      ...(xf.det < 0 && m.preps?.length && !['C', 'L'].includes(prof?.kind) ? { preps: mirrorPreps(m.preps, m.outline?.pts?.length || 4, !!m.outline) } : {}) });   // FX.1153: the edges follow the mirrored outline   // FX.852: the outline turns over with its holes
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end
     n++;
   }
@@ -221,6 +223,9 @@ export function selectionCenter(state, refs) {
  */
 export function snapOffset(raw, points, nodes, project, { mask = [1, 1, 1], px = 18, step = 10 } = {}) {
   let best = null;
+  // PERF.81: a node's screen place does not depend on which dragged point is asked about, so it is worked out once (it was once per point per node)
+  const seen = new Map();
+  const place = (n) => { let s = seen.get(n); if (!s) { s = project(n); seen.set(n, s); } return s; };
   for (const p of points) {
     const q = [p[0] + raw[0], p[1] + raw[1], p[2] + raw[2]];
     const sq = project(q);
@@ -228,7 +233,7 @@ export function snapOffset(raw, points, nodes, project, { mask = [1, 1, 1], px =
     for (const n of nodes) {
       const d = [n[0] - p[0], n[1] - p[1], n[2] - p[2]];
       if (d.some((v, i) => !mask[i] && Math.abs(v) > 0.5)) continue;          // not reachable in this drag's plane
-      const sn = project(n);
+      const sn = place(n);
       if (sn.behind) continue;
       const k = Math.hypot(sn.x - sq.x, sn.y - sq.y);
       if (k <= px && (!best || k < best.k)) best = { k, d, n, p };

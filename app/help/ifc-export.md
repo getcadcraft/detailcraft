@@ -3,7 +3,7 @@ title: Export IFC for coordination
 summary: Write an IFC 4.3 or IFC4 file of the whole model, steel, bolts, footings and rebar, to share with architects, engineers and other software.
 section: tasks
 order: 130
-keywords: ifc, ifc4, ifc 4.3, ifc4x3, ifc version, ifc2x3, bim, export, import, import ifc, holes, bolts, loose bolts, openings, fasteners, coordination, model exchange, step, openbim, clash, viewer
+keywords: ifc round trip, round trip, kept, left out, built-up beam, weld size, ifc, ifc4, ifc 4.3, ifc4x3, ifc version, ifc2x3, bim, export, import, import ifc, holes, bolts, loose bolts, openings, fasteners, coordination, model exchange, step, openbim, clash, viewer
 ---
 
 The IFC export writes the whole model as one IFC file, IFC 4.3 or IFC4, that BIM software and IFC viewers can open.
@@ -48,7 +48,7 @@ DetailCraft's IFC files are read back by an independent IFC reader in its test s
 
 ## Not yet
 
-- Bringing connections, footings and rebar in from an IFC file. {{ui:Import IFC}} brings in beams, columns, members, plates, grids, levels, holes, copes and bolts, and lists what it left out.
+- Bringing connections and footings back from an IFC file (see What an IFC round trip keeps and what it leaves out, below). {{ui:Import IFC}} brings in beams, columns, members, plates, grids, levels, holes, copes and bolts, and lists what it left out.
 - Analytical or structural-analysis data.
 - Anything other than the IFC4 reference view.
 
@@ -64,3 +64,28 @@ DetailCraft's IFC files are read back by an independent IFC reader in its test s
 - **Bolts:** every IfcMechanicalFastener or IfcFastener, with its diameter, length, grade and kind (bolt or anchor rod), as a **loose bolt**. Loose bolts show in the view, the bill of materials and the IFC export, and stay where they are when you move members. The {{ui:Properties}} panel, with nothing selected, counts them and has {{ui:Remove loose bolts}} for when you add connections instead.
 
 The report lists everything else by class with the reason it was left out: walls and slabs, footings and bars, slotted holes, holes in round tubes, connections (an IFC file carries their plates and bolts, not the rule that made them).
+
+## What an IFC round trip keeps and what it leaves out
+
+A round trip is {{ui:IFC}} in the {{ui:Output}} group, then {{ui:Import IFC}} on that file. Each line below is checked by the test suite on a real export and import.
+
+**Kept**
+
+- Every part: members and plates (plates of any outline), their profiles, levels and grids.
+- Round holes and rectangular copes at the end of an I-shape.
+- Bolts, as loose bolts with their diameter, length and grade.
+- Assemblies: the parts stay together, with the same assembly marks.
+- A built-up (tapered welded) beam comes back as **one controlled member**: the web depth at the start and at the end, the flange width and thickness and the web thickness are in the file, so {{ui:Properties}} offers the beam's controls again and changing an end depth rebuilds all three plates. See [Tapered welded beam](topic:tapered-beam).
+- The weld size (for example 6 mm) of a plate welded to a member, and its kind and length: the file carries all three as the "DetailCraft" property set on each plate (and the sizes on the beam's assembly), where other software can read them. On import DetailCraft reads the size and works the length out again from the plates.
+
+**Left out on purpose**
+
+- Connections as connections. An IFC file holds a connection's plates and bolts, not the rule that made them, so the plates come back as plain plates and the bolts as loose bolts. Change the connection before you export, or add a new one after the import.
+- The welds on connection plates. They belong to the connection, so they are not in the file.
+- Footings. They are listed in the import report and not brought in.
+
+**Files from other programs**
+
+A file made by other software has no DetailCraft properties. Plates that were grouped as an assembly come in as separate plates welded to the heaviest one, and the import report says that the weld sizes and the beam's controls are not restored. Set them again on the web plate.
+
+Older files made by this app import as before. Exporting the same model twice still gives the same ids.

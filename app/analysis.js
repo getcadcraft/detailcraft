@@ -161,7 +161,7 @@ export function frameOf(state, analysis) {
     lowest.set(mb.i, Math.min(lowest.get(mb.i) ?? Infinity, b)); lowest.set(mb.j, Math.min(lowest.get(mb.j) ?? Infinity, a));
   }
   const basePlated = new Set((state.connections || []).filter((c) => c.type === 'baseplate').map((c) => c.column));
-  const supports = new Map();
+  const supports = new Map(), springs = new Map();
   const baseFix = A.bases === 'pinned' ? [true, true, true, false, false, true] : [true, true, true, true, true, true];
   let nBases = 0;
   for (const { m } of drawn) {
@@ -174,7 +174,8 @@ export function frameOf(state, analysis) {
   for (const s of A.supports) {
     const n = nodes.find((x) => dist(x.p, s.at) <= MERGE_TOL);
     if (!n) continue;
-    if (s.fix.some(Boolean)) supports.set(n.id, s.fix); else supports.delete(n.id);
+    if (s.fix.some(Boolean) || s.k) supports.set(n.id, s.fix); else supports.delete(n.id);
+    if (s.k) springs.set(n.id, s.k); else springs.delete(n.id);   // 0.15 MW.634: springs on the dofs not held
   }
   // loads (a total force over several members becomes a line load on each, then goes the way of any line load)
   const lengthOf = (id) => parts.get(id)?.at(-1)?.s1 ?? 0;
@@ -210,7 +211,7 @@ export function frameOf(state, analysis) {
     nodes: nodes.map((n) => ({ id: n.id, x: n.p[0], y: n.p[1], z: n.p[2] })),
     materials: [...materials.values()].map(({ id, name, E, G, rho }) => ({ id, name, E, G, rho })),
     sections: [...sections.values()].map(({ id, name, A: Ar, Iy, Iz, J, shape }) => ({ id, name, A: Ar, Iy, Iz, J, ...(shape ? { shape } : {}) })),
-    members, supports: [...supports].map(([node, fix]) => ({ node, fix })), cases, combos: A.combos,
+    members, supports: [...supports].map(([node, fix]) => ({ node, fix, ...(springs.has(node) ? { k: springs.get(node) } : {}) })), cases, combos: A.combos,
     diaphragms: diaphragmsOf(A.concrete?.floors),         // 0.8 SU.1056: the floors people set up are rigid diaphragms (none → frame-only, unchanged)
   };
   const { model, warnings } = cleanFrame(raw);

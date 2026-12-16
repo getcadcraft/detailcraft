@@ -62,6 +62,7 @@ export function detailHost(dc) {
       return r ? { kind: r.kind, id: r.id, label: dc.describe(r).replace(/\.$/, '') } : null;
     },
     onSelection: (fn) => dc.onSelection(fn),
+    selectedIds: () => dc.selected().map((r) => r.id),   // 0.14 MW.589
     select: (el) => { if (el && el.id) dc.setSelection([{ kind: el.kind || 'member', id: el.id }]); },
     totals: [
       { id: 'detail.steel', measure: 'weight', label: tr('totals.steel'), read: () => (dc.built() ? sum(dc.built().parts, (p) => p.weight) : null) },

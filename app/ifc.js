@@ -161,7 +161,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
 
   const voids = [], voidsRc = [];
   const materials = new Map();
-  const psets = [];
+  const psets = [], asmPsets = [];
   const elementOf = new Map();
   const PRED = { IfcBeam: '.BEAM.', IfcColumn: '.COLUMN.', IfcMember: '.BRACE.', IfcPlate: '.SHEET.' };
   for (const part of built.parts) {
@@ -185,8 +185,14 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     materials.get(part.material).push(id);
     psets.push([id, [['PartMark', 'IFCLABEL', mark], ['AssemblyMark', 'IFCLABEL', marks.asmMark.get(marks.asmOf.get(part.id)) || ''], ['Profile', 'IFCLABEL', part.profileName], ['Length', 'IFCLENGTHMEASURE', part.length], ['Weight', 'IFCMASSMEASURE', part.weight], ['Phase', 'IFCINTEGER', part.phase || 1]]]);
     const rec = part.member && memberRec.get(part.member);   // FX.852
-    if (rec?.weld > 0 && part.attachTo) psets[psets.length - 1][1].push(['WeldSize', 'IFCLENGTHMEASURE', rec.weld]);
+    if (rec?.weld > 0 && part.attachTo) {
+      const props = psets[psets.length - 1][1], wd = built.welds.find((x) => x.member === rec.attach && x.between?.[1] === part.id);
+      props.push(['WeldSize', 'IFCLENGTHMEASURE', rec.weld]);
+      props.push(['WeldKind', 'IFCLABEL', wd?.kind || 'fillet'], ['WeldedTo', 'IFCLABEL', marks.partMark.get(rec.attach) || '']);   // FX.1152: readable for other software; the import reads WeldSize
+      if (wd?.length > 0) props.push(['WeldLength', 'IFCLENGTHMEASURE', wd.length]);
+    }
     if (rec?.role) psets[psets.length - 1][1].push(['BuiltUp', 'IFCTEXT', JSON.stringify({ role: rec.role, ...(rec.builtup || {}) })]);
+    if (rec?.role) psets[psets.length - 1][1].push(['BuiltUpRole', 'IFCLABEL', rec.role]);
     // holes
     const p = part.profile;
     part.holes.forEach((h, i) => {
@@ -222,6 +228,14 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       const asm = w.add('IFCELEMENTASSEMBLY(' + S(seed('asm' + mainId)) + ',$,' + S(a.mark) + ",$,'Assembly'," + w.add('IFCLOCALPLACEMENT(' + main.st.lp + ',' + WCS + ')') + ',$,' + S(a.mark) + ',.FACTORY.,.NOTDEFINED.)');
       w.add('IFCRELAGGREGATES(' + S(seed('rel-asm' + mainId)) + ',$,$,$,' + asm + ',(' + [main.id, ...subs.map((s) => elementOf.get(s.id).id)].join(',') + '))');
       main.st.contents.push(asm);
+      // FX.1152: a built-up beam says so on its assembly, with the depths at both ends (the import reads the plates' own sets)
+      const mrec = memberRec.get(built.byId.get(mainId)?.member);
+      if (mrec?.builtup) {
+        const bu = mrec.builtup, bot = (state.members || []).find((q) => q.attach === mrec.id && q.role === 'bottom');
+        asmPsets.push([asm, 'asm' + mainId, [['AssemblyMark', 'IFCLABEL', a.mark], ['BuiltUpBeam', 'IFCLABEL', 'tapered welded I-beam'],   // i18n-ignore (an IFC property value, a data format)
+          ['WebDepthStart', 'IFCLENGTHMEASURE', bu.d0], ['WebDepthEnd', 'IFCLENGTHMEASURE', bu.d1],
+          ['FlangeWidth', 'IFCLENGTHMEASURE', bu.bf], ['FlangeThickness', 'IFCLENGTHMEASURE', bu.tf], ['WebThickness', 'IFCLENGTHMEASURE', bu.tw], ...(bot?.weld > 0 ? [['WeldKind', 'IFCLABEL', 'fillet'], ['WeldSize', 'IFCLENGTHMEASURE', bot.weld]] : [])]]);   // i18n-ignore (IFC property values, a data format)
+      }
     }
   }
 
@@ -363,6 +377,11 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     const set = w.add('IFCPROPERTYSET(' + S(seed('pset' + i)) + ",$,'DetailCraft',$,(" + ps.join(',') + '))');
     w.add('IFCRELDEFINESBYPROPERTIES(' + S(seed('rdp' + i)) + ',$,$,$,(' + el + '),' + set + ')');
   });
+  for (const [el, key, props] of asmPsets) {   // FX.1152: after the others, so no existing id moves
+    const ps = props.map(([n, t, v]) => w.add('IFCPROPERTYSINGLEVALUE(' + S(n) + ',$,' + t + '(' + (typeof v === 'number' ? R(v) : S(v)) + '),$)'));
+    const set = w.add('IFCPROPERTYSET(' + S(seed('apset' + key)) + ",$,'DetailCraft',$,(" + ps.join(',') + '))');
+    w.add('IFCRELDEFINESBYPROPERTIES(' + S(seed('ardp' + key)) + ',$,$,$,(' + el + '),' + set + ')');
+  }
 
   const stamp = now.toISOString().slice(0, 19);
   const header = [

@@ -24,6 +24,7 @@ import { paperOf } from './paper.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
+import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200];
 const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
@@ -121,6 +122,7 @@ export function shopDrawing(part, info = {}) {
     C([ex(h.x), ey(h.y)], r, { w: 0.3 });
     P([[ex(h.x) - r - 1, ey(h.y)], [ex(h.x) + r + 1, ey(h.y)]], center);
   }
+  if (isPlate) { coneMarks({ part, mark: info.mark, ex, ey, rs: sy, C, T }); edgeMarks({ part, mark: info.mark, ex, ey, T, P }); }   // FX.1153 / FX.1154
   for (const h of flangeHoles) {
     const yA = h.face === 'top' ? h2 : -h2, yB = h.face === 'top' ? h2 - wall : -h2 + wall;
     for (const dx of [-h.d / 2, h.d / 2]) P([[ex(h.x + dx), ey(yA)], [ex(h.x + dx), ey(yB)]], hidden);
@@ -192,7 +194,9 @@ export function shopDrawing(part, info = {}) {
   T(t('shopdwg.holes'), 30, ly, 2.8, { bold: true });
   if (!groups.size) { ly -= 4.5; T(t('shopdwg.holes.none'), 30, ly, 2.5); }
   for (const [k, n] of groups) { ly -= 4.5; const [where, d] = k.split('|'); T(HOLES_IN[where] ? t(HOLES_IN[where], { n, d }) : n + ' x Ø' + d + ' ' + where, 30, ly, 2.5); }
+  for (const line of coneLines(part)) { ly -= 4.2; T(line, 30, ly, 2.3); }   // FX.1154: cone holes counted
   if (info.weld) { ly -= 6; T(t('shopdwg.weld', { weld: info.weld }), 30, ly, 2.5); }
+  if (isPlate && prepBlockHeight(part)) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: 14 });   // FX.1153 + FX.1154
   // mitre cuts (0.7.1 71.20): each cut end's angle from square, in the web's plane and across the flanges
   const deg = (k) => (Math.atan(Math.abs(k)) * 180 / Math.PI).toFixed(1);
   for (const end of ['start', 'end']) {
@@ -264,6 +268,8 @@ function shapedDrawing(part, info, g) {
     P([[ex(h.x) - r - 1, ey(h.y)], [ex(h.x) + r + 1, ey(h.y)]], center);
     P([[ex(h.x), ey(h.y) - r - 1], [ex(h.x), ey(h.y) + r + 1]], center);
   }
+  coneMarks({ part, mark: info.mark, ex, ey, rs: s, C, T });   // FX.1154
+  edgeMarks({ part, mark: info.mark, ex, ey, T, P });   // FX.1153
   // positions along: every corner and hole, chained, then the overall length; up the right side the same for the heights
   const pts = loops.flat();
   // positions closer than their figures are left to the point and hole lists; too many: the overall only
@@ -313,6 +319,8 @@ function shapedDrawing(part, info, g) {
   if (info.weld) { ny -= 6; T(t('shopdwg.weld', { weld: info.weld }), nx0, ny, 2.5); }
   ny -= 6; T(t('shopdwg.area', { area: (outlineArea(o) / 1e6).toFixed(4), cut: Math.round(outlinePerimeter(o)) }), nx0, ny, 2.4);
   ny -= 4.5; T(t('shopdwg.origin'), nx0, ny, 2.2);
+  for (const line of coneLines(part)) { ny -= 4.2; T(line, nx0, ny, 2.2); }   // FX.1154
+  prepBlock({ part, mark: info.mark, T, P, x: nx0, y: ny - 6, minY: 68 });   // FX.1153 + FX.1154
 
   titleBlock(part, info, g);
   return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: n, depth: n } };

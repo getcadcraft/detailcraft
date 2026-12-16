@@ -6,6 +6,8 @@ order: 42
 keywords: weld, welds, weld check, fillet weld, butt weld, full penetration, AISC 360, EN 1993-1-8, weld group, utilisation, utilization, capacity, joint, connection, structural, engineer
 ---
 
+To list the welds, give them an execution class or read in spot welds, see [Weld list](topic:weld-list).
+
 The {{ui:Weld checks}} block in the {{ui:Analysis}} tab, under {{ui:Design checks}}, takes the forces of the last solved frame and the strength combinations you made, and tests the weld all round each member at every joint: where a member meets another member, or stands on a support.
 
 :::warning

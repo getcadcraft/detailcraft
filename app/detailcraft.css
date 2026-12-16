@@ -82,6 +82,8 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-props label, .dc-props .k { color: var(--ink-2); font-weight: 500; }
 .dc-props .v { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .dc-props .span { grid-column: 1 / -1; }
+/* A crane form's legend, note and delete button span the whole grid, so they never take a label cell and shift every row after them (FX.1175). */
+.dc-erect-crane > legend, .dc-erect-crane > .dc-note, .dc-erect-crane > .dc-linkbtn, .dc-props > .dc-note { grid-column: 1 / -1; }
 .dc-sub { grid-column: 1 / -1; margin: .55rem 0 0; font-size: .8125rem; font-weight: 700; color: var(--ink-2); }
 .dc-props + .dc-props, .dc-block + .dc-block { margin-top: .9rem; padding-top: .75rem; border-top: var(--pen-1) solid var(--grid); }
 .dc-xyz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }

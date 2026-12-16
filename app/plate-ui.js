@@ -42,7 +42,7 @@ export function mountPlateUi(ctx) {
     if (!ST.view) return;
     ST.view.free = null;
     ST.view.sketch = null;
-    if (tool !== 'shape') return;
+    if (tool !== 'shape' && tool !== 'bolt' && tool !== 'weld') return;   // FX.852: single bolts and welds pick on the same plane
     if (!opts.shape.plane) {
       const p = ST.viewMode === 'elevation' ? 'y:' + ui.vgrid.value : 'z:' + Math.max(0, ST.model.state.levels.findIndex((l) => l.name === ui.vlevel.value));
       opts.shape.plane = p;
@@ -277,5 +277,5 @@ export function mountPlateUi(ctx) {
       el('div', { className: 'dc-actions' }, ...(one ? [] : [button(tr('asm.make'), make, { data: { asmMake: '' } })]), ...(any ? [button(tr('asm.apart'), apart)] : [])))];
   }
 
-  return { toolStarted, shapeOptions, shapeClick, finishShape, dropPoint, typePoints, taperOptions, placeTaper, outlineProps, assemblyProps, multiAssembly, cornerMarks, area: outlineArea, sketching: () => sketch.length };
+  return { toolStarted, planes, plane, follow, shapeOptions, shapeClick, finishShape, dropPoint, typePoints, taperOptions, placeTaper, outlineProps, assemblyProps, multiAssembly, cornerMarks, area: outlineArea, sketching: () => sketch.length };
 }

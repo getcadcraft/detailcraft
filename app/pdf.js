@@ -8,13 +8,44 @@
  *   { k: 'path', pts: [[x,y]…], closed, w (pen mm), dash: [on, off] | null, fill: bool },
  *   { k: 'circle', c: [x,y], r, w, dash },
  *   { k: 'text', x, y, s, h (font size mm), align: left|center|right, rot (rad), bold } ] }  y up, mm.
- * Text is Helvetica (WinAnsiEncoding); characters outside Windows-1252 print "?" and are counted.
+ * Text is Helvetica (WinAnsiEncoding) while every text fits Windows-1252. When a text needs more (Cyrillic, Greek, Polish, Czech, Turkish ...)
+ * the PDF embeds Liberation Sans (Regular and Bold, SIL OFL 1.1; report/pdf-font.js) as a subset Type 0 / CIDFontType2 font with a ToUnicode
+ * map, so the text stays selectable and searchable; a character the font lacks still prints "?" and is counted in `missing`. If the font
+ * cannot be loaded (Node without bytes, offline) the PDF falls back to Helvetica as before.
  * The content stream is FlateDecode-compressed when CompressionStream exists (browsers, Node 18+).
  */
 import { CP1252, SUBST, advance } from './font.js';
 import { t } from './i18n.js';
+import { readTtf, FontUse, fontObjects } from './report/pdf-font.js';
 
 const K = 72 / 25.4;
+
+// ---------------------------------------------------------------------------
+// The embedded font (FX.1151)
+let srcRegular = null, srcBold = null, cacheRegular = null, cacheBold = null;
+/** Where the font bytes come from: bytes (Uint8Array), an async function returning bytes, or null for the default vendor folders. Node tests pass bytes. */
+export function setPdfFont(regular, bold = null) { srcRegular = regular; srcBold = bold; cacheRegular = null; cacheBold = null; }
+async function fetchBytes(src, urls) {
+  let bytes = null;
+  if (src instanceof Uint8Array || src instanceof ArrayBuffer) bytes = src;
+  else if (typeof src === 'function') bytes = await src();
+  else for (const u of urls) {
+    if (!/^https?:|^blob:/.test(u) || typeof fetch !== 'function') continue;
+    try { const r = await fetch(u); if (r.ok) { bytes = new Uint8Array(await r.arrayBuffer()); break; } } catch { /* the next place */ }
+  }
+  if (!bytes) throw new Error('font not loaded');   // i18n-ignore (developers)
+  return bytes;
+}
+function loadFont(bold) {
+  if (bold ? !cacheBold : !cacheRegular) {
+    const p = bold
+      ? fetchBytes(srcBold, [new URL('../../../vendor/liberation-fonts/current/LiberationSans-Bold.ttf', import.meta.url).href]).then((b) => readTtf(b, { name: 'LiberationSans-Bold', family: 'Liberation Sans' }))   // i18n-ignore (a font's name)
+      : fetchBytes(srcRegular, [new URL('../../../vendor/liberation-sans/current/LiberationSans-Regular.ttf', import.meta.url).href]).then((b) => readTtf(b));
+    if (bold) cacheBold = p; else cacheRegular = p;
+  }
+  const p = bold ? cacheBold : cacheRegular;
+  return p.catch((err) => { if (bold) cacheBold = null; else cacheRegular = null; throw err; });
+}
 
 export function num(v) {
   if (!Number.isFinite(v)) return '0';
@@ -40,7 +71,7 @@ export function winAnsi(s) {
 /** Text width in mm at size h (Helvetica; bold is drawn ~5% wider). */
 export function textWidth(s, h, bold = false) { return advance(String(s)) / 1000 * h * (bold ? 1.05 : 1); }
 
-export function contentStream(list) {
+export function contentStream(list, fonts = null) {
   const out = [];
   let missing = 0;
   out.push(num(K) + ' 0 0 ' + num(K) + ' 0 0 cm', '1 J 1 j 0 0 0 RG 0 0 0 rg');
@@ -66,13 +97,14 @@ export function contentStream(list) {
         [cx - r, cy - k, cx - k, cy - r, cx, cy - r].map(num).join(' ') + ' c',
         [cx + k, cy - r, cx + r, cy - k, cx + r, cy].map(num).join(' ') + ' c', it.fill ? 'h f' : 'h S');
     } else if (it.k === 'text') {
-      const enc = winAnsi(it.s);
+      const use = fonts ? (it.bold ? fonts.bold : fonts.regular) : null;
+      const enc = use ? use.encode(it.s) : winAnsi(it.s);
       missing += enc.missing;
-      const h = it.h, wdt = textWidth(it.s, h, it.bold);
+      const h = it.h, wdt = use ? enc.width / 1000 * h : textWidth(it.s, h, it.bold);
       const dx = it.align === 'center' ? -wdt / 2 : it.align === 'right' ? -wdt : 0;
       const c = Math.cos(it.rot || 0), s = Math.sin(it.rot || 0);
       const x = it.x + dx * c, y = it.y + dx * s;
-      out.push('BT /' + (it.bold ? 'F2' : 'F1') + ' 1 Tf ' + [h * c, h * s, -h * s, h * c, x, y].map(num).join(' ') + ' Tm (' + enc.str + ') Tj ET');   // i18n-ignore (PDF operators)
+      out.push('BT /' + (use ? (it.bold ? 'F4' : 'F3') : it.bold ? 'F2' : 'F1') + ' 1 Tf ' + [h * c, h * s, -h * s, h * c, x, y].map(num).join(' ') + ' Tm ' + (use ? '<' + enc.hex + '>' : '(' + enc.str + ')') + ' Tj ET');   // i18n-ignore (PDF operators)
     }
   }
   return { text: out.join('\n') + '\n', missing };
@@ -86,21 +118,53 @@ async function deflate(bytes) {
   } catch { return null; }
 }
 
+/** Does any text of these lists (or the title) need more than Windows-1252? */
+function needsFont(lists, title) {
+  if (winAnsi(title).missing) return true;
+  for (const l of lists) for (const it of l.items) if (it.k === 'text' && winAnsi(it.s).missing) return true;
+  return false;
+}
+
 export async function toPdf(lists, { title = t('pdf.title'), compress = true } = {}) {
-  const pages = [];
-  let missing = 0;
-  for (const list of Array.isArray(lists) ? lists : [lists]) {
-    const cs = contentStream(list);
+  const pages = [], all = Array.isArray(lists) ? lists : [lists];
+  let missing = 0, fonts = null;
+  if (needsFont(all, title)) {
+    try {
+      const regular = new FontUse(await loadFont(false));
+      let bold = regular;
+      if (all.some((l) => l.items.some((it) => it.k === 'text' && it.bold))) { try { bold = new FontUse(await loadFont(true)); } catch { /* bold prints in the regular face */ } }
+      fonts = { regular, bold };
+    } catch { fonts = null; }   // no font: Helvetica, "?" counted, as before
+  }
+  for (const list of all) {
+    const cs = contentStream(list, fonts);
     missing += cs.missing;
     const raw = new TextEncoder().encode(cs.text);
     const packed = compress ? await deflate(raw) : null;
     pages.push({ w: list.w, h: list.h, content: packed || raw, flate: !!packed });
   }
-  return { bytes: assemble(pages, title), missing };
+  let embed = [];
+  if (fonts) {
+    let first = 6 + 2 * pages.length;
+    const add = async (key, use) => { if (!use.order.length) return; const o = await fontObjects(use, first, compress ? deflate : null); first += o.objects.length; embed.push({ key, n: o.objects[0].n, objects: o.objects }); };
+    await add('F3', fonts.regular);
+    if (fonts.bold !== fonts.regular) await add('F4', fonts.bold);
+    else if (embed.length) embed.push({ key: 'F4', n: embed[0].n, objects: [] });   // bold prints in the regular face
+  }
+  return { bytes: assemble(pages, title, embed), missing, embedded: embed.length > 0 };
+}
+
+/** A PDF text string: a plain literal when it fits Windows-1252, else UTF-16BE with a byte order mark. */
+function pdfText(s) {
+  const w = winAnsi(s);
+  if (!w.missing) return '(' + w.str + ')';
+  let h = 'FEFF';
+  for (let i = 0; i < s.length; i++) h += s.charCodeAt(i).toString(16).padStart(4, '0');
+  return '<' + h.toUpperCase() + '>';
 }
 
 /** Objects: 1 catalog, 2 pages, 3 Helvetica, 4 Helvetica-Bold, 5 info, then a page + its content per page. */
-function assemble(pages, title) {
+function assemble(pages, title, embed = []) {
   const enc = new TextEncoder();
   const parts = [], offsets = [];
   let size = 0;
@@ -116,13 +180,14 @@ function assemble(pages, title) {
   obj(2, '<< /Type /Pages /Kids [' + pages.map((_, i) => pageObj(i) + ' 0 R').join(' ') + '] /Count ' + pages.length + ' >>');
   obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   obj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  obj(5, '<< /Title (' + winAnsi(title).str + ') /Producer (DetailCraft) /Creator (DetailCraft) /CreationDate (' + date + ') >>');
+  obj(5, '<< /Title ' + pdfText(title) + ' /Producer (DetailCraft) /Creator (DetailCraft) /CreationDate (' + date + ') >>');
   pages.forEach((pg, i) => {
     const n = pageObj(i);
-    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pt(pg.w) + ' ' + pt(pg.h) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pt(pg.w) + ' ' + pt(pg.h) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R' + embed.map((e) => ' /' + e.key + ' ' + e.n + ' 0 R').join('') + ' >> >> /Contents ' + (n + 1) + ' 0 R >>');
     obj(n + 1, ['<< /Length ' + pg.content.length + (pg.flate ? ' /Filter /FlateDecode' : '') + ' >>\nstream\n', pg.content, '\nendstream']);
   });
-  const count = 6 + 2 * pages.length;
+  for (const e of embed) for (const o of e.objects) obj(o.n, o.parts);
+  const count = 6 + 2 * pages.length + embed.reduce((n, e) => n + e.objects.length, 0);
   const xref = size;
   push('xref\n0 ' + count + '\n0000000000 65535 f \n' + offsets.slice(1).map((o) => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
   push('trailer\n<< /Size ' + count + ' /Root 1 0 R /Info 5 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');

@@ -463,6 +463,38 @@ section('Drawings');
   ok(bytes.length > 2000, 'PDF written (' + all.length + ' sheets)');
 }
 
+section('Free single bolts and spot welds (free-ui.js model side)');
+{
+  const Wl = await load('weld-list.js');
+  const m = empty();
+  m.change('plate', (tx) => addTrap(tx));
+  const { b: b0 } = world(m.state);
+  const ids = [];
+  m.change('bolts', (tx) => { ids.push(tx.addBolt({ d: 16, length: 50, grade: '8.8', kind: 'BOLT', head: [500, 0, 0], axis: [0, 0, 2], phase: 1 })); ids.push(tx.addBolt({ d: 24, length: 400, grade: '4.6', kind: 'ANCHORBOLT', head: [100, 10, 0], axis: [0, 0, -1], phase: 1 })); });
+  ok(m.state.bolts.length === 2 && m.state.bolts[0].axis.join() === '0,0,1' && ids[0] !== ids[1], 'two loose bolts: axis normalized, ids unique');
+  ok(throws(() => m.change('bad', (tx) => tx.addBolt({ d: 16, length: 50, head: [0, 0, 0], axis: [0, 0, 0] })), /./), 'a bolt with no direction is refused and nothing is added');
+  ok(m.state.bolts.length === 2, 'the refused bolt left the model as it was');
+  const { b } = world(m.state);
+  ok(b.bolts.filter((x) => x.loose).length === 2 && b.parts.length === b0.parts.length, 'the build lists both loose bolts and no extra part');
+  ok(exportIfc(m.state).split('\n').filter((l) => /IFCMECHANICALFASTENER\(/i.test(l)).length === 2, 'the IFC export carries both bolts');
+  m.undo();
+  ok(m.state.bolts.length === 0, 'one undo step takes the whole batch away');
+  m.redo();
+  m.change('remove', (tx) => tx.removeBolts([ids[0]]));
+  ok(m.state.bolts.length === 1 && m.state.bolts[0].id === ids[1], 'one bolt removed by id');
+  // a spot weld goes to the face of the nearest plate within the tolerance
+  const shapes = Wl.plateShapes(b.parts);
+  const hit = Wl.snapPoint(shapes, [500, 20, 2], 5);
+  ok(hit && hit.on === b.parts[0].id && near(Math.abs(hit.p[2]), 6, 1e-6), 'a point 4 mm off the plate snaps onto its face (6 mm from the middle)', JSON.stringify(hit));
+  ok(Wl.snapPoint(shapes, [500, 20, 60], 5) === null && Wl.snapPoint(shapes, [5000, 5000, 0], 5) === null, 'a point farther than the tolerance finds no plate');
+  m.change('weld', (tx) => tx.addSpotWelds([{ p: hit.p, on: hit.on, d: 8 }]));
+  ok(m.state.spotWelds.length === 1 && m.state.spotWelds[0].d === 8, 'the spot weld is stored with its plate and diameter');
+  const rows = Wl.weldRows(m.state, world(m.state).b, world(m.state).m);
+  ok(rows.some((r) => r.kind === 'spot'), 'the weld list shows it as a spot weld');
+  const back = Md.readModel(m.toJSON()), st = back.model ? back.model.state : back.state;
+  ok(st.bolts.length === 1 && st.spotWelds.length === 1, 'a saved file reads back with the bolt and the weld');
+}
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed' + (opt('--out') ? '  (files in ' + OUT + ')' : ''));
 if (!opt('--out')) fs.rmSync(OUT, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

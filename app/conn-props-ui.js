@@ -63,6 +63,7 @@ export function mountConnProps(ctx) {
     out.push(el('p', { className: 'dc-note' }, tr('app.conn.note')));
     if (['sheartab', 'endplate', 'baseplate', 'gusset', 'splice', 'mitre'].includes(c.type)) out.push(jointBlock({ ST, edit, field, numIn, selectIn }, c));
     out.push(templateBlock([c]));
+    out.push(...(ST.welds?.connBlock(c) || []));   // MW.659: execution class and treatment
     const probs = ST.built.problems.filter((x) => x.ref === c.id);
     if (probs.length) out.push(el('ul', { className: 'dc-msgs' }, ...probs.map((x) => el('li', { className: x.hard ? 'is-hard' : '' }, x.text))));
     const n = c.type === 'mitre' ? similarMitres(ST.model.state, c).length : c.type === 'gusset' ? similarBraceEnds(ST.model.state, c).length : c.type === 'splice' ? similarSplices(ST.model.state, c).length : isBeamEnd(c) ? similarJoints(ST.model.state, c).length : similarColumns(ST.model.state, c).length;

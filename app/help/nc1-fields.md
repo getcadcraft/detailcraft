@@ -67,4 +67,4 @@ Check how your machine software reads channel faces before cutting: some program
 
 ## Not written
 
-Bevels, inner contours, markings (SI), saw angles other than square, slotted holes, holes in round tubes (DetailCraft has none), and copes on angles and round tubes.
+Inner contours, markings (SI), saw angles other than square, a countersink's large diameter and angle (written as header text; see [Weld edge preparation](topic:weld-preparation)), slotted holes, holes in round tubes (DetailCraft has none), and copes on angles and round tubes.

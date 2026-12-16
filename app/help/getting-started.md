@@ -35,6 +35,8 @@ Your models stay on your computer. Opening a model reads it in the browser, and 
 You are offline. DetailCraft works without a connection only if it was saved for offline use first: the {{ui:Save for offline}} button in the app bar then reads {{ui:Offline ready}}. See [Working offline](common:offline).
 :::
 
+**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. Files are listed in Chrome, Edge and CadCraft Studio; where saving is a download, the picture goes to the file you opened. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save.
+
 ## Look at the sample first
 
 The fastest way to see what DetailCraft makes is the sample frame.

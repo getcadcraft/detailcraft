@@ -45,7 +45,7 @@ export function mountIfcImport(ctx) {
       body.push(el('p', {}, tr('app.ifc.rep.by-class')));
       body.push(table([[tr('app.ifc.rep.class'), tr('app.ifc.rep.count'), tr('app.ifc.rep.why')], ...report.notConverted.map((r) => [r.cls, String(r.n), r.why])], [1]));
     } else body.push(el('p', {}, tr('app.ifc.rep.all')));
-    body.push(el('p', { className: 'dc-note' }, tr('app.ifc.rep.note')));
+    body.push(el('p', { className: 'dc-note' }, tr('app.ifc.rep.note2')));
     const dlg = el('dialog', { className: 'dc-dialog dc-report-dlg', 'aria-labelledby': 'dc-rep-h' },
       el('div', { className: 'dc-dlg' },
         el('div', { className: 'dc-dlg-head dlg-head-cc' }, el('h2', { className: 'dc-h', id: 'dc-rep-h' }, tr('app.ifc.rep.title', { file: fileName }))),

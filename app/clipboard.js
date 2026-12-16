@@ -98,6 +98,7 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
     const id = tx.addMember({ ...m, start: add(m.start, off), end: add(m.end, off) });
     for (const h of m.holes || []) tx.addHole(id, h);
     for (const c of m.cuts || []) tx.addCut(id, c);
+    for (const g of m.preps || []) { try { tx.addPrep(id, g); } catch { /* a preparation that no longer fits is left out */ } }   // FX.1153
     ids.set(m.id, id);
     refs.push({ kind: 'member', id });
   }
