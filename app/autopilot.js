@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* i18n-ignore-file — rule keys and problem codes; the words the person reads come from the language file (erect.* / auto.*) */
 /**
- * autopilot.js — connection autopilot (0.8 round 2, EG.73). No DOM: bin/test-detailcraft.mjs and tools/detailcraft-test/test-autopilot.mjs run it in Node.
+ * autopilot.js — connection autopilot (0.8 round 2, EG.73). No DOM: bin/test-detailcraft.mjs and tests/bin/test-autopilot.mjs run it in Node.
  *
  *   propose(state, opts) → proposal      every joint that has no connection yet, with the connection to put there and why
  *   apply(tx, proposal) → ids            adds them in the open change (one undo step for the whole lot)

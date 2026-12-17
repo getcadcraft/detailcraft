@@ -4,12 +4,12 @@
  * test-foundation.mjs — foundation design checks (0.8 round 2, EG.5): the pressure under a rigid footing (full contact and lift-off) against
  * closed forms, then each check by hand: bearing, sliding, overturning, flexure with the minimum steel, one-way shear, punching, development, a
  * combined footing's statics, a pile group, a cantilever retaining wall, and a support reaction turned into a footing load.
- *   node tools/detailcraft-test/test-foundation.mjs
+ *   node bin/test-foundation.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

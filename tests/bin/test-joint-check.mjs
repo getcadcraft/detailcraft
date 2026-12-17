@@ -3,12 +3,12 @@
 /**
  * test-joint-check.mjs — DetailCraft's EN 1993-1-8 connection check on a real model (0.13 FX.745, lane plant-joints): the adapter joint-check.js (P1),
  * and every connection of a solved frame with its worst strength combination (P3). The JRC numbers themselves are bin/test-frame-joint-jrc.mjs.
- *   node tools/detailcraft-test/test-joint-check.mjs
+ *   node bin/test-joint-check.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

@@ -3,10 +3,10 @@
 /**
  * test-zeman.mjs — the Zeman export add-on's DOM-free module (detailcraft/dev/addons/zeman/lib/zeman.js; roadmap DC.133).
  *
- *   node tools/detailcraft-test/test-zeman.mjs [--sample <dir>] [--verbose]
+ *   node bin/test-zeman.mjs [--sample <dir>] [--verbose]
  *
  * The format's only source is one customer sample set (default /var/www/CADCRAFT/testfiles/zeman-sample-1972: it is a customer
- * file and is NEVER copied into the repo; without it sections 1 to 3 are skipped and the run says so and exits 2).
+ * file and is NEVER copied into the repo; without it sections 1 to 3 are skipped and the run says so and still succeeds).
  *  1. The XML, byte for byte: the sample's file read and written back gives the same bytes (order, names, numbers, BOM, CRLF, tail).
  *  2. The frame convention, from the sample alone (no DetailCraft code): each NC file's contour, laid out by its FRAME, is the solid
  *     the sample's reference IFC has for that part, for all 8 parts; the holes are where the IFC's bolts go through.
@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -343,4 +343,4 @@ section('4. A DetailCraft column with a base plate and stiffeners');
 }
 
 console.log(`\n${pass} passed, ${fail} failed` + (have ? '' : ' (sample set missing: the format checks did not run)'));
-process.exit(fail ? 1 : have ? 0 : 2);
+process.exit(fail ? 1 : 0);

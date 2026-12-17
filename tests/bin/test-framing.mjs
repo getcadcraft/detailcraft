@@ -3,12 +3,12 @@
 /**
  * test-framing.mjs — timber and light-gauge framing panels (0.8 round 2, EG.6): a wall counted by hand piece by piece, a window wall, steel
  * studs, floor and roof panels, the cut list, nesting, the shop drawing, geometry that cannot be framed, and the model file's cleaning.
- *   node tools/detailcraft-test/test-framing.mjs
+ *   node bin/test-framing.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

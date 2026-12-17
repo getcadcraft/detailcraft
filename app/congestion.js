@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* i18n-ignore-file — problem codes; the words the person reads come from the language file (cong.*) */
 /**
- * congestion.js — the rebar congestion map of a pad footing (0.8 round 2, EG.74). No DOM: tools/detailcraft-test/test-congestion.mjs runs it in Node.
+ * congestion.js — the rebar congestion map of a pad footing (0.8 round 2, EG.74). No DOM: tests/bin/test-congestion.mjs runs it in Node.
  *
  *   congestion(footing, opts) → map      a grid over the footing's plan: how tight the opening is for concrete to get down at each cell
  *   congestionProblems(map, { labelOf, t }) → [problem]   the footing's worst place, in the shared Problems shape

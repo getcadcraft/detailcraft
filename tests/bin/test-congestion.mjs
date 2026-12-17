@@ -3,12 +3,12 @@
 /**
  * test-congestion.mjs — the rebar congestion map (0.8 round 2, EG.74): the opening between bars by hand, the clear-spacing need (ACI 318-19
  * 25.2.1, EN 1992-1-1 8.2), aggregate and vibrator inputs, starters and hooks, a tight mat flagged, Problems.
- *   node tools/detailcraft-test/test-congestion.mjs
+ *   node bin/test-congestion.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

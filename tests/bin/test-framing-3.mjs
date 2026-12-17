@@ -2,14 +2,14 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * test-framing-3.mjs — EG.6, round 3 (detail_PART_3): framing panels placed in the model as members (right place, right size, right weight, the Analysis
- * leaves them out, the file keeps them) and the PDF sheets.   node tools/detailcraft-test/test-framing-3.mjs
+ * leaves them out, the file keeps them) and the PDF sheets.   node bin/test-framing-3.mjs
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

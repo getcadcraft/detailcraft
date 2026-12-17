@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
-/** test-constructability-3.mjs — EG.43, round 3 (detail_PART_3): weld access of all-round fillet welds.   node tools/detailcraft-test/test-constructability-3.mjs */
+/** test-constructability-3.mjs — EG.43, round 3 (detail_PART_3): weld access of all-round fillet welds.   node bin/test-constructability-3.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

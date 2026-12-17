@@ -2,11 +2,11 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 // lane: node
 /** test-skew-joints-fx1100.mjs: FX.1100 end plates and shear tabs at the corners of a twelve-sided ring beam (joints not square to the column).
- *   node tools/detailcraft-test/test-skew-joints-fx1100.mjs */
+ *   node bin/test-skew-joints-fx1100.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
