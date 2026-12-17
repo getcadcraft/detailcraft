@@ -171,7 +171,7 @@ section('Model: one edit path, undo, files');
   ok(!warnings.length && JSON.stringify(m2.state) === JSON.stringify(m.state), 'save → open: identical model, no warnings');
   ok(!m2.dirty && !m2.canUndo, 'an opened model starts clean, no undo history');
   ok(JSON.parse(text).format === 'detailcraft' && JSON.parse(text).version === 2, 'file carries format + version (2 since phases, 0.4 D13)');
-  ok(throws(() => Md.readModel('{"format":"detailcraft","version":4}'), /newer/), 'a newer file version is refused plainly');
+  ok(throws(() => Md.readModel(JSON.stringify({ format: 'detailcraft', version: Md.VERSION_RULES + 1 })), /newer/), 'a newer file version is refused plainly');
   ok(throws(() => Md.readModel('not json'), /not a DetailCraft model/), 'not JSON → plain refusal');
   ok(throws(() => Md.readModel('{"format":"other","version":1}'), /not a DetailCraft model/), 'another format → refusal');
   const bad = JSON.parse(text);

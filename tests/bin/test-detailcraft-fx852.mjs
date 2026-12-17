@@ -357,15 +357,19 @@ fs.mkdirSync(ncDir, { recursive: true });
   fs.writeFileSync(path.join(ncDir, 'p1.nc1'), txt);
   fs.writeFileSync(path.join(ncDir, 'p2.nc1'), st);
   // the steel-files add-on's own engine reads the radii: the same area means the arcs turn the right way
-  const { loadNc1 } = await import(pathToFileURL(path.join(ROOT, 'addons/steel-files/nc1.js')).href);
-  const { toDetail } = await import(pathToFileURL(path.join(ROOT, 'addons/steel-files/detail.js')).href);
-  const engine = await loadNc1(fs.readFileSync(path.join(ROOT, 'addons/steel-files/engine/ccnc1.wasm')));
-  const read = engine.read(new TextEncoder().encode(st));
-  const got = toDetail(read, 'p2.nc1');
-  const imp = Md.modelFromImport({ ...got, notes: ['keep me', 'contour'], members: got.members.map((q) => ({ ...q, ...(q.contourKey ? { contourNote: 'contour' } : {}) })) });
-  const q = world(imp.model.state).b.parts[0];
-  ok(q.outline && near(P.outlineArea(q.outline), P.outlineArea(s.outline), 2) && P.canonicalPlate(q.outline, q.holes).sig === P.canonicalPlate(s.outline, s.holes).sig, 'steel-files engine → DetailCraft: the same outline, arcs, cutouts and holes', JSON.stringify([q.outline, got.notes]));
-  ok(JSON.stringify(imp.notes) === JSON.stringify(['keep me']), 'the "outline is not a rectangle" note is dropped when the contour came in');
+  const steel = path.join(ROOT, 'addons/steel-files');
+  if (!fs.existsSync(steel)) console.log('  (the steel-files add-on is not here: skipped)');
+  else {
+    const { loadNc1 } = await import(pathToFileURL(path.join(steel, 'nc1.js')).href);
+    const { toDetail } = await import(pathToFileURL(path.join(steel, 'detail.js')).href);
+    const engine = await loadNc1(fs.readFileSync(path.join(steel, 'engine/ccnc1.wasm')));
+    const read = engine.read(new TextEncoder().encode(st));
+    const got = toDetail(read, 'p2.nc1');
+    const imp = Md.modelFromImport({ ...got, notes: ['keep me', 'contour'], members: got.members.map((q) => ({ ...q, ...(q.contourKey ? { contourNote: 'contour' } : {}) })) });
+    const q = world(imp.model.state).b.parts[0];
+    ok(q.outline && near(P.outlineArea(q.outline), P.outlineArea(s.outline), 2) && P.canonicalPlate(q.outline, q.holes).sig === P.canonicalPlate(s.outline, s.holes).sig, 'steel-files engine → DetailCraft: the same outline, arcs, cutouts and holes', JSON.stringify([q.outline, got.notes]));
+    ok(JSON.stringify(imp.notes) === JSON.stringify(['keep me']), 'the "outline is not a rectangle" note is dropped when the contour came in');
+  }
   const bin = path.join(ROOT, 'tools/detailcraft-test/dstv/bin');
   const net = path.join(bin, 'dstvnet/dstvnet-runner'), rsr = path.join(bin, 'dstv-rs');
   const files = [path.join(ncDir, 'p1.nc1'), path.join(ncDir, 'p2.nc1')];
