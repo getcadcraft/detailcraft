@@ -15,10 +15,12 @@ open-source apps for CAD and BIM work, each in its own repository. It is early: 
 ## Before you open a pull request
 
 1. Run the app: `node devshell/serve.mjs` (see `BUILDING.md`).
-2. Run the tests: `npm test`. Add a test for what you changed; tests use only the files in `fixtures/`.
+2. Run the tests: `npm test`. Add a test for what you changed; tests use only the files in `fixtures/`. CI also runs
+   `npm test -- --oracles`, which adds the test-only copyleft reference readers (never shipped).
 3. Words people read go through the language files: `t('key')` in JavaScript, `Lang::e('key')` in `ui.inc`, the text in
    `app/lang/en.json`. Plain text only, sentence case.
-4. Help changes go in `app/help/*.md`; compile with `php devshell/build-help.php`.
+4. Help changes go in `app/help/*.md` (translations in `app/help/<locale>/`); compile with `php devshell/build-help.php`
+   and lint, including stale translations, with `php devshell/build-help.php --check`.
 5. Keep the build self-contained: the app's modules import each other relatively (`./x.js`), and libraries come only
    from the versioned folders listed in `THIRD_PARTY.md`. No CDN, no tracking, no network calls the user did not ask for.
 
