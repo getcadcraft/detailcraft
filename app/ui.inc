@@ -118,7 +118,7 @@ $__tools = [
           <?php endif; ?>
           <?php if (isset($__groupMore[$__group])): ?>
             <details class="dc-menu" data-<?= e($__group) ?>-menu>
-              <summary class="dc-tool" title="<?= e($__groupMore[$__group][0]) ?>"><i class="bi bi-three-dots" aria-hidden="true"></i><span><?= Lang::e('tool.out.more') ?></span></summary>
+              <summary class="dc-tool" title="<?= e($__groupMore[$__group][0]) ?>" aria-label="<?= e($__groupMore[$__group][0]) ?>"><i class="bi bi-three-dots" aria-hidden="true"></i><span><?= Lang::e('tool.out.more') ?></span></summary>
               <div class="dc-menu-list" role="menu">
                 <?php foreach ($__groupMore[$__group][1] as [$__act, $__label, $__title]): ?>
                   <button type="button" role="menuitem" data-act="<?= e($__act) ?>" title="<?= e($__title) ?>"><?= e($__label) ?></button>
