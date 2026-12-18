@@ -42,7 +42,7 @@ and the fasteners are 24 anchor rods (20 x 575, F1554 Gr 36) and 64 bolts (20 x 
 | [Bill of materials of the sample frame](examples/detail-bill-of-materials/) | Opens the built-in sample frame (six columns with base plates, four beams with end plates, a brace and seven footings with rebar) and reads the totals DetailCraft counts for it: parts, part marks, assemblies, bolts and anchor rods, and steel weight. |
 | [A beam's marks and cut length](examples/detail-beam-properties/) | Selects one beam of the sample frame and reads what DetailCraft works out for it: its part mark, its assembly mark, its cut length and its weight. |
 
-Every example was run on DetailCraft 0.13 in the browser, and its page quotes what the app showed.
+Every example was run on DetailCraft 0.15 in the browser, and its page quotes what the app showed.
 
 ## More, outside this repository
 
