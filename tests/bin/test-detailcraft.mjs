@@ -874,6 +874,8 @@ section('Column base details: grout gap, stiffeners, shear lug, plate washers (D
   const Cl = await load('clash.js');
   ok(Cn.DG1_TABLE_2_3.length === 8 && Cn.dg1Row(19.05).washer === 2 * 25.4 && near(Cn.dg1Row(19.05).hole, (1 + 5 / 16) * 25.4) && Cn.dg1Row(20).rod === 0.875 * 25.4 && Cn.dg1Row(25.4).washerT === 0.375 * 25.4 && Cn.dg1Row(70) === null,
     'AISC DG1 Table 2.3: 3/4 in. rod → 1-5/16 hole, 2 in. washer; an M20 rod takes the 7/8 in. row; 1 in. → 3/8 thick; none past 2-1/2 in.');
+  const holes = [[0.75, 1 + 5 / 16], [0.875, 1 + 9 / 16], [1, 1 + 13 / 16], [1.25, 2 + 1 / 16], [1.5, 2 + 5 / 16], [1.75, 2.75], [2, 3.25], [2.5, 3.75]];
+  ok(holes.every(([d, h]) => near(Cn.dg1Row(d * 25.4).hole, h * 25.4)), 'AISC DG1 Table 2.3: the hole for every rod, 3-3/4 in. for a 2-1/2 in. rod');
   const m = sampleModel();
   const bp = m.state.connections.find((c) => c.type === 'baseplate');
   const before = build(m.state);
