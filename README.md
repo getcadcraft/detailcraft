@@ -2,6 +2,8 @@
 
 # DetailCraft
 
+<sub>**English** · [Español](README.es.md)</sub>
+
 Model it once. Every shop drawing follows.
 
 **[Website](https://getcadcraft.com/apps/detailcraft) | [Use it in your browser](https://getcadcraft.com/use/detailcraft) | [Download CadCraft Studio](https://getcadcraft.com/download#studio) | [Help and tutorials](https://getcadcraft.com/tutorials/detailcraft) | [News](https://getcadcraft.com/news) | [Suggest a feature](https://getcadcraft.com/suggest)**
