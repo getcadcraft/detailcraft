@@ -88,8 +88,8 @@ DetailCraft izdela šest povezav: vozliščno pločevino diagonale (glejte [Vozl
 | Še ne | Namesto tega, za zdaj |
 |---|---|
 | Shranjevanje v oblak in sinhronizacija med računalniki | Shranite datoteke `.detailcraft.json` in jih delite kot katero koli datoteko. Shranjevanje v oblak še ni na voljo |
-| Kazalci drugih ljudi in oznake „ureja“ v seji Live TeamWork; mreže, nivoji in faze, združeni element za elementom | Spremembe se še vedno združujejo (mreže, nivoji in faze gredo kot celota, velja zadnja sprememba); glejte [Skupaj v živo urejajte eno konstrukcijo](topic:work-live) |
-| Povabilne povezave v sejo Live TeamWork prek interneta | Pridružite se s kratko kodo v isti mreži |
+| Kazalci drugih ljudi in oznake „ureja“ v seji TeamWork; mreže, nivoji in faze, združeni element za elementom | Spremembe se še vedno združujejo (mreže, nivoji in faze gredo kot celota, velja zadnja sprememba); glejte [Skupaj v živo urejajte eno konstrukcijo](topic:work-live) |
+| Povabilne povezave v sejo TeamWork prek interneta | Pridružite se s kratko kodo v isti mreži |
 
 ## Platforme
 

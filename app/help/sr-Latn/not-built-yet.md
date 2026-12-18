@@ -88,8 +88,8 @@ DetailCraft pravi šest veza: čvorni lim dijagonale (vidi [Čvorni limovi dijag
 | Još nije | Umesto toga, danas |
 |---|---|
 | Čuvanje u oblaku i sinhronizacija između računara | Sačuvaj `.detailcraft.json` datoteke i deli ih kao svaku datoteku. Čuvanje u oblaku još nije dostupno |
-| Tuđi kursori i oznake „uređuje“ u sesiji Live TeamWork; mreže, nivoi i faze spojeni stavka po stavku | Izmene se i dalje spajaju (mreže, nivoi i faze se prenose celi, važi kasnija izmena); vidi [Zajedno detaljišite jednu konstrukciju uživo](topic:work-live) |
-| Pozivnice za sesiju Live TeamWork preko interneta | Pridruži se kratkim kodom na istoj mreži |
+| Tuđi kursori i oznake „uređuje“ u sesiji TeamWork; mreže, nivoi i faze spojeni stavka po stavku | Izmene se i dalje spajaju (mreže, nivoi i faze se prenose celi, važi kasnija izmena); vidi [Zajedno detaljišite jednu konstrukciju uživo](topic:work-live) |
+| Pozivnice za sesiju TeamWork preko interneta | Pridruži se kratkim kodom na istoj mreži |
 
 ## Platforme
 

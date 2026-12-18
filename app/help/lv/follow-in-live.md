@@ -2,14 +2,14 @@
 title: Sekot personai Live sesijā
 summary: Redziet katras personas rādītāju un vārdu modelī, sekojiet kāda skatam vai lūdziet visiem sekot jūsu skatam.
 keywords: live, sekot, cilvēki, kursors, rādītājs, vārdi, saimnieks, lūgt visiem sekot man, klase, prezentēt
-from: b54c13bf
+from: b90620ba
 ---
 
-Live TeamWork sesijā DetailCraft zīmē katras personas rādītāju modelī ar viņa vārdu un krāsu un ieliek kasti ap to, ko viņš atlasījis. Dalībnieku saraksts ļauj sekot kādam no tiem.
+TeamWork sesijā DetailCraft zīmē katras personas rādītāju modelī ar viņa vārdu un krāsu un ieliek kasti ap to, ko viņš atlasījis. Dalībnieku saraksts ļauj sekot kādam no tiem.
 
 ## Ko jūs darīsiet
 
-Pārvietojiet savu skatu kopā ar cita cilvēka skatu un, kā saimniekam, lūdziet visiem sekot jūsu skatam. Sesijas sākšana vai pievienošanās notiek CadCraft Studio; skatiet [Detalizēt vienu konstrukciju kopā ar Live TeamWork](topic:work-live).
+Pārvietojiet savu skatu kopā ar cita cilvēka skatu un, kā saimniekam, lūdziet visiem sekot jūsu skatam. Sesijas sākšana vai pievienošanās notiek CadCraft Studio; skatiet [Detalizēt vienu konstrukciju kopā ar TeamWork](topic:work-live).
 
 ## Soļi
 

@@ -88,8 +88,8 @@ DetailCraft oltita ulanish yasaydi: bogʻlama boʻgʻini (qarang: [Bogʻlama bo�
 | Hali yoʻq | Buning oʻrniga, hozir |
 |---|---|
 | Kompyuterlar orasida bulutli saqlash va sinxronlash | `.detailcraft.json` fayllarini saqlang va ularni istalgan fayl kabi ulashing. Bulutli saqlash hali mavjud emas |
-| Live TeamWork seansida boshqalarning kursorlari va "tahrirlamoqda" belgilari; setkalar, sathlar va bosqichlar har bir element alohida birlashtirilmaydi | Tahrirlar hali ham birlashadi (setkalar, sathlar va bosqichlar butunicha oʻtadi, keyingi oʻzgarish ustun keladi); qarang: [Bitta tuzilmani birgalikda, jonli tahrirlash](topic:work-live) |
-| Live TeamWork seansiga internet orqali taklif havolalari | Bir tarmoqda qisqa kod bilan qoʻshiling |
+| TeamWork seansida boshqalarning kursorlari va "tahrirlamoqda" belgilari; setkalar, sathlar va bosqichlar har bir element alohida birlashtirilmaydi | Tahrirlar hali ham birlashadi (setkalar, sathlar va bosqichlar butunicha oʻtadi, keyingi oʻzgarish ustun keladi); qarang: [Bitta tuzilmani birgalikda, jonli tahrirlash](topic:work-live) |
+| TeamWork seansiga internet orqali taklif havolalari | Bir tarmoqda qisqa kod bilan qoʻshiling |
 
 ## Platformalar
 

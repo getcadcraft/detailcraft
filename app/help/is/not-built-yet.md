@@ -88,8 +88,8 @@ DetailCraft býr til sex tengingar: hornplötu fyrir stífu (sjá [Hornplötur](
 | Ekki enn | Í staðinn, í dag |
 |---|---|
 | Skýjavistun og samstilling milli tölva | Vistaðu `.detailcraft.json`-skrár og deildu þeim eins og hverri annarri skrá. Skýjavistun er ekki í boði enn |
-| Bendlar annarra og merkingar „er að breyta“ í Live TeamWork-lotu; ásar, kótar og áfangar sameinaðir atriði fyrir atriði | Breytingar sameinast enn (ásar, kótar og áfangar fara í heild, sú síðari breyting vinnur); sjá [Teikna eitt mannvirki saman, í beinni](topic:work-live) |
-| Boðstenglar í Live TeamWork-lotu yfir internetið | Taktu þátt með stuttum kóða á sama neti |
+| Bendlar annarra og merkingar „er að breyta“ í TeamWork-lotu; ásar, kótar og áfangar sameinaðir atriði fyrir atriði | Breytingar sameinast enn (ásar, kótar og áfangar fara í heild, sú síðari breyting vinnur); sjá [Teikna eitt mannvirki saman, í beinni](topic:work-live) |
+| Boðstenglar í TeamWork-lotu yfir internetið | Taktu þátt með stuttum kóða á sama neti |
 
 ## Vettvangar
 

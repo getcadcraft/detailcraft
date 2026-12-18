@@ -88,8 +88,8 @@ DetailCraft bygger seks forbindelser: en afstivningssamleplade (se [Afstivningss
 | Ikke endnu | I stedet, i dag |
 |---|---|
 | Skylagring og synkronisering mellem computere | Gem `.detailcraft.json`-filer, og del dem som enhver anden fil. Skylagring er ikke tilgængelig endnu |
-| Andre personers markører og "redigerer"-etiketter i en Live TeamWork-session; gitre, niveauer og faser flettet ét element ad gangen | Redigeringer flettes stadig (gitre, niveauer og faser flyttes samlet, og den senere ændring vinder); se [Detaljér én konstruktion sammen, live](topic:work-live) |
-| Invitationslinks til en Live TeamWork-session over internettet | Deltag med en kort kode på samme netværk |
+| Andre personers markører og "redigerer"-etiketter i en TeamWork-session; gitre, niveauer og faser flettet ét element ad gangen | Redigeringer flettes stadig (gitre, niveauer og faser flyttes samlet, og den senere ændring vinder); se [Detaljér én konstruktion sammen, live](topic:work-live) |
+| Invitationslinks til en TeamWork-session over internettet | Deltag med en kort kode på samme netværk |
 
 ## Platforme
 

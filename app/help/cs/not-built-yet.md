@@ -88,8 +88,8 @@ DetailCraft vytváří šest spojů: ztužidlový plech (viz [Ztužidlové plech
 | Zatím ne | Místo toho dnes |
 |---|---|
 | Cloudové ukládání a synchronizace mezi počítači | Ukládejte soubory `.detailcraft.json` a sdílejte je jako jakékoli jiné soubory. Cloudové ukládání zatím není k dispozici |
-| Kurzory ostatních a štítky "upravuje" v relaci Live TeamWork; mřížky, úrovně a fáze slučované po jednotlivých položkách | Úpravy se stále slučují (mřížky, úrovně a fáze se přenášejí celé, platí pozdější změna); viz [Společně detailujte jednu konstrukci, živě](topic:work-live) |
-| Pozvánkové odkazy do relace Live TeamWork přes internet | Připojte se krátkým kódem ve stejné síti |
+| Kurzory ostatních a štítky "upravuje" v relaci TeamWork; mřížky, úrovně a fáze slučované po jednotlivých položkách | Úpravy se stále slučují (mřížky, úrovně a fáze se přenášejí celé, platí pozdější změna); viz [Společně detailujte jednu konstrukci, živě](topic:work-live) |
+| Pozvánkové odkazy do relace TeamWork přes internet | Připojte se krátkým kódem ve stejné síti |
 
 ## Platformy
 

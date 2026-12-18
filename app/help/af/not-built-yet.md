@@ -88,8 +88,8 @@ DetailCraft bou ses verbindings: 'n skoorkopplaat (sien [Skoorkopplate](topic:br
 | Nog nie | In plaas daarvan, vandag |
 |---|---|
 | Wolkberging en sinkronisering tussen rekenaars | Stoor `.detailcraft.json`-lêers en deel hulle soos enige lêer. Wolkberging is nog nie beskikbaar nie |
-| Ander mense se wysers en "wysig"-etikette in 'n Live TeamWork-sessie; roosters, vlakke en fases saamgevoeg item vir item | Wysigings word steeds saamgevoeg (roosters, vlakke en fases gaan heel oor, die latere verandering wen); sien [Detailleer een struktuur saam, lewendig](topic:work-live) |
-| Uitnodigingskakels na 'n Live TeamWork-sessie oor die internet | Sluit aan met 'n kort kode op dieselfde netwerk |
+| Ander mense se wysers en "wysig"-etikette in 'n TeamWork-sessie; roosters, vlakke en fases saamgevoeg item vir item | Wysigings word steeds saamgevoeg (roosters, vlakke en fases gaan heel oor, die latere verandering wen); sien [Detailleer een struktuur saam, lewendig](topic:work-live) |
+| Uitnodigingskakels na 'n TeamWork-sessie oor die internet | Sluit aan met 'n kort kode op dieselfde netwerk |
 
 ## Platforms
 

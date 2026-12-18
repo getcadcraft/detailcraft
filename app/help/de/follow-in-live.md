@@ -2,14 +2,14 @@
 title: Einer Person in einer Live-Sitzung folgen
 summary: Den Zeiger und den Namen jeder Person im Modell sehen, der Ansicht einer Person folgen oder alle bitten, Ihrer Ansicht zu folgen.
 keywords: Live, folgen, Personen, Cursor, Zeiger, Namen, Host, alle um Folgen bitten, Unterricht, präsentieren
-from: b54c13bf
+from: b90620ba
 ---
 
 In einer Live-TeamWork-Sitzung zeichnet DetailCraft den Zeiger jeder Person mit ihrem Namen und ihrer Farbe in das Modell und setzt einen Rahmen um das, was sie gewählt hat. Die Personenliste lässt Sie einer dieser Personen folgen.
 
 ## Was Sie tun
 
-Verschieben Sie Ihre Ansicht mit der Ansicht einer anderen Person. Als Host bitten Sie alle, Ihrer Ansicht zu folgen. Eine Sitzung starten oder ihr beitreten geht in CadCraft Studio. Siehe [Ein Tragwerk gemeinsam mit Live TeamWork detaillieren](topic:work-live).
+Verschieben Sie Ihre Ansicht mit der Ansicht einer anderen Person. Als Host bitten Sie alle, Ihrer Ansicht zu folgen. Eine Sitzung starten oder ihr beitreten geht in CadCraft Studio. Siehe [Ein Tragwerk gemeinsam mit TeamWork detaillieren](topic:work-live).
 
 ## Schritte
 

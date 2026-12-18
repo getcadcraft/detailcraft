@@ -8,6 +8,12 @@ keywords: whats new, what's new, 0.14, 0.14.2, release notes, changelog, changes
 
 This is what changed in DetailCraft 0.14, compared with 0.13, and then what is new in the lab since. Earlier notes: What's new in 0.12.1 (earlier).
 
+## In the lab build (0.16)
+
+- **Assistant suggestions you have not decided are kept** in this browser and offered again when you open the file: **Bring back** or **Discard**. A file never saved keeps none. See [Let it only suggest](topic:use-with-ai-assistants).
+- **DetailCraft: check a pretensioned beam to ACI 318-19**: strand stress, stresses at transfer and in service, and bending strength. See [A pretensioned beam](topic:concrete-and-seismic#a-pretensioned-beam).
+- **An assistant or script can work the window itself: list and press buttons, run commands, type answers and take a picture of the window.** It is off until you tick **Press buttons and take pictures of the window** under Assistants in Settings. See [Use DetailCraft with an assistant](topic:use-with-ai-assistants).
+
 ## New in 0.14
 
 - **Welded mesh.** Slabs and walls take welded mesh sheets, laid at the cover with laps and cut at edges and openings, with a sheet list.

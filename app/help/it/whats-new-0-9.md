@@ -2,7 +2,7 @@
 title: Novità nella versione 0.9 (precedente)
 summary: Profili UK del Blue Book e angolari disuguali, disegni di officina per ogni parte in un unico set PDF, I miei profili per le sezioni personalizzate, P-Delta e frequenze naturali, carichi da vento ASCE 7, sito sismico e combinazioni, cursori dal vivo e Segui.
 keywords: novità 0.9, versione precedente, novità, what's new, note di rilascio, changelog, 0.9, acciaio UK, blue book, ub, uc, pfc, shs, rhs, chs, angolare disuguale, disegno di officina, disegni di officina, set di tavole, marca di parte, pdf, i miei profili, profilo personalizzato, p-delta, secondo ordine, frequenza naturale, elementi finiti, massa modale, carico da vento, asce 7, sismico, classe di sito, usgs, combinazioni di carico, lrfd, asd, live, cursori, segui, persone, suggerimenti, changelog, modifiche, 0.8, 0.8.1, versione, nuove funzionalità, montaggio, gru, diagramma di carico, filmato, autopilota, unioni, armatura, congestione, fondazione, plinto, platea, cedimento, ossatura, legno, acciaio sottile, distinta di taglio, costruibilità, accesso alla saldatura, fornitore, scorte, tempi di consegna, cosa cede per primo, live, calcestruzzo, sismico, solaio, lingue, assistente
-from: 35494642
+from: b62984a4
 ---
 
 Ecco cosa è cambiato in DetailCraft 0.9, rispetto alla 0.8.1. La 0.9 introduce le misure UK dell'acciaio, un disegno di officina per ogni parte in una sola volta, una scheda {{ui:Analisi}} più ampia per i telai, e la vista dei cursori degli altri quando si lavora insieme.

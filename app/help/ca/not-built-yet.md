@@ -88,8 +88,8 @@ DetailCraft construeix sis connexions: una cartel·la de reforç diagonal (vegeu
 | Encara no | En canvi, avui |
 |---|---|
 | Desament al núvol i sincronització entre ordinadors | Deseu els fitxers `.detailcraft.json` i compartiu-los com qualsevol altre fitxer. El desament al núvol encara no està disponible |
-| Cursors d'altres persones i etiquetes "està editant" en una sessió Live TeamWork; quadrícules, nivells i fases fusionats element per element | Les edicions es combinen igualment (quadrícules, nivells i fases s'envien sencers, i guanya el canvi posterior); vegeu [Detallar una estructura junts, en directe](topic:work-live) |
-| Enllaços d'invitació a una sessió Live TeamWork per internet | Entreu amb un codi curt a la mateixa xarxa |
+| Cursors d'altres persones i etiquetes "està editant" en una sessió TeamWork; quadrícules, nivells i fases fusionats element per element | Les edicions es combinen igualment (quadrícules, nivells i fases s'envien sencers, i guanya el canvi posterior); vegeu [Detallar una estructura junts, en directe](topic:work-live) |
+| Enllaços d'invitació a una sessió TeamWork per internet | Entreu amb un codi curt a la mateixa xarxa |
 
 ## Plataformes
 

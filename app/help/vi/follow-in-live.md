@@ -2,14 +2,14 @@
 title: Theo dõi một người trong phiên Live
 summary: Xem con trỏ và tên của mỗi người trong mô hình, theo dõi góc nhìn của ai đó, hoặc yêu cầu mọi người theo dõi góc nhìn của bạn.
 keywords: live, theo dõi, người, con trỏ, tên, máy chủ, yêu cầu mọi người theo dõi tôi, lớp học, trình bày
-from: b54c13bf
+from: b90620ba
 ---
 
-Trong một phiên Live TeamWork, DetailCraft vẽ con trỏ của mỗi người trong mô hình cùng với tên và màu của họ, và đặt một hộp quanh những gì họ đã chọn. Danh sách người cho phép bạn theo dõi một trong số họ.
+Trong một phiên TeamWork, DetailCraft vẽ con trỏ của mỗi người trong mô hình cùng với tên và màu của họ, và đặt một hộp quanh những gì họ đã chọn. Danh sách người cho phép bạn theo dõi một trong số họ.
 
 ## Bạn sẽ làm gì
 
-Di chuyển góc nhìn của bạn theo góc nhìn của người khác, và với tư cách máy chủ, yêu cầu mọi người theo dõi góc nhìn của bạn. Bắt đầu hoặc tham gia phiên được thực hiện trong CadCraft Studio; xem [Chi tiết một kết cấu cùng nhau với Live TeamWork](topic:work-live).
+Di chuyển góc nhìn của bạn theo góc nhìn của người khác, và với tư cách máy chủ, yêu cầu mọi người theo dõi góc nhìn của bạn. Bắt đầu hoặc tham gia phiên được thực hiện trong CadCraft Studio; xem [Chi tiết một kết cấu cùng nhau với TeamWork](topic:work-live).
 
 ## Các bước
 

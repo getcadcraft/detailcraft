@@ -88,8 +88,8 @@ DetailCraft lager seks forbindelser: en knutepunktsplate (se [Knutepunktsplater]
 | Ikke ennå | I dag, i stedet |
 |---|---|
 | Skylagring og synkronisering mellom datamaskiner | Lagre `.detailcraft.json`-filer og del dem som vanlige filer. Skylagring er ikke tilgjengelig ennå |
-| Andres markører og «redigerer»-merkelapper i en Live TeamWork-økt; rutenett, nivåer og faser slått sammen element for element | Endringer slås fortsatt sammen (rutenett, nivåer og faser flyttes som helhet, den senere endringen vinner); se [Detaljer én konstruksjon sammen, live](topic:work-live) |
-| Invitasjonslenker til en Live TeamWork-økt over internett | Bli med med en kort kode på samme nettverk |
+| Andres markører og «redigerer»-merkelapper i en TeamWork-økt; rutenett, nivåer og faser slått sammen element for element | Endringer slås fortsatt sammen (rutenett, nivåer og faser flyttes som helhet, den senere endringen vinner); se [Detaljer én konstruksjon sammen, live](topic:work-live) |
+| Invitasjonslenker til en TeamWork-økt over internett | Bli med med en kort kode på samme nettverk |
 
 ## Plattformer
 

@@ -1,13 +1,13 @@
 ---
-title: Eén constructie samen detailleren met Live TeamWork
-summary: Wat er in DetailCraft verandert terwijl u in een Live TeamWork-sessie van CadCraft Studio zit: de staven, verbindingen en funderingen van iedereen in één model, uw eigen ongedaan maken, en deelnemen vanuit een browser op hetzelfde netwerk.
+title: Eén constructie samen detailleren met TeamWork
+summary: Wat er in DetailCraft verandert terwijl u in een TeamWork-sessie van CadCraft Studio zit: de staven, verbindingen en funderingen van iedereen in één model, uw eigen ongedaan maken, en deelnemen vanuit een browser op hetzelfde netwerk.
 keywords: live, live teamwork, studio live, samen, samenwerken, sessie, delen, deelnemen, staven, verbindingen, cursor, aanwijzer, elkaar zien, namen, kleur, selectie, ongedaan maken, host
 from: 22b1de62
 ---
 
 ## Wat u leert
 
-Wat er met een model gebeurt terwijl meerdere personen het tegelijk detailleren. CadCraft Studio start de Live TeamWork-sessie en laat u eraan deelnemen (Delen, Deelnemen); deze pagina gaat over het model zelf.
+Wat er met een model gebeurt terwijl meerdere personen het tegelijk detailleren. CadCraft Studio start de TeamWork-sessie en laat u eraan deelnemen (Delen, Deelnemen); deze pagina gaat over het model zelf.
 
 ## Iedereen werkt tegelijk
 

@@ -88,8 +88,8 @@ Anim na connection ang ginagawa ng DetailCraft: brace gusset (tingnan ang [Mga b
 | Hindi pa | Sa ngayon, gawin ito |
 |---|---|
 | Cloud saving at sync sa pagitan ng mga computer | I-save ang mga `.detailcraft.json` file at ibahagi ang mga ito gaya ng anumang file. Hindi pa available ang cloud saving |
-| Cursor ng ibang tao at mga label na "is editing" sa Live TeamWork session; grids, levels, at phases na pinagsasama item by item | Pinagsasama pa rin ang mga edit (buo ang grids, levels, at phases, at ang mas huling pagbabago ang masusunod); tingnan ang [Detalyehin ang isang istruktura nang sabay, live](topic:work-live) |
-| Invite links sa Live TeamWork session sa internet | Sumali gamit ang maikling code sa parehong network |
+| Cursor ng ibang tao at mga label na "is editing" sa TeamWork session; grids, levels, at phases na pinagsasama item by item | Pinagsasama pa rin ang mga edit (buo ang grids, levels, at phases, at ang mas huling pagbabago ang masusunod); tingnan ang [Detalyehin ang isang istruktura nang sabay, live](topic:work-live) |
+| Invite links sa TeamWork session sa internet | Sumali gamit ang maikling code sa parehong network |
 
 ## Mga platform
 

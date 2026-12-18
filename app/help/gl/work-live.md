@@ -1,13 +1,13 @@
 ---
-title: Deseñar unha estrutura en conxunto con Live TeamWork
-summary: Que cambia en DetailCraft mentres está nunha sesión Live TeamWork desde CadCraft Studio, cos elementos, conexións e zapatas de todos nun só modelo, a súa propia desfacer e a unión desde un navegador da mesma rede.
+title: Deseñar unha estrutura en conxunto con TeamWork
+summary: Que cambia en DetailCraft mentres está nunha sesión TeamWork desde CadCraft Studio, cos elementos, conexións e zapatas de todos nun só modelo, a súa propia desfacer e a unión desde un navegador da mesma rede.
 keywords: en directo, live teamwork, studio live, xuntos, colaborar, sesión, compartir en directo, unirse, elementos, conexións, cursor, punteiro, verse uns aos outros, nomes, cor, selección, desfacer, anfitrión
 from: 22b1de62
 ---
 
 ## O que vai aprender
 
-Que lle pasa a un modelo cando varias persoas o deseñan ao mesmo tempo. CadCraft Studio inicia e une a sesión Live TeamWork (Compartir, Unirse); esta páxina trata do propio modelo.
+Que lle pasa a un modelo cando varias persoas o deseñan ao mesmo tempo. CadCraft Studio inicia e une a sesión TeamWork (Compartir, Unirse); esta páxina trata do propio modelo.
 
 ## Todos traballan ao mesmo tempo
 

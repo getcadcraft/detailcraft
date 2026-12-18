@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork로 구조물 하나를 함께 상세 설계하기
-summary: CadCraft Studio의 Live TeamWork 세션 중 DetailCraft에서 바뀌는 점을 설명합니다. 모두의 부재, 접합과 기초가 하나의 모델에 들어가고, 각자의 실행 취소가 있으며, 같은 네트워크의 브라우저에서 참여할 수 있습니다.
+title: TeamWork로 구조물 하나를 함께 상세 설계하기
+summary: CadCraft Studio의 TeamWork 세션 중 DetailCraft에서 바뀌는 점을 설명합니다. 모두의 부재, 접합과 기초가 하나의 모델에 들어가고, 각자의 실행 취소가 있으며, 같은 네트워크의 브라우저에서 참여할 수 있습니다.
 keywords: live, live teamwork, studio live, 함께, 공동 작업, 세션, 실시간 공유, 참여, 부재, 접합, 커서, 포인터, 서로 보기, 이름, 색상, 선택, 실행 취소, 호스트
 from: 22b1de62
 ---
 
 ## 배울 내용
 
-여러 사람이 동시에 같은 모델을 상세 설계할 때 모델에 무슨 일이 일어나는지 설명합니다. CadCraft Studio에서 Live TeamWork 세션을 시작하고 참여하는 방법(공유, 참여)은 Studio 설명서에 있으며, 이 페이지는 모델 자체에 관한 내용입니다.
+여러 사람이 동시에 같은 모델을 상세 설계할 때 모델에 무슨 일이 일어나는지 설명합니다. CadCraft Studio에서 TeamWork 세션을 시작하고 참여하는 방법(공유, 참여)은 Studio 설명서에 있으며, 이 페이지는 모델 자체에 관한 내용입니다.
 
 ## 모두가 동시에 작업합니다
 

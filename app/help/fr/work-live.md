@@ -1,13 +1,13 @@
 ---
-title: Détailler une structure à plusieurs avec Live TeamWork
-summary: Ce qui change dans DetailCraft pendant une session Live TeamWork depuis CadCraft Studio : les barres, assemblages et semelles de tous dans un seul modèle, votre propre annulation, et la connexion depuis un navigateur sur le même réseau.
+title: Détailler une structure à plusieurs avec TeamWork
+summary: Ce qui change dans DetailCraft pendant une session TeamWork depuis CadCraft Studio : les barres, assemblages et semelles de tous dans un seul modèle, votre propre annulation, et la connexion depuis un navigateur sur le même réseau.
 keywords: live, live teamwork, studio live, ensemble, collaborer, session, partager en live, rejoindre, barres, connexions, curseur, pointeur, se voir, noms, couleur, sélection, annuler, hôte
 from: 22b1de62
 ---
 
 ## Ce que vous allez apprendre
 
-Ce qui arrive à un modèle lorsque plusieurs personnes le détaillent en même temps. CadCraft Studio démarre et rejoint la session Live TeamWork (Partager, Rejoindre) ; cette page traite du modèle lui-même.
+Ce qui arrive à un modèle lorsque plusieurs personnes le détaillent en même temps. CadCraft Studio démarre et rejoint la session TeamWork (Partager, Rejoindre) ; cette page traite du modèle lui-même.
 
 ## Tout le monde travaille en même temps
 

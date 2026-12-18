@@ -1,13 +1,13 @@
 ---
-title: Detail satu struktur bersama Live TeamWork
-summary: Yang berubah di DetailCraft saat Anda berada dalam sesi Live TeamWork dari CadCraft Studio: batang, sambungan dan fondasi semua orang dalam satu model, urungkan milik Anda sendiri, dan bergabung dari peramban di jaringan yang sama.
+title: Detail satu struktur bersama TeamWork
+summary: Yang berubah di DetailCraft saat Anda berada dalam sesi TeamWork dari CadCraft Studio: batang, sambungan dan fondasi semua orang dalam satu model, urungkan milik Anda sendiri, dan bergabung dari peramban di jaringan yang sama.
 keywords: live, live teamwork, studio live, bersama, kolaborasi, sesi, bagikan live, gabung, batang, sambungan, kursor, penunjuk, saling melihat, nama, warna, pilihan, urungkan, host
 from: 22b1de62
 ---
 
 ## Yang akan Anda pelajari
 
-Apa yang terjadi pada model saat beberapa orang mendetailkannya bersamaan. CadCraft Studio memulai dan bergabung ke sesi Live TeamWork (Share, Join); halaman ini membahas model itu sendiri.
+Apa yang terjadi pada model saat beberapa orang mendetailkannya bersamaan. CadCraft Studio memulai dan bergabung ke sesi TeamWork (Share, Join); halaman ini membahas model itu sendiri.
 
 ## Semua orang bekerja sekaligus
 

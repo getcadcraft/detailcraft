@@ -1,13 +1,13 @@
 ---
-title: Konstrukcijas detalizēšana kopā ar Live TeamWork
-summary: Kas mainās DetailCraft, kad esat Live TeamWork sesijā no CadCraft Studio: visu dalībnieku elementi, savienojumi un pamati vienā modelī, jūsu pašu atsaukšana un pievienošanās no pārlūkprogrammas tajā pašā tīklā.
+title: Konstrukcijas detalizēšana kopā ar TeamWork
+summary: Kas mainās DetailCraft, kad esat TeamWork sesijā no CadCraft Studio: visu dalībnieku elementi, savienojumi un pamati vienā modelī, jūsu pašu atsaukšana un pievienošanās no pārlūkprogrammas tajā pašā tīklā.
 keywords: live, live teamwork, studio live, kopā, sadarboties, sesija, kopīgot live, pievienoties, elementi, savienojumi, kursors, rādītājs, redzēt viens otru, vārdi, krāsa, atlase, atsaukt, resursdators
 from: 22b1de62
 ---
 
 ## Ko jūs uzzināsiet
 
-Kas notiek ar modeli, kad vairāki cilvēki to detalizē vienlaikus. CadCraft Studio sāk un pievienojas Live TeamWork sesijai (Kopīgot, Pievienoties); šī lapa ir par pašu modeli.
+Kas notiek ar modeli, kad vairāki cilvēki to detalizē vienlaikus. CadCraft Studio sāk un pievienojas TeamWork sesijai (Kopīgot, Pievienoties); šī lapa ir par pašu modeli.
 
 ## Visi strādā reizē
 

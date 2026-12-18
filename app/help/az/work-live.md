@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork ilə bir konstruksiyanı birlikdə detallaşdırın
-summary: CadCraft Studio-dan Live TeamWork sessiyasında DetailCraft-da nə dəyişir: hər kəsin elementləri, birləşmələri və təməlləri bir modeldə, öz geri qaytarmanız və eyni şəbəkədə brauzerdən qoşulma.
+title: TeamWork ilə bir konstruksiyanı birlikdə detallaşdırın
+summary: CadCraft Studio-dan TeamWork sessiyasında DetailCraft-da nə dəyişir: hər kəsin elementləri, birləşmələri və təməlləri bir modeldə, öz geri qaytarmanız və eyni şəbəkədə brauzerdən qoşulma.
 keywords: live, live teamwork, studio live, birlikdə, əməkdaşlıq, sessiya, canlı paylaşım, qoşul, elementlər, birləşmələr, kursor, göstərici, adlar, rəng, seçim, geri qaytarma, sessiya sahibi
 from: 22b1de62
 ---
 
 ## Nə öyrənəcəksiniz
 
-Bir neçə nəfər eyni vaxtda modeli detallaşdırdıqda modelə nə olur. CadCraft Studio Live TeamWork sessiyasını başladır və ona qoşulur (Paylaş, Qoşul); bu səhifə modelin özü haqqındadır.
+Bir neçə nəfər eyni vaxtda modeli detallaşdırdıqda modelə nə olur. CadCraft TeamWork TeamWork sessiyasını başladır və ona qoşulur (Paylaş, Qoşul); bu səhifə modelin özü haqqındadır.
 
 ## Hamı eyni vaxtda işləyir
 

@@ -88,8 +88,8 @@ DetailCraft wuxuu dhisaa lix xidhiidh: gusset xidhe (eeg [Brace gussets](topic:b
 | Weli ma jiro | Halkii, maanta |
 |---|---|
 | Kaydinta cloud-ka iyo isku-waafajinta kombiyuutarada | Kaydi faylasha `.detailcraft.json` oo la wadaag sida fayl kasta. Kaydinta cloud-ka weli ma diyaar aha |
-| Cursorada dadka kale iyo calaamadaha "wax ayay wax ka beddelayaan" fadhiga Live TeamWork; gridka, heerarka iyo marxaladaha oo midba midka kale lagu daro | Wax ka beddelku wali way isku dhegaan (gridka, heerarka iyo marxaladaha waa dhammaantood; isbeddelka dambe ayaa guuleysta); eeg [Qaab-dhismeed hal mar, toos ahaan](topic:work-live) |
-| Xidhiidhada casuumaadda fadhiga Live TeamWork internetka | Ku biir koodh gaaban oo isla shabakadda |
+| Cursorada dadka kale iyo calaamadaha "wax ayay wax ka beddelayaan" fadhiga TeamWork; gridka, heerarka iyo marxaladaha oo midba midka kale lagu daro | Wax ka beddelku wali way isku dhegaan (gridka, heerarka iyo marxaladaha waa dhammaantood; isbeddelka dambe ayaa guuleysta); eeg [Qaab-dhismeed hal mar, toos ahaan](topic:work-live) |
+| Xidhiidhada casuumaadda fadhiga TeamWork internetka | Ku biir koodh gaaban oo isla shabakadda |
 
 ## Madasha
 

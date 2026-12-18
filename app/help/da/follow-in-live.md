@@ -2,14 +2,14 @@
 title: Følg en person i en Live-session
 summary: Se hver persons markør og navn i modellen, følg en andens visning, eller bed alle om at følge din.
 keywords: live, følg, personer, markør, pegepind, navne, vært, bed alle om at følge mig, klasseværelse, præsentér
-from: b54c13bf
+from: b90620ba
 ---
 
-I en Live TeamWork-session tegner DetailCraft hver persons markør i modellen med deres navn og farve, og sætter en boks rundt om det, de har valgt. Personlisten lader dig følge en af dem.
+I en TeamWork-session tegner DetailCraft hver persons markør i modellen med deres navn og farve, og sætter en boks rundt om det, de har valgt. Personlisten lader dig følge en af dem.
 
 ## Hvad du skal gøre
 
-Flyt din visning sammen med en anden persons, og bed som vært alle om at følge din. Start eller deltag i sessionen sker i CadCraft Studio; se [Detaljér én konstruktion sammen med Live TeamWork](topic:work-live).
+Flyt din visning sammen med en anden persons, og bed som vært alle om at følge din. Start eller deltag i sessionen sker i CadCraft Studio; se [Detaljér én konstruktion sammen med TeamWork](topic:work-live).
 
 ## Trin
 

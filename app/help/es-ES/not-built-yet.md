@@ -88,8 +88,8 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Aún no | Alternativa, hoy |
 |---|---|
 | Guardado en la nube y sincronización entre ordenadores | Guarde los archivos `.detailcraft.json` y compártalos como cualquier otro archivo. El guardado en la nube todavía no está disponible |
-| Cursores de otras personas y etiquetas de «está editando» en una sesión de Live TeamWork; rejillas, niveles y fases combinados elemento a elemento | Las ediciones siguen combinándose (rejillas, niveles y fases se combinan por completo; gana el cambio más reciente); consulte [Detallar una estructura en equipo, en directo](topic:work-live) |
-| Enlaces de invitación a una sesión de Live TeamWork por internet | Únase con un código corto en la misma red |
+| Cursores de otras personas y etiquetas de «está editando» en una sesión de TeamWork; rejillas, niveles y fases combinados elemento a elemento | Las ediciones siguen combinándose (rejillas, niveles y fases se combinan por completo; gana el cambio más reciente); consulte [Detallar una estructura en equipo, en directo](topic:work-live) |
+| Enlaces de invitación a una sesión de TeamWork por internet | Únase con un código corto en la misma red |
 
 ## Plataformas
 

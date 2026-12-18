@@ -88,8 +88,8 @@ I-DetailCraft yakha uxhumano olu-séyisi: i-gusset yeshiyi (bona [Ama-gusset esh
 | Akukakwenziwa | Esikhundleni, namuhla |
 |---|---|
 | Ukulondolozwa ku-i-cloud nokuvumelanisa phakathi kwekhompyutha | Londoloza amafayela `.detailcraft.json` uwabelane njengamanye amafayela. Ukulondolozwa ku-cloud akukatholakali |
-| Amakhesa abanye abantu namalebula ethi "iyahlela" esikhathini seseshini ye-Live TeamWork; amagridi, amazinga nezigaba ahlanganiswa ngento ngayinye | Ukuhlela kusahlanganiswa (amagridi, amazinga nezigaba kuhlanganiswa njengoba kunjalo, eshintsho lakamuva liyanqoba); bona [Hlela isakhiwo sodwa ndawonye, ngesikhathi esiqondile](topic:work-live) |
-| Izixhumanisi zokumema seshini ye-Live TeamWork ngakho ku-inthanethi | Joyina ngekhodi emfishane kunethiwekhi efanayo |
+| Amakhesa abanye abantu namalebula ethi "iyahlela" esikhathini seseshini ye-TeamWork; amagridi, amazinga nezigaba ahlanganiswa ngento ngayinye | Ukuhlela kusahlanganiswa (amagridi, amazinga nezigaba kuhlanganiswa njengoba kunjalo, eshintsho lakamuva liyanqoba); bona [Hlela isakhiwo sodwa ndawonye, ngesikhathi esiqondile](topic:work-live) |
+| Izixhumanisi zokumema seshini ye-TeamWork ngakho ku-inthanethi | Joyina ngekhodi emfishane kunethiwekhi efanayo |
 
 ## Amaplatifomu
 

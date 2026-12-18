@@ -1,7 +1,7 @@
 ---
-title: Ein Tragwerk gemeinsam detaillieren mit Live TeamWork
+title: Ein Tragwerk gemeinsam detaillieren mit TeamWork
 summary: Was sich in DetailCraft ändert, während Sie in einer Live-TeamWork-Sitzung aus CadCraft Studio arbeiten: die Stäbe, Anschlüsse und Fundamente aller in einem Modell, Ihr eigenes Rückgängig und der Beitritt über einen Browser im selben Netzwerk.
-keywords: Live, Live TeamWork, Studio Live, gemeinsam, zusammenarbeiten, Sitzung, Live teilen, beitreten, Stäbe, Anschlüsse, Cursor, Zeiger, einander sehen, Namen, Farbe, Auswahl, Rückgängig, Host
+keywords: Live, TeamWork, TeamWork, gemeinsam, zusammenarbeiten, Sitzung, Live teilen, beitreten, Stäbe, Anschlüsse, Cursor, Zeiger, einander sehen, Namen, Farbe, Auswahl, Rückgängig, Host
 from: 22b1de62
 ---
 

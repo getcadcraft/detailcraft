@@ -1,13 +1,13 @@
 ---
-title: Detajo një strukturë së bashku me Live TeamWork
-summary: Çfarë ndryshon në DetailCraft ndërsa je në një sesion Live TeamWork nga CadCraft Studio: elementët, lidhjet dhe themelet e të gjithëve në një model, zhbërja jote, dhe bashkimi nga një shfletues në të njëjtin rrjet.
+title: Detajo një strukturë së bashku me TeamWork
+summary: Çfarë ndryshon në DetailCraft ndërsa je në një sesion TeamWork nga CadCraft Studio: elementët, lidhjet dhe themelet e të gjithëve në një model, zhbërja jote, dhe bashkimi nga një shfletues në të njëjtin rrjet.
 keywords: live, live teamwork, studio live, së bashku, bashkëpunim, sesion, ndaj live, bashkohu, elementët, lidhjet, kursor, tregues, shihni njëri-tjetrin, emrat, ngjyra, përzgjedhja, zhbëj, pronari
 from: 22b1de62
 ---
 
 ## Çfarë do të mësosh
 
-Çfarë ndodh me një model ndërsa disa persona e detajojnë në të njëjtën kohë. CadCraft Studio nis dhe bashkohet me sesionin Live TeamWork (Ndaj, Bashkohu); kjo faqe flet për vetë modelin.
+Çfarë ndodh me një model ndërsa disa persona e detajojnë në të njëjtën kohë. CadCraft Studio nis dhe bashkohet me sesionin TeamWork (Ndaj, Bashkohu); kjo faqe flet për vetë modelin.
 
 ## Të gjithë punojnë njëkohësisht
 

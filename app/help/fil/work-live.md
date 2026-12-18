@@ -1,13 +1,13 @@
 ---
-title: Detalyehin ang isang istruktura nang sama-sama gamit ang Live TeamWork
-summary: Ano ang nagbabago sa DetailCraft habang nasa Live TeamWork session ka mula sa CadCraft Studio: ang mga member, connection at footing ng lahat sa iisang model, ang sarili mong undo, at pagsali mula sa browser sa parehong network.
+title: Detalyehin ang isang istruktura nang sama-sama gamit ang TeamWork
+summary: Ano ang nagbabago sa DetailCraft habang nasa TeamWork session ka mula sa CadCraft Studio: ang mga member, connection at footing ng lahat sa iisang model, ang sarili mong undo, at pagsali mula sa browser sa parehong network.
 keywords: live, live teamwork, studio live, magkasama, collaborate, sesyon, share live, join, mga member, mga connection, cursor, pointer, see each other, mga pangalan, kulay, pagpili, undo, host
 from: 22b1de62
 ---
 
 ## Ano ang matututunan mo
 
-Ano ang nangyayari sa isang model habang maraming tao ang nagde-detalye nito nang sabay. Sinisimulan at sinasalihan ng CadCraft Studio ang Live TeamWork session (Share, Join); ang pahinang ito ay tungkol sa mismong model.
+Ano ang nangyayari sa isang model habang maraming tao ang nagde-detalye nito nang sabay. Sinisimulan at sinasalihan ng CadCraft Studio ang TeamWork session (Share, Join); ang pahinang ito ay tungkol sa mismong model.
 
 ## Sabay-sabay na gumagawa ang lahat
 

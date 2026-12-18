@@ -1,13 +1,13 @@
 ---
-title: A szerkezet részletezése közösen a Live TeamWorkkel
-summary: Mi változik a DetailCraftban, amíg a CadCraft Studióból indított Live TeamWork-munkamenetben dolgozik: mindenki rúdelemei, kapcsolatai és alapjai egy modellben, a saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
+title: A szerkezet részletezése közösen a TeamWorkkel
+summary: Mi változik a DetailCraftban, amíg a CadCraft Studióból indított TeamWork-munkamenetben dolgozik: mindenki rúdelemei, kapcsolatai és alapjai egy modellben, a saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
 keywords: live, live teamwork, studio live, együtt, együttműködés, munkamenet, live megosztása, csatlakozás, rúdelemek, kapcsolatok, kurzor, mutató, egymás látása, nevek, szín, kijelölés, visszavonás, házigazda
 from: 22b1de62
 ---
 
 ## Mit fog megtanulni
 
-Mi történik a modellel, amikor többen egyszerre részletezik. A CadCraft Studio indítja és csatlakoztatja a Live TeamWork-munkamenetet (Megosztás, Csatlakozás); ez az oldal magáról a modellről szól.
+Mi történik a modellel, amikor többen egyszerre részletezik. A CadCraft Studio indítja és csatlakoztatja a TeamWork-munkamenetet (Megosztás, Csatlakozás); ez az oldal magáról a modellről szól.
 
 ## Mindenki egyszerre dolgozik
 

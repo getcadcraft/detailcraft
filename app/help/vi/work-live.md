@@ -1,13 +1,13 @@
 ---
-title: Chi tiết hóa một công trình cùng Live TeamWork
-summary: Những gì thay đổi trong DetailCraft khi bạn ở trong phiên Live TeamWork từ CadCraft Studio: cấu kiện, liên kết và móng của mọi người trong một mô hình, hoàn tác công việc của riêng bạn, và tham gia từ trình duyệt trên cùng mạng.
+title: Chi tiết hóa một công trình cùng TeamWork
+summary: Những gì thay đổi trong DetailCraft khi bạn ở trong phiên TeamWork từ CadCraft Studio: cấu kiện, liên kết và móng của mọi người trong một mô hình, hoàn tác công việc của riêng bạn, và tham gia từ trình duyệt trên cùng mạng.
 keywords: live, live teamwork, studio live, cùng nhau, cộng tác, phiên, chia sẻ live, tham gia, cấu kiện, liên kết, con trỏ, pointer, thấy nhau, tên, màu, vùng chọn, hoàn tác, máy chủ
 from: 22b1de62
 ---
 
 ## Bạn sẽ học được gì
 
-Điều gì xảy ra với một mô hình khi nhiều người cùng chi tiết hóa nó. CadCraft Studio khởi động và tham gia phiên Live TeamWork (Chia sẻ, Tham gia); trang này nói về chính mô hình.
+Điều gì xảy ra với một mô hình khi nhiều người cùng chi tiết hóa nó. CadCraft Studio khởi động và tham gia phiên TeamWork (Chia sẻ, Tham gia); trang này nói về chính mô hình.
 
 ## Mọi người làm việc cùng lúc
 

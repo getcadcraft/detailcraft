@@ -88,8 +88,8 @@ DetailCraft koostab kuus ühendust: diagonaalide sõlmeplaadi (vt [Diagonaalide 
 | Pole veel | Praegu selle asemel |
 |---|---|
 | Pilvesalvestus ja sünkroonimine arvutite vahel | Salvesta `.detailcraft.json` failid ja jaga neid nagu iga teist faili. Pilvesalvestus pole veel saadaval |
-| Teiste inimeste kursorid ja „redigeerib“ sildid reaalajas meeskonnatöös (Live TeamWork); ruudustikud, tasandid ja faasid ühendatud üksikult | Muudatused ühendatakse ikka (ruudustikud, tasandid ja faasid tervikuna, hilisem muudatus võidab); vt [Töötage ühiselt reaalajas](topic:work-live) |
-| Kutselingid Live TeamWork sessioonile interneti kaudu | Liitu lühikoodiga samas võrgus |
+| Teiste inimeste kursorid ja „redigeerib“ sildid reaalajas meeskonnatöös (TeamWork); ruudustikud, tasandid ja faasid ühendatud üksikult | Muudatused ühendatakse ikka (ruudustikud, tasandid ja faasid tervikuna, hilisem muudatus võidab); vt [Töötage ühiselt reaalajas](topic:work-live) |
+| Kutselingid TeamWork sessioonile interneti kaudu | Liitu lühikoodiga samas võrgus |
 
 ## Platvormid
 

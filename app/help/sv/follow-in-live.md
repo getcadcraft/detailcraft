@@ -2,14 +2,14 @@
 title: Följ en person i en Live-session
 summary: Se varje persons pekare och namn i modellen, följ någons vy, eller be alla följa din.
 keywords: live, följ, personer, markör, pekare, namn, värd, be alla följa mig, klassrum, presentera
-from: b54c13bf
+from: b90620ba
 ---
 
-I en Live TeamWork-session ritar DetailCraft varje persons pekare i modellen med deras namn och färg, och sätter en ruta runt det de har markerat. Personlistan låter dig följa en av dem.
+I en TeamWork-session ritar DetailCraft varje persons pekare i modellen med deras namn och färg, och sätter en ruta runt det de har markerat. Personlistan låter dig följa en av dem.
 
 ## Vad du gör
 
-Flytta din vy med en annan persons, och, som värd, be alla följa din. Att starta eller gå med i sessionen görs i CadCraft Studio; se [Detaljera en konstruktion tillsammans med Live TeamWork](topic:work-live).
+Flytta din vy med en annan persons, och, som värd, be alla följa din. Att starta eller gå med i sessionen görs i CadCraft Studio; se [Detaljera en konstruktion tillsammans med TeamWork](topic:work-live).
 
 ## Steg
 

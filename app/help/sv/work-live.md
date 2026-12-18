@@ -1,13 +1,13 @@
 ---
-title: Detaljera en konstruktion tillsammans med Live TeamWork
-summary: Vad som ändras i DetailCraft när du är i en Live TeamWork-session från CadCraft Studio: allas stänger, förbindelser och grunder i en och samma modell, din egen ångra-funktion och anslutning från en webbläsare på samma nätverk.
+title: Detaljera en konstruktion tillsammans med TeamWork
+summary: Vad som ändras i DetailCraft när du är i en TeamWork-session från CadCraft Studio: allas stänger, förbindelser och grunder i en och samma modell, din egen ångra-funktion och anslutning från en webbläsare på samma nätverk.
 keywords: live, live teamwork, studio live, tillsammans, samarbeta, session, dela live, delta, stänger, förbindelser, markör, pekare, se varandra, namn, färg, markering, ångra, värd
 from: 22b1de62
 ---
 
 ## Vad du lär dig
 
-Vad som händer med en modell när flera detaljerar den samtidigt. CadCraft Studio startar och ansluter till Live TeamWork-sessionen (Dela, Delta). Den här sidan handlar om modellen i sig.
+Vad som händer med en modell när flera detaljerar den samtidigt. CadCraft Studio startar och ansluter till TeamWork-sessionen (Dela, Delta). Den här sidan handlar om modellen i sig.
 
 ## Alla arbetar samtidigt
 

@@ -1,13 +1,13 @@
 ---
-title: Detailovanie jednej konštrukcie spoločne cez Live TeamWork
-summary: Čo sa v DetailCraft mení, keď ste v relácii Live TeamWork z CadCraft Studio: prvky, spoje a základy všetkých v jednom modeli, vaša vlastná späť akcia a pripojenie z prehliadača v rovnakej sieti.
+title: Detailovanie jednej konštrukcie spoločne cez TeamWork
+summary: Čo sa v DetailCraft mení, keď ste v relácii TeamWork z CadCraft Studio: prvky, spoje a základy všetkých v jednom modeli, vaša vlastná späť akcia a pripojenie z prehliadača v rovnakej sieti.
 keywords: live, live teamwork, studio live, spolu, spolupráca, relácia, zdieľať naživo, pripojiť sa, prvky, spoje, kurzor, ukazovateľ, vidieť jeden druhého, mená, farba, výber, späť, hostiteľ
 from: 22b1de62
 ---
 
 ## Čo sa naučíte
 
-Čo sa stane s modelom, keď ho viacero ľudí detailuje naraz. CadCraft Studio spustí a pripojí reláciu Live TeamWork (Zdieľať, Pripojiť); táto stránka je o samotnom modeli.
+Čo sa stane s modelom, keď ho viacero ľudí detailuje naraz. CadCraft Studio spustí a pripojí reláciu TeamWork (Zdieľať, Pripojiť); táto stránka je o samotnom modeli.
 
 ## Všetci pracujú naraz
 

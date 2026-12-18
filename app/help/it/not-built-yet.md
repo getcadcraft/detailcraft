@@ -88,8 +88,8 @@ DetailCraft realizza sei unioni: un fazzoletto di controvento (vedere [Fazzolett
 | Non ancora | Invece, oggi |
 |---|---|
 | Salvataggio nel cloud e sincronizzazione tra computer | Salvare i file `.detailcraft` e condividerli come qualsiasi file. Il salvataggio nel cloud non è ancora disponibile |
-| I cursori di altre persone e le etichette "sta modificando" in una sessione Live TeamWork; griglie, livelli e fasi uniti voce per voce | Le modifiche si uniscono comunque (griglie, livelli e fasi passano per intero, vince la modifica successiva); vedere [Dettagliare una struttura insieme, in tempo reale](topic:work-live) |
-| Link di invito a una sessione Live TeamWork via internet | Unirsi con un codice breve sulla stessa rete |
+| I cursori di altre persone e le etichette "sta modificando" in una sessione TeamWork; griglie, livelli e fasi uniti voce per voce | Le modifiche si uniscono comunque (griglie, livelli e fasi passano per intero, vince la modifica successiva); vedere [Dettagliare una struttura insieme, in tempo reale](topic:work-live) |
+| Link di invito a una sessione TeamWork via internet | Unirsi con un codice breve sulla stessa rete |
 
 ## Piattaforme
 

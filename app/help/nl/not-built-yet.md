@@ -88,8 +88,8 @@ DetailCraft bouwt zes verbindingen: een knoopplaat voor een verband (zie [Knoopp
 | Nog niet | In plaats daarvan, nu |
 |---|---|
 | Cloudopslag en synchronisatie tussen computers | Sla `.detailcraft.json`-bestanden op en deel ze zoals elk ander bestand. Cloudopslag is nog niet beschikbaar |
-| Cursors van anderen en labels "bewerkt nu" in een Live TeamWork-sessie; rasters, niveaus en fasen die item voor item worden samengevoegd | Bewerkingen worden nog steeds samengevoegd (rasters, niveaus en fasen gaan als geheel, de latere wijziging wint); zie [Een constructie samen bewerken, live](topic:work-live) |
-| Uitnodigingslinks voor een Live TeamWork-sessie via internet | Doe mee met een korte code op hetzelfde netwerk |
+| Cursors van anderen en labels "bewerkt nu" in een TeamWork-sessie; rasters, niveaus en fasen die item voor item worden samengevoegd | Bewerkingen worden nog steeds samengevoegd (rasters, niveaus en fasen gaan als geheel, de latere wijziging wint); zie [Een constructie samen bewerken, live](topic:work-live) |
+| Uitnodigingslinks voor een TeamWork-sessie via internet | Doe mee met een korte code op hetzelfde netwerk |
 
 ## Platforms
 

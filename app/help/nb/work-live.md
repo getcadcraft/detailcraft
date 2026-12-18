@@ -1,13 +1,13 @@
 ---
-title: Detaljer én konstruksjon sammen med Live TeamWork
-summary: Hva som endrer seg i DetailCraft når du er i en Live TeamWork-økt fra CadCraft Studio: alles staver, forbindelser og fundamenter i én modell, din egen angring, og å bli med fra en nettleser på samme nettverk.
+title: Detaljer én konstruksjon sammen med TeamWork
+summary: Hva som endrer seg i DetailCraft når du er i en TeamWork-økt fra CadCraft Studio: alles staver, forbindelser og fundamenter i én modell, din egen angring, og å bli med fra en nettleser på samme nettverk.
 keywords: live, live teamwork, studio live, sammen, samarbeid, økt, del live, bli med, staver, forbindelser, markør, peker, se hverandre, navn, farge, utvalg, angre, vert
 from: 22b1de62
 ---
 
 ## Hva du vil lære
 
-Hva som skjer med en modell når flere detaljerer den samtidig. CadCraft Studio starter og blir med i Live TeamWork-økten (Del, Bli med). Denne siden handler om selve modellen.
+Hva som skjer med en modell når flere detaljerer den samtidig. CadCraft Studio starter og blir med i TeamWork-økten (Del, Bli med). Denne siden handler om selve modellen.
 
 ## Alle jobber samtidig
 

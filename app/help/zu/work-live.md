@@ -1,13 +1,13 @@
 ---
-title: Hlela isakhiwo sodwa kanye ne-Live TeamWork
-summary: Lokho okushintsha ku-DetailCraft uma useseshini ye-Live TeamWork evela ku-CadCraft Studio: izingxenye, ukuxhumana nezisekelo zabo bonke kumodeli eyodwa, ukuhlehlisa kwakho, nokujoyina kusiphequluli ku-inethiwekhi efanayo.
+title: Hlela isakhiwo sodwa kanye ne-TeamWork
+summary: Lokho okushintsha ku-DetailCraft uma useseshini ye-TeamWork evela ku-CadCraft Studio: izingxenye, ukuxhumana nezisekelo zabo bonke kumodeli eyodwa, ukuhlehlisa kwakho, nokujoyina kusiphequluli ku-inethiwekhi efanayo.
 keywords: live, live teamwork, studio live, ndawonye, sebenzisana, iseshini, yabelana live, joyina, izingxenye, ukuxhumana, ikhesa, isikhombisi, bonana, amagama, umbala, ukukhetha, hlehlisa, umphathi
 from: 22b1de62
 ---
 
 ## Lokho ozokufunda
 
-Lokho okwenzeka kumodeli lapho abantu abaningi behlela ngesikhathi esifanayo. I-CadCraft Studio iqala futhi ijoyine iseshini ye-Live TeamWork (Yabelana, Joyina); leli khasi lichaza imodeli uqobo.
+Lokho okwenzeka kumodeli lapho abantu abaningi behlela ngesikhathi esifanayo. I-CadCraft Studio iqala futhi ijoyine iseshini ye-TeamWork (Yabelana, Joyina); leli khasi lichaza imodeli uqobo.
 
 ## Wonke umuntu usebenza ngesikhathi esisodwa
 

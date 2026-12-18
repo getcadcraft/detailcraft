@@ -88,8 +88,8 @@ O DetailCraft executa seis ligações: uma chapa de ligação de contraventament
 | Ainda não | Em vez disso, hoje |
 |---|---|
 | Salvamento na nuvem e sincronização entre computadores | Salve arquivos `.detailcraft` e compartilhe-os como qualquer arquivo. O salvamento na nuvem ainda não está disponível |
-| Cursores de outras pessoas e rótulos "está editando" em uma sessão Live TeamWork; eixos, níveis e fases mesclados item a item | As edições ainda são mescladas (eixos, níveis e fases vão inteiros, a alteração mais recente prevalece); veja [Detalhar uma estrutura em conjunto, ao vivo](topic:work-live) |
-| Links de convite para uma sessão Live TeamWork pela internet | Entre com um código curto na mesma rede |
+| Cursores de outras pessoas e rótulos "está editando" em uma sessão TeamWork; eixos, níveis e fases mesclados item a item | As edições ainda são mescladas (eixos, níveis e fases vão inteiros, a alteração mais recente prevalece); veja [Detalhar uma estrutura em conjunto, ao vivo](topic:work-live) |
+| Links de convite para uma sessão TeamWork pela internet | Entre com um código curto na mesma rede |
 
 ## Plataformas
 

@@ -88,8 +88,8 @@ DetailCraft membuat enam sambungan: pelat buhul bresing (lihat [Pelat buhul bres
 | Belum | Sebagai gantinya, saat ini |
 |---|---|
 | Penyimpanan cloud dan sinkronisasi antarkomputer | Simpan file `.detailcraft.json` dan bagikan seperti file biasa. Penyimpanan cloud belum tersedia |
-| Kursor orang lain dan label "sedang menyunting" dalam sesi Live TeamWork; grid, level, dan fase digabung item per item | Perubahan tetap digabung (grid, level, dan fase digabung utuh, perubahan yang lebih baru menang); lihat [Susun satu struktur bersama, secara langsung](topic:work-live) |
-| Tautan undangan ke sesi Live TeamWork melalui internet | Bergabung dengan kode pendek di jaringan yang sama |
+| Kursor orang lain dan label "sedang menyunting" dalam sesi TeamWork; grid, level, dan fase digabung item per item | Perubahan tetap digabung (grid, level, dan fase digabung utuh, perubahan yang lebih baru menang); lihat [Susun satu struktur bersama, secara langsung](topic:work-live) |
+| Tautan undangan ke sesi TeamWork melalui internet | Bergabung dengan kode pendek di jaringan yang sama |
 
 ## Platform
 

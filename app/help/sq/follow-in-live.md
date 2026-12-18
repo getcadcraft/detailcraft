@@ -2,14 +2,14 @@
 title: Ndiq një person në një seancë Live
 summary: Shiko treguesin dhe emrin e secilit person në model, ndiq pamjen e dikujt, ose kërko që të gjithë të ndjekin pamjen tënde.
 keywords: live, ndiq, persona, kursor, tregues, emra, pritës, kërko që të gjithë të më ndjekin, klasë, prezantim
-from: b54c13bf
+from: b90620ba
 ---
 
-Në një seancë Live TeamWork, DetailCraft vizaton treguesin e secilit person në model me emrin dhe ngjyrën e tij, dhe vendos një kuti rreth asaj që ka përzgjedhur. Lista e personave të lejon të ndjekësh një prej tyre.
+Në një seancë TeamWork, DetailCraft vizaton treguesin e secilit person në model me emrin dhe ngjyrën e tij, dhe vendos një kuti rreth asaj që ka përzgjedhur. Lista e personave të lejon të ndjekësh një prej tyre.
 
 ## Çfarë do të bësh
 
-Lëviz pamjen tënde me atë të një tjetri, dhe, si pritës, kërko që të gjithë të ndjekin tënden. Nisja ose bashkimi në seancë bëhet në CadCraft Studio; shih [Detajo një strukturë së bashku me Live TeamWork](topic:work-live).
+Lëviz pamjen tënde me atë të një tjetri, dhe, si pritës, kërko që të gjithë të ndjekin tënden. Nisja ose bashkimi në seancë bëhet në CadCraft Studio; shih [Detajo një strukturë së bashku me TeamWork](topic:work-live).
 
 ## Hapat
 

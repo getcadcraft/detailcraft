@@ -1,15 +1,15 @@
 ---
-title: Fuata mtu katika kipindi cha Live TeamWork
+title: Fuata mtu katika kipindi cha TeamWork
 summary: Ona kiashiria na jina la kila mtu kwenye modeli, fuata mwonekano wa mtu, au waambie wote wafuate wako.
 keywords: live, fuata, watu, kiashiria, kielekezi, majina, mwenyeji, waambie wote wanifuate, darasa, wasilisha
-from: b54c13bf
+from: b90620ba
 ---
 
-Kwenye kipindi cha Live TeamWork, DetailCraft inachora kiashiria cha kila mtu kwenye modeli pamoja na jina lake na rangi yake, na inaweka kisanduku kuzunguka kile alichochagua. Orodha ya watu inakuruhusu kumfuata mmoja wao.
+Kwenye kipindi cha TeamWork, DetailCraft inachora kiashiria cha kila mtu kwenye modeli pamoja na jina lake na rangi yake, na inaweka kisanduku kuzunguka kile alichochagua. Orodha ya watu inakuruhusu kumfuata mmoja wao.
 
 ## Utakachofanya
 
-Sogeza mwonekano wako pamoja na wa mtu mwingine, na, kama mwenyeji, waambie wote wafuate wako. Kuanzisha au kujiunga na kipindi kunafanyika kwenye CadCraft Studio; angalia [Chora muundo mmoja pamoja kwa Live TeamWork](topic:work-live).
+Sogeza mwonekano wako pamoja na wa mtu mwingine, na, kama mwenyeji, waambie wote wafuate wako. Kuanzisha au kujiunga na kipindi kunafanyika kwenye CadCraft Studio; angalia [Chora muundo mmoja pamoja kwa TeamWork](topic:work-live).
 
 ## Hatua
 

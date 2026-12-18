@@ -88,8 +88,8 @@ DetailCraft hujenga miunganisho sita: gusseti ya mshikio (angalia [Gusseti za mi
 | Bado | Badala yake, leo |
 |---|---|
 | Kuhifadhi kwenye wingu na kusawazisha kati ya kompyuta | Hifadhi faili za `.detailcraft.json` na uyashiriki kama faili lolote. Kuhifadhi kwenye wingu bado hakupatikani |
-| Vielekezi vya watu wengine na lebo za "inahariri" katika kikao cha Live TeamWork; gridi, viwango na awamu zikiunganishwa kipengee kwa kipengee | Mabadiliko bado yanaunganishwa (gridi, viwango na awamu huhamishwa kwa ujumla, mabadiliko ya baadaye ndiyo yanashinda); angalia [Tengeneza muundo mmoja pamoja, moja kwa moja](topic:work-live) |
-| Viungo vya mwaliko kwa kikao cha Live TeamWork kupitia intaneti | Jiunge kwa msimbo mfupi kwenye mtandao uleule |
+| Vielekezi vya watu wengine na lebo za "inahariri" katika kikao cha TeamWork; gridi, viwango na awamu zikiunganishwa kipengee kwa kipengee | Mabadiliko bado yanaunganishwa (gridi, viwango na awamu huhamishwa kwa ujumla, mabadiliko ya baadaye ndiyo yanashinda); angalia [Tengeneza muundo mmoja pamoja, moja kwa moja](topic:work-live) |
+| Viungo vya mwaliko kwa kikao cha TeamWork kupitia intaneti | Jiunge kwa msimbo mfupi kwenye mtandao uleule |
 
 ## Majukwaa
 

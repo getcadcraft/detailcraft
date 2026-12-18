@@ -88,8 +88,8 @@ DetailCraft sukuria šešias jungtis: įstrižainės jungiamąją plokštę (žr
 | Dar ne | Vietoj to, šiandien |
 |---|---|
 | Debesies įrašymas ir sinchronizavimas tarp kompiuterių | Įrašykite `.detailcraft.json` failus ir dalinkitės jais kaip bet kuriuo failu. Debesies įrašymas dar nepasiekiamas |
-| Kitų žmonių žymekliai ir „redaguoja“ žymos Live TeamWork sesijoje; tinklai, lygiai ir etapai sujungiami elementas po elemento | Pakeitimai vis dar sujungiami (tinklai, lygiai ir etapai perkeliami visi, laimi vėlesnis pakeitimas); žr. [Vieną struktūrą detalizuokite kartu, tiesiogiai](topic:work-live) |
-| Kvietimo nuorodos į Live TeamWork sesiją per internetą | Prisijunkite trumpu kodu tame pačiame tinkle |
+| Kitų žmonių žymekliai ir „redaguoja“ žymos TeamWork sesijoje; tinklai, lygiai ir etapai sujungiami elementas po elemento | Pakeitimai vis dar sujungiami (tinklai, lygiai ir etapai perkeliami visi, laimi vėlesnis pakeitimas); žr. [Vieną struktūrą detalizuokite kartu, tiesiogiai](topic:work-live) |
+| Kvietimo nuorodos į TeamWork sesiją per internetą | Prisijunkite trumpu kodu tame pačiame tinkle |
 
 ## Platformos
 

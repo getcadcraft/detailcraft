@@ -1,13 +1,13 @@
 ---
-title: Detail one structure together with Live TeamWork
-summary: Hvað breytist í DetailCraft meðan þú ert í Live TeamWork-fundi frá CadCraft Studio: einingar, tengingar og undirstöður allra í einu líkani, þín eigin afturköllun, og að tengjast úr vafra á sama neti.
+title: Detail one structure together with TeamWork
+summary: Hvað breytist í DetailCraft meðan þú ert í TeamWork-fundi frá CadCraft Studio: einingar, tengingar og undirstöður allra í einu líkani, þín eigin afturköllun, og að tengjast úr vafra á sama neti.
 keywords: live, live teamwork, studio live, saman, vinna saman, fundur, deila í beinni, tengjast, einingar, tengingar, bendill, bendill, sjá hvort annað, nöfn, litur, val, afturköllun, gestgjafi
 from: 22b1de62
 ---
 
 ## Það sem þú lærir
 
-Hvað gerist við líkan meðan nokkrir vinna að útfærslu þess á sama tíma. CadCraft Studio byrjar og tengist Live TeamWork-fundinum (Share, Join); þessi síða fjallar um líkanið sjálft.
+Hvað gerist við líkan meðan nokkrir vinna að útfærslu þess á sama tíma. CadCraft Studio byrjar og tengist TeamWork-fundinum (Share, Join); þessi síða fjallar um líkanið sjálft.
 
 ## Allir vinna í einu
 

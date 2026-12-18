@@ -88,8 +88,8 @@ DetailCraft creează șase conexiuni: un guseu de contravântuire (vezi [Guseele
 | Încă nu | În schimb, astăzi |
 |---|---|
 | Salvare în cloud și sincronizare între calculatoare | Salvați fișiere `.detailcraft.json` și partajați-le ca orice fișier. Salvarea în cloud nu este încă disponibilă |
-| Cursoarele altor persoane și etichetele „editează” dintr-o sesiune Live TeamWork; grile, niveluri și etape îmbinate element cu element | Modificările se îmbină în continuare (grilele, nivelurile și etapele se mută întregi, iar cea mai recentă modificare câștigă); vezi [Detaliați o structură împreună, în timp real](topic:work-live) |
-| Linkuri de invitație la o sesiune Live TeamWork prin internet | Alăturați-vă cu un cod scurt din aceeași rețea |
+| Cursoarele altor persoane și etichetele „editează” dintr-o sesiune TeamWork; grile, niveluri și etape îmbinate element cu element | Modificările se îmbină în continuare (grilele, nivelurile și etapele se mută întregi, iar cea mai recentă modificare câștigă); vezi [Detaliați o structură împreună, în timp real](topic:work-live) |
+| Linkuri de invitație la o sesiune TeamWork prin internet | Alăturați-vă cu un cod scurt din aceeași rețea |
 
 ## Platforme
 

@@ -88,8 +88,8 @@ DetailCraft oja'o seis conexión: placa de unión riostra (ver [Placas de unión
 | Ko'ágã ndojapóiva | Ko'ágã oĩva |
 |---|---|
 | Guardado en la nube y sincronización entre computadoras | Guardá archivos `.detailcraft.json` y compartilos como cualquier archivo. El guardado en la nube aún no está disponible |
-| Cursores de otras personas y etiquetas "está editando" en una sesión Live TeamWork; grillas, niveles y fases fusionados ítem por ítem | Las ediciones igual se fusionan (grillas, niveles y fases se pasan enteros, gana el cambio más reciente); ver [Detallar una estructura juntos, en vivo](topic:work-live) |
-| Enlaces de invitación a una sesión Live TeamWork por internet | Unite con un código corto en la misma red |
+| Cursores de otras personas y etiquetas "está editando" en una sesión TeamWork; grillas, niveles y fases fusionados ítem por ítem | Las ediciones igual se fusionan (grillas, niveles y fases se pasan enteros, gana el cambio más reciente); ver [Detallar una estructura juntos, en vivo](topic:work-live) |
+| Enlaces de invitación a una sesión TeamWork por internet | Unite con un código corto en la misma red |
 
 ## Plataformas
 

@@ -88,8 +88,8 @@ DetailCraft constrúe seis conexións: unha cartela de riostra (ver [Cartelas de
 | Aínda non | En cambio, hoxe |
 |---|---|
 | Gardado na nube e sincronización entre ordenadores | Garde ficheiros `.detailcraft.json` e compártaos como calquera ficheiro. O gardado na nube aínda non está dispoñible |
-| Cursores doutras persoas e etiquetas "está editando" nunha sesión de Live TeamWork; cuadrículas, niveis e fases combinados elemento por elemento | As edicións seguen combinándose (cuadrículas, niveis e fases vanse enteiras, gaña o cambio posterior); ver [Detallar unha estrutura xuntos, en directo](topic:work-live) |
-| Ligazóns de convite a unha sesión de Live TeamWork por internet | Únase cun código curto na mesma rede |
+| Cursores doutras persoas e etiquetas "está editando" nunha sesión de TeamWork; cuadrículas, niveis e fases combinados elemento por elemento | As edicións seguen combinándose (cuadrículas, niveis e fases vanse enteiras, gaña o cambio posterior); ver [Detallar unha estrutura xuntos, en directo](topic:work-live) |
+| Ligazóns de convite a unha sesión de TeamWork por internet | Únase cun código curto na mesma rede |
 
 ## Plataformas
 

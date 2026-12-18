@@ -88,8 +88,8 @@ DetailCraft dựng sáu loại kết nối: bản nút thanh giằng (xem [Bản
 | Chưa có | Thay vào đó, hiện nay |
 |---|---|
 | Lưu đám mây và đồng bộ giữa các máy tính | Lưu tệp `.detailcraft.json` và chia sẻ như mọi tệp khác. Lưu đám mây chưa có sẵn |
-| Con trỏ của người khác và nhãn "đang chỉnh sửa" trong phiên Live TeamWork; lưới, tầng và giai đoạn được gộp từng mục | Chỉnh sửa vẫn được gộp (lưới, tầng và giai đoạn được thay toàn bộ, thay đổi sau thắng); xem [Cùng chi tiết một công trình, trực tiếp](topic:work-live) |
-| Liên kết mời vào phiên Live TeamWork qua internet | Tham gia bằng mã ngắn trong cùng mạng |
+| Con trỏ của người khác và nhãn "đang chỉnh sửa" trong phiên TeamWork; lưới, tầng và giai đoạn được gộp từng mục | Chỉnh sửa vẫn được gộp (lưới, tầng và giai đoạn được thay toàn bộ, thay đổi sau thắng); xem [Cùng chi tiết một công trình, trực tiếp](topic:work-live) |
+| Liên kết mời vào phiên TeamWork qua internet | Tham gia bằng mã ngắn trong cùng mạng |
 
 ## Nền tảng
 

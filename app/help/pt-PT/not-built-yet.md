@@ -88,8 +88,8 @@ O DetailCraft cria seis ligações: uma chapa de gousset de contraventamento (ve
 | Ainda não | Em alternativa, hoje |
 |---|---|
 | Gravação e sincronização na nuvem entre computadores | Guardar ficheiros `.detailcraft.json` e partilhá-los como qualquer ficheiro. A gravação na nuvem ainda não está disponível |
-| Cursores de outras pessoas e etiquetas de "a editar" numa sessão Live TeamWork; grelhas, níveis e fases combinados item a item | As alterações continuam a combinar-se (grelhas, níveis e fases vão inteiros, prevalece a alteração mais recente); ver [Detalhar uma estrutura em conjunto, em direto](topic:work-live) |
-| Ligações de convite para uma sessão Live TeamWork pela internet | Entrar com um código curto na mesma rede |
+| Cursores de outras pessoas e etiquetas de "a editar" numa sessão TeamWork; grelhas, níveis e fases combinados item a item | As alterações continuam a combinar-se (grelhas, níveis e fases vão inteiros, prevalece a alteração mais recente); ver [Detalhar uma estrutura em conjunto, em direto](topic:work-live) |
+| Ligações de convite para uma sessão TeamWork pela internet | Entrar com um código curto na mesma rede |
 
 ## Plataformas
 

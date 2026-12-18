@@ -88,8 +88,8 @@ DetailCraft buduje sześć połączeń: blachę węzłową stężenia (zobacz [B
 | Jeszcze nie | Zamiast tego, na dziś |
 |---|---|
 | Zapis w chmurze i synchronizacja między komputerami | Zapisuj pliki `.detailcraft.json` i udostępniaj je jak każdy plik. Zapis w chmurze nie jest jeszcze dostępny |
-| Kursory innych osób i etykiety „edytuje” w sesji Live TeamWork; siatki, poziomy i etapy scalane element po elemencie | Edycje nadal się scalają (siatki, poziomy i etapy przechodzą w całości, wygrywa późniejsza zmiana); zobacz [Szczegółowo projektuj jedną konstrukcję wspólnie, na żywo](topic:work-live) |
-| Linki zaproszeń do sesji Live TeamWork przez internet | Dołącz za pomocą krótkiego kodu w tej samej sieci |
+| Kursory innych osób i etykiety „edytuje” w sesji TeamWork; siatki, poziomy i etapy scalane element po elemencie | Edycje nadal się scalają (siatki, poziomy i etapy przechodzą w całości, wygrywa późniejsza zmiana); zobacz [Szczegółowo projektuj jedną konstrukcję wspólnie, na żywo](topic:work-live) |
+| Linki zaproszeń do sesji TeamWork przez internet | Dołącz za pomocą krótkiego kodu w tej samej sieci |
 
 ## Platformy
 

@@ -88,8 +88,8 @@ DetailCraft pravi šest veza: ugaonu ploču (vidi [Ugaone ploče](topic:brace-gu
 | Još nije | Umjesto toga, danas |
 |---|---|
 | Sinhronizacija i spremanje u oblaku između računara | Spasi `.detailcraft.json` datoteke i dijeli ih kao bilo koju datoteku. Spremanje u oblaku još nije dostupno |
-| Tuđi kursori i oznake "uređuje" u sesiji Live TeamWork; mreže, nivoi i faze spojeni stavku po stavku | Izmjene se i dalje spajaju (mreže, nivoi i faze idu cijeli, kasnija izmjena pobjeđuje); vidi [Zajedno detaljiši jednu konstrukciju uživo](topic:work-live) |
-| Pozivnice za Live TeamWork sesiju preko interneta | Pridruži se kratkim kodom na istoj mreži |
+| Tuđi kursori i oznake "uređuje" u sesiji TeamWork; mreže, nivoi i faze spojeni stavku po stavku | Izmjene se i dalje spajaju (mreže, nivoi i faze idu cijeli, kasnija izmjena pobjeđuje); vidi [Zajedno detaljiši jednu konstrukciju uživo](topic:work-live) |
+| Pozivnice za TeamWork sesiju preko interneta | Pridruži se kratkim kodom na istoj mreži |
 
 ## Platforme
 

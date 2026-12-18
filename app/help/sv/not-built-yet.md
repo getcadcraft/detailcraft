@@ -88,8 +88,8 @@ DetailCraft bygger sex förbindelser: en stagknutplåt (se [Stagknutplåtar](top
 | Finns inte ännu | I stället, idag |
 |---|---|
 | Molnsparning och synkning mellan datorer | Spara `.detailcraft.json`-filer och dela dem som vilka filer som helst. Molnsparning finns inte ännu |
-| Andra personers markörer och etiketter ”redigerar” i en Live TeamWork-session; rutnät, nivåer och etapper slagna samman objekt för objekt | Ändringar slås fortfarande ihop (rutnät, nivåer och etapper går som helhet, den senare ändringen vinner); se [Detaljera en konstruktion tillsammans, live](topic:work-live) |
-| Inbjudningslänkar till en Live TeamWork-session över internet | Anslut med en kort kod på samma nätverk |
+| Andra personers markörer och etiketter ”redigerar” i en TeamWork-session; rutnät, nivåer och etapper slagna samman objekt för objekt | Ändringar slås fortfarande ihop (rutnät, nivåer och etapper går som helhet, den senare ändringen vinner); se [Detaljera en konstruktion tillsammans, live](topic:work-live) |
+| Inbjudningslänkar till en TeamWork-session över internet | Anslut med en kort kod på samma nätverk |
 
 ## Plattformar
 

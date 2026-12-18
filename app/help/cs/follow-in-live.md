@@ -2,14 +2,14 @@
 title: Sledování osoby v relaci Live
 summary: Vidíte ukazatel a jméno každého člověka v modelu, sledujte pohled někoho nebo požádejte všechny, aby sledovali ten váš.
 keywords: live, sledovat, lidé, kurzor, ukazatel, jména, hostitel, požádat všechny, aby mě sledovali, třída, prezentovat
-from: b54c13bf
+from: b90620ba
 ---
 
-V relaci Live TeamWork DetailCraft kreslí ukazatel každého člověka v modelu s jeho jménem a barvou a kolem toho, co vybral, nakreslí rámeček. Seznam lidí vám umožní sledovat jednoho z nich.
+V relaci TeamWork DetailCraft kreslí ukazatel každého člověka v modelu s jeho jménem a barvou a kolem toho, co vybral, nakreslí rámeček. Seznam lidí vám umožní sledovat jednoho z nich.
 
 ## Co uděláte
 
-Přesunete svůj pohled na pohled jiného člověka a jako hostitel požádáte všechny, aby sledovali ten váš. Spuštění nebo připojení k relaci je v CadCraft Studio; viz [Detailování jedné konstrukce společně s Live TeamWork](topic:work-live).
+Přesunete svůj pohled na pohled jiného člověka a jako hostitel požádáte všechny, aby sledovali ten váš. Spuštění nebo připojení k relaci je v CadCraft Studio; viz [Detailování jedné konstrukce společně s TeamWork](topic:work-live).
 
 ## Postup
 

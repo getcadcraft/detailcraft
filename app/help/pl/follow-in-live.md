@@ -2,14 +2,14 @@
 title: Podążanie za osobą w sesji Live
 summary: Zobacz wskaźnik i imię każdej osoby w modelu, podążaj za widokiem kogoś innego albo poproś wszystkich, aby podążali za Twoim.
 keywords: live, podążanie, osoby, kursor, wskaźnik, nazwy, gospodarz, poproś wszystkich, aby podążali za mną, zajęcia, prezentacja
-from: b54c13bf
+from: b90620ba
 ---
 
-W sesji Live TeamWork DetailCraft rysuje wskaźnik każdej osoby w modelu wraz z jej imieniem i kolorem oraz obrysowuje to, co ta osoba zaznaczyła. Lista osób pozwala podążać za jedną z nich.
+W sesji TeamWork DetailCraft rysuje wskaźnik każdej osoby w modelu wraz z jej imieniem i kolorem oraz obrysowuje to, co ta osoba zaznaczyła. Lista osób pozwala podążać za jedną z nich.
 
 ## Co zrobisz
 
-Przesuwaj swój widok razem z widokiem innej osoby, a jako gospodarz poproś wszystkich, aby podążali za Twoim. Rozpoczynanie lub dołączanie do sesji odbywa się w CadCraft Studio; zobacz [Szczegółowe opracowanie jednej konstrukcji razem z Live TeamWork](topic:work-live).
+Przesuwaj swój widok razem z widokiem innej osoby, a jako gospodarz poproś wszystkich, aby podążali za Twoim. Rozpoczynanie lub dołączanie do sesji odbywa się w CadCraft Studio; zobacz [Szczegółowe opracowanie jednej konstrukcji razem z TeamWork](topic:work-live).
 
 ## Kroki
 

@@ -2,14 +2,14 @@
 title: Suivre une personne dans une session Live
 summary: Voir le pointeur et le nom de chaque personne dans le modèle, suivre la vue de quelqu'un, ou demander à tous de suivre la vôtre.
 keywords: live, suivre, personnes, curseur, pointeur, noms, hôte, demander à tous de me suivre, salle de classe, présenter
-from: b54c13bf
+from: b90620ba
 ---
 
-Dans une session Live TeamWork, DetailCraft dessine le pointeur de chaque personne dans le modèle avec son nom et sa couleur, et encadre ce qu'elle a sélectionné. La liste des personnes vous permet de suivre l'une d'elles.
+Dans une session TeamWork, DetailCraft dessine le pointeur de chaque personne dans le modèle avec son nom et sa couleur, et encadre ce qu'elle a sélectionné. La liste des personnes vous permet de suivre l'une d'elles.
 
 ## Ce que vous allez faire
 
-Aligner votre vue sur celle d'une autre personne et, en tant qu'hôte, demander à tous de suivre la vôtre. Démarrer ou rejoindre la session se fait dans CadCraft Studio ; voir [Détailler une structure à plusieurs avec Live TeamWork](topic:work-live).
+Aligner votre vue sur celle d'une autre personne et, en tant qu'hôte, demander à tous de suivre la vôtre. Démarrer ou rejoindre la session se fait dans CadCraft Studio ; voir [Détailler une structure à plusieurs avec TeamWork](topic:work-live).
 
 ## Étapes
 

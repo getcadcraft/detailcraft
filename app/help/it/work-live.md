@@ -1,13 +1,13 @@
 ---
-title: Dettagliare una struttura insieme con Live TeamWork
-summary: Che cosa cambia in DetailCraft mentre si è in una sessione Live TeamWork da CadCraft Studio: aste, unioni e plinti di tutti in un unico modello, il proprio annulla e la partecipazione da un browser sulla stessa rete.
+title: Dettagliare una struttura insieme con TeamWork
+summary: Che cosa cambia in DetailCraft mentre si è in una sessione TeamWork da CadCraft Studio: aste, unioni e plinti di tutti in un unico modello, il proprio annulla e la partecipazione da un browser sulla stessa rete.
 keywords: live, live teamwork, studio live, insieme, collaborare, sessione, condividi live, partecipa, aste, unioni, cursore, puntatore, vedersi a vicenda, nomi, colore, selezione, annulla, host
 from: 22b1de62
 ---
 
 ## Cosa si imparerà
 
-Che cosa succede a un modello mentre più persone lo dettagliano nello stesso momento. CadCraft Studio avvia e si unisce alla sessione Live TeamWork (Condividi, Partecipa); questa pagina riguarda il modello stesso.
+Che cosa succede a un modello mentre più persone lo dettagliano nello stesso momento. CadCraft Studio avvia e si unisce alla sessione TeamWork (Condividi, Partecipa); questa pagina riguarda il modello stesso.
 
 ## Tutti lavorano insieme
 

@@ -88,8 +88,8 @@ DetailCraft izveido sešus savienojumus: fasējuma plāksni (skatiet [Fasējuma 
 | Vēl nav | Tā vietā šodien |
 |---|---|
 | Mākoņu saglabāšana un sinhronizācija starp datoriem | Saglabājiet `.detailcraft.json` failus un kopīgojiet tos kā jebkuru failu. Mākoņu saglabāšana vēl nav pieejama |
-| Citu cilvēku kursori un "rediģē" etiķetes Live TeamWork sesijā; režģi, līmeņi un fāzes, kas apvienoti pa vienam vienumam | Rediģēšana joprojām apvienojas (režģi, līmeņi un fāzes tiek apvienoti veselumā, vēlākā izmaiņa uzvar); skatiet [Detalizēt vienu konstrukciju kopā, tiešraidē](topic:work-live) |
-| Uzaicinājuma saites uz Live TeamWork sesiju internetā | Pievienojieties ar īsu kodu tajā pašā tīklā |
+| Citu cilvēku kursori un "rediģē" etiķetes TeamWork sesijā; režģi, līmeņi un fāzes, kas apvienoti pa vienam vienumam | Rediģēšana joprojām apvienojas (režģi, līmeņi un fāzes tiek apvienoti veselumā, vēlākā izmaiņa uzvar); skatiet [Detalizēt vienu konstrukciju kopā, tiešraidē](topic:work-live) |
+| Uzaicinājuma saites uz TeamWork sesiju internetā | Pievienojieties ar īsu kodu tajā pašā tīklā |
 
 ## Platformas
 

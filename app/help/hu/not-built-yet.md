@@ -88,8 +88,8 @@ A DetailCraft hat csomópontot készít: merevítő-csomólemezt (lásd: [Merev�
 | Még nem | Helyette, jelenleg |
 |---|---|
 | Felhőbe mentés és szinkronizálás számítógépek között | Mentse a `.detailcraft.json` fájlokat, és ossza meg őket, mint bármely fájlt. A felhőbe mentés még nem érhető el |
-| Mások kurzorai és a „szerkeszti” jelölések egy Live TeamWork munkamenetben; rácsok, szintek és fázisok elemenkénti egyesítése | A szerkesztések még egyesülnek (a rácsok, szintek és fázisok egészben, a későbbi módosítás nyer); lásd: [Egy szerkezet közös, élő részletezése](topic:work-live) |
-| Meghívóhivatkozások Live TeamWork munkamenethez az interneten keresztül | Csatlakozzon rövid kóddal, ugyanazon a hálózaton |
+| Mások kurzorai és a „szerkeszti” jelölések egy TeamWork munkamenetben; rácsok, szintek és fázisok elemenkénti egyesítése | A szerkesztések még egyesülnek (a rácsok, szintek és fázisok egészben, a későbbi módosítás nyer); lásd: [Egy szerkezet közös, élő részletezése](topic:work-live) |
+| Meghívóhivatkozások TeamWork munkamenethez az interneten keresztül | Csatlakozzon rövid kóddal, ugyanazon a hálózaton |
 
 ## Platformok
 

@@ -1,13 +1,13 @@
 ---
-title: 與 Live TeamWork 共同詳圖單一結構
-summary: 在 CadCraft Studio 的 Live TeamWork 工作階段中，DetailCraft 會有哪些變化：所有人的構件、接頭與基礎位於同一模型中、各自的復原，以及從同一網路的瀏覽器加入。
+title: 與 TeamWork 共同詳圖單一結構
+summary: 在 CadCraft Studio 的 TeamWork 工作階段中，DetailCraft 會有哪些變化：所有人的構件、接頭與基礎位於同一模型中、各自的復原，以及從同一網路的瀏覽器加入。
 keywords: live, live teamwork, studio live, 一起, 協作, 工作階段, 分享, 加入, 構件, 接頭, 游標, 指標, 彼此看見, 名稱, 顏色, 選取集, 復原, 主持人
 from: 22b1de62
 ---
 
 ## 本頁內容
 
-說明多人同時詳圖時，模型會發生什麼事。CadCraft Studio 會啟動並加入 Live TeamWork 工作階段（分享、加入）；本頁說明的是模型本身。
+說明多人同時詳圖時，模型會發生什麼事。CadCraft Studio 會啟動並加入 TeamWork 工作階段（分享、加入）；本頁說明的是模型本身。
 
 ## 所有人同時作業
 

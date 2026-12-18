@@ -88,8 +88,8 @@ DetailCraft rakentaa kuusi liitostyyppiä: diagonaalisauvan vahvistelevyn (ks. [
 | Ei vielä | Sen sijaan, tänään |
 |---|---|
 | Pilvitallennus ja synkronointi tietokoneiden välillä | Tallenna `.detailcraft.json`-tiedostot ja jaa ne kuten mitä tahansa tiedostoa. Pilvitallennus ei ole vielä käytettävissä |
-| Muiden kursorit ja ”muokkaa”-merkinnät Live TeamWork -istunnossa; ruudukot, tasot ja vaiheet yhdistettynä kohde kerrallaan | Muutokset yhdistyvät silti (ruudukot, tasot ja vaiheet siirtyvät kokonaisina, myöhempi muutos voittaa); katso [Muokkaa yhtä rakennetta yhdessä reaaliajassa](topic:work-live) |
-| Kutsulinkit Live TeamWork -istuntoon internetin yli | Liity lyhyellä koodilla samassa verkossa |
+| Muiden kursorit ja ”muokkaa”-merkinnät TeamWork -istunnossa; ruudukot, tasot ja vaiheet yhdistettynä kohde kerrallaan | Muutokset yhdistyvät silti (ruudukot, tasot ja vaiheet siirtyvät kokonaisina, myöhempi muutos voittaa); katso [Muokkaa yhtä rakennetta yhdessä reaaliajassa](topic:work-live) |
+| Kutsulinkit TeamWork -istuntoon internetin yli | Liity lyhyellä koodilla samassa verkossa |
 
 ## Alustat
 

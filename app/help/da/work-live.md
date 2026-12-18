@@ -1,13 +1,13 @@
 ---
-title: Detaljér én konstruktion sammen med Live TeamWork
-summary: Hvad der ændrer sig i DetailCraft, mens du er i en Live TeamWork-session fra CadCraft Studio: alles stålprofiler, forbindelser og fundamenter i én model, din egen fortryd, og tilslutning fra en browser på samme netværk.
+title: Detaljér én konstruktion sammen med TeamWork
+summary: Hvad der ændrer sig i DetailCraft, mens du er i en TeamWork-session fra CadCraft Studio: alles stålprofiler, forbindelser og fundamenter i én model, din egen fortryd, og tilslutning fra en browser på samme netværk.
 keywords: live, live teamwork, studio live, sammen, samarbejde, session, del, deltag, stålprofiler, forbindelser, markør, peger, se hinanden, navne, farve, markering, fortryd, vært
 from: 22b1de62
 ---
 
 ## Hvad du lærer
 
-Hvad der sker med en model, mens flere personer detaljerer den samtidig. CadCraft Studio starter og deltager i Live TeamWork-sessionen (Del, Deltag); denne side handler om selve modellen.
+Hvad der sker med en model, mens flere personer detaljerer den samtidig. CadCraft Studio starter og deltager i TeamWork-sessionen (Del, Deltag); denne side handler om selve modellen.
 
 ## Alle arbejder samtidig
 

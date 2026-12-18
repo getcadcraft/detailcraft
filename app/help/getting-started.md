@@ -3,7 +3,7 @@ title: Getting started with DetailCraft
 summary: What DetailCraft does today, how to open it, and a first model from grids to a shop drawing in ten minutes.
 section: start
 order: 10
-keywords: start, first model, introduction, steel detailing, rebar, quick start, tutorial, overview
+keywords: start, first model, introduction, steel detailing, rebar, quick start, tutorial, overview, list of files, file list, CSV, spreadsheet, file register
 ---
 
 DetailCraft is the steel and rebar detailing app in the CadCraft family. You build a 3D model of a steel frame on grids and levels, connect it, and get what the shop needs: part and assembly marks, a bill of materials, single-part shop drawings, DSTV NC files, an IFC model, and a bending schedule for the footings.
@@ -35,7 +35,7 @@ Your models stay on your computer. Opening a model reads it in the browser, and 
 You are offline. DetailCraft works without a connection only if it was saved for offline use first: the {{ui:Save for offline}} button in the app bar then reads {{ui:Offline ready}}. See [Working offline](common:offline).
 :::
 
-**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. Files are listed in Chrome, Edge and CadCraft Studio; where saving is a download, the picture goes to the file you opened. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save.
+**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. Files are listed in Chrome, Edge and CadCraft Studio; where saving is a download, the picture goes to the file you opened. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save. In the lab build, {{ui:Save list}} under the list saves recent-files.csv, a spreadsheet file with one line for each file of this app in the recent list: name, folder, size in bytes, last changed, last opened, last saved here and your description. It includes the files past those shown, up to the twenty the app keeps, so it is a list of recent files and not of every file in a folder. In a browser the file is downloaded and the folder column is empty; CadCraft Studio asks where to save it. A file saved as a download has no size. Text that a spreadsheet would run as a formula is kept as text, with an apostrophe in front. A phone's short start card does not show the button.
 
 ## Look at the sample first
 
@@ -66,6 +66,10 @@ A new model already has grids 1 to 3 by A to B at 6000 mm and two levels, Level 
 12. Press {{key:Mod+S}} to save the model. The browser downloads `Untitled.detailcraft`.
 
 Rename the model in the {{ui:Name}} field at the top left before you save, so the file and every export carry its name.
+
+In the lab build, {{ui:Tour of the screen}} goes over the tools, the 3D view, the model list, Properties, the reports, command search and Help, one at a time, on the layout you have. Open it from {{ui:Help}} or from the start card; a part your layout does not show is skipped.
+
+In the lab build, a first start offers a short card: {{ui:Show me around}} opens it, and its second step, {{ui:Choose your layout}}, draws up to four screen layouts with the one in use selected. Pick one and the app changes at once; going on without a pick keeps what you have. The last step offers the {{ui:Tour of the screen}} for the layout you chose. The first thing you draw closes the card, and on a phone the layout step is left out.
 
 ## Where to go next
 

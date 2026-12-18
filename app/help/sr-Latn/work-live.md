@@ -1,13 +1,13 @@
 ---
-title: Detaljisanje jedne konstrukcije zajedno uz Live TeamWork
-summary: Šta se menja u DetailCraft-u dok ste u Live TeamWork sesiji iz CadCraft Studija: elementi, spojevi i temelji svih u jednom modelu, vaše sopstveno poništavanje i pridruživanje iz pregledača na istoj mreži.
+title: Detaljisanje jedne konstrukcije zajedno uz TeamWork
+summary: Šta se menja u DetailCraft-u dok ste u TeamWork sesiji iz CadCraft Studija: elementi, spojevi i temelji svih u jednom modelu, vaše sopstveno poništavanje i pridruživanje iz pregledača na istoj mreži.
 keywords: live, live teamwork, studio live, zajedno, saradnja, sesija, deli uživo, pridruži se, elementi, spojevi, kursor, pokazivač, da vidite jedni druge, imena, boja, izbor, poništavanje, domaćin
 from: 22b1de62
 ---
 
 ## Šta ćete naučiti
 
-Šta se dešava sa modelom dok više ljudi detaljiše u isto vreme. CadCraft Studio pokreće i pridružuje se Live TeamWork sesiji (Deli, Pridruži se); ova stranica govori o samom modelu.
+Šta se dešava sa modelom dok više ljudi detaljiše u isto vreme. CadCraft Studio pokreće i pridružuje se TeamWork sesiji (Deli, Pridruži se); ova stranica govori o samom modelu.
 
 ## Svi rade istovremeno
 

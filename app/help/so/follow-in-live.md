@@ -2,14 +2,14 @@
 title: Raac qof fadhi Live ah
 summary: Eeg indhaha qof kasta iyo magiciisa moodeelka, raac muuqaalka qof, ama weydii dhammaan inay raacaan muuqaalkaaga.
 keywords: live, raac, dadka, cursor, indhaha, magacyada, martigeliyaha, weydii dhammaan inay i raacaan, fasalka, soo bandhig
-from: b54c13bf
+from: b90620ba
 ---
 
-Fadhi Live TeamWork ah, DetailCraft wuxuu muujiyaa indhaha qof kasta moodeelka oo leh magiciisa iyo midabkiisa, wuxuuna ku wareeriyaa sanduuq wax kasta oo uu doortay. Liiska dadka ayaa kuu ogolaanaya inaad raacdo mid ka mid ah.
+Fadhi TeamWork ah, DetailCraft wuxuu muujiyaa indhaha qof kasta moodeelka oo leh magiciisa iyo midabkiisa, wuxuuna ku wareeriyaa sanduuq wax kasta oo uu doortay. Liiska dadka ayaa kuu ogolaanaya inaad raacdo mid ka mid ah.
 
 ## Waxa aad samaynaysaa
 
-Muuqaalkaaga u wareeji sida qof kale, iyo, martigeliyaha ahaan, weydii dhammaan inay muuqaalkaaga raacaan. Bilaabida ama ku biirida fadhiga waxay ku jirtaa CadCraft Studio; eeg [Hal qaab-dhismeed si wadajir ah u faahfaahi Live TeamWork](topic:work-live).
+Muuqaalkaaga u wareeji sida qof kale, iyo, martigeliyaha ahaan, weydii dhammaan inay muuqaalkaaga raacaan. Bilaabida ama ku biirida fadhiga waxay ku jirtaa CadCraft Studio; eeg [Hal qaab-dhismeed si wadajir ah u faahfaahi TeamWork](topic:work-live).
 
 ## Tallaabooyin
 

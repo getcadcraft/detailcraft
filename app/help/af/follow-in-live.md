@@ -2,14 +2,14 @@
 title: Volg 'n persoon in 'n Live-sessie
 summary: Sien elke persoon se wyser en naam in die model, volg iemand se aansig, of vra almal om joune te volg.
 keywords: live, volg, mense, kursor, wyser, name, gasheer, vra almal om my te volg, klaskamer, bied aan
-from: b54c13bf
+from: b90620ba
 ---
 
-In 'n Live TeamWork-sessie teken DetailCraft elke persoon se wyser in die model met hul naam en kleur, en sit 'n kassie om wat hulle gekies het. Die lys van mense laat jou een van hulle volg.
+In 'n TeamWork-sessie teken DetailCraft elke persoon se wyser in die model met hul naam en kleur, en sit 'n kassie om wat hulle gekies het. Die lys van mense laat jou een van hulle volg.
 
 ## Wat jy sal doen
 
-Skuif jou aansig saam met iemand anders s'n, en as gasheer, vra almal om joune te volg. Om die sessie te begin of by te voeg, is in CadCraft Studio; sien [Detailleer een struktuur saam met Live TeamWork](topic:work-live).
+Skuif jou aansig saam met iemand anders s'n, en as gasheer, vra almal om joune te volg. Om die sessie te begin of by te voeg, is in CadCraft Studio; sien [Detailleer een struktuur saam met TeamWork](topic:work-live).
 
 ## Stappe
 

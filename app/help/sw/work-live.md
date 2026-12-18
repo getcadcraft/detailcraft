@@ -1,13 +1,13 @@
 ---
-title: Kuchora muundo mmoja pamoja kupitia Live TeamWork
-summary: Kinachobadilika katika DetailCraft ukiwa kwenye kikao cha Live TeamWork kutoka CadCraft Studio: vipengele, miunganiko na misingi vya kila mtu katika modeli moja, kutendua kwako mwenyewe, na kujiunga kutoka kivinjari kwenye mtandao uleule.
+title: Kuchora muundo mmoja pamoja kupitia TeamWork
+summary: Kinachobadilika katika DetailCraft ukiwa kwenye kikao cha TeamWork kutoka CadCraft Studio: vipengele, miunganiko na misingi vya kila mtu katika modeli moja, kutendua kwako mwenyewe, na kujiunga kutoka kivinjari kwenye mtandao uleule.
 keywords: live, live teamwork, studio live, pamoja, kushirikiana, kikao, shiriki live, jiunge, vipengele, miunganiko, kielekezi, pointer, onana, majina, rangi, uteuzi, kutendua, mwenyeji
 from: 22b1de62
 ---
 
 ## Utakachojifunza
 
-Kinachotokea kwenye modeli wakati watu kadhaa wanaichora kwa wakati mmoja. CadCraft Studio huanzisha na kujiunga na kikao cha Live TeamWork (Shiriki, Jiunge); ukurasa huu unahusu modeli yenyewe.
+Kinachotokea kwenye modeli wakati watu kadhaa wanaichora kwa wakati mmoja. CadCraft Studio huanzisha na kujiunga na kikao cha TeamWork (Shiriki, Jiunge); ukurasa huu unahusu modeli yenyewe.
 
 ## Kila mtu anafanya kazi kwa wakati mmoja
 

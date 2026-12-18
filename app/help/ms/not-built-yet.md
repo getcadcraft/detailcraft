@@ -88,8 +88,8 @@ DetailCraft membina enam sambungan: plat gusset tupang (lihat [Plat gusset tupan
 | Belum lagi | Sebaliknya, hari ini |
 |---|---|
 | Simpan awan dan penyegerakan antara komputer | Simpan fail `.detailcraft.json` dan kongsikannya seperti mana-mana fail. Simpan awan belum tersedia lagi |
-| Kursor orang lain dan label "sedang menyunting" dalam sesi Live TeamWork; grid, aras dan fasa digabungkan item demi item | Suntingan masih digabungkan (grid, aras dan fasa digantikan sepenuhnya, perubahan kemudian menang); lihat [Perincikan satu struktur bersama, secara langsung](topic:work-live) |
-| Pautan jemputan ke sesi Live TeamWork melalui internet | Sertai dengan kod pendek pada rangkaian yang sama |
+| Kursor orang lain dan label "sedang menyunting" dalam sesi TeamWork; grid, aras dan fasa digabungkan item demi item | Suntingan masih digabungkan (grid, aras dan fasa digantikan sepenuhnya, perubahan kemudian menang); lihat [Perincikan satu struktur bersama, secara langsung](topic:work-live) |
+| Pautan jemputan ke sesi TeamWork melalui internet | Sertai dengan kod pendek pada rangkaian yang sama |
 
 ## Platform
 

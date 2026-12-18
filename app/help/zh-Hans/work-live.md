@@ -1,13 +1,13 @@
 ---
-title: 与 Live TeamWork 一起深化同一结构
-summary: 在 CadCraft Studio 的 Live TeamWork 会话中，DetailCraft 会发生哪些变化：每个人的构件、节点和基础位于同一模型中，你自己的撤销，以及从同一网络中的浏览器加入。
+title: 与 TeamWork 一起深化同一结构
+summary: 在 CadCraft Studio 的 TeamWork 会话中，DetailCraft 会发生哪些变化：每个人的构件、节点和基础位于同一模型中，你自己的撤销，以及从同一网络中的浏览器加入。
 keywords: live, live teamwork, studio live, 一起, 协作, 会话, 共享, 加入, 构件, 节点, 光标, 指针, 相互查看, 名称, 颜色, 选择, 撤销, 主持人
 from: 22b1de62
 ---
 
 ## 你将了解的内容
 
-多人同时深化同一模型时，模型会发生什么。CadCraft Studio 启动并加入 Live TeamWork 会话（共享、加入）；本页说明的是模型本身的变化。
+多人同时深化同一模型时，模型会发生什么。CadCraft Studio 启动并加入 TeamWork 会话（共享、加入）；本页说明的是模型本身的变化。
 
 ## 所有人同时工作
 

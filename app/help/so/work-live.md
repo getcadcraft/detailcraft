@@ -1,13 +1,13 @@
 ---
-title: Hal qaab-dhismeed oo wada faahfaahi Live TeamWork
-summary: Waxa isbeddela DetailCraft markaad ku jirto kulan Live TeamWork oo ka yimid CadCraft Studio: xubnaha, xiriirrada iyo aasaaska dhammaan qofka hal moodel ku jira, undo-gaaga gaarka ah, iyo ku biirista browser-ka isla shabakadda.
+title: Hal qaab-dhismeed oo wada faahfaahi TeamWork
+summary: Waxa isbeddela DetailCraft markaad ku jirto kulan TeamWork oo ka yimid CadCraft Studio: xubnaha, xiriirrada iyo aasaaska dhammaan qofka hal moodel ku jira, undo-gaaga gaarka ah, iyo ku biirista browser-ka isla shabakadda.
 keywords: live, live teamwork, studio live, wada, wada shaqayn, kulan, wadaag live, ku biir, xubnaha, xiriirrada, cursor, pointer, midkiiba midka kale, magacyada, midabka, doorashada, undo, martiqaad
 from: 22b1de62
 ---
 
 ## Waxa aad baran doontid
 
-Waxa dhaca moodelka marka dhowr qof ay isla waqtigaas faahfaahinayaan. CadCraft Studio wuxuu bilaabaa oo ku biiraa kulanka Live TeamWork (Share, Join); bogagan waxay ku saabsan yihiin moodelka laftiisa.
+Waxa dhaca moodelka marka dhowr qof ay isla waqtigaas faahfaahinayaan. CadCraft Studio wuxuu bilaabaa oo ku biiraa kulanka TeamWork (Share, Join); bogagan waxay ku saabsan yihiin moodelka laftiisa.
 
 ## Dhammaantood wax bad baa isla waqtigaas
 

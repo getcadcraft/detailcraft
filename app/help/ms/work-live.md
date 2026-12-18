@@ -1,13 +1,13 @@
 ---
-title: Reka satu struktur bersama dengan Live TeamWork
-summary: Apa yang berubah dalam DetailCraft semasa anda berada dalam sesi Live TeamWork daripada CadCraft Studio: anggota, sambungan dan asas semua orang dalam satu model, buat asal anda sendiri, dan menyertai dari pelayar pada rangkaian yang sama.
+title: Reka satu struktur bersama dengan TeamWork
+summary: Apa yang berubah dalam DetailCraft semasa anda berada dalam sesi TeamWork daripada CadCraft Studio: anggota, sambungan dan asas semua orang dalam satu model, buat asal anda sendiri, dan menyertai dari pelayar pada rangkaian yang sama.
 keywords: langsung, live teamwork, studio langsung, bersama, kerjasama, sesi, kongsi langsung, sertai, anggota, sambungan, kursor, penunjuk, lihat antara satu sama lain, nama, warna, pilihan, buat asal, hos
 from: 22b1de62
 ---
 
 ## Apa yang anda akan pelajari
 
-Apa yang berlaku kepada model apabila beberapa orang memerinci model yang sama pada masa yang sama. CadCraft Studio memulakan dan menyertai sesi Live TeamWork (Kongsi, Sertai); halaman ini tentang model itu sendiri.
+Apa yang berlaku kepada model apabila beberapa orang memerinci model yang sama pada masa yang sama. CadCraft Studio memulakan dan menyertai sesi TeamWork (Kongsi, Sertai); halaman ini tentang model itu sendiri.
 
 ## Semua orang bekerja serentak
 

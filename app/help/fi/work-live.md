@@ -1,13 +1,13 @@
 ---
-title: Mallinna rakenne yhdessä Live TeamWorkin kanssa
-summary: Mitä DetailCraftissa muuttuu, kun olet CadCraft Studion Live TeamWork -istunnossa: kaikkien sauvat, liitokset ja perustukset yhdessä mallissa, oma kumoaminen ja liittyminen selaimesta samassa verkossa.
+title: Mallinna rakenne yhdessä TeamWorkin kanssa
+summary: Mitä DetailCraftissa muuttuu, kun olet CadCraft Studion TeamWork -istunnossa: kaikkien sauvat, liitokset ja perustukset yhdessä mallissa, oma kumoaminen ja liittyminen selaimesta samassa verkossa.
 keywords: live, live teamwork, studio live, yhdessä, yhteistyö, istunto, jaa live, liity, sauvat, liitokset, osoitin, nimet, väri, valinta, kumoa, isäntä
 from: 22b1de62
 ---
 
 ## Mitä opit
 
-Mitä mallille tapahtuu, kun useat ihmiset detaljoivat sitä yhtä aikaa. CadCraft Studio käynnistää ja liittää Live TeamWork -istunnon (Jaa, Liity); tämä sivu kertoo itse mallista.
+Mitä mallille tapahtuu, kun useat ihmiset detaljoivat sitä yhtä aikaa. CadCraft Studio käynnistää ja liittää TeamWork -istunnon (Jaa, Liity); tämä sivu kertoo itse mallista.
 
 ## Kaikki työskentelevät yhtä aikaa
 

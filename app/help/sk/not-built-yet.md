@@ -88,8 +88,8 @@ DetailCraft vytvára šesť druhov spojov: uzlový plech diagonály (pozri [Uzlo
 | Zatiaľ nie | Namiesto toho dnes |
 |---|---|
 | Ukladanie do cloudu a synchronizácia medzi počítačmi | Ukladajte súbory `.detailcraft.json` a zdieľajte ich ako ľubovoľný súbor. Ukladanie do cloudu zatiaľ nie je k dispozícii |
-| Kurzory iných ľudí a štítky "upravuje" v relácii Live TeamWork; mriežky, úrovne a fázy zlúčené položku po položke | Úpravy sa stále zlučujú (mriežky, úrovne a fázy sa zlúčia celé, platí neskoršia zmena); pozri [Spoločné detailovanie jednej konštrukcie naživo](topic:work-live) |
-| Pozývacie odkazy na reláciu Live TeamWork cez internet | Pripojte sa krátkym kódom v rovnakej sieti |
+| Kurzory iných ľudí a štítky "upravuje" v relácii TeamWork; mriežky, úrovne a fázy zlúčené položku po položke | Úpravy sa stále zlučujú (mriežky, úrovne a fázy sa zlúčia celé, platí neskoršia zmena); pozri [Spoločné detailovanie jednej konštrukcie naživo](topic:work-live) |
+| Pozývacie odkazy na reláciu TeamWork cez internet | Pripojte sa krátkym kódom v rovnakej sieti |
 
 ## Platformy
 

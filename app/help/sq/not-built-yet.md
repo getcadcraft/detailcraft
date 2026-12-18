@@ -88,8 +88,8 @@ DetailCraft ndërton gjashtë lidhje: një pllakë lidhëse diagonale (shih [Pll
 | Ende jo | Në vend të kësaj, sot |
 |---|---|
 | Ruajtja në cloud dhe sinkronizimi midis kompjuterëve | Ruaj skedarët `.detailcraft.json` dhe ndaji ashtu si çdo skedar. Ruajtja në cloud nuk është e disponueshme ende |
-| Kursorët e të tjerëve dhe etiketat "po redakton" në një sesion Live TeamWork; rrjetat, nivelet dhe fazat e bashkuara artikull për artikull | Redaktimet bashkohen akoma (rrjetat, nivelet dhe fazat shkojnë të tëra, ndryshimi i fundit fiton); shih [Detajo një strukturë bashkë, drejtpërdrejt](topic:work-live) |
-| Lidhjet e ftesës për një sesion Live TeamWork përmes internetit | Bashkohu me një kod të shkurtër në të njëjtin rrjet |
+| Kursorët e të tjerëve dhe etiketat "po redakton" në një sesion TeamWork; rrjetat, nivelet dhe fazat e bashkuara artikull për artikull | Redaktimet bashkohen akoma (rrjetat, nivelet dhe fazat shkojnë të tëra, ndryshimi i fundit fiton); shih [Detajo një strukturë bashkë, drejtpërdrejt](topic:work-live) |
+| Lidhjet e ftesës për një sesion TeamWork përmes internetit | Bashkohu me një kod të shkurtër në të njëjtin rrjet |
 
 ## Platformat
 

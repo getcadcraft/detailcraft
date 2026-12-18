@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork bilan bitta inshootni birgalikda detallashtirish
-summary: CadCraft Studio dagi Live TeamWork seansida DetailCraft da nima oʻzgaradi: hammaning elementlari, birikmalari va poydevorlari bitta modelda, oʻz bekor qilishingiz va brauzerdan bir xil tarmoqqa qoʻshilish.
+title: TeamWork bilan bitta inshootni birgalikda detallashtirish
+summary: CadCraft Studio dagi TeamWork seansida DetailCraft da nima oʻzgaradi: hammaning elementlari, birikmalari va poydevorlari bitta modelda, oʻz bekor qilishingiz va brauzerdan bir xil tarmoqqa qoʻshilish.
 keywords: live, live teamwork, studio live, birga, hamkorlik, seans, live ulashish, qoʻshilish, elementlar, birikmalar, kursor, koʻrsatkich, bir-birini koʻrish, nomlar, rang, tanlov, bekor qilish, xost
 from: 22b1de62
 ---
 
 ## Siz nimani oʻrganasiz
 
-Bir nechta kishi bir vaqtning oʻzida modelni detallashtirganda unga nima boʻladi. CadCraft Studio Live TeamWork seansini boshlaydi va unga qoʻshiladi (**Ulashish**, **Qoʻshilish**); bu sahifa modelning oʻzi haqida.
+Bir nechta kishi bir vaqtning oʻzida modelni detallashtirganda unga nima boʻladi. CadCraft TeamWork TeamWork seansini boshlaydi va unga qoʻshiladi (**Ulashish**, **Qoʻshilish**); bu sahifa modelning oʻzi haqida.
 
 ## Hamma bir vaqtda ishlaydi
 

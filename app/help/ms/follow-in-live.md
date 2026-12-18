@@ -2,14 +2,14 @@
 title: Ikut seseorang dalam sesi Live
 summary: Lihat penunjuk dan nama setiap orang dalam model, ikut paparan seseorang, atau minta semua orang mengikut paparan anda.
 keywords: live, ikut, orang, kursor, penunjuk, nama, hos, minta semua orang mengikut saya, bilik darjah, bentang
-from: b54c13bf
+from: b90620ba
 ---
 
-Dalam sesi Live TeamWork, DetailCraft melukis penunjuk setiap orang dalam model dengan nama dan warnanya, dan meletakkan kotak di sekeliling apa yang mereka pilih. Senarai orang membolehkan anda mengikut salah seorang daripada mereka.
+Dalam sesi TeamWork, DetailCraft melukis penunjuk setiap orang dalam model dengan nama dan warnanya, dan meletakkan kotak di sekeliling apa yang mereka pilih. Senarai orang membolehkan anda mengikut salah seorang daripada mereka.
 
 ## Apa yang akan anda lakukan
 
-Alihkan paparan anda mengikut paparan orang lain, dan, sebagai hos, minta semua orang mengikut paparan anda. Memulakan atau menyertai sesi dilakukan dalam CadCraft Studio; lihat [Perincian satu struktur bersama Live TeamWork](topic:work-live).
+Alihkan paparan anda mengikut paparan orang lain, dan, sebagai hos, minta semua orang mengikut paparan anda. Memulakan atau menyertai sesi dilakukan dalam CadCraft Studio; lihat [Perincian satu struktur bersama TeamWork](topic:work-live).
 
 ## Langkah
 

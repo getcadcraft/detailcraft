@@ -2,14 +2,14 @@
 title: Følg en person i en Live-økt
 summary: Se hver persons peker og navn i modellen, følg noens visning, eller be alle om å følge din.
 keywords: live, følg, personer, markør, peker, navn, vert, be alle om å følge meg, klasserom, presenter
-from: b54c13bf
+from: b90620ba
 ---
 
-I en Live TeamWork-økt tegner DetailCraft hver persons peker i modellen med navn og farge, og setter en boks rundt det de har valgt. Personlisten lar deg følge en av dem.
+I en TeamWork-økt tegner DetailCraft hver persons peker i modellen med navn og farge, og setter en boks rundt det de har valgt. Personlisten lar deg følge en av dem.
 
 ## Hva du gjør
 
-Flytt visningen din sammen med en annen persons, og som vert, be alle om å følge din. Å starte eller bli med i økten gjøres i CadCraft Studio; se [Detaljer én konstruksjon sammen med Live TeamWork](topic:work-live).
+Flytt visningen din sammen med en annen persons, og som vert, be alle om å følge din. Å starte eller bli med i økten gjøres i CadCraft Studio; se [Detaljer én konstruksjon sammen med TeamWork](topic:work-live).
 
 ## Steg
 

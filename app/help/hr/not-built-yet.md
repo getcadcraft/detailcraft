@@ -88,8 +88,8 @@ DetailCraft izrađuje šest veza: čvornu ploču sprega (vidi [Čvorne ploče sp
 | Još nije | Umjesto toga, za sada |
 |---|---|
 | Spremanje u oblak i sinkronizacija među računalima | Spremite `.detailcraft.json` datoteke i dijelite ih kao bilo koju datoteku. Spremanje u oblak još nije dostupno |
-| Tuđi kursori i oznake „uređuje“ u sesiji Live TeamWork; mreže, razine i faze spajane stavku po stavku | Promjene se i dalje spajaju (mreže, razine i faze idu cijele, kasnija promjena pobjeđuje); vidi [Zajedno uređujte jednu konstrukciju uživo](topic:work-live) |
-| Pozivnice za sesiju Live TeamWork preko interneta | Pridružite se kratkim kodom na istoj mreži |
+| Tuđi kursori i oznake „uređuje“ u sesiji TeamWork; mreže, razine i faze spajane stavku po stavku | Promjene se i dalje spajaju (mreže, razine i faze idu cijele, kasnija promjena pobjeđuje); vidi [Zajedno uređujte jednu konstrukciju uživo](topic:work-live) |
+| Pozivnice za sesiju TeamWork preko interneta | Pridružite se kratkim kodom na istoj mreži |
 
 ## Platforme
 

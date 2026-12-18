@@ -88,8 +88,8 @@ DetailCraft réalise six connexions : un gousset de contreventement (voir [Gouss
 | Pas encore | Aujourd'hui, à la place |
 |---|---|
 | Synchronisation et enregistrement dans le cloud entre ordinateurs | Enregistrez des fichiers `.detailcraft` et partagez-les comme tout fichier. Le stockage cloud n'est pas encore disponible |
-| Curseurs des autres personnes et étiquettes « en cours de modification » dans une session Live TeamWork ; grilles, niveaux et phases fusionnés élément par élément | Les modifications sont toujours fusionnées (grilles, niveaux et phases en bloc, la modification la plus récente l'emporte) ; voir [Détailler une structure à plusieurs, en direct](topic:work-live) |
-| Liens d'invitation à une session Live TeamWork sur Internet | Rejoignez avec un code court sur le même réseau |
+| Curseurs des autres personnes et étiquettes « en cours de modification » dans une session TeamWork ; grilles, niveaux et phases fusionnés élément par élément | Les modifications sont toujours fusionnées (grilles, niveaux et phases en bloc, la modification la plus récente l'emporte) ; voir [Détailler une structure à plusieurs, en direct](topic:work-live) |
+| Liens d'invitation à une session TeamWork sur Internet | Rejoignez avec un code court sur le même réseau |
 
 ## Plateformes
 
