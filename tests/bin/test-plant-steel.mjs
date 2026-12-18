@@ -2,12 +2,12 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * test-plant-steel.mjs: plant steel in DetailCraft's model (0.13 FX.745): a rack and a platform written as real members, regeneration keeping ids and connections,
- * guard rails and ladders as parts, marks (HR, LD), shop sheets per mark, a file round trip.   node tools/detailcraft-test/test-plant-steel.mjs
+ * guard rails and ladders as parts, marks (HR, LD), shop sheets per mark, a file round trip.   node bin/test-plant-steel.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

@@ -8,7 +8,7 @@
  * specification of this XML. Everything written here is what that sample shows; what it cannot settle is not written, or is
  * written exactly as the sample has it, and is listed under NOT CONFIRMED below. Do not add to the format from memory or guesswork.
  *
- * THE XML, as the sample has it, byte for byte (tools/detailcraft-test/test-zeman.mjs rebuilds the sample's file from its values):
+ * THE XML, as the sample has it, byte for byte (tests/bin/test-zeman.mjs rebuilds the sample's file from its values):
  *   UTF-8 with a byte order mark, CRLF line ends, two-space indents, NO line end after the closing </WIA>.
  *   Line 1  <?xml version="1.0" encoding="utf-8"?>
  *   Line 2  <!--File written 2026-11-19 15:19:22 by Zeman Export Tool-->   (the time of writing, local time)

@@ -2,7 +2,7 @@
 /* i18n-ignore-file — check ids and clause names; the words the person reads come from the language file (fnd.*) */
 /**
  * foundation.js — design checks for footings, combined footings and mats, and calculators for pile groups and cantilever retaining walls
- * (0.8 round 2, EG.5). No DOM: tools/detailcraft-test/test-foundation.mjs runs it in Node.
+ * (0.8 round 2, EG.5). No DOM: tests/bin/test-foundation.mjs runs it in Node.
  *
  *   checkFooting(footing, loads, soil) → { checks: [check], pressure, ... }   bearing, sliding, overturning (service) and shear, punching, flexure,
  *                                                                    development, minimum steel and depth (strength, ACI 318-19 chapters 13, 22, 25)

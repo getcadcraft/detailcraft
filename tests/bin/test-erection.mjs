@@ -3,13 +3,13 @@
 /**
  * test-erection.mjs — the erection plan behind the erection movie (0.8 round 2, EG.72): crane chart reading, picks and weights, the
  * erection order, radius / capacity / hook height by hand, two cranes working at once, the Problems, the movie data and the movie file.
- *   node tools/detailcraft-test/test-erection.mjs
+ *   node bin/test-erection.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

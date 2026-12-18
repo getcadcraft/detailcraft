@@ -2,11 +2,11 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * test-foundation-3.mjs — EG.5, round 3 (detail_PART_3): settlement, punching at an edge or a corner, and the flexible mat on springs, each against a
- * closed form or a hand calculation written out below.   node tools/detailcraft-test/test-foundation-3.mjs
+ * closed form or a hand calculation written out below.   node bin/test-foundation-3.mjs
  */
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const F = await import(pathToFileURL(path.join(REPO, 'public_html/assets/apps/detailcraft/dev/foundation.js')).href);
 let pass = 0, fail = 0;
 const ok = (c, m, x) => { if (c) pass++; else { fail++; console.log('FAIL ' + m + (x !== undefined ? ' — ' + JSON.stringify(x) : '')); } };

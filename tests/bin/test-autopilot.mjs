@@ -3,12 +3,12 @@
 /**
  * test-autopilot.mjs — connection autopilot (0.8 round 2, EG.73): which joint gets which connection, sizes by hand, the end shear's bolt
  * count (AISC 360-16 J3.6 numbers), the upgrade to an end plate, joints left for the person, one undo step, nothing added twice.
- *   node tools/detailcraft-test/test-autopilot.mjs
+ *   node bin/test-autopilot.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
