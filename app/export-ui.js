@@ -145,7 +145,7 @@ export function mountExports(ctx) {
 
   function exportNest() {
     const T = cutListTables(nestResult()), plates = plateCutTable(ctx.built, ctx.marks);
-    download(safeName() + ' ' + tr('nest.file') + '.csv', '\ufeff' + sectionsCsv([[tr('nest.summary'), T.summary], [tr('nest.bars'), T.bars], ...(plates.length ? [[tr('nest.plates'), plates]] : [])]), 'text/csv');
+    download(safeName() + ' ' + tr('nest.file') + '.csv', '\ufeff' + sectionsCsv([[tr('nest.summary'), T.summary], [tr('nest.bars'), T.bars], ...(T.splices.length ? [[tr('nest.splices', { n: T.splices.at(-1)[3] }), T.splices]] : []), ...(plates.length ? [[tr('nest.plates'), plates]] : [])]), 'text/csv');
     print(tr('nest.saved'));
   }
   function exportReport() {

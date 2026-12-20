@@ -1130,6 +1130,47 @@ section('Cut-list nesting into stock lengths with kerf (D24)');
 }
 
 // ---------------------------------------------------------------------------
+section('Cut list with shop splices (nest-splice.js)');
+{
+  const N = await load('nest.js'), Sp = await load('nest-splice.js');
+  const pc = (length, count, o = {}) => ({ mark: 'a' + length, profile: 'W8x13', material: 'A992', length, count, ...o });
+  const cut = (pieces, o = {}) => N.nestBars(pieces, { stock: [6000], kerf: 5, splice: { min: 1000 }, ...o });
+  const all = (r) => r.groups.flatMap((g) => g.bars.flatMap((b) => b.cuts));
+  // every piece is there in full, nothing shorter than the least, no bar overfilled
+  const sound = (r, pieces, min = 1000) => {
+    const want = pieces.reduce((t, p) => t + p.length * p.count, 0), got = all(r).reduce((t, c) => t + c.length, 0);
+    const by = new Map(); for (const c of all(r)) if (c.of) by.set(c.of, [...(by.get(c.of) || []), c]);
+    return near(want, got, 0.5) && all(r).every((c) => !c.of || c.length >= min) && r.groups.every((g) => g.bars.every((b) => b.cuts.reduce((t, c) => t + c.length, 0) + 5 * (b.cuts.length - 1) <= b.stock + 1e-6))
+      && [...by.values()].every((l) => { l.sort((p, q) => p.seg - q.seg); return l.length === l[0].segs && l.every((c, i) => c.seg === i + 1 && near(c.at, i ? l[i - 1].at + l[i - 1].length : 0)); });
+  };
+  const P5 = [pc(3900, 6)], plain = N.nestBars(P5, { stock: [6000], kerf: 5 }), sp = cut(P5);
+  ok(plain.totals.bars === 6 && plain.totals.splices === 0 && sp.totals.bars === 4 && sp.totals.splices === 2 && sound(sp, P5), 'six 3.9 m pieces: 6 bars of 6 m whole, 4 with two splices (' + sp.totals.bars + ', ' + sp.totals.splices + ')');
+  const long = [pc(8000, 1), pc(13000, 1)], l = cut(long), L = N.spliceList(l);
+  ok(l.groups[0].tooLong.length === 0 && L.find((r) => r.length === 8000).at.length === 1 && L.find((r) => r.length === 13000).at.length === 2 && sound(l, long), 'longer than a bar: 8 m in two, 13 m in three');
+  ok(cut([pc(18500, 1)]).groups[0].tooLong.join() === 'a18500', 'what does not fit in three bars is still listed as too long');
+  ok(cut([pc(8000, 1, { whole: true }), pc(4000, 6, { whole: true })]).totals.splices === 0 && cut([pc(8000, 1, { whole: true })]).groups[0].tooLong.length === 1, 'a piece to keep whole is never spliced');
+  const z = cut([pc(8000, 2, { zones: [[2500, 3000]] })]), zs = N.spliceList(z);
+  ok(zs.length === 1 && zs[0].count === 2 && zs[0].at[0] >= 2500 && zs[0].at[0] <= 3000, 'the splice stands where the piece allows it: ' + zs[0].at.join());
+  ok(cut([pc(8000, 1, { zones: [[500, 900]] })]).groups[0].tooLong.length === 1, 'and with no place for it, the piece is not cut');
+  const mix = [pc(5200, 7), pc(3100, 9), pc(2300, 11), pc(7400, 3), pc(1500, 4)], mx = cut(mix), whole = cut(mix.map((p) => (p.length > 6000 ? p : { ...p, whole: true })));
+  ok(sound(mx, mix) && mx.totals.bars <= whole.totals.bars, 'a mixed list: complete, and no more bars than with whole pieces (' + mx.totals.bars + ' against ' + whole.totals.bars + ')');
+  const T = N.cutListTables(l);
+  ok(T.splices.length === L.length + 2 && T.splices.at(-1)[3] === '3' && T.bars.some((r) => /a8000 \(1\/2\) /.test(r[3])) && N.cutListTables(plain).splices.length === 0, 'the tables: each piece says which it is, and the splices have their own');
+  // from a model: away from holes, copes and welded plates, of every part with the mark
+  const m = new Md.Model(Md.starterState('Splices'));
+  let b1;
+  m.change('set', (tx) => {
+    b1 = tx.addMember({ type: 'beam', profile: 'W12x26', start: [0, 0, 4000], end: [8000, 0, 4000] });
+    tx.addHole(b1, { face: 'web', x: 3000, y: 0, d: 20 });
+    tx.setAttach([tx.addMember({ type: 'plate', profile: 'PL10x80', start: [5000, 50, 3850], end: [5000, 50, 4150], position: 'middle', rotation: 90 })], b1, 5);
+  });
+  const b = build(m.state), mk = Mk.markParts(b), zn = Sp.spliceZones(b, [b1], 150);
+  ok(zn.length === 3 && near(zn[0][1], 2840) && near(zn[1][0], 3160) && zn[1][1] < 4850 && zn[1][1] > 4700 && zn[2][0] > 5150 && zn[2][0] < 5300, 'zones of a beam with a hole at 3000 and a plate at 5000', JSON.stringify(zn));
+  const from = N.piecesFromMarks(mk, b, { keep: 'w12* xx' }), no = N.piecesFromMarks(mk, b, { keep: 'W12' });
+  ok(from.length === 1 && from[0].whole === true && no[0].whole === false && !('zones' in N.piecesFromMarks(mk)[0]), 'never splice: by mark or profile, * for all that start so');
+}
+
+// ---------------------------------------------------------------------------
 section('Straight steel stair from rise, going and width (D23, geometry)');
 {
   const St = await load('stair.js');
