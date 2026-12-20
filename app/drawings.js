@@ -133,11 +133,37 @@ function sheetBuilder() {
       const free = cands.find(([x, y, o]) => { const b = textBox(s, x, y, h, o); return !S.taken.some((t) => overlap(t, b)); }) || cands[0];
       S.label(s, free[0], free[1], h, free[2]);
     },
+    /**
+     * The marks of what stands at one place (paper x, top), written above y (its own top, or the member's when it stands inside it):
+     * over the place, or beside it when side is −1 or 1 (a weld's arrow comes from the other side); further off where that spot is
+     * taken. Away from its place a mark gets a leader line.
+     */
+    marksAt(marks, { x, top, y = top, side = 0 }, h = 2.2, o = {}) {
+      const s = marks.join(', '), opt = { align: 'center', ...o }, w = textWidth(s, h, opt.bold), x0 = x + side * (w / 2 + 1);
+      const ats = [0, 1, 2, 3, 4].flatMap((i) => [0, 4, -4, 8, -8, 12, -12].map((dx) => [x0 + dx, y + 2 + i * (h + 1.4)]));
+      const [lx, ly] = ats.find((p) => S.open(textBox(s, p[0], p[1], h, opt))) || ats[0];
+      if (lx !== x0 || ly > top + 2.1) {
+        const u = ly - 0.6, at = Math.min(Math.max(x, lx - w / 2), lx + w / 2);
+        S.P([[x, top], [at, u]], { w: 0.18 });
+        S.P([[lx - w / 2, u], [lx + w / 2, u]], { w: 0.18 });
+      }
+      S.T(s, lx, ly, h, opt);
+      labels.push(...marks);
+      S.taken.push(textBox(s, lx, ly, h, opt));
+    },
+    /** Is this box on the sheet, under its heading, and off everything placed before? */
+    open: (b) => onSheet(b) && !S.taken.some((t) => overlap(t, b)),
     taken: [],
     welds: [],
-    /** An AWS fillet weld symbol with its arrow at tip (paper mm); dir 1 = the reference line runs right, −1 left. */
-    weldSymbol(tip, size, { allAround = false, dir = 1 } = {}) {
-      const kx = tip[0] + dir * 5, ky = tip[1] + 6;                      // the leader's knee = the reference line's start
+    /** An AWS fillet weld symbol with its arrow at tip (paper mm); dir 1 = the reference line runs right, −1 left, the other way or higher where that spot is taken. */
+    weldSymbol(tip, size, { allAround = false, dir: want = 1 } = {}) {
+      const box = (d, up) => ({ x0: tip[0] + Math.min(d * 5, d * 19) - 0.5, x1: tip[0] + Math.max(d * 5, d * 19) + 0.5, y0: tip[1] + up - 3.2, y1: tip[1] + up + 0.5 });
+      const ways = [6, 9.5, 13, 16.5, 20].flatMap((up) => [[want, up], [-want, up]]);
+      const spot = (f, d, u) => ({ x0: tip[0] + d * 5 * f, x1: tip[0] + d * 5 * f, y0: tip[1] + u * f, y1: tip[1] + u * f });   // a point of the leader
+      const through = (d, u) => [0.2, 0.4, 0.6, 0.8].some((f) => S.taken.some((t) => overlap(t, spot(f, d, u))));
+      const open = ways.filter(([d, u]) => S.open(box(d, u)));
+      const [dir, up] = open.find(([d, u]) => !through(d, u)) || open[0] || ways[0];
+      const kx = tip[0] + dir * 5, ky = tip[1] + up;                     // the leader's knee = the reference line's start
       S.P([tip, [kx, ky]], { w: 0.18 });
       const a = Math.atan2(ky - tip[1], kx - tip[0]), ah = 1.6, aw = 0.55;   // a filled arrowhead at the joint
       S.P([tip, [tip[0] + ah * Math.cos(a) - aw * Math.sin(a), tip[1] + ah * Math.sin(a) + aw * Math.cos(a)], [tip[0] + ah * Math.cos(a) + aw * Math.sin(a), tip[1] + ah * Math.sin(a) - aw * Math.cos(a)]], { w: 0.18, closed: true, fill: true });
@@ -146,7 +172,7 @@ function sheetBuilder() {
       const t0 = Math.min(kx, rx) + 6;                                   // fillet: upright leg on the left, below the line (arrow side)
       S.P([[t0, ky], [t0, ky - 2.6], [t0 + 2.6, ky]], { w: 0.18, closed: true });
       S.T(String(size), t0 - 0.8, ky - 2.4, 2, { align: 'right' });
-      S.taken.push({ x0: Math.min(kx, rx) - 0.5, x1: Math.max(kx, rx) + 0.5, y0: ky - 3.2, y1: ky + 0.5 });
+      S.taken.push(box(dir, up));
       if (allAround) S.C([kx, ky], 1.2, { w: 0.18 });
       S.welds.push({ x: tip[0], y: tip[1], size, allAround });
     },
@@ -161,6 +187,8 @@ function textBox(s, x, y, h, o = {}) {
   const pts = [[dx, -0.25 * h], [dx + w, -0.25 * h], [dx + w, h], [dx, h]].map(([u, v]) => [x + u * c - v * sn, y + u * sn + v * c]);
   return { x0: Math.min(...pts.map((p) => p[0])) - 0.4, x1: Math.max(...pts.map((p) => p[0])) + 0.4, y0: Math.min(...pts.map((p) => p[1])) - 0.4, y1: Math.max(...pts.map((p) => p[1])) + 0.4 };
 }
+/** Inside the frame and under the sheet's heading. */
+const onSheet = (b) => b.x0 > 11 && b.x1 < SHEET.w - 11 && b.y1 < SHEET.h - 26;
 const overlap = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
 /** Unique sorted values (within tol). */
@@ -599,19 +627,23 @@ export function assemblySheet(built, marks, row, i) {
   const flangeUnder = k0 === 'I' || k0 === 'C' ? p.depth / 2 - p.tf : k0 === 'RHS' || k0 === 'CHS' ? p.depth / 2 - p.t : null;
   const frontOcc = webFar === null ? [] : [out.map(([x, v]) => [X(x), Yf(v)])];
   const behindWeb = (b) => webFar !== null && Math.min(...b.pts.map((q) => q[1])) >= webFar - 0.01;
+  const places = [];   // where the plates' marks go: { x, y, marks, ids }
   for (const b of boxes) {
     const pts = projBox(b, 0, 2, X, Yf);
     drawHidden(S, pts, STYLE.outline, true, behindWeb(b) ? frontOcc : [], STYLE.hidden);
     S.region('part:' + b.part.id, pts);
     const top = Math.max(...pts.map((q) => q[1])), cx = pts.reduce((s, q) => s + q[0], 0) / pts.length;
-    S.label(b.mark, cx, top + 2, 2.2, { align: 'center' });
+    const at = places.find((q) => Math.abs(q.x - cx) < 1 && Math.abs(q.y - top) < 1);   // a plate on each side of the web: one label for the two
+    if (!at) places.push({ x: cx, y: top, marks: [b.mark], ids: [b.part.id] }); else { at.ids.push(b.part.id); if (!at.marks.includes(b.mark)) at.marks.push(b.mark); }
   }
+  // a plate inside the member's outline has its mark above the member, not over its lines; a welded one leaves the arrow's side free
+  const welded = new Set(G.welds.flatMap((w) => w.between)), xMidPaper = (X(ex[0]) + X(ex[1])) / 2;
+  for (const q of places.sort((a, b) => a.x - b.x)) S.marksAt(q.marks, { x: q.x, top: q.y, y: !face && q.y < Yf(h2) + 0.1 && q.y > Yf(-h2) ? Yf(h2) : q.y, side: !q.ids.some((id) => welded.has(id)) ? 0 : q.x <= xMidPaper ? -1 : 1 });
   // a face-on main plate carries its mark inside its face (above it sits the flange's)
   if (face) { const a = main.outline ? corners.filter((q) => q[0] < 0.5).map((q) => q[1]) : [-h2, h2]; S.label(mainMark, X(L * 0.7), Yf((Math.min(...a) + (a.length ? Math.max(...a) : h2)) / 2), 2.6, { align: 'center', bold: true }); }
-  else S.label(mainMark, X((ex[0] + ex[1]) / 2), Yf(ev[1]) + 2.5, 2.6, { align: 'center', bold: true });
+  else S.marksAt([mainMark], { x: X((ex[0] + ex[1]) / 2), top: Yf(ev[1]) + 0.5 }, 2.6, { bold: true });
   drawHoles(S, holes, 0, 2, 1, X, Yf, 1 / nv);
   // weld symbols: at each welded part's joint with the main part (the top corner where they meet), one per part
-  const xMidPaper = (X(ex[0]) + X(ex[1])) / 2;
   for (const w of G.welds) {
     const b = boxes.find((bx) => w.between.includes(bx.part.id));
     if (!b) continue;
@@ -629,6 +661,8 @@ export function assemblySheet(built, marks, row, i) {
       const xc = bx1 <= L / 2 ? Math.max(0, bx1) : Math.min(L, bx0);
       tip = [X(xc), Yf(Math.min(bv1, h2))];
     }
+    // the same weld at the same spot (a plate on each side of the web) is one symbol; the notes count the places
+    if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size && q.allAround === !!w.allRound)) continue;
     S.weldSymbol(tip, w.size, { allAround: !!w.allRound, dir: tip[0] <= xMidPaper ? 1 : -1 });
   }
 
@@ -648,8 +682,10 @@ export function assemblySheet(built, marks, row, i) {
     const vsFront = uniq([ev[0], ev[1], ...holes.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...boxes.flatMap((b) => { const v = b.pts.map((q) => q[2]); return [Math.min(...v), Math.max(...v)]; })]);
     S.chainV(vsFront, Yf, X(ex[1]) + 8, X(ex[1]) + 1, 7, 'front');
   }
-  const fTitle = nx === nv ? ratio(nx) : t('sheet.view.two-scales', { length: ratio(nx), depth: ratio(nv) });
-  S.T(t('sheet.view.front') + '  ' + fTitle, X0, Yf(ev[1]) + 4 + 5 * Math.min(k, 1), 2.8, { bold: true });
+  const fTitle = t('sheet.view.front') + '  ' + (nx === nv ? ratio(nx) : t('sheet.view.two-scales', { length: ratio(nx), depth: ratio(nv) }));
+  // over the marks and weld symbols that stand where it goes
+  const yTitle = Yf(ev[1]) + 4 + 5 * Math.min(k, 1), over = S.taken.filter((b) => b.x0 < X0 + textWidth(fTitle, 2.8, true) + 3 && b.y1 > yTitle - 2).map((b) => b.y1 + 2.5);
+  S.T(fTitle, X0, Math.max(yTitle, Math.min(Math.max(yTitle, ...over), Hs - 31 * Math.min(k, 1))), 2.8, { bold: true });
 
   // ---- top view (from above the main part's v): flange holes, plate widths ----
   // the top flange's outline (a mitre's ends where its cut face crosses the top of the section)

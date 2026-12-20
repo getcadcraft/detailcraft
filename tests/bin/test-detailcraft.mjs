@@ -2053,6 +2053,35 @@ section('IFC import (cc-ifc)');
 }
 
 // ---------------------------------------------------------------------------
+section('Assembly drawings: plate marks and weld symbols that stay readable');
+{
+  const { textWidth } = await load('pdf.js');
+  const m = new Md.Model(Md.starterState('Marks'));
+  let beam;
+  m.change('set', (tx) => {
+    beam = tx.addMember({ type: 'beam', profile: 'W16x36', start: [0, 0, 4000], end: [6000, 0, 4000] });
+    const ids = [];
+    // a wide and a narrow stiffener on the two sides of the web at each place, the last two places close together
+    for (const x of [1500, 3000, 4500, 4580]) for (const [y, w] of [[-50, 85], [60, 110]]) ids.push(tx.addMember({ type: 'plate', profile: 'PL10x' + w, start: [x, y, 3820], end: [x, y, 4180], position: 'middle', rotation: 90 }));
+    tx.setAttach(ids, beam, 5);
+  });
+  const b = build(m.state), mk = Mk.markParts(b);
+  const box = (it) => { const w = textWidth(it.s, it.h, it.bold), dx = it.align === 'center' ? -w / 2 : it.align === 'right' ? -w : 0; return [it.x + dx, it.y, it.x + dx + w, it.y + 0.75 * it.h]; };
+  for (const paper of ['A4', 'A3', 'A1']) {
+    const sh = Dw.drawingSet(m.state, b, mk, { date: '2026-12-17', paper }).sheets.find((x) => x.id === 'assembly:' + mk.asmMark.get(beam));
+    const main = mk.partMark.get(beam), subs = [...new Set(sh.asm.subs.map((q) => mk.partMark.get(q.id)))];
+    const marks = sh.items.filter((i) => i.k === 'text' && i.h === 2.2 && i.s.split(', ').every((q) => subs.includes(q)) && i.align === 'center');
+    ok(subs.length === 2 && marks.length === 4 && marks.every((i) => i.s.split(', ').length === 2), paper + ': one label for the two plates at each place', marks.map((i) => i.s).join(' | '));
+    const front = sh.items.filter((i) => i.k === 'text' && !i.rot && (marks.includes(i) || (i.s === main && i.bold) || i.s === '5' || (i.bold && i.h === 2.8)));
+    const hit = front.flatMap((p, i) => front.slice(i + 1).filter((q) => { const [a, c] = [box(p), box(q)]; return Math.min(a[2], c[2]) - Math.max(a[0], c[0]) > 0.1 && Math.min(a[3], c[3]) - Math.max(a[1], c[1]) > 0.1; }).map((q) => p.s + ' / ' + q.s));
+    ok(front.length >= 8 && hit.length === 0, paper + ': marks, weld sizes and the view title clear of each other', hit.join('; '));
+    ok(sh.welds.length === 4, paper + ': one weld symbol for the two sides of the web');
+    const segs = sh.items.filter((i) => i.k === 'path' && i.w === 0.5).flatMap((i) => i.pts.map((p, j) => [p, i.pts[(j + 1) % i.pts.length]]));   // the member's own lines
+    ok(marks.every((i) => { const [x0, y0, x1, y1] = box(i); return !segs.some(([p, q]) => Math.abs(p[1] - q[1]) < 1e-6 && p[1] > y0 && p[1] < y1 && Math.max(p[0], q[0]) > x0 && Math.min(p[0], q[0]) < x1); }), paper + ': no mark on the flange lines');
+  }
+}
+
+// ---------------------------------------------------------------------------
 section('Assistants and scripts: DetailCraft\'s live tools (X.12)');
 {
   const AG = await load('agents.js');
