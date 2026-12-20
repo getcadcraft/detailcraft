@@ -1886,6 +1886,21 @@ section('Drawings as DWG and DXF (D4)');
   // pens → layers
   const pens = O.layersOf(set.sheets[8]).map((l) => l.name + ':' + l.w + ':' + l.lt).sort().join(' ');
   ok(/DC-CENTER:13:DC_CENTER/.test(pens) && /DC-HIDDEN:18:DC_HIDDEN/.test(pens) && /DC-OUTLINE:35:CONTINUOUS/.test(pens) && /DC-THICK:50:CONTINUOUS/.test(pens) && /DC-TEXT/.test(pens), 'each pen is a layer with its lineweight and linetype (' + pens + ')');
+  // the other set of layer names: the same file but for the names
+  const allPens = new Map(sheets.flatMap((sh) => O.layersOf(sh)).map((l) => [l.name, l])), ncs = [...allPens.keys()].map((p) => O.layerName(p, 'ncs'));
+  ok(O.LAYER_SETS.join() === 'dc,ncs' && new Set(ncs).size === allPens.size && ncs.every((n) => /^S-[A-Z]{4}(-[A-Z0-9-]+)?$/.test(n)), 'NCS names: one layer per pen, discipline S and four-letter groups (' + ncs.sort().join(' ') + ')');
+  ok(O.layerName('DC-DASH-3-1P5', 'ncs') === 'S-ANNO-DASH-3-1P5' && O.layerName('DC-TEXT') === 'DC-TEXT', 'a pen without a name of its own keeps its dashes in it; no set given = the pens\' names');
+  const bare = (m) => JSON.stringify(m).replace(/"layer":"[^"]*"/g, '"layer":""'), names = (m) => new Set(m.blocks.flatMap((b) => b.entities.map((e) => e.layer)));
+  ok(sheets.every((sh) => {
+    const a = O.sheetModel(sh, { title: 't' }), b = O.sheetModel(sh, { title: 't', layers: 'ncs' }), have = new Set(b.tables.layers.map((l) => l.name));
+    return bare(a.blocks) === bare(b.blocks) && [...names(b)].every((n) => have.has(n) && n.startsWith('S-'))
+      && JSON.stringify(a.tables.layers.map((l) => [l.linetype, l.lineweight])) === JSON.stringify(b.tables.layers.map((l) => [l.linetype, l.lineweight]));
+  }), 'DWG: every sheet has the same lines, weights and linetypes under the NCS names, and every layer used is in the table');
+  ok(sheets.every((sh) => {
+    const a = O.sheetDxf(sh).text.split('\r\n'), b = O.sheetDxf(sh, { layers: 'ncs' }).text.split('\r\n');
+    const to = new Map(O.layersOf(sh).map((l) => [l.name, O.layerName(l.name, 'ncs')]));
+    return a.length === b.length && a.every((v, i) => v === b[i] || to.get(v) === b[i] || a[i - 1].trim() === '3') && !b.some((v, i) => b[i - 1]?.trim() === '8' && v.startsWith('DC-'));
+  }), 'DXF: only the layer names differ');
   // DXF R12, every sheet, read by ezdxf
   let dxfOk = 0, txtOk = 0, ltOk = 0, extOk = 0, audit = 0;
   for (const sh of sheets) {

@@ -314,6 +314,10 @@ $__tools = [
           <option value="dwg-AC1015"><?= Lang::e('dwg.format.dwg', ['year' => '2000']) ?></option>
           <option value="dxf"><?= Lang::e('dwg.format.dxf') ?></option>
         </select>
+        <select class="dc-select dc-paper-sel" data-dwg-layers aria-label="<?= Lang::e('dwg.layers.label') ?>" title="<?= Lang::e('dwg.layers.title') ?>" hidden>
+          <option value="dc"><?= Lang::e('dwg.layers.dc') ?></option>
+          <option value="ncs"><?= Lang::e('dwg.layers.ncs') ?></option>
+        </select>
         <button type="button" class="btn-line btn-sm-dc" data-dwg-one><i class="bi bi-download" aria-hidden="true"></i> <span data-dwg-one-label><?= Lang::e('page.dlg.drawings.one') ?></span></button>
         <button type="button" class="btn-plot btn-sm-dc" data-dwg-all><i class="bi bi-download" aria-hidden="true"></i> <span data-dwg-all-label><?= Lang::e('page.dlg.drawings.all') ?></span></button>
       </div>
