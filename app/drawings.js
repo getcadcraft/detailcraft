@@ -852,12 +852,33 @@ function drawHoles(S, holes, i, j, k, Fi, Fj, r) {
 // ---------------------------------------------------------------------------------------------
 // Anchor bolt plan (0.4 D18)
 
+const DIAG_ROOM = 24;   // mm on the paper: a bay's diagonals are drawn from this length up, so their figure fits beside the marks
+
+/**
+ * The diagonals a layout is squared with: { bays: [{ x0, y0, x1, y1, d }], overall: { from, to, d } }, from and to
+ * naming opposite corners as A/1; null with fewer than two grids each way. Grids are square to each other, so the
+ * two diagonals of a bay are the same length: one figure says both.
+ */
+export function anchorDiagonals(grids) {
+  const byAt = (list) => [...list].sort((a, b) => a.at - b.at), gx = byAt(grids.x), gy = byAt(grids.y);
+  if (gx.length < 2 || gy.length < 2) return null;
+  const bays = [];
+  for (let i = 1; i < gx.length; i++) for (let j = 1; j < gy.length; j++) {
+    const [x0, x1, y0, y1] = [gx[i - 1].at, gx[i].at, gy[j - 1].at, gy[j].at];
+    if (x1 - x0 > 0.5 && y1 - y0 > 0.5) bays.push({ x0, y0, x1, y1, d: Math.hypot(x1 - x0, y1 - y0) });
+  }
+  const [a, b, c, d] = [gx[0], gx[gx.length - 1], gy[0], gy[gy.length - 1]];
+  return { bays, overall: { from: c.label + '/' + a.label, to: d.label + '/' + b.label, d: Math.hypot(b.at - a.at, d.at - c.at) } };
+}
+
 /**
  * The anchor bolt plan: every base plate in plan with its column's section and its rods, the grids with chained
  * dimensions, a typical detail per rod pattern at a larger scale (rod spacing, edge distances, the column's center
  * lines), and two schedules: anchor rods by mark (quantity, diameter, length, projection above the plate, embedment,
  * grade) and base plates by grid (plate mark and size, pattern, rods, top of plate). Rod groups are set out from the
- * grid intersection their column stands on; a group off it says by how much. Null when there are no base plates.
+ * grid intersection their column stands on; a group off it says by how much. Each bay carries its diagonals, drawn
+ * and figured where there is room, and a note gives the one from corner to corner: equal diagonals mean a square
+ * layout. Null when there are no base plates.
  */
 export function anchorSheet(state, built, marks, i) {
   const conns = state.connections.filter((c) => c.type === 'baseplate');
@@ -904,7 +925,8 @@ export function anchorSheet(state, built, marks, i) {
   let ty = AREA.y1 - 2;
   // typical pattern details, then the schedules
   // pattern details get what the schedules leave (at most 70 mm tall each, none under 30)
-  const tablesH = (rodRows.length + bpRows.length) * 4.4 + 2 * 9 + 10;
+  const diags = anchorDiagonals(state.grids);
+  const tablesH = (rodRows.length + bpRows.length) * 4.4 + 2 * 9 + (diags ? 16.4 : 10);   // the notes under them: two lines, four with diagonals
   const detW = Math.max(tableW, 70), detH = Math.min(70, (AREA.y1 - AREA.y0 - 6 - tablesH) / patMark.size - 10);
   for (const [k, pm] of patMark) {
     const g = groups.find((x) => patKey(x) === k);
@@ -932,6 +954,11 @@ export function anchorSheet(state, built, marks, i) {
   ty = drawTable(bpRows, wB, t('dwg.anchor.plates'), ty);
   S.T(t('dwg.anchor.note1'), tx0, ty, 1.9);
   S.T(t('dwg.anchor.note2'), tx0, ty - 3.2, 1.9);
+  if (diags) {
+    const { from, to, d } = diags.overall;
+    S.T(t('dwg.anchor.note3'), tx0, ty - 6.4, 1.9);
+    S.T(t('dwg.anchor.note4', { from, to, d: fmt(d) }), tx0, ty - 9.6, 1.9);
+  }
 
   // the plan: plates, column sections, rods, grids with chained dimensions
   const pts = groups.flatMap((g) => boxCorners(g.plate).map((w) => [w[0], w[1]]));
@@ -957,6 +984,15 @@ export function anchorSheet(state, built, marks, i) {
     const off = Math.hypot(cx - g.col.start[0], cy - g.col.start[1]) > 0.5 ? ' ' + t('dwg.anchor.off', { x: fmt(cx - g.col.start[0]), y: fmt(cy - g.col.start[1]) }) : '';
     const q = pl.map(M), x1 = Math.max(...q.map((v) => v[0])), y1 = Math.max(...q.map((v) => v[1])), x0 = Math.min(...q.map((v) => v[0])), y0 = Math.min(...q.map((v) => v[1]));
     S.labelFree(patMark.get(patKey(g)) + off, [[x1 + 1, y1 + 0.8, {}], [x0 - 1, y1 + 0.8, { align: 'right' }], [x1 + 1, y0 - 3, {}], [x0 - 1, y0 - 3, { align: 'right' }]]);
+  }
+  // the bays' diagonals, last: their figures keep clear of the pattern marks
+  for (const b of diags ? diags.bays : []) {
+    const [a, c] = [M([b.x0, b.y0]), M([b.x1, b.y1])], len = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    if (len < DIAG_ROOM) continue;
+    const at = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+    for (const [p, q] of [[a, c], [[a[0], c[1]], [c[0], a[1]]]]) S.P([at(p, q, 0.08), at(p, q, 0.92)], STYLE.center);
+    const rot = Math.atan2(c[1] - a[1], c[0] - a[0]), off = [-Math.sin(rot) * 0.7, Math.cos(rot) * 0.7];
+    S.labelFree(fmt(b.d), [0.72, 0.28, 0.64, 0.36].map((k) => { const q = at(a, c, k); return [q[0] + off[0], q[1] + off[1], { align: 'center', rot }]; }));
   }
   const lowest = Math.min(...groups.map((g) => g.top));
   S.T(t('dwg.anchor.title') + '  ' + ratio(s), AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });

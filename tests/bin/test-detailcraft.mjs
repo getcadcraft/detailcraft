@@ -1089,6 +1089,23 @@ section('Anchor bolt plan with rod schedule (D18)');
   ok(sh.rods.plates.length === 7 && sh.rods.plates.slice(1).map((r) => r[0]).join() === 'A/1,A/2,A/3,B/1,B/2,B/3' && sh.rods.plates.slice(1).every((r) => r[2] === 'BP1' && r[4] === '4 R1' && r[5] === '+25'), 'base plate schedule: six grids, pattern BP1, 4 R1 each, top of plate +25');
   const words = sh.items.filter((i) => i.k === 'text').map((i) => i.s);
   ok(words.includes('350') && words.includes('300') && words.includes('BP1  1:10') || words.some((w) => /^BP1  1:\d+$/.test(w)), 'a typical BP1 detail with its rod spacing 350 × 300 dimensioned');
+  // diagonals to square the layout
+  const xs = m.state.grids.x.map((g) => g.at), ys = m.state.grids.y.map((g) => g.at), dg = Dw.anchorDiagonals(m.state.grids);
+  const want = xs.slice(1).flatMap((x, i) => ys.slice(1).map((y, j) => String(Math.round(Math.hypot(x - xs[i], y - ys[j])))));
+  const turned = sh.items.filter((i) => i.k === 'text' && i.rot && Math.abs(i.rot - Math.PI / 2) > 0.01);
+  ok(dg.bays.length === want.length && JSON.stringify(turned.map((i) => i.s).sort()) === JSON.stringify([...want].sort()), 'each bay has the length of its diagonals on one of them (' + want.join(', ') + ')');
+  const n = Number(sh.scale.slice(2)), slanted = sh.items.filter((i) => i.k === 'path' && i.pts.length === 2 && i.dash && Math.abs(i.pts[0][0] - i.pts[1][0]) > 5 && Math.abs(i.pts[0][1] - i.pts[1][1]) > 5);
+  ok(slanted.length === 2 * want.length && slanted.every((i) => dg.bays.some((q) => near(Math.hypot(i.pts[1][0] - i.pts[0][0], i.pts[1][1] - i.pts[0][1]) * n, q.d * 0.84, 0.5))), 'two lines per bay, to scale');
+  const D = Math.hypot(xs[xs.length - 1] - xs[0], ys[ys.length - 1] - ys[0]);
+  ok(dg.overall.from === 'A/1' && dg.overall.to === 'B/3' && near(dg.overall.d, D, 1e-9) && words.some((w) => w.includes('A/1 to B/3: ' + Math.round(D))), 'a note gives the diagonal from corner to corner, A/1 to B/3');
+  const shuffled = Dw.anchorDiagonals({ x: [{ label: '2', at: 4000 }, { label: '1', at: 0 }], y: [{ label: 'B', at: 3000 }, { label: 'A', at: 0 }] });
+  ok(shuffled.bays.length === 1 && shuffled.bays[0].d === 5000 && shuffled.overall.from === 'A/1' && shuffled.overall.d === 5000, 'grids in any order: a 4000 × 3000 bay measures 5000 across');
+  ok(Dw.anchorDiagonals({ x: [{ label: '1', at: 0 }], y: [{ label: 'A', at: 0 }, { label: 'B', at: 3000 }] }) === null, 'no bay without two grids each way');
+  const far = sampleModel();
+  far.change('Far', (tx) => tx.setGrids({ ...far.state.grids, x: [...far.state.grids.x, { label: '9', at: 400000 }] }));
+  const [fb, fk] = mkOf(far.state), fs9 = Dw.drawingSet(far.state, fb, fk, { date: '2026-10-13' }).sheets.find((x) => x.kind === 'anchor');
+  ok(!fs9.items.some((i) => i.k === 'text' && i.rot && Math.abs(i.rot - Math.PI / 2) > 0.01 && Math.abs(i.rot) > 0.01 && i.s === want[0]), 'bays too small on the paper leave their diagonals out, and the note stays');
+  ok(fs9.items.some((i) => i.k === 'text' && /Corner to corner, A\/1 to B\/9/.test(i.s)), 'the note reaches the last grid');
   // a second pattern, a column off the grid
   const col = m.state.connections.find((c) => c.type === 'baseplate');
   m.change('Rods', (tx) => tx.updateConnection(col.id, { sx: 250, rodD: 24 }));

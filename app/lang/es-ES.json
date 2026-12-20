@@ -328,6 +328,8 @@
   "dwg.anchor.typical": "{n} barras {mark} en agujeros Ø{hole}, tipo",
   "dwg.anchor.note1": "Longitud de la barra = empotramiento + placa + vuelo.",
   "dwg.anchor.note2": "Las barras se replantean desde la intersección de rejilla de su pilar.",
+  "dwg.anchor.note3": "Diagonales iguales en un vano: sus ejes están a escuadra.",
+  "dwg.anchor.note4": "De esquina a esquina, {from} a {to}: {d}. La otra mide lo mismo.",
   "dwg.anchor.off": "(barras descentradas {x}, {y})",
   "ifc.err.open": "Este archivo no se pudo abrir como IFC.",
   "file.save.failed": "No se pudo guardar: {error}",
