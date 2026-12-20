@@ -738,9 +738,6 @@ export function assemblySheet(built, marks, row, i) {
     S.T(t('sheet.loose.title'), 22, y, 2.4, { bold: true });
     for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d, length: len, grade }), 22, y, 2.2); }
   }
-  let ny = band;
-  const notesX = W - 165;
-  S.T(t('sheet.notes'), notesX, ny + 2, 2.6, { bold: true });
   const notes = [];
   const count = (list) => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return m; };
   const to = ' ' + t('sheet.weld.to') + ' ';
@@ -752,7 +749,14 @@ export function assemblySheet(built, marks, row, i) {
   for (const note of new Set([...perPart].map(([k, n]) => { const [id, d] = k.split('|'); return t(id === main.id ? 'sheet.holes' : 'sheet.holes.each', { n, d, mark: marks.partMark.get(id) }); }))) notes.push(note);
   notes.push(...assemblyNotes([main, ...G.subs].map((q) => ({ part: q, mark: marks.partMark.get(q.id) }))));   // FX.1153 / FX.1154
   notes.push(t('sheet.dims-from'));
-  for (const n of notes) { ny -= 4.4; S.T(n, notesX, ny, 2.1); }
+  // above the title block (its top is at 52); what does not fit starts in a column of its own to the left, beside the part list
+  const notesX = W - 165, colW = Math.max(...notes.map((n) => textWidth(n, 2.1))) + 6;
+  const perCol = Math.max(1, Math.floor((band - 55) / 4.4)), wanted = Math.ceil(notes.length / perCol);
+  const cols = Math.max(1, Math.min(wanted, 1 + Math.floor((notesX - listRight - 6) / colW)));
+  const x0 = notesX - (cols - 1) * colW, each = Math.max(perCol, Math.ceil(notes.length / cols));
+  const pitch = Math.min(4.4, Math.max(2.3, (band - 55) / each));
+  S.T(t('sheet.notes'), x0, band + 2, 2.6, { bold: true });
+  notes.forEach((n, i) => S.T(n, x0 + Math.floor(i / each) * colW, band - pitch * (i % each + 1), 2.1));
 
   S.T(t('sheet.asm.title', { mark: asmMark }), 22, Hs - 18, 4.2, { bold: true });
   S.T(t('sheet.asm.sub', { role: main.role, profile: main.profileName, length: fmt(L), n: G.subs.length, count: row.count }), 22, Hs - 24, 2.6);

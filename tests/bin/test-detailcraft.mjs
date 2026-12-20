@@ -1861,6 +1861,29 @@ section('Sheet sizes: A4–A1, ANSI B–D (D3)');
 }
 
 // ---------------------------------------------------------------------------
+section('Assembly drawings: the notes stay clear of the title block');
+{
+  const { textWidth } = await load('pdf.js');
+  const m = new Md.Model(Md.starterState('Notes'));
+  let col;
+  m.change('set', (tx) => {
+    col = tx.addMember({ type: 'column', profile: 'W14x68', start: [0, 9000, 0], end: [0, 9000, 8946] });
+    const ids = [];
+    for (let i = 0; i < 14; i++) { const z = (i < 7 ? 3200 : 8000) + (i % 7) * 60; ids.push(tx.addMember({ type: 'plate', profile: 'PL' + (8 + i) + 'x100', start: [60, 9000, z], end: [160 + i, 9000, z], position: 'middle' })); }
+    tx.setAttach(ids, col, 5);
+  });
+  const b = build(m.state), mk = Mk.markParts(b), sheet = (paper) => Dw.drawingSet(m.state, b, mk, { date: '2026-12-17', paper }).sheets.find((x) => x.id === 'assembly:' + mk.asmMark.get(col));
+  for (const paper of ['A3', 'A1']) {
+    const as = sheet(paper), notes = as.items.filter((i) => i.k === 'text' && i.h === 2.1), W = as.w;
+    ok(notes.length >= 15 && notes.every((i) => i.y >= 52.5 || i.x + textWidth(i.s, i.h) < W - 170), paper + ': the ' + notes.length + ' notes of a column with 14 plates stay clear of the title block');
+    const xs = [...new Set(notes.map((i) => i.x))].sort((p, q) => p - q);
+    ok(xs.every((x, i) => i === xs.length - 1 || notes.filter((n) => n.x === x).every((n) => x + textWidth(n.s, n.h) < xs[i + 1])), paper + ': ' + xs.length + ' column(s), none printed over the next');
+    const parts = as.items.filter((i) => i.k === 'text' && i.h === 2.2 && i.y < Math.max(...notes.map((n) => n.y)) + 2 && i.x < xs[0]);
+    ok(parts.every((i) => i.align === 'right' ? i.x < xs[0] : i.x + textWidth(i.s, i.h, i.bold) < xs[0]), paper + ': and none over the part list');
+  }
+}
+
+// ---------------------------------------------------------------------------
 section('Drawings as DWG and DXF (D4)');
 {
   const O = await load('dwgout.js');
