@@ -786,7 +786,7 @@ section('Drawing issue log: revisions, revision table, needs re-issue (D17)');
   m.change('Issue', (tx) => tx.addIssues(Is.planIssue(s1.sheets, m.state.issues, s1.sheets.map((x) => x.id), { date: '2026-10-13', note: 'Issued for approval' })));
   const s2 = setOf();
   const st1 = Is.sheetStatus(s2.sheets, m.state.issues);
-  ok(m.undoStack.length === steps + 1 && m.state.issues.length === 12 && [...st1.values()].every((x) => x.issued && x.rev === 'A' && !x.changed), 'Issue all: 12 sheets at rev A in one undo step, all current');
+  ok(m.undoStack.length === steps + 1 && m.state.issues.length === 13 && [...st1.values()].every((x) => x.issued && x.rev === 'A' && !x.changed), 'Issue all: 13 sheets at rev A in one undo step, all current');
   ok(s2.sheets.every((sh, i) => sh.hash === s1.sheets[i].hash), 'issuing (title block rev, revision table) does not itself change any content hash');
   const b1 = s2.sheets.find((x) => x.id === 'assembly:B1');
   const words = b1.items.filter((i) => i.k === 'text').map((i) => i.s);
@@ -1751,12 +1751,58 @@ section('UK sections and unequal angles (0.9 SU.1192)');
 }
 
 // ---------------------------------------------------------------------------
+section('Field connection details (field-details.js, solidview.js)');
+{
+  const Sv = await load('solidview.js'), Fd = await load('field-details.js');
+  // a 100 cube with a 40 cube in front of it and one behind, seen from the front
+  const cube = (c, h) => { const r = (z) => [[c[0] - h, c[1] - h, z], [c[0] + h, c[1] - h, z], [c[0] + h, c[1] + h, z], [c[0] - h, c[1] + h, z]]; return Sv.extrude([r(c[2] - h)], [r(c[2] + h)]); };
+  const front = { o: [0, 0, 0], R: [1, 0, 0], U: [0, 1, 0], N: [0, 0, 1], win: [-200, 200, -200, 200] };
+  const total = (l) => l.reduce((t, [a, b]) => t + Math.hypot(b[0] - a[0], b[1] - a[1]), 0);
+  const big = cube([0, 0, 0], 50), per = (solids, o = {}) => Sv.viewOf(solids, { ...front, ...o });
+  ok(near(total(per([big]).lines), 400, 0.5), 'a cube seen square on: its four front edges, not the ones behind');
+  ok(near(total(per([big, cube([0, 0, 80], 20)]).lines), 560, 0.5) && near(total(per([big, cube([0, 0, -80], 20)]).lines), 400, 0.5), 'a small one in front adds its edges, one behind adds nothing');
+  ok(near(total(per([big, cube([50, 0, 80], 20)]).lines), 400 + 160 - 40, 1), 'and one over the edge hides the 40 mm it covers');
+  const sec = per([big, cube([0, 0, 80], 20)], { near: 0 });
+  ok(near(total(sec.cut), 400, 0.5) && sec.lines.flat().every((p) => Math.abs(p[0]) > 49 || Math.abs(p[1]) > 49), 'cut through the middle: the section, and nothing of what stood in front');
+  // every kind of connection, in one model
+  const m = new Md.Model(Md.starterState('Field'));
+  m.change('set', (tx) => {
+    const col = (x, y) => tx.addMember({ type: 'column', profile: 'W12x50', start: [x, y, 0], end: [x, y, 8000] });
+    const c = [col(0, 0), col(6000, 0), col(12000, 0), col(0, 6000), col(6000, 6000)];
+    const bm = (a, b, z, p = 'W16x26') => tx.addMember({ type: 'beam', profile: p, start: [...a, z], end: [...b, z], position: 'top' });
+    const b1 = bm([0, 0], [6000, 0], 4000), b2 = bm([6000, 0], [12000, 0], 4000), b3 = bm([0, 0], [0, 6000], 4000, 'W12x26'), b4 = bm([0, 6000], [6000, 6000], 4000);
+    for (const [b, e, cc] of [[b1, 'start', c[0]], [b1, 'end', c[1]], [b2, 'start', c[1]], [b2, 'end', c[2]]]) tx.addConnection({ type: 'sheartab', beam: b, end: e, column: cc });
+    for (const [b, e, cc] of [[b3, 'start', c[0]], [b3, 'end', c[3]], [b4, 'start', c[3]], [b4, 'end', c[4]]]) tx.addConnection({ type: 'endplate', beam: b, end: e, column: cc });
+    const s1 = bm([0, 9000], [4000, 9000], 4000), s2 = bm([4000, 9000], [9000, 9000], 4000); tx.addConnection({ type: 'splice', a: s1, aEnd: 'end', b: s2 });
+    const h = tx.addMember({ type: 'brace', profile: 'HSS4x4x1/4', start: [6000, 0, 0], end: [12000, 0, 4000] }), l = tx.addMember({ type: 'brace', profile: 'L4x4x1/4', start: [6000, 0, 4000], end: [12000, 0, 8000] });
+    tx.addConnection({ type: 'gusset', brace: h, end: 'start', support: c[1] }); tx.addConnection({ type: 'gusset', brace: h, end: 'end', support: c[2] }); tx.addConnection({ type: 'gusset', brace: l, end: 'start', support: c[1] });
+    const r1 = tx.addMember({ type: 'beam', profile: 'W16x26', start: [0, 12000, 5000], end: [5000, 12000, 6500], position: 'middle' }), r2 = tx.addMember({ type: 'beam', profile: 'W16x26', start: [5000, 12000, 6500], end: [10000, 12000, 5000], position: 'middle' });
+    tx.addConnection({ type: 'mitre', a: r1, aEnd: 'end', b: r2, bEnd: 'start' });
+  });
+  const b = build(m.state), mk = Mk.markParts(b), types = Fd.fieldTypes(m.state, b, mk);
+  ok(types.map((g) => g.type + g.count).join() === 'endplate2,endplate2,sheartab2,sheartab2,splice1,mitre1,gusset1,gusset1,gusset1' || types.reduce((n, g) => n + g.count, 0) === m.state.connections.length, 'each connection is in one type: ' + types.map((g) => g.type + ' ' + g.count).join(', '));
+  ok(types.filter((g) => g.type === 'endplate').length === 2, 'the same end plate on a column flange and on a web are two details');
+  ok(types.filter((g) => g.fieldWelds.length).length === 2 && types.filter((g) => g.fieldWelds.length).every((g) => g.type === 'gusset'), 'only the tubes slotted over a gusset are welded on site');
+  ok(types.every((g) => [g.main, g.side].filter(Boolean).every((v) => { const x = [v.R[1] * v.U[2] - v.R[2] * v.U[1], v.R[2] * v.U[0] - v.R[0] * v.U[2], v.R[0] * v.U[1] - v.R[1] * v.U[0]]; return x.every((q, i) => near(q, v.N[i], 1e-6)); })), 'every view is right-handed: no detail is drawn mirrored');
+  // the same frame turned in plan gives the same details
+  const turned = (a) => { const q = new Md.Model(Md.starterState('Turn')), c = Math.cos(a), s = Math.sin(a), P = (x, y, z) => [c * x - s * y, s * x + c * y, z]; q.change('set', (tx) => { const rot = a * 180 / Math.PI, k1 = tx.addMember({ type: 'column', profile: 'W12x50', start: P(0, 0, 0), end: P(0, 0, 6000), rotation: rot }), k2 = tx.addMember({ type: 'column', profile: 'W12x50', start: P(6000, 0, 0), end: P(6000, 0, 6000), rotation: rot }), e = tx.addMember({ type: 'beam', profile: 'W16x26', start: P(0, 0, 4000), end: P(6000, 0, 4000), position: 'top' }); tx.addConnection({ type: 'endplate', beam: e, end: 'start', column: k1 }); tx.addConnection({ type: 'endplate', beam: e, end: 'end', column: k2 }); }); return Fd.fieldTypes(q.state, build(q.state), Mk.markParts(build(q.state))); };
+  ok([0, Math.PI / 2, 0.5].every((a) => { const g = turned(a); return g.length === 1 && g[0].count === 2; }), 'the two ends of a beam share a detail, whichever way the frame faces');
+  const sets = Object.fromEntries(['A4', 'A3', 'A1'].map((paper) => [paper, Dw.drawingSet(m.state, b, mk, { date: '2026-12-17', paper }).sheets.filter((x) => x.kind === 'field')]));
+  ok(sets.A4.length === 9 && sets.A3.length === 3 && sets.A1.length === 1 && sets.A3.every((x) => x.number.startsWith('GA-')), 'nine details: nine A4 sheets, three A3, one A1', Object.values(sets).map((x) => x.length).join());
+  const txt = sets.A1[0].items.filter((i) => i.k === 'text').map((i) => i.s);
+  ok(['D1', 'D9', 'Section', '8 x bolt Ø20 x 60 A325', '36 x bolt Ø20 x 55 A325'].every((q) => txt.includes(q)) && txt.filter((q) => q.startsWith('Site weld: 6 mm')).length === 2, 'numbers, sections, bolts and site welds are written');
+  ok(sets.A1[0].dims.filter((d) => d.view === 'field' && d.value === 75).length >= 10, 'the bolts\' pitch is dimensioned');
+  const none = new Md.Model(Md.starterState('None')); none.change('b', (tx) => tx.addMember({ type: 'beam', profile: 'W16x26', start: [0, 0, 4000], end: [6000, 0, 4000] }));
+  ok(Dw.drawingSet(none.state, build(none.state), Mk.markParts(build(none.state)), {}).sheets.every((x) => x.kind !== 'field'), 'no connections, no sheet');
+}
+
+// ---------------------------------------------------------------------------
 section('General-arrangement and assembly drawings');
 {
   const set = Dw.drawingSet(sample.state, built, marks, { date: '2026-10-10' });
   const sh = (t) => set.sheets.find((x) => x.title === t);
-  ok(set.sheets.length === 12 && set.sheets.every((x) => x.w === 420 && x.h === 297), '12 A3 sheets: 2 plans, 5 elevations, the anchor bolt plan, 4 assemblies (' + set.sheets.map((x) => x.number).join(' ') + ')');
-  ok(set.sheets.map((x) => x.title).join('|') === 'Plan at Level 1|Plan at Level 2|Elevation on grid A|Elevation on grid B|Elevation on grid 1|Elevation on grid 2|Elevation on grid 3|Anchor bolt plan|' + marks.assemblies.map((a) => 'Assembly ' + a.mark).join('|'), 'sheet order: plans by level, elevations on lettered then numbered grids, the anchor bolt plan, then one per assembly mark');
+  ok(set.sheets.length === 13 && set.sheets.every((x) => x.w === 420 && x.h === 297), '13 A3 sheets: 2 plans, 5 elevations, the anchor bolt plan, the field connections, 4 assemblies (' + set.sheets.map((x) => x.number).join(' ') + ')');
+  ok(set.sheets.map((x) => x.title).join('|') === 'Plan at Level 1|Plan at Level 2|Elevation on grid A|Elevation on grid B|Elevation on grid 1|Elevation on grid 2|Elevation on grid 3|Anchor bolt plan|Field connections|' + marks.assemblies.map((a) => 'Assembly ' + a.mark).join('|'), 'sheet order: plans by level, elevations on lettered then numbered grids, the anchor bolt plan, the field connections, then one per assembly mark');
   ok(Dw.SCALES.includes(sh('Plan at Level 2').scale.replace('1:', '') * 1) && sh('Plan at Level 2').scale === '1:50' && sh('Plan at Level 1').scale === '1:100', 'plan scales from the standard list: Level 2 1:50, Level 1 (with the pier footing at x 16 m) 1:100');
   const p2 = sh('Plan at Level 2');
   const lab = (x, t) => x.labels.filter((l) => l === t).length;
@@ -1805,10 +1851,10 @@ section('General-arrangement and assembly drawings');
   const info = tool('pdfinfo', pf);
   if (info === null) console.log('  (poppler not installed: drawing PDF checks skipped)');
   else {
-    ok(/Pages:\s+12/.test(info) && /Page size:\s+1190\.55 x 841\.89 pts/.test(info), 'pdfinfo: 12 A3 landscape pages');
+    ok(/Pages:\s+13/.test(info) && /Page size:\s+1190\.55 x 841\.89 pts/.test(info), 'pdfinfo: 13 A3 landscape pages');
     const page = (n) => tool('pdftotext', pf, ['-layout', '-f', String(n), '-l', String(n)]);
     const t2 = page(2), t3 = page(3), t10 = page(set.sheets.findIndex((x) => x.title === 'Assembly B1') + 1);
-    for (const w of ['Plan at Level 2', '1:50', 'B1 W16x26', 'C2 W12x50', '12000', '7000', 'GA-02', '2 of 12', set.ref]) ok(t2.includes(w), 'page 2 text has "' + w + '"');
+    for (const w of ['Plan at Level 2', '1:50', 'B1 W16x26', 'C2 W12x50', '12000', '7000', 'GA-02', '2 of 13', set.ref]) ok(t2.includes(w), 'page 2 text has "' + w + '"');
     for (const w of ['Elevation on grid A', 'Level 2', '+4000', 'B1 W16x26']) ok(t3.includes(w), 'page 3 text has "' + w + '"');
     for (const w of ['Assembly B1', 'Part list', 'PL20x180', 'W16x26', '5690', '16 x bolt Ø20 x 70 A325', 'fillet weld', '4 off']) ok(t10.includes(w), 'assembly page text has "' + w + '"');
     // poppler renders every page with ink on it
@@ -1816,7 +1862,7 @@ section('General-arrangement and assembly drawings');
     try { execFileSync('pdftoppm', ['-gray', '-r', '20', pf, ppm]); } catch { /* checked below */ }
     const pgms = fs.readdirSync(OUT).filter((f) => f.startsWith('pg') && f.endsWith('.pgm'));
     const inked = pgms.filter((f) => { const b = fs.readFileSync(path.join(OUT, f)); let dark = 0; for (let i = b.length - 230 * 165; i < b.length; i++) if (b[i] < 128) dark++; return dark > 300; });
-    ok(pgms.length === 12 && inked.length === 12, 'pdftoppm renders 12 pages, each with drawing on it (' + inked.length + ')');
+    ok(pgms.length === 13 && inked.length === 13, 'pdftoppm renders 13 pages, each with drawing on it (' + inked.length + ')');
   }
 }
 
@@ -1837,7 +1883,7 @@ section('Sheet sizes: A4–A1, ANSI B–D (D3)');
     const p = Pa.paperOf(key);
     const set = Dw.drawingSet(sample.state, built, mk, { date: '2026-10-13', paper: key });
     sets[key] = set;
-    ok(set.paper === key && set.sheets.length === 12 && set.sheets.every((sh) => sh.w === p.w && sh.h === p.h && sh.paper === key), key + ': 12 sheets, each ' + Math.round(p.w * 10) / 10 + ' × ' + Math.round(p.h * 10) / 10 + ' mm');
+    ok(set.paper === key && set.sheets.length === 13 && set.sheets.every((sh) => sh.w === p.w && sh.h === p.h && sh.paper === key), key + ': 13 sheets, each ' + Math.round(p.w * 10) / 10 + ' × ' + Math.round(p.h * 10) / 10 + ' mm');
     ok(set.sheets.every(inside), key + ': every line, circle and word inside the sheet frame');
     ok(set.sheets.every((sh) => clashes(sh) === 0), key + ': no two words overlap on any sheet', set.sheets.map(clashes).join(','));
     ok(set.sheets.every((sh) => sh.scale.split(' / ').every((x) => Dw.SCALES.includes(Number(x.replace('1:', ''))))), key + ': every scale from the standard list');
@@ -1856,7 +1902,7 @@ section('Sheet sizes: A4–A1, ANSI B–D (D3)');
     const info = tool('pdfinfo', f);
     if (info === null) { console.log('  (pdfinfo not installed: page size check skipped)'); continue; }
     const want = key === 'A4' ? '841.89 x 595.276' : '2448 x 1584';
-    ok(/Pages:\s+13/.test(info) && new RegExp('Page size:\\s+' + want.replace(/\./g, '\\.')).test(info), key + ' PDF: 13 pages of ' + want + ' pt (pdfinfo)', (info.match(/Page size:.*$/m) || [''])[0]);
+    ok(/Pages:\s+14/.test(info) && new RegExp('Page size:\\s+' + want.replace(/\./g, '\\.')).test(info), key + ' PDF: 14 pages of ' + want + ' pt (pdfinfo)', (info.match(/Page size:.*$/m) || [''])[0]);
   }
 }
 
@@ -1884,7 +1930,7 @@ section('Drawings as DWG and DXF (D4)');
   if (!hasPy) console.log('  (ezdxf not in tools/detailcraft-test/venv: DXF read-back by ezdxf skipped — pip install -r tools/detailcraft-test/requirements.txt)');
   const dump = (f, extra = []) => JSON.parse(execFileSync(PY, [CHK, f, ...extra], { encoding: 'utf8', maxBuffer: 1 << 28 }));
   // pens → layers
-  const pens = O.layersOf(set.sheets[8]).map((l) => l.name + ':' + l.w + ':' + l.lt).sort().join(' ');
+  const pens = O.layersOf(set.sheets.find((x) => x.kind === 'assembly')).map((l) => l.name + ':' + l.w + ':' + l.lt).sort().join(' ');
   ok(/DC-CENTER:13:DC_CENTER/.test(pens) && /DC-HIDDEN:18:DC_HIDDEN/.test(pens) && /DC-OUTLINE:35:CONTINUOUS/.test(pens) && /DC-THICK:50:CONTINUOUS/.test(pens) && /DC-TEXT/.test(pens), 'each pen is a layer with its lineweight and linetype (' + pens + ')');
   // DXF R12, every sheet, read by ezdxf
   let dxfOk = 0, txtOk = 0, ltOk = 0, extOk = 0, audit = 0;

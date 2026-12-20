@@ -8,7 +8,7 @@
  *   size: GA views fit the drawing area left by the frame and the title block band; assembly drawings grow their view
  *   rooms with the sheet's height (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
- *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'assembly', number, title, w, h, items, dims, labels, scale }
+ *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
  *
  * Nothing here is stored: the set is made again from the model every time it is asked for, and each
@@ -37,13 +37,15 @@
  * Not drawn: hidden-line removal (outlines overlap), bolts (listed, their holes drawn).
  */
 import { textWidth } from './pdf.js';
-import { toWorld, toLocal, dot, add, mul, endX } from './geom.js';
+import { toWorld, toLocal, dot, add, sub, mul, len, endX } from './geom.js';
 import { faceThickness, getProfile } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
 import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
+import { fieldTypes } from './field-details.js';
+import { viewOf } from './solidview.js';
 import { worldCorners, worldLoops } from './plate.js';   // FX.852
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
@@ -850,6 +852,117 @@ function drawHoles(S, holes, i, j, k, Fi, Fj, r) {
 
 
 // ---------------------------------------------------------------------------------------------
+// Field connections
+
+/** A field fillet weld (AWS A2.4): the flag at the knee stands for site work. Arrow at tip, reference line to the right (dir 1) or left. */
+function fieldWeld(S, tip, size, dir) {
+  const k = [tip[0] + dir * 7, tip[1] + 9], x0 = Math.min(k[0], k[0] + dir * 14), a = Math.atan2(9, dir * 7), ca = Math.cos(a), sa = Math.sin(a);
+  S.P([tip, k, [k[0] + dir * 14, k[1]]], { w: 0.18 });
+  S.P([tip, [tip[0] + 1.6 * ca - 0.55 * sa, tip[1] + 1.6 * sa + 0.55 * ca], [tip[0] + 1.6 * ca + 0.55 * sa, tip[1] + 1.6 * sa - 0.55 * ca]], { w: 0.18, closed: true, fill: true });
+  for (const sg of [1, -1]) {   // both sides of the plate; the upright leg always on the left
+    S.P([[x0 + 7, k[1]], [x0 + 7, k[1] + sg * 2.6], [x0 + 9.6, k[1]]], { w: 0.18 });
+    S.T(String(size), x0 + 6.2, sg > 0 ? k[1] + 0.8 : k[1] - 2.6, 2, { align: 'right' });
+  }
+  S.P([k, [k[0], k[1] + 5.5]], { w: 0.18 });
+  S.P([[k[0], k[1] + 5.5], [k[0] + dir * 3, k[1] + 4.5], [k[0], k[1] + 3.5]], { w: 0.18, fill: true, closed: true });
+  S.taken.push({ x0: x0 - 0.5, x1: x0 + 14.5, y0: k[1] - 3.2, y1: k[1] + 6 });
+}
+
+/** One view of a connection at (cx, cy) on the sheet, at 1:n: its lines, its members' marks, and the bolts' dimensions. */
+function detailView(S, g, v, cx, cy, n, marks, main) {
+  const mx = (v.win[0] + v.win[1]) / 2, my = (v.win[2] + v.win[3]) / 2, X = (x) => cx + (x - mx) / n, Y = (y) => cy + (y - my) / n;
+  const M = (p) => [X(p[0]), Y(p[1])], loc = (p) => { const q = sub(p, g.o); return [dot(q, v.R), dot(q, v.U)]; };
+  const { lines, cut, breaks } = viewOf(g.solids, { o: g.o, ...v });
+  for (const l of lines) S.P(l.map(M), STYLE.outline);
+  const [rx0, rx1, ry0, ry1] = [X(v.win[0]), X(v.win[1]), Y(v.win[2]), Y(v.win[3])];
+  for (const p of [...g.parts, ...g.plates]) S.region('part:' + p.id, [[rx0, ry0], [rx1, ry0], [rx1, ry1], [rx0, ry1]]);   // a change of any of them clouds the detail
+  for (const l of cut) S.P(l.map(M), STYLE.thick);
+  for (const [a, b] of breaks.map((q) => q.map(M))) {   // a break line: past the member both ways, a zigzag in the middle
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], q = (d, o) => [a[0] + e[0] * d - e[1] * o, a[1] + e[1] * d + e[0] * o];
+    S.P([q(-1.5, 0), q(L / 2 - 1, 0), q(L / 2 - 0.4, 1.4), q(L / 2 + 0.4, -1.4), q(L / 2 + 1, 0), q(L + 1.5, 0)], STYLE.thin);
+  }
+  // bolts seen end on: their center lines, and the rows with the edges of the plate they go through
+  const on = g.bolts.filter((b) => Math.abs(dot(b.axis, v.N)) > 0.99), faced = g.plates.filter((p) => Math.abs(dot(p.frame.v, v.N)) > 0.99);
+  for (const b of on) { const [x, y] = M(loc(b.head)), r = Math.max(1.4, b.d / n + 0.6); S.P([[x - r, y], [x + r, y]], STYLE.center); S.P([[x, y - r], [x, y + r]], STYLE.center); }
+  let low = Y(v.win[2]), left = X(v.win[0]);
+  if (on.length && g.type !== 'gusset') {
+    const at = on.map((b) => loc(b.head)), near = faced.filter((p) => { const q = worldCorners(p).map(loc); return at.some(([x, y]) => x > Math.min(...q.map((c) => c[0])) && x < Math.max(...q.map((c) => c[0])) && y > Math.min(...q.map((c) => c[1])) && y < Math.max(...q.map((c) => c[1]))); });
+    const edge = near.flatMap((p) => worldCorners(p).map(loc));
+    const xs = uniq([...at.map((q) => q[0]), ...(edge.length ? [Math.min(...edge.map((q) => q[0])), Math.max(...edge.map((q) => q[0]))] : [])], 1), ys = uniq([...at.map((q) => q[1]), ...(edge.length ? [Math.min(...edge.map((q) => q[1])), Math.max(...edge.map((q) => q[1]))] : [])], 1);
+    if (xs.length > 1) { S.chainH(xs, X, low - 4, low - 1, -5, 'field'); low -= xs.length > 2 ? 9 : 4; }
+    if (ys.length > 1) { S.chainV(ys, Y, left - 4, left - 1, -5, 'field'); left -= ys.length > 2 ? 9 : 4; }
+  }
+  if (main) for (const p of g.parts) {   // each member's mark and section where the window cuts it
+    const a = loc(toWorld(p.frame, 0, 0, 0, p.voff)), b = loc(toWorld(p.frame, p.length, 0, 0, p.voff)), d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d);
+    if (L < 1) continue;
+    const ks = [0, 1].flatMap((i) => [v.win[2 * i], v.win[2 * i + 1]].map((w) => (Math.abs(d[i]) > 1e-6 ? (w - a[i]) / d[i] : null))).filter((k) => k !== null && k > 0 && k < 1).map((k) => [a[0] + d[0] * k, a[1] + d[1] * k]).filter((q) => q[0] > v.win[0] - 1 && q[0] < v.win[1] + 1 && q[1] > v.win[2] - 1 && q[1] < v.win[3] + 1);
+    if (!ks.length) continue;
+    // beyond the cut: over it at the top, beside it on the right; on the left, over the member, clear of the dimensions
+    const text = (marks.partMark.get(p.id) || '') + ' ' + p.profileName, [x1, y1] = [X(v.win[1]), Y(v.win[3])];
+    const ends = ks.map(M), top = ends.find((q) => q[1] > y1 - 1), right = ends.find((q) => q[0] > x1 - 1), q = right && Math.abs(d[0]) > Math.abs(d[1]) ? right : top || right || ends[0];
+    S.labelFree(text, q === right ? [[q[0] + 2, q[1] - 0.8, {}], [q[0] + 2, q[1] + 3, {}], [q[0] + 2, q[1] - 4.6, {}]] : q === top ? [[q[0], q[1] + 2.2, { align: 'center' }]] : [[q[0], Math.min(y1 + 2, q[1] + p.profile.depth / 2 / n + 4.5 + 18 * Math.abs(d[1] / d[0])), {}], [q[0], Y(v.win[2]) - 4, {}]]);
+  }
+  return { X, Y, loc, left, low };
+}
+
+/** The field connections, one detail of each kind, as many to a sheet as fit. */
+export function fieldSheets(state, built, marks) {
+  const types = fieldTypes(state, built, marks);
+  if (!types.length) return [];
+  const aw = AREA.x1 - AREA.x0, ah = AREA.y1 - AREA.y0, cols = Math.max(1, Math.floor(aw / 180)), rows = Math.max(1, Math.floor(ah / 100)), cw = aw / cols, ch = ah / rows, per = cols * rows;
+  const pages = Math.ceil(types.length / per), out = [];
+  for (let k = 0; k < pages; k++) {
+    const S = sheetBuilder(), scales = new Set(), title = t('sheet.field.title') + (pages > 1 ? ' ' + (k + 1) + ' / ' + pages : '');
+    frameOfSheet(S);
+    S.T(title, AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });
+    S.T(t('sheet.field.sub'), AREA.x0 + 2, AREA.y1 + 3.5, 2);
+    types.slice(k * per, (k + 1) * per).forEach((g, i) => {
+      const x0 = AREA.x0 + (i % cols) * cw, y1 = AREA.y1 - 2 - Math.floor(i / cols) * ch, views = [g.main, g.side].filter(Boolean);
+      const notes = [];
+      const bolts = new Map();
+      for (const b of g.bolts) { const q = [b.d, b.length, b.grade].join('|'); bolts.set(q, (bolts.get(q) || 0) + 1); }
+      for (const [q, n] of bolts) { const [d, length, grade] = q.split('|'); notes.push(t('sheet.loose.bolt', { n, d, length, grade })); }
+      for (const size of new Set(g.fieldWelds.map((w) => w.size))) notes.push(t('sheet.field.weld', { size }));
+      const pl = new Map();
+      for (const p of g.plates) { const m = marks.partMark.get(p.id) + '  ' + p.profileName + ' x ' + fmt(p.length) + '  ' + p.material; pl.set(m, (pl.get(m) || 0) + 1); }
+      for (const [m, n] of pl) notes.push(n + ' × ' + m);
+      const wide = views.reduce((w, v) => w + v.win[1] - v.win[0], 0), high = Math.max(...views.map((v) => v.win[3] - v.win[2]));
+      const foot = 3.4 * Math.min(5, notes.length) + 5, n = SCALES.find((q) => wide / q <= cw - 10 - 18 * views.length && high / q <= ch - 26 - foot) || SCALES[SCALES.length - 1];
+      scales.add(n);
+      const name = 'D' + (k * per + i + 1), where = g.places.map((p) => p.a + '–' + p.b + (p.n > 1 ? ' ×' + p.n : ''));
+      let list = '', shown = 0;
+      for (const w of where) { const next = list + (shown ? ', ' : '') + w; if (shown && textWidth(next, 2.1) > cw - 60) break; list = next; shown++; }
+      if (shown < where.length) list += ' ' + t('sheet.field.more', { n: where.length - shown });
+      S.C([x0 + 6, y1 - 4.5], 4, { w: 0.35 });
+      S.T(name, x0 + 6, y1 - 5.4, 2.6, { bold: true, align: 'center' });
+      S.T(t('sheet.field.' + g.type) + '  ' + ratio(n), x0 + 12, y1 - 4, 3, { bold: true });
+      S.T(t('sheet.field.places', { n: g.count }) + ': ' + list, x0 + 12, y1 - 8, 2.1);
+      let x = x0 + 4;
+      const free = (cw - 8 - 18 * views.length - wide / n) / (views.length + 1), cy = y1 - 13 - (ch - 26 - foot) / 2;
+      views.forEach((v, j) => {
+        x += free + 16;
+        const w = (v.win[1] - v.win[0]) / n, r = detailView(S, g, v, x + w / 2, cy, n, marks, j === 0);
+        if (j && v.cut) S.T(t('sheet.field.section'), x + w / 2, cy + (v.win[3] - v.win[2]) / 2 / n + 2, 2.1, { align: 'center', bold: true });
+        else if (j) S.T(t('sheet.view.top'), x + w / 2, cy + (v.win[3] - v.win[2]) / 2 / n + 2, 2.1, { align: 'center', bold: true });
+        if (!j) for (const wd of g.fieldWelds) {   // the arrow on the plate's edge where the brace runs over it
+          const brace = g.parts.find((p) => wd.between.includes(p.id)), plate = g.plates.find((p) => wd.between.includes(p.id));
+          if (!brace || !plate) continue;
+          const e = [brace.start, brace.end].sort((a, b) => len(sub(a, g.o)) - len(sub(b, g.o)))[0], q = r.loc(e), side = brace.profile.depth / 2, dir = r.loc(add(brace.frame.o, mul(brace.frame.x, brace.length)));
+          const b0 = r.loc(brace.frame.o), L = Math.hypot(dir[0] - b0[0], dir[1] - b0[1]) || 1, nrm = [-(dir[1] - b0[1]) / L, (dir[0] - b0[0]) / L], sg = nrm[1] >= 0 ? 1 : -1;
+          const far = len(sub(brace.start, g.o)) < len(sub(brace.end, g.o)) ? 1 : -1, along = [(dir[0] - b0[0]) / L * far * 40, (dir[1] - b0[1]) / L * far * 40];
+          fieldWeld(S, [r.X(q[0] + along[0] + sg * nrm[0] * side), r.Y(q[1] + along[1] + sg * nrm[1] * side)], wd.size, nrm[0] * sg <= 0 ? -1 : 1);
+        }
+        x += w;
+      });
+      let y = y1 - ch + 4 + foot - 5;
+      notes.slice(0, 5).forEach((s, j) => { S.T(s, x0 + 4, y, 2.1); y -= 3.4; if (j === 4 && notes.length > 5) S.T('…', x0 + 4, y + 1, 2.1); });
+    });
+    out.push({ id: 'field:' + (k + 1), kind: 'field', title, scale: scales.size === 1 ? ratio([...scales][0]) : t('sheet.field.scales'), S, sortKey: k, field: types.slice(k * per, (k + 1) * per).map((g) => ({ type: g.type, count: g.count, places: g.places })) });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------
 // Anchor bolt plan (0.4 D18)
 
 /**
@@ -1074,6 +1187,7 @@ function makeSet(state, built, marks, date, ptb = null) {
   for (const g of state.grids.x) { const s = elevationSheet(state, built, marks, g, 'x'); if (s) raw.push(s); }
   const anchor = anchorSheet(state, built, marks, raw.length);
   if (anchor) raw.push(anchor);
+  raw.push(...fieldSheets(state, built, marks));
   const nGa = raw.length;
   for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a));
   for (const st of state.stairs || []) if (st.gen && built.byId.has(st.id + '.f1stringerL')) raw.push(stairSheet(state, built, marks, st, raw.length));   // 0.10 SU.1814c
@@ -1090,7 +1204,7 @@ function makeSet(state, built, marks, date, ptb = null) {
     const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
     titleBlock(r.S, { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + SHEET.key.replace('-', ' ') });
     revisionTable(r.S, log);
-    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, welds: r.S.welds, hash, rev, prints, clouds };
+    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });
   return { sheets, ref, gaCount: nGa, paper: SHEET.key };
 }
