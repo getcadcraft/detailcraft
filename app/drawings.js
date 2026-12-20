@@ -45,6 +45,7 @@ import { cloudBase } from './issues.js';
 import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
 import { worldCorners, worldLoops } from './plate.js';   // FX.852
+import { paintArea } from './report.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 
@@ -708,12 +709,12 @@ export function assemblySheet(built, marks, row, i) {
     if (!groups.has(m)) groups.set(m, { mark: m, n: 0, part: q });
     groups.get(m).n++;
   }
-  const rowsT = [['part', 'qty', 'profile', 'length', 'material', 'kg-each', 'kg'].map((k) => t('sheet.parts.col.' + k))];
-  let total = 0;
-  for (const g of groups.values()) { total += g.n * g.part.weight; rowsT.push([g.mark, String(g.n), g.part.profileName, fmt(g.part.length), g.part.material, g.part.weight.toFixed(1), (g.n * g.part.weight).toFixed(1)]); }
-  rowsT.push([t('sheet.asm.title', { mark: asmMark }), '', '', '', '', '', total.toFixed(1)]);
+  const rowsT = [['part', 'qty', 'profile', 'length', 'material', 'kg-each', 'kg', 'paint'].map((k) => t('sheet.parts.col.' + k))];
+  let total = 0, paint = 0;   // paint: gross surface, as in the phase report (m²)
+  for (const g of groups.values()) { const m2 = g.n * paintArea(g.part); total += g.n * g.part.weight; paint += m2; rowsT.push([g.mark, String(g.n), g.part.profileName, fmt(g.part.length), g.part.material, g.part.weight.toFixed(1), (g.n * g.part.weight).toFixed(1), m2.toFixed(2)]); }
+  rowsT.push([t('sheet.asm.title', { mark: asmMark }), '', '', '', '', '', total.toFixed(1), paint.toFixed(2)]);
   // columns as wide as their contents (2.2 mm text), 3 mm apart; numbers right-aligned
-  const right = new Set([1, 3, 5, 6]);
+  const right = new Set([1, 3, 5, 6, 7]);
   const widths = rowsT[0].map((_, ci) => Math.max(...rowsT.map((r, ri) => textWidth(r[ci] || '', 2.2, ri === 0 || ri === rowsT.length - 1))));
   widths[0] = Math.max(widths[0], 8);
   const colX = [];

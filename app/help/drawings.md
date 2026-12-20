@@ -27,6 +27,10 @@ Pick the size in the list at the top of the {{ui:Drawings}} window: {{ui:A4}}, {
 - Text stays the same size on every sheet, so it stays readable when printed.
 - On a small sheet a long, thin assembly can get a larger scale across its depth than along its length. The view title then says both scales, and the dimensions govern.
 
+## Weight and paint area
+
+The part list of an assembly drawing gives the weight and the surface to paint of each part, and their totals for one assembly. Both are gross, as in the phase report: holes, copes and the faces that touch in a joint are not taken off, and a tube counts its outside only.
+
 ## Issue drawings and revisions
 
 The line above the preview says where the sheet shown stands: **Not issued yet**, **Rev B, issued … ; unchanged since**, or, in red, **Changed since rev B: needs re-issue**. The sheet list marks issued sheets with their revision and the ones that need re-issue.

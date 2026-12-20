@@ -1785,6 +1785,8 @@ section('General-arrangement and assembly drawings');
   const holesB1 = B1.items.filter((i) => i.k === 'circle' && Math.abs(i.r - ep.hole / 2 / 10) < 1e-6).length;
   ok(holesB1 === 2 * ep.rows * 2, 'B1: ' + 2 * ep.rows * 2 + ' plate holes drawn as Ø' + ep.hole + ' circles in the two end views at 1:10 (' + holesB1 + ')');
   ok(B1.asm.subs.length === 2 && B1.asm.bolts.length === 2 * ep.rows * 2, 'B1 assembly: 2 end plates, ' + 2 * ep.rows * 2 + ' loose bolts');
+  const Rp = await load('report.js'), area = [B1.asm.main, ...B1.asm.subs].reduce((q, x) => q + Rp.paintArea(x), 0), words = B1.items.filter((i) => i.k === 'text').map((i) => i.s);
+  ok(words.includes('Paint m²') && words.includes(area.toFixed(2)) && area > 5 && area < 15, 'B1 part list: the surface to paint, ' + area.toFixed(2) + ' m² in all');
   const bp = Cn.BASEPLATE_DEFAULTS, C1 = sh('Assembly ' + marks.assemblies.find((a) => a.main === 'c1').mark);
   const cf = C1.dims.filter((d) => d.view === 'front' && d.dir === 'h').map((d) => d.value);
   ok(cf[cf.length - 1] === 4000 && cf[0] === bp.tp && near(cf.slice(0, -1).reduce((a, b) => a + b, 0), 4000, 2), 'column assembly: base plate ' + bp.tp + ', chain to the flange holes, overall 4000 = column 3975 + plate (' + cf.join(' ') + ')');
