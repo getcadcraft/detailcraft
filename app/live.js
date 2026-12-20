@@ -24,11 +24,11 @@ import { threeFollow } from './live-follow.js';   // 0.9 ED.1: follow a view (th
 export const SCHEMA = 1;
 export const ID_BLOCK = 1e6;
 const CORE = stateCore({
-  lists: { members: 'id', 'members/*/holes': 'id', 'members/*/cuts': 'id', connections: 'id', footings: 'id', stairs: 'id', bolts: 'id', profiles: 'name', issues: 'guid', spotWelds: 'id' },
+  lists: { members: 'id', 'members/*/holes': 'id', 'members/*/cuts': 'id', connections: 'id', footings: 'id', stairs: 'id', bolts: 'id', profiles: 'name', issues: 'guid', spotWelds: 'id', keptMarks: 'id' },
   personal: ['seq'],
   depth: 2,
-  // a connection, bolt group or stair names the members it is made on: they must still be there
-  refs: (op) => { const out = new Set(); const walk = (v) => { if (typeof v === 'string' && /^m\d+$/.test(v)) out.add('e:members/#' + v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; if (op.path[0] !== 'members') walk(op.v); return [...out]; },
+  // a connection, bolt group or stair names the members it is made on: they must still be there (a kept mark outlives its parts)
+  refs: (op) => { const out = new Set(); const walk = (v) => { if (typeof v === 'string' && /^m\d+$/.test(v)) out.add('e:members/#' + v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; if (op.path[0] !== 'members' && op.path[0] !== 'keptMarks') walk(op.v); return [...out]; },
 });
 
 export function createLive(getModel) {

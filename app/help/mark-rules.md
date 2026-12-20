@@ -6,7 +6,7 @@ order: 30
 keywords: marks, numbering, part mark, assembly mark, piece mark, prefix, tolerance, identical parts, bar marks, footing marks
 ---
 
-DetailCraft recalculates every mark after every change. Nothing is stored, so the marks always describe the model as it is now. See [Check marks and the bill of materials](topic:marks-and-bom) for how to use them.
+DetailCraft recalculates every mark after every change, so the marks always describe the model as it is now. Only the marks you keep are stored. See [Check marks and the bill of materials](topic:marks-and-bom) for how to use them.
 
 ## Part marks
 
@@ -44,7 +44,7 @@ So a beam with a hole near its left end matches a beam with the same hole near i
 
 Marks are numbered from 1 within each prefix. The order is: columns, then beams, braces and plates; within a type, by profile name in natural order (W8x10 before W12x26); then longer parts first.
 
-Because numbering follows that order, adding or changing one part can shift the numbers of others.
+Because numbering follows that order, adding or changing one part can shift the numbers of others. Marks that are kept, because a drawing with them was issued, do not move: the others are numbered round them ([Keep the marks of what you issued](topic:marks-and-bom#keep-the-marks-of-what-you-issued)).
 
 ## Assembly marks
 

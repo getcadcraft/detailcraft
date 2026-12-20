@@ -334,6 +334,60 @@ const marks = Mk.markParts(built);
 }
 
 // ---------------------------------------------------------------------------
+section('Marks that stay once issued (kept-marks.js)');
+{
+  const K = await load('kept-marks.js'), Dr = await load('drawings.js'), Is = await load('issues.js');
+  const m = new Md.Model(Md.starterState('Kept')), ids = {};
+  const beam = (tx, profile, L, y, x = 0) => tx.addMember({ type: 'beam', profile, start: [x, y, 4000], end: [x + L, y, 4000] });
+  m.change('set', (tx) => { ids.a = beam(tx, 'W16x26', 6000, 0); ids.b = beam(tx, 'W16x26', 5000, 3000); ids.c = beam(tx, 'W16x26', 5000, 6000); ids.d = beam(tx, 'W16x26', 4000, 9000); });
+  const now = (s = m.state) => { const b = build(s), k = Mk.markParts(b, { kept: s.keptMarks }); k.footingMark = Mk.markFootings(s.footings, { kept: s.keptMarks }); return { b, k, of: (id) => k.partMark.get(id) + ' ' + k.asmMark.get(id), all: ['a', 'b', 'c', 'd'].map((q) => k.partMark.get(ids[q])).join() }; };
+  const first = now();
+  ok(first.all === 'b1,b2,b2,b3', 'to start, by length', first.all);
+  m.change('longer', (tx) => { ids.z = beam(tx, 'W16x26', 7000, 12000); });
+  ok(now().all === 'b2,b3,b3,b4', 'without kept marks a longer beam moves them all');
+  m.undo();
+  // issue the sheet of B2 only: its marks are kept, the others still move
+  const set = Dr.drawingSet(m.state, first.b, first.k, {}), sh = set.sheets.find((s) => s.id === 'assembly:B2');
+  const list = Is.planIssue(set.sheets, [], [sh.id], { date: '2026-12-17', note: 'For approval' }), rec = K.keptFrom(first.k, m.state.footings, [sh]);
+  ok(rec.map((r) => r.id).sort().join() === 'asm:B2,part:b2' && rec.every((r) => r.ids.length === 2), 'what a sheet shows is what is kept', rec.map((r) => r.id).join());
+  m.change('issue', (tx) => { tx.addIssues(list); tx.keepMarks(rec); });
+  m.change('longer', (tx) => { ids.z = beam(tx, 'W16x26', 7000, 12000); });
+  ok(now().all === 'b3,b2,b2,b4' && now().k.partMark.get(ids.z) === 'b1', 'b2 stays, the numbers go round it', now().all);
+  // keep them all; a new piece then takes a new number, and a number is never given again
+  m.change('keep', (tx) => tx.keepMarks(K.keptFrom(now().k, m.state.footings)));
+  const was = now().all;
+  m.change('shorter', (tx) => { ids.n = beam(tx, 'W12x26', 3000, 15000); ids.same = beam(tx, 'W16x26', 4000, 18000); });
+  ok(now().all === was && now().k.partMark.get(ids.n) === 'b5' && now().k.partMark.get(ids.same) === 'b4', 'a new piece is b5, one more like b4 is b4');
+  m.change('remove', (tx) => { tx.removeMembers([ids.a]); });
+  m.change('another', (tx) => { ids.e = beam(tx, 'W18x35', 6500, 21000); });
+  ok(![...now().k.partMark.values()].includes('b3'), 'the mark of a piece that is gone is not given to another');
+  // one of two alike changed: it becomes a new piece; both changed the same way: a revision that keeps the mark
+  const hole = (id, x) => m.change('hole', (tx) => tx.addHole(id, { face: 'web', x, y: 0, d: 22 }));
+  hole(ids.b, 300);
+  const one = now();
+  ok(one.k.partMark.get(ids.c) === 'b2' && !['b1', 'b2', 'b3', 'b4'].includes(one.k.partMark.get(ids.b)), 'one changed: the other keeps b2, the changed one gets a new mark', one.of(ids.b));
+  hole(ids.c, 300);
+  const both = now(), sheets = Dr.drawingSet(m.state, both.b, both.k, {}).sheets, st = Is.sheetStatus(sheets, m.state.issues).get('assembly:B2');
+  ok(both.of(ids.b) === 'b2 B2' && both.of(ids.c) === 'b2 B2' && st.issued && st.changed && st.rev === 'A', 'both changed: still B2, and its sheet says it changed since rev A', both.of(ids.b));
+  ok(both.k.parts.map((p) => p.mark).join() === [...both.k.parts.map((p) => p.mark)].sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).join(), 'the list is in the order of the marks');
+  const used = both.k.assemblies.map((a) => a.mark); ok(new Set(used).size === used.length, 'no two pieces share a mark');
+  // in the file, in undo, and let go
+  const back = Md.readModel(JSON.stringify(m.state));
+  ok(JSON.stringify(back.state.keptMarks) === JSON.stringify(m.state.keptMarks) && now(back.state).all === now().all, 'kept marks survive save and open');
+  const bad = Md.readModel(JSON.stringify({ ...m.state, keptMarks: [{ id: 'part:b1', m: 'b2' }, null, { id: 'asm:B9', m: 'B9', s: 'x' }, 7] }));
+  ok(!bad.state.keptMarks, 'records that make no sense are dropped');
+  m.change('free', (tx) => tx.releaseMarks());
+  ok(!m.state.keptMarks && now().k.parts[0].mark === 'b1', 'renumbered afresh'); m.undo(); ok(now().of(ids.b) === 'b2 B2', 'and back with undo');
+  // per phase: a second phase does not rename what was kept, and footings are kept too
+  const q = new Md.Model(Md.starterState('Phases')); let p1, p2, f1, f2;
+  q.change('set', (tx) => { p1 = beam(tx, 'W16x26', 6000, 0); f1 = tx.addFooting({ at: [0, 0], L: 2000, B: 2000 }); });
+  const v = (s) => { const b = build(s), k = Mk.markParts(b, { perPhase: true, kept: s.keptMarks }); k.footingMark = Mk.markFootings(s.footings, { perPhase: true, kept: s.keptMarks }); return k; };
+  q.change('keep', (tx) => tx.keepMarks(K.keptFrom(v(q.state), q.state.footings)));
+  q.change('two', (tx) => { p2 = beam(tx, 'W16x26', 6000, 3000); tx.addPhase('2'); tx.setPhaseOf([{ kind: 'member', id: p2 }], 2); f2 = tx.addFooting({ at: [3000, 0], L: 2500, B: 2000 }); });
+  const k2 = v(q.state);
+  ok(k2.partMark.get(p1) === 'b1' && k2.partMark.get(p2) === '2-b1' && k2.footingMark.get(f1) === 'F1' && k2.footingMark.get(f1) !== k2.footingMark.get(f2), 'a second phase: b1 stays b1, the new one is 2-b1', [...k2.partMark.values(), ...k2.footingMark.values()].join());
+}
+
 section('Clipboard: copy, paste, marks, undo, tampered clipboards');
 {
   const Cb = await load('clipboard.js');

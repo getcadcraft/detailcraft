@@ -35,6 +35,7 @@ The line above the preview says where the sheet shown stands: **Not issued yet**
 - The first issue of a sheet is revision A, then B, C and so on (I and O are skipped).
 - The title block shows the drawing number with its revision ("A-B1  rev B"), and a revision table beside it lists the latest issues: revision, date and description. On a small sheet it shows as many as fit.
 - A sheet "changes" when what is drawn on it changes: a moved member, a new hole, a renumbered mark. The date, the sheet count and the revision table itself do not count. Changing the sheet size changes every sheet.
+- Issuing a sheet also keeps the marks it shows: they no longer change when the model does ([Keep the marks of what you issued](topic:marks-and-bom#keep-the-marks-of-what-you-issued)).
 - The issue log is saved in the model file, and issuing is one undo step. The [KISS file](topic:kiss-export) carries each drawing's latest revision.
 
 ### Revision clouds

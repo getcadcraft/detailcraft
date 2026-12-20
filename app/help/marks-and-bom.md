@@ -24,8 +24,20 @@ DetailCraft marks the model by itself. There is no numbering command and nothing
 The full rules, including which turns count for channels and angles: [Mark rules](topic:mark-rules).
 
 :::warning
-Marks are worked out fresh after every change, so they can renumber. Adding a part, changing a profile or adding a hole can move b3 to b4. Treat marks as final only when the model is finished, and make the BOM, NC files and shop drawings from the same saved model.
+Until a mark is kept it can change: adding a part, changing a profile or adding a hole can move b3 to b4. Marks are kept when you issue a drawing that shows them. If the BOM, NC files or shop drawings leave your office before that, choose {{ui:Keep all marks}} first.
 :::
+
+## Keep the marks of what you issued
+
+Issuing a sheet ([Issue drawings and revisions](topic:drawings#issue-drawings-and-revisions)) keeps the marks of the assemblies, parts and footings it shows. {{ui:Keep all marks}}, at the top of the {{ui:Bill of materials}} tab, keeps every mark of the model at once. The line beside it says how many are kept.
+
+- A kept mark stays with its piece whatever else changes. New and changed pieces take numbers nobody has had.
+- When every piece with a kept mark is changed, the mark stays: it is a revision of that drawing, and an issued assembly sheet says it changed since its last issue. Part drawings are not issued, so they do not say so: send the changed ones to the shop again.
+- When only some of them are changed, those take a new mark and the others keep theirs.
+- The number of a piece that was deleted is not used again.
+- {{ui:Renumber everything}} lets the kept marks go. Use it only before anything has gone to the shop: an issued drawing may then name another piece. Undo brings them back.
+
+Sheets issued in a version of DetailCraft without kept marks keep theirs from their next issue, or with {{ui:Keep all marks}}.
 
 ## Read the bill of materials
 

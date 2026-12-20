@@ -41,7 +41,7 @@ If your hands know the ribbon of Tekla Structures, pick the {{ui:Steel ribbon}} 
 
 ### Marks change on their own
 
-There is no numbering step. Marks are recalculated after every change, so they are always current, but they can also renumber: add a column and yesterday's c3 may now be c4. There is no "numbering history" to keep old marks. Finish the model, then issue the BOM, NC files and shop drawings together from one saved file.
+There is no numbering step. Marks are recalculated after every change, so they are always current, but they can also renumber: add a column and yesterday's c3 may now be c4. Issuing a drawing keeps the marks it shows, and {{ui:Keep all marks}} in the {{ui:Bill of materials}} tab keeps them all ([Keep the marks of what you issued](topic:marks-and-bom#keep-the-marks-of-what-you-issued)). Do one or the other before the BOM, NC files or shop drawings leave your office.
 
 ### Middle mouse button zooms; it does not pan
 

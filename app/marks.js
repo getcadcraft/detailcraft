@@ -14,12 +14,14 @@
  * however it was drawn, turned or flipped, and different outlines of the same box get different marks. A built-up main part
  * says its assembly's family (asmAs: a tapered welded beam is B, not P).
  * Part marks: b beam, c column, br brace, st stair stringer, p plate. Assembly marks: B, C, BR, ST (a stair), P.
+ * Marks kept since a drawing with them was issued (`kept`, kept-marks.js) stay as they were; every other mark is numbered round them.
  * Phases (0.4 D13): with perPhase and parts in more than one phase, each phase is numbered on its own and its marks
  * carry the phase: "2-b1", "2-B1", footings "2-F1". Identical pieces in different phases then have different marks
  * (they are made and shipped at different times). One phase in use, or perPhase off: marks as before, no prefix.
  */
 import { toLocal, endX, toWorld } from './geom.js';
 import { canonicalPlate, centroid } from './plate.js';
+import { claimKept, printOf, footingForm } from './kept-marks.js';
 import { t } from './i18n.js';
 
 const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p', hr: 'hr', ld: 'ld' };   // 0.13 FX.745: hr guard rails, ld ladders (a part's `markAs`)
@@ -110,9 +112,10 @@ const SIG_CACHE = new Map(), SIG_CACHE_MAX = 200000;   // part fingerprint -> it
  *   partMark: Map(part id → mark), asmMark: Map(main part id → mark), asmOf: Map(part id → main part id),
  *   parts: [{ mark, type, profile, material, length, count, unitWeight, ids }],
  *   assemblies: [{ mark, main, count, weight, ids, members: [part marks] }]
+ *   forms: Map('part:<mark>' | 'asm:<mark>' → what the pieces with that mark have in common)
  * }
  */
-export function markParts(built, { tol = 1, perPhase = false } = {}) {
+export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) {
   const { parts } = built;
   const phased = perPhase && new Set(parts.map((p) => p.phase || 1)).size > 1;
   const ph = (p) => (phased ? p.phase || 1 : 0);
@@ -142,13 +145,20 @@ export function markParts(built, { tol = 1, perPhase = false } = {}) {
     groups.get(s).ids.push(p.id);
   }
   const ordered = [...groups.values()].sort((a, b) => ph(a.first) - ph(b.first) || TYPE_ORDER[a.mtype] - TYPE_ORDER[b.mtype] || a.profile.localeCompare(b.profile, 'en', { numeric: true }) || b.length - a.length || (a.sig < b.sig ? -1 : 1));
-  const counters = {};
+  const counters = {}, forms = new Map();
+  const next = (count, pre, taken) => { do count[pre] = (count[pre] || 0) + 1; while (taken.has(pre + count[pre])); return pre + count[pre]; };
+  const claim = (list, kind, form, letters) => {
+    if (!kept.length) return { marks: new Map(), taken: new Set() };
+    const as = new Map(list.map((g) => [{ print: printOf(form(g)), ids: g.ids, phase: (g.first || g.main).phase || 1, letters: letters(g) }, g])), c = claimKept([...as.keys()], kept, kind, { phased });
+    return { marks: new Map([...c.marks].map(([q, m]) => [as.get(q), m])), taken: c.taken };
+  };
+  const partKept = claim(ordered, 'part', (g) => ownSig.get(g.ids[0]), (g) => PART_PREFIX[g.mtype]);
   const partMark = new Map();
   const partRows = [];
   for (const g of ordered) {
     const pre = pre0(g.first) + PART_PREFIX[g.mtype];
-    counters[pre] = (counters[pre] || 0) + 1;
-    g.mark = pre + counters[pre];
+    g.mark = partKept.marks.get(g) || next(counters, pre, partKept.taken);
+    forms.set('part:' + g.mark, ownSig.get(g.ids[0]));
     for (const id of g.ids) partMark.set(id, g.mark);
     partRows.push({ mark: g.mark, type: g.type, profile: g.profile, material: g.material, length: g.length, count: g.ids.length, unitWeight: g.weight, ids: g.ids, phase: g.phase });
   }
@@ -187,18 +197,22 @@ export function markParts(built, { tol = 1, perPhase = false } = {}) {
   }
   const fam = (p) => (p.asmAs && attached.has(p.id) && Object.hasOwn(ASM_PREFIX, p.asmAs) ? p.asmAs : mt(p));
   const aordered = [...agroups.values()].sort((a, b) => ph(a.main) - ph(b.main) || TYPE_ORDER[fam(a.main)] - TYPE_ORDER[fam(b.main)] || partMark.get(a.main.id).localeCompare(partMark.get(b.main.id), 'en', { numeric: true }) || (a.sig < b.sig ? -1 : 1));
-  const acount = {};
+  const acount = {}, asmKept = claim(aordered, 'asm', (g) => g.sig, (g) => ASM_PREFIX[fam(g.main)]);
   const asmMark = new Map();
   const asmRows = [];
   for (const g of aordered) {
     const pre = pre0(g.main) + ASM_PREFIX[fam(g.main)];
-    acount[pre] = (acount[pre] || 0) + 1;
-    g.mark = pre + acount[pre];
+    g.mark = asmKept.marks.get(g) || next(acount, pre, asmKept.taken);
+    forms.set('asm:' + g.mark, g.sig);
     for (const id of g.ids) asmMark.set(id, g.mark);
     const subs = attached.get(g.main.id) || [];
     asmRows.push({ mark: g.mark, main: partMark.get(g.main.id), count: g.ids.length, weight: g.main.weight + subs.reduce((s, x) => s + x.weight, 0), ids: g.ids, members: [partMark.get(g.main.id), ...subs.map((s) => partMark.get(s.id))], phase: g.main.phase || 1 });
   }
-  return { partMark, asmMark, asmOf, parts: partRows, assemblies: asmRows, phased };
+  if (kept.length) {   // kept marks break the order of the numbers: list by mark within each phase and family
+    const byMark = (kind) => (a, b) => (phased ? a.phase - b.phase : 0) || kind(a) - kind(b) || a.mark.localeCompare(b.mark, 'en', { numeric: true });
+    partRows.sort(byMark((q) => TYPE_ORDER[mt(built.byId.get(q.ids[0]))])); asmRows.sort(byMark((q) => TYPE_ORDER[fam(built.byId.get(q.ids[0]))]));
+  }
+  return { partMark, asmMark, asmOf, parts: partRows, assemblies: asmRows, phased, forms };
 }
 
 /** Bolts grouped by kind, diameter, length and grade. */
@@ -228,15 +242,20 @@ export function bomTables(marks, bolts) {
 }
 
 /** Footing marks: footings with the same size, concrete, mat and starters share "F<n>" ("2-F1" per phase). Map(id → mark). */
-export function markFootings(footings, { perPhase = false } = {}) {
+export function markFootings(footings, { perPhase = false, kept = [] } = {}) {
   const phased = perPhase && new Set(footings.map((f) => f.phase || 1)).size > 1;
   const out = new Map(), seen = new Map(), count = new Map();
   const list = phased ? [...footings].sort((a, b) => (a.phase || 1) - (b.phase || 1)) : footings;
   for (const f of list) {
-    const pre = phased ? (f.phase || 1) + '-' : '';
-    const k = pre + JSON.stringify([f.L, f.B, f.H, f.concrete, f.mat, f.starters]);
-    if (!seen.has(k)) { count.set(pre, (count.get(pre) || 0) + 1); seen.set(k, pre + 'F' + count.get(pre)); }
-    out.set(f.id, seen.get(k));
+    const pre = phased ? (f.phase || 1) + '-' : '', k = pre + footingForm(f);
+    if (!seen.has(k)) seen.set(k, { pre, print: kept.length ? printOf(footingForm(f)) : '', ids: [], phase: f.phase || 1, letters: 'F' });
+    seen.get(k).ids.push(f.id);
   }
-  return out;
+  const { marks, taken } = claimKept([...seen.values()], kept, 'foot', { phased });
+  for (const g of seen.values()) {
+    let m = marks.get(g);
+    while (!m || (!marks.has(g) && taken.has(m))) { count.set(g.pre, (count.get(g.pre) || 0) + 1); m = g.pre + 'F' + count.get(g.pre); }
+    for (const id of g.ids) out.set(id, m);
+  }
+  return new Map(list.map((f) => [f.id, out.get(f.id)]));
 }
