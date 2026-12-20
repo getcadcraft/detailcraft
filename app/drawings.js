@@ -128,10 +128,28 @@ function sheetBuilder() {
       S.dimV(Y(vals[0]), Y(vals[vals.length - 1]), vals.length > 2 ? x + step : x, from, vals[vals.length - 1] - vals[0], view);
     },
     label(s, x, y, h = 2.2, o = {}) { S.T(s, x, y, h, o); labels.push(s); S.taken.push(textBox(s, x, y, h, o)); },
-    /** Places a label at the first candidate [x, y, o] that overlaps no label placed before (else the first). */
-    labelFree(s, cands, h = 2.2) {
-      const free = cands.find(([x, y, o]) => { const b = textBox(s, x, y, h, o); return !S.taken.some((t) => overlap(t, b)); }) || cands[0];
-      S.label(s, free[0], free[1], h, free[2]);
+    /**
+     * Places a label at the first candidate [x, y, o] clear of the labels placed before and of the lines drawn. With none,
+     * and `at` (points of what it names), it goes to the nearest clear place with a leader line to one of them: within LEADER_NEAR,
+     * or within LEADER_MAX when every candidate is on another label. Else the first candidate clear of labels, or the first.
+     */
+    labelFree(s, cands, h = 2.2, at = null) {
+      const clear = (b) => !S.taken.some((t) => overlap(t, b));
+      const open = cands.filter(([x, y, o]) => clear(textBox(s, x, y, h, o)));
+      const free = open.find(([x, y, o]) => !linesAt(S, s, x, y, h, o));
+      const led = !free && at ? leaderSpot(S, s, h, at, true, open.length ? LEADER_NEAR : LEADER_MAX) || (open.length ? null : leaderSpot(S, s, h, at, false, LEADER_MAX)) : null;
+      if (led) {
+        const { at: p0, end } = led;
+        S.C(p0, 0.4, { w: 0.18, fill: true });
+        S.P([p0, end], { w: 0.18 });
+        S.label(s, led.x, led.y, h, led.o);
+        // later labels keep off the leader too
+        const n = Math.ceil(led.r / 3), k = (i) => [p0[0] + (end[0] - p0[0]) * i / n, p0[1] + (end[1] - p0[1]) * i / n];
+        for (let i = 0; i < n; i++) { const [p, q] = [k(i), k(i + 1)]; S.taken.push({ x0: Math.min(p[0], q[0]), x1: Math.max(p[0], q[0]), y0: Math.min(p[1], q[1]), y1: Math.max(p[1], q[1]) }); }
+        return;
+      }
+      const [x, y, o] = free || open[0] || cands[0];
+      S.label(s, x, y, h, o);
     },
     taken: [],
     welds: [],
@@ -162,6 +180,59 @@ function textBox(s, x, y, h, o = {}) {
   return { x0: Math.min(...pts.map((p) => p[0])) - 0.4, x1: Math.max(...pts.map((p) => p[0])) + 0.4, y0: Math.min(...pts.map((p) => p[1])) - 0.4, y1: Math.max(...pts.map((p) => p[1])) + 0.4 };
 }
 const overlap = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+const LEADER_NEAR = 20, LEADER_MAX = 40;   // mm on the paper
+/** True when the segment p–q meets the box. */
+function crossesBox(p, q, b) {
+  let t0 = 0, t1 = 1;
+  for (const [v, d, lo, hi] of [[p[0], q[0] - p[0], b.x0, b.x1], [p[1], q[1] - p[1], b.y0, b.y1]]) {
+    if (Math.abs(d) < 1e-9) { if (v <= lo || v >= hi) return false; continue; }
+    const m = (lo - v) / d, n = (hi - v) / d;
+    t0 = Math.max(t0, Math.min(m, n)); t1 = Math.min(t1, Math.max(m, n));
+  }
+  return t1 > t0;
+}
+/** True when a line or circle of the sheet runs through the letters of a label put at x, y, or within pad mm of them. */
+function linesAt(S, s, x, y, h, o = {}, pad = 0) {
+  // in the label's own axes, the letters alone: no descender or padding, so a label may stand close to its part
+  const w = textWidth(s, h, o.bold), a = o.rot || 0, c = Math.cos(a), sn = Math.sin(a), dx = o.align === 'center' ? -w / 2 : o.align === 'right' ? -w : 0;
+  const L = ([px, py]) => [(px - x) * c + (py - y) * sn, (y - py) * -c - (px - x) * sn], box = { x0: dx - pad, x1: dx + w + pad, y0: -pad, y1: 0.72 * h + pad };
+  const R = w + h + pad;
+  for (const it of itemsNear(S, x, y, R)) {
+    if (it.k === 'circle') { const q = L(it.c), near = Math.hypot(Math.max(box.x0 - q[0], 0, q[0] - box.x1), Math.max(box.y0 - q[1], 0, q[1] - box.y1)), far = Math.hypot(Math.max(q[0] - box.x0, box.x1 - q[0]), Math.max(q[1] - box.y0, box.y1 - q[1])); if (near < it.r && far > it.r) return true; continue; }
+    if (crossesBox(L(it.p), L(it.q), box)) return true;
+  }
+  return false;
+}
+const CELL = 20;   // mm
+/** The line segments { p, q } and circles drawn so far whose box comes within R of x, y. They are kept by paper cells, filled as the sheet grows. */
+function itemsNear(S, x, y, R) {
+  const at = (v) => Math.floor(v / CELL), ix = S.index || (S.index = { done: 0, cells: new Map() });
+  const put = (o, x0, y0, x1, y1) => { o.box = [x0, y0, x1, y1]; for (let i = at(x0); i <= at(x1); i++) for (let j = at(y0); j <= at(y1); j++) { const k = i + ',' + j; if (!ix.cells.has(k)) ix.cells.set(k, []); ix.cells.get(k).push(o); } };
+  for (; ix.done < S.items.length; ix.done++) {
+    const it = S.items[ix.done];
+    if (it.k === 'circle') put({ k: 'circle', c: it.c, r: it.r }, it.c[0] - it.r, it.c[1] - it.r, it.c[0] + it.r, it.c[1] + it.r);
+    else if (it.k === 'path') it.pts.forEach((p, i) => { const q = it.pts[i + 1] || (it.closed ? it.pts[0] : null); if (q) put({ k: 'line', p, q }, Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])); });
+  }
+  const out = new Set();
+  for (let i = at(x - R); i <= at(x + R); i++) for (let j = at(y - R); j <= at(y + R); j++) for (const o of ix.cells.get(i + ',' + j) || []) if (o.box[0] <= x + R && o.box[2] >= x - R && o.box[1] <= y + R && o.box[3] >= y - R) out.add(o);
+  return out;
+}
+/**
+ * The shortest leader from one of the points `ats` to a place for a level label: the label and the leader clear of the
+ * taken boxes, and with clearLines the label clear of the lines drawn. Null when there is none within reach.
+ */
+function leaderSpot(S, s, h, ats, clearLines, reach) {
+  const far = reach + textWidth(s, h) + 2, taken = S.taken.filter((t) => ats.some((q) => t.x0 < q[0] + far && t.x1 > q[0] - far && t.y0 < q[1] + far && t.y1 > q[1] - far));
+  for (let r = 5; r <= reach; r += 1.5) for (const at of ats) for (let i = 0; i < 24; i++) {
+    const a = (i + 0.5) * Math.PI / 12, end = [at[0] + r * Math.cos(a), at[1] + r * Math.sin(a)], right = end[0] >= at[0];
+    const x = end[0] + (right ? 0.6 : -0.6), y = end[1] - 0.36 * h, o = right ? {} : { align: 'right' }, b = textBox(s, x, y, h, o);
+    if (b.x0 < AREA.x0 || b.x1 > AREA.x1 || b.y0 < AREA.y0 || b.y1 > AREA.y1 || taken.some((t) => overlap(t, b) || (crossesBox(at, end, t) && !overlap(t, { x0: at[0] - 0.01, x1: at[0] + 0.01, y0: at[1] - 0.01, y1: at[1] + 0.01 })))) continue;
+    if (clearLines && linesAt(S, s, x, y, h, o, 0.7)) continue;   // the margin keeps it from fitting inside another part
+    return { x, y, o, at, end, r };
+  }
+  return null;
+}
 
 /** Unique sorted values (within tol). */
 export function uniq(vals, tol = 0.5) {
@@ -393,7 +464,7 @@ function drawPrims(S, prims, M, s) {
     if (pr.part) S.region('part:' + pr.part.id, q); else if (pr.footing) S.region('footing:' + pr.footing.id, q);
   });
   // one label per main part (its first prim), and per footing
-  const done = new Set();
+  const done = new Set(), boxes = mapped.map(bb);
   for (const pr of prims) {
     if (!pr.tag) continue;
     const key = pr.part ? pr.part.id : pr.footing.id;
@@ -404,19 +475,23 @@ function drawPrims(S, prims, M, s) {
       const a = M(pr.along[0]), b = M(pr.along[1]);
       let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
       if (ang > Math.PI / 2 + 1e-6) ang -= Math.PI; else if (ang <= -Math.PI / 2 + 1e-6) ang += Math.PI;
-      // half the paper width of the part across its axis, then 1.2 mm clear; either side, then along it
-      const half = pr.part ? Math.max(pr.part.profile.width, pr.part.profile.depth) / 2 / s : 0;
-      const nx = -Math.sin(ang), ny = Math.cos(ang), tx = Math.cos(ang), ty = Math.sin(ang), off = Math.min(half, 6) + 1.2;
+      // half the width the part is drawn with across its axis, then 1.2 mm clear; either side, then along it
+      const nx = -Math.sin(ang), ny = Math.cos(ang), tx = Math.cos(ang), ty = Math.sin(ang);
+      const half = pr.part ? Math.max(...prims.flatMap((q, i) => (q.part === pr.part ? mapped[i] : [])).map((q) => Math.abs((q[0] - a[0]) * nx + (q[1] - a[1]) * ny))) : 0;
+      const off = Math.min(half, 6) + 1.2;
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const cands = [];
       for (const along of [0, 0.25, -0.25, 0.4, -0.4]) for (const side of [off, -(off + 2.2), off + 3, -(off + 5.2)]) {
         cands.push([(a[0] + b[0]) / 2 + tx * along * len + nx * side, (a[1] + b[1]) / 2 + ty * along * len + ny * side, { align: 'center', rot: ang }]);
       }
-      S.labelFree(text, cands);
+      // a leader points at the part where no other part runs, so braces that cross are told apart
+      const ats = [0, 0.25, -0.25, 0.4, -0.4].map((k) => [(a[0] + b[0]) / 2 + tx * k * len, (a[1] + b[1]) / 2 + ty * k * len]);
+      const alone = ats.filter((q) => !prims.some((o, i) => o.part && o.part !== pr.part && boxes[i][0] < q[0] + 1 && boxes[i][2] > q[0] - 1 && boxes[i][1] < q[1] + 1 && boxes[i][3] > q[1] - 1 && mapped[i].some((p, j) => j + 1 < mapped[i].length + (o.kind === 'loop' ? 1 : 0) && crossesBox(p, mapped[i][(j + 1) % mapped[i].length], { x0: q[0] - 1, x1: q[0] + 1, y0: q[1] - 1, y1: q[1] + 1 }))));
+      S.labelFree(text, cands, 2.2, alone.length ? alone : ats);
     } else {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const p of pr.pts.map(M)) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
-      S.labelFree(text, [[x1 + 1, y1 + 0.8, {}], [x0 - 1, y1 + 0.8, { align: 'right' }], [x1 + 1, y0 - 3, {}], [x0 - 1, y0 - 3, { align: 'right' }], [x1 + 1, y1 + 4, {}], [x0 - 1, y0 - 6, { align: 'right' }]]);
+      S.labelFree(text, [[x1 + 1, y1 + 0.8, {}], [x0 - 1, y1 + 0.8, { align: 'right' }], [x1 + 1, y0 - 3, {}], [x0 - 1, y0 - 3, { align: 'right' }], [x1 + 1, y1 + 4, {}], [x0 - 1, y0 - 6, { align: 'right' }]], 2.2, [[(x0 + x1) / 2, (y0 + y1) / 2]]);
     }
   }
 }

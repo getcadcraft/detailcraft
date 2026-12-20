@@ -1076,6 +1076,35 @@ section('Hidden lines on drawings (D12)');
   }
 
 // ---------------------------------------------------------------------------
+section('Marks on crowded plans: clear of the steel and of each other, with a leader where there is no room');
+{
+  const { textWidth } = await load('pdf.js');
+  const plan = (add) => {
+    const m = new Md.Model(Md.starterState('Crowded')); m.change('Add', add);
+    const b = build(m.state), k = Mk.markParts(b); k.footingMark = Mk.markFootings(m.state.footings);
+    return { b, k, sh: Dw.drawingSet(m.state, b, k, { date: '2026-10-13' }).sheets.find((x) => x.kind === 'plan') };
+  };
+  const marksOf = (sh) => sh.items.filter((i) => i.k === 'text' && / (W8x13|HSS4x4x1\/4)$/.test(i.s));
+  const boxOf = (i) => { const w = textWidth(i.s, i.h), x0 = i.align === 'center' ? i.x - w / 2 : i.align === 'right' ? i.x - w : i.x; return { x0, x1: x0 + w, y0: i.y, y1: i.y + 0.72 * i.h }; };
+  const overlaps = (list) => { const q = list.filter((i) => !i.rot).map(boxOf); let n = 0; for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (q[i].x0 < q[j].x1 && q[j].x0 < q[i].x1 && q[i].y0 < q[j].y1 && q[j].y0 < q[i].y1) n++; return n; };
+  // the edges of beams along x are level lines: one between a level mark's foot and head cuts it
+  const cut = (sh) => marksOf(sh).map(boxOf).filter((b) => sh.items.some((i) => i.k === 'path' && i.pts.some((p, j) => { const q = i.pts[(j + 1) % i.pts.length]; return Math.abs(p[1] - q[1]) < 1e-6 && p[1] > b.y0 && p[1] < b.y1 && Math.min(p[0], q[0]) < b.x1 && Math.max(p[0], q[0]) > b.x0; }))).length;
+  const dots = (sh) => sh.items.filter((i) => i.k === 'circle' && i.fill);
+  const row = (n, step, L) => (tx) => { for (let i = 0; i < n; i++) tx.addMember({ type: 'beam', profile: 'W8x13', start: [500, 600 + i * step, 4000], end: [500 + L + i, 600 + i * step, 4000] }); };
+  const a = plan(row(10, 260, 1800)).sh;
+  ok(marksOf(a).length === 10 && overlaps(marksOf(a)) === 0 && cut(a) === 0 && dots(a).length === 0, 'beams 260 apart at ' + a.scale + ': each mark fits between its beam and the next, no edge through it, no leader');
+  const r = plan(row(14, 120, 1000)), c = r.sh, n = Number(c.scale.slice(2));
+  ok(marksOf(c).length === 14 && new Set(marksOf(c).map((i) => i.s)).size === 14 && overlaps(marksOf(c)) === 0 && cut(c) === 0, 'beams 120 apart: 14 marks, none on another or on an edge');
+  const lead = dots(c).map((d) => ({ d, line: c.items.find((i) => i.k === 'path' && i.pts.length === 2 && i.pts[0][0] === d.c[0] && i.pts[0][1] === d.c[1]) }));
+  const ys = r.b.parts.map((p) => p.start[1]), y0 = Math.min(...dots(c).map((d) => d.c[1])), base = ys.map((y) => y / n);
+  ok(lead.length > 0 && lead.every((q) => q.line && Math.hypot(q.line.pts[1][0] - q.d.c[0], q.line.pts[1][1] - q.d.c[1]) <= 40 + 1e-6), lead.length + ' of them stand off with a leader, 40 mm at most');
+  ok(lead.every((q) => base.some((y) => base.some((z) => Math.abs((q.d.c[1] - y0) - (y - z)) < 1e-6))) && new Set(lead.map((q) => Math.round(q.d.c[1] * 1000))).size === lead.length, 'each leader starts on a beam of its own');
+  // two braces that cross: a leader never starts where it could mean either
+  const x = plan((tx) => { row(12, 120, 1000)(tx); tx.addMember({ type: 'brace', profile: 'HSS4x4x1/4', start: [500, 600, 4000], end: [1500, 1900, 4000] }); tx.addMember({ type: 'brace', profile: 'HSS4x4x1/4', start: [500, 1900, 4000], end: [1500, 600, 4000] }); }).sh;
+  ok(marksOf(x).length === 14 && overlaps(marksOf(x)) === 0, 'with two crossing braces on top: every mark still there, none on another');
+}
+
+// ---------------------------------------------------------------------------
 section('Anchor bolt plan with rod schedule (D18)');
 {
   const mkOf = (st) => { const b = build(st); const k = Mk.markParts(b); k.footingMark = Mk.markFootings(st.footings); return [b, k]; };
