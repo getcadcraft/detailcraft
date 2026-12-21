@@ -43,6 +43,7 @@ import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet 
 import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
 import { paperOf, DEFAULT_PAPER } from './paper.js';
+import { rowH, rowV, spacings } from './dimrows.js';
 import { t } from './i18n.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
@@ -130,6 +131,8 @@ function sheetBuilder() {
       if (vals.length > 2) for (let i = 1; i < vals.length; i++) S.dimV(Y(vals[i - 1]), Y(vals[i]), x, from, vals[i] - vals[i - 1], view, (vals[i - 1] + vals[i]) / 2 < mid ? -1 : 1, avoid);
       S.dimV(Y(vals[0]), Y(vals[vals.length - 1]), vals.length > 2 ? x + step : x, from, vals[vals.length - 1] - vals[0], view);
     },
+    /** What a row of dimrows.js draws with, its figures counted in `view`. */
+    row: (dir, view) => ({ P: S.P, T: S.T, rec: (value, extra) => dims.push({ dir, value, view, ...extra }) }),
     label(s, x, y, h = 2.2, o = {}) { S.T(s, x, y, h, o); labels.push(s); S.taken.push(textBox(s, x, y, h, o)); },
     /**
      * Places a label at the first candidate [x, y, o] clear of the labels placed before and of the lines drawn. With none,
@@ -648,6 +651,14 @@ export function assemblyGeometry(built, marks, mainId) {
 /** A plate's cross-section seen along it, for the face-on assembly views: t wide, from v = lo to hi. */
 const faceSection = (t, lo, hi) => ({ kind: 'PL', width: t, depth: hi - lo, t, loops: [[[-t / 2, lo], [t / 2, lo], [t / 2, hi], [-t / 2, hi]]] });
 
+/** A row of heights beside a view and the overall height after it. */
+function sideRow(S, vals, at, line, from, view) {
+  if (vals.length < 2) return;
+  const sg = line < from ? -1 : 1;
+  const end = vals.length > 2 ? rowV(S.row('v', view), { vals, at, line, from, ord: 'need' }) : line - sg * 5;
+  S.dimV(at(vals[0]), at(vals[vals.length - 1]), end + sg * 5, vals.length > 2 ? end + sg * 0.5 : from, vals[vals.length - 1] - vals[0], view);
+}
+
 export function assemblySheet(built, marks, row, i) {
   const G = assemblyGeometry(built, marks, row.ids[0]);
   const { main, boxes, holes, ext, face } = G;
@@ -671,7 +682,18 @@ export function assemblySheet(built, marks, row, i) {
   const X0 = 28, X = (x) => X0 + (x - ex[0]) / nx;
   // front view: x across, v up; on sheets bigger than A3 it hangs from the top (under the assembly's heading)
   const yb = k > 1 ? Hs - 50 - (ev[1] - ev[0]) / nv : Hs - 105 * k, Yf = (v) => yb + (v - ev[0]) / nv;
-  const yt = yb - 24, Yt = (u) => yt - (eu[1] - u) / nu;                 // top view: x across, u up (its top at yt)
+  // dimensions along the length: the plates' edges and the holes in one row while every figure has room, else a row each
+  const few = (list) => (list.length <= 12 ? list : []);   // a many-cornered outline is dimensioned on its own part drawing
+  const tol = face ? 2 : 0.5, across = holes.filter((h) => Math.abs(h.a[0]) < 0.5);
+  const span = (b) => { const v = b.pts.map((q) => q[0]); return [Math.min(...v), Math.max(...v)]; };
+  const edge = ([a, b]) => (b - a < 30 && a > 0.5 && b < L - 0.5 ? [a] : [a, b]);   // a thin plate between the ends: its near face only
+  const all = uniq([ex[0], ex[1], ...boxes.flatMap(span), ...across.map((h) => h.c[0]), ...few(corners.map((q) => q[0]))], tol);
+  const tight = spacings(all).slice(1, -1).some((s) => (s.b - s.a) / nx < textWidth(s.label, 2.2) + 1);
+  const rowsX = !tight ? [{ vals: all }] : [
+    { name: 'plates', vals: uniq([ex[0], ex[1], ...boxes.flatMap((b) => edge(span(b))), ...few(corners.map((q) => q[0]))], tol) },
+    { name: 'holes', vals: uniq([ex[0], ex[1], ...across.filter((h) => h.part === main).map((h) => h.c[0])], tol) },
+  ].filter((r) => r.vals.length > 2);
+  const yt = yb - (rowsX.some((r) => r.vals.length > 2) ? 14 + 16 * rowsX.length : 24), Yt = (u) => yt - (eu[1] - u) / nu;                 // top view: x across, u up (its top at yt)
   const band = Math.min(104, yt - roomU - 8);                             // part list and notes start here, going down
   const mainMark = row.main, asmMark = row.mark;
 
@@ -745,20 +767,28 @@ export function assemblySheet(built, marks, row, i) {
   }
 
   // dimensions: stations along x (holes seen in this or the top view, plate edges), overall below
-  const few = (list) => (list.length <= 12 ? list : []);   // a many-cornered outline is dimensioned on its own part drawing
-  const xs = uniq([ex[0], ex[1], ...boxes.flatMap((b) => { const v = b.pts.map((q) => q[0]); return [Math.min(...v), Math.max(...v)]; }),
-    ...holes.filter((h) => Math.abs(h.a[0]) < 0.5).map((h) => h.c[0]), ...few(corners.map((q) => q[0]))], face ? 2 : 0.5);
-  S.chainH(xs, X, Yf(ev[0]) - 8, Yf(ev[0]) - 1, -7, 'front');
+  let low = Yf(ev[0]);
+  rowsX.forEach((r, i) => {
+    if (r.vals.length < 3) return;
+    const line = low - (i ? 5 : 8);
+    low = rowH(S.row('h', 'front'), { vals: r.vals, at: X, line, from: i ? line + 1.5 : low - 1, ord: 'always', lo: X(ex[0]) - 6, hi: X(ex[1]) + 6 });
+    if (r.name) S.T(t('sheet.row.' + r.name), X(ex[0]) - 7, line - 5, 1.9, { align: 'right' });
+  });
   // the main plate's own length too, when a flange's square end reaches past it
-  if (face && Math.round(ex[1] - ex[0]) !== Math.round(L)) S.dimH(X(0), X(L), Yf(ev[0]) - (xs.length > 2 ? 22 : 15), Yf(ev[0]) - 1, L, 'front');
+  if (face && Math.round(ex[1] - ex[0]) !== Math.round(L)) { low = Math.min(low - 3.5, Yf(ev[0]) - 8); S.dimH(X(0), X(L), low, Yf(ev[0]) - 1, L, 'front'); }
+  S.dimH(X(ex[0]), X(ex[1]), Math.min(low - 3.5, Yf(ev[0]) - 8), low - (low < Yf(ev[0]) ? 0.5 : 1), ex[1] - ex[0], 'front');   // extension lines from under the rows, not through them
   if (face) {   // the web's depth at each end, and the overall height
     const a = endSpan('start'), b = endSpan('end');
     S.dimV(Yf(a[0]), Yf(a[1]), X(ex[0]) - 7, X(0) - 1, a[1] - a[0], 'front');
     S.dimV(Yf(b[0]), Yf(b[1]), X(ex[1]) + 8, X(L) + 1, b[1] - b[0], 'front');
     S.dimV(Yf(ev[0]), Yf(ev[1]), X(ex[1]) + 15, X(ex[1]) + 1, ev[1] - ev[0], 'front');
   } else {
-    const vsFront = uniq([ev[0], ev[1], ...holes.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...boxes.flatMap((b) => { const v = b.pts.map((q) => q[2]); return [Math.min(...v), Math.max(...v)]; })]);
-    S.chainV(vsFront, Yf, X(ex[1]) + 8, X(ex[1]) + 1, 7, 'front');
+    const thick = (b) => { const v = b.pts.map((q) => q[2]), a = Math.min(...v), z = Math.max(...v); return z - a < 30 && a > ev[0] + 0.5 && z < ev[1] - 0.5 ? [a] : [a, z]; };
+    const heights = (hs) => uniq([ev[0], ev[1], ...hs.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...boxes.flatMap(thick)]);
+    // too many to read: the holes of the attached plates are left to each plate's own drawing
+    let vsFront = heights(holes);
+    if (vsFront.length * 2.7 > (ev[1] - ev[0]) / nv + 12) vsFront = heights(holes.filter((h) => h.part === main));
+    sideRow(S, vsFront, Yf, X(ex[1]) + 8, X(ex[1]) + 1, 'front');
   }
   const fTitle = t('sheet.view.front') + '  ' + (nx === nv ? ratio(nx) : t('sheet.view.two-scales', { length: ratio(nx), depth: ratio(nv) }));
   // over the marks and weld symbols that stand where it goes
@@ -776,7 +806,7 @@ export function assemblySheet(built, marks, row, i) {
   for (const b of boxes) { const q = projBox(b, 0, 1, X, Yt); drawHidden(S, q, STYLE.outline, true, underFlange(b) ? topOcc : [], STYLE.hidden); S.region('part:' + b.part.id, q); }
   drawHoles(S, holes, 0, 1, 2, X, Yt, 1 / nu);
   const usTop = uniq([eu[0], eu[1], ...holes.filter((h) => Math.abs(h.a[2]) > 0.99 && h.part === main).map((h) => h.c[1])]);
-  S.chainV(usTop, Yt, X(ex[1]) + 8, X(ex[1]) + 1, 7, 'top');
+  sideRow(S, usTop, Yt, X(ex[1]) + 8, X(ex[1]) + 1, 'top');
   S.T(t('sheet.view.top') + (nu === nx ? '' : '  ' + t('sheet.view.width', { scale: ratio(nu) })), X0, Yt(eu[1]) + 2, 2.4, { bold: true });
 
   // ---- end views: one per end that carries plates (or one section view) ----
@@ -809,8 +839,10 @@ export function assemblySheet(built, marks, row, i) {
     }
     drawHoles(S, hs.map((h) => ({ ...h, c: [h.c[0], mir * h.c[1], h.c[2]], a: [h.a[0], mir * h.a[1], h.a[2]] })), 1, 2, 0, U, V, 1 / ne);
     const seen = hs.filter((h) => Math.abs(h.a[0]) > 0.99);
-    S.chainH(uniq([ux0, ux1, ...seen.map((h) => mir * h.c[1])]), U, V(vy0) - 7, V(vy0) - 1, -6.5, 'end');
-    S.chainV(uniq([vy0, vy1, ...seen.map((h) => h.c[2])]), V, U(ux0) - 7, U(ux0) - 1, -6.5, 'end');
+    const us = uniq([ux0, ux1, ...seen.map((h) => mir * h.c[1])]);
+    const under = us.length > 2 ? rowH(S.row('h', 'end'), { vals: us, at: U, line: V(vy0) - 7, from: V(vy0) - 1, ord: 'need', hi: W - 12 }) : V(vy0) - 3.5;
+    S.dimH(U(ux0), U(ux1), under - (us.length > 2 ? 5 : 3.5), us.length > 2 ? under - 0.5 : V(vy0) - 1, ux1 - ux0, 'end');
+    sideRow(S, uniq([vy0, vy1, ...seen.map((h) => h.c[2])]), V, U(ux0) - 7, U(ux0) - 1, 'end');
     const name = end === 'section' ? t('sheet.view.section') : end === 'start' ? t('sheet.view.end-start') : t('sheet.view.end-end', { x: fmt(L) });
     S.T(name + '  ' + ratio(ne), cx, V(vy1) + 4, 2.3, { bold: true, align: 'center' });
   });
@@ -861,6 +893,7 @@ export function assemblySheet(built, marks, row, i) {
   const perPart = new Map();
   for (const h of holes) { const k = h.part.id + '|' + h.d; perPart.set(k, (perPart.get(k) || 0) + 1); }
   for (const note of new Set([...perPart].map(([k, n]) => { const [id, d] = k.split('|'); return t(id === main.id ? 'sheet.holes' : 'sheet.holes.each', { n, d, mark: marks.partMark.get(id) }); }))) notes.push(note);
+  if (tight && band - 4.4 * (notes.length + 2) > 55) notes.push(t('sheet.dims-plates'));   // a small sheet has no room for it
   notes.push(...assemblyNotes([main, ...G.subs].map((q) => ({ part: q, mark: marks.partMark.get(q.id) }))));   // FX.1153 / FX.1154
   notes.push(t('sheet.dims-from'));
   // above the title block (its top is at 52); what does not fit starts in a column of its own to the left, beside the part list

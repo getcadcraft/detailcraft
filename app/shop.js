@@ -22,6 +22,7 @@
 import { textWidth } from './pdf.js';
 import { paperOf } from './paper.js';
 import { t } from './i18n.js';
+import { rowH, rowV } from './dimrows.js';
 import { endX } from './geom.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
 import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
@@ -46,6 +47,7 @@ export function shopDrawing(part, info = {}) {
   const P = (pts, o = {}) => items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill });
   const T = (s, x, y, h = 2.5, o = {}) => items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold });
   const C = (c, r, o = {}) => items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null });
+  const draw = (dir) => ({ P, T, rec: (value, extra) => dims.push({ dir, value, label: String(value), ...extra }) });   // a row of dimrows.js
   const thin = { w: 0.18 }, hidden = { w: 0.18, dash: [1.5, 1] }, center = { w: 0.13, dash: [4, 1, 0.6, 1] };
 
   /** Horizontal dimension between paper x1 and x2 at paper y; value in model mm. */
@@ -129,23 +131,25 @@ export function shopDrawing(part, info = {}) {
     P([[ex(h.x), ey(yA) + (h.face === 'top' ? 1.5 : -1.5)], [ex(h.x), ey(yB) + (h.face === 'top' ? -1.5 : 1.5)]], center);
   }
 
-  // dimensions: hole stations along the bottom, overall length below that
-  const stations = uniq([0, ...part.holes.map((h) => h.x), L]);
-  const yChain = ey(-h2) - 9, yAll = ey(-h2) - 17;
-  if (stations.length > 2) for (let i = 1; i < stations.length; i++) dimH(ex(stations[i - 1]), ex(stations[i]), yChain, ey(-h2) - 1, stations[i] - stations[i - 1]);
-  dimH(ex(0), ex(L), yAll, ey(-h2) - 1, L);
+  // dimensions: the stations of the holes seen in this view along the bottom (a flange's under the flange plan), overall length below that
+  const endsX = { lo: ex(0) - 8, hi: ex(L) + 8 };
+  const stations = uniq([0, ...faceHoles.map((h) => h.x), L]);
+  const low = stations.length > 2 ? rowH(draw('h'), { vals: stations, at: ex, line: ey(-h2) - 8, from: ey(-h2) - 1, ord: 'always', ...endsX }) : ey(-h2) - 5;
+  dimH(ex(0), ex(L), Math.min(low - 3.5, ey(-h2) - 9), stations.length > 2 ? low - 0.5 : ey(-h2) - 1, L);   // its extension lines start under the row, not through it
   // face hole heights on the right, from the underside
   const ys = uniq(faceHoles.map((h) => h.y));
+  let right = ex(L) + 18, after = ex(L) + 1;
   if (ys.length && !part.outline) {
-    const chain = [-h2, ...ys, h2];
-    for (let i = 1; i < chain.length; i++) dimV(ey(chain[i - 1]), ey(chain[i]), ex(L) + 10, ex(L) + 1, chain[i] - chain[i - 1]);
+    const end = rowV(draw('v'), { vals: [-h2, ...ys, h2], at: ey, line: ex(L) + 10, from: ex(L) + 1, ord: 'need' });
+    right = Math.max(right, end + 4); after = end + 0.5;
   }
-  dimV(ey(-h2), ey(h2), ex(L) + 18, ex(L) + 1, H);
+  dimV(ey(-h2), ey(h2), right, after, H);
   copes.forEach((c, i) => {
     const x = c.end === 'start' ? ex(c.length / 2) : ex(L - c.length / 2);
     T(t('shopdwg.cope', { length: fmtLen(c.length), depth: fmtLen(c.depth) }), x, c.side === 'top' ? ey(h2) + 3 + i * 3 : ey(-h2) - 4 - i * 3, 2.2, { align: 'center' });
   });
 
+  let under = Infinity;   // how low the flange plan's dimensions reach
   // top flange plan (members with flange holes)
   if (flangeHoles.length) {
     const bf = p.width, nf = pickScale(bf, 40 * k), sf = Math.max(sy, 1 / nf);
@@ -156,10 +160,20 @@ export function shopDrawing(part, info = {}) {
     const x0 = a && a.depth > wall ? a.length : 0, x1 = b && b.depth > wall ? L - b.length : L;
     P([[ex(x0), fy(-bf / 2)], [ex(x1), fy(-bf / 2)], [ex(x1), fy(bf / 2)], [ex(x0), fy(bf / 2)]], { w: 0.5, closed: true });
     P([[ex(0) - 3, fy(0)], [ex(L) + 3, fy(0)]], center);
-    for (const h of flangeHoles) C([ex(h.x), fy(h.y)], Math.max(0.6, h.d / 2 * sf), h.face === 'top' ? { w: 0.3 } : hidden);
+    for (const h of flangeHoles) C([ex(h.x), fy(h.y)], Math.max(0.6, h.d / 2 * Math.min(sx, sf)), h.face === 'top' ? { w: 0.3 } : hidden);
     const us = uniq(flangeHoles.map((h) => h.y));
-    const chain = [-bf / 2, ...us, bf / 2];
-    for (let i = 1; i < chain.length; i++) dimV(fy(chain[i - 1]), fy(chain[i]), ex(L) + 10, ex(L) + 1, chain[i] - chain[i - 1]);
+    rowV(draw('v'), { vals: [-bf / 2, ...us, bf / 2], at: fy, line: ex(L) + 10, from: ex(L) + 1, ord: 'need' });
+    // the flange's own stations, not mixed with the web's; the bottom flange gets a row of its own when its holes are elsewhere
+    const along = (face) => uniq([0, ...flangeHoles.filter((h) => h.face === face).map((h) => h.x), L]);
+    const top = along('top'), bottom = along('bottom');
+    const same = top.length === bottom.length && top.every((v, i) => Math.abs(v - bottom[i]) <= 0.5);
+    under = fy(-bf / 2);
+    for (const [face, vals] of same ? [['both', top]] : [['top', top], ['bottom', bottom]]) {
+      if (vals.length < 3) continue;
+      const line = under - (under === fy(-bf / 2) ? 7 : 5);
+      under = rowH(draw('h'), { vals, at: ex, line, from: under === fy(-bf / 2) ? under - 1 : line + 1.5, ord: 'always', ...endsX });
+      if (!same) T(t('shopdwg.row.' + face), ex(0) - 3, line - 4, 1.9, { align: 'right' });
+    }
   }
 
   // section
@@ -190,7 +204,7 @@ export function shopDrawing(part, info = {}) {
   // hole schedule
   const groups = new Map();
   for (const h of part.holes) { const k = (isPlate ? 'plate' : h.face === 'web' ? 'web' : h.face) + '|' + h.d; groups.set(k, (groups.get(k) || 0) + 1); }
-  let ly = Math.min(72, Y0 - 103 * k);
+  let ly = Math.min(72, Y0 - 103 * k, under - 5);
   T(t('shopdwg.holes'), 30, ly, 2.8, { bold: true });
   if (!groups.size) { ly -= 4.5; T(t('shopdwg.holes.none'), 30, ly, 2.5); }
   for (const [k, n] of groups) { ly -= 4.5; const [where, d] = k.split('|'); T(HOLES_IN[where] ? t(HOLES_IN[where], { n, d }) : n + ' x Ø' + d + ' ' + where, 30, ly, 2.5); }

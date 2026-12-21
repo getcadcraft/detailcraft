@@ -5480,5 +5480,10 @@
   "frame.ps.f.w-l": "Live load (kN/m)",
   "frame.ps.class.u": "Class U: uncracked in service.",
   "frame.ps.class.t": "Class T: in transition between uncracked and cracked.",
-  "frame.ps.class.c": "Class C: cracked in service."
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "sheet.row.plates": "Plates",
+  "sheet.row.holes": "Holes",
+  "sheet.dims-plates": "The holes of the attached plates are dimensioned on each plate's own drawing.",
+  "shopdwg.row.top": "Top",
+  "shopdwg.row.bottom": "Bottom"
 }

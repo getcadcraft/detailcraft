@@ -5366,5 +5366,10 @@
   "frame.ps.f.w-l": "Carga viva (kN/m)",
   "frame.ps.class.u": "Clase U: sin agrietamiento en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin agrietar y agrietada.",
-  "frame.ps.class.c": "Clase C: agrietada en servicio."
+  "frame.ps.class.c": "Clase C: agrietada en servicio.",
+  "sheet.row.plates": "Placas",
+  "sheet.row.holes": "Agujeros",
+  "sheet.dims-plates": "Los agujeros de las placas unidas se acotan en el plano de cada placa.",
+  "shopdwg.row.top": "Superior",
+  "shopdwg.row.bottom": "Inferior"
 }

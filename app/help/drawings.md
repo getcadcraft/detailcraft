@@ -23,6 +23,17 @@ Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole s
 
 Each sheet has a title block with the drawing number, the scale, the model name, the date, the sheet number with the sheet size, and the model ref: a code made from the saved model, so a print can be matched to the model it came from.
 
+## How the dimensions are written
+
+Assembly and part drawings give the length in rows under the view:
+
+- Three or more equal spaces are one figure: 3 @ 75 = 225. A space that is not a whole number keeps one decimal: 3 @ 63.5 = 190.5.
+- A figure with no room between its ticks is left out of the row, not printed over the next one. The running positions under the row, measured from the left end, give it.
+- On an assembly with many parts, the edges of its plates and the holes of the main part have a row each, named {{ui:Plates}} and {{ui:Holes}}. The holes of a welded plate are on that plate's own drawing, and so are their heights when the view has no room for them.
+- On a part drawing, the holes of the web are dimensioned under the elevation and those of the flanges under the flange plan. If the bottom flange has its holes elsewhere, it gets its own row.
+
+The figures of a row add up to the overall length below it.
+
 ## Choose the sheet size
 
 Pick the size in the list at the top of the {{ui:Drawings}} window: {{ui:A4}}, {{ui:A3}}, {{ui:A2}}, {{ui:A1}}, {{ui:ANSI B}} (11 × 17 in), {{ui:ANSI C}} (17 × 22 in) or {{ui:ANSI D}} (22 × 34 in). Every sheet is landscape. The set is made again on the new size at once, and the same size is used for shop drawings. It is also in [DetailCraft settings](topic:settings#drawings), and this browser remembers it.
