@@ -2468,6 +2468,35 @@ section('Assistants and scripts: DetailCraft\'s live tools (X.12)');
 }
 
 // view cube (docs/apps/viewcube.md): byte-identical copies of ModelCraft's modules, and the Corner indicator setting
+section('Array a selection: copies at equal steps (array.js)');
+{
+  const Ar = await load('array.js'), Cb = await load('clipboard.js');
+  ok(throws(() => Ar.arrayXfs(0, { d: [1000, 0, 0] })) && throws(() => Ar.arrayXfs(2.5, { d: [1000, 0, 0] })) && throws(() => Ar.arrayXfs(101, { d: [1000, 0, 0] }))
+    && throws(() => Ar.arrayXfs(3, { d: [0, 0, 0] })) && throws(() => Ar.arrayXfs(4, { center: [0, 0], deg: 90 })) && !throws(() => Ar.arrayXfs(3, { center: [0, 0], deg: 90 })),
+    'a count that is not 1–100, a step of no length, or copies turning a full circle are refused');
+  const m = sampleModel(), s0 = m.state;
+  const nm = s0.members.length, nc = s0.connections.length, nf = s0.footings.length, steps = m.undoStack.length;
+  const marks0 = Mk.markParts(build(s0)).parts, probs0 = build(s0).problems.length, col0 = s0.members.find((q) => q.type === 'column').start[1];
+  const refs = [...s0.members.map((x) => ({ kind: 'member', id: x.id })), ...s0.footings.map((f) => ({ kind: 'footing', id: f.id }))];
+  const clip = Cb.readClip(Cb.copyClip(s0, refs, { connections: true }).clip);
+  const r = m.change('Array', (tx) => Ar.arrayInto(tx, clip, Ar.arrayXfs(3, { d: [0, 20000, 0] })));
+  ok(m.state.members.length === 4 * nm && m.state.connections.length === 4 * nc && m.state.footings.length === 4 * nf && m.undoStack.length === steps + 1 && r.copies === 3,
+    'the sample frame arrayed 3 times 20 m apart: four of everything, connections too, in one undo step');
+  ok(build(m.state).problems.length === 4 * probs0, '… and the copies build with no new kinds of problem (each copy has the original\'s)');
+  const ys = [...new Set(m.state.members.filter((x) => x.type === 'column').map((x) => Math.round(x.start[1] - col0)))].filter((y) => y >= 0 && y % 20000 === 0);
+  ok([0, 20000, 40000, 60000].every((y) => ys.includes(y)), 'copy k sits k steps from the original', ys.join());
+  const marks = Mk.markParts(build(m.state)).parts;
+  ok(marks.length === marks0.length && marks.every((p) => p.count === 4 * marks0.find((q) => q.mark === p.mark).count), 'the copies are the same parts: same marks, four times as many', marks0.map((p) => p.mark + '×' + p.count).join() + ' / ' + marks.map((p) => p.mark + '×' + p.count).join());
+  m.undo();
+  ok(m.state.members.length === nm, 'Ctrl+Z takes the whole array back');
+  const m2 = new Md.Model(Md.starterState('Ring'));
+  const id = m2.change('C', (tx) => tx.addMember({ type: 'column', profile: 'W12x50', start: [6000, 0, 0], end: [6000, 0, 4000], rotation: 0 }));
+  const c2 = Cb.readClip(Cb.copyClip(m2.state, [{ kind: 'member', id }]).clip);
+  m2.change('Ring', (tx) => Ar.arrayInto(tx, c2, Ar.arrayXfs(3, { center: [0, 0], deg: 90 })));
+  const at = m2.state.members.map((x) => x.start.slice(0, 2).map((v) => Math.round(v)).join(',') + '@' + x.rotation).sort();
+  ok(at.join(' ') === ['-6000,0@180', '0,-6000@270', '0,6000@90', '6000,0@0'].sort().join(' '), 'a column turned 3 times by 90° about the origin: four columns round a ring, each turned with its place', at.join(' '));
+}
+
 section('view cube copies');
 {
   const canon = path.join(APP, '../../modelcraft/dev');

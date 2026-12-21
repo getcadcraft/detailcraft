@@ -13,7 +13,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 |---|---|
 | Arrastrar un extremo de una pieza (estirarla) | Edite {{ui:Inicio}} o {{ui:Final}} en {{ui:Extremos (x, y, z mm)}} del panel {{ui:Propiedades}} |
 | Un filtro de selección (solo vigas, solo un perfil) | Designe con una ventana y luego haga clic con {{key:Shift}} para quitar piezas |
-| Hacer matrices de una selección; girar alrededor de un eje inclinado; reflejar en un plano inclinado | Copie y pegue con un desplazamiento, o {{ui:Duplicar}}; girar y reflejar funcionan en planta ([Designar por ventana, desplazar, girar, simetría y cambiar muchas piezas](topic:select-and-change)) |
+| Girar alrededor de un eje inclinado; reflejar en un plano inclinado; matrices a lo largo de una trayectoria o en dos direcciones a la vez | Girar y reflejar funcionan en planta; una matriz hace copias en línea o girando en planta ([Hacer una matriz de la selección](topic:select-and-change#array-a-selection)): haga la matriz de la primera fila y luego la de toda la fila ([Designar por ventana, desplazar, girar, simetría y cambiar muchas piezas](topic:select-and-change)) |
 | Puntos fuera de la rejilla al hacer clic | Coloque sobre la rejilla y luego escriba las coordenadas finales |
 | Elevaciones a lo largo de ejes numerados; vistas guardadas; planos de trabajo | Use {{ui:3D}}, o {{ui:Agregar por ejes}} |
 | Perforaciones dibujadas como cortes reales en la vista 3D | Las perforaciones se ven como tapones oscuros; son reales en todas las exportaciones |

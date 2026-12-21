@@ -9,6 +9,7 @@ import { t as tr } from './i18n.js';
 import { moveXf, selectionCenter, rotateXf, mirrorXf, transformRefs } from './transform.js';
 import { pointAt } from './model.js';
 import { copyClip, readClip, pasteInto } from './clipboard.js';
+import { arrayXfs, arrayInto, ARRAY_MAX_PARTS } from './array.js';
 
 export function mountXf(ctx) {
   const { print, edit, setTool, setSelection, field, numIn, selectIn, ROW_START, mm } = ctx;
@@ -73,8 +74,56 @@ export function mountXf(ctx) {
       });
       parts.push(mi);
     }
+    parts.push(arrayForm(own, nodesO));
     box.append(mv, ...parts, el('p', { className: 'dc-note' }, tr('xf.note')));
     return [box];
+  }
+
+  /** Array: n copies at equal steps, in a line (x, y, z) or turning in plan about the middle or a grid intersection. */
+  function arrayForm(own, nodesO) {
+    const s = ctx.model.state;
+    let n = 3, kind = 'line', deg = 30, about = '';
+    const d = [6000, 0, 0];
+    const xyz = el('div', { className: 'dc-xyz' }, ...[0, 1, 2].map((k) => { const i = numIn(d[k], (v) => { d[k] = v; }, { id: 'dc-xfarr' + k }); i.setAttribute('aria-label', tr('xf.array.axis', { axis: 'xyz'[k] })); return i; }));
+    const lineEls = [el('span', { className: 'k' }, tr('xf.array.step')), xyz];
+    const turnEls = [...field(tr('xf.array.angle'), numIn(deg, (v) => { deg = v; }, { id: 'dc-xfarrdeg' })),
+      ...field(tr('xf.rotate.about'), selectIn(nodesO, about, (v) => { about = v; }, { id: 'dc-xfarrabout' }))];
+    for (const e of turnEls) e.style.display = 'none';
+    const kindSel = selectIn([['line', tr('xf.array.line')], ['turn', tr('xf.array.turn')]], kind, (v) => {
+      kind = v;
+      for (const e of lineEls) e.style.display = v === 'line' ? '' : 'none';
+      for (const e of turnEls) e.style.display = v === 'turn' ? '' : 'none';
+    }, { id: 'dc-xfarrkind' });
+    const f = el('form', { className: 'dc-props', dataset: { xfArray: '' } },
+      el('span', { className: 'span dc-sub2' }, tr('xf.array.sub')),
+      ...field(tr('xf.array.count'), numIn(n, (v) => { n = v; }, { id: 'dc-xfarrn' })),
+      ...field(tr('xf.array.kind'), kindSel), ...lineEls, ...turnEls,
+      el('div', { className: ROW_START }, el('button', { type: 'submit', className: 'btn-line btn-sm-dc' }, tr('xf.array.go'))));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      for (const i of f.querySelectorAll('input')) i.dispatchEvent(new Event('change'));
+      let step;
+      if (kind === 'turn') {
+        let c;
+        if (about) { const [gy, gx] = about.split('/'); const p = pointAt(s, gy, gx, s.levels[0].name); c = p && [p[0], p[1]]; }
+        else { const m = selectionCenter(s, own); c = m && [m[0], m[1]]; }
+        if (!c) return;
+        step = { center: c, deg };
+      } else step = { d: d.slice() };
+      let xfs;
+      try { xfs = arrayXfs(n, step); } catch (err) { print(tr('xf.array.bad.' + (err.message === 'bad-count' ? 'count' : kind === 'turn' ? 'angle' : 'step'))); return; }
+      const c = copyClip(s, own, { connections: ctx.settings.conns });
+      if (!c) { print(tr('xf.none')); return; }
+      const clip = readClip(c.clip);
+      const things = clip.members.length + clip.footings.length + (clip.stairs || []).length;
+      if (things * xfs.length > ARRAY_MAX_PARTS) { print(tr('xf.array.bad.many', { n: ARRAY_MAX_PARTS })); return; }
+      const r = edit(tr('xf.undo.array'), (tx) => arrayInto(tx, clip, xfs));
+      if (!r) return;
+      setSelection(r.refs);
+      const what = whatText(r.members / xfs.length, r.footings / xfs.length);
+      print(tr('xf.done.array.' + kind, { n: xfs.length, what, x: mm(d[0]), y: mm(d[1]), z: mm(d[2]), deg: String(deg), about: about || tr('xf.rotate.middle.short') }) + ' ' + tr('xf.undo.hint'));
+    });
+    return f;
   }
 
   /** One undo step: the refs (or a copy of them, with keep) through xf; the result selected and said. */

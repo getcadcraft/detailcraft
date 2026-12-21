@@ -5259,5 +5259,21 @@
   "free.item.bolt": "{n}: {d} x {l} mm en {at}",
   "free.item.weld": "{n}: placa {mark} en {at}",
   "free.remove.bolt": "Quitar tornillo {n}",
-  "free.remove.weld": "Quitar soldadura puntual {n}"
+  "free.remove.weld": "Quitar soldadura puntual {n}",
+  "xf.array.sub": "Matriz (copias a paso igual)",
+  "xf.array.count": "Copias",
+  "xf.array.kind": "Distribución",
+  "xf.array.line": "En línea",
+  "xf.array.turn": "Girando en planta",
+  "xf.array.step": "Paso en x, y, z (mm)",
+  "xf.array.axis": "Paso en {axis} (mm)",
+  "xf.array.angle": "Ángulo entre copias (°, en sentido antihorario)",
+  "xf.array.go": "Hacer copias",
+  "xf.array.bad.count": "Las copias son un número entero de 1 a 100.",
+  "xf.array.bad.step": "El paso son tres números en milímetros, de al menos 1 mm en total.",
+  "xf.array.bad.angle": "El ángulo es un número de grados; todas las copias juntas giran menos de una vuelta completa.",
+  "xf.array.bad.many": "Eso hace más de {n} piezas de una vez: haga menos copias o una matriz de una selección más pequeña.",
+  "xf.undo.array": "Matriz",
+  "xf.done.array.line": {"one": "Se ha hecho 1 copia de {what}, a un paso de x {x}, y {y}, z {z} mm.", "other": "Se han hecho {n} copias de {what}, cada una a un paso de x {x}, y {y}, z {z} mm de la anterior."},
+  "xf.done.array.turn": {"one": "Se ha hecho 1 copia de {what}, girada {deg}° alrededor de {about}.", "other": "Se han hecho {n} copias de {what}, cada una girada {deg}° respecto a la anterior alrededor de {about}."}
 }

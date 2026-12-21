@@ -64,3 +64,15 @@ Seleccione miembros y zapatas (también sirve uno solo) y luego use **Desplazar,
 - Marque **Conservar el original (crear una copia)** para dejar la selección donde está y desplazar, girar o aplicar simetría a una copia. Sus conexiones la acompañan cuando {{ui:Copiar placas de extremo y placas base con sus miembros}} esté activado en [configuración de DetailCraft](topic:settings).
 
 Girar gira alrededor de una línea vertical, y la simetría se aplica en un plano vertical; así, los niveles siguen nivelados y las zapatas siguen verticales.
+
+## Hacer una matriz de la selección
+
+**Matriz (copias a paso igual)**, debajo de **Desplazar, girar, simetría** en el panel {{ui:Propiedades}}, hace varias copias de la selección de una vez. El original se queda donde está.
+
+1. Escriba el número de **Copias** (de 1 a 100).
+2. Elija cómo se distribuyen:
+   - **En línea:** escriba el paso en x, y y z en milímetros. Cada copia queda un paso más allá de la anterior, así que 4 copias a un paso de 6000 en y llenan las cuatro crujías siguientes.
+   - **Girando en planta:** escriba el ángulo entre copias y elija alrededor de qué giran: el centro de la selección o una intersección de rejilla. Todas las copias juntas deben girar menos de una vuelta completa; 3 copias a 90° hacen cuatro en anillo con el original.
+3. Elija {{ui:Hacer copias}}.
+
+Las copias quedan seleccionadas, y {{key:Ctrl}}+{{key:Z}} las quita todas en un solo paso. Sus conexiones las acompañan cuando {{ui:Copiar placas de extremo y placas base con sus miembros}} está activado en [configuración de DetailCraft](topic:settings), y las copias de las mismas piezas reciben las mismas marcas.
