@@ -871,6 +871,7 @@
   "sheet.parts.col.material": "Material",
   "sheet.parts.col.kg-each": "kg por ud.",
   "sheet.parts.col.kg": "kg",
+  "sheet.parts.col.paint": "Pintura m²",
   "sheet.parts.title": "Lista de piezas — por conjunto; {count} uds.",
   "sheet.asm.title": "Conjunto {mark}",
   "sheet.asm.sub": {
