@@ -328,6 +328,8 @@
   "dwg.anchor.typical": "{n} anclas {mark} en agujeros Ø{hole}, típico",
   "dwg.anchor.note1": "Longitud del ancla = empotramiento + placa + proyección.",
   "dwg.anchor.note2": "Las anclas se trazan desde la intersección de ejes de su columna.",
+  "dwg.anchor.note3": "Diagonales iguales en un tramo: sus ejes están a escuadra.",
+  "dwg.anchor.note4": "De esquina a esquina, {from} a {to}: {d}. La otra mide lo mismo.",
   "dwg.anchor.off": "(anclas fuera de centro {x}, {y})",
   "ifc.err.open": "Este archivo no se pudo abrir como IFC.",
   "file.save.failed": "No se pudo guardar: {error}",

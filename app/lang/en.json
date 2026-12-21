@@ -442,6 +442,8 @@
   "dwg.anchor.typical": "{n} rods {mark} in holes Ø{hole}, typical",
   "dwg.anchor.note1": "Rod length = embedment + plate + projection.",
   "dwg.anchor.note2": "Rods are set out from the grid intersection of their column.",
+  "dwg.anchor.note3": "Equal diagonals in a bay mean its grids are square to each other.",
+  "dwg.anchor.note4": "Corner to corner, {from} to {to}: {d}. The other way measures the same.",
   "dwg.anchor.off": "(rods off center {x}, {y})",
   "ifc.err.open": "This file could not be opened as IFC.",
   "file.save.failed": "Could not save: {error}",
