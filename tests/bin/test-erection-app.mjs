@@ -3,12 +3,12 @@
 /**
  * test-erection-app.mjs — the erection plan inside the app's model and tools (0.8 round 2, EG.72): the crane setup is saved in the model
  * file and read back cleaned; the two assistant tools (erection_describe, erection_crane_set) with preview and one undo step.
- *   node tools/detailcraft-test/test-erection-app.mjs
+ *   node bin/test-erection-app.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

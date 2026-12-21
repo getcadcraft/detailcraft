@@ -2,7 +2,7 @@
 /* i18n-ignore-file — piece kinds, marks and problem codes; the words the person reads come from the language file (frm.*) */
 /**
  * framing.js — timber and light-gauge steel framing panels with cut lists and shop drawings (0.8 round 2, EG.6, the DetailCraft side). No DOM:
- * tools/detailcraft-test/test-framing.mjs runs it in Node. Millimetres.
+ * tests/bin/test-framing.mjs runs it in Node. Millimetres.
  *
  *   wallPanel(spec) → panel     studs, plates, king and jack studs, headers, cripples and sills of a wall panel with openings
  *   floorPanel(spec) → panel    joists, rim joists and blocking of a floor panel

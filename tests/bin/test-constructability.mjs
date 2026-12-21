@@ -4,12 +4,12 @@
  * test-constructability.mjs — constructability checks in Problems (0.8 round 2, EG.43): a bolt a wrench cannot reach, bolts too close for the
  * socket, fillet weld sizes against AISC 360-16 Table J2.4 / J2.2b, hollow sections that hold water or need a vent; each rule on a made case and
  * on the sample frame, and that a normal end plate raises none of them.
- *   node tools/detailcraft-test/test-constructability.mjs
+ *   node bin/test-constructability.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });

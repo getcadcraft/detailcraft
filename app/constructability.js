@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* i18n-ignore-file — rule ids and problem codes; the words the person reads come from the language file (cons.*) */
 /**
- * constructability.js — the things an experienced detailer catches (0.8 round 2, EG.43). No DOM: tools/detailcraft-test/test-constructability.mjs
+ * constructability.js — the things an experienced detailer catches (0.8 round 2, EG.43). No DOM: tests/bin/test-constructability.mjs
  * runs it in Node. Rules in Problems, building on the spacing and edge warnings DetailCraft's connections already give (EN 1993-1-8 Table 3.3).
  *
  *   constructability(state, built, opts) → [problem]

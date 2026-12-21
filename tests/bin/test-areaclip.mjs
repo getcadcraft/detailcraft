@@ -4,13 +4,13 @@
  * test-areaclip.mjs — 0.8 D8.15: a copied area of a sheet (MarkupCraft's Copy area, areaclip.js) pasted into DetailCraft as a
  * reference picture at its true size (picture.js + model.js): the size from the clip (real scale, else paper), the overlay's
  * opacity, one undo step, the PNG kept once outside the undo snapshots, saved in the file and read back (untrusted), Ctrl+V's
- * "newer clipboard wins" rule.   node tools/detailcraft-test/test-areaclip.mjs
+ * "newer clipboard wins" rule.   node bin/test-areaclip.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
