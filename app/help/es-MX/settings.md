@@ -31,6 +31,8 @@ Vea [Copiar, pegar y duplicar](topic:copy-paste).
 
 **Mostrar pernos y barras de anclaje** (activado al inicio). Desmárquelo para ocultarlos en la vista y ver los agujeros y placas de una unión congestionada. Los pernos ocultos no se pueden seleccionar con clic; haga clic en la placa para seleccionar la conexión. La lista de materiales, los planos y cada exportación siguen incluyendo todos los pernos y barras.
 
+Visto de cerca, un perno tiene su cabeza hexagonal, su rondana y su tuerca, con medidas según su diámetro, y una barra de anclaje tiene su rondana y su tuerca sobre la placa base. Sirven para ver cuánto espacio deja una unión; no están en las listas, que cuentan los pernos como antes. De lejos, y en un modelo con más de 25,000 pernos, los pernos son cilindros simples para que la vista se mueva tan rápido como siempre.
+
 ## Indicador de esquina
 
 Lo que se muestra en la esquina de la vista 3D: **Cubo de vistas** (el inicial; arriba a la derecha: haga clic en una cara, arista o esquina para mirar desde allí, arrástrelo para orbitar, arrastre su anillo de brújula para girar el modelo), **Icono de ejes** (un pequeño marcador X, Y, Z abajo a la izquierda que gira con la vista: X en rojo, Y en verde, Z en azul) o **Ninguno**. Solo aplica en {{ui:3D}}; {{ui:Planta}} y {{ui:Elevación}} no muestran ninguno. Vea [El cubo de vistas](topic:view-cube).

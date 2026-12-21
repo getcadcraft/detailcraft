@@ -222,9 +222,20 @@ export class View3D {
 
   render() {
     if (this._raf) return;
-    this._raf = requestAnimationFrame(() => { this._raf = 0; this.renderer.render(this.scene, this.camera); this.onRender?.(); });
+    this._raf = requestAnimationFrame(() => { this._raf = 0; this.boltLod(); this.renderer.render(this.scene, this.camera); this.onRender?.(); });
   }
-  renderNow() { this.renderer.render(this.scene, this.camera); }
+  renderNow() { this.boltLod(); this.renderer.render(this.scene, this.camera); }
+  /** Heads, nuts and washers are drawn only while a 20 mm bolt is over BOLT_DETAIL_PX pixels across where the view looks: from far off
+   *  the bolts are the plain cylinders they were, so moving about a whole model costs what it did. */
+  boltLod() {
+    const hw = this.inc?.boltHw;
+    if (!hw || !hw.length) return;
+    const c = this.camera, H = this.renderer.domElement.clientHeight || 600;
+    const px = c.isOrthographicCamera ? 0.02 * H * c.zoom / (c.top - c.bottom)
+      : 0.02 * H / (2 * c.position.distanceTo(this.controls.target) * Math.tan(c.fov * Math.PI / 360));
+    const on = this.showBolts && px >= BOLT_DETAIL_PX;
+    for (const m of hw) m.visible = on;
+  }
 
   clearGroup(g) {
     g.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isBatchedMesh) o.dispose(); if (o.material?.map && !o.material.map.userData.kept) o.material.map.dispose(); });
@@ -344,6 +355,7 @@ export class View3D {
       addPick(im, null, 'bolt');
       boltMesh = im;
     }
+    const boltHw = this.boltHardware(bolts);
     // footings and bars
     for (const ft of built.footings) {
       const f = ft.f;
@@ -446,13 +458,46 @@ export class View3D {
       const parts = new Map();
       let h = 0;
       for (const r of recs) if (r.p) { r.holeOff = h; h += r.holes.length; parts.set(r.p, r); }
-      this.inc = { key: this.staticKey(state), mats: this.mats, parts, edgeLines, holeMesh, holeUsed: holes.length, boltMesh, boltNums: boltMesh ? boltNumbers(bolts) : null,
+      this.inc = { key: this.staticKey(state), mats: this.mats, parts, edgeLines, holeMesh, holeUsed: holes.length, boltMesh, boltHw, boltNums: boltMesh ? boltNumbers(bolts) : null,
         byMat: new Map(this.batches.map((bm) => [bm.userData.mat, bm])), restBox, changes: 0 };
     }
     this.applySelection();
     this.applyClipping();
     if (!this.fitted && !this.box.isEmpty()) { this.fit(); this.fitted = true; }
     this.render();
+  }
+
+  /**
+   * The heads, nuts and washers of the bolts, in two instanced meshes (one hexagon for every head and nut, one disc for every washer):
+   * two more draw calls however many bolts there are. Sizes follow the diameter d: a hexagon 1.6 d across flats, a head 0.65 d and a
+   * nut 0.9 d high, a washer 2 d across and 0.18 d thick. A bolt has its head outside at `head`, and its washer and nut past the grip;
+   * an anchor rod (no head) has them on the base plate, `proj` below its top. A loose bolt with no grip has its head only.
+   * Over BOLT_DETAIL_MAX bolts they are left out and the bolts stay plain cylinders. `old`: the meshes this replaces.
+   */
+  boltHardware(bolts, old = null) {
+    for (const m of old || []) { this.root.remove(m); const i = this.pickables.indexOf(m); if (i >= 0) this.pickables.splice(i, 1); m.geometry.dispose(); m.dispose(); }
+    if (!bolts.length || bolts.length > BOLT_DETAIL_MAX) return [];
+    const Y = new THREE.Vector3(0, 1, 0), hexes = [], discs = [];   // [bolt, at, toward, height / d]
+    for (const b of bolts) {
+      const a = v3(b.axis), back = a.clone().negate(), at = (s) => v3(b.head).addScaledVector(a, s);
+      if (b.kind === 'ANCHORBOLT') {
+        if (!(b.proj > 0)) continue;
+        discs.push([b, at(b.proj), back, WASHER_T]); hexes.push([b, at(b.proj - WASHER_T * b.d), back, NUT_H]);
+      } else {
+        hexes.push([b, at(0), back, HEAD_H]);
+        if (b.grip > 0) { discs.push([b, at(b.grip), a, WASHER_T]); hexes.push([b, at(b.grip + WASHER_T * b.d), a, NUT_H]); }
+      }
+    }
+    const make = (geo, list) => {
+      if (!list.length) { geo.dispose(); return null; }
+      const im = new THREE.InstancedMesh(geo, this.mats.bolt, list.length), q = new THREE.Quaternion(), M = new THREE.Matrix4(), sc = new THREE.Vector3();
+      list.forEach(([b, p, dir, h], i) => { q.setFromUnitVectors(Y, dir); im.setMatrixAt(i, M.compose(p, q, sc.set(b.d, h * b.d, b.d))); });
+      im.userData.bolts = list.map((x) => x[0]); im.userData.ref = null; im.userData.mat = 'bolt';
+      im.visible = this.showBolts;
+      this.pickables.push(im); this.root.add(im);
+      return im;
+    };
+    return [make(seated(HEX_R, 6), hexes), make(seated(1, 12), discs)].filter(Boolean);
   }
 
   /** What a scene holds besides the steel parts and bolts: when this text is the same, an update may keep all of it (0.11 PERF.36). */
@@ -584,6 +629,7 @@ export class View3D {
         }
         if (runs.length) { for (const [a, b] of runs) im.instanceMatrix.addUpdateRange(a * 16, (b - a) * 16); im.instanceMatrix.needsUpdate = true; im.boundingSphere = null; im.boundingBox = null; }
         im.userData.bolts = bolts;
+        if (runs.length) inc.boltHw = this.boltHardware(bolts, inc.boltHw);
       } else {
         const g = im.geometry;
         const nm = new THREE.InstancedMesh(g, this.mats.bolt, bolts.length);
@@ -597,6 +643,7 @@ export class View3D {
         this.pickables[this.pickables.indexOf(im)] = nm;
         this.root.add(nm);
         inc.boltMesh = nm;
+        inc.boltHw = this.boltHardware(bolts, inc.boltHw);
       }
       inc.boltNums = nums;
     }
@@ -1274,6 +1321,21 @@ export class View3D {
 }
 
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+/** Bolt hardware, in bolt diameters: the hexagon's corner radius (1.6 d across flats), the heights of a head and a nut, a washer's thickness. */
+const HEX_R = 0.8 / Math.cos(Math.PI / 6), HEAD_H = 0.65, NUT_H = 0.9, WASHER_T = 0.18;
+/** A prism of n sides, radius r and height 1 standing on y = 0, flat faced, without the face it stands on (it is against the steel, never seen). */
+function seated(r, n) {
+  const g = new THREE.CylinderGeometry(r, r, 1, n).toNonIndexed(), p = g.getAttribute('position'), keep = [];
+  for (let i = 0; i < p.count; i += 3) if (!(p.getY(i) < 0 && p.getY(i + 1) < 0 && p.getY(i + 2) < 0)) for (let k = i; k < i + 3; k++) keep.push(p.getX(k), p.getY(k) + 0.5, p.getZ(k));
+  g.dispose();
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(keep, 3));
+  out.computeVertexNormals();
+  return out;
+}
+/** Over this many bolts shown, heads, nuts and washers are left out (plain cylinders, as before): the extra triangles would be felt. */
+export const BOLT_DETAIL_MAX = 25000;
+const BOLT_DETAIL_PX = 1.5;
 /** A bolt's numbers that place it (head, axis, diameter, length), 8 a bolt: an update sets again only the bolts whose numbers moved (0.11 PERF.36). */
 function boltNumbers(bolts) {
   const out = new Float64Array(bolts.length * 8);

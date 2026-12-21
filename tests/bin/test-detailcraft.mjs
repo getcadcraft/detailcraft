@@ -241,6 +241,7 @@ const W12 = Pr.getProfile('W12x50'), W16 = Pr.getProfile('W16x26');
   const grip = 20 + W12.tf;
   ok(bolts.length === 64 && bolts.every((b) => b.length === Math.ceil((grip + 30) / 5) * 5 && near(b.grip, grip, 1e-9)), 'bolts: 64, grip 20 + 16.26, length rounded up to 70', String(bolts[0].length));
   ok(rods.length === 24 && rods.every((b) => b.length === 450 + 25 + 100), '24 anchor rods, 575 long (embed + plate + projection)');
+  ok(rods.every((b) => b.proj === 100 && b.grip === 25) && bolts.every((b) => b.proj === undefined), 'a rod says how far its top is above the plate: the 3D view seats its washer and nut there');
   const bp = plates.find((p) => p.role === 'Base plate');
   ok(bp.holes.length === 4 && bp.holes.every((h) => near(Math.abs(h.y), 150, 1e-6) && (near(h.x, 50, 1e-6) || near(h.x, 400, 1e-6))), 'base plate rod holes at ±175 along, ±150 across');
   ok(built.welds.length === 14 && built.welds.every((w) => w.size === 8 && w.length > 0), 'a fillet weld (8 mm, all round) per connection');
