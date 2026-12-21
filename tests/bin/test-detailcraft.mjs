@@ -558,6 +558,43 @@ section('Move, rotate, mirror a selection; one property on many members; window 
 }
 
 // ---------------------------------------------------------------------------
+section('Assembly marks: a welded part turned another way');
+{
+  // two W16x26 beams, each with one part welded on by `put`: do they share an assembly mark?
+  const same = (one, two, { twoBack = false } = {}) => {
+    const m = new Md.Model(Md.starterState('Turned')), beams = [];
+    m.change('Two beams', (tx) => [one, two].forEach((o, k) => {
+      const back = k === 1 && twoBack, L = 6000, y = k * 3000;
+      const W = (p) => (back ? [L - p[0], y - p[1], p[2]] : [p[0], y + p[1], p[2]]);   // the second beam drawn from its other end, with all on it
+      const beam = tx.addMember({ type: 'beam', profile: 'W16x26', start: W([0, 0, 4000]), end: W([L, 0, 4000]) });
+      const id = tx.addMember({ type: o.type || 'plate', profile: o.p, start: W(o.s), end: W(o.e), rotation: o.r || 0, position: 'middle' });
+      for (const h of o.h || []) tx.addHole(id, { face: 'plate', ...h });
+      tx.setAttach([id], beam, 6);
+      beams.push(beam);
+    }));
+    const b = build(m.state), mk = Mk.markParts(b), [p1, p2] = beams.map((id) => b.parts.find((x) => x.attachTo === id));
+    if (mk.partMark.get(p1.id) !== mk.partMark.get(p2.id)) throw new Error('the two welded parts must share a part mark for this check');
+    return mk.asmMark.get(beams[0]) === mk.asmMark.get(beams[1]);
+  };
+  const z = 3900, u = 70;
+  const clip = (r, rev = false) => ({ type: 'beam', p: 'L3x3x1/4', s: [rev ? 1300 : 1000, u, z], e: [rev ? 1000 : 1300, u, z], r });
+  const flat = { p: 'PL10x150', s: [1000, 10, z], e: [1300, 10, z], r: 90 }, flatBack = { ...flat, s: flat.e, e: flat.s };
+  const hole = [{ x: 50, y: 0, d: 22 }];
+  ok([90, 180, 270].every((r) => !same(clip(0), clip(r))), 'a clip angle with its legs turned another way: another assembly mark');
+  ok(!same(flat, { p: 'PL10x150', s: [1150, 10, z - 150], e: [1150, 10, z + 150], r: 90 }), 'a 150 x 300 plate standing up or lying along the beam: two marks');
+  ok(!same({ ...flat, h: hole }, { ...flatBack, h: hole }), 'a plate with its hole at the other end: two marks');
+  // the same steel, however it was drawn: still one mark
+  ok(same(clip(0), clip(0)) && same(flat, flat) && same({ ...flat, h: hole }, { ...flat, h: hole }), 'the same part the same way: one mark');
+  ok(same(flat, flatBack) && same({ ...flat, h: hole }, { ...flatBack, h: [{ x: 250, y: 0, d: 22 }] }), 'a plate drawn from its other end: one mark');
+  ok([clip(0), clip(90), flat, { ...flat, h: hole }].every((o) => same(o, o, { twoBack: true })), 'the whole beam drawn from its other end: one mark');
+  ok([90, 180, 270].some((r) => same(clip(0), clip(r, true))), 'an equal-leg angle drawn from its other end: one mark');
+  const sq = { p: 'PL10x150', s: [1075, 10, z], e: [1225, 10, z], r: 90 }, sqUp = { ...sq, s: [1150, 10, z - 75], e: [1150, 10, z + 75] }, mid = [{ x: 75, y: 0, d: 22 }], off = [{ x: 40, y: 0, d: 22 }];
+  ok(same(sq, sqUp) && same({ ...sq, h: mid }, { ...sqUp, h: mid }) && !same({ ...sq, h: off }, { ...sqUp, h: off }), 'a square plate turned a quarter: one mark, unless its hole moves');
+  const bar = (p, r) => ({ type: 'beam', p, s: [1000, 100, z], e: [1300, 100, z], r });
+  ok(same(bar('HSS4X4X1/4', 0), bar('HSS4X4X1/4', 90)) && !same(bar('HSS6X4X1/4', 0), bar('HSS6X4X1/4', 90)) && same(bar('Pipe4STD', 0), bar('Pipe4STD', 37)), 'a square tube turned a quarter and a pipe turned at all: one mark; a 6 x 4 tube: two');
+}
+
+// ---------------------------------------------------------------------------
 section('Phases: model, file version 2, marks numbered per phase (D13)');
 {
   const Cb = await load('clipboard.js');

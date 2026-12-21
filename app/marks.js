@@ -9,7 +9,9 @@
  *   own axis (u → −u, v → −v). I-shapes, HSS and plates allow all three; channels only the turn about u
  *   (their web stays on the same side); angles and round HSS compare as placed.
  * An assembly is a main part (a member) plus the plates welded to it; assemblies share a mark when the
- * main parts share a mark and the attached parts (by mark) sit in the same places.
+ * main parts share a mark and the attached parts (by mark) sit in the same places, turned the same way (a clip angle with its
+ * outstanding leg up or down is not the same assembly). Turns that give the same steel (a square plate by a quarter, a pipe about
+ * its axis) count as the same way.
  * Plates with an outline (FX.852) are compared by their shape (plate.js canonicalPlate): the same piece gets the same mark
  * however it was drawn, turned or flipped, and different outlines of the same box get different marks. A built-up main part
  * says its assembly's family (asmAs: a tapered welded beam is B, not P).
@@ -101,6 +103,60 @@ function partSig(p, v, tol) {
   const ends = endTrims(p, v, tol);
   return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
 }
+/**
+ * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
+ * turn about x is the same (a pipe). Two parts of one mark lie the same way when these, seen from the main part, are the same set.
+ */
+const WAYS = new WeakMap();
+function waysOf(p, own, tol) {
+  const had = WAYS.get(p);
+  if (had && had.tol === tol) return had.ways;
+  let ways;
+  if (p.outline) {
+    ways = shapeOf(p, tol).maps.map((m) => {
+      const o = m.at(0, 0), a = m.at(1, 0), b = m.at(0, 1);
+      return { x: [a[0] - o[0], b[0] - o[0], 0], u: [a[1] - o[1], b[1] - o[1], 0] };
+    });
+  } else {
+    const k = p.profile.kind, w = p.profile.width, h = p.profile.depth, L = p.length;
+    const plain = !p.holes.length && !p.cuts.length && !p.endCuts;
+    const bases = [[[1, 0, 0], [0, 1, 0]]];
+    if (plain && (k === 'RHS' || k === 'PL') && Math.abs(w - h) < 0.1) bases.push([[1, 0, 0], [0, 0, 1]]);   // a square section, a quarter about its length
+    if (plain && k === 'L' && Math.abs(w - h) < 0.1) bases.push([[-1, 0, 0], [0, 0, 1]]);                    // an equal-leg angle end for end, its legs changing places
+    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts) {                              // a square plate, a quarter in its plane, if its holes land on its holes
+      const at = (f) => p.holes.map((q) => [...f(q.x - L / 2, q.y).map((c) => r(c, tol)), r(q.d, 0.1)].join()).sort().join(';');
+      if (at((x, y) => [x, y]) === at((x, y) => [y, -x])) bases.push([[0, 1, 0], [-1, 0, 0]]);
+    }
+    const flips = { id: [1, 1], rv: [-1, -1], ru: [-1, 1], rx: [1, -1] };
+    const turns = variantsFor(p.profile).filter((v) => partSig(p, v, tol) === own).map((v) => flips[v]);
+    ways = plain && k === 'CHS' ? [{ x: [1, 0, 0], u: null }, { x: [-1, 0, 0], u: null }]
+      : bases.flatMap(([x, u]) => turns.map(([a, b]) => ({ x: x.map((c) => c * a), u: u.map((c) => c * b) })));
+  }
+  WAYS.set(p, { tol, ways });
+  return ways;
+}
+/** How part s lies on the main part, for each of its turns ({ x, u, v } → { x, u, v }): the same text for the same steel. Kept while both parts stay as they are. */
+const LIES = new WeakMap();
+function liesOf(s, own, main, turns, tol) {
+  const had = LIES.get(s);
+  if (had && had.main === main && had.tol === tol) return had.lies;
+  const F = s.frame, M = main.frame, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const ways = waysOf(s, own, tol).map((w) => [w.x, w.u].filter(Boolean).map((d) => {
+    const at = [0, 1, 2].map((i) => F.x[i] * d[0] + F.u[i] * d[1] + F.v[i] * d[2]);
+    return { x: dot(at, M.x), u: dot(at, M.u), v: dot(at, M.v) };
+  }));
+  const lies = turns.map((turn) => {
+    const o = turn({ x: 0, u: 0, v: 0 });
+    let best = null;
+    for (const way of ways) {
+      const text = way.map((d) => { const q = turn(d); return r(q.x - o.x, 0.01) + ',' + r(q.u - o.u, 0.01) + ',' + r(q.v - o.v, 0.01); }).join('/');
+      if (best === null || text < best) best = text;
+    }
+    return best;
+  });
+  LIES.set(s, { main, tol, lies });
+  return lies;
+}
 function cmpArr(a, b) { for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i] < b[i]) return -1; if (a[i] > b[i]) return 1; } return 0; }
 
 const PART_SIG = new WeakMap();   // a part object kept by build()'s cache keeps its form
@@ -170,12 +226,14 @@ export function markParts(built, { tol = 1, perPhase = false } = {}) {
     const turns = p.outline
       ? shapeOf(p, tol).maps.map((m) => (c) => { const [x, u] = m.at(c.x, c.u); return { x, u, v: m.flip ? -c.v : c.v }; })
       : variantsFor(p.profile).filter((v) => partSig(p, v, tol) === ownSig.get(p.id)).map((v) => (c) => turnPoint(c, v, p.length));   // only turns that give the part's own canonical form
-    for (const turn of turns) {
-      const at = subs.map((s) => {
+    const lies = subs.map((s) => liesOf(s, ownSig.get(s.id), p, turns, tol));
+    for (const [k, turn] of turns.entries()) {
+      const at = subs.map((s, i) => {
         const tp = turn(toLocal(p.frame, centerOf(s), p.voff));
-        return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol)];
+        return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k]];
       }).sort(cmpArr);
-      const s = JSON.stringify([partMark.get(p.id), at]);
+      // the places first, how the parts lie after them: assemblies told apart by their places keep the order of their numbers
+      const s = JSON.stringify([partMark.get(p.id), at.map((a) => a.slice(0, 4)), at.map((a) => a[4])]);
       if (best === null || s < best) best = s;
     }
     asmSig.set(p.id, best);
