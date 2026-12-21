@@ -130,7 +130,7 @@ async function start(root) {
     node: $('[data-node]'), status: $('[data-status]'), counts: $('[data-counts]'),
     dwg: $('[data-dwg]'), dwgSheet: $('[data-dwg-sheet]'), dwgCanvas: $('[data-dwg-canvas]'), dwgNote: $('[data-dwg-note]'),
     dwgOne: $('[data-dwg-one]'), dwgAll: $('[data-dwg-all]'), dwgClose: $('[data-dwg-close]'),
-    dwgPaper: $('[data-dwg-paper]'), shopPaper: $('[data-shop-paper]'), dwgFormat: $('[data-dwg-format]'),
+    dwgPaper: $('[data-dwg-paper]'), shopPaper: $('[data-shop-paper]'), dwgFormat: $('[data-dwg-format]'), dwgLayers: $('[data-dwg-layers]'),
     dwgOneLabel: $('[data-dwg-one-label]'), dwgAllLabel: $('[data-dwg-all-label]'),
     issueStatus: $('[data-issue-status]'), issueNote: $('[data-issue-note]'), issueOne: $('[data-issue-one]'), issueAll: $('[data-issue-all]'),
   };
@@ -364,7 +364,7 @@ async function start(root) {
 
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, kiss: 'auto', barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500 } };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, cadLayers: 'dc', kiss: 'auto', barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500 } };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -382,6 +382,7 @@ async function start(root) {
         if (['show', 'soft', 'hide'].includes(v.bars3d)) out.bars3d = v.bars3d;   // FX.1116
         if (['cube', 'axes', 'none'].includes(v.corner)) out.corner = v.corner;
         if (PAPER_KEYS.includes(v.paper)) out.paper = v.paper;
+        if (['dc', 'ncs'].includes(v.cadLayers)) out.cadLayers = v.cadLayers;
         if (['auto', 'imperial', 'metric'].includes(v.kiss)) out.kiss = v.kiss;
         if (['rect', 'lasso'].includes(v.dragSel)) out.dragSel = v.dragSel;
         if (v.nest && typeof v.nest === 'object') {

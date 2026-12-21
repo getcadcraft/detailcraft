@@ -10,11 +10,14 @@
  * DC-CENTER, DC-GRID, …), so the file plots like the PDF. Dimensions are the lines and figures the PDF shows, not
  * DIMENSION objects.
  *
- *   sheetModel(sheet, { title }) → a cc-dwg model (docs/DWG-LIB-SPEC.md) for dwg/write.js writeDwg(model, { version })
- *   sheetDxf(sheet, { title })   → DXF R12 (AC1009) text: LINE / POLYLINE / CIRCLE / TEXT, LTYPE / LAYER / STYLE tables.
+ *   sheetModel(sheet, { title, layers }) → a cc-dwg model (docs/DWG-LIB-SPEC.md) for dwg/write.js writeDwg(model, { version })
+ *   sheetDxf(sheet, { title, layers })   → DXF R12 (AC1009) text: LINE / POLYLINE / CIRCLE / TEXT, LTYPE / LAYER / STYLE tables.
  *                                  R12 has no lineweights or hatches: the layers keep the pens' names, fills are left out
  *                                  (said in the result's notes)
- *   layersOf(sheet) → the pens a sheet uses, as layers: [{ name, w, dash, lt }]
+ *   layersOf(sheet, set) → the pens a sheet uses, as layers: [{ name, w, dash, lt }]
+ *   layerName(pen, set) → the layer of a pen in a set of names. LAYER_SETS: 'dc' (the pens' own names, the default) and
+ *                         'ncs', names in the form of the U.S. National CAD Standard (S-METL, S-ANNO-TEXT …). One pen is
+ *                         one layer in every set, so line weights and dashes by layer are the same whichever is chosen.
  */
 
 const CAP = 0.718;                    // Helvetica / Arial capital height per unit of font size
@@ -24,6 +27,12 @@ const KNOWN = [                      // pens drawings.js and shop.js use → lay
   { dash: [8, 1.5, 1, 1.5], name: 'DC-GRID', lt: 'DC_GRID' }, { dash: [2, 1.2], name: 'DC-FOOTING', lt: 'DC_FOOTING' },
   { dash: [5, 1.5], name: 'DC-LEVEL', lt: 'DC_LEVEL' }, { dash: [3, 1.5], name: 'DC-SLOPED', lt: 'DC_SLOPED' },
 ];
+const NCS = {
+  'DC-THICK': 'S-DETL-MCUT', 'DC-OUTLINE': 'S-METL', 'DC-THIN': 'S-ANNO-DIMS', 'DC-TEXT': 'S-ANNO-TEXT', 'DC-HIDDEN': 'S-DETL-HIDD',
+  'DC-CENTER': 'S-ANNO-CNTR', 'DC-GRID': 'S-GRID', 'DC-FOOTING': 'S-FNDN', 'DC-LEVEL': 'S-ANNO-LEVL', 'DC-SLOPED': 'S-DETL-SLOP',
+};
+export const LAYER_SETS = ['dc', 'ncs'];
+export const layerName = (pen, set = 'dc') => (set === 'ncs' ? NCS[pen] || pen.replace(/^DC-/, 'S-ANNO-') : pen);
 const sameDash = (a, b) => a && b && a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
 
@@ -37,23 +46,23 @@ export function penOf(it) {
   return { name: key.replace(/_/g, '-'), w: Math.round(w * 100), dash, lt: key };
 }
 
-export function layersOf(sheet) {
+export function layersOf(sheet, set = 'dc') {
   const out = new Map();
   for (const it of sheet.items) {
     const p = it.k === 'text' ? { name: 'DC-TEXT', w: 25, dash: null, lt: 'CONTINUOUS' } : penOf(it);
     if (!out.has(p.name)) out.set(p.name, p);
     else out.get(p.name).w = Math.max(out.get(p.name).w, p.w);
   }
-  return [...out.values()];
+  return [...out.values()].map((l) => ({ ...l, name: layerName(l.name, set) }));
 }
 
 const lineElements = (dash) => dash.map((v, i) => ({ length: i % 2 ? -v : v }));
 
-export function sheetModel(sheet, { title = '' } = {}) {
-  const layers = layersOf(sheet);
+export function sheetModel(sheet, { title = '', layers: set = 'dc' } = {}) {
+  const layers = layersOf(sheet, set);
   const linetypes = layers.filter((l) => l.dash).map((l, i) => ({ handle: 'A' + (i + 1).toString(16).toUpperCase(), name: l.lt, description: l.name + ' ' + l.dash.join(' '), patternLength: l.dash.reduce((s, v) => s + v, 0), elements: lineElements(l.dash) }));
   const ents = [];
-  const base = (name) => ({ layer: name, color: { index: 256 }, linetype: 'ByLayer', lineweight: -1 });
+  const base = (pen) => ({ layer: layerName(pen, set), color: { index: 256 }, linetype: 'ByLayer', lineweight: -1 });
   for (const it of sheet.items) {
     if (it.k === 'text') {
       if (!String(it.s).trim()) continue;
@@ -102,11 +111,11 @@ function dxfText(s) {
 }
 const fnum = (v) => { const n = r6(v); return Number.isInteger(n) ? n.toFixed(1) : String(n); };
 
-export function sheetDxf(sheet, { title = '' } = {}) {
+export function sheetDxf(sheet, { title = '', layers: set = 'dc' } = {}) {
   const out = [];
   const g = (code, v) => { out.push(String(code).padStart(3, ' '), typeof v === 'number' ? fnum(v) : String(v)); };
   const gi = (code, v) => { out.push(String(code).padStart(3, ' '), String(Math.round(v)).padStart(6, ' ')); };
-  const layers = layersOf(sheet);
+  const layers = layersOf(sheet, set);
   const notes = [];
   // header
   g(0, 'SECTION'); g(2, 'HEADER');
@@ -148,25 +157,25 @@ export function sheetDxf(sheet, { title = '' } = {}) {
     if (it.k === 'text') {
       if (!String(it.s).trim()) continue;
       const ha = it.align === 'center' ? 1 : it.align === 'right' ? 2 : 0;
-      g(0, 'TEXT'); g(8, 'DC-TEXT'); g(10, it.x); g(20, it.y); g(30, 0); g(40, it.h * CAP); g(1, dxfText(it.s));
+      g(0, 'TEXT'); g(8, layerName('DC-TEXT', set)); g(10, it.x); g(20, it.y); g(30, 0); g(40, it.h * CAP); g(1, dxfText(it.s));
       if (it.rot) g(50, it.rot * 180 / Math.PI);
       g(7, 'DETAILCRAFT');
       if (ha) { gi(72, ha); g(11, it.x); g(21, it.y); g(31, 0); }
       count('TEXT');
       continue;
     }
-    const pen = penOf(it);
+    const on = layerName(penOf(it).name, set);
     if (it.fill) fills++;
-    if (it.k === 'circle') { g(0, 'CIRCLE'); g(8, pen.name); g(10, it.c[0]); g(20, it.c[1]); g(30, 0); g(40, it.r); count('CIRCLE'); continue; }
+    if (it.k === 'circle') { g(0, 'CIRCLE'); g(8, on); g(10, it.c[0]); g(20, it.c[1]); g(30, 0); g(40, it.r); count('CIRCLE'); continue; }
     if (it.pts.length < 2) continue;
     if (it.pts.length === 2 && !it.closed) {
-      g(0, 'LINE'); g(8, pen.name); g(10, it.pts[0][0]); g(20, it.pts[0][1]); g(30, 0); g(11, it.pts[1][0]); g(21, it.pts[1][1]); g(31, 0);
+      g(0, 'LINE'); g(8, on); g(10, it.pts[0][0]); g(20, it.pts[0][1]); g(30, 0); g(11, it.pts[1][0]); g(21, it.pts[1][1]); g(31, 0);
       count('LINE');
       continue;
     }
-    g(0, 'POLYLINE'); g(8, pen.name); gi(66, 1); g(10, 0); g(20, 0); g(30, 0); gi(70, it.closed ? 1 : 0);
-    for (const [x, y] of it.pts) { g(0, 'VERTEX'); g(8, pen.name); g(10, x); g(20, y); g(30, 0); }
-    g(0, 'SEQEND'); g(8, pen.name);
+    g(0, 'POLYLINE'); g(8, on); gi(66, 1); g(10, 0); g(20, 0); g(30, 0); gi(70, it.closed ? 1 : 0);
+    for (const [x, y] of it.pts) { g(0, 'VERTEX'); g(8, on); g(10, x); g(20, y); g(30, 0); }
+    g(0, 'SEQEND'); g(8, on);
     count('POLYLINE');
   }
   g(0, 'ENDSEC');
