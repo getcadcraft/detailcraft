@@ -10,6 +10,9 @@ import { getProfile, plateName, holeFaces } from './profiles.js';
 import { nodeName } from './model.js';
 import { shopRefusal } from './shop.js';
 
+/** The sections a cope can be asked for by hand. An angle or a round tube is not coped (the NC writer refuses them with one). */
+export const COPE_KINDS = Object.freeze(['I', 'C', 'RHS']);
+
 export function mountMemberProps(ctx) {
   const { ST, print, edit, deleteSelection, addEndPlates, addShearTabs, addBasePlate, phaseField, field, numIn, textIn, selectIn, profileOptions, materialOptions, positionOptions, ROW_START, xfBlock } = ctx;
 
@@ -106,8 +109,8 @@ export function mountMemberProps(ctx) {
   }
   function copeEditor(m) {
     const prof = getProfile(m.profile, ST.model.state.profiles);
-    if (!prof || prof.kind !== 'I') return [];
-    const box = el('div', { className: 'dc-block' }, el('p', { className: 'dc-sub' }, tr('app.copes.title')));
+    if (!prof || !COPE_KINDS.includes(prof.kind)) return [];   // I-shapes, channels and rectangular tubes: the drawings, the NC file and the views cut all three
+    const box = el('div', { className: 'dc-block', dataset: { copes: '' } }, el('p', { className: 'dc-sub' }, tr('app.copes.title')));
     const list = el('ul', { className: 'dc-list' });
     for (const c of m.cuts) list.append(el('li', {}, el('span', {}, tr('app.copes.item', { side: tr('app.side.' + c.side), end: tr('app.word.' + c.end), length: ctx.r1(c.length), depth: ctx.r1(c.depth) })),
       el('button', { type: 'button', className: 'shell-x', title: tr('app.copes.remove'), 'aria-label': tr('app.copes.remove'), onclick: () => edit(tr('app.undo.remove-cope'), (tx) => tx.removeCut(m.id, c.id)) }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }))));

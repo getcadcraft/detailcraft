@@ -39,9 +39,9 @@ A hole whose x is beyond either end of the part shows in the {{ui:Problems}} tab
 
 ## Add a cope
 
-Copes are for I-shapes: they cut away the top or bottom flange (and that depth of web) at one end, so the beam clears another member.
+Copes are for I-shapes, channels and rectangular tubes: they cut away the top or bottom flange (and that depth of web) at one end, so the member clears another one. On a tube the cut takes its top or bottom wall and that depth of both side walls. Angles and round tubes are not coped.
 
-1. Select an I-shape member.
+1. Select an I-shape, a channel or a rectangular tube.
 2. In the {{ui:Copes}} box, pick {{ui:End}} ({{ui:Start}} or {{ui:End}}) and {{ui:Side}} ({{ui:Top}} or {{ui:Bottom}}).
 3. Type {{ui:Length (mm)}} (along the beam from that end) and {{ui:Depth (mm)}} (down from the top, or up from the bottom). The form starts at 100 x 40.
 4. Choose {{ui:Add cope}}.
