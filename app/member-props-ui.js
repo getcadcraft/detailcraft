@@ -62,7 +62,7 @@ export function mountMemberProps(ctx) {
       for (const [k, v] of rows) if (v) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
       out.push(info);
     }
-    out.push(...(ST.welds?.assemblyBlocks([m.id]) || []), ...ctx.plateUi.assemblyProps(m), ...ctx.plateUi.outlineProps(m), ...holeEditor(m, part), ...(ST.prep?.memberBlocks(m, part) || []), ...copeEditor(m), ...xfBlock([{ kind: 'member', id: m.id }]));
+    out.push(...(ST.welds?.assemblyBlocks([m.id]) || []), ...ctx.plateUi.assemblyProps(m), ...ctx.plateUi.outlineProps(m), ...holeEditor(m, part), ...(ST.prep?.memberBlocks(m, part) || []), ...endEditor(m, part), ...copeEditor(m), ...xfBlock([{ kind: 'member', id: m.id }]));
     const acts = el('div', { className: 'dc-actions' });
     if (m.type === 'beam') acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addEndPlates }, tr('app.btn.endplates')));
     if (m.type === 'beam') acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addShearTabs }, tr('app.btn.sheartabs')));
@@ -104,14 +104,32 @@ export function mountMemberProps(ctx) {
     box.append(form);
     return [box];
   }
+  /** How each end is cut: square, plumb, or at an angle both ways. A connection that cuts the end on a plane of its own has the say. */
+  function endEditor(m, part) {
+    if (m.type === 'plate' || !part) return [];
+    const box = el('div', { className: 'dc-block dc-props', dataset: { endCuts: '' } }, el('p', { className: 'dc-sub' }, tr('app.ends.title')));
+    const rise = Math.abs(part.frame.x[2]), sloped = rise > 1e-4 && rise < 0.985;
+    for (const end of ['start', 'end']) {
+      const c = m.cuts.find((x) => x.kind !== 'cope' && x.end === end), set = (cut) => edit(tr('app.undo.end-cut'), (tx) => { if (c) tx.removeCut(m.id, c.id); if (cut) tx.addCut(m.id, { end, ...cut }); });
+      const kinds = [['', tr('app.ends.square')], ...(sloped || c?.kind === 'plumb' ? [['plumb', tr('app.ends.plumb')]] : []), ['skew', tr('app.ends.skew')]];
+      box.append(...field(tr('app.ends.' + end), selectIn(kinds, c?.kind || '', (v) => set(v === 'plumb' ? { kind: 'plumb', back: 0 } : v === 'skew' ? { kind: 'skew', web: 15, flange: 0, back: 0 } : null))));
+      if (c?.kind === 'skew') {
+        const ang = (k) => { const i = numIn(c[k], (v) => set({ ...c, [k]: v }), { min: -75, max: 75 }); i.title = tr('app.ends.' + k + '.help'); return i; };
+        box.append(...field(tr('app.ends.web'), ang('web')), ...field(tr('app.ends.flange'), ang('flange')));
+      }
+      if (c) { const i = numIn(c.back, (v) => set({ ...c, back: v }), { min: 0 }); i.title = tr('app.ends.back.help'); box.append(...field(tr('app.ends.back'), i)); }
+    }
+    return [box];
+  }
   function copeEditor(m) {
     const prof = getProfile(m.profile, ST.model.state.profiles);
     if (!prof || prof.kind !== 'I') return [];
     const box = el('div', { className: 'dc-block' }, el('p', { className: 'dc-sub' }, tr('app.copes.title')));
     const list = el('ul', { className: 'dc-list' });
-    for (const c of m.cuts) list.append(el('li', {}, el('span', {}, tr('app.copes.item', { side: tr('app.side.' + c.side), end: tr('app.word.' + c.end), length: ctx.r1(c.length), depth: ctx.r1(c.depth) })),
+    const copes = m.cuts.filter((c) => c.kind === 'cope');
+    for (const c of copes) list.append(el('li', {}, el('span', {}, tr('app.copes.item', { side: tr('app.side.' + c.side), end: tr('app.word.' + c.end), length: ctx.r1(c.length), depth: ctx.r1(c.depth) })),
       el('button', { type: 'button', className: 'shell-x', title: tr('app.copes.remove'), 'aria-label': tr('app.copes.remove'), onclick: () => edit(tr('app.undo.remove-cope'), (tx) => tx.removeCut(m.id, c.id)) }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }))));
-    if (!m.cuts.length) list.append(el('li', { className: 'dc-muted' }, tr('app.copes.none')));
+    if (!copes.length) list.append(el('li', { className: 'dc-muted' }, tr('app.copes.none')));
     const f = { kind: 'cope', end: 'start', side: 'top', length: 100, depth: 40 };
     const form = el('form', { className: 'dc-props' },
       ...field(tr('app.copes.end'), selectIn([['start', tr('app.member.start')], ['end', tr('app.member.end')]], f.end, (v) => { f.end = v; })),

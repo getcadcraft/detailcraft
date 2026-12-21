@@ -117,5 +117,11 @@ console.log('PDF writer: Unicode text (FX.1151)');
     ok(/Фазы монтажа: Сварной шов 6 мм/.test(t) && /Ελληνικά Łódź żółć Česká řeka İstanbul ğış/.test(t) && !/\?/.test(t), 'pdftotext reads the Cyrillic, Greek, Polish, Czech and Turkish text back');
   } catch (e) { if (e.code !== 'ENOENT') throw e; console.log('  (pdftotext not installed: skipped)'); }
 }
+{   // ends cut plumb and at an angle go out as clippings and come back as the cuts they were
+  const m = new Md.Model(Md.starterState('Ends')), want = []; m.change('set', (tx) => { for (const [end, cuts] of [[[4000, 0, 3555], [{ kind: 'plumb', end: 'start' }, { kind: 'plumb', end: 'end', back: 20 }]], [[4000, 2000, 3000], [{ kind: 'skew', end: 'start', web: 20, flange: 30 }, { kind: 'skew', end: 'end', web: -15, flange: 0 }]]]) { const i = tx.addMember({ type: 'beam', profile: 'W12x26', start: [0, end[1], 3000], end, position: 'top' }); for (const c of cuts) { tx.addCut(i, c); want.push(c); } } });
+  const r = await back(exportIfc(m.state)), got = r.state.members.flatMap((x) => x.cuts);
+  ok(got.length === 4 && want.every((c) => got.some((g) => g.kind === c.kind && g.end === c.end && Math.abs((g.web || 0) - (c.web || 0)) < 0.01 && Math.abs((g.flange || 0) - (c.flange || 0)) < 0.01)), 'cut ends come back from IFC', JSON.stringify(got));
+  ok(!reportLines(r.report).some((l) => /clipped ends/.test(l)), 'and the report does not say they were left out');
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

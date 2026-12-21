@@ -46,6 +46,7 @@ import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
+import { endCutNotes } from './end-cut.js';
 import { worldCorners, worldLoops } from './plate.js';   // FX.852
 import { paintArea } from './report.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
@@ -862,6 +863,7 @@ export function assemblySheet(built, marks, row, i) {
   for (const h of holes) { const k = h.part.id + '|' + h.d; perPart.set(k, (perPart.get(k) || 0) + 1); }
   for (const note of new Set([...perPart].map(([k, n]) => { const [id, d] = k.split('|'); return t(id === main.id ? 'sheet.holes' : 'sheet.holes.each', { n, d, mark: marks.partMark.get(id) }); }))) notes.push(note);
   notes.push(...assemblyNotes([main, ...G.subs].map((q) => ({ part: q, mark: marks.partMark.get(q.id) }))));   // FX.1153 / FX.1154
+  for (const q of new Map([main, ...G.subs].map((x) => [marks.partMark.get(x.id), x])).values()) for (const n of endCutNotes(q)) notes.push(marks.partMark.get(q.id) + ': ' + n);   // ends cut plumb or at an angle (end-cut.js)
   notes.push(t('sheet.dims-from'));
   // above the title block (its top is at 52); what does not fit starts in a column of its own to the left, beside the part list
   const notesX = W - 165, colW = Math.max(...notes.map((n) => textWidth(n, 2.1))) + 6;

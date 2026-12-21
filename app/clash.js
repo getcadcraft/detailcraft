@@ -23,7 +23,7 @@
  * to the outside of the other part.
  */
 import { tessellate } from './plate.js';
-import { toLocal, toWorld, clipLoopV } from './geom.js';
+import { toLocal, toWorld, clipLoopV, endX } from './geom.js';
 import { membersOf } from './connections.js';
 import { add3 as add, cross3 as cross, dot3 as dot, scale3 as mul, sub3 as sub } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 import { pointInRing } from './geom2d.js';   // shared helpers (0.11 PERF.74)
@@ -45,7 +45,7 @@ export function solids(state, built, phases) {
       continue;
     }
     out.push({ ref: p.member ? { kind: 'member', id: p.member } : p.stair ? { kind: 'stair', id: p.stair } : { kind: 'conn', id: p.conn }, id: p.id, kind: 'steel', phase: p.phase || 1, conn: p.conn, member: p.member, stair: p.stair || null,
-      frame: p.frame, L: p.length, loops: p.profile.loops, voff: p.voff, cuts: p.cuts.filter((k) => k.kind === 'cope'), depth: d, lug: !!p.conn && p.id === p.conn + '.lug',
+      frame: p.frame, L: p.length, loops: p.profile.loops, voff: p.voff, cuts: p.cuts.filter((k) => k.kind === 'cope'), depth: d, lug: !!p.conn && p.id === p.conn + '.lug', ends: p.endCuts ? { endCuts: p.endCuts, length: p.length } : null,   // ends cut on a plane
       box: { c, ax: [p.frame.x, p.frame.u, p.frame.v], h: [p.length / 2, w / 2, d / 2] } });
   }
   for (const f of state.footings) {
@@ -150,9 +150,11 @@ export function depthIn(S, w) {
   const loops = S.cuts.length ? loopsAt(S, x) : S.loops;
   if (!loops.length) return 0;
   const p = [d0 * f.u[0] + d1 * f.u[1] + d2 * f.u[2], d0 * f.v[0] + d1 * f.v[1] + d2 * f.v[2] - S.voff];
+  const x0 = S.ends ? endX(S.ends, 'start', p[0], p[1]) : 0, x1 = S.ends ? endX(S.ends, 'end', p[0], p[1]) : S.L;
+  if (x <= x0 || x >= x1) return 0;
   if (!inPoly(p, loops[0])) return 0;
   for (let k = 1; k < loops.length; k++) if (inPoly(p, loops[k])) return 0;
-  let best = Math.min(x, S.L - x);
+  let best = Math.min(x - x0, x1 - x);
   for (let k = 0; k < loops.length; k++) { const e = edgeDist(p, loops[k]); if (e < best) best = e; }
   return best;
 }
@@ -176,8 +178,9 @@ function samples(A, t0, t1, tol) {
   const n = Math.max(2, Math.min(40, Math.ceil((t1 - t0) / 10)));
   for (let k = 0; k <= n; k++) {
     const x = t0 + (t1 - t0) * k / n;
-    for (const [u, v] of sec) pts.push(toWorld(A.frame, x, u, v, A.voff));
+    for (const [u, v] of sec) if (!A.ends || (x >= endX(A.ends, 'start', u, v) && x <= endX(A.ends, 'end', u, v))) pts.push(toWorld(A.frame, x, u, v, A.voff));
   }
+  if (A.ends) for (const [u, v] of sec) for (const end of ['start', 'end']) { const x = endX(A.ends, end, u, v); if (A.ends.endCuts[end] && x >= t0 && x <= t1) pts.push(toWorld(A.frame, x, u, v, A.voff)); }   // the cut face itself
   return pts;
 }
 /** The points across A's section that samples() takes at each station; worked once per solid and tolerance (0.11 PERF.36: they were worked per pair). */

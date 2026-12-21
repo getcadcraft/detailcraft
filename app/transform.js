@@ -90,7 +90,7 @@ export function transformMember(m, xf, kind, unequal = false) {
         else if (h.face === 'top') h.face = 'bottom';
         else if (h.face === 'bottom') h.face = 'top';
       }
-      for (const c of cuts) c.side = c.side === 'top' ? 'bottom' : 'top';
+      for (const c of cuts) { if (c.side) c.side = c.side === 'top' ? 'bottom' : 'top'; if (c.web) c.web = -c.web; }
     } else if (kind === 'L' && unequal) {
       // unequal angle: its legs must stay on U and V, and U, V and the mirrored axis are left-handed, so the piece runs the other way
       // (the same piece of steel turned end for end, which is how a shop makes the opposite hand): holes and copes follow it
@@ -102,10 +102,12 @@ export function transformMember(m, xf, kind, unequal = false) {
     } else if (kind === 'L') {
       // equal angle: symmetric about its diagonal — u' = V, v' = U; the line keeps the section where it was
       wantV = U;
+      for (const c of cuts) if (c.kind === 'skew') [c.web, c.flange] = [c.flange, c.web];
       if (m.position !== 'middle') note = 'angle-offset';
     } else {
       // I-shapes, tubes, round tubes, plates, flats: symmetric about v — v' = V, u' = −U: flange and plate holes change side
       for (const h of holes) if (h.face !== 'web') h.y = -h.y;
+      for (const c of cuts) if (c.flange) c.flange = -c.flange;
     }
   }
   start = cleanPt(start); end = cleanPt(end);

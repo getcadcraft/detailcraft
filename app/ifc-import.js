@@ -47,7 +47,7 @@ import { t } from './i18n.js';
  */
 import { CATALOG, getProfile, cleanCustom, plateName } from './profiles.js';
 import { emptyState, Model, cleanText } from './model.js';
-import { frame, cross, dot, norm, sub, add, mul, len, toLocal, voffFor } from './geom.js';
+import { faceCut, frame, cross, dot, norm, sub, add, mul, len, toLocal, voffFor } from './geom.js';
 import { readRebar } from './rc/loose.js';   // 0.9 RC.1: IfcReinforcingBar back to its bars
 import { BARS } from './rebar.js';
 import { barFor } from './rc/loose.js';
@@ -167,12 +167,19 @@ function convert(W, api, mid, fallbackName) {
     if (!rep) return { why: t('ifcimp.why.no-body') };
     const found = [];
     let clipped = false;
+    const planes = [];   // the half spaces taken away: { n (out of the part), p }, in the element's own axes, meters as the file has them
+    const half = (id, M) => {
+      const h = line(id), s = h && clsName(h) === 'IfcHalfSpaceSolid' ? line(ref(h.BaseSurface)) : null;
+      if (!s || clsName(s) !== 'IfcPlane') return;
+      const A = compose(M, axis3(ref(s.Position))), away = /^\.?t/i.test(String(val(h.AgreementFlag))) || val(h.AgreementFlag) === true;
+      planes.push({ n: away ? mul(A.Z, -1) : A.Z, p: A.O });
+    };
     const walk = (id, M, d = 0) => {
       const it = line(id);
       if (!it || d > 10) return;
       const c = clsName(it);
       if (c === 'IfcExtrudedAreaSolid' || c === 'IfcExtrudedAreaSolidTapered') found.push({ solid: it, M, tapered: c !== 'IfcExtrudedAreaSolid' });
-      else if (c === 'IfcBooleanClippingResult' || c === 'IfcBooleanResult') { clipped = true; walk(ref(it.FirstOperand), M, d + 1); }
+      else if (c === 'IfcBooleanClippingResult' || c === 'IfcBooleanResult') { clipped = true; half(ref(it.SecondOperand), M); walk(ref(it.FirstOperand), M, d + 1); }
       else if (c === 'IfcMappedItem') {
         const src = line(ref(it.MappingSource));
         const origin = src ? axis3(ref(src.MappingOrigin)) : I4();
@@ -186,7 +193,21 @@ function convert(W, api, mid, fallbackName) {
     if (found.some((f) => f.bad)) return { why: found.find((f) => f.bad).bad === SCALED ? t('ifcimp.why.scaled') : t('ifcimp.why.not-extrusion', { cls: found.find((f) => f.bad).bad }) };
     if (found.length !== 1) return { why: found.length ? t('ifcimp.why.solids', { n: found.length }) : t('ifcimp.why.no-extrusion') };
     if (found[0].tapered) return { why: t('ifcimp.why.tapered') };
-    return { ...found[0], clipped };
+    return { ...found[0], clipped, planes };
+  }
+
+  /** The half spaces that cut a member's ends, as its cuts: { cuts, lost } (lost: one that is something else). */
+  function endCutsOf(b, Mel, name, start, end, rot, voff) {
+    const pr = b.planes.length && getProfile(name, [...customs.values()].map((c) => c.profile));
+    if (!pr) return { cuts: [], lost: b.clipped };
+    const f = frame(start, end, rot), cuts = []; let lost = false;
+    for (const q of b.planes) {
+      const n = norm(applyDir(Mel, q.n)), p = mul(apply(Mel, q.p), toMm), nx = dot(n, f.x), e = nx < 0 ? 'start' : 'end';
+      if (Math.abs(nx) < 0.1 || cuts.some((c) => c.end === e)) { lost = true; continue; }
+      const F = { c: (dot(n, sub(p, f.o)) - voff * dot(n, f.v)) / nx, ku: -dot(n, f.u) / nx, kv: -dot(n, f.v) / nx }, c = faceCut(F, e, f, pr.width, pr.depth, e === 'start' ? 0 : f.len);
+      if (c) cuts.push(c); else if (c === null) lost = true;
+    }
+    return { cuts, lost };
   }
 
   // ---- profiles ----
@@ -453,7 +474,7 @@ function convert(W, api, mid, fallbackName) {
       const f1 = frame(start, end, rot);
       if (len(sub(f1.u, U)) > 1e-4 || len(sub(f1.v, V)) > 1e-4) { skip(cls, t('ifcimp.why.axes')); continue; }
       if ([...start, ...end].some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7)) { skip(cls, t('ifcimp.why.far')); continue; }
-      members.push({ type, profile: profileName, material: cleanText(materialOf.get(id) || '', 30), start: start.map(round3), end: end.map(round3), rotation: round3(((rot % 360) + 360) % 360), position, name: cleanText(val(el.Name) || val(el.Tag) || '', 40), cls, clipped: b.clipped, src: id });
+      members.push({ type, profile: profileName, material: cleanText(materialOf.get(id) || '', 30), start: start.map(round3), end: end.map(round3), rotation: round3(((rot % 360) + 360) % 360), position, name: cleanText(val(el.Name) || val(el.Tag) || '', 40), cls, clipped: b.clipped, ...endCutsOf(b, Mel, profileName, start, end, rot, voff), src: id });
     }
   }
 
@@ -561,7 +582,7 @@ function convert(W, api, mid, fallbackName) {
     const memberOf = new Map();
     for (const m of members) {
       try {
-        const nid = tx.addMember({ ...m, material: m.material || undefined }); memberOf.set(m.src, nid); converted[m.cls] = (converted[m.cls] || 0) + 1; if (m.clipped) clippedN++;
+        const nid = tx.addMember({ ...m, cuts: undefined, material: m.material || undefined }); memberOf.set(m.src, nid); converted[m.cls] = (converted[m.cls] || 0) + 1; for (const c of m.cuts || []) tx.addCut(nid, c); if (m.clipped && (m.lost !== false)) clippedN++;
         for (const h of m.faceHoles || []) tx.addHole(nid, h);
       } catch (e) { skip(m.cls, e.message); }
     }
