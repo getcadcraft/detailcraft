@@ -114,7 +114,7 @@ export function writeNc1(part, info) {
     : k === 'L' ? [L, p.b, p.h ?? p.b, p.t, p.t, 0, p.mass, per]
       : k === 'RHS' ? [L, p.h, p.b, p.t, p.t, p.ro, p.mass, per]
         : k === 'CHS' ? [L, p.D, p.D, p.t, p.t, 0, p.mass, per]
-          : [L, p.d, p.bf, p.tf, p.tw, p.r, p.mass, per];
+          : [L, p.d, p.bf, p.tf, p.tw, p.r || 0, p.mass, per];
   for (const n of nums) lines.push(pad(f2(n)));
   // skew cuts (mitres): web on the front face (y = v + h/2: −atan(dx/dy)), flange on the bottom face (y = bf/2 − u: +atan(ku))
   const ec = k === 'I' && part.endCuts ? part.endCuts : null;
