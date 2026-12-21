@@ -2468,6 +2468,44 @@ section('Assistants and scripts: DetailCraft\'s live tools (X.12)');
 }
 
 // view cube (docs/apps/viewcube.md): byte-identical copies of ModelCraft's modules, and the Corner indicator setting
+section('Copes with a radius at the inside corner (cope.js)');
+{
+  const Co = await load('cope.js'), Pl = await load('plate.js');
+  const sq = [[0, 0], [100, 0], [100, 40], [0, 40]], f = Co.filletLoop(sq, [0, 0, 10, 0]);
+  ok(f.length === 5 && near(f[2][0], 100) && near(f[2][1], 30) && near(f[2][2], Math.tan(Math.PI / 8)) && near(f[3][0], 90) && near(f[3][1], 40), 'a 90° corner: two points 10 apart from it, joined by a quarter circle', JSON.stringify(f));
+  ok(near(Pl.loopArea(f), 4000 - 100 + Math.PI * 25), 'the rounded loop loses the corner, less the quarter circle');
+  ok(JSON.stringify(Co.filletLoop(sq, [0, 0, 0, 0])) === JSON.stringify(sq), 'no radius: the same loop');
+  const m = new Md.Model(Md.starterState('Copes')), id = {};
+  m.change('set', (tx) => {
+    const bm = (y) => tx.addMember({ type: 'beam', profile: 'W16x26', start: [0, y, 4000], end: [5000, y, 4000] });
+    id.a = bm(0); id.b = bm(3000); id.c = bm(6000); id.d = bm(9000);
+    tx.addCut(id.a, { kind: 'cope', end: 'start', side: 'top', length: 120, depth: 40, r: 13 });
+    tx.addCut(id.b, { kind: 'cope', end: 'start', side: 'top', length: 120, depth: 40, r: 13 });
+    tx.addCut(id.c, { kind: 'cope', end: 'start', side: 'top', length: 120, depth: 40 });
+    tx.addCut(id.d, { kind: 'cope', end: 'end', side: 'bottom', length: 80, depth: 30, r: 99 });
+  });
+  const cut = (k) => m.member(id[k]).cuts[0];
+  ok(cut('a').r === 13 && !('r' in cut('c')) && cut('d').r === 30, 'kept on the cope; none when square; no more than its depth', JSON.stringify(cut('d')));
+  const b = build(m.state), mk = Mk.markParts(b), pm = (k) => mk.partMark.get(id[k]);
+  ok(pm('a') === pm('b') && pm('a') !== pm('c'), 'the radius counts in the mark');
+  const sd = shopDrawing(b.byId.get(id.a), { mark: pm('a'), count: 2 }), outl = { pts: { length: Math.max(...sd.items.filter((i) => i.k === 'path' && i.closed).map((i) => i.pts.length)) } };
+  const sdc = shopDrawing(b.byId.get(id.c), { mark: pm('c'), count: 1 }), outc = { pts: { length: Math.max(...sdc.items.filter((i) => i.k === 'path' && i.closed).map((i) => i.pts.length)) } };
+  const thick = (d) => d.items.filter((i) => i.k === 'path' && i.closed && i.w === 0.5).map((i) => i.pts.length).join();
+  ok(thick(sd) !== thick(sdc) && thick(sd).split(',').some((n) => Number(n) > 12), 'the shop drawing draws the arc', thick(sd) + ' / ' + thick(sdc));
+  const set = Dw.drawingSet(m.state, b, mk, {}), asm = set.sheets.find((x) => x.id === 'assembly:' + mk.asmMark.get(id.a)), words = asm.items.filter((i) => i.k === 'text').map((i) => i.s).join('|');
+  ok(/cope 120 x 40, inside corner R13, top at the start/.test(words), 'the assembly sheet says the radius', words.slice(0, 300));
+  const asc = set.sheets.find((x) => x.id === 'assembly:' + mk.asmMark.get(id.c)), wc = asc.items.filter((i) => i.k === 'text').map((i) => i.s).join('|');
+  const ak = (k) => Nc.readNc1(Nc.writeNc1(b.byId.get(id[k]), { mark: 'x' })).blocks.find((q) => q.type === 'AK' && q.rows[0].face === 'v').rows;
+  const ra = ak('a').map((q) => q.nums[2]), rd = ak('d').map((q) => q.nums[2]), rc = ak('c').map((q) => q.nums[2]);
+  ok(ra.filter((v) => near(Math.abs(v), 13, 0.01)).length === 1 && rd.filter((v) => near(Math.abs(v), 30, 0.01)).length === 1 && rc.every((v) => v === 0), 'NC: the web contour has the arc as a row radius', ra.join() + ' / ' + rd.join());
+  // the arc turns the right way: rebuilt from the rows, the contour has the area of the web less the cope, plus the corner back
+  const loop = ak('a').slice(0, -1).map((q, i, all) => { const a = [q.nums[0], q.nums[1]], nx = all[(i + 1) % all.length], bb = [nx.nums[0], nx.nums[1]]; return [...a, q.nums[2] ? Pl.bulgeFromRadius(a, bb, q.nums[2]) : 0]; });
+  const P0 = b.byId.get(id.a).profile;
+  ok(near(Math.abs(Pl.loopArea(loop)), 5000 * P0.d - 120 * 40 + (169 - Math.PI * 169 / 4), 1), 'NC: the contour rebuilt from its rows has the right area', Math.abs(Pl.loopArea(loop)) + ' vs ' + (5000 * P0.d - 4800 + 169 - Math.PI * 169 / 4));
+  const back = Md.readModel(JSON.stringify(m.state)).state;
+  ok(back.members.find((x) => x.id === id.a).cuts[0].r === 13, 'kept in the file');
+}
+
 section('view cube copies');
 {
   const canon = path.join(APP, '../../modelcraft/dev');

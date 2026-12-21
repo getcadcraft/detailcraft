@@ -5259,5 +5259,9 @@
   "free.item.bolt": "{n}: {d} x {l} mm en {at}",
   "free.item.weld": "{n}: placa {mark} en {at}",
   "free.remove.bolt": "Quitar tornillo {n}",
-  "free.remove.weld": "Quitar soldadura puntual {n}"
+  "free.remove.weld": "Quitar soldadura puntual {n}",
+  "sheet.cope-r": "{mark}: recorte {length} x {depth}, esquina interior R{r}, {side} en el {end}.",
+  "app.copes.item-r": "{side} en el {end}: {length} x {depth}, R{r}",
+  "app.copes.radius": "Radio de la esquina interior (mm)",
+  "shopdwg.cope-r": "Corte {length} x {depth}, R{r}"
 }

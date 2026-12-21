@@ -46,7 +46,8 @@ import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
-import { worldCorners, worldLoops } from './plate.js';   // FX.852
+import { worldCorners, worldLoops, tessellate } from './plate.js';   // FX.852
+import { filletLoop, pushNotch } from './cope.js';
 import { paintArea } from './report.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
@@ -678,14 +679,16 @@ export function assemblySheet(built, marks, row, i) {
   // ---- front view (looking at the web): main outline with copes, flange lines, plates, holes ----
   const cope = (end, side) => main.cuts.find((c) => c.kind === 'cope' && c.end === end && c.side === side);
   const h2 = p.depth / 2;
-  const out = [];
+  const notch = [], rr = [];
   const bs = cope('start', 'bottom'), be = cope('end', 'bottom'), te = cope('end', 'top'), ts = cope('start', 'top');
   // square ends at 0 and L; a mitre's (0.7.1 71.20) where its cut face crosses the web's plane
   const xs0 = (v) => endX(main, 'start', 0, v), xs1 = (v) => endX(main, 'end', 0, v);
-  if (bs) out.push([0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else out.push([xs0(-h2), -h2]);
-  if (be) out.push([L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else out.push([xs1(-h2), -h2]);
-  if (te) out.push([L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else out.push([xs1(h2), h2]);
-  if (ts) out.push([ts.length, h2], [ts.length, h2 - ts.depth], [0, h2 - ts.depth]); else out.push([xs0(h2), h2]);
+  const one = (q) => { notch.push(q); rr.push(0); };
+  if (bs) pushNotch(notch, rr, bs, [0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else one([xs0(-h2), -h2]);
+  if (be) pushNotch(notch, rr, be, [L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else one([xs1(-h2), -h2]);
+  if (te) pushNotch(notch, rr, te, [L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else one([xs1(h2), h2]);
+  if (ts) pushNotch(notch, rr, ts, [ts.length, h2], [ts.length, h2 - ts.depth], [0, h2 - ts.depth]); else one([xs0(h2), h2]);
+  const out = tessellate(filletLoop(notch, rr));   // a cope's inside corner with its radius (cope.js)
   if (face) for (const loop of faceLoops) S.P(loop.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
   else S.P(out.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
   S.region('part:' + main.id, out.map(([x, v]) => [X(x), Yf(v)]));
@@ -861,6 +864,7 @@ export function assemblySheet(built, marks, row, i) {
   const perPart = new Map();
   for (const h of holes) { const k = h.part.id + '|' + h.d; perPart.set(k, (perPart.get(k) || 0) + 1); }
   for (const note of new Set([...perPart].map(([k, n]) => { const [id, d] = k.split('|'); return t(id === main.id ? 'sheet.holes' : 'sheet.holes.each', { n, d, mark: marks.partMark.get(id) }); }))) notes.push(note);
+  for (const q of new Map([main, ...G.subs].map((x) => [marks.partMark.get(x.id), x])).values()) for (const c of q.cuts || []) if (c.r > 0) notes.push(t('sheet.cope-r', { mark: marks.partMark.get(q.id), length: fmt(c.length), depth: fmt(c.depth), r: fmt(c.r || 0), side: t('app.side.' + c.side).toLowerCase(), end: t('app.word.' + c.end) }));
   notes.push(...assemblyNotes([main, ...G.subs].map((q) => ({ part: q, mark: marks.partMark.get(q.id) }))));   // FX.1153 / FX.1154
   notes.push(t('sheet.dims-from'));
   // above the title block (its top is at 52); what does not fit starts in a column of its own to the left, beside the part list
@@ -1261,7 +1265,7 @@ export function partPrints(built, marks) {
   const detail = new Map(), ga = new Map();
   for (const p of built.parts) {
     const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length)];
-    detail.set('part:' + p.id, crc([...body, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth)])]));
+    detail.set('part:' + p.id, crc([...body, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth), ...(c.r > 0 ? [r(c.r)] : [])])]));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));
   }
   for (const ft of built.footings || []) { const { id, ...f } = ft.f; const v = crc([f, marks.footingMark?.get(id) || '']); detail.set('footing:' + id, v); ga.set('footing:' + id, v); }

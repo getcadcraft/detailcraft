@@ -23,6 +23,7 @@ import { textWidth } from './pdf.js';
 import { paperOf } from './paper.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
+import { filletLoop, pushNotch } from './cope.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
 import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
 
@@ -97,16 +98,17 @@ export function shopDrawing(part, info = {}) {
   // outline (with copes) and flange lines
   const copes = part.cuts.filter((c) => c.kind === 'cope');
   const cope = (end, side) => copes.find((c) => c.end === end && c.side === side);
-  const out = [];
+  const out = [], rr = [];
   const h2 = H / 2;
   const bs = cope('start', 'bottom'), be = cope('end', 'bottom'), te = cope('end', 'top'), ts = cope('start', 'top');
   // a mitre's ends (0.7.1 71.20) where the cut face crosses the web's plane; square ends at 0 and L
   const xs0 = (v) => (isPlate ? 0 : endX(part, 'start', 0, v)), xs1 = (v) => (isPlate ? L : endX(part, 'end', 0, v));
-  if (bs) out.push([0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else out.push([xs0(-h2), -h2]);
-  if (be) out.push([L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else out.push([xs1(-h2), -h2]);
-  if (te) out.push([L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else out.push([xs1(h2), h2]);
-  if (ts) out.push([ts.length, h2], [ts.length, h2 - ts.depth], [0, h2 - ts.depth]); else out.push([xs0(h2), h2]);
-  P(out.map(([x, y]) => [ex(x), ey(y)]), { w: 0.5, closed: true });
+  const one = (q) => { out.push(q); rr.push(0); };
+  if (bs) pushNotch(out, rr, bs, [0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else one([xs0(-h2), -h2]);
+  if (be) pushNotch(out, rr, be, [L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else one([xs1(-h2), -h2]);
+  if (te) pushNotch(out, rr, te, [L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else one([xs1(h2), h2]);
+  if (ts) pushNotch(out, rr, ts, [ts.length, h2], [ts.length, h2 - ts.depth], [0, h2 - ts.depth]); else one([xs0(h2), h2]);
+  P(tessellate(filletLoop(out, rr)).map(([x, y]) => [ex(x), ey(y)]), { w: 0.5, closed: true });   // a cope's inside corner with its radius (cope.js)
   if (!isPlate) {
     const look = p.kind === 'RHS' || p.kind === 'CHS' ? hidden : { w: 0.3 };   // a tube's walls are behind its face
     for (const [side, y] of [['top', h2 - wall], ['bottom', -h2 + wall]]) {
@@ -143,7 +145,7 @@ export function shopDrawing(part, info = {}) {
   dimV(ey(-h2), ey(h2), ex(L) + 18, ex(L) + 1, H);
   copes.forEach((c, i) => {
     const x = c.end === 'start' ? ex(c.length / 2) : ex(L - c.length / 2);
-    T(t('shopdwg.cope', { length: fmtLen(c.length), depth: fmtLen(c.depth) }), x, c.side === 'top' ? ey(h2) + 3 + i * 3 : ey(-h2) - 4 - i * 3, 2.2, { align: 'center' });
+    T(t(c.r > 0 ? 'shopdwg.cope-r' : 'shopdwg.cope', { length: fmtLen(c.length), depth: fmtLen(c.depth), r: fmtLen(c.r || 0) }), x, c.side === 'top' ? ey(h2) + 3 + i * 3 : ey(-h2) - 4 - i * 3, 2.2, { align: 'center' });
   });
 
   // top flange plan (members with flange holes)

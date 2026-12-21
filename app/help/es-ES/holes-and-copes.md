@@ -2,7 +2,7 @@
 title: Añadir taladros y cortes
 summary: Escriba taladros en almas, alas y placas, y corte las alas en el extremo de una viga, medidos desde el extremo de corte de la pieza.
 keywords: taladro, taladros, taladro de tornillo, corte, cortes, recorte, muesca, cortar, perforar, punzonar, taladro en alma, taladro en ala
-from: 33d12398
+from: efdde44f
 ---
 
 Los taladros y los cortes se escriben por posición. Pertenecen a la barra y se mueven con ella.
@@ -43,11 +43,12 @@ Los cortes son para perfiles en I: recortan el ala superior o inferior (y esa pr
 1. Seleccione una barra de perfil en I.
 2. En el cuadro {{ui:Cortes}}, elija {{ui:Final}} ({{ui:Inicio}} o {{ui:Final}}) y {{ui:Lado}} ({{ui:Superior}} o {{ui:Inferior}}).
 3. Escriba {{ui:Longitud (mm)}} (a lo largo de la viga desde ese extremo) y {{ui:Profundidad (mm)}} (hacia abajo desde arriba, o hacia arriba desde abajo). El formulario empieza con 100 x 40.
-4. Elija {{ui:Añadir corte}}.
+4. Escriba {{ui:Radio de la esquina interior (mm)}}: el radio que el taller corta en la esquina interior del corte, para que no quede una entalla viva. El formulario empieza con 13 (½ in); 0 deja la esquina a escuadra. Puede llegar a 50 mm, y no más que la longitud o la profundidad del corte.
+5. Elija {{ui:Añadir corte}}.
 
-La vista muestra el corte recortado en el acero. La lista dice, por ejemplo, "Superior en el inicio: 100 x 40". Elimínelo con su ×.
+La vista muestra el corte recortado en el acero. La lista dice, por ejemplo, "Superior en el inicio: 100 x 40, R13". Elimínelo con su ×.
 
-Los cortes son cuadrados: todavía no tienen radio en la esquina interior.
+El radio se dibuja en los planos de taller y de conjunto, se escribe en la nota del corte («recorte 100 x 40, esquina interior R13») y en el archivo NC como un arco del contorno del alma, y cuenta en la marca de la pieza. La vista 3D, la comprobación de interferencias y el archivo IFC muestran el corte a escuadra. Los cortes que hace una unión son a escuadra.
 
 ## Cómo afectan los taladros y los cortes a las marcas
 

@@ -5366,5 +5366,9 @@
   "frame.ps.f.w-l": "Carga viva (kN/m)",
   "frame.ps.class.u": "Clase U: sin agrietamiento en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin agrietar y agrietada.",
-  "frame.ps.class.c": "Clase C: agrietada en servicio."
+  "frame.ps.class.c": "Clase C: agrietada en servicio.",
+  "sheet.cope-r": "{mark}: recorte {length} x {depth}, esquina interior R{r}, {side} en el {end}.",
+  "app.copes.item-r": "{side} en el {end}: {length} x {depth}, R{r}",
+  "app.copes.radius": "Radio de la esquina interior (mm)",
+  "shopdwg.cope-r": "Despatín {length} x {depth}, R{r}"
 }
