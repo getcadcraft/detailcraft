@@ -340,6 +340,8 @@ section('NC files of custom sections');
   m.change('set', (tx) => { for (const c of [{ kind: 'C', name: 'C 6x2x1/8', d: 152.4, bf: 50.8, tw: 3.2, tf: 3.2 }, { kind: 'I', name: 'I custom', d: 200, bf: 100, tw: 6, tf: 9, r: 0 }, { kind: 'L', name: 'L custom', b: 60, t: 6 }, { kind: 'RHS', name: 'Box 4x6', h: 152.4, b: 101.6, t: 3.2 }]) { tx.addProfile(c); id.push(tx.addMember({ type: 'beam', profile: c.name, start: [0, id.length * 500, 0], end: [3000, id.length * 500, 0] })); } });
   const b = build(m.state);
   ok(id.every((i) => { const p = b.byId.get(i), t = Nc.writeNc1(p, { mark: 'x' }); return !/NaN|undefined/.test(t) && Nc.readNc1(t).blocks.length > 0; }), 'each kind writes a file, a channel without a fillet too');
+}
+
 section('Marks that stay once issued (kept-marks.js)');
 {
   const K = await load('kept-marks.js'), Dr = await load('drawings.js'), Is = await load('issues.js');
