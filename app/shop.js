@@ -31,6 +31,7 @@ const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES
 const fmtLen = (v) => String(Math.round(v));
 const ratio = (n) => '1:' + String(n);
 const HOLES_IN = { plate: 'shopdwg.holes.plate', web: 'shopdwg.holes.web', top: 'shopdwg.holes.top', bottom: 'shopdwg.holes.bottom' };
+const HOLES_IN_LEG = { web: 'shopdwg.holes.leg-up', bottom: 'shopdwg.holes.leg-flat' };   // an angle: the leg the elevation shows, and the other one
 
 export function shopRefusal(part) {
   if (!part) return t('shopdwg.err.select');
@@ -151,12 +152,12 @@ export function shopDrawing(part, info = {}) {
     const bf = p.width, nf = pickScale(bf, 40 * k), sf = Math.max(sy, 1 / nf);
     const Y1 = Y0 - 80 * k;
     const fy = (u) => Y1 + (u + bf / 2) * sf;
-    T(t('shopdwg.view.top-flange', { scale: ratio(Math.round(1 / sf * 100) / 100) }), X0, fy(bf / 2) + 5, 2.6, { bold: true });
+    T(t(p.kind === 'L' ? 'shopdwg.view.leg-flat' : 'shopdwg.view.top-flange', { scale: ratio(Math.round(1 / sf * 100) / 100) }), X0, fy(bf / 2) + 5, 2.6, { bold: true });
     const a = cope('start', 'top'), b = cope('end', 'top');
     const x0 = a && a.depth > wall ? a.length : 0, x1 = b && b.depth > wall ? L - b.length : L;
     P([[ex(x0), fy(-bf / 2)], [ex(x1), fy(-bf / 2)], [ex(x1), fy(bf / 2)], [ex(x0), fy(bf / 2)]], { w: 0.5, closed: true });
     P([[ex(0) - 3, fy(0)], [ex(L) + 3, fy(0)]], center);
-    for (const h of flangeHoles) C([ex(h.x), fy(h.y)], Math.max(0.6, h.d / 2 * sf), h.face === 'top' ? { w: 0.3 } : hidden);
+    for (const h of flangeHoles) C([ex(h.x), fy(h.y)], Math.max(0.6, h.d / 2 * sf), h.face === 'top' || p.kind === 'L' ? { w: 0.3 } : hidden);
     const us = uniq(flangeHoles.map((h) => h.y));
     const chain = [-bf / 2, ...us, bf / 2];
     for (let i = 1; i < chain.length; i++) dimV(fy(chain[i - 1]), fy(chain[i]), ex(L) + 10, ex(L) + 1, chain[i] - chain[i - 1]);
@@ -193,7 +194,7 @@ export function shopDrawing(part, info = {}) {
   let ly = Math.min(72, Y0 - 103 * k);
   T(t('shopdwg.holes'), 30, ly, 2.8, { bold: true });
   if (!groups.size) { ly -= 4.5; T(t('shopdwg.holes.none'), 30, ly, 2.5); }
-  for (const [k, n] of groups) { ly -= 4.5; const [where, d] = k.split('|'); T(HOLES_IN[where] ? t(HOLES_IN[where], { n, d }) : n + ' x Ø' + d + ' ' + where, 30, ly, 2.5); }
+  for (const [k, n] of groups) { ly -= 4.5; const [where, d] = k.split('|'); const at = p.kind === 'L' ? HOLES_IN_LEG[where] : HOLES_IN[where]; T(at ? t(at, { n, d }) : n + ' x Ø' + d + ' ' + where, 30, ly, 2.5); }
   for (const line of coneLines(part)) { ly -= 4.2; T(line, 30, ly, 2.3); }   // FX.1154: cone holes counted
   if (info.weld) { ly -= 6; T(t('shopdwg.weld', { weld: info.weld }), 30, ly, 2.5); }
   if (isPlate && prepBlockHeight(part)) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: 14 });   // FX.1153 + FX.1154

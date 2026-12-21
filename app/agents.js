@@ -130,7 +130,7 @@ export function detailTools(app) {
     {
       name: 'parts_list', group: 'read', untrusted: true, title: 'List part marks',
       description: 'The bill of materials by part mark: type, profile, material, cut length (mm), count, weight each and in all (kg, gross), phase, assembly marks and the part ids. Filters: type, profile, mark, phase.',
-      inputSchema: obj({ type: { description: 'Only parts of this type.', type: 'string', enum: ['beam', 'column', 'brace', 'plate', 'stringer'] }, profile: { description: 'Only parts with this profile.', type: 'string', maxLength: 255 }, mark: { description: 'Only the part with this mark.', type: 'string', maxLength: 255 }, phase: { description: 'Only parts of this phase number.', type: 'integer', minimum: 1 },
+      inputSchema: obj({ type: { description: 'Only parts of this type.', type: 'string', enum: ['beam', 'column', 'brace', 'plate', 'stringer', 'angle'] }, profile: { description: 'Only parts with this profile.', type: 'string', maxLength: 255 }, mark: { description: 'Only the part with this mark.', type: 'string', maxLength: 255 }, phase: { description: 'Only parts of this phase number.', type: 'integer', minimum: 1 },
         offset: { description: 'How many results to skip, for paging (default 0).', type: 'integer', minimum: 0 }, limit: { description: 'Most results to return in one call (use offset for the next page).', type: 'integer', minimum: 1, maximum: LIMIT } }),
       run: (a) => partsRows(app.built(), app.marks(), a),
     },
@@ -262,14 +262,14 @@ export function detailTools(app) {
     },
     {
       name: 'connection_add', group: 'edit', rollbackPreview: true, title: 'Add connections',
-      description: 'Connect where the given members meet, as the Connect buttons do: endplate or sheartab (at every free end of the beams that meets a column), baseplate (under each column), splice (where the pieces meet another of their profile end to end), gusset (at every brace end on a column or beam), miter (where two of the I-shaped members meet end to end at an angle). Default parameters; one undo step. Returns the new connection ids and any problems they report.',
-      inputSchema: obj({ type: { description: 'endplate, sheartab, baseplate, splice, gusset or mitre.', type: 'string', enum: ['endplate', 'sheartab', 'baseplate', 'splice', 'gusset', 'mitre'] }, members: { description: 'Member ids (or marks) to connect where they meet.', type: 'array', items: { type: 'string', maxLength: 255 }, minItems: 1, maxItems: 1000 } }, ['type', 'members']),
+      description: 'Connect where the given members meet, as the Connect buttons do: endplate, sheartab or clipangle (at every free end of the beams that meets a column), baseplate (under each column), splice (where the pieces meet another of their profile end to end), gusset (at every brace end on a column or beam), miter (where two of the I-shaped members meet end to end at an angle). Default parameters; one undo step. Returns the new connection ids and any problems they report.',
+      inputSchema: obj({ type: { description: 'endplate, sheartab, clipangle, baseplate, splice, gusset or mitre.', type: 'string', enum: ['endplate', 'sheartab', 'clipangle', 'baseplate', 'splice', 'gusset', 'mitre'] }, members: { description: 'Member ids (or marks) to connect where they meet.', type: 'array', items: { type: 'string', maxLength: 255 }, minItems: 1, maxItems: 1000 } }, ['type', 'members']),
       run: (a) => {
         const s = M().state;
         const bad = a.members.filter((id) => !s.members.some((m) => m.id === id));
         if (bad.length) throw new Error('Unknown members: ' + bad.slice(0, 10).join(', ') + '.');
         let todo = [];
-        if (a.type === 'endplate' || a.type === 'sheartab') {
+        if (isBeamEnd(a)) {
           const taken = new Set(s.connections.filter(isBeamEnd).map((c) => c.beam + ':' + c.end));
           todo = findJoints(s).filter((j) => a.members.includes(j.beam) && !taken.has(j.beam + ':' + j.end)).map((j) => ({ type: a.type, beam: j.beam, end: j.end, column: j.column }));
         } else if (a.type === 'baseplate') {

@@ -846,11 +846,11 @@ export function assemblySheet(built, marks, row, i) {
     if (ri === 0 || ri === rowsT.length - 2) S.P([[20, y - 1.3], [listRight, y - 1.3]], STYLE.thin);
   });
   const bl = new Map();
-  for (const b of G.bolts) { const k = [b.kind, b.d, b.length, b.grade].join('|'); bl.set(k, (bl.get(k) || 0) + 1); }
+  for (const b of G.bolts) { const k = [b.kind, b.d, b.length, b.grade, b.shop ? 1 : 0].join('|'); bl.set(k, (bl.get(k) || 0) + 1); }
   if (bl.size) {
     y -= 7;
     S.T(t('sheet.loose.title'), 22, y, 2.4, { bold: true });
-    for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d, length: len, grade }), 22, y, 2.2); }
+    for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade, shop] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d, length: len, grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : ''), 22, y, 2.2); }
   }
   const notes = [];
   const count = (list) => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return m; };
@@ -1036,7 +1036,7 @@ export function fieldSheets(state, built, marks) {
       const x0 = AREA.x0 + (i % cols) * cw, y1 = AREA.y1 - 2 - Math.floor(i / cols) * ch, views = [g.main, g.side].filter(Boolean);
       const notes = [];
       const bolts = new Map();
-      for (const b of g.bolts) { const q = [b.d, b.length, b.grade].join('|'); bolts.set(q, (bolts.get(q) || 0) + 1); }
+      for (const b of g.bolts) if (!b.shop) { const q = [b.d, b.length, b.grade].join('|'); bolts.set(q, (bolts.get(q) || 0) + 1); }
       for (const [q, n] of bolts) { const [d, length, grade] = q.split('|'); notes.push(t('sheet.loose.bolt', { n, d, length, grade })); }
       for (const size of new Set(g.fieldWelds.map((w) => w.size))) notes.push(t('sheet.field.weld', { size }));
       const pl = new Map();

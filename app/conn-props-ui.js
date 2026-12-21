@@ -56,8 +56,8 @@ export function mountConnProps(ctx) {
     for (const b of bolts) { const k = b.length + '|' + ctx.r1(b.grip); if (!byLen.has(k)) byLen.set(k, []); byLen.get(k).push(b); }
     for (const g of byLen.values()) rows.push([tr(c.type !== 'baseplate' ? 'app.k.bolts' : 'app.k.anchor-rods'), tr('app.conn.bolts', { n: g.length, d: g[0].d, length: g[0].length, grade: g[0].grade, grip: ctx.r1(g[0].grip) })]);
     if (weld) rows.push([tr('app.k.weld'), tr('app.conn.weld', { size: weld.size, where: weld.where.toLowerCase(), length: ctx.mm(weld.length) })]);
-    const plate = ST.built.byId.get(c.id + '.plate');
-    if (plate) rows.push([tr('app.k.plate'), plate.profileName + ' x ' + ctx.r1(plate.length) + ' — ' + (ST.marks.partMark.get(plate.id) || '')]);
+    const plate = ST.built.byId.get(c.id + '.plate') || ST.built.byId.get(c.id + '.angle1');
+    if (plate) rows.push([tr(plate.type === 'angle' ? 'app.k.angles' : 'app.k.plate'), plate.profileName + ' x ' + ctx.r1(plate.length) + ' — ' + (ST.marks.partMark.get(plate.id) || '')]);
     for (const [k, v] of rows) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
     if (rows.length) out.push(info);
     out.push(el('p', { className: 'dc-note' }, tr('app.conn.note')));

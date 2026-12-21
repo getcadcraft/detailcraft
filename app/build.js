@@ -24,7 +24,7 @@
  */
 import { getProfile } from './profiles.js';
 import { frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
-import { buildEndPlate, buildBasePlate, buildShearTab, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
+import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
 import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
@@ -39,6 +39,7 @@ const ROLE = { beam: 'build.role.beam', column: 'build.role.column', brace: 'bui
 const CONN_BUILDERS = {
   endplate: (c, parts) => buildEndPlate(c, { parts }),
   sheartab: (c, parts) => buildShearTab(c, { parts }),
+  clipangle: (c, parts) => buildClipAngles(c, { parts }),
   baseplate: (c, parts) => buildBasePlate(c, { parts }),
   splice: (c, parts) => buildSplice(c, { parts }),
   gusset: (c, parts, conns) => buildGusset(c, { parts, conns }),
@@ -195,7 +196,7 @@ export function build(state, opts = {}) {
     const profile = getProfile(p.profileName, state.profiles);
     const f = frame(p.start, p.end, p.rotation);
     const madeP = {
-      id: p.key, member: null, conn: p.conn, type: 'plate', role: p.role, ifc: 'IfcPlate', name: p.role,
+      id: p.key, member: null, conn: p.conn, type: p.type || 'plate', role: p.role, ifc: p.ifc || 'IfcPlate', name: p.role,
       profile, profileName: profile.name, material: p.material, frame: f, voff: 0, length: f.len, start: p.start, end: p.end,
       position: 'middle', rotation: p.rotation, holes: [], cuts: [], setback: { start: 0, end: 0 }, attachTo: p.attachTo, loose: !!p.loose, ...(p.outline ? { outline: p.outline } : {}),   // 0.14 MW.502: a clipped stiffener
       phase: drafts.get(p.attachTo)?.m.phase || 1,

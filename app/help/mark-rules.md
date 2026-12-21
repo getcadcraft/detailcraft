@@ -41,6 +41,7 @@ So a beam with a hole near its left end matches a beam with the same hole near i
 | Beam | b | B |
 | Brace | br | BR |
 | Plate (placed, end plate or base plate) | p | P |
+| Clip angle of a connection | a | |
 
 Marks are numbered from 1 within each prefix. The order is: columns, then beams, braces and plates; within a type, by profile name in natural order (W8x10 before W12x26); then longer parts first.
 

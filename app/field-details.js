@@ -58,7 +58,7 @@ export function fieldTypes(state, built, marks) {
     const g = by.get(key);
     g.count++; g.at.set(place, (g.at.get(place) || 0) + 1);
   }
-  const order = ['endplate', 'sheartab', 'splice', 'mitre', 'gusset'];
+  const order = ['endplate', 'sheartab', 'clipangle', 'splice', 'mitre', 'gusset'];
   return [...by.values()].sort((p, q) => order.indexOf(p.type) - order.indexOf(q.type) || q.count - p.count).map((g) => finish(g, built));
 }
 
@@ -77,7 +77,7 @@ function finish(g, built) {
     // from the member, just outside the plate: the plate with its bolts, the member in section
     const out = Math.max(...bolts.flatMap((b) => [dot(sub(b.head, o), R), dot(sub(add(b.head, mul(b.axis, b.length)), o), R)]));
     if (conn.type === 'endplate') side = { R: mul(N, -1), U, N: R, near: out + 25, cut: true };
-  } else if (conn.type === 'sheartab') side = { R, U: mul(N, -1), N: U, near: Math.max(...bolts.map((b) => b.d)) , cut: true };   // just over the middle of the bolts
+  } else if (conn.type === 'sheartab' || conn.type === 'clipangle') side = { R, U: mul(N, -1), N: U, near: Math.max(...bolts.map((b) => b.d)) , cut: true };   // just over the middle of the bolts
   else if (conn.type === 'splice') side = { R, U: mul(N, -1), N: U, near: Infinity, cut: false };
   // a beam on a column's web: the column's near flange would hide the joint, so it is cut away
   const col = isBeamEnd(conn) ? built.byId.get(conn.column) : null;

@@ -30,11 +30,11 @@ const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, 
   ['edit', ['edit.undo', 'edit.redo', 'edit.move', 'edit.duplicate', 'edit.copy', 'edit.paste', 'edit.delete']],
   ['view', ['view.fit', 'view.3d', 'view.plan', 'view.elevation']],
   ['place',['place.select', 'place.beam', 'place.column', 'place.brace', 'place.plate', 'place.shape', 'place.taper', 'place.bolt', 'place.weld', 'place.footing', 'place.stair', 'place.plant', 'place.concrete']],
-  ['connect', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
+  ['connect', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.clipangles', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
   ['output',['output.drawings', 'output.shop', 'output.rc-sheets', 'output.bom', 'output.report', 'output.cutdxf']],
 ];
 const MEMBER_KINDS = ['beam', 'column', 'brace', 'plate'];
-const CONN_KINDS = ['endplate', 'baseplate', 'sheartab', 'splice', 'gusset', 'mitre'];
+const CONN_KINDS = ['endplate', 'baseplate', 'sheartab', 'clipangle', 'splice', 'gusset', 'mitre'];
 const VIEW_ICON = { '3d': 'bi-box', plan: 'bi-grid-3x3', elevation: 'bi-building' };
 
 function el(tag, attrs = {}, ...kids) {

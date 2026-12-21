@@ -284,7 +284,7 @@ export class View3D {
     for (const p of built.parts) {
       if (!shown(p.phase)) continue;
       const ent = this.partEntry(p), geo = ent.geo;   // 0.10 PERF.36: one geometry (and its edges) per profile, length and cuts, shared by the parts that are alike and kept between rebuilds
-      const matKey = p.type === 'plate' ? 'plate' : p.type === 'stringer' ? 'beam' : p.type;
+      const matKey = p.type === 'plate' || p.type === 'angle' ? 'plate' : p.type === 'stringer' ? 'beam' : p.type;
       const f = p.frame;
       const basis = new THREE.Matrix4().makeBasis(v3(f.u), v3(f.v), v3(f.x));
       basis.setPosition(new THREE.Vector3(...f.o).addScaledVector(v3(f.v), p.voff));
@@ -489,7 +489,7 @@ export class View3D {
     const needBy = new Map();
     for (const p of add) {
       const ent = this.partEntry(p);
-      const matKey = p.type === 'plate' ? 'plate' : p.type === 'stringer' ? 'beam' : p.type;
+      const matKey = p.type === 'plate' || p.type === 'angle' ? 'plate' : p.type === 'stringer' ? 'beam' : p.type;
       const bm = inc.byMat.get(matKey);
       if (!bm) return false;
       const nb = needBy.get(bm) || { inst: 0, v: 0, i: 0, geos: new Set() };

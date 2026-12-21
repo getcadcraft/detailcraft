@@ -103,11 +103,11 @@ export function frameOf(state, analysis) {
   let nConc = 0, nCracked = 0;
   // end rules
   const endKind = new Map();         // 'memberId:start|end' → 'rigid' | 'pinned'
-  const counts = { sheartab: 0, endplate: 0, free: 0, brace: 0, own: 0 };
+  const counts = { sheartab: 0, clipangle: 0, endplate: 0, free: 0, brace: 0, own: 0 };
   for (const c of state.connections || []) {
     if (!isBeamEnd(c)) continue;
     const k = c.beam + ':' + c.end;
-    if (c.type === 'sheartab') { endKind.set(k, 'pinned'); counts.sheartab++; } else { endKind.set(k, 'rigid'); counts.endplate++; }
+    if (c.type === 'sheartab' || c.type === 'clipangle') { endKind.set(k, 'pinned'); counts[c.type]++; } else { endKind.set(k, 'rigid'); counts.endplate++; }
   }
   for (const { m } of drawn) for (const end of ['start', 'end']) {
     const k = m.id + ':' + end;
@@ -218,6 +218,7 @@ export function frameOf(state, analysis) {
   notes.push({ key: A.bases === 'pinned' ? 'frame.note.bases-pinned' : 'frame.note.bases-fixed', n: nBases });
   if (counts.endplate) notes.push({ key: 'frame.note.endplate', n: counts.endplate });
   if (counts.sheartab) notes.push({ key: 'frame.note.sheartab', n: counts.sheartab });
+  if (counts.clipangle) notes.push({ key: 'frame.note.clipangle', n: counts.clipangle });
   if (counts.free) notes.push({ key: A.beamEnds === 'pinned' ? 'frame.note.free-pinned' : 'frame.note.free-rigid', n: counts.free });
   if (counts.brace) notes.push({ key: A.braces === 'pinned' ? 'frame.note.braces-pinned' : 'frame.note.braces-rigid', n: counts.brace / 2 });
   if (counts.own) notes.push({ key: 'frame.note.own-ends', n: counts.own });
