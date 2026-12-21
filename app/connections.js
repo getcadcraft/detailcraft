@@ -74,7 +74,7 @@ export const GUSSET_DEFAULTS = Object.freeze({
  */
 export const DG1_TABLE_2_3 = Object.freeze([
   [0.75, 1 + 5 / 16, 2, 0.25], [0.875, 1 + 9 / 16, 2.5, 5 / 16], [1, 1 + 13 / 16, 3, 0.375], [1.25, 2 + 1 / 16, 3, 0.5],
-  [1.5, 2 + 5 / 16, 3.5, 0.5], [1.75, 2.75, 4, 0.625], [2, 3.25, 5, 0.75], [2.5, 3.25, 5.5, 0.875],
+  [1.5, 2 + 5 / 16, 3.5, 0.5], [1.75, 2.75, 4, 0.625], [2, 3.25, 5, 0.75], [2.5, 3.75, 5.5, 0.875],
 ]);
 /** The DG1 row for a rod (mm): the smallest tabulated rod at least as big (a metric rod takes the next inch size up). */
 export function dg1Row(rodD) {
