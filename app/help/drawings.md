@@ -17,6 +17,8 @@ Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole s
 
 **Hidden lines.** Plans and elevations leave out the lines of a part where a part wholly in front of it covers it (a beam seen end-on behind a column). Assembly drawings draw a plate dashed where the main part covers it: behind the web in the front view (seen from the part's −u side), under the top flange in the top view. Parts that sit at the same depth, or overlap in depth, are both drawn in full.
 
+**One label for a pair.** On an assembly drawing, plates that stand at the same place, such as a stiffener on each side of the web, share one label and one weld symbol; the notes count the places.
+
 Each sheet has a title block with the drawing number, the scale, the model name, the date, the sheet number with the sheet size, and the model ref: a code made from the saved model, so a print can be matched to the model it came from.
 
 ## Choose the sheet size
