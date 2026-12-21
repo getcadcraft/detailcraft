@@ -953,6 +953,13 @@ section('Bolted splices with cover plates, beam and column (D21)');
   const col = b.parts.filter((x) => x.conn === ids.sc);
   ok(col.length === 4 && near(b.byId.get(ids.c1).length + b.byId.get(ids.c2).length, 7000 - P.jointGap, 0.01) && col.every((x) => Math.abs(x.frame.x[2]) > 0.999), 'column splice: 4 vertical plates, the two lifts 10 apart');
   ok(b.problems.some((x) => x.ref === ids.sx && x.hard), 'a splice between different sizes is refused (W16x26 to W12x50)');
+  const webPitchX = (v, cols) => {   // the beam splice's pitch warnings with the web bolt columns v apart (the model itself is left as it was)
+    const st = structuredClone(m.state);
+    Object.assign(st.connections.find((c) => c.id === ids.s).params, { webPitchX: v, webCols: cols });
+    return build(st).problems.filter((x) => x.ref === ids.s && /pitch/i.test(x.text)).map((x) => x.text);
+  };
+  ok(webPitchX(40, 2).length === 1 && /40 mm.*48\.4 mm/.test(webPitchX(40, 2)[0]), 'web bolt columns 40 apart: under 2.2 x the 22 hole = 48.4, warned', webPitchX(40, 2).join(' | '));
+  ok(!webPitchX(50, 2).length && !webPitchX(40, 1).length, 'columns 50 apart, or one column only: no warning');
   const mk = Mk.markParts(b);
   ok(pl.every((x) => mk.asmOf.get(x.id) === ids.a), 'the plates ship with the first piece (its assembly)');
   const cl = Cl.clashCheck(m.state, b).clashes.filter((c) => [c.a.id, c.b.id].some((r) => [ids.s, ids.sc, ids.a, ids.b, ids.c1, ids.c2].includes(r)));
