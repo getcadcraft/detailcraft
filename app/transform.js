@@ -6,7 +6,9 @@
  *   moveXf(dx, dy, dz)          translation
  *   rotateXf([cx, cy], deg)     about the vertical line through (cx, cy), counter-clockwise seen from above
  *   mirrorXf([x1, y1], [x2, y2]) in the vertical plane through two plan points (a grid line, two nodes)
- * Only these three: rotation about z and mirroring in a vertical plane keep levels level and footings upright.
+ *   rotateAxisXf(p1, p2, deg)   about the line from p1 to p2 (any direction), by the right-hand rule: seen looking back from p2 to p1,
+ *                               counter-clockwise. For steel only: a footing or a stair cannot lean, so transformRefs leaves them and says so.
+ * Rotation about z and mirroring in a vertical plane keep levels level and footings upright.
  *
  * transformRefs(tx, state, refs, xf) — inside model.change: every selected member and footing goes through xf.
  * A member keeps its real section orientation: its new rotation (and, for a mirror, which way it faces) is worked
@@ -44,6 +46,16 @@ export function rotateXf(center, deg) {
   const c = Math.cos(a), s = Math.sin(a);
   const A = [[c, -s, 0], [s, c, 0], [0, 0, 1]];
   return { kind: 'rotate', A, t: [cx - (c * cx - s * cy), cy - (s * cx + c * cy), 0], det: 1, deg: Number(deg) };
+}
+
+export function rotateAxisXf(p1, p2, deg) {
+  const a = Number(deg) * R, o = p1.map(Number), d = [0, 1, 2].map((i) => Number(p2[i]) - o[i]), L = Math.hypot(...d);
+  if (!Number.isFinite(a)) throw new Error('bad-angle');
+  if (o.length !== 3 || o.some((n) => !Number.isFinite(n) || Math.abs(n) > 1e7) || !(L >= 1) || !Number.isFinite(L)) throw new Error('bad-axis');
+  const [x, y, z] = d.map((n) => n / L), c = Math.cos(a), s = Math.sin(a), k = 1 - c;   // Rodrigues
+  const A = [[c + x * x * k, x * y * k - z * s, x * z * k + y * s], [y * x * k + z * s, c + y * y * k, y * z * k - x * s], [z * x * k - y * s, z * y * k + x * s, c + z * z * k]];
+  const Ao = [0, 1, 2].map((i) => A[i][0] * o[0] + A[i][1] * o[1] + A[i][2] * o[2]);
+  return { kind: 'rotate3', A, t: [0, 1, 2].map((i) => o[i] - Ao[i]), det: 1, deg: Number(deg), axis: [x, y, z] };
 }
 
 export function mirrorXf(p1, p2) {
@@ -136,6 +148,12 @@ export function transformRefs(tx, state, refs, xf) {
   const stairIds = new Set(refs.filter((r) => r.kind === 'stair').map((r) => r.id));
   const notes = [];
   let n = 0, nf = 0;
+  // about a line that is not plumb, only steel turns: a footing or a stair would lean, so they stay and the note says how many
+  if (xf.kind === 'rotate3' && Math.abs(Math.abs(xf.axis[2]) - 1) > 1e-9) {
+    if (footingIds.size + stairIds.size) notes.push({ key: 'xf.note.upright', n: footingIds.size + stairIds.size });
+    footingIds.clear(); stairIds.clear();
+  }
+  const turn = xf.kind === 'rotate' || xf.kind === 'rotate3' ? xf.deg * (xf.kind === 'rotate3' ? Math.sign(xf.axis[2]) : 1) : null;   // in plan, for what stays upright
   for (const m of state.members) {
     if (!memberIds.has(m.id)) continue;
     const prof = getProfile(m.profile, state.profiles);
@@ -151,7 +169,7 @@ export function transformRefs(tx, state, refs, xf) {
     if (!footingIds.has(f.id)) continue;
     const p = cleanPt(applyPt(xf, [f.x, f.y, f.top]));
     let rotation = Number(f.rotation) || 0;
-    if (xf.kind === 'rotate') rotation = norm360(rotation + xf.deg);
+    if (turn !== null) rotation = norm360(rotation + turn);
     else if (xf.kind === 'mirror') rotation = norm360(2 * xf.phi - rotation);
     tx.updateFooting(f.id, { x: p[0], y: p[1], top: p[2], rotation });
     nf++;
@@ -163,7 +181,7 @@ export function transformRefs(tx, state, refs, xf) {
     if (!stairIds.has(x.id)) continue;
     const p = cleanPt(applyPt(xf, [x.x, x.y, x.z]));
     let dir = Number(x.dir) || 0;
-    if (xf.kind === 'rotate') dir = norm360(dir + xf.deg);
+    if (turn !== null) dir = norm360(dir + turn);
     else if (xf.kind === 'mirror') dir = norm360(2 * xf.phi - dir);
     tx.updateStair(x.id, { x: p[0], y: p[1], z: p[2], dir });
     ns++;
