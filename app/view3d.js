@@ -26,6 +26,9 @@
  *     3D and Plan (Ctrl/Cmd held in 3D: up and down), within the elevation's plane in Elevation. The held part's points
  *     snap onto grid intersections (transform.js snapOffset), else the offset goes in 10 mm steps; a dashed ghost
  *     follows. Esc (v.cancelDrag()) drops it. A press on an unselected part still turns or pans the view.
+ *   v.endGrips = { list() → [{ key, p }], start(g) → { points, ghost, move(offset, node), end(offset), cancel() } | null }: a grip
+ *     on each end of the one selected member; pressing on one and dragging moves only that end (stretching the member), with
+ *     the same planes and snapping as dragParts; the ghost's second points follow the pointer, its first stay put.
  *   Touch (0.4 S.8): a tap selects or places (a finger may wander 12 px; grid intersections snap from 34 px away), a long
  *     press (0.55 s) calls onLongPress(ref) — the app adds the part to the selection or takes it out, as Shift+click
  *     does — and one finger on a selected part drags it as the mouse does. Two fingers pinch and pan (OrbitControls).
@@ -756,7 +759,7 @@ export class View3D {
     return s;
   }
 
-  setSelection(refs) { this.selection = refs || []; this.applySelection(); this.render(); }
+  setSelection(refs) { this.selection = refs || []; this.applySelection(); if (this.endGrips || this.lapGrips) this.drawOverlay(); else this.render(); }   // the end grips follow the selection
   applySelection() {
     const key = (r) => r && r.kind + ':' + r.id;
     const sel = new Set(this.selection.map(key));
@@ -952,7 +955,8 @@ export class View3D {
     }
     if (this.partDrag?.moved) {
       const o = this.partDrag.offset;
-      const pts = this.partDrag.ghost.flatMap(([a, b]) => [v3([a[0] + o[0], a[1] + o[1], a[2] + o[2]]), v3([b[0] + o[0], b[1] + o[1], b[2] + o[2]])]);
+      const oa = this.partDrag.endOnly ? [0, 0, 0] : o;
+      const pts = this.partDrag.ghost.flatMap(([a, b]) => [v3([a[0] + oa[0], a[1] + oa[1], a[2] + oa[2]]), v3([b[0] + o[0], b[1] + o[1], b[2] + o[2]])]);
       const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), this.mats.rubber);
       l.computeLineDistances();
       l.renderOrder = 20;
@@ -984,6 +988,18 @@ export class View3D {
         const on = this.lapDrag && this.lapDrag.g.key === g.key;
         const sp = new THREE.Mesh(new THREE.SphereGeometry(g.r || 120, 14, 10), on ? gh : gm);
         sp.position.set(...(on ? this.lapDrag.p : g.p)); sp.renderOrder = 22; sp.userData.lapGrip = g.key; this.overlay.add(sp);
+      }
+    }
+    // a grip on each end of the one selected member (its dragged end follows the pointer)
+    if (this.endGrips) {
+      const gs = this.endGrips.list();
+      if (gs.length) {
+        const held = this.partDrag?.moved && this.partDrag.grip;
+        const at = gs.map((g) => (held && held.key === g.key ? g.p.map((v, i) => v + this.partDrag.offset[i]) : g.p));
+        if (!this.mats.endGrip) this.mats.endGrip = new THREE.PointsMaterial({ color: 0x2e86de, size: 11, sizeAttenuation: false, depthTest: false, transparent: true });
+        const pts = new THREE.Points(new THREE.BufferGeometry().setFromPoints(at.map((p) => v3(p))), this.mats.endGrip);
+        pts.renderOrder = 24;
+        this.overlay.add(pts);
       }
     }
     this.drawCranes();
@@ -1143,19 +1159,22 @@ export class View3D {
         }
       }
       if (!this._boxSelect) return;
-      // a press on a selected part: drag it (and the rest of the selection)
-      if (this.dragParts && !e.shiftKey && !e.altKey) {
+      // a press on an end grip of the selected member: drag that end; a press on a selected part: drag it (and the rest of the selection)
+      if ((this.dragParts || this.endGrips) && !e.shiftKey && !e.altKey) {
         const l = local(e);
-        const hit = this.pickRef(l);
-        if (hit.ref && this.dragParts.can(hit.ref)) {
-          const got = this.dragParts.start(hit.ref);
+        let grip = null, bd = touch ? 18 : 10;
+        for (const g of this.endGrips?.list() || []) { const q = this.toScreen(g.p); if (q.behind) continue; const d = Math.hypot(q.x - l.x, q.y - l.y); if (d <= bd) { bd = d; grip = g; } }
+        const hit = grip ? { ref: null, point: grip.p } : this.pickRef(l);
+        const api = grip ? this.endGrips.start(grip) : hit.ref && this.dragParts?.can(hit.ref) ? this.dragParts : null;
+        if (api) {
+          const got = grip ? api : this.dragParts.start(hit.ref);
           if (got) {
             const vertical = this.mode === '3d' && (e.ctrlKey || e.metaKey);
             const mask = this.mode === 'elevation' ? [1, 0, 1] : vertical ? [0, 0, 1] : [1, 1, 0];
             let n = this.mode === 'elevation' ? [0, 1, 0] : [0, 0, 1];
             if (vertical) { const d = new THREE.Vector3(); this.camera.getWorldDirection(d); n = [d.x, d.y, 0]; if (Math.hypot(n[0], n[1]) < 1e-6) n = [0, 1, 0]; }
-            drag = { id: e.pointerId, start: { x: l.x, y: l.y }, grab: hit.point, n, mask, points: got.points, ref: hit.ref, moved: false };
-            this.partDrag = { ghost: got.ghost, offset: [0, 0, 0], node: null, moved: false };
+            drag = { id: e.pointerId, start: { x: l.x, y: l.y }, grab: hit.point, n, mask, points: got.points, ref: hit.ref, moved: false, api: grip ? api : this.dragParts };
+            this.partDrag = { ghost: got.ghost, offset: [0, 0, 0], node: null, moved: false, endOnly: !!grip, grip };
             e.stopImmediatePropagation();
             try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
             return;
@@ -1194,7 +1213,7 @@ export class View3D {
         const nodes = this.activeNodes().map((nd) => nd.p);
         const r = snapOffset(raw, drag.points, nodes, this.screenFn(), { mask: drag.mask, px: SNAP_PX });   // PERF.81: one rectangle read, not one per projection
         this.partDrag.offset = r.offset; this.partDrag.node = r.node;
-        this.dragParts.move(r.offset, r.node);
+        drag.api.move(r.offset, r.node);
         this.drawOverlay();
         return;
       }
@@ -1232,11 +1251,11 @@ export class View3D {
       this.drawOverlay();
       return { d, off };
     };
-    this.canvas.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); stopLong(); if (this.lapDrag) { const D = this.lapDrag; this.lapDrag = null; this.canvas.classList.remove('is-dragging'); this.lapGrips?.cancel?.(D.g); this.drawOverlay(); } if (win) endWindow(e, true); if (drag) { endDrag(e); this.dragParts?.cancel(); } down = null; });
+    this.canvas.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); stopLong(); if (this.lapDrag) { const D = this.lapDrag; this.lapDrag = null; this.canvas.classList.remove('is-dragging'); this.lapGrips?.cancel?.(D.g); this.drawOverlay(); } if (win) endWindow(e, true); if (drag) { const { d } = endDrag(e); d.api?.cancel(); } down = null; });
     /** Esc while dragging a window: drop it. */
     this.cancelWindow = () => { if (!win) return false; win = null; box.hidden = true; hideLasso(); return true; };
     /** Esc while dragging parts: put them back (nothing was changed yet). */
-    this.cancelDrag = () => { if (!drag) return false; drag = null; this.partDrag = null; this.canvas.classList.remove('is-dragging'); this.drawOverlay(); this.dragParts?.cancel(); return true; };
+    this.cancelDrag = () => { if (!drag) return false; const api = drag.api; drag = null; this.partDrag = null; this.canvas.classList.remove('is-dragging'); this.drawOverlay(); api?.cancel(); return true; };
     this.canvas.addEventListener('pointerup', (e) => {
       touches.delete(e.pointerId);
       stopLong();
@@ -1251,8 +1270,9 @@ export class View3D {
       if (drag && e.pointerId === drag.id) {
         const { d, off } = endDrag(e);
         down = null;
-        if (d.moved) { if (off.some((v) => v !== 0)) this.dragParts.end(off); else this.dragParts.cancel(); }
-        else this.onPick(d.ref, e);               // a press without a drag is a click
+        if (d.moved) { if (off.some((v) => v !== 0)) d.api.end(off); else d.api.cancel(); }
+        else if (d.ref) this.onPick(d.ref, e);    // a press without a drag is a click
+        else d.api.cancel?.(true);                // a click on a grip: nothing
         return;
       }
       if (win && e.pointerId === win.id && endWindow(e, false)) { down = null; return; }

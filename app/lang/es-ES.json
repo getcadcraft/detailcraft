@@ -5259,5 +5259,13 @@
   "free.item.bolt": "{n}: {d} x {l} mm en {at}",
   "free.item.weld": "{n}: placa {mark} en {at}",
   "free.remove.bolt": "Quitar tornillo {n}",
-  "free.remove.weld": "Quitar soldadura puntual {n}"
+  "free.remove.weld": "Quitar soldadura puntual {n}",
+  "drag.end.start": "inicio",
+  "drag.end.end": "final",
+  "drag.end.grip": "Arrastre el {end} del elemento para estirarlo; el otro extremo se queda en su sitio. Esc lo devuelve.",
+  "drag.end.free": "Longitud {len} mm (pasos de 10 mm). Suelte para colocar el extremo; Esc lo devuelve.",
+  "drag.end.snap": "Longitud {len} mm: el extremo está en {node}. Suelte para colocarlo; Esc lo devuelve.",
+  "drag.end.short": "Los dos extremos quedarían en el mismo punto: no se ha cambiado nada.",
+  "drag.end.done": "Elemento estirado a {len} mm.",
+  "app.undo.stretch": "Estirar elemento"
 }

@@ -5366,5 +5366,13 @@
   "frame.ps.f.w-l": "Carga viva (kN/m)",
   "frame.ps.class.u": "Clase U: sin agrietamiento en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin agrietar y agrietada.",
-  "frame.ps.class.c": "Clase C: agrietada en servicio."
+  "frame.ps.class.c": "Clase C: agrietada en servicio.",
+  "drag.end.start": "inicio",
+  "drag.end.end": "final",
+  "drag.end.grip": "Arrastre el {end} del miembro para estirarlo; el otro extremo se queda en su lugar. Esc lo regresa.",
+  "drag.end.free": "Longitud {len} mm (pasos de 10 mm). Suelte para colocar el extremo; Esc lo regresa.",
+  "drag.end.snap": "Longitud {len} mm: el extremo está en {node}. Suelte para colocarlo; Esc lo regresa.",
+  "drag.end.short": "Los dos extremos quedarían en el mismo punto: no se cambió nada.",
+  "drag.end.done": "Miembro estirado a {len} mm.",
+  "app.undo.stretch": "Estirar miembro"
 }
