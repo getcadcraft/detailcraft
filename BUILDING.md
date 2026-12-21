@@ -31,6 +31,7 @@ The first time a library is needed (pdf.js, three.js, …) it is downloaded once
 
 ```sh
 npm test                                  # every test in tests/bin; npm test -- --only test-detailcraft.mjs
+npm test -- --oracles                     # also the test-only copyleft reference readers CI compares against (never shipped)
 ```
 
 ## Help and languages
