@@ -64,3 +64,13 @@ Seleccione elementos y zapatas (incluso uno solo), y use **Mover, girar, simetr�
 - Marque **Conservar el original (crear una copia)** para dejar la selección en su sitio y mover, girar o reflejar una copia. Sus uniones la acompañan cuando {{ui:Copiar placas de testa y placas de base con sus elementos}} esté activado en la configuración de [DetailCraft](topic:settings).
 
 Girar se hace alrededor de una línea vertical y la simetría es en un plano vertical, así que los niveles siguen nivelados y las zapatas siguen verticales.
+
+## Bloquear piezas y conjuntos
+
+Bloquee los elementos que ya ha terminado, para que nada los cambie por error mientras trabaja en el resto del modelo. Selecciónelos y elija {{ui:Bloquear}} en el menú {{ui:Edición}} › {{ui:Más}}, o {{ui:Bloquear}} al final de las {{ui:Propiedades}} de un elemento.
+
+- Un elemento bloqueado no se puede mover, estirar, cambiar de forma, cortar, taladrar, renombrar, pasar a otra fase ni borrar. Tampoco las piezas soldadas a él: bloquee el elemento principal de un conjunto para bloquear todo el conjunto.
+- No se le puede añadir, cambiar ni borrar ninguna unión, porque las chapas, taladros y tornillos de una unión están en sus elementos.
+- Un cambio que tocaría algo bloqueado se rechaza entero, y la barra de estado lo indica. Si borra un pilar bloqueado junto con una viga libre, no se borra ninguno.
+- Sus {{ui:Propiedades}} indican que está bloqueado y muestran {{ui:Desbloquear}}. En una pieza soldada a un elemento bloqueado muestran {{ui:Desbloquear el conjunto}}. {{ui:Desbloquear}} en el menú {{ui:Edición}} › {{ui:Más}} desbloquea los elementos seleccionados.
+- El bloqueo se guarda en el archivo. Una copia de un elemento bloqueado no queda bloqueada. {{key:Ctrl}}+{{key:Z}} deshace un bloqueo como cualquier otro cambio.

@@ -61,6 +61,7 @@
 import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { cleanKept } from './kept-marks.js';
 import { BASEPLATE_DEFAULTS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, membersOf, mainOf } from './connections.js';
+import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
 import { clean as plantClean } from './plantsteel/plantsteel.js';   // 0.13 FX.745: the plant steel generator (lib/plantsteel)
@@ -216,9 +217,13 @@ export class Model {
 
   /** One undo step. fn(tx) edits through tx (see Tx). Throws (and changes nothing) if fn throws. */
   change(label, fn) {
-    const tx = new Tx(this.state);
+    const tx = new Tx(this.state), guard = lockGuard(this.state);   // lock.js: what is locked may not change
     let result;
-    try { result = fn(hintedTx(tx)); }
+    try {
+      result = fn(hintedTx(tx));
+      const n = guard ? guard.broken(this.state) : 0;
+      if (n) throw new Error(t('model.err.locked', { n }));
+    }
     catch (e) { this.h.rollback(this.state); throw e; }
     // 0.10: an edit made only through the hinted methods names its chunks; anything else (or a closure that edits the state itself) is looked at in full
     const step = this.h.commit(this.state, label, { keys: tx.full || !tx.keys.size ? null : tx.keys, verify: Model.verifyHints });
@@ -344,7 +349,7 @@ export class Model {
 }
 
 /** The Tx methods that say which chunks they touch (`keys`); a call to any other method, or to `tx.s`, makes the history look at everything. */
-const HINTED = new Set(['nextId', 'ensurePhase', 'addMember', 'updateMember', 'removeMembers', 'addConnection', 'addHole', 'removeHole', 'addPrep', 'removePrep', 'setHoleCone', 'addCut', 'removeCut', 'setAttach', 'dropBuiltup']);
+const HINTED = new Set(['setLocked', 'nextId', 'ensurePhase', 'addMember', 'updateMember', 'removeMembers', 'addConnection', 'addHole', 'removeHole', 'addPrep', 'removePrep', 'setHoleCone', 'addCut', 'removeCut', 'setAttach', 'dropBuiltup']);
 function hintedTx(tx) {
   return new Proxy(tx, { get(target, k) {
     const v = target[k];
@@ -558,6 +563,17 @@ class Tx {
     for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs', 'noLift']) if (next[k] === undefined || next[k] === null) delete m[k];
     this.keys.add('e:members:' + id);
     if (reshaped && m.role) this.dropBuiltup(m.attach || m.id);
+  }
+  /** lock.js: locks members (and the parts welded to them) against every change, or unlocks them (on false). Returns how many changed. */
+  setLocked(ids, on) {
+    let n = 0;
+    for (const id of ids) {
+      const m = this._mem(id);
+      if (!m || (m.locked === true) === !!on) continue;
+      if (on) m.locked = true; else delete m.locked;
+      this.keys.add('e:members:' + id); n++;
+    }
+    return n;
   }
   /** FX.852: the sizes a tapered beam was made from are forgotten; the plates and their assembly stay. */
   dropBuiltup(mainId) {
@@ -1123,6 +1139,7 @@ export function readModel(text) {
       if (m.panel) mem.panel = cleanText(m.panel, 40);
       if (typeof m.gen === 'string' && plantIds.has(m.gen.split(':')[0])) mem.gen = cleanText(m.gen, 60);   // 0.13 FX.745
       shapeFields(mem, m);   // FX.852
+      if (m.locked === true) mem.locked = true;   // lock.js; a copy pasted from it (addMember) is not locked
       checkMember(mem, s.profiles);
       s.members.push(mem);
     } catch { dropped++; }

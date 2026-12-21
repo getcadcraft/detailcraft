@@ -72,6 +72,15 @@ export function mountMemberProps(ctx) {
     out.push(acts);
     const probs = ST.built.problems.filter((x) => x.ref === m.id);
     if (probs.length) out.push(el('ul', { className: 'dc-msgs' }, ...probs.map((x) => el('li', { className: x.hard ? 'is-hard' : '' }, x.text))));
+    // lock.js: a locked member (or a part welded to one) says so first, with the way to unlock it; its other fields are greyed out
+    const main = m.attach ? ST.model.member(m.attach) : null, by = m.locked ? m : main?.locked ? main : null;
+    const lockBtn = (on, ids, label) => el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { lock: on ? 'on' : 'off' },
+      onclick: () => { const n = edit(tr(on ? 'app.undo.lock' : 'app.undo.unlock'), (tx) => tx.setLocked(ids, on)); if (n !== null) print(tr(on ? 'app.lock.done' : 'app.unlock.done', { n })); } }, label);
+    if (by) {
+      for (const b of out) for (const x of b.querySelectorAll?.('input, select, textarea, button') || []) x.disabled = true;
+      out.unshift(el('div', { className: 'dc-block', dataset: { locked: '' } }, el('p', { className: 'dc-sub' }, tr(by === m ? 'app.lock.is' : 'app.lock.is-asm', { main: ST.marks?.partMark.get(by.id) || by.name || by.id })),
+        el('div', { className: 'dc-actions' }, lockBtn(false, [by.id], tr(by === m ? 'app.lock.off' : 'app.lock.off-asm')))));
+    } else out.push(el('div', { className: 'dc-actions' }, lockBtn(true, [m.id], tr('app.lock.on'))));
     return out;
   }
 

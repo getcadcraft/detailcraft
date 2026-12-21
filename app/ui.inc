@@ -113,6 +113,9 @@ $__tools = [
                 <hr>
                 <button type="button" role="menuitem" data-act="select-all"><?= Lang::e('page.edit.select-all') ?> <kbd>Ctrl+A</kbd></button>
                 <button type="button" role="menuitem" data-act="select-none"><?= Lang::e('page.edit.select-none') ?> <kbd>Esc</kbd></button>
+                <hr>
+                <button type="button" role="menuitem" data-act="lock" title="<?= Lang::e('app.bar.lock') ?>"><?= Lang::e('page.edit.lock') ?></button>
+                <button type="button" role="menuitem" data-act="unlock" title="<?= Lang::e('app.bar.unlock') ?>"><?= Lang::e('page.edit.unlock') ?></button>
               </div>
             </details>
           <?php endif; ?>
