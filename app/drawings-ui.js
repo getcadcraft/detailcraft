@@ -13,6 +13,7 @@ import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
 import { zip } from './zip.js';
 import { shopSet } from './shop.js';
+import { keptFrom } from './kept-marks.js';
 
 export function mountDrawings(ctx) {
   const { ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm } = ctx;
@@ -85,7 +86,7 @@ export function mountDrawings(ctx) {
     const date = new Date().toISOString().slice(0, 10);
     const list = planIssue(ctx.dwgSet.sheets, ctx.model.state.issues, ids, { date, note: ui.issueNote.value });
     if (!list.length) return;
-    if (!edit(tr('issue.undo'), (tx) => tx.addIssues(list))) return;
+    if (!edit(tr('issue.undo'), (tx) => { tx.addIssues(list); tx.keepMarks(keptFrom(ctx.marks, ctx.model.state.footings, ctx.dwgSet.sheets.filter((s) => list.some((x) => x.sheet === s.id)))); })) return;   // an issued mark stays
     const at = Number(ui.dwgSheet.value) || 0;
     if (fillDrawings(at)) drawList(ui.dwgCanvas, ctx.dwgSet.sheets[Number(ui.dwgSheet.value)]);
     print(list.length === 1 ? tr('issue.done.one', { number: list[0].number, rev: list[0].rev }) : tr('issue.done.all', { n: list.length }));
