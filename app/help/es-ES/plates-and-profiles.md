@@ -2,7 +2,7 @@
 title: Colocar placas y añadir perfiles a medida
 summary: Coloque placas sueltas por espesor y ancho, y defina sus propias secciones de tipo I, U, cantonera, tubo o pletina.
 keywords: placa, plana, perfil a medida, perfil de usuario, paramétrico, sección, forma, sección transversal, pl
-from: c24c3b51
+from: f07e6299
 ---
 
 ## Colocar una placa
@@ -16,9 +16,22 @@ Una placa se coloca como una viga: va entre dos intersecciones, con su ancho tra
 
 El nombre de perfil de la placa se escribe `PL<espesor>x<ancho>`, por ejemplo PL20x200. Su longitud es la distancia entre los dos puntos.
 
-Para cambiar el tamaño de una placa colocada, selecciónela y cambie {{ui:Espesor (mm)}} o {{ui:Ancho (mm)}}.
+Para cambiar el tamaño de una placa colocada, selecciónela y cambie {{ui:Espesor (mm)}} o {{ui:Ancho (mm)}}. Para cualquier otra forma, consulte [Chapas de cualquier forma](topic:shaped-plates).
 
 Las placas que usted coloca son piezas independientes (marca p, conjunto P). Las placas de extremo y las placas base que crean las conexiones también son placas, pero se cambian a través de su conexión; consulte [Placas de extremo](topic:end-plates).
+
+## Plegar una placa
+
+Una placa rectangular se puede plegar en plegadora, en todo su ancho. Seleccione la placa; en {{ui:Plegados}} del panel {{ui:Propiedades}}, escriba dónde va la línea de plegado ({{ui:A (mm sobre la placa plana)}}, desde el inicio de la placa), el {{ui:Ángulo (°)}}, el {{ui:Sentido}} ({{ui:Hacia arriba}} o {{ui:Hacia abajo}}) y el {{ui:Radio interior (mm)}} (al principio, el espesor de la placa), y elija {{ui:Añadir plegado}}. Añada más de la misma forma; la cruz junto a un plegado lo quita.
+
+- La línea de la placa es la placa plana tal como se corta: su longitud es la longitud en plano, medida a medio espesor. El primer tramo queda sobre la línea; cada plegado gira lo que viene después.
+- {{ui:Hacia arriba}} es hacia la cara superior de la placa, la que muestra su plano de taller.
+- Cada plegado ocupa (radio interior + medio espesor) × su ángulo de placa plana. Un plegado que no cabe entre los extremos y el plegado siguiente se rechaza. Una placa admite hasta 8 plegados.
+- La vista 3D, las plantas, los alzados y los archivos IFC y USD muestran la placa plegada; su plano de taller la muestra plana, con cada línea de plegado nombrada (B1, B2 …), su posición, una nota por plegado y una vista lateral con sus medidas exteriores. El archivo NC es la placa plana, con sus plegados en una nota. El plano de conjunto la dibuja plana, como se corta, y lo dice; su vista 3D la muestra plegada.
+- La comprobación de colisiones ve la placa plana. Las placas con contorno propio todavía no se pueden plegar.
+- {{ui:Importar IFC}} no trae de vuelta una placa plegada: su informe la enumera.
+- Un modelo con una placa plegada no se abre en un DetailCraft anterior a las placas plegadas: indica que el archivo es de una versión más nueva.
+
 
 ## Añadir un perfil a medida
 

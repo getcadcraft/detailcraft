@@ -31,6 +31,7 @@ import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.7
 import { t } from './i18n.js';
 import { outlineArea } from './plate.js';   // FX.852: plates with any outline
 import { STEEL_DENSITY } from './profiles.js';
+import { layout as bendLayout } from './bend.js';   // a plate bent on a press brake
 
 export const IFC_CLASS = { beam: 'IfcBeam', column: 'IfcColumn', brace: 'IfcMember', plate: 'IfcPlate', stringer: 'IfcMember' };
 const ROLE = { beam: 'build.role.beam', column: 'build.role.column', brace: 'build.role.brace', plate: 'build.role.plate' };
@@ -177,6 +178,7 @@ export function build(state, opts = {}) {
       setback: { ...d.setback }, endCuts, attachTo: d.m.attach && drafts.has(d.m.attach) ? d.m.attach : null,
       ...(d.m.outline ? { outline: d.m.outline } : {}), ...(d.m.preps ? { preps: d.m.preps } : {}), ...(d.m.asmAs ? { asmAs: d.m.asmAs } : {}), ...(d.m.noLift ? { noLift: true } : {}), ...(d.m.role ? { builtRole: d.m.role } : {}),
     };
+    if (d.m.bends && d.profile.kind === 'PL') made.bends = { list: d.m.bends.map((q) => ({ ...q })), ...bendLayout(d.m.bends, d.profile.t, a) };   // bend.js: made flat, drawn bent
     finish(made);
     if (cache) seenParts.set(id, { pk, part: made });
   }

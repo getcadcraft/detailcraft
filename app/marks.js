@@ -23,6 +23,7 @@
  */
 import { toLocal, endX, toWorld } from './geom.js';
 import { canonicalPlate, centroid } from './plate.js';
+import { formed, turnAt } from './bend.js';   // a plate bent on a press brake
 import { claimKept, printOf, footingForm } from './kept-marks.js';
 import { t } from './i18n.js';
 
@@ -60,6 +61,11 @@ function turnCut(c, v) {
   if (!flips) return c;
   return { ...c, end: flips[0] ? (c.end === 'start' ? 'end' : 'start') : c.end, side: flips[1] ? (c.side === 'top' ? 'bottom' : 'top') : c.side };
 }
+/** A bent plate's bends (bend.js) seen after turning it over by variant v: end for end moves them, face for face turns them the other way. */
+function turnBends(p, v, tol) {
+  const [rev, , fv] = { rv: [true, true, false], ru: [true, false, true], rx: [false, true, true] }[v] || [false, false, false];
+  return p.bends.bends.map((q) => [r(rev ? p.length - q.at : q.at, tol), r(fv ? -q.angle : q.angle, 0.1), r(q.r, 0.1)]).sort(cmpArr);
+}
 function turnPoint(p, v, L) {
   const flips = { rv: [true, true, false], ru: [true, false, true], rx: [false, true, true] }[v];
   if (!flips) return p;
@@ -69,7 +75,18 @@ function turnPoint(p, v, L) {
 /** Where a welded-on part sits: the middle of its line, or a shaped plate's centroid. */
 function centerOf(p) {
   if (p.outline) { const c = centroid(p.outline); return toWorld(p.frame, c[0], c[1], 0, p.voff); }
+  if (p.bends) return toWorld(poseOf(p), p.length / 2, 0, 0, p.voff);
   return [(p.start[0] + p.end[0]) / 2, (p.start[1] + p.end[1]) / 2, (p.start[2] + p.end[2]) / 2];
+}
+/**
+ * The frame a part's place and turn are read in: its own; a bent plate's (bend.js) as it lies at the middle of its flat length. That is
+ * the same steel whichever end the plate was drawn from, so turning it over there is a true turn of the bent piece.
+ */
+function poseOf(p) {
+  if (!p.bends) return p.frame;
+  const F = p.frame, a = turnAt(p.bends, p.length / 2), c = Math.cos(a), s = Math.sin(a), [v, x] = formed(p.bends, 0, p.length / 2);
+  const along = F.x.map((n, i) => c * n + s * F.v[i]), up = F.v.map((n, i) => c * n - s * F.x[i]), at = toWorld(F, x, 0, v, p.voff);
+  return { ...F, x: along, v: up, o: at.map((n, i) => n - along[i] * p.length / 2 - up[i] * p.voff) };
 }
 const r = (v, tol) => { const n = Math.round(v / tol) * tol; return Number((n === 0 ? 0 : n).toFixed(3)); };
 
@@ -103,7 +120,7 @@ function partSig(p, v, tol) {
   const holes = p.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1)]).sort(cmpArr);
   const cuts = p.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol)]).sort(cmpArr);
   const ends = endTrims(p, v, tol);
-  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
+  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : []), ...(p.bends ? [{ bends: turnBends(p, v, tol) }] : [])]);
 }
 /**
  * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
@@ -121,11 +138,11 @@ function waysOf(p, own, tol) {
     });
   } else {
     const k = p.profile.kind, w = p.profile.width, h = p.profile.depth, L = p.length;
-    const plain = !p.holes.length && !p.cuts.length && !p.endCuts;
+    const plain = !p.holes.length && !p.cuts.length && !p.endCuts && !p.bends;
     const bases = [[[1, 0, 0], [0, 1, 0]]];
     if (plain && (k === 'RHS' || k === 'PL') && Math.abs(w - h) < 0.1) bases.push([[1, 0, 0], [0, 0, 1]]);   // a square section, a quarter about its length
     if (plain && k === 'L' && Math.abs(w - h) < 0.1) bases.push([[-1, 0, 0], [0, 0, 1]]);                    // an equal-leg angle end for end, its legs changing places
-    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts) {                              // a square plate, a quarter in its plane, if its holes land on its holes
+    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts && !p.bends) {                              // a square plate, a quarter in its plane, if its holes land on its holes
       const at = (f) => p.holes.map((q) => [...f(q.x - L / 2, q.y).map((c) => r(c, tol)), r(q.d, 0.1)].join()).sort().join(';');
       if (at((x, y) => [x, y]) === at((x, y) => [y, -x])) bases.push([[0, 1, 0], [-1, 0, 0]]);
     }
@@ -142,7 +159,7 @@ const LIES = new WeakMap();
 function liesOf(s, own, main, turns, tol) {
   const had = LIES.get(s);
   if (had && had.main === main && had.tol === tol) return had.lies;
-  const F = s.frame, M = main.frame, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const F = poseOf(s), M = poseOf(main), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const ways = waysOf(s, own, tol).map((w) => [w.x, w.u].filter(Boolean).map((d) => {
     const at = [0, 1, 2].map((i) => F.x[i] * d[0] + F.u[i] * d[1] + F.v[i] * d[2]);
     return { x: dot(at, M.x), u: dot(at, M.u), v: dot(at, M.v) };
@@ -181,7 +198,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     // 0.11 PERF.36: a part's own form depends on these fields only; found again by their text after an edit elsewhere
     const had = PART_SIG.get(p);
     if (had && had.tol === tol) { ownSig.set(p.id, had.best); sigOf.set(p.id, phased ? (p.phase || 1) + '|' + had.best : had.best); continue; }
-    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : [])]);
+    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : []), ...(p.bends ? [{ bends: p.bends.bends.map((q) => [q.at, q.angle, q.r]) }] : [])]);
     let best = SIG_CACHE.get(fp);
     if (best === undefined) {
       best = null;
@@ -239,7 +256,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     const lies = subs.map((s) => liesOf(s, ownSig.get(s.id), p, turns, tol));
     for (const [k, turn] of turns.entries()) {
       const at = subs.map((s, i) => {
-        const tp = turn(toLocal(p.frame, centerOf(s), p.voff));
+        const tp = turn(toLocal(poseOf(p), centerOf(s), p.voff));
         return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k]];
       }).sort(cmpArr);
       // the places first, how the parts lie after them: assemblies told apart by their places keep the order of their numbers

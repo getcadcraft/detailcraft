@@ -58,7 +58,22 @@ import { ncPrepValues, ncNoteLines } from './prep.js';   // FX.1153/FX.1154
 
 const f2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
 const pad = (s, n = 12) => String(s).padStart(n);
+const tenth = (v) => String(Math.round(v * 10) / 10);
 const txt = (s) => String(s ?? '').replace(/[^\x20-\x7e]/g, '?').slice(0, 50) || '-';
+
+/** A bent plate's bends in as many of the ST block's text lines as `room` leaves (50 characters each); what has no room is counted at the end. */
+function bendLines(bends, room) {
+  const each = bends.map((q) => Math.round(q.at) + ' ' + (q.angle > 0 ? '+' : '-') + tenth(Math.abs(q.angle)) + ' R' + tenth(q.r)), out = [];
+  const line = (list, more) => t('nc1.bends', { list: list.join('; ') }) + (more ? ' ' + t('nc1.bends.more', { n: more }) : '');
+  let i = 0;
+  while (i < each.length && out.length < room) {
+    const last = out.length === room - 1;
+    let n = 1;
+    while (i + n < each.length && line(each.slice(i, i + n + 1), last ? each.length - i - n - 1 : 0).length <= 50) n++;
+    out.push(line(each.slice(i, i + n), last ? each.length - i - n : 0)); i += n;
+  }
+  return out;
+}
 
 /** Can this part go to an NC file? null if yes, else the reason. */
 const CODE = { I: 'I', C: 'U', L: 'L', RHS: 'M', CHS: 'RO', PL: 'B' };
@@ -122,7 +137,8 @@ export function writeNc1(part, info) {
   const skew = ec ? [ang(ec.start, true), ang(ec.end, true), ang(ec.start, false), ang(ec.end, false)] : [0, 0, 0, 0];
   for (const a of skew) lines.push(pad((Math.abs(a) < 0.000005 ? 0 : a).toFixed(5)));
   // the four free text lines of ST: edge preparations and countersinks as plain text (FX.1153/FX.1154), else '-'
-  const notes = ncNoteLines(part, info.mark);
+  const prepNotes = ncNoteLines(part, info.mark);
+  const notes = [...(part.bends ? bendLines(part.bends.bends, Math.max(1, 4 - prepNotes.length)) : []), ...prepNotes];   // bend.js: the flat plate, its bends said in notes
   for (let i = 0; i < 4; i++) field(notes[i] ? txt(notes[i]) : '-');
   const prepV = isPlate ? ncPrepValues(part) : new Map();   // FX.1153: welding preparation values after the radius (standard p. 14)
 

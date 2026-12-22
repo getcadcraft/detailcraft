@@ -33,6 +33,7 @@ import { barOf as rcBarOf } from './rc-detail.js';   // 0.9 RC.1
 import { segments as rcSegments } from './rc/bars.js';
 import { t } from './i18n.js';
 import { arcOf } from './plate.js';
+import { formed as formedAt, turnAt as foldAt, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { stepString as S } from './ifc/step.js';   // 0.11 PERF.73: one copy of the string token
 
 const B64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
@@ -157,6 +158,13 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     const pos = w.add('IFCAXIS2PLACEMENT3D(' + w.pt([0, part.voff - t2 / 2, 0]) + ',' + w.dir([0, 1, 0]) + ',' + w.dir([0, 0, 1]) + ')');
     return w.add('IFCEXTRUDEDAREASOLID(' + profile + ',' + pos + ',' + DZ + ',' + R(t2) + ')');
   };
+  /** A bent plate's solid (bend.js): its side, seen along the bend lines (part x, v), extruded across its width (X = u). */
+  const bentSolid = (part) => {
+    const loop = sideLoop(part.bends, part.profile.t, part.length).map(([x, v]) => [x, -v]);   // the profile's y is −v (axis u × reference x)
+    const profile = w.add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,' + S(part.profileName) + ',' + loopCurve(loop) + ')');
+    const pos = w.add('IFCAXIS2PLACEMENT3D(' + w.pt([-part.profile.b / 2, part.voff, 0]) + ',' + DX + ',' + DZ + ')');
+    return w.add('IFCEXTRUDEDAREASOLID(' + profile + ',' + pos + ',' + DZ + ',' + R(part.profile.b) + ')');
+  };
   const memberRec = new Map((state.members || []).map((m) => [m.id, m]));
 
   const voids = [], voidsRc = [];
@@ -168,7 +176,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     const st = storeyFor(Math.min(part.start[2], part.end[2]));   // lowest point of the part's reference line
     const f = part.frame;
     const lp = place(st, f.o, f.x, f.u);
-    let solid = part.outline ? outlineSolid(part) : extrude(profileDef(part.profile, part.voff), part.length);
+    let solid = part.outline ? outlineSolid(part) : part.bends ? bentSolid(part) : extrude(profileDef(part.profile, part.voff), part.length);
     // mitre ends: clip the extrusion by each cut plane (local X = u, Y = v + voff, Z = x; the face is x = x0 + ku·u + kv·v)
     for (const end of ['start', 'end']) {
       const c = part.endCuts && part.endCuts[end];
@@ -200,6 +208,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       if (h.face === 'web') { c = [0, h.y + part.voff, h.x]; axis = [1, 0, 0]; depth = (p.kind === 'RHS' ? p.b : p.tw) + 2; }
       else if (h.face === 'plate') { c = [h.y, part.voff, h.x]; axis = [0, 1, 0]; depth = p.t + 2; }
       else { const sg = h.face === 'top' ? 1 : -1, t = p.kind === 'RHS' ? p.t : p.tf; c = [h.y, part.voff + sg * (p.depth / 2 - t / 2), h.x]; axis = [0, 1, 0]; depth = t + 2; }
+      if (part.bends) { const [v, x] = formedAt(part.bends, 0, h.x), a = foldAt(part.bends, h.x); c = [h.y, part.voff + v, x]; axis = [0, Math.cos(a), -Math.sin(a)]; }   // a bent plate: where the bends put the hole
       const start = sub(c, mul(axis, depth / 2));
       const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt(start) + ',' + w.dir(axis) + ',' + w.dir(anyPerp(axis)) + ')') + ')');
       const circ = w.add('IFCCIRCLEPROFILEDEF(.AREA.,$,' + pos2(0, 0) + ',' + R(h.d / 2) + ')');

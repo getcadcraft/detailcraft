@@ -18,6 +18,7 @@ DetailCraft es una versión temprana. Esta página indica lo que todavía no hac
 | Alzados según líneas de rejilla numeradas; vistas guardadas; planos de trabajo | Use {{ui:3D}} o {{ui:Añadir por rejilla}} |
 | Agujeros dibujados como cortes reales en la vista 3D | Los agujeros se ven como tapones oscuros; son reales en todas las exportaciones |
 | Recortes redondeados o angulados, otros cortes y herrajes | Recortes cuadrados solo en perfiles en I |
+| Placas plegadas en la comprobación de colisiones; plegar una placa con contorno propio; plegados a lo largo | Plegar una placa rectangular a lo ancho en {{ui:Propiedades}} ([Plegar una placa](topic:plates-and-profiles#bend-a-plate)) |
 | Agujeros que añada en cantoneras y tubos redondos | Los agujeros de cantonera solo proceden de las [cartelas de diagonal](topic:brace-gussets) |
 | Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
 | Editar o quitar un perfil a medida | Añada un perfil corregido con un nombre nuevo |
@@ -74,7 +75,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Agujeros NC en tubos redondos, recortes en cantoneras y tubos redondos en archivos NC | No se escriben; consulte [Campos del archivo NC](topic:nc1-fields) |
 | Biseles, marcas y contornos interiores en archivos NC | Ninguno por ahora |
 | Agujeros de tornillos, tornillos, soldaduras y cimentaciones en la exportación USD | Están en las salidas IFC, NC y de lista de materiales; consulte [Exportar el modelo de acero a USD](topic:usd) |
-| Traer conexiones, cimentaciones, agujeros alargados o rectangulares y agujeros en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, pilares, piezas, placas, rejillas, niveles, agujeros redondos, recortes, tornillos y barras de armadura, y su informe enumera lo que dejó fuera |
+| Traer conexiones, cimentaciones, placas plegadas, agujeros alargados o rectangulares y agujeros en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, pilares, piezas, placas, rejillas, niveles, agujeros redondos, recortes, tornillos y barras de armadura, y su informe enumera lo que dejó fuera |
 | Diseños de informe personalizados | Los tres archivos CSV |
 
 ## Paneles

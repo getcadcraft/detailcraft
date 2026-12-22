@@ -17,6 +17,7 @@ Dos piezas comparten marca de pieza cuando coinciden todos estos puntos:
 4. La longitud de corte, con una tolerancia de 1 mm.
 5. Cada agujero: cara, posición a lo largo y a través, con 1 mm de tolerancia, y diámetro con 0.1 mm de tolerancia.
 6. Cada recorte: extremo, lado, longitud y profundidad, con 1 mm de tolerancia.
+7. Cada plegado de una placa: posición, con 1 mm de tolerancia, radio interior, con 0.1 mm, y ángulo y sentido, con 0.1°.
 
 El {{ui:Nombre}} del elemento no cuenta. Tampoco su posición en el modelo, su giro ni el sentido en que se dibujó, siempre que la pieza en sí sea la misma.
 

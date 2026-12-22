@@ -52,7 +52,7 @@ import { readRebar } from './rc/loose.js';   // 0.9 RC.1: IfcReinforcingBar back
 import { BARS } from './rebar.js';
 import { barFor } from './rc/loose.js';
 import { centerLength } from './rc/bars.js';
-import { plateFromWorld, tessellate, outlineArea, rectOutline } from './plate.js';
+import { plateFromWorld, tessellate, outlineArea, outlinePerimeter, rectOutline } from './plate.js';
 import { curveReader } from './ifc-outline.js';
 import { cleanBuiltup } from './builtup.js';
 
@@ -373,6 +373,8 @@ function convert(W, api, mid, fallbackName) {
     if (p.error) return { why: t('plate.err.' + p.error) };
     // a profile extruded further than the face is wide is a cross-section (a bent or rolled shape), not a flat plate
     if (p.t > p.w + 0.01 || (type !== 'plate' && p.t > 0.25 * p.w)) return { why: t('ifcimp.why.not-plate') };
+    const strip = p.outline ? stripWidth(p.outline) : 0;           // a narrow bent plate, seen from its side: its thickness is the strip's
+    if (strip > 0 && strip < 0.99 * p.t) return { why: t('ifcimp.why.not-plate') };
     const profileName = plateName(p.t, p.w);
     if (!getProfile(profileName)) return { why: t('ifcimp.why.plate-range') };
     return { member: { profile: profileName, start: p.start, end: p.end, rotation: p.rotation, position: 'middle', ...(p.outline ? { outline: p.outline } : {}), faceHoles: p.holes } };
@@ -716,6 +718,35 @@ function materialMap(W, api, mid, ids, line, ref, val, clsName) {
     for (const o of r.RelatedObjects || []) out.set(ref(o), nm);
   }
   return out;
+}
+
+/**
+ * The width of the strip an outline is, when it is one all along (a bent plate seen from its side: two faces the same distance apart), else 0.
+ * A strip of length L and width w has the area L·w and half the perimeter L + w; then most of its edge must have the other face at w.
+ */
+function stripWidth(o) {
+  if (o.inner?.length) return 0;
+  const half = outlinePerimeter(o) / 2, d = half * half - 4 * outlineArea(o);
+  if (d < 0) return 0;
+  const w = (half - Math.sqrt(d)) / 2, poly = tessellate(o.pts), step = Math.max(w / 2, half / 400);
+  const edges = poly.map((a, i) => { const b = poly[(i + 1) % poly.length]; return { a, d: [b[0] - a[0], b[1] - a[1]] }; });
+  let same = 0;
+  for (const { a, d: [dx, dy] } of edges) {
+    const l = Math.hypot(dx, dy), k = Math.max(1, Math.ceil(l / step)), nx = -dy / l, ny = dx / l;   // into the plate: the outline runs counter-clockwise
+    if (!(l > 0)) continue;
+    for (let i = 0; i < k; i++) {
+      const s = (i + 0.5) / k, px = a[0] + dx * s, py = a[1] + dy * s;
+      let near = Infinity;
+      for (const q of edges) {
+        const c = nx * q.d[1] - ny * q.d[0];
+        if (Math.abs(c) < 1e-9) continue;
+        const ex = q.a[0] - px, ey = q.a[1] - py, far = (ex * q.d[1] - ey * q.d[0]) / c, at = (ex * ny - ey * nx) / c;
+        if (far > 1e-6 && far < near && at >= 0 && at <= 1) near = far;
+      }
+      if (Math.abs(near - w) <= 0.05 * w) same += l / k;
+    }
+  }
+  return same > half ? w : 0;
 }
 
 const r1 = (v) => String(Math.round(v * 10) / 10);

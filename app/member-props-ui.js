@@ -17,7 +17,7 @@ export function mountMemberProps(ctx) {
     const part = ST.built.byId.get(m.id);
     // 0.13 FX.745: a member a rack or platform made follows that record; changing its size or place by hand asks to detach it first (a name or phase change does not)
     const upd = (label, patch) => {
-      if (m.gen && ['start', 'end', 'rotation', 'position', 'profile', 'material'].some((k) => k in patch)) {
+      if (m.gen && ['start', 'end', 'rotation', 'position', 'profile', 'material', 'bends'].some((k) => k in patch)) {
         if (!window.confirm(tr('plant.detach.ask'))) { ctx.renderProps(); return null; }
         return edit(label, (tx) => { tx.detachMember(m.id); tx.updateMember(m.id, patch); });
       }
@@ -62,7 +62,7 @@ export function mountMemberProps(ctx) {
       for (const [k, v] of rows) if (v) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
       out.push(info);
     }
-    out.push(...(ST.welds?.assemblyBlocks([m.id]) || []), ...ctx.plateUi.assemblyProps(m), ...ctx.plateUi.outlineProps(m), ...holeEditor(m, part), ...(ST.prep?.memberBlocks(m, part) || []), ...copeEditor(m), ...xfBlock([{ kind: 'member', id: m.id }]));
+    out.push(...(ST.welds?.assemblyBlocks([m.id]) || []), ...ctx.plateUi.assemblyProps(m), ...ctx.plateUi.outlineProps(m), ...holeEditor(m, part), ...(ST.prep?.memberBlocks(m, part) || []), ...copeEditor(m), ...bendEditor(m, upd), ...xfBlock([{ kind: 'member', id: m.id }]));
     const acts = el('div', { className: 'dc-actions' });
     if (m.type === 'beam') acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addEndPlates }, tr('app.btn.endplates')));
     if (m.type === 'beam') acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addShearTabs }, tr('app.btn.sheartabs')));
@@ -125,6 +125,34 @@ export function mountMemberProps(ctx) {
       edit(tr('app.undo.add-cope'), (tx) => tx.addCut(m.id, f));
     });
     box.append(list, form);
+    return [box];
+  }
+
+  /** A rectangular plate's bends on a press brake (bend.js): each one across the width, at a place along the flat plate. */
+  function bendEditor(m, upd) {
+    const prof = getProfile(m.profile, ST.model.state.profiles);
+    if (m.type !== 'plate' || m.outline || !prof || prof.kind !== 'PL') return [];
+    const box = el('div', { className: 'dc-block', dataset: { bends: '' } }, el('p', { className: 'dc-sub' }, tr('app.bends.title')));
+    const list = el('ul', { className: 'dc-list' }), bends = m.bends || [];
+    const set = (next, label) => upd(label, { bends: next });
+    bends.forEach((b, i) => list.append(el('li', {}, el('span', {}, tr('app.bends.item', { n: i + 1, at: ctx.r1(b.at), way: tr(b.angle > 0 ? 'app.bends.up' : 'app.bends.down'), angle: ctx.r1(Math.abs(b.angle)), r: ctx.r1(b.r ?? prof.t) })),
+      el('button', { type: 'button', className: 'shell-x', title: tr('app.bends.remove'), 'aria-label': tr('app.bends.remove'), onclick: () => set(bends.filter((x) => x !== b), tr('app.undo.remove-bend')) }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' })))));
+    if (!bends.length) list.append(el('li', { className: 'dc-muted' }, tr('app.bends.none')));
+    const len = Math.hypot(...[0, 1, 2].map((k) => m.end[k] - m.start[k]));
+    const f = { at: Math.round(len / 2), angle: 90, way: 'up', r: prof.t };
+    const form = el('form', { className: 'dc-props' },
+      ...field(tr('app.bends.at'), numIn(f.at, (v) => { f.at = v; }, { min: 1, id: 'dc-bend-at' })),
+      ...field(tr('app.bends.angle'), numIn(f.angle, (v) => { f.angle = v; }, { min: 1, max: 179, id: 'dc-bend-angle' })),
+      ...field(tr('app.bends.way'), selectIn([['up', tr('app.bends.up')], ['down', tr('app.bends.down')]], f.way, (v) => { f.way = v; })),
+      ...field(tr('app.bends.r'), numIn(f.r, (v) => { f.r = v; }, { min: 0, id: 'dc-bend-r' })),
+      el('div', { className: ROW_START }, el('button', { type: 'submit', className: 'btn-line btn-sm-dc' }, tr('app.bends.add'))));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      for (const i of form.querySelectorAll('input')) i.dispatchEvent(new Event('change'));   // a number still being typed counts
+      if (form.querySelector('[aria-invalid]')) return;
+      set([...bends, { at: f.at, angle: f.way === 'down' ? -f.angle : f.angle, r: f.r }], tr('app.undo.add-bend'));
+    });
+    box.append(list, el('p', { className: 'dc-note' }, tr('app.bends.note')), form);
     return [box];
   }
 

@@ -2,7 +2,7 @@
 title: Revisar interferencias
 summary: Encuentre miembros, placas y zapatas que se meten unos en otros, dejando fuera las partes que una conexión pretende unir, y vaya a cada interferencia.
 keywords: interferencia, revisión de interferencias, colisión, solapamiento, intersección, interferencia dura, coordinación, revisar modelo
-from: 04d72d3b
+from: efb64f58
 ---
 
 Abra la pestaña {{ui:Interferencias}} bajo la vista y elija {{ui:Revisar ahora}}. DetailCraft revisa cada par de partes en las fases mostradas: acero contra acero, y acero contra una zapata. La pestaña lista cada interferencia, la más profunda primero, con:
@@ -27,4 +27,4 @@ Un contraventeo o viga que entra en una columna sin conexión entre ellos **sí*
 ## Bueno saber
 
 - El solapamiento mide la profundidad dentro del material, así que un miembro que se mete en el alma o el patín delgado de una columna muestra solo unos pocos milímetros aunque entre mucho.
-- Las partes se revisan tal como están cortadas: se toman en cuenta los recortes y el corte de una viga en sus placas extremas. Los agujeros no.
+- Las partes se revisan tal como están cortadas: se toman en cuenta los recortes y el corte de una viga en sus placas extremas. Los agujeros no. Una placa doblada se revisa como si fuera plana: revísela a la vista.

@@ -71,7 +71,7 @@ A round trip is {{ui:IFC}} in the {{ui:Output}} group, then {{ui:Import IFC}} on
 
 **Kept**
 
-- Every part: members and plates (plates of any outline), their profiles, levels and grids.
+- Every part: members and flat plates (plates of any outline), their profiles, levels and grids.
 - Round holes and rectangular copes at the end of an I-shape.
 - Bolts, as loose bolts with their diameter, length and grade.
 - Assemblies: the parts stay together, with the same assembly marks.
@@ -82,7 +82,7 @@ A round trip is {{ui:IFC}} in the {{ui:Output}} group, then {{ui:Import IFC}} on
 
 - Connections as connections. An IFC file holds a connection's plates and bolts, not the rule that made them, so the plates come back as plain plates and the bolts as loose bolts. Change the connection before you export, or add a new one after the import.
 - The welds on connection plates. They belong to the connection, so they are not in the file.
-- Footings. They are listed in the import report and not brought in.
+- Footings and bent plates. They are listed in the import report and not brought in.
 
 **Files from other programs**
 

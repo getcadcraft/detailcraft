@@ -17,6 +17,7 @@ Dos piezas comparten una marca de pieza cuando coinciden todos estos puntos:
 4. La longitud de corte, dentro de 1 mm.
 5. Cada agujero: cara, posición a lo largo y a lo ancho, dentro de 1 mm, y diámetro dentro de 0.1 mm.
 6. Cada corte: extremo, lado, longitud y profundidad, dentro de 1 mm.
+7. Cada doblez de una placa: posición, dentro de 1 mm, radio interior, dentro de 0.1 mm, y ángulo y sentido, dentro de 0.1°.
 
 El {{ui:Nombre}} del miembro no cuenta. Tampoco su posición en el modelo, su rotación ni la forma en que se dibujó, siempre que la pieza sea la misma.
 
