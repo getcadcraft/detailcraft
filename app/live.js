@@ -39,8 +39,8 @@ function eachId(v, see) {
   else if (v && typeof v === 'object') { if (typeof v.id === 'string' && /^[a-z]\d+$/.test(v.id)) see(v.id); for (const k in v) if (typeof v[k] === 'object') eachId(v[k], see); }
 }
 
-/** Texts the state only names by hash (the pictures' PNGs, the IDS): how much of them goes along with one edit and with a snapshot. */
-const STEP_TEXT = 600 * 1024, SNAPSHOT_TEXT = 48 * 1024 * 1024;
+/** Texts the state only names by hash (the pictures' PNGs, the IDS): how much of them goes along with one edit (1 MB at most, its own words taken off) and with a snapshot (one frame). */
+const STEP_TEXT = 600 * 1024, SNAPSHOT_TEXT = 12 * 1024 * 1024;
 
 /** An edit that comes from others names a place in the model, never an object's own machinery (live-state.js walks the path as it is). */
 const NAMES = new Set(['__proto__', 'constructor', 'prototype']);
@@ -74,7 +74,7 @@ export function createLive(getModel) {
   /** The pictures' PNGs and the IDS text that `ops` (or, without ops, the whole state) name, up to `max` characters in all. */
   function textsOf(max, ops = null) {
     const m = M(), said = ops && JSON.stringify(ops.map((o) => o.v ?? null)), out = [];
-    let left = max;
+    let left = max - (said ? said.length : 0);
     const take = (h, store) => { const text = h && (!said || said.includes(h)) ? store?.get(h) : null; if (text && text.length <= left && !out.includes(text)) { out.push(text); left -= text.length; } };
     take(m.state.ids?.hash, m.idsTexts);
     for (const p of m.state.pictures || []) take(p.hash, m.pictureSrcs);
@@ -94,7 +94,7 @@ export function createLive(getModel) {
     app: 'detailcraft', schema: SCHEMA,
     get client() { return client; },
     onLocalChange(cb) { live.report = cb; if (!client) bound = null; },   // a new session starts on the model open now, not on the last one's
-    apply(ops) { CORE.apply(M().state, ops.filter(pathOk)); for (const op of ops) if (op.o === 'g') keepTexts(op.texts); adopt(); changed(); },
+    apply(ops) { const good = ops.filter(pathOk); CORE.apply(M().state, good); for (const op of good) if (op.o === 'g') keepTexts(op.texts); adopt(); changed(); },
     invert(ops) { return CORE.invert(M().state, ops); },
     touched: (ops) => CORE.touched(ops),
     /** EG.41 (studio_PART_2; the adapter line from detail_PART_3): where a step landed. A DetailCraft model is one place, so the sheet is always ''

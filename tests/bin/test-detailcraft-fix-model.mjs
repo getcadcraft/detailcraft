@@ -192,6 +192,7 @@ await part('a file over the limits', () => {
 await part('versions', () => {
   const a = model(), b = model(); a.change('n', (tx) => tx.setName('A')); b.change('n', (tx) => tx.setName('B'));
   ok(a.version !== b.version && a.dirty && !model().dirty, 'a result kept by version is not taken for another model\'s');
+  ok(!/\bm\.version = /.test(source('ifc-import-ui.js')), 'nor is one of an imported model, whose version nobody sets by hand');
 });
 await part('phases', () => {
   const m = model(), id = m.change('p', (tx) => tx.addMember(beam()));
@@ -267,6 +268,13 @@ await part('what a session carries', async () => {
   const c = model(), C = createLive(() => c), d = model(), D = createLive(() => d); D.load(C.snapshot()); const sent = wire(C); place(c);
   for (const s of sent) { ok(!D.validate(s.ops), 'a picture placed during the session is let in'); D.apply(s.ops, 'remote'); }
   eq(saved(d), 1, 'and arrives with its image');
+  // an edit is 1 MB at most: 500 000 characters of image go with a small one, not with one that has 200 000 of its own
+  const big = (n) => PNG + 'A'.repeat(500000 - PNG.length - 4 * n);
+  for (const [n, own, goes] of [[0, 0, true], [1, 200000, false]]) {
+    const f = model(), out = wire(createLive(() => f)); f.change('pic', (tx) => { if (own) tx.s.regs = 'x'.repeat(own); (tx.s.pictures ||= []).push({ id: 'i900', name: 'plan', hash: f.pictureSrcs.put(big(n)), x: 0, y: 0, z: 0, px: [1, 1], mmPerPx: 10, opacity: 0.5 }); });
+    const size = JSON.stringify(out[0].ops).length;
+    ok(size > 500000 === goes && size < 700000 && out[0].ops.some((op) => op.path?.[0] === 'pictures'), `an edit with ${own} characters of its own is sent with ${size} in all`);
+  }
   // ids: this person's block starts at 1 000 000; a pipe rack record there already has 1 000 005
   const e = model(), E = createLive(() => e); e.state.plant = [{ id: 'w1000005', kind: 'rack', rec: PS.clean(PS.defaults('rack')), phase: 1 }]; wire(E);
   ok(e.state.seq > 1000005, 'the next number is past every one in use: ' + e.state.seq);
