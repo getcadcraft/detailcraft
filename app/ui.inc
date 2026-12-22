@@ -112,6 +112,10 @@ $__tools = [
                 <button type="button" role="menuitem" data-act="my-objects" title="<?= Lang::e('myobj.tool.title') ?>"><?= Lang::e('myobj.title') ?></button>   <!-- 0.12 PO.3: the person's own private Library objects -->
                 <hr>
                 <button type="button" role="menuitem" data-act="select-all"><?= Lang::e('page.edit.select-all') ?> <kbd>Ctrl+A</kbd></button>
+                <button type="button" role="menuitem" data-act="select-similar" title="<?= Lang::e('app.bar.select-similar') ?>"><?= Lang::e('page.edit.select-similar') ?></button>
+                <button type="button" role="menuitem" data-act="select-material" title="<?= Lang::e('app.bar.select-material') ?>"><?= Lang::e('page.edit.select-material') ?></button>
+                <button type="button" role="menuitem" data-act="select-phase" title="<?= Lang::e('app.bar.select-phase') ?>"><?= Lang::e('page.edit.select-phase') ?></button>
+                <button type="button" role="menuitem" data-act="select-mark" title="<?= Lang::e('app.bar.select-mark') ?>"><?= Lang::e('page.edit.select-mark') ?></button>
                 <button type="button" role="menuitem" data-act="select-none"><?= Lang::e('page.edit.select-none') ?> <kbd>Esc</kbd></button>
               </div>
             </details>

@@ -68,6 +68,7 @@ import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an eleva
 import { readNum } from './numtext.js';   // 0.6 DF.3: arithmetic in number boxes
 import { moveXf, transformRefs, ghostLines, manyPatchable, applyToMany } from './transform.js';
 import { selectionItems, windowSelect } from './winsel.js';
+import { similarRefs, sameRefs } from './select-like.js';
 import { threeCubeOptions } from './viewcube-three.js';
 import { constructability } from './constructability.js';   // 0.8 EG.43: constructability checks in Problems
 import { mountDetailIssues } from './issues-detail.js';   // 0.10 BK.48 (bk-r3-stages-10): the shared issue history: DetailCraft's sheet issues, records against them
@@ -602,6 +603,10 @@ async function start(root) {
       case 'my-objects': return ST.myObjects?.open();   // 0.12 PO.3
       case 'move': return setTool('move');   // the M key's command (Edit › More), so menu styles can place and remap it
       case 'select-all': return selectAll();
+      case 'select-similar': return selectSimilar();
+      case 'select-material': return selectSame('material');
+      case 'select-phase': return selectSame('phase');
+      case 'select-mark': return selectSame('mark');
       case 'select-none': { const had = selected().length; setSelection([]); print(tr(had ? 'app.sel.none.done' : 'app.sel.none.already')); return; }
       case 'ifc': return exportIfc();
       case 'ids': return ST.idsUi?.open();   // 0.7.1 71.25
@@ -641,6 +646,8 @@ async function start(root) {
     setEdit('paste-in-place', canPaste, tr('app.bar.paste-in-place'), tr('app.bar.paste.why'));
     const any = ST.model.state.members.length + ST.model.state.footings.length > 0;
     setEdit('select-all', any, tr('app.bar.select-all'), tr('app.bar.select-all.why'));
+    setEdit('select-similar', picked.some((r) => r.kind === 'member' || r.kind === 'conn'), tr('app.bar.select-similar'), tr('app.bar.select-similar.why'));
+    for (const w of ['material', 'phase', 'mark']) setEdit('select-' + w, picked.some((r) => r.kind === 'member'), tr('app.bar.select-' + w), tr('app.bar.select-same.why'));
     const st = ST.model.state, content = any || st.stairs.length + st.connections.length > 0 || !!st.rc?.elements.length || !!st.rc?.loose.length;
     for (const b of ui.tools.querySelectorAll('[data-act]')) {
       const a = b.dataset.act;
@@ -775,6 +782,25 @@ async function start(root) {
     if (!refs.length) { print(hiddenPhases.size ? tr('phase.all.hidden') : tr('app.sel.all.empty')); return; }
     setSelection(refs);
     print(tr('app.sel.all.done', { what: countText({ members: mem.length, connections: conns.length, footings: foot.length, stairs: sts.length }) }) + (hiddenPhases.size ? ' ' + tr('phase.all.note') : ''));
+  }
+  /** What a Select similar or Select same command found: selects it and says what it was. Nothing in the phases shown: the selection stays. */
+  function takeLike(got, none, done) {
+    if (!got) { print(tr(none)); return; }
+    const refs = [...got.members.map((m) => ({ kind: 'member', id: m.id })), ...(got.connections || []).map((c) => ({ kind: 'conn', id: c.id }))];
+    if (!refs.length) { print(tr('app.sel.like.hidden')); return; }
+    setSelection(refs);
+    print(done(countText({ members: got.members.length, connections: got.connections?.length || 0 })));
+  }
+  const hiddenNote = () => (hiddenPhases.size ? ' ' + tr('phase.all.note') : '');
+  function selectSimilar() {
+    if (ST.tool !== 'select') setTool('select');
+    takeLike(similarRefs(ST.model.state, selected(), hiddenPhases), 'app.sel.similar.none', (what) => tr('app.sel.similar.done', { what }) + hiddenNote());
+  }
+  /** what = 'material', 'phase' (the whole phase, shown or not) or 'mark' (the assembly mark). */
+  function selectSame(what) {
+    if (ST.tool !== 'select') setTool('select');
+    const got = sameRefs(ST.model.state, selected(), what, ST.marks, hiddenPhases);
+    takeLike(got, 'app.sel.same.none', (n) => tr('app.sel.same.done', { what: n, by: got.by.map((v) => (what === 'phase' ? phaseName(v) : v)).join(', ') }) + (what === 'phase' ? '' : hiddenNote()));
   }
   function describeRef(r) {
     if (r.kind === 'member') { const m = ST.model.member(r.id); const mk = ST.marks.partMark.get(r.id); return mk ? tr('app.ref.member.marked', { type: typeName(m.type), profile: m.profile, part: mk, asm: ST.marks.asmMark.get(r.id) || '' }) : tr('app.ref.member', { type: typeName(m.type), profile: m.profile }); }

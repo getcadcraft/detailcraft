@@ -1,11 +1,11 @@
 ---
 title: Copiar, pegar y duplicar
-summary: Seleccione varias piezas, cópielas con sus agujeros, recortes y uniones, y péguelas en una intersección de rejilla, con desplazamiento, en el mismo lugar o en otra pestaña. Cortar, duplicar, borrar y seleccionar todo.
-keywords: copiar, pegar, cortar, duplicar, portapapeles, pegar en el mismo lugar, seleccionar todo, no seleccionar nada, selección múltiple, Mayús clic, varios, repetir una crujía, copiar un pórtico, desplazamiento, borrar varios, menú editar, menú más
-from: f25f1829
+summary: Seleccione varias piezas, cópielas con sus agujeros, recortes y uniones, y péguelas en una intersección de rejilla, con desplazamiento, en el mismo lugar o en otra pestaña. Cortar, duplicar, borrar, seleccionar todo y seleccionar todo lo que se parece a lo seleccionado.
+keywords: copiar, pegar, cortar, duplicar, portapapeles, pegar en el mismo lugar, seleccionar todo, no seleccionar nada, seleccionar similares, filtro de selección, mismo perfil, mismo material, misma fase, mismo conjunto, selección múltiple, Mayús clic, varios, repetir una crujía, copiar un pórtico, desplazamiento, borrar varios, menú editar, menú más
+from: f312e2d6
 ---
 
-El grupo {{ui:Editar}} de la barra de herramientas tiene {{ui:Deshacer}}, {{ui:Rehacer}}, {{ui:Copiar}} y {{ui:Pegar}}. Su menú {{ui:Más}} contiene el resto: {{ui:Cortar}}, {{ui:Copiar}}, {{ui:Pegar}}, {{ui:Pegar en el mismo lugar}}, {{ui:Duplicar}}, {{ui:Borrar}}, {{ui:Seleccionar todo}} y {{ui:No seleccionar nada}}, cada uno con su tecla. Un botón o elemento de menú que no pueda actuar en ese momento aparece atenuado; sitúe el puntero encima para leer el motivo (por ejemplo, "todavía no hay nada copiado").
+El grupo {{ui:Editar}} de la barra de herramientas tiene {{ui:Deshacer}}, {{ui:Rehacer}}, {{ui:Copiar}} y {{ui:Pegar}}. Su menú {{ui:Más}} contiene el resto: {{ui:Cortar}}, {{ui:Copiar}}, {{ui:Pegar}}, {{ui:Pegar en el mismo lugar}}, {{ui:Duplicar}}, {{ui:Borrar}}, {{ui:Seleccionar todo}} y {{ui:No seleccionar nada}}, cada uno con su tecla, y los comandos que [seleccionan todo lo que se parece a lo seleccionado](topic:copy-paste#select-everything-like-the-selection). Un botón o elemento de menú que no pueda actuar en ese momento aparece atenuado; sitúe el puntero encima para leer el motivo (por ejemplo, "todavía no hay nada copiado").
 
 Cada pegado, corte, duplicado y borrado es un solo paso: un {{key:Mod+Z}} lo deshace todo.
 
@@ -16,6 +16,23 @@ Cada pegado, corte, duplicado y borrado es un solo paso: un {{key:Mod+Z}} lo des
 - {{key:Esc}} o {{ui:No seleccionar nada}} borra la selección.
 
 Con varios elementos seleccionados, el panel {{ui:Propiedades}} se titula "4 seleccionados" (o el número que corresponda) y enumera los miembros por tipo, las uniones, las zapatas y el peso bruto de acero, con los botones {{ui:Copiar}}, {{ui:Duplicar}} y {{ui:Borrar}}.
+
+## Seleccionar todo lo que se parece a lo seleccionado
+
+Seleccione una o más piezas y elija uno de estos comandos en el menú {{ui:Más}} del grupo {{ui:Editar}}. Lo que encuentra pasa a ser la selección, y la barra de estado indica cuántos son.
+
+| Comando | Qué selecciona |
+|---|---|
+| {{ui:Seleccionar similares}} | Todos los elementos con el tipo y el perfil de un elemento seleccionado, y todas las uniones del tipo de una unión seleccionada (todas las chapas de testa, todas las cartelas …) |
+| {{ui:Seleccionar mismo material}} | Todos los elementos del material de un elemento seleccionado |
+| {{ui:Seleccionar misma fase}} | Todos los elementos de la fase de un elemento seleccionado |
+| {{ui:Seleccionar mismo conjunto}} | Todos los elementos con la marca de conjunto de un elemento seleccionado. Una pieza soldada a otra cuenta con el conjunto en el que está |
+
+- Con varias piezas seleccionadas, cada una cuenta: a partir de un pilar W12x50 y una viga W16x26, {{ui:Seleccionar similares}} toma todos los pilares de ese perfil y todas las vigas de aquel. La longitud no importa.
+- Los elementos de fases ocultas quedan fuera. Solo {{ui:Seleccionar misma fase}} toma su fase completa, se muestre o no.
+- Las zapatas, las escaleras y los elementos de hormigón no se buscan y salen de la selección.
+
+Para cambiar una propiedad en todos a la vez, consulte [Cambiar una propiedad en muchos elementos](topic:select-and-change#change-a-property-on-many-members).
 
 ## Copiar
 

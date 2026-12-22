@@ -1,12 +1,12 @@
 ---
 title: Copy, paste and duplicate
-summary: Select several parts, copy them with their holes, copes and connections, and paste them on a grid intersection, at an offset, in place, or in another tab. Cut, duplicate, delete and select all.
+summary: Select several parts, copy them with their holes, copes and connections, and paste them on a grid intersection, at an offset, in place, or in another tab. Cut, duplicate, delete, select all, and select everything like the selection.
 section: tasks
 order: 45
-keywords: copy, paste, cut, duplicate, clipboard, paste in place, select all, select none, multi-select, shift click, several, repeat a bay, copy a frame, offset, delete several, edit menu, more menu
+keywords: copy, paste, cut, duplicate, clipboard, paste in place, select all, select none, select similar, select filter, same profile, same material, same phase, same assembly, multi-select, shift click, several, repeat a bay, copy a frame, offset, delete several, edit menu, more menu
 ---
 
-The {{ui:Edit}} group on the toolbar has {{ui:Undo}}, {{ui:Redo}}, {{ui:Copy}} and {{ui:Paste}}. Its {{ui:More}} menu holds the rest: {{ui:Cut}}, {{ui:Copy}}, {{ui:Paste}}, {{ui:Paste in place}}, {{ui:Duplicate}}, {{ui:Delete}}, {{ui:Select all}} and {{ui:Select none}}, each with its key. A button or menu item that cannot act right now is grayed out; hover over it to read why (for example "nothing copied yet").
+The {{ui:Edit}} group on the toolbar has {{ui:Undo}}, {{ui:Redo}}, {{ui:Copy}} and {{ui:Paste}}. Its {{ui:More}} menu holds the rest: {{ui:Cut}}, {{ui:Copy}}, {{ui:Paste}}, {{ui:Paste in place}}, {{ui:Duplicate}}, {{ui:Delete}}, {{ui:Select all}} and {{ui:Select none}}, each with its key, and the commands that [select everything like the selection](topic:copy-paste#select-everything-like-the-selection). A button or menu item that cannot act right now is grayed out; hover over it to read why (for example "nothing copied yet").
 
 Every paste, cut, duplicate and delete is one step: one {{key:Mod+Z}} takes it all back.
 
@@ -17,6 +17,23 @@ Every paste, cut, duplicate and delete is one step: one {{key:Mod+Z}} takes it a
 - {{key:Esc}} or {{ui:Select none}} clears the selection.
 
 With several things selected, the {{ui:Properties}} panel is headed "4 selected" (or however many) and lists the members by type, the connections, the footings and the gross steel weight, with {{ui:Copy}}, {{ui:Duplicate}} and {{ui:Delete}} buttons.
+
+## Select everything like the selection
+
+Select one or more parts, then choose one of these in the {{ui:Edit}} group's {{ui:More}} menu. What it finds becomes the selection, and the status bar says how many.
+
+| Command | What it selects |
+|---|---|
+| {{ui:Select similar}} | Every member with the type and profile of a selected member, and every connection of the kind of a selected connection (all end plates, all gussets …) |
+| {{ui:Select same material}} | Every member of a selected member's material |
+| {{ui:Select same phase}} | Every member in a selected member's phase |
+| {{ui:Select same assembly}} | Every member with a selected member's assembly mark. A part welded to another counts with the assembly it is in |
+
+- With several parts selected, each one counts: from a W12x50 column and a W16x26 beam, {{ui:Select similar}} takes all the columns of that profile and all the beams of that one. Length does not matter.
+- Members in hidden phases are left out. Only {{ui:Select same phase}} takes its whole phase, shown or not.
+- Footings, stairs and concrete elements are not looked for, and drop out of the selection.
+
+To change a property on all of them at once, see [Change a property on many members](topic:select-and-change#change-a-property-on-many-members).
 
 ## Copy
 

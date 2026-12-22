@@ -12,7 +12,7 @@ DetailCraft es una versión temprana. Esta página indica lo que todavía no hac
 | Aún no | Alternativa, hoy |
 |---|---|
 | Arrastrar un extremo de una pieza (estirarla) | Edite {{ui:Inicio}} o {{ui:Final}} en {{ui:Extremos (x, y, z mm)}} del panel {{ui:Propiedades}} |
-| Un filtro de selección (solo vigas, solo un perfil) | Arrastre una ventana y luego {{key:Shift}}+clic para quitar piezas |
+| Un filtro de selección por cualquier propiedad, o por varias a la vez | A partir de una pieza seleccionada, {{ui:Seleccionar similares}} (tipo y perfil), {{ui:Seleccionar mismo material}}, {{ui:Seleccionar misma fase}} o {{ui:Seleccionar mismo conjunto}} ([Seleccionar todo lo que se parece a lo seleccionado](topic:copy-paste#select-everything-like-the-selection)); o arrastre una ventana y luego {{key:Shift}}+clic para quitar piezas |
 | Crear una matriz de una selección; girar alrededor de un eje inclinado; reflejar en un plano inclinado | Copie y pegue con un desplazamiento, o {{ui:Duplicar}}; girar y reflejar funcionan en planta ([Seleccionar por ventana, mover, girar, reflejar y cambiar muchas piezas](topic:select-and-change)) |
 | Puntos fuera de la rejilla al hacer clic | Coloque sobre la rejilla y luego escriba las coordenadas de los extremos |
 | Alzados según líneas de rejilla numeradas; vistas guardadas; planos de trabajo | Use {{ui:3D}} o {{ui:Añadir por rejilla}} |
