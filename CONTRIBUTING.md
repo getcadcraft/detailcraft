@@ -58,7 +58,7 @@ prints it). Try your work with `?lang=<locale>`; `?lang=en-XA` shows text that s
 Comments in the code sometimes name CadCraft's design notes (`docs/ADDONS-SPEC.md`, `docs/AGENTS-SPEC.md`,
 `docs/AI-CONNECT-SPEC.md` and others, often with a section number). Those notes are kept in CadCraft's website repository
 and are not published here. What you can read instead: the comment at the top of each module, which describes what it
-offers; the help topics in `app/help/` (in the app: Help, or F1); and for add-ons, the guide and template at
+offers; the help topics in `app/help/` (in the app: Help, or F1); and for add-ons (they are not in this repository), the guide and template at
 https://github.com/getcadcraft/addons. If a comment is not enough, open an issue and we will say more there.
 
 ## Questions

@@ -134,7 +134,8 @@ try {
   await page.click('[data-bom-addrow]'); await wait();
   ok(await pc(() => document.activeElement?.dataset.bomOwn) === 'name', 'Add row with a sort on: the cursor is in the new Name box');
   await page.keyboard.type('Aardvark oil'); await page.keyboard.press('Tab'); await wait();
-  ok(await pc(() => document.activeElement?.dataset.bomOwn === 'description' && document.activeElement.closest('tr').querySelector('[data-bom-own="name"]').value === 'Aardvark oil'), 'Tab after a re-sort goes on in the same row');
+  const at = await pc(() => { const a = document.activeElement; return [a?.dataset.bomOwn || a?.tagName, a?.closest('tr')?.querySelector('[data-bom-own="name"]')?.value || '', [...document.querySelectorAll('[data-bom-own="name"]')].map((x) => x.value).join('+')]; });
+  ok(at[0] === 'description' && at[1] === 'Aardvark oil' && at[2] === 'Aardvark oil+Grease', 'Tab after a re-sort goes on in the same row: ' + at.join(' / '));
   await page.locator('[data-bom-own-remove]').first().click(); await wait();
   ok((await cells()).filter((r) => r.own).length === 1, 'one left');
   await page.fill('[data-bom-own="supplier"]', 'Acme');
