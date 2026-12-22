@@ -5448,5 +5448,12 @@
   "frame.ps.f.w-l": "Sobrecarga de uso (kN/m)",
   "frame.ps.class.u": "Clase U: sin fisurar en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin fisurar y fisurada.",
-  "frame.ps.class.c": "Clase C: fisurada en servicio."
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "set.ncmarks.legend": "Marcado en los archivos NC",
+  "set.ncmarks.label": "Escribir la marca de pieza y los contornos de las placas soldadas",
+  "set.ncmarks.hint": "Para máquinas que trazan o imprimen sobre el acero. Cada archivo NC lleva su marca de pieza (SI) y, en un perfil en I, dónde va cada placa soldada a él (KO).",
+  "app.set.ncmarks.on": "Los archivos NC llevan la marca de pieza y los contornos de las placas soldadas.",
+  "app.set.ncmarks.off": "Los archivos NC no llevan marcado.",
+  "app.export.nc.unmarked": "Sin los contornos de las placas soldadas, porque hay piezas con la misma marca que las llevan en sitios distintos: {marks}. Coloque esas placas según los planos de conjunto.",
+  "app.export.nc.unsigned": "Sin la marca de pieza, porque no hay un sitio libre para ella en la cara frontal: {marks}."
 }

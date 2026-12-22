@@ -105,6 +105,8 @@ function partSig(p, v, tol) {
   const ends = endTrims(p, v, tol);
   return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
 }
+/** The turns (named as turnHole, turnCut and turnPoint take them) that lay part p on part q, a piece with the same mark. */
+export const turnsOnto = (p, q, tol = 1) => { const to = partSig(q, 'id', tol); return variantsFor(p.profile).filter((v) => partSig(p, v, tol) === to); };
 /**
  * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
  * turn about x is the same (a pipe). Two parts of one mark lie the same way when these, seen from the main part, are the same set.

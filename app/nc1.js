@@ -47,14 +47,20 @@
  * the other side) follow the radius of the edge's first AK point (prep.js ncPrepValues), and each preparation is also written as a plain text line in the
  * header's four free lines. A countersunk hole (FX.1154) is written as a PLAIN hole in BO: the standard's p. 11 countersink flag carries one diameter and
  * a depth only (no large diameter, no angle), so the cone is written as text in the header lines instead.
- * Not written: markings (SI), saw cuts, unrolled hole positions on round tubes, bevels on anything but plates.
+ * Markings (standard p. 13), only when asked for (info.sign, info.outlines; a file without them is as it always was):
+ *   SI  the part mark, 10 mm high, on the main face (v), turning with the piece (flag r), where it is on the steel and clear of the holes and
+ *       of the marked outlines. A piece with no such place gets none.
+ *   KO  one block per closed contour, written like an outer contour: where a plate welded to an I-shape sits on its web (v or h) or on the
+ *       outside of a flange (o or u). From markOutlines, which gives none when the pieces of the mark have their plates at different places.
+ * Not written: saw cuts, unrolled hole positions on round tubes, bevels on anything but plates.
  */
 
 import { STEEL_DENSITY as STEEL_KG_PER_M3 } from './profiles.js';
 import { t } from './i18n.js';
-import { endX } from './geom.js';
-import { radiusOf, reverseLoop, rectOutline } from './plate.js';
+import { endX, toLocal } from './geom.js';
+import { loopArea, radiusOf, reverseLoop, rectOutline, tessellate, worldCorners } from './plate.js';
 import { ncPrepValues, ncNoteLines } from './prep.js';   // FX.1153/FX.1154
+import { turnsOnto } from './marks.js';
 
 const f2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
 const pad = (s, n = 12) => String(s).padStart(n);
@@ -94,7 +100,8 @@ function flangeSpan(L, copes, side, t) {
 }
 
 /**
- * NC1 text for a part. info: { order, mark, count, phase }.
+ * NC1 text for a part. info: { order, mark, count, phase }, and for the markings { sign: true (write the part mark, SI), outlines (KO, from
+ * markOutlines), under (outlines not written, which the part mark keeps clear of all the same) }.
  */
 export function writeNc1(part, info) {
   const p = part.profile, L = part.length;
@@ -127,7 +134,9 @@ export function writeNc1(part, info) {
   const prepV = isPlate ? ncPrepValues(part) : new Map();   // FX.1153: welding preparation values after the radius (standard p. 14)
 
   // outer contours
+  const front = [];                     // the front face's contours, tessellated: the steel the part mark goes on
   const ak = (face, pts) => {
+    if (face === 'v') front.push(pts);
     lines.push('AK');
     const closed = [...pts, pts[0]];
     for (const [x, y] of closed) lines.push('  ' + face + pad(f2(x)) + pad(f2(y)) + pad('0.00'));
@@ -146,6 +155,7 @@ export function writeNc1(part, info) {
         lines.push('  v' + pad(f2(a[0])) + pad(f2(a[1] + p.b / 2)) + pad(f2(rad)) + (prep ? prep.map((v) => pad(f2(v))).join('') : ''));
       }
     };
+    front.push(...[(part.outline || rectOutline(L, p.b)).pts, ...(part.outline?.inner || [])].map((l) => tessellate(l).map(([x, y]) => [x, y + p.b / 2])));
     contour('AK', (part.outline || rectOutline(L, p.b)).pts);
     for (const l of part.outline?.inner || []) contour('IK', reverseLoop(l));
   } else if (isPlate) rect('v', 0, L, p.b);
@@ -191,8 +201,148 @@ export function writeNc1(part, info) {
     lines.push('BO');
     for (const [face, x, y, d] of holes) lines.push('  ' + face + pad(f2(x)) + pad(f2(y)) + pad(f2(d)) + pad(f2(0)));
   }
+  // markings: the outlines of the plates welded on, then the part mark
+  for (const o of info.outlines || []) {
+    lines.push('KO');
+    for (const [x, y] of [...o.pts, o.pts[0]]) lines.push('  ' + o.face + pad(f2(x)) + pad(f2(y)) + pad('0.00'));
+  }
+  if (info.sign && String(info.mark || '').trim()) {
+    const text = txt(info.mark), w = text.length * 0.7 * SIGN_H;
+    const busy = [...holes.filter((q) => q[0] === 'v').map(([, x, y, d]) => [x - d / 2, y - d / 2, x + d / 2, y + d / 2]),
+      ...[...(info.outlines || []), ...(info.under || [])].filter((o) => o.face === 'v').map((o) => boxOf(o.pts))];
+    const at = signPlace(part, w, front, busy);
+    if (at) lines.push('SI', '  v' + pad(f2(at[0])) + pad(f2(at[1])) + pad('0.00') + ' ' + SIGN_H + 'r ' + text);
+  }
   lines.push('EN');
   return lines.join('\r\n') + '\r\n';
+}
+
+const SIGN_H = 10;   // mm, the part mark's letters; a letter and its gap are taken as 0.7 of that wide
+const boxOf = (pts) => [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))];
+const meet = (a, b, gap) => a[0] < b[2] + gap && a[2] > b[0] - gap && a[1] < b[3] + gap && a[3] > b[1] - gap;
+
+/** Is point (x, y) inside the loops (an outer one and its cutouts)? */
+function inside(loops, x, y) {
+  let odd = false;
+  for (const l of loops) for (let i = 0, j = l.length - 1; i < l.length; j = i++) if ((l[i][1] > y) !== (l[j][1] > y) && x < (l[j][0] - l[i][0]) * (y - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) odd = !odd;
+  return odd;
+}
+/** The part of a loop inside the box [x0, y0, x1, y1]. */
+function clipTo(pts, [x0, y0, x1, y1]) {
+  let out = pts;
+  for (const [i, lim, s] of [[0, x0, 1], [0, x1, -1], [1, y0, 1], [1, y1, -1]]) {
+    const from = out; out = [];
+    for (let k = 0; k < from.length; k++) {
+      const a = from[k], b = from[(k + 1) % from.length], da = s * (a[i] - lim), db = s * (b[i] - lim);
+      if (da >= 0) out.push(a);
+      if ((da > 0 && db < 0) || (da < 0 && db > 0)) { const q = da / (da - db), c = [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; c[i] = lim; out.push(c); }
+    }
+  }
+  return out;
+}
+
+/** Where the part mark's lower left corner goes on the front face: [x, y], w = the text's width; null when there is no room. */
+function signPlace(part, w, loops, busy) {
+  const p = part.profile, k = p.kind, H = k === 'I' || k === 'C' ? p.d : k === 'RHS' ? p.h : k === 'CHS' ? p.D : p.b;
+  // the flat of the face: off the flanges and fillets, the corners of a tube, an angle's other leg; a round tube only along its middle
+  const flat = k === 'I' || k === 'C' ? p.tf + (p.r || 0) : k === 'RHS' ? p.ro || p.t : k === 'L' ? p.t : 1;
+  const free = (x, y) => {
+    const b = [x, y, x + w, y + SIGN_H], c = [x - 1, y - 1, x + w + 1, y + SIGN_H + 1];   // 1 mm to the steel's edge, 5 to anything on it
+    return y >= flat && b[3] <= H - (k === 'L' ? 1 : flat) && inside(loops, x, y) && !loops.some((l) => crosses(l, c)) && !busy.some((q) => meet(b, q, 5));
+  };
+  for (const f of k === 'CHS' ? [0.5] : [0.5, 0.3, 0.7]) {
+    const y = H * f - SIGN_H / 2;
+    for (let x = 20; x + w <= part.length; x += 5) if (free(x, y)) return [x, y];
+    for (const x of [15, 10, 5, 2]) if (free(x, y)) return [x, y];
+  }
+  return null;
+}
+/** Does an edge of the loop pass through the box? */
+const crosses = (l, box) => l.some((a, i) => {
+  const b = l[(i + 1) % l.length]; let t0 = 0, t1 = 1;
+  for (const [j, lo, hi] of [[0, box[0], box[2]], [1, box[1], box[3]]]) {
+    const d = b[j] - a[j];
+    if (Math.abs(d) < 1e-9) { if (a[j] <= lo || a[j] >= hi) return false; } else { const u = (lo - a[j]) / d, v = (hi - a[j]) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); }
+  }
+  return t1 - t0 > 1e-9;
+});
+
+/** The smallest convex loop round some points, counter-clockwise. */
+function hull(pts) {
+  const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => { const h = []; for (const q of list) { while (h.length > 1 && turn(h[h.length - 2], h[h.length - 1], q) <= 1e-3) h.pop(); h.push(q); } h.pop(); return h; };
+  return [...half(s), ...half(s.reverse())];
+}
+/** The plates each part is welded to, from build()'s welds. Kept with the list. */
+const MATES = new WeakMap();
+function matesOf(built) {
+  let m = MATES.get(built.welds);
+  if (!m) {
+    m = new Map();
+    for (const w of built.welds) for (const a of w.between) for (const b of w.between) if (a !== b) { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); }
+    MATES.set(built.welds, m);
+  }
+  return m;
+}
+/**
+ * Where the plates welded to an I-shape sit on its faces, for the NC file's KO blocks: [{ face, pts }], each a closed loop, counter-clockwise, in
+ * the file's x, y (the same as its holes'). A plate that stands on the face gives its footprint, one that lies on it its outline, cut off at the
+ * face's edges. Only a plate with a weld to the part that touches its web (front v at −u, behind h) or a flange's outside.
+ */
+export function ncOutlines(part, built) {
+  if (part.profile.kind !== 'I') return [];
+  const p = part.profile, d2 = p.d / 2, w2 = p.tw / 2, TOL = 1, out = [];
+  const FACES = [['v', 1, -w2], ['h', 1, w2], ['o', 2, d2], ['u', 2, -d2]];
+  for (const id of matesOf(built).get(part.id) || []) {
+    const q = built.byId.get(id);
+    if (q?.profile.kind !== 'PL') continue;
+    const loc = worldCorners(q).map((c) => { const l = toLocal(part.frame, c, part.voff); return [l.x, l.u, l.v]; });
+    for (const [face, i, at] of FACES) {
+      const on = (c) => Math.abs(c[i] - at) < TOL && (i === 2 || Math.abs(c[2]) < d2), touch = loc.filter(on);
+      if (touch.length < 3) continue;
+      const half = loc.length / 2, flat = touch.length === half && [loc.slice(0, half), loc.slice(half)].some((l) => l.every(on));   // lies on the face: its own outline
+      let pts = touch.map((c) => (i === 1 ? [c[0], c[2] + d2] : [c[0], p.bf / 2 - c[1]]));
+      if (!flat) pts = hull(pts); else if (loopArea(pts) < 0) pts.reverse();
+      pts = clipTo(pts, [0, 0, part.length, i === 1 ? p.d : p.bf]).filter((c, n, l) => Math.hypot(c[0] - l[(n + 1) % l.length][0], c[1] - l[(n + 1) % l.length][1]) > 0.005);
+      if (pts.length < 3) continue;
+      const [x0, y0, x1, y1] = boxOf(pts);
+      if (x1 - x0 < 0.5 || y1 - y0 < 0.5) continue;
+      const first = pts.reduce((b, c, n) => (c[0] < pts[b][0] - 0.005 || (c[0] < pts[b][0] + 0.005 && c[1] < pts[b][1]) ? n : b), 0);
+      out.push({ face, pts: [...pts.slice(first), ...pts.slice(0, first)] });
+    }
+  }
+  return out.sort((a, b) => (a.face < b.face ? -1 : a.face > b.face ? 1 : a.pts[0][0] - b.pts[0][0] || a.pts[0][1] - b.pts[0][1]));
+}
+
+/** The outlines of an I-shape's piece turned over by variant v (marks.js): the same places, in the coordinates of the piece it is laid on. */
+function turnOutlines(list, part, v) {
+  const p = part.profile, rev = v === 'rv' || v === 'ru', fu = v === 'rv' || v === 'rx', fv = v === 'ru' || v === 'rx';
+  return list.map((o) => {
+    const web = o.face === 'v' || o.face === 'h', other = web ? fu : fv, over = web ? fv : fu, H = web ? p.d : p.bf;
+    return { face: other ? { v: 'h', h: 'v', o: 'u', u: 'o' }[o.face] : o.face, pts: o.pts.map(([x, y]) => [rev ? part.length - x : x, over ? H - y : y]) };
+  });
+}
+/** Do two lists of outlines mark the same places, within the marks' 1 mm? */
+function sameOutlines(a, b) {
+  const near = (l, m) => l.every((q) => m.some((c) => Math.abs(c[0] - q[0]) <= 1.01 && Math.abs(c[1] - q[1]) <= 1.01)), left = [...b];
+  return a.length === b.length && a.every((o) => { const i = left.findIndex((q) => q.face === o.face && near(q.pts, o.pts) && near(o.pts, q.pts)); if (i >= 0) left.splice(i, 1); return i >= 0; });
+}
+/**
+ * The outlines for the one file of a part mark: { outlines, under, differ }. ids: the pieces with the mark; the file is the first one's. Pieces
+ * alike as parts can have their plates at different places: then no outline is right for all of them, `outlines` is empty, `differ` is true and
+ * `under` has every place where one of them has a plate.
+ */
+export function markOutlines(ids, built) {
+  const [first, ...rest] = ids.map((id) => built.byId.get(id)), outlines = ncOutlines(first, built), under = [...outlines];
+  let differ = false;
+  for (const q of rest) {
+    const o = ncOutlines(q, built);
+    if (!o.length && !outlines.length) continue;
+    const seen = turnsOnto(q, first).map((v) => turnOutlines(o, q, v));
+    if (seen.some((s) => sameOutlines(s, outlines))) continue;
+    differ = true; under.push(...(seen[0] || o));
+  }
+  return differ ? { outlines: [], under, differ } : { outlines, under: [], differ };
 }
 
 /** The most text, lines and rows readNc1 takes from one file (input may be hostile). */
