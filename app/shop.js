@@ -24,6 +24,7 @@ import { paperOf } from './paper.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
+import { endCutNotes } from './end-cut.js';
 import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200];
@@ -146,15 +147,24 @@ export function shopDrawing(part, info = {}) {
     T(t('shopdwg.cope', { length: fmtLen(c.length), depth: fmtLen(c.depth) }), x, c.side === 'top' ? ey(h2) + 3 + i * 3 : ey(-h2) - 4 - i * 3, 2.2, { align: 'center' });
   });
 
-  // top flange plan (members with flange holes)
-  if (flangeHoles.length) {
+  // an end cut at an angle: how far its corners are from the part's end, over and under the elevation
+  for (const [end, x] of [['start', xs0], ['end', xs1]]) if (part.endCuts?.[end] && !isPlate) for (const v of [h2, -h2]) {
+    const x0 = end === 'start' ? 0 : L, off = Math.abs(x(v) - x0); if (off < 0.5) continue;
+    const y = v > 0 ? ey(h2) + 5 : ey(-h2) - 4.5; dimH(Math.min(ex(x0), ex(x(v))), Math.max(ex(x0), ex(x(v))), y, v > 0 ? ey(h2) + 1 : ey(-h2) - 1, off);
+  }
+  const slant = !isPlate && ['start', 'end'].some((e) => Math.abs(part.endCuts?.[e]?.ku || 0) > 1e-3);   // seen from above only
+
+  // top flange plan (members with flange holes, or an end cut across the flanges)
+  if (flangeHoles.length || slant) {
     const bf = p.width, nf = pickScale(bf, 40 * k), sf = Math.max(sy, 1 / nf);
     const Y1 = Y0 - 80 * k;
     const fy = (u) => Y1 + (u + bf / 2) * sf;
     T(t('shopdwg.view.top-flange', { scale: ratio(Math.round(1 / sf * 100) / 100) }), X0, fy(bf / 2) + 5, 2.6, { bold: true });
     const a = cope('start', 'top'), b = cope('end', 'top');
     const x0 = a && a.depth > wall ? a.length : 0, x1 = b && b.depth > wall ? L - b.length : L;
-    P([[ex(x0), fy(-bf / 2)], [ex(x1), fy(-bf / 2)], [ex(x1), fy(bf / 2)], [ex(x0), fy(bf / 2)]], { w: 0.5, closed: true });
+    const e0 = (u) => (x0 ? x0 : endX(part, 'start', u, h2)), e1 = (u) => (x1 < L ? x1 : endX(part, 'end', u, h2));
+    P([[ex(e0(-bf / 2)), fy(-bf / 2)], [ex(e1(-bf / 2)), fy(-bf / 2)], [ex(e1(bf / 2)), fy(bf / 2)], [ex(e0(bf / 2)), fy(bf / 2)]], { w: 0.5, closed: true });
+    if (slant) for (const u of [bf / 2, -bf / 2]) for (const [q, x] of [[e0(u), 0], [e1(u), L]]) if (Math.abs(q - x) > 0.5) dimH(Math.min(ex(q), ex(x)), Math.max(ex(q), ex(x)), u > 0 ? fy(u) + 3 : fy(u) - 4.5, u > 0 ? fy(u) + 0.5 : fy(u) - 1, Math.abs(q - x));
     P([[ex(0) - 3, fy(0)], [ex(L) + 3, fy(0)]], center);
     for (const h of flangeHoles) C([ex(h.x), fy(h.y)], Math.max(0.6, h.d / 2 * sf), h.face === 'top' ? { w: 0.3 } : hidden);
     const us = uniq(flangeHoles.map((h) => h.y));
@@ -197,14 +207,7 @@ export function shopDrawing(part, info = {}) {
   for (const line of coneLines(part)) { ly -= 4.2; T(line, 30, ly, 2.3); }   // FX.1154: cone holes counted
   if (info.weld) { ly -= 6; T(t('shopdwg.weld', { weld: info.weld }), 30, ly, 2.5); }
   if (isPlate && prepBlockHeight(part)) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: 14 });   // FX.1153 + FX.1154
-  // mitre cuts (0.7.1 71.20): each cut end's angle from square, in the web's plane and across the flanges
-  const deg = (k) => (Math.atan(Math.abs(k)) * 180 / Math.PI).toFixed(1);
-  for (const end of ['start', 'end']) {
-    const c = !isPlate && part.endCuts && part.endCuts[end];
-    if (!c) continue;
-    ly -= 4.5;
-    T(t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
-  }
+  for (const line of isPlate ? [] : endCutNotes(part)) { ly -= 4.5; T(line, 30, ly, 2.5); }
 
   titleBlock(part, info, { SHEET, P, T, thin });
   return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: nx, depth: ny } };

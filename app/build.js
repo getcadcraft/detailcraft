@@ -23,7 +23,7 @@
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
 import { getProfile } from './profiles.js';
-import { frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
+import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
@@ -155,7 +155,9 @@ export function build(state, opts = {}) {
     let a = d.setback.start, b = L0 - d.setback.end;
     const w2 = d.profile.width / 2, h2 = d.profile.depth / 2, box = [[-w2, -h2], [w2, -h2], [w2, h2], [-w2, h2]];
     for (const end of ['start', 'end']) {
-      const pl = d.plane[end];
+      const pl = d.plane[end], own = !pl && d.m.cuts.find((c) => c.kind !== 'cope' && c.end === end);
+      if (own && end === 'start') a += own.back || 0; else if (own) b -= own.back || 0;
+      if (own) faces[end] = cutFace({ ...own, back: 0 }, d.frame, d.profile.width, d.profile.depth, end === 'start' ? a : b);   // its longest point is where the part ends
       if (!pl) continue;
       const nx = dot(pl.n, d.frame.x);
       if (end === 'start' ? nx > -0.1 : nx < 0.1) { problems.push({ ref: id, text: t('build.err.cut-plane'), hard: true }); continue; }
@@ -173,7 +175,7 @@ export function build(state, opts = {}) {
       id, member: id, conn: null, type: d.m.type, role: ROLE[d.m.type] && t(ROLE[d.m.type]), ifc: IFC_CLASS[d.m.type], name: d.m.name,
       profile: d.profile, profileName: d.profile.name, material: d.m.material, frame: f, voff: d.voff, length: f.len,
       start: o, end: add(o, mul(f.x, f.len)), position: d.m.position, rotation: d.m.rotation, phase: d.m.phase || 1,
-      holes: d.m.holes.map((h) => ({ face: h.face, x: h.x, y: h.y, d: h.d, id: h.id, ...(h.cone ? { cone: h.cone } : {}) })), cuts: d.m.cuts.map((c) => ({ ...c })),
+      holes: d.m.holes.map((h) => ({ face: h.face, x: h.x, y: h.y, d: h.d, id: h.id, ...(h.cone ? { cone: h.cone } : {}) })), cuts: d.m.cuts.filter((c) => c.kind === 'cope').map((c) => ({ ...c })),
       setback: { ...d.setback }, endCuts, attachTo: d.m.attach && drafts.has(d.m.attach) ? d.m.attach : null,
       ...(d.m.outline ? { outline: d.m.outline } : {}), ...(d.m.preps ? { preps: d.m.preps } : {}), ...(d.m.asmAs ? { asmAs: d.m.asmAs } : {}), ...(d.m.noLift ? { noLift: true } : {}), ...(d.m.role ? { builtRole: d.m.role } : {}),
     };

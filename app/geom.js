@@ -64,6 +64,34 @@ export function endX(part, end, u = 0, v = 0) {
   return c.x0 + c.ku * u + c.kv * v;
 }
 
+/**
+ * The face of an end that is cut at an angle, as { c, ku, kv } (x = c + ku·u + kv·v along the line of `f`, u and v from the section's middle):
+ *   { kind: 'plumb', end, back }              vertical, and square to the member in plan. Null for a level or nearly vertical member
+ *   { kind: 'skew', end, web, flange, back }  degrees from square, both ways at once: web in the plane of the web (over 0: the top is the
+ *                                             shorter side), flange across the flanges (over 0: the +u side is)
+ * x is where the square end was. A cut only takes steel off: its longest point stays there, or `back` mm short of it.
+ */
+export function cutFace(cut, f, w, h, x) {
+  const s = cut.end === 'start' ? 1 : -1;
+  let ku, kv;
+  if (cut.kind === 'plumb') {
+    const flat = Math.hypot(f.x[0], f.x[1]);
+    if (Math.abs(f.x[2]) < 1e-4 || flat < 0.17) return null;
+    const n = [f.x[0] / flat, f.x[1] / flat, 0], nx = dot(n, f.x);
+    ku = -dot(n, f.u) / nx; kv = -dot(n, f.v) / nx;
+  } else { ku = s * Math.tan(cut.flange * Math.PI / 180); kv = s * Math.tan(cut.web * Math.PI / 180); }
+  return { c: x + s * (Math.abs(ku) * w / 2 + Math.abs(kv) * h / 2 + (cut.back || 0)), ku, kv };
+}
+/** The other way round: the cut a face is, or null when its longest point is not on the square end or short of it. */
+export function faceCut(F, end, f, w, h, x) {
+  const s = end === 'start' ? 1 : -1, back = s * (F.c - x) - Math.abs(F.ku) * w / 2 - Math.abs(F.kv) * h / 2, deg = (k) => Math.round(Math.atan(s * k) * 180 / Math.PI * 1e4) / 1e4 + 0, b = Math.max(0, Math.round(back * 100) / 100);
+  if (back < -0.5) return null;
+  const P = cutFace({ kind: 'plumb', end }, f, w, h, x);
+  if (P && Math.abs(P.ku - F.ku) < 1e-3 && Math.abs(P.kv - F.kv) < 1e-3) return { kind: 'plumb', end, back: b };
+  const c = { kind: 'skew', end, web: deg(F.kv), flange: deg(F.ku), back: b };
+  return Math.abs(c.web) < 0.01 && Math.abs(c.flange) < 0.01 ? (b > 0.5 ? null : undefined) : Math.abs(c.web) > 75 || Math.abs(c.flange) > 75 ? null : c;   // undefined: square, nothing to cut
+}
+
 /** Rounds to a tolerance grid (for signatures). */
 export const q = (v, tol = 1) => Math.round(v / tol) * tol + 0;
 

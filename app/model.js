@@ -11,7 +11,7 @@
  *   levels: [{ name, z }]                              sorted by z
  *   members: [{ id, type: beam|column|brace|plate, profile, material, start:[x,y,z], end:[x,y,z],
  *               rotation (deg), position: top|middle|bottom, name,
- *               cuts:  [{ id, kind: 'cope', end: start|end, side: top|bottom, length, depth }],
+ *               cuts:  [{ id, kind: 'cope', end: start|end, side: top|bottom, length, depth } | { id, kind: 'plumb', end, back } | { id, kind: 'skew', end, web, flange, back }],   an end cut at an angle (geom.js cutFace)
  *               holes: [{ id, face: web|top|bottom|plate, x, y, d }] }]   x from the part's cut start, y across
  *               FX.852, all optional: outline { pts, inner? } (a plate of any shape, plate.js; the file is then written as version 3,
  *               so an older build refuses it rather than cutting a rectangle) · attach (the id of the member this one is welded to: one
@@ -654,6 +654,7 @@ class Tx {
     if (!m) throw new Error(t('model.err.member-gone'));
     const cut = cleanCut(c);
     if (!cut) throw new Error(t('model.err.cope'));
+    if (cut.kind !== 'cope') m.cuts = m.cuts.filter((x) => x.kind === 'cope' || x.end !== cut.end);   // one to an end
     cut.id = this.nextId('k');
     m.cuts.push(cut);
     this.keys.add('e:members:' + memberId);
@@ -1069,6 +1070,12 @@ function cleanMemberPreps(m, uid) {
   return out;
 }
 function cleanCut(c) {
+  if (c && (c.kind === 'plumb' || c.kind === 'skew') && ['start', 'end'].includes(c.end)) {
+    const back = Number(c.back ?? 0), web = Number(c.web ?? 0), flange = Number(c.flange ?? 0);
+    if (!(back >= 0 && back < 5000)) return null;
+    if (c.kind === 'plumb') return { kind: 'plumb', end: c.end, back };
+    return Math.abs(web) <= 75 && Math.abs(flange) <= 75 && (web || flange) ? { kind: 'skew', end: c.end, web, flange, back } : null;
+  }
   if (!c || c.kind !== 'cope' || !['start', 'end'].includes(c.end) || !['top', 'bottom'].includes(c.side)) return null;
   const length = Number(c.length), depth = Number(c.depth);
   if (!(length > 0 && length < 1e5 && depth > 0 && depth < 5000)) return null;

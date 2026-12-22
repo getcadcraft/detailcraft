@@ -2469,6 +2469,35 @@ section('Assistants and scripts: DetailCraft\'s live tools (X.12)');
 }
 
 // view cube (docs/apps/viewcube.md): byte-identical copies of ModelCraft's modules, and the Corner indicator setting
+section('Ends cut plumb and at an angle both ways');
+{
+  const Gm = await load('geom.js'), Tr = await load('transform.js'), Nc = await load('nc1.js'), Sh = await load('shop.js'), W12 = Pr.getProfile('W12x26');
+  const make = (o, cuts) => { const m = new Md.Model(Md.starterState('Ends')); let id; m.change('set', (tx) => { id = tx.addMember({ type: 'beam', profile: 'W12x26', start: [0, 0, 3000], end: [3000, 0, 3000], position: 'top', ...o }); for (const c of cuts) tx.addCut(id, c); }); const b = build(m.state); return { m, id, b, p: b.byId.get(id) }; };
+  const corners = (p, end, w = p.profile.width / 2, h = p.profile.depth / 2) => [[-w, -h], [w, -h], [w, h], [-w, h]].map(([u, v]) => Gm.toWorld(p.frame, Gm.endX(p, end, u, v), u, v, p.voff));
+  const inset = (p, end) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => Math.abs(Gm.endX(p, end, u * p.profile.width / 2, v * p.profile.depth / 2) - (end === 'start' ? 0 : p.length)));
+  for (const rise of [416, -416]) {
+    const q = make({ end: [3000, 0, 3000 + rise] }, ['start', 'end'].map((end) => ({ kind: 'plumb', end }))), sq = make({ end: [3000, 0, 3000 + rise] }, []);
+    ok(['start', 'end'].every((e) => { const x = corners(q.p, e).map((c) => c[0]); return Math.max(...x) - Math.min(...x) < 1e-6; }), 'plumb, rise ' + rise + ': each end is one vertical plane');
+    ok(near(q.p.length, sq.p.length, 1e-6) && ['start', 'end'].every((e) => near(Math.min(...inset(q.p, e)), 0, 1e-6) && near(Math.max(...inset(q.p, e)), W12.d * Math.abs(rise) / 3000, 1e-6)), 'its longest point stays where it was, the other corner comes in by the depth times the slope');
+    ok(make({ end: [3000, 0, 3000 + rise] }, [{ kind: 'plumb', end: 'end', back: 25 }]).p.length === sq.p.length - 25, 'back: that much shorter');
+  }
+  ok(!make({}, [{ kind: 'plumb', end: 'start' }]).p.endCuts, 'a level beam: plumb is square already');
+  const c = { kind: 'skew', end: 'start', web: 20, flange: 30, back: 0 }, q = make({}, [c]), tw = Math.tan(20 * Math.PI / 180) * W12.d, tf = Math.tan(30 * Math.PI / 180) * W12.bf;
+  ok([0, tf, tf + tw, tw].every((v, i) => near(inset(q.p, 'start')[i], v, 1e-6)), 'an angle both ways: top short by one, back by the other, the corner of both by the sum', inset(q.p, 'start').join());
+  ok([[c, q.p.frame], [{ kind: 'skew', end: 'end', web: -15, flange: 40, back: 12 }, q.p.frame]].every(([x, f]) => { const at = x.end === 'start' ? 0 : 3000, F = Gm.cutFace(x, f, 100, 300, at), r = Gm.faceCut(F, x.end, f, 100, 300, at); return r.kind === 'skew' && near(r.web, x.web, 1e-3) && near(r.flange, x.flange, 1e-3) && near(r.back, x.back, 0.01); }), 'a face read back is the cut it came from');
+  const st = q.m.state, again = Md.readModel(JSON.stringify(st)), m2 = (again.model || again).state.members[0]; ok(m2.cuts.length === 1 && m2.cuts[0].web === 20 && m2.cuts[0].flange === 30, 'kept in the file');
+  q.m.change('x', (tx) => tx.addCut(q.id, { kind: 'plumb', end: 'start' })); ok(q.m.state.members[0].cuts.length === 1 && q.m.state.members[0].cuts[0].kind === 'plumb', 'one to an end: the new one takes its place');
+  let bad = 0; for (const x of [{ kind: 'skew', end: 'start', web: 80, flange: 0 }, { kind: 'skew', end: 'start', web: 0, flange: 0 }, { kind: 'plumb', end: 'middle' }]) { try { q.m.change('b', (tx) => tx.addCut(q.id, x)); } catch { bad++; } } ok(bad === 3, 'over 75°, no angle, no such end: refused');
+  for (const profile of ['W12x26', 'C10X15.3', 'HSS6x4x1/4', 'L4X4X3/8', 'L6X4X3/8']) {   // a mirror takes the cuts along
+    const a = make({ profile, position: 'middle', rotation: 25, end: [2800, 900, 3300] }, [c, { kind: 'skew', end: 'end', web: -10, flange: 25 }]), x0 = a.p; a.m.change('mirror', (tx) => Tr.transformRefs(tx, tx.s, [{ kind: 'member', id: a.id }], Tr.mirrorXf([0, 0], [0, 1])));
+    const y = build(a.m.state).byId.get(a.id), key = (l) => l.map((w) => w.map((v) => Math.round(v) + 0).join()).sort().join(';'), img = (w) => [-w[0], w[1], w[2]], L = (p) => p.profile.loops[0].flatMap(([u, v]) => ['start', 'end'].map((e) => Gm.toWorld(p.frame, Gm.endX(p, e, u, v), u, v, p.voff)));
+    ok(key(L(x0).map(img)) === key(L(y)), profile + ': mirrored, the same steel seen in the mirror');
+  }
+  const mk = Mk.markParts(build((() => { const m = new Md.Model(Md.starterState('Marks')); m.change('s', (tx) => { const add = (y, cut) => { const i = tx.addMember({ type: 'beam', profile: 'W12x26', start: [0, y, 0], end: [3000, y, 0] }); for (const x of cut) tx.addCut(i, x); }; add(0, []); add(1000, [c]); add(2000, [{ ...c, end: 'end' }]); add(3000, [{ ...c, web: -20 }]); }); return m; })().state)); ok(new Set([...mk.partMark.values()]).size >= 2 && mk.parts.some((g) => g.count === 1), 'a cut end has its own mark');
+  const d = Sh.shopDrawing(make({}, [c]).p, { mark: 'b1', count: 1, model: 'x' }), say = d.items.filter((i) => i.k === 'text').map((i) => i.s); ok(say.some((s) => /At the start: cut 20\.0° from square in the web, 30\.0° across the flanges\. Short of the end: top front 113, top back 208, bottom front 0, bottom back 95 mm/.test(s)) && d.dims.some((x) => x.value === 208) && d.dims.some((x) => x.value === 113) && say.some((s) => /^Top flange/.test(s)), 'the shop drawing: the four corners, dimensioned, and a view from above', say.join('|').slice(0, 600));
+  const nc = Nc.writeNc1(make({ end: [3000, 0, 3416] }, [{ kind: 'plumb', end: 'start' }]).p, { mark: 'b1' }); ok(/-7\.89467/.test(nc), 'NC: the saw angle');
+}
+
 section('view cube copies');
 {
   const canon = path.join(APP, '../../modelcraft/dev');
