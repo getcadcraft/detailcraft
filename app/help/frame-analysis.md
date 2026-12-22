@@ -45,7 +45,7 @@ The analysis starts with three: **Dead** (the members' own weight, from their dr
 
 - Beams, columns and braces, each on its work line (the line you drew), with the section's real properties worked out from its outline. Plates, stairs, footings and bolts are not part of the frame.
 - A member is split where another member's end lands on it, so a beam framing into a column at mid-height joins the column there.
-- **Column bases**: fixed (the start) or pinned (held in place and against twisting, free to turn). A base plate always makes a support.
+- **Column bases**: fixed (the start) or pinned (held in place and against twisting, free to turn). A base plate always makes a support; a column without one that stands on a beam is carried by the beam.
 - **Beam ends**: an end plate is rigid, a shear tab is pinned. {{ui:Beam ends with no connection}} sets the rest. **Braces** are pinned at both ends.
 - Select one member, or several (a whole floor of beams), to give their ends, or the bases of columns, a rule of their own. A field reads **Mixed** when the picked members differ and changes nothing until you choose; a choice is written to every picked member in one undo step (in the lab build).
 - A point load's distance from the start of its member can be typed: select the member and change the field beside the load in the list under the Loads block (in the lab build).
@@ -55,7 +55,7 @@ If the frame can move without bending anything — a mechanism, such as pinned b
 
 ## Signs
 
-N > 0 is tension. My > 0 puts the member's local −z side in tension: a beam sagging under gravity has My > 0. Mz > 0 puts the local −y side in tension. Deflection is measured from the straight line between the member's ends. A member's local z points up (for a column: along X); its local axes turn with the member's rotation.
+N > 0 is tension. My > 0 puts the member's local −z side in tension: a beam sagging under gravity has My > 0. Mz > 0 puts the local −y side in tension. Deflection is measured from the straight line between the member's ends, or between two joints along it when that is worse for its length; a free end is measured from the point it hangs from. A member's local z points up (for a column: along X); its local axes turn with the member's rotation.
 
 ## The report
 

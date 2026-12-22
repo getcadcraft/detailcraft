@@ -167,7 +167,9 @@ function joined(ds) {
 /**
  * The deflection of one drawn member under one set; `list` = its analysed pieces in order (indices in the model). Of the straight lines between every
  * two of its nodes, the one with the largest deflection / length: a beam cut by secondary beams counts whole, a continuous beam span by span.
- * A free end is measured from the point the free part hangs from (the first one that takes off at least half of the shear), over the free length.
+ * A free end is measured from the point the free part hangs from (the first one that takes off at least half of the shear; when nothing acts on the
+ * free part, the nearest one if it moves less than half as much as the tip), over the free length. One shorter than a tenth of the member is not judged:
+ * a beam that runs a little past its support is judged by its span.
  *   → { value (mm), L (mm, the length it is measured over), x (mm from the member's start) }
  */
 export function partDeflection(sol, key, list, joints, { n = 24 } = {}) {
@@ -180,16 +182,19 @@ export function partDeflection(sol, key, list, joints, { n = 24 } = {}) {
   let lo = 0, hi = P;
   for (const tip of [P, 0]) {
     if (!joints || !bare(joints, tip === P ? M[list[P - 1]].j : M[list[0]].i)) continue;
-    let root = P - tip;
+    let root = P - tip, quiet = null;            // quiet: the nearest joint with no shear beyond it
     for (let c = 1; c < P; c++) {
       const q = tip === P ? P - c : c, a = ds[q - 1], b = ds[q];
       if (bare(joints, M[list[q]].i)) continue;
       const V = [[last(a.Vy), last(a.Vz)], [b.Vy[0], b.Vz[0]]], [vin, vout] = tip === P ? V : [V[1], V[0]], v2 = vout[0] ** 2 + vout[1] ** 2;
-      if (v2 > 1 && vin[0] * vout[0] + vin[1] * vout[1] < 0.5 * v2) { root = q; break; }
+      if (!(v2 > 1)) quiet ??= q;
+      else if (vin[0] * vout[0] + vin[1] * vout[1] < 0.5 * v2) { root = q; break; }
     }
-    const ut = disp(tip), ur = disp(root);
-    take(Math.hypot(ut[0] - ur[0], ut[1] - ur[1]), Math.abs(s[tip] - s[root]), s[tip]);
-    if (tip === P) hi = root; else lo = Math.max(lo, root);
+    const ut = disp(tip);
+    if (quiet !== null && 2 * Math.hypot(...disp(quiet)) < Math.hypot(...ut)) root = quiet;
+    const ur = disp(root), free = Math.abs(s[tip] - s[root]);
+    if (free >= 0.1 * s[P]) take(Math.hypot(ut[0] - ur[0], ut[1] - ur[1]), free, s[tip]);
+    if (tip === P) hi = quiet ?? root; else lo = quiet ?? root;
   }
   for (let a = lo; a < hi; a++) for (let b = a + 1; b <= hi; b++) {
     const ua = disp(a), ub = disp(b), L = s[b] - s[a];

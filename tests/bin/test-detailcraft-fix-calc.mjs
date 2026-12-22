@@ -143,6 +143,10 @@ await part('deflection of the drawn member', () => {
   // an overhang of 2 m past a 6 m span, 40 kN at the tip: P a² (L + a) / 3 E I = 40e3 · 2000² · 8000 / (3 · 1.698e13) = 25.13 mm over 2 m
   const over = line([0, 6000, 8000], [{ node: 'n0', fix: PIN }, { node: 'n1', fix: ROLL }], [{ type: 'node', node: 'n2', F: [0, 0, -40e3, 0, 0, 0] }]).check(US).members[1].defl;
   near(over.value, 25.13, 0.05, 'the tip of an overhang'); near(over.L, 2000, 1e-6, 'over the overhang');
+  // the load only on the 6 m span, nothing on the part past the support: 5 · 30 · 6000⁴ / (384 E I) = 29.81 mm, whether or not the beam runs on
+  const past = (more, on) => line([0, 3000, 6000, 6000 + more], [{ node: 'n0', fix: PIN }, { node: 'n2', fix: ROLL }], udl([0, 3000, 6000, 6000 + more], 30).slice(0, on), { nodes: [{ id: 's', x: 3000, y: 2000, z: 0 }], members: [{ id: 'k', i: 'n1', j: 's' }] }).check(US).members[0].defl;
+  near(past(500, 2).value, 29.81, 0.05, 'an unloaded end past the support does not hide the span'); near(past(500, 3).L, 6000, 1e-6, 'nor does a short loaded one');
+  near(past(1500, 2).value, 30 * 6000 ** 3 / (24 * 1.698e13) * 1500, 0.05, 'a longer one turns with the support: w L³ / 24 E I · 1500 mm');
 });
 
 await part('free ends', () => {
