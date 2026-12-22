@@ -56,6 +56,17 @@ A field shows **Varies** when the members do not agree. Pick or type a value and
 Number fields in the {{ui:Properties}} panel also take a calculation: `2*450`, `4500/3`, `(1200-2*25)/2`, `6-1/2`. A
 calculation that cannot be read is refused, and the status bar says where it went wrong.
 
+## Lengths in feet and inches
+
+A box that takes a calculation also takes a length with its unit, and turns it into millimeters:
+
+- Feet and inches: `12'-6 1/2"`, `12'6`, `3/4"`, `6 in`, `3 ft 6 in`, `2'`.
+- Metric: `450mm`, `45 cm`, `1.2 m`.
+- In a calculation: `(24'-0")/3`, `12'-6" + 300`. A number with no unit added to a length is millimeters.
+- `24'-6"` is one length. Put spaces around the dash to subtract: `24' - 6"` is 23'-6".
+
+A number with no unit is read as before. The length is kept in millimeters, and the model, drawings, lists and files stay in millimeters. Type a unit only in a box for a length: a box for an angle or a count does not refuse it. Boxes that do not take a calculation do not take a unit either and stay in plain millimeters, such as the spacings in {{ui:Grids}}, {{ui:Levels}} and {{ui:Custom profile}} in the {{ui:Model}} panel and {{ui:Stock lengths (mm)}} in the cut list.
+
 ## Move, rotate or mirror
 
 Select members and footings (a single one works too), then use **Move, rotate, mirror** in the {{ui:Properties}} panel. Connections are not moved on their own: they follow their members. If you move a beam but not its column, the status bar says how many connections now join a moved member to one that stayed, and [Problems](topic:troubleshooting) says if they no longer fit.

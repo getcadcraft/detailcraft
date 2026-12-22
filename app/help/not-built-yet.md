@@ -20,7 +20,7 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 | Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real in every export |
 | Rounded or angled copes, other cuts and fittings | Square copes on I-shapes only |
 | Holes you add to angles and round tubes | Angle holes come from [brace gussets](topic:brace-gussets) only |
-| Imperial input | Type millimeters (25.4 per inch) |
+| Drawings and lists in feet and inches; grids, levels and custom profiles typed in feet and inches | They are in millimeters (25.4 per inch). Most other lengths can be typed in feet and inches ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)) |
 | Editing or removing a custom profile | Add a corrected profile under a new name |
 
 ## Stairs

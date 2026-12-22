@@ -2,7 +2,7 @@
 title: Seleccionar con ventana, mover, girar, reflejar y cambiar varios
 summary: Arrastre una ventana para seleccionar, arrastre las piezas seleccionadas para moverlas, mueva, gire o refleje la selección (o una copia de ella), o cambie el perfil, material, posición o giro de muchos elementos a la vez.
 keywords: lazo, valla, selección a mano alzada, arrastrar, arrastrar y soltar, mover arrastrando, ajuste, ventana, cruce, selección por recuadro, arrastre para seleccionar, seleccionar varios, mover, girar, reflejar, simetría, copiar, cambiar varios, varios elementos, perfil, material, posición, giro, varía, eje
-from: 50b16f9a
+from: a8add895
 ---
 
 Cada una de estas acciones es un solo paso de deshacer: una pulsación de {{key:Mod+Z}} lo deshace todo.
@@ -13,7 +13,7 @@ Cada una de estas acciones es un solo paso de deshacer: una pulsación de {{key:
 - Arrastre **hacia la derecha** para una ventana: toma lo que queda completamente dentro, dibujada con borde continuo.
 - Arrastre **hacia la izquierda** para una ventana de cruce: toma todo lo que toca, dibujada con trazos.
 - Mantenga pulsado {{key:Shift}} al empezar el arrastre para añadir a la selección en lugar de reemplazarla.
-- Una planta o un alzado solo ofrece lo que muestra: las piezas cortadas por encima de la planta, o a más de 1 m de la línea de eje del alzado, no se seleccionan.
+- Una planta o un alzado solo ofrece lo que muestra: las piezas cortadas por encima de la planta, o más lejos de la línea de eje del alzado que su [profundidad](topic:elevation-depth) (1 m salvo que la ajuste), no se seleccionan.
 - {{key:Esc}} durante el arrastre suelta la ventana.
 
 ### Lazo
@@ -53,6 +53,17 @@ Seleccione dos o más elementos. Bajo **Cambiar en todos ellos** en el panel {{u
 Un campo muestra **Varía** cuando los elementos no coinciden. Elija o escriba un valor y cada elemento al que se aplique lo tomará; la barra de estado indica cuántos cambiaron y cuántos conservaron el suyo.
 
 Los campos numéricos del panel {{ui:Propiedades}} también admiten cálculos: `2*450`, `4500/3`, `(1200-2*25)/2`, `6-1/2`. Un cálculo que no se pueda leer se rechaza, y la barra de estado indica dónde está el error.
+
+## Longitudes en pies y pulgadas
+
+Un campo que acepta un cálculo también acepta una longitud con su unidad, y la convierte a milímetros:
+
+- Pies y pulgadas: `12'-6 1/2"`, `12'6`, `3/4"`, `6 in`, `3 ft 6 in`, `2'`.
+- Métricas: `450mm`, `45 cm`, `1.2 m`.
+- En un cálculo: `(24'-0")/3`, `12'-6" + 300`. Un número sin unidad sumado a una longitud son milímetros.
+- `24'-6"` es una sola longitud. Ponga espacios alrededor del guion para restar: `24' - 6"` es 23'-6".
+
+Un número sin unidad se lee como antes. La longitud se guarda en milímetros, y el modelo, los planos, las listas y los archivos siguen en milímetros. Escriba una unidad solo en un campo de longitud: un campo de ángulo o de cantidad no la rechaza. Los campos que no aceptan cálculos tampoco aceptan una unidad y siguen en milímetros sin más, como las separaciones de {{ui:Rejillas}}, {{ui:Niveles}} y {{ui:Perfil a medida}} en el panel {{ui:Modelo}} y {{ui:Longitudes comerciales (mm)}} en la lista de corte.
 
 ## Mover, girar o reflejar
 

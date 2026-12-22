@@ -74,9 +74,9 @@ Los agujeros se ven como tapones oscuros. Son agujeros reales en los archivos NC
 
 El peso del acero no descuenta agujeros ni recortes, y no se incluye el peso de los pernos.
 
-### Solo milímetros
+### Se muestra en milímetros
 
-Todo se escribe y se muestra en milímetros, incluso para perfiles AISC. Los nombres de perfil conservan su forma publicada (W12x50, HSS6x6x1/4).
+Todo se muestra en milímetros, incluso para perfiles AISC. Puede escribir una longitud en pies y pulgadas, y se convierte a milímetros ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)). Los nombres de perfil conservan su forma publicada (W12x50, HSS6x6x1/4).
 
 ### No hay planos que administrar
 

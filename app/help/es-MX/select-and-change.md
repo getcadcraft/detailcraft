@@ -2,7 +2,7 @@
 title: Seleccionar con ventana, desplazar, girar, simetría y cambiar varios
 summary: Arrastre una ventana para seleccionar, arrastre las piezas seleccionadas para desplazarlas, desplace, gire o aplique simetría a la selección (o a una copia), o cambie el perfil, material, posición o rotación de varios miembros a la vez.
 keywords: lazo, lasso, borde, selección a mano alzada, arrastrar, arrastrar y soltar, mover arrastrando, ajuste, ventana, captura, selección por recuadro, arrastrar para seleccionar, seleccionar varios, desplazar, girar, simetría, voltear, copiar, cambiar varios, varios miembros, perfil, material, posición, rotación, varía, línea de rejilla
-from: 50b16f9a
+from: a8add895
 ---
 
 Cada una de estas acciones es un solo paso de deshacer: una vez {{key:Mod+Z}} lo revierte todo.
@@ -13,7 +13,7 @@ Cada una de estas acciones es un solo paso de deshacer: una vez {{key:Mod+Z}} lo
 - Arrastre **hacia la derecha** para una ventana: toma lo que queda completamente dentro, dibujada con borde continuo.
 - Arrastre **hacia la izquierda** para una captura: toma todo lo que toque, dibujada con línea discontinua.
 - Mantenga presionado {{key:Shift}} al iniciar el arrastre para agregar a la selección en lugar de reemplazarla.
-- Una planta o una elevación solo ofrece lo que muestra: las piezas recortadas por encima de la planta, o a más de 1 m de la línea de rejilla de la elevación, no se seleccionan.
+- Una planta o una elevación solo ofrece lo que muestra: las piezas recortadas por encima de la planta, o más lejos de la línea de rejilla de la elevación que su [profundidad](topic:elevation-depth) (1 m salvo que la ajuste), no se seleccionan.
 - {{key:Esc}} durante el arrastre cancela la ventana.
 
 ### Lazo
@@ -53,6 +53,17 @@ Seleccione dos o más miembros. Bajo **Cambiar en todos** en el panel {{ui:Propi
 Un campo muestra **Varía** cuando los miembros no coinciden. Elija o escriba un valor y todos los miembros a los que aplique lo tomarán; la barra de estado dice cuántos cambiaron y cuántos conservaron el suyo.
 
 Los campos numéricos del panel {{ui:Propiedades}} también aceptan un cálculo: `2*450`, `4500/3`, `(1200-2*25)/2`, `6-1/2`. Un cálculo que no se pueda leer se rechaza, y la barra de estado indica dónde está el error.
+
+## Longitudes en pies y pulgadas
+
+Un campo que acepta un cálculo también acepta una longitud con su unidad, y la convierte a milímetros:
+
+- Pies y pulgadas: `12'-6 1/2"`, `12'6`, `3/4"`, `6 in`, `3 ft 6 in`, `2'`.
+- Métricas: `450mm`, `45 cm`, `1.2 m`.
+- En un cálculo: `(24'-0")/3`, `12'-6" + 300`. Un número sin unidad sumado a una longitud son milímetros.
+- `24'-6"` es una sola longitud. Ponga espacios alrededor del guion para restar: `24' - 6"` es 23'-6".
+
+Un número sin unidad se lee como antes. La longitud se guarda en milímetros, y el modelo, los planos, las listas y los archivos siguen en milímetros. Escriba una unidad solo en un campo de longitud: un campo de ángulo o de cantidad no la rechaza. Los campos que no aceptan cálculos tampoco aceptan una unidad y siguen en milímetros sin más, como las separaciones de {{ui:Ejes}}, {{ui:Niveles}} y {{ui:Perfil personalizado}} en el panel {{ui:Modelo}} y {{ui:Longitudes comerciales (mm)}} en la lista de corte.
 
 ## Desplazar, girar o aplicar simetría
 

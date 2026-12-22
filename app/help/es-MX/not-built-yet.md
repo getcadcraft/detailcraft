@@ -19,7 +19,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 | Perforaciones dibujadas como cortes reales en la vista 3D | Las perforaciones se ven como tapones oscuros; son reales en todas las exportaciones |
 | Recortes redondeados o angulados, otros cortes y herrajes | Solo recortes a escuadra en secciones I |
 | Perforaciones que agregue a ángulos y tubos redondos | Las perforaciones de ángulos solo vienen de las [cartelas de contraviento](topic:brace-gussets) |
-| Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
+| Planos y listas en pies y pulgadas; ejes, niveles y perfiles personalizados escritos en pies y pulgadas | Van en milímetros (25.4 por pulgada). Casi todas las demás longitudes se pueden escribir en pies y pulgadas ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)) |
 | Editar o quitar un perfil personalizado | Agregue un perfil corregido con un nombre nuevo |
 
 ## Escaleras

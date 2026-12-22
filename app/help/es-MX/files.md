@@ -79,7 +79,7 @@ El texto del PDF usa la fuente estándar Helvetica. Los caracteres que no tiene 
 
 ## Unidades
 
-DetailCraft trabaja en milímetros en todo: ejes, niveles, coordenadas, perfiles, agujeros y cada exportación. Los nombres de perfil conservan su forma publicada (W12x50 es una designación de EE. UU. aunque sus dimensiones se muestren en mm). Todavía no hay entrada en unidades imperiales.
+DetailCraft trabaja en milímetros en todo: ejes, niveles, coordenadas, perfiles, agujeros y cada exportación. Los nombres de perfil conservan su forma publicada (W12x50 es una designación de EE. UU. aunque sus dimensiones se muestren en mm). También puede escribir una longitud en pies y pulgadas, y se convierte a milímetros ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)).
 
 ## En línea y sin conexión
 

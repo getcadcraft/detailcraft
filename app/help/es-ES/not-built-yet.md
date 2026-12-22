@@ -19,7 +19,7 @@ DetailCraft es una versión temprana. Esta página indica lo que todavía no hac
 | Agujeros dibujados como cortes reales en la vista 3D | Los agujeros se ven como tapones oscuros; son reales en todas las exportaciones |
 | Recortes redondeados o angulados, otros cortes y herrajes | Recortes cuadrados solo en perfiles en I |
 | Agujeros que añada en cantoneras y tubos redondos | Los agujeros de cantonera solo proceden de las [cartelas de diagonal](topic:brace-gussets) |
-| Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
+| Planos y listas en pies y pulgadas; rejillas, niveles y perfiles a medida escritos en pies y pulgadas | Van en milímetros (25.4 por pulgada). Casi todas las demás longitudes se pueden escribir en pies y pulgadas ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)) |
 | Editar o quitar un perfil a medida | Añada un perfil corregido con un nombre nuevo |
 
 ## Escaleras
