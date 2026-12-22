@@ -25,7 +25,7 @@
  * capacity (qa is yours), the footing as a flexible plate on springs (a mat of many columns), seismic detailing (ACI 318-19 chapter 18).
  * Clauses are cited from ACI 318-19 chapters 13 (foundations), 22 (sectional strength), 25 (development), 24.4.3 and 7.6.1 (minimum steel).
  */
-import { BARS, hookLeg } from './rebar.js';
+import { BARS, hookLeg, layout } from './rebar.js';
 import { requiredAs, beamShear } from './frame/rc-aci318.js';
 import { FORMAT as FRAME_FORMAT, VERSION as FRAME_VERSION, cleanFrame } from './frame/frame-model.js';
 import { solveFrame } from './frame/frame-solve.js';
@@ -168,9 +168,9 @@ function lowLoad(Nu, mxu, myu, P, mx, my, L, B) {
 }
 /** Straight development length of a bottom bar in tension (mm), the concrete elements' own (rc/anchorage.js, ACI 318-19 Table 25.4.2.3): clear spacing and cover in mm. */
 export function developmentLength(bar, fy, fc, lambda = 1, clear = Infinity, cover = Infinity) { return develop(bar, { fy, fc, lambda, clear, cover }).value; }
-/** Hook development (mm), ACI 318-19 25.4.3.1 as rc/anchorage.js has it, not in a column's core. s = the bars' spacing: hooks of bars up to #11 at 6 db or more
+/** Hook development (mm), ACI 318-19 25.4.3.1 as rc/anchorage.js has it, not in a column's core. s = the bars' spacing as they are set out (it can be under the typed one): hooks of bars up to #11 at 6 db or more
  *  apart count as confined ones do (Table 25.4.3.2, ψr = 1.0 and not 1.6). */
-export function hookDevelopment(bar, fy, fc, lambda = 1, s = 0) { return hookDevelop(bar, { fy, fc, lambda, confinedHook: bar.db <= 36 && s >= 6 * bar.db }).value; }
+export function hookDevelopment(bar, fy, fc, lambda = 1, s = 0) { return hookDevelop(bar, { fy, fc, lambda, confinedHook: bar.db <= 36 && s >= 6 * bar.db - 1e-6 }).value; }
 
 export function checkFooting(f, loads, soilIn = {}) {
   const soil = { ...SOIL_DEFAULTS, ...soilIn };
@@ -277,8 +277,9 @@ export function checkFooting(f, loads, soilIn = {}) {
     // development of the bars past the critical section (the column face)
     const face = Math.max(...cols.map((k) => (axis === 'x' ? Math.abs(k.x) + k.cx / 2 : Math.abs(k.y) + k.cy / 2))) * 1000;
     const avail = (axis === 'x' ? L : B) / 2 - face - c;
-    const ld = developmentLength(lay.bar, fy, fc, lam, lay.s - lay.bar.db, c);
-    const ldh = f.mat.hooks ? hookDevelopment(lay.bar, fy, fc, lam, lay.s) : Infinity;
+    const at = layout(b - 2 * c - lay.bar.db, lay.s).spacing;
+    const ld = developmentLength(lay.bar, fy, fc, lam, at - lay.bar.db, c);
+    const ldh = f.mat.hooks ? hookDevelopment(lay.bar, fy, fc, lam, at) : Infinity;
     const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
     const need = ld;
     if (avail >= need) checks.push(mk('development-' + axis, 'ACI 318-19 25.4.2.3', need, avail, 'mm', { dir: axis, ld: Math.round(need), avail: Math.round(avail), by: 'straight' }));
@@ -367,8 +368,9 @@ export function checkWallFooting(f, load, soilIn = {}) {
   checks.push(mk('steel-along', 'ACI 318-19 24.4.3, 7.6.1', AsMin, AsAlong, 'mm²/m', { bar: f.mat.barX, s: f.mat.sX, min: Math.round(AsMin), prov: Math.round(AsAlong) }));
   // development of the cross bars past the moment section, on the shorter overhang
   const avail = Math.min(...sides.map((x) => x.over)) - c;
-  const ld = developmentLength(by, fy, fc, lam, f.mat.sY - by.db, c);
-  const ldh = f.mat.hooks ? hookDevelopment(by, fy, fc, lam, f.mat.sY) : Infinity;
+  const at = layout(L - 2 * c - by.db, f.mat.sY).spacing;
+  const ld = developmentLength(by, fy, fc, lam, at - by.db, c);
+  const ldh = f.mat.hooks ? hookDevelopment(by, fy, fc, lam, at) : Infinity;
   const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
   if (avail >= ld) checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: 'straight' }));
   else if (f.mat.hooks && avail >= ldh) checks.push(mk('development-y', 'ACI 318-19 25.4.3.1', ldh, avail, 'mm', { dir: 'y', ld: Math.round(ldh), avail: Math.round(avail), by: 'hook' }));

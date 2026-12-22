@@ -226,11 +226,12 @@ function stationsByRule(x0, x1, zl, es, s, rules, db, issues) {
   };
   if (span <= 2 * zl) { const r = by(rules.ends, span, es, 2, 'ends'); return r.pos.map((p) => x0 + p); }
   const ep = rules.ends ? by(rules.ends, zl, es, 1, 'ends').pos : Array.from({ length: endSteps(zl, es) + 1 }, (_, i) => i * es);   // no end rule: the usual steps
-  if (2 * ep[ep.length - 1] >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
+  const least = rules.ends ? Math.min(es, db + 25) : es;   // a gap between the zones under this has no two stirrups on one another
+  if (2 * ep[ep.length - 1] + least >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
   const a = ep.map((p) => x0 + p), b = ep.map((p) => x1 - p);
   const m0 = a[a.length - 1], m1 = b[b.length - 1], gap = m1 - m0;
   const mid = [];
-  if (rules.mid) { const r = by(rules.mid, gap, s, 2, 'middle'); for (const p of r.pos) if (p > 1e-6 && p < gap - 1e-6) mid.push(m0 + p); }   // the first and last places are the end zones' own
+  if (rules.mid) { const r = by(rules.mid, gap, s, 2, 'middle'); const on = Math.max(db, 1e-6); for (const p of r.pos) if (p >= on && p <= gap - on) mid.push(m0 + p); }   // a place on the end zones' first or last stirrup is that one
   else { const nm = Math.ceil(gap / s - 1e-9); for (let i = 1; i < nm; i++) mid.push(m0 + gap * i / nm); }
   return [...a, ...mid, ...b.reverse()];
 }

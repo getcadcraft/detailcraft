@@ -67,6 +67,10 @@ await part('minimum steel and anchorage of a footing', () => {
   ok(c(125).status === 'fail' && c(125).vars.avail === 725, 'the footing check goes by them', c(125).vars);
   // Table 25.4.3.2: at 6 db (152.4 mm) apart or more ψr is 1.0: 765.7 / 1.6 = 478.6
   ok(c(200).status === 'ok' && c(200).vars.by === 'hook', 'hooks 200 apart need less', c(200).vars); near(c(200).demand, 478.6, 0.1, '#8 hooks 200 apart');
+  // 153 typed is set out in 12 steps over 2000 − 150 − 25.4 = 1824.6: 152.05 apart, under 6 db
+  ok(c(153).status === 'fail', 'the spacing is the one they are set out at', c(153).vars);
+  const wall = (sY) => by(F.checkFooting(foot({ L: 2000, B: 2000, H: 700, mat: { barY: '#8', sY } }), [{ line: true, x: 0, y: 0, t: 400, wall: 'concrete', service: { P: 300 }, strength: { P: 420 } }], {}), 'development-y');
+  ok(wall(153).status === 'fail' && wall(200).status === 'ok' && wall(200).vars.ld === 479, 'the same under a wall', [wall(153)?.vars, wall(200)?.vars]);
 });
 
 await part('factored loads that cannot be right', () => {
@@ -238,6 +242,10 @@ await part('where stirrups and ties stand', () => {
   const s = one(beam(2000, { s: 250, ends: { len: 1200, s: 130 } })).res.info.stations;
   const near2 = E.stations(50, 566.4, 191.7, 128.9, 350);   // 4 · 128.9 = 515.6 of 516.4: not two stirrups 0.8 mm apart
   ok(near2.every((x, i) => !i || (x - near2[i - 1] > 100 && x - near2[i - 1] <= 128.9)), 'nor two of them on one another where the zones just miss', near2);
+  // the same with a rule: 5 · 100 = 500 at each end of 1000.8 (the middle's rule, then the ends')
+  for (const rules of [{ mid: { k: 'nAt', n: 3 } }, { ends: { k: 'nAt', n: 6 } }]) { const x = E.stations(0, 1000.8, 500, 100, 200, rules, 9.5); ok(x.length > 5 && x.every((v, i) => !i || v - x[i - 1] > 50), 'nor with a rule', x); }
+  // three at 350 between zones 700.69 apart: the last is 0.69 mm from the zone's own stirrup
+  const near3 = E.stations(0, 1216.29, 191.7, 128.9, 350, { mid: { k: 'nAt', n: 3 } }, 9.5); ok(near3.length === 7 && near3.every((v, i) => !i || v - near3[i - 1] > 100), "nor one of the middle's on an end zone's", near3);
   ok(s.every((x, i) => !i || (x - s[i - 1] > 50 && x - s[i - 1] <= 130 + 1e-6)), 'zones that meet are one run', s);
   // five fixed places in the middle: the drawing gives the spacing they have, not the 250 typed
   const it = one(beam(8000, { s: 250, rule: { k: 'fixed', n: 5 }, ends: { s: 100, len: 1200 } })), words = [];
