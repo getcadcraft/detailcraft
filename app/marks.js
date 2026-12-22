@@ -116,7 +116,7 @@ function edgeForms(p, c, tol) {
   const at = (m, x, y) => m.at(x, y).map((v) => r(v, tol));
   const texts = c.maps.map((m) => JSON.stringify([
     cones.map((h) => [...at(m, h.x, h.y), ...coneForm(m.flip ? { ...h.cone, side: otherSide(h.cone.side) } : h.cone)].join()).sort(),
-    preps.map((g) => { const { a, b } = edges[g.edge]; return [...at(m, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), prepForm(g, m.flip)].join(); }).sort()]));
+    preps.map((g) => { const { a, b } = edges[g.edge]; return [...at(m, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), r(Math.abs(a[2] || 0), 0.001), prepForm(g, m.flip)].join(); }).sort()]));
   const best = texts.reduce((a, b) => (b < a ? b : a));
   c.sig += '#' + best; c.maps = c.maps.filter((m, i) => texts[i] === best);
 }

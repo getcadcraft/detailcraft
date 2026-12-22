@@ -61,6 +61,9 @@ if (process.argv.includes('--plate-bar')) {   // run by the check at the end, wh
   ok(pair(end(3, 'near')) && pair(end(3, 'far')) && pair(end(1, 'far')), 'one beveled end: the same plate whichever end and face it was drawn on');
   const both = (tx, i) => { const p = plate(tx, i * 500); for (const e of [1, 3]) tx.addPrep(p, { edge: e, type: 'v', angle: 30, land: 2, gap: 2, side: i && e === 3 ? 'far' : 'near' }); return p; };
   ok(!pair(both), 'both ends beveled from one face, or from opposite faces: two pieces');
+  // a half disc: its straight edge and its arc have the same two ends
+  const half = (edge) => (tx, i) => { const p = plate(tx, i * 500, { end: [100, i * 500, 0], outline: { pts: [[0, -100, 1], [0, 100]] } }); tx.addPrep(p, { edge: i ? edge : 0, type: 'v', angle: 30, land: 2, gap: 2, side: 'near' }); return p; };
+  ok(!pair(half(1)) && pair(half(0)), 'a half disc beveled on its arc is not the one beveled on its straight edge');
   const plain = make((tx) => [plate(tx, 0)]);
   ok(!/cone|preps/.test(plain.k.forms.get('part:p1')), 'the form of a plain plate, which kept marks are found by, is as it was');
 }
@@ -75,9 +78,9 @@ if (process.argv.includes('--plate-bar')) {   // run by the check at the end, wh
 
 // ---- two connections back to back on one web ----
 {
-  const joints = (sides, change = {}) => make((tx) => {
-    const c = column(tx);
-    return [c, ...sides.map((s, i) => { const b = beam(tx, { start: [0, 0, 3000], end: [0, s * 4000, 3000] }); return tx.addConnection({ type: 'endplate', beam: b, end: 'start', column: c, params: { tp: 12, allowance: 30, ...(i ? change : {}) } }); })];
+  const joints = (sides, change = {}, o = {}, y = 0) => make((tx) => {
+    const c = column(tx, { ...o, start: [0, y, 0], end: [0, y, 4000] });
+    return [c, ...sides.map((s, i) => { const b = beam(tx, { start: [0, y, 3000], end: [0, y + s * 4000, 3000] }); return tx.addConnection({ type: 'endplate', beam: b, end: 'start', column: c, params: { tp: 12, allowance: 30, ...(i ? change : {}) } }); })];
   });
   const one = joints([1]), two = joints([1, -1]), web = (q) => q.b.byId.get(q.ids[0]).holes, n = one.b.bolts.length;
   eq([web(two).length, two.b.bolts.length], [n, n], 'the web is drilled once and one bolt goes through both plates');
@@ -85,6 +88,9 @@ if (process.argv.includes('--plate-bar')) {   // run by the check at the end, wh
   near(two.b.bolts[0].grip, 33.398, 0.01, 'their grip is both plates and the web'); eq(two.b.bolts[0].length, 70, 'and their length follows');
   near(one.b.bolts[0].grip, 21.398, 0.01, 'one side alone: as it was'); eq(one.b.bolts[0].length, 55, 'one side alone: the length as it was');
   eq(fieldTypes(two.s, two.b, two.k).map((g) => g.bolts.length), fieldTypes(two.s, two.b, two.k).map(() => n), 'both joints show their bolts on their details');
+  eq(two.b.parts.filter((p) => p.type === 'beam').map((p) => Dr.assemblyGeometry(two.b, two.k, p.id).bolts.length), [n, n], 'and both beams list them on their assembly drawings');
+  // a W14x730 web is 78 thick: from head to head 102, wherever the column stands
+  eq([...Array(12).keys()].map((i) => joints([1, -1], {}, { profile: 'W14x730' }, i * 25).b.bolts.length), Array(12).fill(n), 'a thick web, at any place in the model');
   const cached = { }, a = build(two.s, { cache: cached }), b = build(two.s, { cache: cached });
   eq([a.bolts.length, b.bolts.length, b.byId.get(two.ids[0]).holes.length], [n, n, n], 'the same after an edit elsewhere');
   eq(joints([1, -1], { boltD: 24, hole: 27 }).b.bolts.length, 2 * n, 'bolts of two sizes are left to the person');

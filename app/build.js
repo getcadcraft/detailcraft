@@ -51,7 +51,7 @@ const SAME = 0.1;   // mm: two connections' holes or bolts in one place
  * is kept, its grip and length taken over both (`also`: the other connection); the other goes. Bolts of another size or grade are left as they are.
  */
 function shareBolts(bolts) {
-  const at = new Map(), gone = new Set(), cell = (p) => p.map((v) => Math.floor(v / 100));
+  const at = new Map(), gone = new Set(), cell = (p) => p.map((v) => Math.floor(v / 300));   // 300: more than two plates and the thickest web
   bolts.forEach((b, i) => { if (b.conn && b.kind === 'BOLT') { const k = cell(b.head).join(); if (at.has(k)) at.get(k).push(i); else at.set(k, [i]); } });
   for (let i = 0; at.size && i < bolts.length; i++) {
     const b = bolts[i];
