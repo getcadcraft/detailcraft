@@ -1,12 +1,13 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * drawings.js — general-arrangement (GA) and assembly drawings made from the built model, as display
- * lists for pdf.js (one landscape sheet each, mm, y up) and the in-page preview. No DOM.
+ * lists for pdf.js (one sheet each, mm, y up) and the in-page preview. No DOM.
  *
- *   drawingSet(state, built, marks, { date, paper }) → { sheets: [sheet], ref, paper }
- *   paper: a key of paper.js PAPERS (A4–A1, ANSI B–D; default A3, 0.4 D3). Every position on a sheet comes from its
+ *   drawingSet(state, built, marks, { date, paper, block }) → { sheets: [sheet], ref, paper }
+ *   block: 'corner' (the default) or 'side', the title block down the right side (sideblock.js); SHEET.w is then what is left of it.
+ *   paper: a sheet key of paper.js (A4–A0, ANSI B–E, upright, custom; default A3, 0.4 D3). Every position on a sheet comes from its
  *   size: GA views fit the drawing area left by the frame and the title block band; assembly drawings grow their view
- *   rooms with the sheet's height (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
+ *   rooms with the sheet (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
  *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
@@ -42,7 +43,9 @@ import { faceThickness, getProfile } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
-import { paperOf, DEFAULT_PAPER } from './paper.js';
+import { paperOf, withStrip, paperName, DEFAULT_PAPER } from './paper.js';
+import { sideBlock } from './sideblock.js';
+import { dimRec } from './dwgout.js';
 import { t } from './i18n.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
@@ -52,7 +55,7 @@ import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
-export const SHEET = { w: 420, h: 297, key: 'A3', k: 1 };
+export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
 export const SCALES = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000];
 /** The largest standard scale (smallest denominator) at which `size` model mm fits in `room` paper mm. */
 export const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
@@ -60,10 +63,10 @@ const ratio = (n) => '1:' + n;
 const fmt = (v) => String(Math.round(v));
 const PLAN_BAND = 1000;   // an elevation's depth is a setting now (elevdepth.js, DC.132)
 let AREA = { x0: 15, x1: 405, y0: 58, y1: 270 };        // drawing area above the title block band
-function usePaper(key) {
-  const p = paperOf(key);
-  Object.assign(SHEET, { w: p.w, h: p.h, key: p.key, k: p.k });
-  AREA = { x0: 15, x1: p.w - 15, y0: 58, y1: p.h - 27 };
+function usePaper(key, block) {
+  const p = withStrip(paperOf(key), block);
+  Object.assign(SHEET, { w: p.w, h: p.h, key: p.key, k: p.k, strip: p.strip });
+  AREA = { x0: 15, x1: p.w - 15, y0: p.strip ? 16 : 58, y1: p.h - 27 };
 }
 
 const STYLE = {
@@ -75,6 +78,7 @@ const STYLE = {
 /** A display-list builder with dimensions. */
 function sheetBuilder() {
   const items = [], dims = [], labels = [], regions = [];
+  let nDim = 0;   // the dimensions drawn: each one's pieces carry its number (o.dim), its line what it measures (o.dimRec), for dwgout.js
   const S = {
     items, dims, labels, regions,
     /** Where a part or footing is drawn (paper points), for revision clouds (0.4 D19). key 'part:<id>' / 'footing:<id>'. */
@@ -83,34 +87,34 @@ function sheetBuilder() {
       const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
       regions.push({ key, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
     },
-    P(pts, o = {}) { if (pts.length >= 2) items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill }); },
-    T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold }); },
+    P(pts, o = {}) { if (pts.length >= 2) items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) }); },
+    T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}) }); },
     C(c, r, o = {}) { items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null, fill: !!o.fill }); },
     rect(x0, y0, x1, y1, o = {}) { S.P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { ...o, closed: true }); },
     /** Horizontal dimension from paper x1 to x2, dimension line at paper y, extension lines from `from`. */
     dimH(x1, x2, y, from, value, view, out = 0, avoid = null) {
-      const sg = y < from ? -1 : 1;
-      S.P([[x1, from], [x1, y + sg * 1.5]], STYLE.thin); S.P([[x2, from], [x2, y + sg * 1.5]], STYLE.thin);
-      S.P([[x1, y], [x2, y]], STYLE.thin);
-      for (const x of [x1, x2]) S.P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35 });
+      const sg = y < from ? -1 : 1, dim = ++nDim, thin = { ...STYLE.thin, dim };
+      S.P([[x1, from], [x1, y + sg * 1.5]], thin); S.P([[x2, from], [x2, y + sg * 1.5]], thin);
+      S.P([[x1, y], [x2, y]], { ...thin, dimRec: dimRec('h', from, value, x2 - x1) });
+      for (const x of [x1, x2]) S.P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35, dim });
       const label = fmt(value), tw = textWidth(label, 2.2), fits = Math.abs(x2 - x1) >= tw + 1;
       // too short for its figure: the figure goes outside the end nearer the chain's end
       const tx = fits || !out ? (x1 + x2) / 2 : out < 0 ? Math.min(x1, x2) - tw / 2 - 1.2 : Math.max(x1, x2) + tw / 2 + 1.2;
       let ty = y + (fits || out ? 0.8 : -3.2);
       // in a chain, a figure that would sit on the one before steps away from the drawing (small sheets, close holes)
       if (avoid) { for (let i = 0; i < 3 && avoid.some((b) => overlap(b, textBox(label, tx, ty, 2.2, { align: 'center' }))); i++) ty += sg * 2.8; avoid.push(textBox(label, tx, ty, 2.2, { align: 'center' })); }
-      S.T(label, tx, ty, 2.2, { align: 'center' });
+      S.T(label, tx, ty, 2.2, { align: 'center', dim });
       dims.push({ dir: 'h', value: Math.round(value), view });
     },
     dimV(y1, y2, x, from, value, view, out = 0, avoid = null) {
-      const sg = x < from ? -1 : 1;
-      S.P([[from, y1], [x + sg * 1.5, y1]], STYLE.thin); S.P([[from, y2], [x + sg * 1.5, y2]], STYLE.thin);
-      S.P([[x, y1], [x, y2]], STYLE.thin);
-      for (const y of [y1, y2]) S.P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35 });
+      const sg = x < from ? -1 : 1, dim = ++nDim, thin = { ...STYLE.thin, dim };
+      S.P([[from, y1], [x + sg * 1.5, y1]], thin); S.P([[from, y2], [x + sg * 1.5, y2]], thin);
+      S.P([[x, y1], [x, y2]], { ...thin, dimRec: dimRec('v', from, value, y2 - y1) });
+      for (const y of [y1, y2]) S.P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35, dim });
       const label = fmt(value), tw = textWidth(label, 2.2), fits = Math.abs(y2 - y1) >= tw + 1;
       const ty = fits || !out ? (y1 + y2) / 2 : out < 0 ? Math.min(y1, y2) - tw / 2 - 1.2 : Math.max(y1, y2) + tw / 2 + 1.2;
       let tx = x - 0.8;
-      const o = { align: 'center', rot: Math.PI / 2 };
+      const o = { align: 'center', rot: Math.PI / 2, dim };
       if (avoid) { for (let i = 0; i < 3 && avoid.some((b) => overlap(b, textBox(label, tx, ty, 2.2, o))); i++) tx += sg * 2.8; avoid.push(textBox(label, tx, ty, 2.2, o)); }
       S.T(label, tx, ty, 2.2, o);
       dims.push({ dir: 'v', value: Math.round(value), view });
@@ -387,6 +391,13 @@ function titleBlock(S, tb) {
   S.T(t('sheet.tb.footer'), x0 + 2, y0 + 1, 1.7);
 }
 
+/** The same down the right side, with the revisions, where the sheet stands in its approval, and boxes to sign. */
+function sideTitle(S, tb, log, hash, ptb) {
+  const last = log[log.length - 1], status = !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
+  sideBlock(S, SHEET, { title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
+    rows: [[t('sheet.tb.scale'), tb.scale], [t('sheet.tb.date'), tb.date], [t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.sheet'), tb.sheet]], number: [t('sheet.tb.drawing'), tb.number] });
+}
+
 // ---------------------------------------------------------------------------------------------
 // General arrangement
 
@@ -660,9 +671,10 @@ export function assemblySheet(built, marks, row, i) {
   frameOfSheet(S);
   const [ex, eu, ev] = ext;
   // the layout from the sheet (A3: length room 262, depth 48, width 32, front view at 192, top view at 168, end views at
-  // x 362 in rooms 62 × 56, part list and notes from y 104 down): rooms grow with k, dimension gaps stay
+  // x 362 in rooms 62 × 56, part list and notes from y 104 down): rooms grow with k, dimension gaps stay;
+  // on a long low sheet (a custom size) the length keeps to what the height has room for
   const k = SHEET.k, W = SHEET.w, Hs = SHEET.h;
-  const roomX = W - 28 - 62 * k - 68, roomV = 48 * k, roomU = 32 * k;
+  const roomX = Math.min(W, 1.6 * Hs) - 28 - 62 * k - 68, roomV = 48 * k, roomU = 32 * k;
   // scales: length, then depth / width across where they would be too thin to read
   const nx = pickScale(ex[1] - ex[0], roomX);
   let nv = nx, nu = nx;
@@ -1237,8 +1249,8 @@ export function modelRef(state) {
 }
 
 /** Every GA plan and elevation, then every assembly drawing, with title blocks. */
-export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, hiddenLines = true, titleBlock: ptb = null } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7)
-  usePaper(paper);
+export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, block = 'corner', hiddenLines = true, titleBlock: ptb = null } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7)
+  usePaper(paper, block);
   HIDDEN = hiddenLines;
   try { return makeSet(state, built, marks, date, ptb); } finally { usePaper(DEFAULT_PAPER); HIDDEN = true; }
 }
@@ -1354,9 +1366,9 @@ function makeSet(state, built, marks, date, ptb = null) {
     for (const g of r.S.regions) if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key);
     const base = cloudBase(log, hash);
     const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
-    titleBlock(r.S, { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + SHEET.key.replace('-', ' ') });
-    revisionTable(r.S, log);
-    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
+    const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
+    if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb); else { titleBlock(r.S, tb); revisionTable(r.S, log); }
+    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });
   return { sheets, ref, gaCount: nGa, paper: SHEET.key };
 }

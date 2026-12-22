@@ -7,7 +7,7 @@
 import { drawingSet } from './drawings.js';
 import { toPdf } from './pdf.js';
 import { t as tr } from './i18n.js';
-import { PAPER_KEYS, paperLabel, DEFAULT_PAPER } from './paper.js';
+import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey } from './paper.js';
 import { sheetStatus, planIssue } from './issues.js';
 import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
@@ -18,7 +18,7 @@ import { keptFrom } from './kept-marks.js';
 export function mountDrawings(ctx) {
   const { ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm } = ctx;
 
-  function makeDrawings(paper = ctx.settings.paper, titleBlock = null) { return drawingSet(ctx.model.state, ctx.built, ctx.marks, { date: (titleBlock?.use && titleBlock.date) || new Date().toISOString().slice(0, 10), paper, titleBlock }); }
+  function makeDrawings(paper = ctx.settings.paper, titleBlock = null) { return drawingSet(ctx.model.state, ctx.built, ctx.marks, { date: (titleBlock?.use && titleBlock.date) || new Date().toISOString().slice(0, 10), paper, block: ctx.settings.block, titleBlock }); }
   /** The whole set as one PDF and its download: the drawings dialog's "all sheets" button, and the export set's entry (exportSet). */
   async function saveSetPdf(set) {
     const { bytes, missing } = await toPdf(set.sheets, { title: tr('app.dwg.pdf-title', { name: ctx.model.state.name }) });
@@ -65,7 +65,7 @@ export function mountDrawings(ctx) {
     return true;
   }
   ui.dwgPaper.addEventListener('change', () => {
-    setSetting('paper', PAPER_KEYS.includes(ui.dwgPaper.value) ? ui.dwgPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.dwgPaper.value) }));
+    setSetting('paper', isPaperKey(ui.dwgPaper.value) ? ui.dwgPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.dwgPaper.value) }));
     if (ctx.dwgSet && fillDrawings(Number(ui.dwgSheet.value) || 0)) drawList(ui.dwgCanvas, ctx.dwgSet.sheets[Number(ui.dwgSheet.value)]);
   });
   ui.dwgSheet.addEventListener('change', () => { if (ctx.dwgSet) { drawList(ui.dwgCanvas, ctx.dwgSet.sheets[Number(ui.dwgSheet.value)]); syncIssue(); } });
@@ -160,7 +160,7 @@ export function mountDrawings(ctx) {
   function fillShop(partId, at) {
     const date = new Date().toISOString().slice(0, 10);
     const weld = (part) => { const w = ctx.built.welds.find((x) => x.between.includes(part.id)); return w ? tr('app.shop.weld', { size: w.size, where: w.where.toLowerCase() }) : ''; };
-    const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, weld });
+    const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, weld });
     if (!set.sheets.length) { print(tr('app.dwg.empty')); return false; }
     shopSheets = set.sheets;
     const own = partId ? shopSheets.findIndex((s) => s.ids.includes(partId)) : -1;
@@ -179,7 +179,7 @@ export function mountDrawings(ctx) {
   }
   ui.shopSheet.addEventListener('change', () => { if (shopSheets) { showShop(); drawShop(); } });
   ui.shopPaper.addEventListener('change', () => {
-    setSetting('paper', PAPER_KEYS.includes(ui.shopPaper.value) ? ui.shopPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.shopPaper.value) }));
+    setSetting('paper', isPaperKey(ui.shopPaper.value) ? ui.shopPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.shopPaper.value) }));
     if (shopSheets && fillShop(null, Number(ui.shopSheet.value) || 0)) drawShop();
   });
   function drawShop() { if (shopList) drawList(ui.shopCanvas, shopList); }

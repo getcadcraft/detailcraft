@@ -16,7 +16,7 @@ import { SHEET_EXAMPLE, MESH_EXAMPLE, MESH_LAYERS } from './rc/mesh.js';
 import { toCsv } from './csv.js';
 import { elementSheet, bendingSheets } from './rc/sheets.js';
 import { textWidth } from './pdf.js';
-import { paperOf } from './paper.js';
+import { paperOf, paperName } from './paper.js';
 import { modelRef } from './drawings.js';
 
 const mm = (v) => String(Math.round(v));
@@ -402,7 +402,7 @@ export function mountRc(app) {
   // ---------------------------------------------------------------- shop drawings (made again on every change)
   function sheets(only = null) {
     const rb = app.rb(), sch = app.schedule();
-    const paper = paperOf(app.paper());
+    const size = paperOf(app.paper()), paper = size.upright || size.family === 'custom' ? { ...size, key: paperName(size.key) } : size;
     const ref = modelRef(S());
     const date = new Date().toISOString().slice(0, 10);
     const s = rb.settings;

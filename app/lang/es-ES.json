@@ -94,7 +94,7 @@
   "drag.cancel": "Arrastre cancelado: no se movió nada.",
   "set.paper.legend": "Planos",
   "set.paper.label": "Tamaño de hoja",
-  "set.paper.hint": "Los planos y los planos de taller se hacen en esta hoja, apaisada. Una hoja mayor dibuja a una escala mayor; el texto conserva su tamaño. Las ventanas Planos y Plano de taller también pueden cambiarlo.",
+  "set.paper.hint": "Los planos y los planos de taller se hacen en esta hoja: apaisada, vertical o de tamaño personalizado. Una hoja mayor dibuja a una escala mayor; el texto conserva su tamaño. Las ventanas Planos y Plano de taller también pueden cambiarlo.",
   "dwg.paper.label": "Tamaño de hoja",
   "dwg.paper.title": "Tamaño de hoja: los planos se vuelven a hacer en ella",
   "dwg.paper.set": "Los planos y los planos de taller van ahora en {paper}.",
@@ -103,8 +103,8 @@
     "other": "{n} hojas ({paper}) hechas a partir del modelo tal como está ahora (referencia del modelo {ref}). Si cambia el modelo, se vuelven a hacer."
   },
   "shop.note": {
-    "one": "{part}, 1 ud. {paper} apaisada, milímetros.",
-    "other": "{part}, {n} ud. {paper} apaisada, milímetros."
+    "one": "{part}, 1 ud. {paper}, milímetros.",
+    "other": "{part}, {n} ud. {paper}, milímetros."
   },
   "dwg.format.label": "Formato de archivo",
   "dwg.format.title": "PDF para imprimir; DWG o DXF para abrir las hojas en un programa CAD (tamaño real: 1 unidad = 1 mm en el papel)",
@@ -5448,5 +5448,17 @@
   "frame.ps.f.w-l": "Sobrecarga de uso (kN/m)",
   "frame.ps.class.u": "Clase U: sin fisurar en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin fisurar y fisurada.",
-  "frame.ps.class.c": "Clase C: fisurada en servicio."
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "set.block.label": "Cajetín",
+  "set.block.corner": "En la esquina inferior derecha",
+  "set.block.side": "A lo largo del lado derecho",
+  "sheet.side.drawn": "Dibujado",
+  "sheet.side.checked": "Revisado",
+  "sheet.side.approved": "Aprobado",
+  "sheet.side.status": "Estado",
+  "paper.upright": "vertical",
+  "set.paper.custom": "Tamaño personalizado (mm)",
+  "set.paper.custom-w": "Anchura de la hoja personalizada (mm)",
+  "set.paper.custom-h": "Altura de la hoja personalizada (mm)",
+  "set.paper.custom-pick": "Tamaño personalizado (las casillas de abajo)"
 }
