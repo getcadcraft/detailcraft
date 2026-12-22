@@ -33,7 +33,8 @@
  *             the conservative ψr = 1.6, ψo = 1.25 unless the caller says otherwise.
  *   25.4.9.2  ldc = max(0.24·fy·ψr/(λ·√f'c)·db, 0.043·fy·ψr·db) ≥ 200 mm (25.4.9.1), ψr 1.0 (0.75 with ties per 25.4.9.3: not taken)
  *   25.5.2.1  tension lap: Class A = max(1.0·ld, 300), Class B = max(1.3·ld, 300), ld from 25.4.2.1(a) (without its 300 mm floor)
- *   25.5.5.1  compression lap: fy ≤ 420: 0.071·fy·db; fy > 420: (0.13·fy − 24)·db; ≥ 300 mm; f'c < 21 MPa: one third more (25.5.5.2)
+ *   25.5.5.1  compression lap: fy ≤ 420: 0.071·fy·db; fy > 420: (0.13·fy − 24)·db; ≥ 300 mm; fy > 550: nor less than the tension lap
+ *             of 25.5.2.1; f'c < 21 MPa: one third more
  *   25.5.1.1  bars larger than No. 36 are not lap spliced (said as `noLap`)
  * EN 1992-1-1:2004 (recommended values of the nationally determined parameters):
  *   3.1.2 Table 3.1  fctm = 0.30·fck^(2/3) (≤ C50/60), 2.12·ln(1 + fcm/10) above (fcm = fck + 8); fctk,0.05 = 0.7·fctm
@@ -42,7 +43,7 @@
  *                    taken no higher than C60/75's
  *   8.4.3 (8.3)      lb,rqd = (φ/4)·(σsd/fbd)
  *   8.4.4 (8.4)      lbd = α1·α2·α3·α4·α5·lb,rqd ≥ lb,min; Table 8.2: α1 = 0.7 for a hook with cd > 3φ (else 1.0), α2 = 1 − 0.15·(cd − φ)/φ
- *                    within 0.7…1.0 (straight bars in tension; 1.0 in compression), α3 = α4 = α5 = 1.0 here; α2·α3·α5 ≥ 0.7 (8.5)
+ *                    for a straight bar and 1 − 0.15·(cd − 3φ)/φ for a hooked one, within 0.7…1.0 (tension; 1.0 in compression), α3 = α4 = α5 = 1.0 here; α2·α3·α5 ≥ 0.7 (8.5)
  *   8.4.4 (8.6/8.7)  lb,min = max(0.3·lb,rqd, 10φ, 100 mm) in tension; max(0.6·lb,rqd, 10φ, 100 mm) in compression
  *   8.7.3 (8.10)     l0 = α1·α2·α3·α5·α6·lb,rqd ≥ l0,min = max(0.3·α6·lb,rqd, 15φ, 200 mm) (8.11);
  *                    α6 = (ρ1/25)^0.5 within 1.0…1.5 (Table 8.3), ρ1 = % of bars lapped within 0.65·l0 of the lap's middle
@@ -80,7 +81,7 @@ export function lbRqd(bar, o) {
   return { value: bar.db / 4 * sigma / f.value, sigma, fbd: f };
 }
 const cdOf = (bar, o) => Math.max(0, Math.min((o.clear ?? Infinity) / 2, o.cover ?? Infinity));
-const alpha2 = (bar, o) => (o.compression ? 1.0 : clamp(1 - 0.15 * (Math.min(cdOf(bar, o), 1e6) - bar.db) / bar.db, 0.7, 1.0));
+const alpha2 = (bar, o) => (o.compression ? 1.0 : clamp(1 - 0.15 * (Math.min(cdOf(bar, o), 1e6) - (o.hooked ? 3 : 1) * bar.db) / bar.db, 0.7, 1.0));   // EN 1992-1-1 Table 8.2: cd − φ for a straight bar, cd − 3φ for any other
 
 /** Development (anchorage) length of a straight bar (mm). */
 export function develop(bar, oIn = {}) {
@@ -139,8 +140,10 @@ export function lap(bar, oIn = {}) {
   if (o.compression) {
     let v = o.fy <= 420 ? 0.071 * o.fy * bar.db : (0.13 * o.fy - 24) * bar.db;
     v = Math.max(v, 300);
+    const lst = o.fy > 550 ? lap(bar, { ...o, compression: false }).value : 0;   // 25.5.5.1(c)
+    v = Math.max(v, lst);
     if (o.fc < 21) v *= 4 / 3;
-    return { value: v, clause: ACI + ' 25.5.5.1', min: 300, noLap, terms: { fy: o.fy, "f'c < 21": o.fc < 21 ? 'yes' : 'no' } };
+    return { value: v, clause: ACI + ' 25.5.5.1', min: 300, noLap, terms: { fy: o.fy, "f'c < 21": o.fc < 21 ? 'yes' : 'no', ...(lst ? { 'ℓst': r1(lst) } : {}) } };
   }
   const d = develop(bar, { ...o, compression: false });
   const f = o.lapClass === 'A' ? 1.0 : 1.3;

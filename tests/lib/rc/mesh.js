@@ -105,13 +105,30 @@ function wiresIn(T, [a0, b0, a1, b1]) {
   for (let j = 0; ; j++) { const a = T.ohL0 + j * T.pC; if (a > T.length - T.ohL1 + EPS) break; if (a >= a0 - EPS && a <= a1 + EPS) as.push(a); }
   return { bs, as };
 }
+/** The parts of [s, e] left when the intervals [a, b] are taken out. */
+function leftOver(s, e, holes) {
+  let runs = [[s, e]];
+  for (const [a, b] of holes) runs = runs.flatMap(([p, q]) => (b <= p + EPS || a >= q - EPS ? [[p, q]] : [[p, a], [b, q]].filter(([x, y]) => y - x > EPS)));
+  return runs;
+}
+/** The runs of a sheet's wires with its cut-outs taken out (local rectangles): { L: [[b, a0, a1]], C: [[a, b0, b1]] }. */
+function wireRuns(T, local, cuts = []) {
+  const { bs, as } = wiresIn(T, local), [a0, b0, a1, b1] = local;
+  return {
+    bs, as,
+    L: bs.flatMap((b) => leftOver(a0, a1, cuts.filter((h) => b > h[1] + EPS && b < h[3] - EPS).map((h) => [h[0], h[2]])).map(([s, e]) => [b, s, e])),
+    C: as.flatMap((a) => leftOver(b0, b1, cuts.filter((h) => a > h[0] + EPS && a < h[2] - EPS).map((h) => [h[1], h[3]])).map(([s, e]) => [a, s, e])),
+  };
+}
+const areaOf = (rects) => rects.reduce((s, q) => s + (q[2] - q[0]) * (q[3] - q[1]), 0);
 const wireArea = (d) => Math.PI * d * d / 4;
 
 /**
  * Lays one mesh layer of a slab or wall. F = panelFrame(el). Returns
  *   { key, face, cover, type, lapSide, lapEnd, area: [u0, v0, u1, v1], pieces: [piece], sheets (touching the area), removed (taken out), dropped (slivers),
  *     heights: { outer, inner } (from the face, mm), n: { outer, inner } (through the thickness from face 0), areaLaid, steel kg of what is laid }
- *   piece = { sheet, row, col, rect: [u0, v0, u1, v1] (panel), local: [a0, b0, a1, b1] (sheet frame), length, width, full, nL, nC, wireLength, weight, mark }
+ *   piece = { sheet, row, col, rect: [u0, v0, u1, v1] (panel), local: [a0, b0, a1, b1] (sheet frame), length, width, full, nL, nC, wireLength, weight, mark, cuts?: [[u0, v0, u1, v1]] }
+ *   cuts = the openings cut out of a sheet that stays in one piece round them. An opening right across a sheet leaves two pieces.
  */
 export function layMesh(F, el, key) {
   const m = el.mesh?.[key];
@@ -163,19 +180,29 @@ export function layMesh(F, el, key) {
     const whole = [sa, sb, sa + T.length, sb + T.width];
     const clip = [Math.max(whole[0], area[0]), Math.max(whole[1], area[1]), Math.min(whole[2], area[2]), Math.min(whole[3], area[3])];
     if (clip[2] - clip[0] <= EPS || clip[3] - clip[1] <= EPS) continue;
+    // an opening right across the sheet leaves separate pieces; any other is cut out of it and its wires run on round the opening
     let parts = [clip];
-    for (const h of holes) parts = parts.flatMap((p) => minus(p, h));
-    const intact = parts.length === 1 && Math.abs(parts[0][0] - whole[0]) < EPS && Math.abs(parts[0][1] - whole[1]) < EPS && Math.abs(parts[0][2] - whole[2]) < EPS && Math.abs(parts[0][3] - whole[3]) < EPS;
+    const across = (p, h) => (h[0] <= p[0] + EPS && h[2] >= p[2] - EPS) || (h[1] <= p[1] + EPS && h[3] >= p[3] - EPS);
+    for (let again = true; again;) {   // a piece left by one opening may be crossed by another
+      const next = parts.flatMap((p) => { const h = holes.find((q) => across(p, q) && !(minus(p, q).length === 1 && minus(p, q)[0] === p)); return h ? minus(p, h) : [p]; });
+      again = next.length !== parts.length || next.some((p, i) => p !== parts[i]);
+      parts = next;
+    }
     for (const p of parts) {
+      const cut = holes.map((h) => [Math.max(h[0], p[0]), Math.max(h[1], p[1]), Math.min(h[2], p[2]), Math.min(h[3], p[3])]).filter((h) => h[2] - h[0] > EPS && h[3] - h[1] > EPS);
+      const intact = !cut.length && parts.length === 1 && [0, 1, 2, 3].every((i) => Math.abs(p[i] - whole[i]) < EPS);
       const len = p[2] - p[0], wid = p[3] - p[1];
       if (len < T.pC - EPS || wid < T.pL - EPS) { res.dropped++; continue; }   // narrower than one pitch: not a sheet
       const local = [p[0] - sa, p[1] - sb, p[2] - sa, p[3] - sb];
-      const { bs, as } = wiresIn(T, local);
+      const lc = cut.map((h) => [h[0] - sa, h[1] - sb, h[2] - sa, h[3] - sb]);
+      const { bs, as, L: runL, C: runC } = wireRuns(T, local, lc);
       if (!bs.length || !as.length) { res.dropped++; continue; }
-      const wireLength = bs.length * len + as.length * wid;
-      const weight = (bs.length * len * wireArea(T.dL) + as.length * wid * wireArea(T.dC)) * STEEL_DENSITY * 1e-9;
-      res.pieces.push({ sheet: k, row: c.row, col: c.col, rect: toPanel(p), local, length: len, width: wid, full: intact, nL: bs.length, nC: as.length, wireLength, weight, mark: '' });
-      res.areaLaid += len * wid; res.weight += weight;
+      const sum = (runs) => runs.reduce((s, w) => s + w[2] - w[1], 0), lenL = sum(runL), lenC = sum(runC);
+      const wireLength = lenL + lenC;
+      const weight = (lenL * wireArea(T.dL) + lenC * wireArea(T.dC)) * STEEL_DENSITY * 1e-9;
+      const area = areaOf(cut.reduce((rs, h) => rs.flatMap((q) => minus(q, h)), [p]));
+      res.pieces.push({ sheet: k, row: c.row, col: c.col, rect: toPanel(p), local, length: len, width: wid, full: intact, nL: bs.length, nC: as.length, wireLength, weight, area, mark: '', ...(cut.length ? { cuts: cut.map(toPanel), localCuts: lc } : {}) });
+      res.areaLaid += area; res.weight += weight;
     }
   }
   return res;
@@ -183,6 +210,9 @@ export function layMesh(F, el, key) {
 
 const sizeKey = (T) => [T.dL, T.dC, T.pL, T.pC, T.length, T.width, T.ohL0, T.ohL1, T.ohC0, T.ohC1, T.outer].join('/');
 const letters = (n) => { let s = ''; n++; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(97 + r) + s; n = Math.floor((n - 1) / 26); } return s; };
+
+/** Where the openings are cut in a piece: two sheets of one size with different cut-outs are different pieces. */
+const cutKey = (p) => (p.localCuts ? '|' + p.localCuts.map((h) => h.map((v, i) => Math.round(v - p.local[i % 2])).join(',')).sort().join(';') : '');
 
 /** Marks over a whole structure's laid layers: M1, M2 for full sheets by type; M1a, M1b … for the cut sizes of a type. Sets piece.mark. */
 export function assignMarks(laids) {
@@ -194,7 +224,7 @@ export function assignMarks(laids) {
     const k = sizeKey(L.type), base = markOf(L.type), cm = cuts.get(k);
     for (const p of L.pieces) {
       if (p.full) { p.mark = base; continue; }
-      const ck = Math.round(p.length) + 'x' + Math.round(p.width) + ':' + p.nL + '/' + p.nC;
+      const ck = Math.round(p.length) + 'x' + Math.round(p.width) + ':' + p.nL + '/' + p.nC + cutKey(p);
       if (!cm.has(ck)) cm.set(ck, base + letters(cm.size));
       p.mark = cm.get(ck);
     }
@@ -212,7 +242,7 @@ export function meshList(laids) {
       const key = p.mark + '|' + Math.round(p.length) + 'x' + Math.round(p.width) + '|' + p.nL + '/' + p.nC;
       let r = rows.get(key);
       if (!r) { r = { mark: p.mark, full: p.full, type: T, length: p.length, width: p.width, nL: p.nL, nC: p.nC, count: 0, areaLaid: 0, areaBought: 0, weight: 0 }; rows.set(key, r); }
-      r.count++; r.areaLaid += p.length * p.width; r.areaBought += full; r.weight += p.weight;
+      r.count++; r.areaLaid += p.area; r.areaBought += full; r.weight += p.weight;
     }
   }
   const list = [...rows.values()].sort((a, b) => a.mark.localeCompare(b.mark, 'en', { numeric: true }));
@@ -224,14 +254,14 @@ export function meshList(laids) {
 export function meshWires(F, L, piece) {
   const T = L.type;
   const [a0, b0] = piece.local, [u0, v0, u1, v1] = piece.rect;
-  const { bs, as } = wiresIn(T, piece.local);
+  const { L: runL, C: runC } = wireRuns(T, piece.local, piece.localCuts);
   const P = (u, v, n) => [F.O[0] + F.eu[0] * u + F.ev[0] * v + F.en[0] * n, F.O[1] + F.eu[1] * u + F.ev[1] * v + F.en[1] * n, F.O[2] + F.eu[2] * u + F.ev[2] * v + F.en[2] * n];
   const nL = T.outer === 'L' ? L.n.outer : L.n.inner, nC = T.outer === 'L' ? L.n.inner : L.n.outer;
   const out = [];
   // the piece's panel rectangle holds the local one mirrored or not: the local a runs from the rectangle's start edge in the layer's direction
   const fu = L.flip[0], fv = L.flip[1];
   const mapU = (a) => (fu ? u1 - (a - a0) : u0 + (a - a0)), mapV = (b) => (fv ? v1 - (b - b0) : v0 + (b - b0));
-  for (const b of bs) out.push([P(fu ? u1 : u0, mapV(b), nL), P(fu ? u0 : u1, mapV(b), nL), T.dL, 'L', T.outer === 'L']);
-  for (const a of as) out.push([P(mapU(a), fv ? v1 : v0, nC), P(mapU(a), fv ? v0 : v1, nC), T.dC, 'C', T.outer === 'C']);
+  for (const [b, s, e] of runL) out.push([P(mapU(s), mapV(b), nL), P(mapU(e), mapV(b), nL), T.dL, 'L', T.outer === 'L']);
+  for (const [a, s, e] of runC) out.push([P(mapU(a), mapV(s), nC), P(mapU(a), mapV(e), nC), T.dC, 'C', T.outer === 'C']);
   return out;
 }

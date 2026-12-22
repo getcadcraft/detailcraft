@@ -3888,7 +3888,7 @@
   "rc.lp.free.bot": "Bottom bars",
   "rc.lp.free.remove": "Remove",
   "rc.lp.free.added": "Zone added. Laps keep out of it; a lap that cannot is listed under the checks with its place.",
-  "rc.lp.note": "Staggered: every other bar laps further along, 1.3 lap lengths from its neighbor, so no more than half the bars lap at one section; the lap length is worked out for that share (EN 1992-1-1: ρ1 in Table 8.3; ACI 318-19: the class set in Settings, Class A is allowed only with at most half the bars lapped and twice the steel needed, which is yours to confirm). At positions: every bar laps at the places typed, measured to the middle of the lap. Positions and zones are measured along the member (a beam from its start, a column from its base, a slab or wall along the bar from the edge). Drawing: side by side sets the lapped piece one bar diameter beside the other; the two one-line choices keep both on one line and add the marks. This changes the bars in the 3-D view and the IFC file; cut lengths and weights do not change.",
+  "rc.lp.note": "Staggered: every other bar laps further along, 1.3 lap lengths from its neighbor, so no more than half the bars lap at one section; the lap length is worked out for that share (EN 1992-1-1: ρ1 in Table 8.3; ACI 318-19: the class set in Settings, Class A is allowed only with at most half the bars lapped and twice the steel needed, which is yours to confirm). At positions: every bar laps at the places typed, measured to the middle of the lap. Positions and zones are measured along the member (a beam from its start, a column from its base, a slab or wall along the bar from the edge). Drawing: side by side sets the lapped piece against the other, one bar diameter away (in a beam, toward the middle of its depth); the two one-line choices keep both on one line and add the marks. This changes the bars in the 3-D view and the IFC file; cut lengths and weights do not change.",
   "rc.laps.at": "At (mm)",
   "rc.laps.bars": "Bars lapped",
   "rc.undo.lapplan": "Change laps",
@@ -5579,5 +5579,17 @@
   "frame.ps.f.w-l": "Live load (kN/m)",
   "frame.ps.class.u": "Class U: uncracked in service.",
   "frame.ps.class.t": "Class T: in transition between uncracked and cracked.",
-  "frame.ps.class.c": "Class C: cracked in service."
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "rebar.warn.starter-hooks-out": "The starter hooks reach {over} mm past the side of the footing: use a smaller bar, move the starters in or make the footing larger.",
+  "rc.sheet.bbs.sub.one": "The bars of {name} alone by mark: counts and weights are for this element. Dimensions out to out in mm.",
+  "fnd.err.nosize": "No loads were taken for {list}: the size of a column there is not known. Add its load by hand.",
+  "corbel.chk.friction-fy": "Shear friction is worked out with fy {used} MPa, not the {fy} MPa typed: the code allows no more there.",
+  "rc.chk.trim-short": "Opening {n}: {each} {bar} trimmers asked for each side; {one} fit on one side and {two} on the other, and they run {reach} mm past the opening of the {ld} mm needed. Add the missing steel or move the opening",
+  "fnd.chk.hogging": "Bending with tension on top {dir}, between the columns: {Mu} kN·m/m against {cap} kN·m/m the plain concrete carries. The footing has no top bars. {status}.",
+  "fnd.chk.strength-low": "The factored vertical load ({Pu} kN) is less than the service load ({P} kN): the strength checks may miss the combination that governs.",
+  "fnd.chk.strength-uplift": "The factored loads pull the footing up ({P} kN): the strength checks do not cover uplift.",
+  "fnd.chk.mat-liftoff": "Part of the mat ({pct}%) lifts off the soil; the springs there were let go.",
+  "fnd.chk.mat-lift": "The mat lifts off the soil and no contact that balances the loads was found: no numbers.",
+  "fnd.set-none": "None: no strength checks",
+  "fnd.wall.surcharge-note": "The surcharge pushes the wall, but its weight over the heel does not count as holding it: that load may not be there. The base pressure is the worse of with that weight and without it."
 }

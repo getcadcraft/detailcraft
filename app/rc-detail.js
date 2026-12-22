@@ -18,7 +18,7 @@ import { BARS } from './rebar.js';
 import { cleanElement, cleanSettings, elementBars, checkElement, bodyOf, SETTINGS_DEFAULTS, DEFAULTS, KINDS } from './rc/elements.js';
 import { rcSchedule } from './rc/schedule.js';
 import { cleanSheetType, assignMarks, meshList } from './rc/mesh.js';
-import { cleanLoose, classify } from './rc/loose.js';
+import { cleanLoose, classify, bendKey } from './rc/loose.js';
 import { outDims, centerLength } from './rc/bars.js';
 import { t } from './i18n.js';
 
@@ -97,10 +97,15 @@ export function rcLabels(rc) {
 /** What a bar does, in words, for the schedule's "used for" column. */
 export function roleText(el, g) {
   const base = g.role.replace(/:.*$/, '');
-  if (el.kind === 'loose') return g.hostName ? t('rc.role.loose-in', { host: g.hostName }) : t('rc.role.loose');
+  if (el.kind === 'loose') return (g.hostName ? t('rc.role.loose-in', { host: g.hostName }) : t('rc.role.loose')) + (g.bends ? ': ' + g.bends : '');
   return t('rc.role.' + base) + ' (' + t('rc.kind.' + el.kind).toLowerCase() + ')';
 }
 
+/** The bends of a bar with no standard shape, as the schedule shows them: "45° / −45°" (− = back the other way), "90° ∠30°" (its plane turned 30°). */
+function bendText(pts) {
+  let way = 1;
+  return bendKey(pts).map(({ a, d }) => { if (d === 180) way = -way; return (way < 0 ? '−' : '') + a + '°' + (d && d !== 180 ? ' ∠' + String(d).replace('-', '−') + '°' : ''); }).join(' / ');
+}
 /** Loose bars as groups (identical bars of one host together), for the schedule, the view and the IFC writer. */
 export function looseGroups(list) {
   const groups = [], byKey = new Map();
@@ -108,11 +113,12 @@ export function looseGroups(list) {
     const bar = barOf(b.bar);
     if (!bar) continue;
     const shape = classify(b.pts);
-    const dims = outDims(shape === 'T' || shape === 'K' || shape === 'S' || shape === 'L' || shape === 'U' ? shape : 'K', b.pts, bar, b.rc);
+    const dims = outDims(shape, b.pts, bar, b.rc);
     const length = centerLength(b.pts, b.rc);
-    const key = [b.bar, shape, b.mark || '', b.host?.guid || '', ...Object.values(dims).map((v) => Math.round(v)), Math.round(length)].join('|');
+    const bends = shape === 'K' ? bendText(b.pts) : '';
+    const key = [b.bar, shape, bends, b.mark || '', b.host?.guid || '', ...Object.values(dims).map((v) => Math.round(v)), Math.round(length)].join('|');
     let g = byKey.get(key);
-    if (!g) { g = { role: 'loose', bar: b.bar, shape, dims, length, rc: b.rc, polys: [], ids: [], count: 0, mark: b.mark || '', hostName: b.host?.name || '', host: b.host || null }; byKey.set(key, g); groups.push(g); }
+    if (!g) { g = { role: 'loose', bar: b.bar, shape, bends, dims, length, rc: b.rc, polys: [], ids: [], count: 0, mark: b.mark || '', hostName: b.host?.name || '', host: b.host || null }; byKey.set(key, g); groups.push(g); }
     g.polys.push(b.pts); g.ids.push(b.id); g.count++;
   }
   return groups;
@@ -156,7 +162,8 @@ export function mergeSchedule(foot, rcs) {
 const r1 = (v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v);
 /** A check in words. */
 export function checkText(c) {
-  const vars = { ...c.vars, clause: c.clause, found: r1(c.found?.value), req: r1(c.req?.value), unit: c.req?.unit === 'pct' ? '%' : c.req?.unit || '' };
+  const rnd = c.req?.unit === 'pct' ? (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v) : r1;   // 0.17 % against 0.18 % must not read as 0.2 and 0.2
+  const vars = { ...c.vars, clause: c.clause, found: rnd(c.found?.value), req: rnd(c.req?.value), unit: c.req?.unit === 'pct' ? '%' : c.req?.unit || '' };
   if (vars.role) vars.role = t('rc.role.' + String(vars.role).replace(/:.*$/, ''));
   if (vars.end !== undefined) vars.end = t(vars.end ? 'rc.end.end' : 'rc.end.start');
   if (vars.zone) vars.zone = t('rc.zone.' + vars.zone);

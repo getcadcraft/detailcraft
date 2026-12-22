@@ -11,7 +11,7 @@
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { BARS, BAR_SETS, BAR_SOURCE, BAR_SOURCE_BS } from './rebar.js';
-import { DEFAULTS, checkText, barOf, meshTable } from './rc-detail.js';
+import { DEFAULTS, checkText, barOf, meshTable, roleText } from './rc-detail.js';
 import { SHEET_EXAMPLE, MESH_EXAMPLE, MESH_LAYERS } from './rc/mesh.js';
 import { toCsv } from './csv.js';
 import { elementSheet, bendingSheets } from './rc/sheets.js';
@@ -400,6 +400,12 @@ export function mountRc(app) {
   }
 
   // ---------------------------------------------------------------- shop drawings (made again on every change)
+  /** The schedule rows of one element: the marks of the whole structure, the count and the weight of this element alone. */
+  function rowsOf(sch, it) {
+    const n = new Map(), roles = new Map();
+    for (const { group, mark } of (it && sch.byElement.get(it.el.id)) || []) { n.set(mark, (n.get(mark) || 0) + group.count); roles.set(mark, (roles.get(mark) || new Set()).add(roleText(it.el, group))); }
+    return sch.rcRows.filter((r) => n.has(r.mark)).map((r) => ({ ...r, count: n.get(r.mark), totalLength: r.length * n.get(r.mark), totalWeight: r.unitWeight * n.get(r.mark), roles: [...roles.get(r.mark)] }));
+  }
   function sheets(only = null) {
     const rb = app.rb(), sch = app.schedule();
     const paper = paperOf(app.paper());
@@ -409,15 +415,15 @@ export function mountRc(app) {
     const base = { paper, textWidth, w: (k, v) => t(k, v), model: S().name, ref, date, bar: barOf, barLabel: app.barLabel, shapeCode: app.shapeCode, scheduleDims: app.scheduleDims, codeName: t('rc.code.' + s.code) };
     const items = rb.items.filter((it) => !only || it.el.id === only);
     const out = [];
-    const total = items.length + Math.max(1, Math.ceil((only ? (sch.byElement.get(only) || []).length : sch.rows.length) / Math.max(8, Math.floor((paper.h - 110) / 9))));
+    const rows = only ? rowsOf(sch, items[0]) : sch.rows;
+    const total = items.length + Math.max(1, Math.ceil(rows.length / Math.max(8, Math.floor((paper.h - 110) / 9))));
     items.forEach((it, i) => {
       const marks = sch.byElement.get(it.el.id) || [];
       const notes = [t('rc.sheet.note.cover', { cover: it.el.kind === 'slab' ? mm(it.el.cover.bot) + ' / ' + mm(it.el.cover.top) : mm(it.el.cover) }), t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }),
         t('rc.sheet.note.checks', { n: it.checks.filter((c) => c.status === 'fail').length })];
       out.push(elementSheet({ el: { ...it.el, name: rb.labels.get(it.el.id) }, res: it.res, marks, notes, n: i + 1, total }, base));
     });
-    const rows = only ? sch.rcRows.filter((r) => r.elements.includes(only)) : sch.rows;
-    out.push(...bendingSheets(rows, { ...base, first: items.length, total, codesName: '' }));
+    out.push(...bendingSheets(rows, { ...base, first: items.length, total, codesName: '', ...(only && items[0] ? { sub: t('rc.sheet.bbs.sub.one', { name: rb.labels.get(only) }) } : {}) }));
     return out;
   }
   let dlg = null, list = [], off = null;

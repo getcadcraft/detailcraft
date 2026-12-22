@@ -2,7 +2,7 @@
 title: Referencia de varillas
 summary: Tamaños de barra, dimensiones de ganchos, códigos de forma, longitudes de corte y columnas de la tabla de doblado que usa DetailCraft.
 keywords: varilla, tamaños de barra, ganchos, diámetro de doblado, códigos de forma, longitud de corte, tabla de doblado, lista de barras, astm a615, aci 318
-from: 1583535e
+from: 34a8bc93
 ---
 
 ## Tamaños de barra
@@ -46,7 +46,7 @@ Si el gancho de una barra de malla no cabe en el peralte de la zapata dentro del
 
 ## Formas
 
-DetailCraft guarda tres formas. La tabla de doblado las imprime como códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Configuración de DetailCraft](topic:settings) ({{ui:Varilla}}).
+Las barras de zapata tienen tres formas. La tabla de doblado las imprime como códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Configuración de DetailCraft](topic:settings) ({{ui:Varilla}}).
 
 | Código | Forma | Dimensiones |
 |---|---|---|
@@ -55,6 +55,8 @@ DetailCraft guarda tres formas. La tabla de doblado las imprime como códigos de
 | U | Dos dobleces de 90° del mismo lado | A = tramo central, B y C = las dos patas, de exterior a exterior |
 
 Las barras de malla con {{ui:Ganchos en los extremos}} activado son U; si no, S. Las barras de arranque con {{ui:Gancho en la parte inferior}} activado son L; si no, S.
+
+Los estribos y amarres cerrados de vigas y columnas son de forma T, o T90 cuando sus ganchos son de 90° en lugar de 135°: A y B son el ancho y el alto exteriores, C la cola recta del gancho.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|
@@ -82,7 +84,11 @@ En barras BS 4449, la longitud de corte es la fórmula de BS 8666 del código de
 | Barras de arranque caben | La retícula de arranque cabe dentro del recubrimiento | Se rechaza si no |
 | Separación libre | Al menos el mayor de 25.4 mm y db (ACI 318-19 25.2.1; no se verifica el tamaño del agregado) | Advertencia |
 | Peralte del gancho | La pata del gancho cabe en el peralte dentro del recubrimiento | Advertencia, pata acortada |
-| Ganchos de arranque | Los ganchos no invaden el recubrimiento | Advertencia |
+| Ganchos de arranque | Cada gancho queda fuera del recubrimiento, y dentro del concreto, en el lado hacia el que apunta | Advertencia |
+
+## Traslapes en varillas largas
+
+Una varilla más larga que el largo comercial se corta en piezas que se traslapan. La longitud de traslape es la del código: ACI 318-19 25.5.2.1 (clase A o clase B según la proporción de varillas traslapadas en una sección y el acero dispuesto) y EN 1992-1-1 8.7.3 (α6 según la proporción traslapada, de 1.0 a 1.5). Con el patrón escalonado se traslapa como máximo la mitad de las varillas en una sección, así que la longitud se calcula para esa proporción. Las piezas de distinta longitud reciben sus propias marcas de varilla, y la tabla pesa cada traslape. Véase "Dónde van los traslapes" en [Detallar concreto armado](topic:reinforced-concrete#where-the-laps-go).
 
 ## Columnas de la tabla de doblado
 

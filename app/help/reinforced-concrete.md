@@ -43,7 +43,7 @@ Select the element (in the view, or its name in the {{ui:Concrete}} tab). The {{
 
 Each change is one undo step. A change that cannot be built is refused and the status bar says why, for example "The opening does not fit inside the element with its cover."
 
-Stirrups and ties are closed, with both hooks at one corner. A beam's bars run into a concrete column at its ends to the column's far face less cover; where no column is there, give the {{ui:Support length at the start (mm)}} and at the end.
+Stirrups and ties are closed, with both hooks at one corner; the closer spacing covers at least the end zone length you type. A beam's bars run into a concrete column at its ends to the column's far face less cover; where no column is there, give the {{ui:Support length at the start (mm)}} and at the end.
 
 ### Set out by a rule
 
@@ -63,6 +63,8 @@ The line **Result** shows the count and the true spacing, for example "7 bars at
 Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut into pieces, lapped. {{ui:Laps of the bar groups}} below the element's properties sets where the laps go (see "Where the laps go"). The table {{ui:Laps and anchorage}} lists every lap and every anchorage: what is needed, with the clause and its terms, and what the detail has.
 
 - A lap length of 0 means "as needed": the length the code gives, rounded up to 25 mm.
+- A wall's horizontal bars are lapped as top-cast bars (ACI 318-19 ψt = 1.3, EN 1992-1-1 poor bond), for they have more than 300 mm of fresh concrete under them.
+- In a beam, a lapped piece lies against the other toward the middle of the depth, so it does not run into the next bar or the stirrup.
 - Type your own lap length to use it instead. If it is shorter than needed, it is a problem (see below), and it is marked * in the table.
 - Anchorage is measured from the support face to the bar's end inside the support. A beam with no known support says so instead of checking it.
 - A column standing on a footing laps with the footing's starter bars, and on another column with that column's bars: their lap is checked too.
@@ -83,7 +85,7 @@ Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut 
 
 Not covered: bars cranked into a lap, mechanical couplers and welded splices, laps in bars that follow a curve or a free shape.
 
-**ACI 318-19** (SI): straight bars in tension 25.4.2.3 (the table, with ψt, ψe, ψg, λ), standard hooks 25.4.3.1 (ψr 1.6 and ψo 1.25 taken unless known otherwise), bars in compression 25.4.9.2, tension laps 25.5.2.1 (Class B, or Class A in the settings), compression laps 25.5.5.1.
+**ACI 318-19** (SI): straight bars in tension 25.4.2.3 (the table, with ψt, ψe, ψg, λ), standard hooks 25.4.3.1 (ψr 1.6 and ψo 1.25 taken unless known otherwise), bars in compression 25.4.9.2, tension laps 25.5.2.1 (Class B, or Class A in the settings), compression laps 25.5.5.1 (over fy 550 MPa, not less than the tension lap).
 
 **EN 1992-1-1**: anchorage 8.4.4 with fbd from 8.4.2 (good or poor bond), laps 8.7.3 with α6 for every bar lapped at one section. γc, γs and αct start at the recommended values; set your national annex's.
 
@@ -108,9 +110,9 @@ The aggregate size is not known, so the clear spacing is checked without it.
 
 ## Openings, trimmers and edge bars
 
-Choose {{ui:Add an opening}} under a selected slab or wall and set where it is and its size. Bars it crosses stop at cover from its edge. Trimmer bars are added each side, in the same layer, carrying half the area of the bars cut, one anchorage length past the opening. That is DetailCraft's starting rule, not a code clause: change the {{ui:Trimmer bars}} to the engineer's. Corner bars are not added.
+Choose {{ui:Add an opening}} under a selected slab or wall and set where it is and its size. Bars it crosses stop at cover from its edge. Trimmer bars are added each side, in the same layer, carrying half the area of the bars cut, one anchorage length past the opening. That is DetailCraft's starting rule, not a code clause: change the {{ui:Trimmer bars}} to the engineer's. Corner bars are not added. When the edge of the slab or wall leaves no room for a trimmer, or cuts its length past the opening, the checks say so.
 
-U-bars round a slab's free edges and at a wall's ends have legs one lap length long.
+U-bars round a slab's free edges and at a wall's ends have legs one lap length long. At a wall's ends they stand at the spacing of the horizontal bars they close.
 
 ## Mesh sheets
 
@@ -118,7 +120,7 @@ A slab's bottom or top layer, and a wall's near or far face, can hold welded mes
 
 Type the sheet: the diameter and pitch of the wires along its length and across it, its length and width, how far each set of wires sticks out past the last wire of the other set, and which wires lie nearest the face. The values start as plain examples (8 mm wires at 200 mm both ways, a sheet 4800 by 2400 mm, laps of 250 mm). Set them to the sheet and the laps your engineer chose: DetailCraft has no table of standard sheets and applies no code rule for the lap, so what you type is what is laid. {{ui:Save as}} keeps a sheet type with the structure for the next layer; {{ui:Delete}} takes it away.
 
-The sheets are laid from the {{ui:Start corner}} in rows, each lapped over the last by the lap along the length and across. They are cut at the concrete's edge less the cover and round openings, and a piece narrower than one wire pitch is left out (the tab says how many). {{ui:Every second row starts with a half sheet}} staggers the joints; {{ui:Shift of all sheets}} moves every sheet, and the edges are cut again. The outer wire's centre lies the cover plus half its diameter from the face, and the inner wire sits against it.
+The sheets are laid from the {{ui:Start corner}} in rows, each lapped over the last by the lap along the length and across. They are cut at the concrete's edge less the cover. An opening inside a sheet is cut out of it and the sheet stays in one piece; one right across a sheet leaves two pieces, and a piece narrower than one wire pitch is left out (the tab says how many). {{ui:Every second row starts with a half sheet}} staggers the joints; {{ui:Shift of all sheets}} moves every sheet, and the edges are cut again. The outer wire's centre lies the cover plus half its diameter from the face, and the inner wire sits against it.
 
 The plan under the form shows each sheet's outline, a diagonal and its mark: M1 for a full sheet, M1a, M1b for the cut sizes. Click a sheet to {{ui:Move}} it by a typed distance or {{ui:Take out}}; {{ui:Put back}} brings a sheet taken out back. Each change is one undo step. The 3D view draws every wire as a thin line, or only each sheet's outline above 500 sheets.
 
@@ -138,7 +140,7 @@ The sheets are made from the model each time, and again after every change while
 
 ## Bars from an IFC file
 
-{{ui:File}} › {{ui:Import IFC}} now reads IfcReinforcingBar: the swept disk along its center line comes back as straight legs and bends, with its diameter, its mark and the element that holds it. The bars are kept as they were read (they are not turned into a beam's or a slab's rules), shown in the view, listed in the bending schedule and written out again with the IFC export. The import report says how many bars were read, of which sizes, in how many elements, and what was left out and why.
+{{ui:File}} › {{ui:Import IFC}} now reads IfcReinforcingBar: the swept disk along its center line comes back as straight legs and bends, with its diameter, its mark and the element that holds it. The bars are kept as they were read (they are not turned into a beam's or a slab's rules), shown in the view, listed in the bending schedule and written out again with the IFC export. The import report says how many bars were read, of which sizes, in how many elements, and what was left out and why. Bars whose legs are equal but whose bends are not get different marks, and the schedule gives the angle of each bend of a bar with no standard shape (a minus sign: it bends back the other way).
 
 A beam, column, slab or wall of that file that holds bars or whose material is concrete is not taken for steel; the report says so. DetailCraft's own IFC export carries each concrete element's definition, so it comes back as itself, and its bars are made again from it.
 

@@ -2,7 +2,7 @@
 title: Referencia de armadura
 summary: Diámetros de barra, dimensiones de ganchos, códigos de forma, longitudes de corte y columnas de la tabla de doblado que usa DetailCraft.
 keywords: armadura, diámetros de barra, ganchos, diámetro de doblado, códigos de forma, longitud de corte, tabla de doblado, lista de barras, astm a615, aci 318
-from: 1583535e
+from: 34a8bc93
 ---
 
 ## Diámetros de barra
@@ -46,7 +46,7 @@ Si el gancho de una barra de parrilla no cabe en el canto de la zapata dentro de
 
 ## Formas
 
-DetailCraft guarda tres formas. La tabla de doblado las imprime con los códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Ajustes de DetailCraft](topic:settings) ({{ui:Armadura}}).
+Las barras de zapata tienen tres formas. La tabla de doblado las imprime con los códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Ajustes de DetailCraft](topic:settings) ({{ui:Armadura}}).
 
 | Código | Forma | Dimensiones |
 |---|---|---|
@@ -55,6 +55,8 @@ DetailCraft guarda tres formas. La tabla de doblado las imprime con los códigos
 | U | Dos curvas de 90° hacia el mismo lado | A = central, B y C = las dos patillas, de extremo a extremo |
 
 Las barras de parrilla con {{ui:Ganchos en los extremos}} activado son U; sin él, son S. Las barras de arranque con {{ui:Gancho en la parte inferior}} activado son L; sin él, son S.
+
+Los estribos y cercos cerrados de vigas y pilares son de forma T, o T90 cuando sus ganchos son de 90° en lugar de 135°: A y B son el ancho y el alto exteriores, C la cola recta del gancho.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|
@@ -82,7 +84,11 @@ Para barras BS 4449, la longitud de corte es la fórmula de BS 8666 del código 
 | Ajuste de los arranques | La malla de arranque cabe dentro del recubrimiento | Rechazado si no |
 | Separación libre | Al menos el mayor entre 25.4 mm y db (ACI 318-19 25.2.1; no se comprueba el tamaño del árido) | Advertencia |
 | Canto del gancho | La pierna del gancho cabe en el canto dentro del recubrimiento | Advertencia, pierna acortada |
-| Ganchos de arranque | Los ganchos quedan fuera del recubrimiento | Advertencia |
+| Ganchos de arranque | Cada gancho queda fuera del recubrimiento, y dentro del hormigón, en el lado hacia el que apunta | Advertencia |
+
+## Solapes en barras largas
+
+Una barra más larga que la longitud comercial se corta en piezas que se solapan. La longitud de solape es la del código: ACI 318-19 25.5.2.1 (clase A o clase B según la proporción de barras solapadas en una sección y el acero dispuesto) y EN 1992-1-1 8.7.3 (α6 según la proporción solapada, de 1.0 a 1.5). Con el patrón escalonado se solapa como máximo la mitad de las barras en una sección, así que la longitud se calcula para esa proporción. Las piezas de distinta longitud reciben sus propias marcas de barra, y la tabla pesa cada solape. Véase "Dónde van los solapes" en [Detallar hormigón armado](topic:reinforced-concrete#where-the-laps-go).
 
 ## Columnas de la tabla de doblado
 

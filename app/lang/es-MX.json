@@ -3760,7 +3760,7 @@
   "rc.lp.free.bot": "Barras inferiores",
   "rc.lp.free.remove": "Quitar",
   "rc.lp.free.added": "Zona agregada. Los traslapes se mantienen fuera de ella; un traslape que no pueda hacerlo se lista en las verificaciones con su ubicación.",
-  "rc.lp.note": "Escalonados: cada dos barras, el traslape queda más adelante, a 1.3 longitudes de traslape de su vecina, de modo que no más de la mitad de las barras se traslapan en una misma sección; la longitud de traslape se calcula para esa proporción (EN 1992-1-1: ρ1 en la Tabla 8.3; ACI 318-19: la clase definida en Configuración; la Clase A se permite solo con no más de la mitad de las barras traslapadas y el doble del acero requerido, lo cual le corresponde confirmar a usted). En posiciones: cada barra se traslapa en los lugares escritos, medidos al centro del traslape. Las posiciones y las zonas se miden a lo largo del elemento (una viga desde su inicio, una columna desde su base, una losa o muro a lo largo de la barra desde el borde). Dibujo: «Lado a lado» coloca la pieza traslapada a un diámetro de barra junto a la otra; las dos opciones de una línea mantienen ambas en una línea y agregan las marcas. Esto cambia las barras en la vista 3D y en el archivo IFC; las longitudes de corte y los pesos no cambian.",
+  "rc.lp.note": "Escalonados: cada dos barras, el traslape queda más adelante, a 1.3 longitudes de traslape de su vecina, de modo que no más de la mitad de las barras se traslapan en una misma sección; la longitud de traslape se calcula para esa proporción (EN 1992-1-1: ρ1 en la Tabla 8.3; ACI 318-19: la clase definida en Configuración; la Clase A se permite solo con no más de la mitad de las barras traslapadas y el doble del acero requerido, lo cual le corresponde confirmar a usted). En posiciones: cada barra se traslapa en los lugares escritos, medidos al centro del traslape. Las posiciones y las zonas se miden a lo largo del elemento (una viga desde su inicio, una columna desde su base, una losa o muro a lo largo de la barra desde el borde). Dibujo: «Lado a lado» coloca la pieza traslapada pegada a la otra, a un diámetro de barra (en una viga, hacia la mitad del peralte); las dos opciones de una línea mantienen ambas en una línea y agregan las marcas. Esto cambia las barras en la vista 3D y en el archivo IFC; las longitudes de corte y los pesos no cambian.",
   "rc.laps.at": "En (mm)",
   "rc.laps.bars": "Barras traslapadas",
   "rc.undo.lapplan": "Cambiar traslapes",
@@ -5450,5 +5450,17 @@
   "frame.ps.f.w-l": "Carga viva (kN/m)",
   "frame.ps.class.u": "Clase U: sin agrietamiento en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin agrietar y agrietada.",
-  "frame.ps.class.c": "Clase C: agrietada en servicio."
+  "frame.ps.class.c": "Clase C: agrietada en servicio.",
+  "rebar.warn.starter-hooks-out": "Los ganchos de arranque salen {over} mm fuera del lado de la zapata: use una varilla menor, acerque los arranques al centro o agrande la zapata.",
+  "rc.sheet.bbs.sub.one": "Solo las varillas de {name} por marca: las cantidades y los pesos son de este elemento. Dimensiones de extremo a extremo en mm.",
+  "fnd.err.nosize": "No se tomaron cargas para {list}: no se conoce el tamaño de una columna que se apoya ahí. Agregue su carga a mano.",
+  "corbel.chk.friction-fy": "La fricción por cortante se calcula con fy {used} MPa y no con los {fy} MPa escritos: el código no permite más en esa cuenta.",
+  "rc.chk.trim-short": "Abertura {n}: se piden {each} refuerzos de {bar} a cada lado; caben {one} de un lado y {two} del otro, y pasan {reach} mm de la abertura de los {ld} mm requeridos. Agregue el acero que falta o mueva la abertura",
+  "fnd.chk.hogging": "Flexión con tensión arriba {dir}, entre las columnas: {Mu} kN·m/m contra {cap} kN·m/m que resiste el concreto simple. La zapata no tiene varillas superiores. {status}.",
+  "fnd.chk.strength-low": "La carga vertical factorizada ({Pu} kN) es menor que la de servicio ({P} kN): las revisiones de resistencia pueden dejar fuera la combinación que gobierna.",
+  "fnd.chk.strength-uplift": "Las cargas factorizadas levantan la zapata ({P} kN): las revisiones de resistencia no cubren el levantamiento.",
+  "fnd.chk.mat-liftoff": "Parte de la losa ({pct}%) se despega del suelo; ahí se soltaron los resortes.",
+  "fnd.chk.mat-lift": "La losa se despega del suelo y no se encontró un contacto que equilibre las cargas: sin resultados.",
+  "fnd.set-none": "Ninguna: sin revisiones de resistencia",
+  "fnd.wall.surcharge-note": "La sobrecarga empuja el muro, pero su peso sobre el talón no cuenta como resistencia: esa carga puede no estar. La presión en la base es la peor entre contar ese peso y no contarlo."
 }

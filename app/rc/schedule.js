@@ -8,7 +8,7 @@
  *     row = { mark, bar, shape, dims, count, length, mass, roles: [text], elements: [id], totalLength, unitWeight, totalWeight }
  *   The row has the shape of rebar.js bendingSchedule's rows, so the app's schedule table, CSV, report and totals read both.
  *
- * Marks: identical bars (size, shape, schedule dimensions and cut length to the millimetre) of the same kind of element share one
+ * Marks: identical bars (size, shape, schedule dimensions and cut length to the millimetre, and the bends of a bar read from a file) of the same kind of element share one
  * mark, numbered per size in the order the model lists them: <size><K><n> with K = B beam, C column, S slab, W wall (footings
  * keep rebar.js's F). Loose bars read from a file keep the file's mark when it has one (and no other bar of a different shape
  * already took it), else get X.
@@ -26,7 +26,7 @@ export function rcSchedule(items, { bars, roleLabel = (el, g) => g.role, barOf =
       const dimKey = Object.keys(g.dims).sort().map((k) => k + Math.round(g.dims[k])).join(',');
       const K = KIND_LETTER[el.kind] || 'X';
       const fileMark = el.kind === 'loose' && g.mark ? String(g.mark) : '';
-      const key = [fileMark || K, g.bar, g.shape, dimKey, Math.round(g.length)].join('|');
+      const key = [fileMark || K, g.bar, g.shape, dimKey, Math.round(g.length), g.bends || ''].join('|');
       let row = byKey.get(key);
       if (!row) {
         let mark = fileMark && !taken.has(fileMark) ? fileMark : '';

@@ -106,6 +106,11 @@ export function cleanFooting(f) {
   return { ok: true, footing };
 }
 
+/** Where a footing's starter bars stand, from its middle along L and B. */
+const startersAt = (s) => Array.from({ length: s.nx * s.ny }, (_, k) => [(Math.floor(k / s.ny) - (s.nx - 1) / 2) * s.sx, (k % s.ny - (s.ny - 1) / 2) * s.sy]);
+/** The way a starter's hook points, [along L, along B]: outward along L, or along B when the bar is further out that way. */
+const starterWay = (lx, ly) => (Math.abs(lx) >= Math.abs(ly) ? [lx >= 0 ? 1 : -1, 0] : [0, ly >= 0 ? 1 : -1]);
+
 /** Cover, fit and spacing checks: [{ text, hard }] (hard = cannot be built at all). */
 export function footingProblems(f) {
   const out = [];
@@ -117,14 +122,16 @@ export function footingProblems(f) {
   if (lx.spacing - bx.db < minClear(bx) - 1e-6) out.push({ text: t('rebar.warn.clear', { bar: f.mat.barX, spacing: r1(lx.spacing), min: r1(minClear(bx)) }) });
   if (ly.spacing - by.db < minClear(by) - 1e-6) out.push({ text: t('rebar.warn.clear', { bar: f.mat.barY, spacing: r1(ly.spacing), min: r1(minClear(by)) }) });
   if (f.mat.hooks) {
-    const room = f.H - 2 * c;
-    for (const b of [bx, by]) if (hookLeg(b) > room + 1e-6) out.push({ text: t('rebar.warn.hooks', { bar: b.name, need: r1(hookLeg(b)), room: r1(room) }) });
+    for (const [b, room] of [[bx, f.H - 2 * c], [by, f.H - 2 * c - bx.db]]) if (hookLeg(b) > room + 1e-6) out.push({ text: t('rebar.warn.hooks', { bar: b.name, need: r1(hookLeg(b)), room: r1(room) }) });
   }
   if (f.starters.on) {
     const s = f.starters, sb = BARS.get(s.bar);
     const ex = (s.nx - 1) * s.sx / 2 + sb.db / 2, ey = (s.ny - 1) * s.sy / 2 + sb.db / 2;
     if (ex > f.L / 2 - c || ey > f.B / 2 - c) out.push({ hard: true, text: t('rebar.warn.starters-fit', { cover: c }) });
-    if (s.hook && Math.max(ex, ey) + hookLeg(sb) - sb.db / 2 > Math.max(f.L, f.B) / 2 - c) out.push({ text: t('rebar.warn.starter-hooks') });
+    // each hook the way it points: how far its end is past the footing's side (− inside)
+    const past = Math.max(...startersAt(s).map(([lx, ly]) => (starterWay(lx, ly)[0] ? Math.abs(lx) - f.L / 2 : Math.abs(ly) - f.B / 2) + hookLeg(sb) - sb.db / 2));
+    if (s.hook && past > 1e-6) out.push({ text: t('rebar.warn.starter-hooks-out', { over: r1(past) }) });
+    else if (s.hook && past + c > 1e-6) out.push({ text: t('rebar.warn.starter-hooks') });
     if (s.nx > 1 && s.sx - sb.db < minClear(sb)) out.push({ text: t('rebar.warn.starter-clear') });
     if (s.ny > 1 && s.sy - sb.db < minClear(sb)) out.push({ text: t('rebar.warn.starter-clear') });
   }
@@ -217,11 +224,8 @@ export function footingBars(f) {
     const shape = s.hook ? 'L' : 'S';
     const dims = s.hook ? { A, B: hookLeg(b) } : { A };
     const sets = [];
-    for (let i = 0; i < s.nx; i++) for (let j = 0; j < s.ny; j++) {
-      const lx = (i - (s.nx - 1) / 2) * s.sx, ly = (j - (s.ny - 1) / 2) * s.sy;
-      // hook points outward, along local X (or Y when the bar is further out that way)
-      let hd = Math.abs(lx) >= Math.abs(ly) ? (lx >= 0 ? ex : ex.map((v) => -v)) : (ly >= 0 ? ey : ey.map((v) => -v));
-      if (Math.abs(lx) < 1e-9 && Math.abs(ly) < 1e-9) hd = ex;
+    for (const [lx, ly] of startersAt(s)) {
+      const [wx, wy] = starterWay(lx, ly), hd = ex.map((v, k) => v * wx + ey[k] * wy);
       // L shape: main leg along s (here: down from the top), hook at s = A turning toward t = hook direction.
       // The bar's centerline is drawn from its top (s = 0) down to the bend; the bar axis sits at (lx, ly).
       const top = P(lx, ly, z0 + A);

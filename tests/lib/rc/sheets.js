@@ -117,7 +117,7 @@ export function elementSheet(item, o) {
   const T_ = (s, x, y) => T(s, x, y, 2.4, { align: 'center', bold: true });
   for (const g of res.groups) {
     const dashed = el.kind === 'slab' && /^top-/.test(g.role);
-    for (const pts of g.polys) P(tessellate(pts, g.rc, 3).map((p) => [ex(p), ey(p)]), { w: g.shape === 'T' ? 0.18 : 0.35, dash: dashed ? [2, 1] : null });
+    for (const pts of g.polys) P(tessellate(pts, g.rc, 3).map((p) => [ex(p), ey(p)]), { w: isTie(g.shape) ? 0.18 : 0.35, dash: dashed ? [2, 1] : null });
     const mark = markOf.get(g) || '';
     if (!mark) continue;
     const pts = g.polys[Math.floor(g.polys.length / 2)];
@@ -137,6 +137,7 @@ export function elementSheet(item, o) {
     for (const p of pcs) {
       const [u0, v0, u1, v1] = p.rect;
       P([[rx(u0), ry(v0)], [rx(u1), ry(v0)], [rx(u1), ry(v1)], [rx(u0), ry(v1)]], { w: 0.3, closed: true, dash: L.face === 1 ? [2, 1] : null });
+      for (const [a0, b0, a1, b1] of p.cuts || []) P([[rx(a0), ry(b0)], [rx(a1), ry(b0)], [rx(a1), ry(b1)], [rx(a0), ry(b1)]], { w: 0.3, closed: true, dash: L.face === 1 ? [2, 1] : null });
       P([[rx(u0), ry(v0)], [rx(u1), ry(v1)]], { w: 0.13, dash: L.face === 1 ? [2, 1] : null });
       const cx = rx((u0 + u1) / 2), cy = ry((v0 + v1) / 2), tw = o.textWidth(p.mark, 2.4);
       if (tw < (u1 - u0) * sE && 2.4 < (v1 - v0) * sE) T_(p.mark, cx, cy - 0.8);
@@ -165,7 +166,12 @@ export function elementSheet(item, o) {
       const v0 = chain[i - 1], v1 = chain[i];
       const isEnd = (v0 >= a - 0.5 && v1 <= a + zoneEnd + 0.5) || (v0 >= b - zoneEnd - 0.5 && v1 <= b + 0.5);
       const isMid = v0 >= a + zoneEnd - 0.5 && v1 <= b - zoneEnd + 0.5;
-      const lab = isEnd ? o.w('rc.sheet.zone', { s: fmt(zl.ends.s), len: fmt(v1 - v0) }) : isMid ? o.w('rc.sheet.zone', { s: fmt(zl.s), len: fmt(v1 - v0) }) : fmt(v1 - v0);
+      // the spacing the bars really have where a rule sets them out ('≤' when it varies), the one asked for otherwise
+      const at = (typed, rule) => {
+        const g = rule ? st.slice(1).map((x, k) => [x - st[k], (x + st[k]) / 2]).filter(([, m]) => m > v0 && m < v1).map(([d]) => d) : [];
+        return g.length ? (Math.max(...g) - Math.min(...g) > 1 ? '≤ ' : '') + fmt(Math.max(...g)) : fmt(typed);
+      };
+      const lab = isEnd ? o.w('rc.sheet.zone', { s: at(zl.ends.s, zl.ends.rule), len: fmt(v1 - v0) }) : isMid ? o.w('rc.sheet.zone', { s: at(zl.s, zl.rule), len: fmt(v1 - v0) }) : fmt(v1 - v0);
       if (!long) dimH(X0 + v0 * sE, X0 + v1 * sE, Y0 - 8, Y0 - 1, v1 - v0, lab); else dimV(Y0 + v0 * sE, Y0 + v1 * sE, X0 - 5, X0 - 1, v1 - v0, lab);
     }
   }
@@ -187,7 +193,7 @@ export function elementSheet(item, o) {
     for (const g of res.groups) {
       const b = o.bar(g.bar);
       for (const pts of g.polys) {
-        if (g.shape === 'T') {   // the tie nearest the cut, drawn whole
+        if (isTie(g.shape)) {   // the tie nearest the cut, drawn whole
           const d = Math.abs(dot(pts[1], secN) - cutAt);
           if (d < nearD) { nearD = d; nearTie = { pts, g }; }
           continue;
@@ -212,6 +218,8 @@ export function elementSheet(item, o) {
   return { w: S.w, h: S.h, paper: S.key, items: K.items, dims: K.dims, title, kind: 'rc-element', scale: scaleE, labels };
 }
 
+const isTie = (shape) => shape === 'T' || shape === 'T90';
+
 /** A shape's sketch in a box (x, y bottom-left, w × h). */
 function sketch(K, shape, x, y, wdt, h) {
   const { P } = K, m = 1.2;
@@ -219,6 +227,7 @@ function sketch(K, shape, x, y, wdt, h) {
   if (shape === 'S') P([[L, (B + T2) / 2], [R, (B + T2) / 2]], { w: 0.35 });
   else if (shape === 'L') P([[L, B], [R, B], [R, T2]], { w: 0.35 });
   else if (shape === 'U') P([[L, T2], [L, B], [R, B], [R, T2]], { w: 0.35 });
+  else if (shape === 'T90') P([[L + 4, T2], [L, T2], [L, B], [R, B], [R, T2 - 1], [L + 0.8, T2 - 1], [L + 0.8, T2 - 5]], { w: 0.35 });
   else if (shape === 'T') { P([[L + 2, B], [R, B], [R, T2], [L, T2], [L, B + 1], [L + 2, B]], { w: 0.35 }); P([[L, T2], [L + 2.5, T2 - 2.5]], { w: 0.35 }); P([[L + 0.6, T2], [L + 3.1, T2 - 2.5]], { w: 0.35 }); }
   else P([[L, B], [(L + R) / 2, T2], [R, B]], { w: 0.35 });
 }
@@ -254,7 +263,7 @@ export function bendingSheets(rows, o) {
       T(o.w('rc.sheet.bbs.totals', { n, m: m.toFixed(1), kg: kg.toFixed(1) }), x0 + 1, y + 3, 2.6, { bold: true });
       if (!rows.length) T(o.w('rc.sheet.bbs.none'), x0 + 1, y + 12, 2.6);
     }
-    K.frameAndTitle(o.w('rc.sheet.bbs.title'), o.w('rc.sheet.bbs.sub', { codes: o.codesName || '' }), (o.first || 0) + pi + 1, o.total || pages.length);
+    K.frameAndTitle(o.w('rc.sheet.bbs.title'), o.sub || o.w('rc.sheet.bbs.sub', { codes: o.codesName || '' }), (o.first || 0) + pi + 1, o.total || pages.length);
     return { w: S.w, h: S.h, paper: S.key, items: K.items, dims: K.dims, title: o.w('rc.sheet.bbs.title'), kind: 'rc-bending', rows: page.map((r) => r.mark) };
   });
 }
