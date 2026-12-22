@@ -1346,7 +1346,7 @@ async function start(root) {
   ST.clashRes = null;
   ST.clashTol = 1;
   const { clashPanel } = mountClash({
-    hiddenPhases, print, exists, setTool, setSelection, numIn, renderReport,
+    hiddenPhases, print, exists, setTool, setSelection, numIn, renderReport, edit,
     get model() { return ST.model; },
     get clashRes() { return ST.clashRes; }, set clashRes(v) { ST.clashRes = v; },
     get built() { return ST.built; },
