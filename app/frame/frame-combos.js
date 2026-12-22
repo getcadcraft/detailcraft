@@ -19,8 +19,13 @@
  * snow, roof and seismic case is its own alternative (one combination each). Cases of kind 'other' are not combined
  * (warning code 'other-skipped'). A combination whose leading action has no case is not made.
  *
+ * EN: a wind, a snow and a roof case go along at most one of each (two winds never blow at once), and the gravity actions beside the leading one, and
+ * the wind, are also left out, for where they help (a live load against uplift).
+ * ASCE seismic: with SDS the vertical effect 0.2 SDS D is in, and rho multiplies E, as combos-asce7.js has them; without SDS the warning is 'no-sds'.
+ * An earthquake may push either way, so every seismic case enters with + and with −.
+ *
  *   CODES, EN_NA, cleanNA(obj) → table with every value a finite number in range
- *   generateCombos(code, cases, { na, eq: '6.10' | '6.10ab', service: true, max }) → { combos, warnings, table }
+ *   generateCombos(code, cases, { na, eq: '6.10' | '6.10ab', service: true, max, SDS, rho }) → { combos, warnings, table }
  *     table: [{ name, clause, limit, terms: [[kind, f]] }] — the factors as the report prints them
  */
 export const CODES = ['asce-aisc', 'en'];
@@ -55,25 +60,26 @@ function product(slots) {
   return out;
 }
 
-export function generateCombos(code, cases, { na = null, eq = '6.10', service = true, max = 190 } = {}) {
+export function generateCombos(code, cases, { na = null, eq = '6.10', service = true, max = 190, SDS = 0, rho = 1 } = {}) {
   const warnings = [];
   const of = (k) => cases.filter((c) => c.kind === k).map((c) => c.id);
   const byId = new Map(cases.map((c) => [c.id, c]));
   if (cases.some((c) => c.kind === 'other')) warnings.push({ code: 'other-skipped' });
   const rows = [];   // { name, clause, limit, terms: [[caseId, f, kind]] }
   const seen = new Set();
-  const add = (clause, limit, terms) => {
+  const add = (clause, limit, terms, later = false) => {      // later: the first to go when there are more than `max`
     const t = terms.map(([c, f]) => [c, Math.round(f * 1e6) / 1e6]).filter(([, f]) => f !== 0);
     if (!t.length) return;
     const key = limit + '|' + t.map(([c, f]) => c + '*' + f).sort().join('+');
     if (seen.has(key)) return;
     seen.add(key);
-    rows.push({ clause, limit, terms: t });
+    rows.push({ clause, limit, terms: t, later });
   };
 
   if (code === 'asce-aisc') {
     const D = of('dead'), L = of('live'), Lr = of('roof'), S = of('snow'), W = of('wind'), E = of('seismic');
-    const LrS = [...Lr, ...S];
+    const LrS = [...Lr, ...S], ev = 0.2 * SDS;
+    if (E.length && !(SDS > 0)) warnings.push({ code: 'no-sds' });
     const all = (ids, f) => ids.map((c) => [c, f]);
     // a table row = ordered [slot, factor]; slots: 'D','L' add up; 'LrS','S','W','E' take one case at a time
     const spec = [
@@ -82,9 +88,9 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
       ['ASCE 7-16 §2.3.1 (3)', 'LrS', [['D', 1.2], ['LrS', 1.6], ['L', 1]]],
       ['ASCE 7-16 §2.3.1 (3)', 'LrS', [['D', 1.2], ['LrS', 1.6], ['W', 0.5]], 'W'],
       ['ASCE 7-16 §2.3.1 (4)', 'W', [['D', 1.2], ['W', 1], ['L', 1], ['LrS', 0.5]]],
-      ['ASCE 7-16 §2.3.1 (5)', 'E', [['D', 1.2], ['E', 1], ['L', 1], ['S', 0.2]]],
+      ['ASCE 7-16 §2.3.1 (5)', 'E', [['D', 1.2 + ev], ['E', rho], ['L', 1], ['S', 0.2]]],
       ['ASCE 7-16 §2.3.1 (6)', 'W', [['D', 0.9], ['W', 1]]],
-      ['ASCE 7-16 §2.3.1 (7)', 'E', [['D', 0.9], ['E', 1]]],
+      ['ASCE 7-16 §2.3.1 (7)', 'E', [['D', 0.9 - ev], ['E', rho]]],
     ];
     const pool = { D, L, LrS, S, W, E };
     for (const [clause, lead, terms, need] of spec) {
@@ -98,6 +104,7 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
           else if (pick[s]) t.push([pick[s], f]);
         }
         add(clause, 'strength', t);
+        if (pick.E) add(clause, 'strength', t.map(([c, f]) => [c, c === pick.E ? -f : f]));
       }
     }
     /* i18n-ignore-start: clause names of the design codes, the same in every language */
@@ -111,40 +118,44 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
     const T = cleanNA(na);
     const G = of('dead'), Q = VAR.flatMap((k) => of(k).map((id) => ({ id, kind: k }))), E = of('seismic');
     const g = (f) => G.map((c) => [c, f]);
+    /** What stands beside the leading action, factors f(kind): the other live cases together with one roof and one snow case, or none of them; each with one wind or none. */
+    const beside = (lead, f) => {
+      const ids = (k) => (f(k) ? of(k).filter((id) => id !== lead?.id) : []), live = ids('live'), one = (k) => (lead?.kind !== k && ids(k).length ? ids(k) : [null]);
+      const gravity = product([['roof', one('roof')], ['snow', one('snow')]]).map((p) => [...live.map((id) => [id, f('live')]), ...(p.roof ? [[p.roof, f('roof')]] : []), ...(p.snow ? [[p.snow, f('snow')]] : [])]);
+      if (gravity[0].length) gravity.push([]);
+      const winds = one('wind')[0] ? [...one('wind'), null] : [null];
+      return gravity.flatMap((q) => winds.map((w) => ({ terms: [...q, ...(w ? [[w, f('wind')]] : [])], later: (!q.length && gravity.length > 1) !== (!w && winds.length > 1) })));
+    };
     const variants = eq === '6.10ab'
       ? [['6.10a', 'all0', 1], ['6.10b', 'lead', T.xi]]
       : [['6.10', 'lead', 1]];
     for (const [name, mode, xi] of variants) {
       for (const [gf, gname] of [[T.gammaG * xi, 'sup'], [T.gammaGinf, 'inf']]) {
         if (gname === 'inf' && mode === 'all0') continue;      // (6.10a) is written for the unfavourable permanent actions
-        for (const lead of Q) {
-          const t = [...g(gf)];
-          for (const q of Q) {
-            const lone = q.id === lead.id && mode === 'lead';
-            t.push([q.id, T.gammaQ * (lone ? 1 : T.psi0[q.kind])]);
-          }
-          add('EN 1990 Eq. (' + name + ')', 'strength', t);
-        }
-        if (!Q.length && G.length) add('EN 1990 Eq. (' + name + ')', 'strength', g(gf));
+        for (const lead of mode === 'lead' ? Q : [null]) for (const b of beside(lead, (k) => T.gammaQ * T.psi0[k])) add('EN 1990 Eq. (' + name + ')', 'strength', [...g(gf), ...(lead ? [[lead.id, T.gammaQ]] : []), ...b.terms], b.later);
+        if (G.length) add('EN 1990 Eq. (' + name + ')', 'strength', g(gf));      // every variable action helps, or there is none
       }
     }
-    for (const e of E) add('EN 1990 Eq. (6.12b)', 'strength', [...g(1), [e, 1], ...Q.map((q) => [q.id, T.psi2[q.kind]])]);
+    for (const e of E) for (const sg of [1, -1]) for (const b of beside(null, (k) => T.psi2[k])) add('EN 1990 Eq. (6.12b)', 'strength', [...g(1), [e, sg], ...b.terms], b.later);
     if (service) {
-      for (const lead of Q) add('EN 1990 Eq. (6.14)', 'service', [...g(1), ...Q.map((q) => [q.id, q.id === lead.id ? 1 : T.psi0[q.kind]])]);
+      for (const lead of Q) for (const b of beside(lead, (k) => T.psi0[k])) add('EN 1990 Eq. (6.14)', 'service', [...g(1), [lead.id, 1], ...b.terms], b.later);
       if (!Q.length) add('EN 1990 Eq. (6.14)', 'service', g(1));
     }
   } else warnings.push({ code: 'bad-code' });
 
   let rowsOut = rows;
-  if (rowsOut.length > max) { warnings.push({ code: 'too-many', n: rowsOut.length, max }); rowsOut = rowsOut.slice(0, max); }
+  if (rowsOut.length > max) { warnings.push({ code: 'too-many', n: rowsOut.length, max }); rowsOut = [...rowsOut.filter((r) => !r.later), ...rowsOut.filter((r) => r.later)].slice(0, max); }
   // strength first, then service; stable numbering
   rowsOut = [...rowsOut.filter((r) => r.limit === 'strength'), ...rowsOut.filter((r) => r.limit !== 'strength')];
   const combos = rowsOut.map((r, k) => ({
     id: 'k' + (k + 1),
-    name: r.terms.map(([c, f]) => num(f) + ' ' + (byId.get(c)?.name || c)).join(' + '),
+    name: r.terms.map(([c, f], i) => (i ? (f < 0 ? ' − ' : ' + ') : f < 0 ? '−' : '') + num(Math.abs(f)) + ' ' + (byId.get(c)?.name || c)).join(''),
     factors: r.terms.map(([c, f]) => ({ case: c, f })),
     limit: r.limit, clause: r.clause,
   }));
   const table = rowsOut.map((r) => ({ name: r.clause, clause: r.clause, limit: r.limit, terms: r.terms.map(([c, f]) => [byId.get(c)?.kind || '', f]) }));
   return { combos, warnings, table };
 }
+
+/** What to say of generated combinations: no SDS, or more of them than are kept. */
+export const madeNotes = (gen, t) => gen.warnings.map((w) => (w.code === 'no-sds' ? ' ' + t('frame.ld.c.no-sds') : w.code === 'too-many' ? ' ' + t('frame.des.too-many', { n: w.n, max: w.max }) : '')).join('');

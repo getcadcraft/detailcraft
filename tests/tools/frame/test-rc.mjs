@@ -181,20 +181,23 @@ console.log('Slenderness of a non-sway column (6.6.4.5)');
 {
   const FM = await load('lib/frame/frame-model.js'), FS = await load('lib/frame/frame-solve.js'), RD = await load('lib/frame/rc-design.js');
   const Ec = 4700 * Math.sqrt(28);
-  // hand: 400 × 400, ℓu = 6000, k = 1, fc 28, βdns 0.6: kℓu/r = 6000 / 120 = 50 > 40 (single curvature, M1/M2 = 1: 34 + 12 = 46 ≤ 40)
+  // hand: 400 × 400, ℓu = 6000, k = 1, fc 28, βdns 0.6: kℓu/r = 6000 / 120 = 50 > 22 (6.2.5.1: M1/M2 is negative in single curvature, −1 here: 34 − 12 = 22)
   const Ig = 400 ** 4 / 12, EI = 0.4 * Ec * Ig / 1.6, Pc = Math.PI ** 2 * EI / 6000 ** 2;
   const Pu = 1e6, M = 100e6;
   const rcSet = { fc: 28, k: 1, betaDns: 0.6 };
   const mg = RD.magnifyNonSway({ Ms: [M, M, M], Pu, dim: 400, Ig, L: 6000, rc: rcSet });
+  ok(mg.limit === 22, 'single curvature, equal moments: limit 34 − 12 = 22', mg.limit);
   ok(mg.slender && rel(mg.Pc, Pc) < 1e-12 && Math.abs(Pc / 1e3 - 3636.5) < 1, 'Pc = π² (0.4 Ec Ig / 1.6) / ℓu² = 3636 kN', (Pc / 1e3).toFixed(1));
   const delta = 1 / (1 - Pu / (0.75 * Pc));
   ok(rel(mg.delta, delta) < 1e-12 && Math.abs(delta - 1.579) < 0.001, 'δns = Cm / (1 − Pu / 0.75 Pc) = 1 / 0.6333 = 1.579 with Cm = 1.0 (M1 = M2 would be 0.6 + 0.4 = 1.0)', delta.toFixed(4));
   ok(rel(mg.Mc, delta * M) < 1e-12, 'Mc = δns M2', mg.Mc / 1e6);
   ok(rel(mg.M2min, Pu * (15 + 0.03 * 400)) < 1e-12 && mg.M2min === 27e6, 'M2,min = Pu (15 + 0.03 h) = 1000 kN × 27 mm = 27 kN·m');
-  // a short column is left alone; double curvature has a larger limit but a smaller Cm
-  ok(RD.magnifyNonSway({ Ms: [M, M], Pu, dim: 400, Ig, L: 4000, rc: rcSet }).slender === false, 'kℓu/r = 33 ≤ 46: not slender');
+  // a short column is left alone; double curvature has a larger limit and a smaller Cm
+  ok(RD.magnifyNonSway({ Ms: [M, M], Pu, dim: 400, Ig, L: 4000, rc: rcSet }).slender === true, 'kℓu/r = 4000 / 120 = 33 > 22: slender in single curvature');
+  ok(RD.magnifyNonSway({ Ms: [M, 0, -M], Pu, dim: 400, Ig, L: 4000, rc: rcSet }).slender === false, 'the same column in double curvature: 33 ≤ 40, not slender');
+  ok(RD.magnifyNonSway({ Ms: [M, M], Pu, dim: 400, Ig, L: 2600, rc: rcSet }).slender === false, 'kℓu/r = 2600 / 120 = 21.7 ≤ 22: not slender');
   const dbl = RD.magnifyNonSway({ Ms: [M, 0, -M], Pu, dim: 400, Ig, L: 6000, rc: rcSet });
-  ok(dbl.slender === false || dbl.Cm === 0.4, 'double curvature (M1/M2 = −1): limit 34 − 12 = 22 → slender, Cm = 0.6 − 0.4 = 0.2 → 0.4', dbl);
+  ok(dbl.slender && dbl.limit === 40 && dbl.Cm === 0.4, 'double curvature (M1/M2 = +1): limit 34 + 12 = 46 → 40, slender at 50; Cm = 0.6 − 0.4 = 0.2 → 0.4', dbl);
   const low = RD.magnifyNonSway({ Ms: [1e6, 1e6], Pu, dim: 400, Ig, L: 6000, rc: rcSet });
   ok(low.Cm === 1 && rel(low.Mc, low.delta * 27e6) < 1e-12, 'when M2,min governs Cm = 1.0 and Mc = δns M2,min (6.6.4.5.4)', low);
   const bent = RD.magnifyNonSway({ Ms: [0, 80e6, 0], Pu, dim: 400, Ig, L: 6000, rc: rcSet });

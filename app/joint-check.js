@@ -4,7 +4,7 @@
  * engine lib/frame/frame-joint-en.js (copied into ./frame/ by `node tools/frame/sync.mjs`). To be checked by an engineer.
  *
  *   jointDesc(state, conn, built) → { desc } | { skip: 'type' | 'geometry' | 'needsEN', ... }   a connection as the engine's plain numbers
- *   checkOne(state, conn, built, forces) → engine result + { skip? }                              forces = { VEd, NEd, MEd } in kN, kN (tension +), kNm
+ *   checkOne(state, conn, built, forces) → engine result + { skip? }                              forces = { VEd, NEd, MEd, MzEd? } in kN, kN (tension +), kNm; MzEd = the part of MEd about the column's weak axis
  *   typedForces(conn) → { VEd, NEd, MEd }   the person's typed forces (params forceV, forceN, forceNc, forceM)
  *   checkAll(state, built, frame, sol, na) → [{ conn, status, util, combo, forces, result }]       every connection, forces from the solved frame, worst combination
  *   enValues(state) → params that make a connection an EN one: boltClass '8.8', plateGrade 'S355', grade '8.8'
@@ -20,7 +20,7 @@ import { GRADES, cleanDesign } from './frame/frame-design.js';
 
 export const EN_BOLT = '8.8', EN_PLATE = 'S355';
 const isEN = (g) => Boolean(g && GRADES.en[g]);
-const Nmm = (kN) => kN * 1000;
+const N = (kN) => kN * 1e3, Nmm = (kNm) => kNm * 1e6;
 
 /** FX.1101: the bolt class a connection is checked with: its own, else the project's 8.8 under an EN design code, else '' (none; the check says so). */
 export const effectiveBoltClass = (state, params) => (params?.boltClass ? String(params.boltClass) : (designOf(state).code === 'en' ? EN_BOLT : ''));
@@ -125,7 +125,9 @@ export function jointDesc(state, conn, built = null) {
       gusset: { t: p.tp, grade: p.plateGrade }, knife: { a, L: wKnife ? wKnife.length : 4 * p.lap }, weld: sup } };
   }
   const n = Math.max(1, Math.round(p.bolts));
-  const e2 = (p.braceGauge > 0 ? p.braceGauge : bp.b / 2);
+  // the bolt line's distance to the nearer edge: an angle's gauge is from its heel, a flat's from its middle
+  const g0 = p.braceGauge || 0, e2 = bp.kind === 'L' ? (g0 ? Math.min(g0, bp.b - g0) : bp.b / 2) : bp.b / 2 - Math.abs(g0);
+  if (!(e2 > 0)) return geom('edges');
   return { note, desc: { type: 'gusset', ...common, n, p1: p.bracePitch, e1: p.braceEdge, e2,
     brace: { A: bp.area, t: bp.t, grade: g.grade }, gusset: { t: p.tp, grade: p.plateGrade, e1: p.braceEdge }, weld: sup } };
 }
@@ -136,7 +138,7 @@ export function checkOne(state, conn, built, forces, na = null) {
   const D = designOf(state);
   const NA = na || D.na?.steel || {};
   if (j.skip) return { ok: true, checked: false, rows: [], governing: null, notes: [j.skip === 'needsEN' ? 'needsEN' : 'geometry'], needsEN: j.skip === 'needsEN', why: j.why, skip: j.skip };
-  const f = { VEd: Nmm(forces.VEd || 0), NEd: Nmm(forces.NEd || 0), MEd: Nmm(forces.MEd || 0) };
+  const f = { VEd: N(forces.VEd || 0), NEd: N(forces.NEd || 0), MEd: Nmm(forces.MEd || 0), MzEd: Nmm(forces.MzEd || 0) };
   // a base plate: the engine takes compression positive; the person's convention is tension positive
   if (conn.type === 'baseplate') f.NEd = -f.NEd;
   const r = checkConnection(j.desc, f, NA);
@@ -159,18 +161,19 @@ export function endOf(state, frame, conn) {
   return null;
 }
 
-/** The forces of one strength combination at a member end (kN, kN tension +, kNm): the shear in the section's own plane is the larger of Vy, Vz. */
+/** The forces of one strength combination at a member end (kN, kN tension +, kNm): the shear and the moment are the resultants; MzEd is the moment about the weak axis alone. */
 export function endForces(sol, comboId, at) {
   const R = sol.results['combo:' + comboId];
   if (!R) return null;
   const e = R.ends.subarray(12 * at.k + (at.end === 'j' ? 6 : 0), 12 * at.k + (at.end === 'j' ? 12 : 6));
   const Nt = at.end === 'i' ? -e[0] : e[0];                       // frame-solve.js: member N tension > 0, i end carries −N, j end +N
-  return { VEd: Math.hypot(e[1], e[2]) / 1000, NEd: Nt / 1000, MEd: Math.hypot(e[4], e[5]) / 1e6 };
+  return { VEd: Math.hypot(e[1], e[2]) / 1000, NEd: Nt / 1000, MEd: Math.hypot(e[4], e[5]) / 1e6, MzEd: Math.abs(e[5]) / 1e6 };
 }
 
 /**
  * Every connection against a solved frame: forces from each strength combination, the worst kept. `status` ok | fail | not-checked | needs-en.
  * A moment end plate, a splice and a mitre are "not checked" (the engine says so); a shear tab's own moment is V·e, not the frame's.
+ * The axial force goes along: a shear tab or an end plate that carries one is not checked for it, and must not pass.
  */
 export function checkAll(state, built, frame, sol, na = null) {
   if (!sol?.ok) return [];
@@ -186,16 +189,17 @@ export function checkAll(state, built, frame, sol, na = null) {
       out.push(row);
       continue;
     }
-    let worst = null;
+    let worst = null, open = null;       // open = the first combination that could not be checked whole: no pass, but a fail in another one is still told
     for (const cb of strength) {
       const F = endForces(sol, cb.id, at);
       if (!F) continue;
-      const f = conn.type === 'sheartab' ? { VEd: F.VEd, NEd: 0, MEd: 0 } : conn.type === 'endplate' ? { VEd: F.VEd, NEd: 0, MEd: F.MEd * 1e6 > 1e5 ? F.MEd : 0 } : conn.type === 'baseplate' ? { VEd: F.VEd, NEd: F.NEd, MEd: F.MEd } : { VEd: 0, NEd: F.NEd, MEd: 0 };
+      const f = conn.type === 'sheartab' ? { VEd: F.VEd, NEd: F.NEd, MEd: 0 } : conn.type === 'endplate' ? { VEd: F.VEd, NEd: F.NEd, MEd: F.MEd * 1e6 > 1e5 ? F.MEd : 0 } : conn.type === 'baseplate' ? F : { VEd: 0, NEd: F.NEd, MEd: 0 };
       const r = checkOne(state, conn, built, f, na);
-      if (!r.checked) { worst = { r, F: f, cb }; break; }
+      if (!r.checked) { open ||= { r, F: f, cb }; continue; }
       const u = r.governing.ratio;
       if (!worst || u > worst.u) worst = { r, F: f, cb, u };
     }
+    if (open && !(worst?.u > 1 + 1e-9)) worst = open;
     if (!worst) { out.push(row); continue; }
     const r = worst.r;
     row.result = r; row.notes = r.notes; row.forces = worst.F; row.combo = worst.cb.id; row.comboName = worst.cb.name;

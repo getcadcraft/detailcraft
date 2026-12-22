@@ -9,12 +9,13 @@
  *   host (added to frame-panel.js's): concrete: true · sections() → [{ name, A, Iy, Iz }] (the sections the drawn members use)
  *     · problems(list) → the checks' problems for the app's shared ⚠ panel · showUtil(frame, Map|null)
  */
-import { cleanConcrete, rcOf, suggestFloors, floorWeights, seismicCases, rayleighPeriods, driftRows, problemsOf, concreteTables, SYSTEMS, RISKS, ROLES, GEN } from './frame-concrete.js';
+import { cleanConcrete, rcOf, suggestFloors, floorWeights, seismicCases, rayleighPeriods, driftRows, problemsOf, concreteTables, replaceCases, SYSTEMS, RISKS, ROLES, GEN } from './frame-concrete.js';
 import { checkRcFrame } from './rc-design.js';
 import { cleanSlab, slabDesign, slabProblems } from './slab-design.js';
 import { cleanPrestress, prestressCheck, prestressProblems, prestressValue, prestressLimit, prestressState, STRAND_TYPES } from './rc-prestress.js';
-import { utilRamp } from './frame-design.js';
-import { generateCombos } from './frame-combos.js';
+import { utilRamp, utilByPart } from './frame-design.js';
+import { generateCombos, madeNotes } from './frame-combos.js';
+import { seismicFactors } from './frame-loads-panel.js';
 
 const pct = (v) => (v === null || v === undefined || !Number.isFinite(v) ? '' : (Math.round(v * 1000) / 10).toFixed(1) + ' %');
 // the figure's name in the model → the end of its word's key (keys are lower case)
@@ -73,22 +74,16 @@ export function concretePanel(ui) {
   function utilMap(res) {
     const r = ui.result();
     if (!res || !r?.frame) return null;
-    const out = new Map();
-    for (const [id, list] of r.frame.parts) {
-      let u = null;
-      for (const q of list) { const v = res.members[q.k]?.util; if (v !== null && v !== undefined) u = Math.max(u ?? 0, v); }
-      out.set(id, u);
-    }
-    return out;
+    return utilByPart(r.frame.parts, res.members);
   }
 
   // ---- combinations (ACI 318-19 5.3.1 takes the load combinations of ASCE 7) ----
   function makeCombos() {
     const a = ui.current();
-    const gen = generateCombos('asce-aisc', a.cases.map((q) => ({ id: q.id, name: q.name, kind: q.kind })), {});
+    const gen = generateCombos('asce-aisc', a.cases.map((q) => ({ id: q.id, name: q.name, kind: q.kind })), seismicFactors(a));
     if (!gen.combos.length) { host.print(t('frame.des.err.no-made')); return; }
     ui.change(t('frame.des.undo-gen'), (x) => { x.combos = [...x.combos.filter((q) => !q.limit), ...gen.combos]; });
-    host.print(t('frame.des.made', { n: gen.combos.length, clause: 'ASCE 7' }) + (gen.warnings.some((w) => w.code === 'other-skipped') ? ' ' + t('frame.des.other-skipped') : ''));
+    host.print(t('frame.des.made', { n: gen.combos.length, clause: 'ASCE 7' }) + (gen.warnings.some((w) => w.code === 'other-skipped') ? ' ' + t('frame.des.other-skipped') : '') + madeNotes(gen, t));
   }
 
   // ---- seismic cases ----
@@ -100,17 +95,20 @@ export function concretePanel(ui) {
     if (!r.frame.model.diaphragms?.length) { host.print(t('frame.eq.err.no-floors')); return; }
     const made = seismicCases(r.frame, c, { name: (dir, sign) => t('frame.eq.case', { dir, sign: sign > 0 ? '+' : '−' }) });
     if (!made.ok) { host.print(t('frame.eq.err.' + made.error)); return; }
-    const hadCombos = ui.current().combos.some((q) => q.limit);
+    const had = ui.current().combos.filter((q) => q.limit), asce7 = had.some((q) => String(q.id).startsWith('A7-'));      // A7-: from the ASCE 7 combinations block, never made over here
+    let gone = [], left = false;
     ui.change(t('frame.eq.undo-make'), (x) => {
-      const gone = new Set(x.cases.filter((q) => q.gen === GEN).map((q) => q.id));
-      x.cases = [...x.cases.filter((q) => q.gen !== GEN), ...made.cases];
-      x.combos = x.combos.map((q) => ({ ...q, factors: q.factors.filter((f) => !gone.has(f.case)) })).filter((q) => q.limit || q.factors.length);
-      if (hadCombos) {
-        const gen = generateCombos('asce-aisc', x.cases.map((q) => ({ id: q.id, name: q.name, kind: q.kind })), {});
+      const put = replaceCases(x, GEN, made.cases);
+      const renew = had.length > 0 && !asce7 && (put.added.length > 0 || put.removed.length > 0);
+      gone = put.removed.filter((q) => !renew || !q.limit);
+      left = !renew && put.added.length > 0 && x.combos.length > 0;
+      if (renew) {
+        const gen = generateCombos('asce-aisc', x.cases.map((q) => ({ id: q.id, name: q.name, kind: q.kind })), seismicFactors(x));
         x.combos = [...x.combos.filter((q) => !q.limit), ...gen.combos];
       }
     });
-    host.print(t('frame.eq.made', { n: made.cases.length, V: f1(made.elf.V / 1000, 0) }) + (made.skipped.length ? ' ' + t('frame.eq.skipped', { ids: made.skipped.join(', ') }) : ''));
+    host.print(t('frame.eq.made', { n: made.cases.length, V: f1(made.elf.V / 1000, 0) }) + (made.skipped.length ? ' ' + t('frame.eq.skipped', { ids: made.skipped.join(', ') }) : '')
+      + (gone.length ? ' ' + t('frame.ld.combos-gone', { names: gone.map((q) => q.name).join('; ') }) : '') + (left ? ' ' + t('frame.ld.combos-left') : ''));
   }
 
   // ---- the period from the analysis (Rayleigh; 0.8 round 3) ----

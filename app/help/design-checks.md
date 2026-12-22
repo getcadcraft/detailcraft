@@ -19,7 +19,7 @@ It is an **aid until an engineer has reviewed it**. It uses first-order forces o
 - **ASCE 7 + AISC 360** (US, LRFD): the load combinations of ASCE 7-16 §2.3.1 and the member checks of ANSI/AISC 360-16.
 - **EN 1990 + EN 1993-1-1** (Eurocode): the combinations of EN 1990 (Eq. 6.10, or 6.10a and 6.10b) and the member checks of EN 1993-1-1.
 
-Then pick the {{ui:Steel grade}} (A992, A36 and others; or S235 to S450, with the lower yield strength above 40 mm).
+Then pick the {{ui:Steel grade}} (A992, A36 and others; or S235 to S450, with the lower yield strength above 40 mm). It is for the members whose material names no steel: a member drawn in A36 is checked as A36, and one whose material is not a steel of the code you picked reads *not checked*.
 
 ## Make the combinations
 
@@ -36,7 +36,7 @@ The checks, with the clause each one follows (they are listed in the report):
 - tension, compression with flexural and torsional buckling, bending about both axes with lateral-torsional buckling, shear, and bending with axial force;
 - deflection of the serviceability combinations against the {{ui:Deflection limit}} you set (L/360 to start; a project value, not a code value).
 
-**Lengths.** The braced length is a share of each analyzed piece (1 = unbraced); braces are taken equally spaced from the start. K factors multiply the length for buckling. A joint where another member lands splits a member, and each piece is checked on its own length, as braced there.
+**Lengths.** The braced length is a share of each analyzed piece (1 = unbraced); braces are taken equally spaced from the start. K factors multiply the length for buckling. A joint where another member lands splits a member, and each piece is checked on its own length, as braced there. A point where only a load acts braces nothing.
 
 ## What is not checked
 

@@ -76,7 +76,7 @@ export function jointBlock(ctx, conn) {
     return box;
   }
   if (res.skip === 'geometry') { box.append(el('p', { className: 'dc-note is-hard' }, t('frame.joint.geometry', { why: word(('frame.joint.geo.' + res.why).toLowerCase(), res.why || '') }))); return box; }
-  if (!res.checked) { box.append(el('p', { className: 'dc-note', 'data-joint-state': 'not-checked' }, t('frame.joint.not-checked')), ...res.notes.map((n) => el('p', { className: 'dc-note' }, noteText(n)))); return box; }
+  if (!res.checked) { box.append(el('p', { className: 'dc-note', 'data-joint-state': 'not-checked' }, t(res.rows.length ? 'frame.joint.part-checked' : 'frame.joint.not-checked')), ...(res.rows.length ? [el('div', { className: 'dc-joint-scroll', 'data-joint-scroll': '' }, resultTable(res))] : []), ...res.notes.map((n) => el('p', { className: 'dc-note' }, noteText(n)))); return box; }
   if (res.VRd != null) box.append(el('p', { className: 'dc-sub', 'data-joint-vrd': (res.VRd / 1000).toFixed(1) }, t('frame.joint.vrd', { v: (res.VRd / 1000).toFixed(1) })));
   box.append(el('div', { className: 'dc-joint-scroll', 'data-joint-scroll': '' }, resultTable(res)));
   box.append(el('p', { className: res.ok ? 'dc-note dc-joint-verdict is-pass' : 'dc-note is-hard dc-joint-verdict is-fail', 'data-joint-state': res.ok ? 'ok' : 'fail', 'data-joint-governing': res.governing.id },
@@ -103,7 +103,7 @@ export function jointAllBlock(app) {
     out.append(el('p', { className: 'dc-note', 'data-joint-all-state': 'done', 'data-n': rows.length, 'data-ok': ok.length, 'data-bad': bad.length, 'data-skip': skip }, t('frame.joint.all.summary', { n: rows.length, ok: ok.length, bad: bad.length, skip })));
     const head = el('tr', {}, ...['conn', 'type', 'util', 'status', 'combo', 'gov'].map((k) => el('th', { scope: 'col' }, t('frame.joint.all.col.' + k))));
     const body = rows.map((row) => {
-      const g = row.result?.governing;
+      const g = row.util == null ? null : row.result?.governing;
       return el('tr', { className: row.status === 'fail' ? 'is-hard' : '', 'data-joint-all-row': row.conn, 'data-status': row.status, 'data-util': row.util == null ? '' : row.util.toFixed(4) },
         el('td', {}, row.conn), el('td', {}, word('frame.joint.type.' + row.type, row.type)),
         el('td', { className: 'dc-num-cell' }, row.util == null ? '—' : row.util.toFixed(3)),

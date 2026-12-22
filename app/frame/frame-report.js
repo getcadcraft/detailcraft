@@ -15,6 +15,7 @@
  *   KN, KNM: number formatters (kN from N, kN·m from N·mm)
  */
 import { memberExtremes } from './frame-solve.js';
+import { partOf, jointsOf, partDeflection } from './frame-design.js';
 
 export const KN = (v) => fmt(v / 1000, 2);
 export const KNM = (v) => fmt(v / 1e6, 2);
@@ -30,7 +31,7 @@ const signedMax = (e) => (Math.abs(e.max) >= Math.abs(e.min) ? e.max : e.min);
 export function reportData(model, sol, { n = 40 } = {}) {
   const prep = sol.prep;
   const secs = new Map(model.sections.map((s) => [s.id, s]));
-  const sets = [];
+  const sets = [], joints = jointsOf(model);
   for (const [key, R] of Object.entries(sol.results)) {
     const reactions = [];
     model.supports.forEach((s) => {
@@ -42,7 +43,9 @@ export function reportData(model, sol, { n = 40 } = {}) {
       const d = Math.hypot(R.u[6 * k], R.u[6 * k + 1], R.u[6 * k + 2]);
       if (d > maxDisp.value) maxDisp = { value: d, node: nd.id };
     });
-    const members = model.members.map((m, k) => ({ id: m.id, ref: m.from?.ref || '', L: prep.mem[k].ax.L, section: secs.get(m.section)?.name || m.section, ext: memberExtremes(prep, R, k, n) }));
+    // the deflection is the whole drawn member's, on each of its pieces
+    const defl = new Map([...joints.pieces].map(([p, list]) => { const d = partDeflection(sol, key, list, joints, { n }); return [p, { ...d, ratio: d.value > 1e-12 ? d.L / d.value : Infinity }]; }));
+    const members = model.members.map((m, k) => ({ id: m.id, ref: m.from?.ref || '', L: prep.mem[k].ax.L, section: secs.get(m.section)?.name || m.section, ext: { ...memberExtremes(prep, R, k, n), defl: defl.get(partOf(m)) } }));
     sets.push({ key, name: R.name, kind: R.kind, R, reactions, sum: { applied: R.applied, reacted: R.reacted }, members, maxDisp });
   }
   // envelope: for each member and action the largest magnitude over every set, with its sign and the set it came from
@@ -54,11 +57,11 @@ export function reportData(model, sol, { n = 40 } = {}) {
       row[a] = best;
     }
     let d = { v: 0, set: '', ratio: Infinity };
-    for (const s of sets) { const e = s.members[k].ext.defl; if (e.value > d.v) d = { v: e.value, set: s.name, ratio: e.ratio }; }
+    for (const s of sets) { const e = s.members[k].ext.defl; if (e.ratio < d.ratio) d = { v: e.value, set: s.name, ratio: e.ratio }; }
     row.defl = d;
     return row;
   });
-  return { sets, envelope, counts: { nodes: model.nodes.length, members: model.members.length, supports: model.supports.length, cases: model.cases.length, combos: model.combos.length, dofs: sol.dofs }, warnings: sol.warnings || [] };
+  return { sets, envelope, counts: { nodes: model.nodes.length, members: model.members.length, supports: model.supports.length, cases: model.cases.length, combos: model.combos.length, dofs: sol.dofs }, secondOrder: !!sol.secondOrder, warnings: sol.warnings || [] };
 }
 
 const trim = (v, d = 3) => String(Number(v.toFixed(d)) || 0);
@@ -88,7 +91,7 @@ export function reportTables(data, t, { notes = [], model = null, totals = [] } 
   const ratio = (r) => (Number.isFinite(r) && r < 1e7 ? 'L/' + Math.round(r) : '');
   T.push({ title: t('frame.rep.about'), head: [t('frame.rep.item'), t('frame.rep.value')], numeric: [], rows: [
     [t('frame.rep.not-a-check'), ''],
-    [t('frame.rep.method'), t('frame.rep.method-text')],
+    [t('frame.rep.method'), t(data.secondOrder ? 'frame.rep.method-text-second' : 'frame.rep.method-text')],
     [t('frame.rep.units'), t('frame.rep.units-text')],
     [t('frame.rep.signs'), t('frame.rep.signs-text')],
     [t('frame.rep.size'), t('frame.rep.size-text', data.counts)],
