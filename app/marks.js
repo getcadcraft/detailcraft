@@ -8,6 +8,7 @@
  *   end for end about v (x → L − x, u → −u), end for end about u (x → L − x, v → −v), and about its
  *   own axis (u → −u, v → −v). I-shapes, HSS and plates allow all three; channels only the turn about u
  *   (their web stays on the same side); angles and round HSS compare as placed.
+ * A countersunk hole and a prepared plate edge (prep.js) count too, with the face they are on.
  * An assembly is a main part (a member) plus the plates welded to it; assemblies share a mark when the
  * main parts share a mark and the attached parts (by mark) sit in the same places, turned the same way (a clip angle with its
  * outstanding leg up or down is not the same assembly). Turns that give the same steel (a square plate by a quarter, a pipe about
@@ -23,6 +24,7 @@
  */
 import { toLocal, endX, toWorld } from './geom.js';
 import { canonicalPlate, centroid } from './plate.js';
+import { edgesOf, isDouble } from './prep.js';
 import { claimKept, printOf, footingForm } from './kept-marks.js';
 import { t } from './i18n.js';
 
@@ -43,17 +45,28 @@ function variantsFor(profile) {
   return VARIANTS.all;
 }
 
+const otherSide = (s) => (s === 'far' ? 'near' : 'far');
+/** A countersink as a hole's form tells it; nothing for a plain hole (older marks unchanged). */
+const coneForm = (c) => (c ? ['cone', r(c.D, 0.1), r(c.angle, 0.1), c.side === 'far' ? 'far' : 'near'] : []);
+/** A prepared edge (prep.js) without its place; `over`: the plate is seen from its other face. */
+const prepForm = (g, over) => [g.type, g.angle, g.land, g.gap, isDouble(g.type) ? '' : over ? otherSide(g.side) : g.side].join('/');
+/** A rectangular plate's prepared edges after turning by variant v (edges 1 and 3 are its ends, 0 and 2 its long edges). */
+function turnPreps(p, v) {
+  const [rev, fu, fv] = { rv: [true, true, false], ru: [true, false, true], rx: [false, true, true] }[v] || [];
+  return (p.preps || []).map((g) => [(g.edge % 2 ? rev : fu) ? (g.edge + 2) % 4 : g.edge, prepForm(g, fv)]).sort(cmpArr);
+}
 /** A hole or cope seen after turning the part over by variant v. */
 function turnHole(h, v, L) {
   let { face, x, y } = h;
   const flips = { rv: [true, true, false], ru: [true, false, true], rx: [false, true, true] }[v];
-  if (!flips) return { face, x, y, d: h.d };
+  if (!flips) return { face, x, y, d: h.d, cone: h.cone };
   const [rev, fu, fv] = flips;
+  const cone = h.cone && (face === 'web' ? fu : fv) ? { ...h.cone, side: otherSide(h.cone.side) } : h.cone;   // turned over, a countersink opens to the other face
   if (rev) x = L - x;
   if (face === 'web') { if (fv) y = -y; }
   else if (face === 'plate') { if (fu) y = -y; }
   else { if (fu) y = -y; if (fv) face = face === 'top' ? 'bottom' : 'top'; }
-  return { face, x, y, d: h.d };
+  return { face, x, y, d: h.d, cone };
 }
 function turnCut(c, v) {
   const flips = { rv: [true, false], ru: [true, true], rx: [false, true] }[v];
@@ -93,17 +106,28 @@ function endTrims(p, v, tol) {
 const SHAPE = new WeakMap();
 function shapeOf(p, tol) {
   let c = SHAPE.get(p);
-  if (!c || c.tol !== tol) { c = { tol, ...canonicalPlate(p.outline, p.holes, tol) }; SHAPE.set(p, c); }
+  if (!c || c.tol !== tol) { c = { tol, ...canonicalPlate(p.outline, p.holes, tol) }; edgeForms(p, c, tol); SHAPE.set(p, c); }
   return c;
+}
+/** Adds a shaped plate's countersinks and prepared edges to its form, and keeps only the ways of lying that match them too. */
+function edgeForms(p, c, tol) {
+  const cones = p.holes.filter((h) => h.cone), edges = p.preps?.length ? edgesOf(p) : [], preps = (p.preps || []).filter((g) => g.edge < edges.length);
+  if (!cones.length && !preps.length) return;
+  const at = (m, x, y) => m.at(x, y).map((v) => r(v, tol));
+  const texts = c.maps.map((m) => JSON.stringify([
+    cones.map((h) => [...at(m, h.x, h.y), ...coneForm(m.flip ? { ...h.cone, side: otherSide(h.cone.side) } : h.cone)].join()).sort(),
+    preps.map((g) => { const { a, b } = edges[g.edge]; return [...at(m, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), prepForm(g, m.flip)].join(); }).sort()]));
+  const best = texts.reduce((a, b) => (b < a ? b : a));
+  c.sig += '#' + best; c.maps = c.maps.filter((m, i) => texts[i] === best);
 }
 /** The part's own signature in variant v. */
 function partSig(p, v, tol) {
   if (p.outline) return JSON.stringify(['plate', 'outline', r(p.profile.t, 0.1), p.material.toUpperCase(), shapeOf(p, tol).sig]);
   const L = p.length;
-  const holes = p.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1)]).sort(cmpArr);
+  const holes = p.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1), ...coneForm(h.cone)]).sort(cmpArr);
   const cuts = p.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol)]).sort(cmpArr);
-  const ends = endTrims(p, v, tol);
-  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
+  const ends = endTrims(p, v, tol), preps = turnPreps(p, v);
+  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(preps.length ? [{ preps }] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
 }
 /**
  * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
@@ -121,12 +145,12 @@ function waysOf(p, own, tol) {
     });
   } else {
     const k = p.profile.kind, w = p.profile.width, h = p.profile.depth, L = p.length;
-    const plain = !p.holes.length && !p.cuts.length && !p.endCuts;
+    const plain = !p.holes.length && !p.cuts.length && !p.endCuts && !p.preps?.length;
     const bases = [[[1, 0, 0], [0, 1, 0]]];
     if (plain && (k === 'RHS' || k === 'PL') && Math.abs(w - h) < 0.1) bases.push([[1, 0, 0], [0, 0, 1]]);   // a square section, a quarter about its length
     if (plain && k === 'L' && Math.abs(w - h) < 0.1) bases.push([[-1, 0, 0], [0, 0, 1]]);                    // an equal-leg angle end for end, its legs changing places
-    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts) {                              // a square plate, a quarter in its plane, if its holes land on its holes
-      const at = (f) => p.holes.map((q) => [...f(q.x - L / 2, q.y).map((c) => r(c, tol)), r(q.d, 0.1)].join()).sort().join(';');
+    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts && !p.preps?.length) {   // a square plate, a quarter in its plane, if its holes land on its holes
+      const at = (f) => p.holes.map((q) => [...f(q.x - L / 2, q.y).map((c) => r(c, tol)), r(q.d, 0.1), ...coneForm(q.cone)].join()).sort().join(';');
       if (at((x, y) => [x, y]) === at((x, y) => [y, -x])) bases.push([[0, 1, 0], [-1, 0, 0]]);
     }
     const flips = { id: [1, 1], rv: [-1, -1], ru: [-1, 1], rx: [1, -1] };
@@ -181,7 +205,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     // 0.11 PERF.36: a part's own form depends on these fields only; found again by their text after an edit elsewhere
     const had = PART_SIG.get(p);
     if (had && had.tol === tol) { ownSig.set(p.id, had.best); sigOf.set(p.id, phased ? (p.phase || 1) + '|' + had.best : had.best); continue; }
-    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : [])]);
+    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d, ...(h.cone ? [h.cone] : [])]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : []), ...(p.preps?.length ? [{ preps: p.preps }] : [])]);
     let best = SIG_CACHE.get(fp);
     if (best === undefined) {
       best = null;
@@ -219,11 +243,16 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     partRows.push({ mark: g.mark, type: g.type, profile: g.profile, material: g.material, length: g.length, count: g.ids.length, unitWeight: g.weight, ids: g.ids, phase: g.phase });
   }
 
-  // assemblies: every part that is not attached to another is a main part
+  // assemblies: every part that is not attached to another is a main part; one welded to a welded-on part (a base plate on a stub) belongs to the main part under both
   const asmOf = new Map();
+  const mainOf = (p) => {
+    let q = p;
+    for (const seen = new Set(); q.attachTo && built.byId.has(q.attachTo) && !seen.has(q.id);) { seen.add(q.id); q = built.byId.get(q.attachTo); }
+    return q.id;
+  };
   const attached = new Map();
   for (const p of parts) {
-    const main = p.attachTo && built.byId.has(p.attachTo) ? p.attachTo : p.id;
+    const main = mainOf(p);
     asmOf.set(p.id, main);
     if (main !== p.id) { if (!attached.has(main)) attached.set(main, []); attached.get(main).push(p); }
   }

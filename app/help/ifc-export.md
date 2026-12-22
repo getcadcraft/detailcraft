@@ -57,7 +57,7 @@ DetailCraft's IFC files are read back by an independent IFC reader in its test s
 {{ui:Import IFC}} in the {{ui:File}} group (or dropping an `.ifc` file on the view) makes a new model from an IFC2X3 or IFC4 file:
 
 - **Beams, columns, members (braces) and plates** whose body is one extruded profile DetailCraft knows, matched to the catalog or kept as a custom profile; **grids** and **levels** from the file's grid and storeys.
-- **Holes:** every round opening (IfcOpeningElement voiding a part that came in) square to one of the part's faces: an I-shape's or channel's web or flanges, a tube's walls, a plate, an angle's legs. A hole through both walls of a tube comes in once.
+- **Holes:** every round opening (IfcOpeningElement voiding a part that came in) square to one of the part's faces: an I-shape's or channel's web or flanges, a tube's walls, a plate, an angle's legs. A hole through both side walls of a tube comes in once; one through both flanges, or a tube's top and bottom walls, comes in as a hole in each.
 - **Plates of any outline:** straight edges, arcs, circles and voids, in any placement; see [Plates of any shape](topic:shaped-plates).
 - **Assemblies:** the parts of an IfcElementAssembly stay together, led by the heaviest.
 - **Copes:** a rectangular opening that takes the full width of an I-shape or channel from one end, down from the top or up from the bottom.

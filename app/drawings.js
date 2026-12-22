@@ -37,7 +37,7 @@
  * Not drawn: hidden-line removal (outlines overlap), bolts (listed, their holes drawn).
  */
 import { textWidth } from './pdf.js';
-import { toWorld, toLocal, dot, add, sub, mul, len, endX } from './geom.js';
+import { frame, toWorld, toLocal, dot, add, sub, mul, len, endX } from './geom.js';
 import { faceThickness, getProfile } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
@@ -358,14 +358,23 @@ function boxCorners(part, t0 = 0, t1 = part.length) {
   return out;
 }
 
+/**
+ * Where a hole is in its section: { u, v (its middle), axis ('u' | 'v'), t (from the first face to the last), steel (the steel it goes through:
+ * both walls of a tube) }. A channel's web is at −u; an angle's leg along v too.
+ */
+export function holeSpot(p, h) {
+  if (h.face === 'plate') return { u: h.y, v: 0, axis: 'v', t: p.t, steel: p.t };
+  if (h.face === 'web') {
+    const u = p.kind === 'C' ? -p.bf / 2 + p.tw / 2 : p.kind === 'L' ? -p.b / 2 + p.t / 2 : 0, t = p.kind === 'CHS' ? p.D : faceThickness(p, 'web');
+    return { u, v: h.y, axis: 'u', t, steel: p.kind === 'RHS' || p.kind === 'CHS' ? 2 * p.t : t };
+  }
+  const t = p.kind === 'CHS' ? p.t : faceThickness(p, h.face);
+  return { u: h.y, v: (h.face === 'top' ? 1 : -1) * (p.depth / 2 - t / 2), axis: 'v', t, steel: t };
+}
 /** A hole's center (world), axis (world, unit) and the thickness it goes through. */
 export function holeGeom(part, h) {
-  const p = part.profile, f = part.frame;
-  let u = 0, v = 0, axis;
-  if (h.face === 'web') { v = h.y; if (p.kind === 'C') u = -p.bf / 2 + p.tw / 2; if (p.kind === 'L') u = -p.b / 2 + p.t / 2; axis = f.u; }   // a channel's web is at −u; an angle's leg along v too
-  else if (h.face === 'plate') { u = h.y; axis = f.v; }
-  else { u = h.y; const t = faceThickness(p, h.face); v = (h.face === 'top' ? 1 : -1) * (p.depth / 2 - t / 2); axis = f.v; }
-  return { c: toWorld(f, h.x, u, v, part.voff), axis, t: faceThickness(p, h.face === 'plate' ? 'web' : h.face), d: h.d };
+  const s = holeSpot(part.profile, h);
+  return { c: toWorld(part.frame, h.x, s.u, s.v, part.voff), axis: part.frame[s.axis], t: s.t, d: h.d };
 }
 
 function frameOfSheet(S) { S.rect(10, 10, SHEET.w - 10, SHEET.h - 10, STYLE.thick); }
@@ -891,19 +900,21 @@ export function stairSheet(state, built, marks, st, i) {
   S.T(t('sheet.stair.title', { id: asm }), 22, Hs - 18, 4.2, { bold: true });
   S.T(t('sheet.stair.sub', { rule: g.rule, n: g.n, r: fmt(g.riser), g: fmt(g.going), pitch: Math.round(g.pitch * 10) / 10, f: g.flights.length, l: g.landings.length }), 22, Hs - 24, 2.6);
   // stringers: one bar per flight, the part's own length and the holes where its web has them
-  const bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)), room = W - 28 - 28;
-  const nx = pickScale(Math.max(...bars.map((b) => b.length)), room);
+  const bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)).map((p) => ({ key: p.key, part: built.byId.get(st.id + '.' + p.key) })).filter((b) => b.part), room = W - 28 - 28;
+  const nx = pickScale(Math.max(...bars.map((b) => b.part.length)), room);
   let y = Hs - 36 * k;
   S.T(t('sheet.stair.stringer'), 28, y, 2.8, { bold: true });
   for (const b of bars) {
-    const part = built.byId.get(st.id + '.' + b.key), sd = part ? part.profile.depth : 250, X = (x) => 28 + x / nx, h = sd / nx;
+    const part = b.part, L = part.length, flat = part.profile.kind === 'PL', sd = flat ? part.profile.width : part.profile.depth, X = (x) => 28 + x / nx, h = sd / nx;
     const top = y - 10;
-    S.rect(28, top - h, X(b.length), top, STYLE.outline);
-    for (const hole of b.holes) S.C([X(hole.x), top - h / 2 - hole.y / nx], Math.max(0.5, hole.d / 2 / nx), { w: 0.25 });
-    S.dimH(28, X(b.length), top + 5, top, b.length, 'stringer');
-    if (b.holes.length > 1) S.dimH(X(b.holes[0].x), X(b.holes[Math.min(2, b.holes.length - 1)].x), top - h - 4, top - h, b.holes[Math.min(2, b.holes.length - 1)].x - b.holes[0].x, 'stringer');
-    S.T(`${b.key}  ${b.profileName}  ${fmt(b.length)}`, 28, top - h - 10, 2.2);
-    const xs = b.holes.map((hole) => fmt(hole.x));
+    // the part as it is cut (build.js): its stations are from the bar's lower point, wherever the end is cut. N: the way the sheet's up is on its section
+    const N = part.frame[flat ? 'u' : 'v'], up = dot(N, frame(part.start, part.end).v) < 0 ? -1 : 1, end = (e, y) => X(endX(part, e, flat ? up * y : 0, flat ? 0 : up * y));
+    S.P([[end('start', -sd / 2), top - h], [end('end', -sd / 2), top - h], [end('end', sd / 2), top], [end('start', sd / 2), top]], { ...STYLE.outline, closed: true });
+    for (const hole of part.holes) S.C([X(hole.x), top - h / 2 + up * hole.y / nx], Math.max(0.5, hole.d / 2 / nx), { w: 0.25 });
+    S.dimH(28, X(L), top + 5, top, L, 'stringer');
+    if (part.holes.length > 1) { const far = part.holes[Math.min(2, part.holes.length - 1)]; S.dimH(X(part.holes[0].x), X(far.x), top - h - 4, top - h, far.x - part.holes[0].x, 'stringer'); }
+    S.T(`${b.key}  ${part.profileName}  ${fmt(L)}`, 28, top - h - 10, 2.2);
+    const xs = part.holes.map((hole) => fmt(hole.x));
     for (let r = 0; r * 14 < xs.length; r++) S.T((r === 0 ? t('sheet.stair.stations') + ': ' : '    ') + xs.slice(r * 14, r * 14 + 14).join('  '), 28, top - h - 14 - r * 3.4, 2);
     y = top - h - 22 - Math.ceil(xs.length / 14) * 3.4;
   }
@@ -1261,7 +1272,11 @@ export function partPrints(built, marks) {
   const detail = new Map(), ga = new Map();
   for (const p of built.parts) {
     const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length)];
-    detail.set('part:' + p.id, crc([...body, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth)])]));
+    // said only where a part has them, so the prints of every other part stay as they were issued
+    if (p.outline) body.push({ outline: [p.outline.pts, ...(p.outline.inner || [])].map((l) => l.map((q) => [r(q[0]), r(q[1]), Math.round((q[2] || 0) * 1e4)])) });
+    if (p.endCuts) body.push({ ends: ['start', 'end'].map((e) => { const c = p.endCuts[e]; return c ? [r(c.x0), Math.round(c.ku * 1e4), Math.round(c.kv * 1e4)] : 0; }) });
+    const made = [...(p.preps?.length ? [{ preps: p.preps }] : []), ...(p.holes.some((h) => h.cone) ? [{ cones: p.holes.map((h) => h.cone || 0) }] : [])];
+    detail.set('part:' + p.id, crc([...body, ...made, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth)])]));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));
   }
   for (const ft of built.footings || []) { const { id, ...f } = ft.f; const v = crc([f, marks.footingMark?.get(id) || '']); detail.set('footing:' + id, v); ga.set('footing:' + id, v); }
