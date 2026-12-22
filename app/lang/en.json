@@ -5585,6 +5585,6 @@
   "set.ncmarks.hint": "For machines that scribe or print on the steel. Each NC file gets its part mark (SI) and, on an I-shape, where each plate welded to it sits (KO).",
   "app.set.ncmarks.on": "NC files carry the part mark and the outlines of welded plates.",
   "app.set.ncmarks.off": "NC files carry no markings.",
-  "app.export.nc.unmarked": "Without the outlines of the welded plates, because pieces with the same part mark have them at different places: {marks}. Set those plates from the assembly drawings.",
+  "app.export.nc.unmarked": "Without the outlines of the welded plates, because the pieces with the same part mark do not all have them at the same places: {marks}. Set those plates from the assembly drawings.",
   "app.export.nc.unsigned": "Without the part mark, because there is no clear place for it on the front face: {marks}."
 }

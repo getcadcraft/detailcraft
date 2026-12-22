@@ -36,7 +36,7 @@ For a machine that scribes or prints on the steel, turn on {{ui:Settings}} › {
 - **Part mark (SI):** the part mark, 10 mm high, on the front face (the web of an I-shape, the face of a plate), where it is on the steel and clear of holes and marked outlines, flagged to turn with the piece. A piece with no such place gets none, and the status bar lists it.
 - **Marked outlines (KO):** on an I-shape, where each plate welded to it sits on the web, front or back, or on the outside of a flange: the footprint of a plate that stands on it, such as a stiffener or a shear tab, and the outline of one that lies flat on it. One closed contour each.
 
-Pieces with the same part mark share one file. When they have their welded plates at different places, no outline is right for all of them: the file has none, and the status bar lists the mark. Set those plates from the assembly drawings.
+Pieces with the same part mark share one file. When they do not all have their welded plates at the same places, no outline is right for all of them: the file has none, and the status bar lists the mark. Set those plates from the assembly drawings.
 
 A machine that cannot mark should skip these blocks; try one file on yours first.
 

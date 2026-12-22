@@ -103,13 +103,21 @@ const ipe = (tx, L = 3000, y = 0) => tx.addMember({ type: 'beam', profile: 'IPE3
   }).m;
   const same = await run(pair(1000)), far = await run(pair(1600)), turned = await run(pair(1000, true)), mirror = await run(pair(2000)), wrong = await run(pair(2000, false, 60)), slight = await run(pair(1000.6));
   ok([same, far, turned, mirror, wrong].every((x) => x.marks.parts.find((p) => p.mark === 'b1').count === 2), 'one part mark for the two beams');
-  ok(blocks(same.files.b1, 'KO').length === 1 && !/different places/.test(same.said), 'at one place: marked');
+  ok(blocks(same.files.b1, 'KO').length === 1 && !/same places/.test(same.said), 'at one place: marked');
   ok(blocks(slight.files.b1, 'KO').length === 1, 'within the marks\' own 1 mm: still one place');
-  ok(!blocks(far.files.b1, 'KO').length && blocks(far.files.b1, 'SI').length === 1 && /different places: b1\. Set those plates/.test(far.said), '600 apart: no outline, and it is said: ' + far.said);
-  ok(blocks(turned.files.b1, 'KO').length === 1 && !/different places/.test(turned.said), 'the other way round, the same steel: marked');
+  ok(!blocks(far.files.b1, 'KO').length && blocks(far.files.b1, 'SI').length === 1 && /same places: b1\. Set those plates/.test(far.said), '600 apart: no outline, and it is said: ' + far.said);
+  ok(blocks(turned.files.b1, 'KO').length === 1 && !/same places/.test(turned.said), 'the other way round, the same steel: marked');
   // 1000 from the other end on the same side: a full stiffener comes there by turning the beam over end for end; one that is nearer the bottom does not
-  ok(blocks(mirror.files.b1, 'KO').length === 1 && !/different places/.test(mirror.said), 'a turned over piece is the same piece');
-  ok(!blocks(wrong.files.b1, 'KO').length && /different places: b1/.test(wrong.said), 'a mirrored one is not');
+  ok(blocks(mirror.files.b1, 'KO').length === 1 && !/same places/.test(mirror.said), 'a turned over piece is the same piece');
+  ok(!blocks(wrong.files.b1, 'KO').length && /same places: b1/.test(wrong.said), 'a mirrored one is not');
+  // holes 899.6 and 899.4 from the start of beams 1000.3 long are one mark (100.7 and 100.9 from the end, both 101), though 900 and 899 seen as
+  // they lie; the stiffeners are at one place, and at two
+  const round = (x2) => model((tx) => { for (const [y, h, x] of [[0, 899.6, 500], [2000, 899.4, x2]]) { const b = ipe(tx, 1000.3, y); tx.addHole(b, { face: 'web', x: h, y: 0, d: 18 }); plate(tx, b, 'PL10x70', [x, y - 38.55, -120], [x, y - 38.55, 120]); } }).m;
+  const near1 = await run(round(500)), far1 = await run(round(600));
+  ok(near1.marks.parts.find((p) => p.mark === 'b1').count === 2 && blocks(near1.files.b1, 'KO').length === 1 && !/same places/.test(near1.said), 'one mark by rounding: one place is still one place');
+  ok(!blocks(far1.files.b1, 'KO').length && /same places: b1/.test(far1.said), 'and two are two');
+  const bare = await run(model((tx) => { plate(tx, ipe(tx), 'PL10x70', [1000, -38.55, -120], [1000, -38.55, 120]); ipe(tx, 3000, 4000); }).m);
+  ok(!blocks(bare.files.b1, 'KO').length && /same places: b1/.test(bare.said), 'nor is one with no plate at all');
   // the mark keeps clear of the places either has: 995-1005 and 15-25 (x 20 is under the second's plate)
   const near = await run(pair(20)), at = blocks(near.files.b1, 'SI')[0].rows[0].nums;
   eq(at.slice(0, 2), [30, 145], 'the part mark is clear of an outline that is not written (its box ends at 25, 5 clear)');

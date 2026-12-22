@@ -2,7 +2,7 @@
 title: Enviar archivos NC al taller
 summary: Exporte los archivos NC DSTV de cada marca de pieza (perfiles en I, perfiles en U, cantoneras, HSS y placas), comprimidos en zip, y compruébelos antes de que lleguen a una máquina.
 keywords: nc, nc1, dstv, cnc, máquina, línea de vigas, línea de taladrado, corte de placas, exportar, fabricación, zip, marca de pieza, trazado, marcado, SI, KO
-from: 53a67a53
+from: 081a003f
 ---
 
 DetailCraft escribe un archivo NC DSTV (`.nc1`) por cada marca de pieza, para perfiles en I, perfiles en U, cantoneras, HSS rectangulares y redondos, y placas, y los reúne en un zip. Las líneas de vigas y las máquinas de placas leen estos archivos para serrar, taladrar y cortar.
@@ -35,7 +35,7 @@ Para una máquina que traza o imprime sobre el acero, active {{ui:Ajustes}} › 
 - **Marca de pieza (SI):** la marca de pieza, de 10 mm de alto, en la cara frontal (el alma de un perfil en I, la cara de una placa), donde cae sobre el acero y libre de agujeros y de contornos marcados, indicada para que gire con la pieza. Una pieza sin un sitio así no la lleva, y la barra de estado la enumera.
 - **Contornos marcados (KO):** en un perfil en I, dónde va cada placa soldada a él, en el alma, por delante o por detrás, o en la cara exterior de un ala: la huella de una placa que se apoya de canto, como un rigidizador o una placa de cortante, y el contorno de una que se apoya de plano. Un contorno cerrado para cada una.
 
-Las piezas con la misma marca comparten un solo archivo. Cuando llevan sus placas soldadas en sitios distintos, ningún contorno sirve para todas: el archivo no lleva ninguno y la barra de estado enumera la marca. Coloque esas placas según los planos de conjunto.
+Las piezas con la misma marca comparten un solo archivo. Cuando no todas llevan sus placas soldadas en los mismos sitios, ningún contorno sirve para todas: el archivo no lleva ninguno y la barra de estado enumera la marca. Coloque esas placas según los planos de conjunto.
 
 Una máquina que no puede marcar debería saltarse estos bloques; pruebe antes un archivo en la suya.
 
