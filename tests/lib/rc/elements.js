@@ -194,7 +194,7 @@ export function stations(x0, x1, zl, es, s, rules = {}, db = 0, issues = null) {
   if (rules.ends || rules.mid) return stationsByRule(x0, x1, zl, es, s, rules, db, issues);
   if (span <= 2 * zl) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
   const nEnd = endSteps(zl, es);
-  if (2 * nEnd * es >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }   // the two end zones meet
+  if ((2 * nEnd + 1) * es >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }   // the two end zones meet, or leave less than one step
   const a = [], b = [];
   for (let i = 0; i <= nEnd; i++) { a.push(x0 + i * es); b.push(x1 - i * es); }
   const m0 = a[a.length - 1], m1 = b[b.length - 1];
@@ -578,7 +578,7 @@ function panelBars(el, ctx, C, laps, info, W) {
         const nt = Math.max(1, Math.ceil(k * b.area / 2 / tb.area - 1e-9));
         const step = tb.db + Math.max(25.4, tb.db);
         const s = Math.max(ce, a0 - roundUp(ldT.value)), e = Math.min(along - ce, a1 + roundUp(ldT.value));
-        const placed = [0, 0];
+        const placed = [0, 0];   // where the opening goes down to a wall's foot (a door) there is no concrete, and nothing is asked for
         for (const side of [-1, 1]) for (let j = 0; j < nt; j++) {
           const q = side < 0 ? b0 - ly.cover - tb.db / 2 - j * step : b1 + ly.cover + tb.db / 2 + j * step;
           if (q - tb.db / 2 < ce - 1e-6 || q + tb.db / 2 > across - ce + 1e-6) continue;   // no room before the edge's cover: counted below
@@ -586,7 +586,7 @@ function panelBars(el, ctx, C, laps, info, W) {
           const pts = dir === 'u' ? [P(s, q, n), P(e, q, n)] : [P(q, s, n), P(q, e, n)];   // in the same layer as the bars it replaces
           C.add('trim-' + dir, el.trim.bar, 'S', pts, bend(tb, 'main').rc);
         }
-        trims.push({ opening: i, cut: k, each: nt, placed, reach: Math.min(a0 - s, e - a1), bar: el.trim.bar, ld: ldT.value, clause: ldT.clause, areaCut: k * b.area, areaEach: nt * tb.area });
+        trims.push({ opening: i, cut: k, each: nt, placed, sides: [b0 > 1e-6, b1 < across - 1e-6], reach: Math.min(a0 > 1e-6 ? a0 - s : Infinity, e - a1), bar: el.trim.bar, ld: ldT.value, clause: ldT.clause, areaCut: k * b.area, areaEach: nt * tb.area });
       });
       L.dirs[dir] = { bar: spec.bar, s: spec.s, rule: spec.rule || null, n: lay.n, spacing: lay.spacing, clear, nPos: n, ld: ld.value, lap: { req: lapReq, use: lapUse }, trims };
     }
@@ -736,7 +736,7 @@ export function checkElement(el, res, ctx) {
         else if (aci) { smax = Math.min(3 * t, 450); clause = ACI + (dir === 'v' ? ' 11.7.2.1' : ' 11.7.3.1'); }
         else { smax = dir === 'v' ? Math.min(3 * t, 400) : 400; clause = EC2 + (dir === 'v' ? ' 9.6.2 (3)' : ' 9.6.3 (2)'); }
         out.push(mk('s:' + tag, 'spacing', clause, D.spacing, smax, '<=', 'mm', { role: tag }));
-        for (const tr of D.trims) if (Math.min(...tr.placed) < tr.each || tr.reach < tr.ld - 1e-6) out.push({ id: 'trim:' + tag + ':' + tr.opening, code: 'trim-short', clause: tr.clause, status: 'fail', severity: 'warning', vars: { role: tag, cut: tr.cut, each: tr.each, bar: tr.bar, ld: r1(tr.ld), n: tr.opening + 1, one: tr.placed[0], two: tr.placed[1], reach: r1(Math.max(0, tr.reach)) } });
+        for (const tr of D.trims) if (tr.placed.some((n, i) => tr.sides[i] && n < tr.each) || tr.reach < tr.ld - 1e-6) out.push({ id: 'trim:' + tag + ':' + tr.opening, code: 'trim-short', clause: tr.clause, status: 'fail', severity: 'warning', vars: { role: tag, cut: tr.cut, each: tr.each, bar: tr.bar, ld: r1(tr.ld), n: tr.opening + 1, one: tr.placed[0], two: tr.placed[1], reach: r1(Math.max(0, tr.reach)) } });
         else out.push(note('trim:' + tag + ':' + tr.opening, 'trim', tr.clause, { role: tag, cut: tr.cut, each: tr.each, bar: tr.bar, ld: r1(tr.ld), n: tr.opening + 1 }));
       }
     }

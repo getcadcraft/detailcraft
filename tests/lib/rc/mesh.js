@@ -112,8 +112,10 @@ function leftOver(s, e, holes) {
   return runs;
 }
 /** The runs of a sheet's wires with its cut-outs taken out (local rectangles): { L: [[b, a0, a1]], C: [[a, b0, b1]] }. */
-function wireRuns(T, local, cuts = []) {
+function wireRuns(T, local, list = []) {
   const { bs, as } = wiresIn(T, local), [a0, b0, a1, b1] = local;
+  // a cut-out that reaches the sheet's edge takes the wire that runs along that edge too
+  const cuts = list.map((h) => h.map((v, i) => (Math.abs(v - local[i]) < EPS ? (i < 2 ? -Infinity : Infinity) : v)));
   return {
     bs, as,
     L: bs.flatMap((b) => leftOver(a0, a1, cuts.filter((h) => b > h[1] + EPS && b < h[3] - EPS).map((h) => [h[0], h[2]])).map(([s, e]) => [b, s, e])),

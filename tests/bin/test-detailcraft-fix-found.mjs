@@ -63,8 +63,10 @@ await part('minimum steel and anchorage of a footing', () => {
   // 420 · 1.6 · 1.25 (28 / 105 + 0.6) / (23 √28) · 25.4^1.5 = 765.7; 550 · 1.15 / (1.7 √28) · 25.4 = 1785.9
   near(F.hookDevelopment(bar('#8'), 420, 28), 765.7, 0.1, '#8 hook'); near(F.developmentLength(bar('#8'), 550, 28), 1785.9, 0.1, '#8 of fy 550');
   // a 2 m footing, 400 column: (2000 − 400) / 2 − 75 = 725 mm for a #8 hook of 766
-  const c = by(F.checkFooting(foot({ L: 2000, B: 2000, H: 700, mat: { barX: '#8', sX: 200 } }), [col(700)], {}), 'development-x');
-  ok(c.status === 'fail' && c.vars.avail === 725, 'the footing check goes by them', c.vars);
+  const c = (sX) => by(F.checkFooting(foot({ L: 2000, B: 2000, H: 700, mat: { barX: '#8', sX } }), [col(700)], {}), 'development-x');
+  ok(c(125).status === 'fail' && c(125).vars.avail === 725, 'the footing check goes by them', c(125).vars);
+  // Table 25.4.3.2: at 6 db (152.4 mm) apart or more ψr is 1.0: 765.7 / 1.6 = 478.6
+  ok(c(200).status === 'ok' && c(200).vars.by === 'hook', 'hooks 200 apart need less', c(200).vars); near(c(200).demand, 478.6, 0.1, '#8 hooks 200 apart');
 });
 
 await part('factored loads that cannot be right', () => {
@@ -72,6 +74,8 @@ await part('factored loads that cannot be right', () => {
   ok(by(F.checkFooting(f, [col(280, { service: { P: 800 } })], {}), 'strength-low')?.vars.Pu === 280, 'a factored load under the service load is told');
   // 0.9 dead with the wind weighs less and tilts more: 60 / 45 = 1.33 m against 36 / 50
   ok(!by(F.checkFooting(f, [col(0, { service: { P: 50, My: 5 }, strength: { P: 45, My: 14 } })], {}), 'strength-low'), 'one that tilts the footing more is no wrong pick');
+  const wall = (service, strength) => by(F.checkFooting(f, [{ wall: 'concrete', y: 0, t: 200, service, strength }], {}), 'strength-low');
+  ok(wall({ P: 100 }, { P: 60 }) && !wall({ P: 50, Mx: 5 }, { P: 45, Mx: 14 }), 'the same under a wall');
   const up = F.checkFooting(f, [col(-50)], {});
   ok(by(up, 'strength-uplift') && !by(up, 'strength-loads'), 'factored loads that pull are not called missing', up.checks.map((c) => c.id));
 });
@@ -232,6 +236,8 @@ await part('where stirrups and ties stand', () => {
   const b = one(beam(8000, { s: 200, rule: { k: 'nAt', n: 5 }, ends: { len: 1200, s: 125 } })).res.info.stations;
   ok(b.filter((x, i) => i && Math.abs(x - b[i - 1] - 200) < 1e-6).length === 4, 'a rule of five at 200 gives five', b);
   const s = one(beam(2000, { s: 250, ends: { len: 1200, s: 130 } })).res.info.stations;
+  const near2 = E.stations(50, 566.4, 191.7, 128.9, 350);   // 4 · 128.9 = 515.6 of 516.4: not two stirrups 0.8 mm apart
+  ok(near2.every((x, i) => !i || (x - near2[i - 1] > 100 && x - near2[i - 1] <= 128.9)), 'nor two of them on one another where the zones just miss', near2);
   ok(s.every((x, i) => !i || (x - s[i - 1] > 50 && x - s[i - 1] <= 130 + 1e-6)), 'zones that meet are one run', s);
   // five fixed places in the middle: the drawing gives the spacing they have, not the 250 typed
   const it = one(beam(8000, { s: 250, rule: { k: 'fixed', n: 5 }, ends: { s: 100, len: 1200 } })), words = [];
@@ -244,7 +250,10 @@ await part('openings and wall ends', () => {
   const at = (y) => one([{ kind: 'slab', x: 0, y: 0, z: 0, L: 4000, B: 4000, t: 200, open: [{ x: 0, y, w: 600, h: 600 }], top: { on: false } }]), it = at(-1620), bad = get(it, 'trim-short');
   ok(bad.length && bad.every((c) => c.status === 'fail') && /trimmers/.test(RD.checkText(bad[0])), 'an opening near the edge: trimmers that do not fit are told', it.checks.map((c) => c.code));
   ok(!get(at(0), 'trim-short').length && get(at(0), 'trim').length === 2, 'one in the middle has them all');
+  const door = (h) => get(one([{ kind: 'wall', a: [0, 0], b: [6000, 0], z0: 0, z1: 3500, t: 250, open: [{ at: 2500, sill: 0, w: 1000, h }] }]), 'trim-short');
+  ok(!door(2100).length && door(3400).length, 'a door has no concrete under it to put trimmers in; over it they are still asked for', door(2100).map((c) => c.vars));
   const w = one([{ kind: 'wall', a: [0, 0], b: [4000, 0], z0: 0, z1: 3000, t: 250, u: { bar: '#4', s: 150 }, v: { bar: '#5', s: 400 } }]), n = (role) => group(w, role).reduce((s, g) => s + g.count, 0);
+  ok(w.checks.length > 4 && w.checks.every((c) => !/rc\.role/.test(RD.checkText(c))), "a wall's checks name its bars in words", w.checks.map((c) => RD.checkText(c)).find((x) => /rc\.role/.test(x)));
   ok(n('f1-h') > 0 && n('edge') === 2 * n('f1-h'), 'a U-bar at each end of every horizontal bar of a wall', [n('f1-h'), n('edge')]);
 });
 
@@ -252,6 +261,11 @@ await part('mesh round an opening', () => {
   const at = (open, Bs = 2440) => run([{ kind: 'slab', x: 0, y: 0, z: 0, L: 4840, B: Bs, t: 200, top: { on: false }, open, mesh: { bottom: { type: { ...M.SHEET_EXAMPLE }, ...M.MESH_EXAMPLE } } }]).mesh;
   const whole = at([]), r = at([{ x: 0, y: 0, w: 600, h: 600 }]);
   ok(r.totals.count === 1 && Math.abs(r.totals.areaBought / 1e6 - 4.8 * 2.4) < 1e-6, 'an opening inside a sheet takes one sheet, not four', r.totals); ok(r.totals.weight < whole.totals.weight, 'with the hole cut out of it');
+  // one that takes a bite out of the sheet's end: the cross wire at the sheet's very end (no overhang) stops at the opening too
+  const sheet = at([{ x: 1950, y: 700, w: 900, h: 900 }]).laids[0], piece = sheet.pieces[0];
+  const wires = M.meshWires({ O: [0, 0, 0], eu: [1, 0, 0], ev: [0, 1, 0], en: [0, 0, 1] }, sheet, piece).filter((w) => w[3] === 'C'), endWire = Math.max(...wires.map((w) => w[0][0]));
+  const end = wires.filter((w) => w[0][0] > endWire - 1).map((w) => [w[0][1], w[1][1]].map(Math.round));
+  ok(piece.cuts?.length === 1 && endWire > 4800 && end.join(' | ') === '20,1450 | 2390,2420', 'a cut-out at the end of a sheet takes the end wire', end);   // 1220 + 700 ± (450 + 20)
   // 7 m wide: the opening runs right across the second row's sheet and into its neighbors
   const wide = at([{ x: 0, y: -100, w: 600, h: 2600 }], 7000).laids[0].pieces;
   ok(wide.length === 5 && wide.filter((x) => x.cuts).length === 2, 'one right across a sheet leaves two pieces of it', wide.map((x) => [x.length, x.width]));

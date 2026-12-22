@@ -164,7 +164,7 @@ const r1 = (v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v);
 export function checkText(c) {
   const rnd = c.req?.unit === 'pct' ? (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v) : r1;   // 0.17 % against 0.18 % must not read as 0.2 and 0.2
   const vars = { ...c.vars, clause: c.clause, found: rnd(c.found?.value), req: rnd(c.req?.value), unit: c.req?.unit === 'pct' ? '%' : c.req?.unit || '' };
-  if (vars.role) vars.role = t('rc.role.' + String(vars.role).replace(/:.*$/, ''));
+  if (vars.role) vars.role = t('rc.role.' + String(vars.role).replace(/:.*$/, '').replace(/^(f[12])-u$/, '$1-h'));
   if (vars.end !== undefined) vars.end = t(vars.end ? 'rc.end.end' : 'rc.end.start');
   if (vars.zone) vars.zone = t('rc.zone.' + vars.zone);
   if (vars.exposure) vars.exposure = t('rc.exposure.' + vars.exposure);

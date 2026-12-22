@@ -161,10 +161,16 @@ function hogging(id, dir, hog, pos, { H, fc, lam }, vars = {}) {
   const cap = PHI_PLAIN * 0.42 * lam * Math.sqrt(fc) * (H * H / 6) * 1000 / 1e6;
   return [mk(id, 'ACI 318-19 14.5.2.1', hog, cap, 'kN·m/m', { dir, Mu: r1(hog), cap: r1(cap), ...vars })];
 }
+/** Factored loads (kN, kN·mm on an L × B base) under the service ones. Less load is no fault when it tilts the footing more (0.9 dead with the wind): the corner pressure tells. */
+function lowLoad(Nu, mxu, myu, P, mx, my, L, B) {
+  const corner = (n, a, b) => n + 6 * Math.abs(a) / L + 6 * Math.abs(b) / B;
+  return Nu < P - 0.05 && corner(Nu, mxu, myu) < corner(P, mx, my) ? [note('strength-low', 'ACI 318-19 13.2.6.1', { Pu: r1(Nu), P: r1(P) })] : [];
+}
 /** Straight development length of a bottom bar in tension (mm), the concrete elements' own (rc/anchorage.js, ACI 318-19 Table 25.4.2.3): clear spacing and cover in mm. */
 export function developmentLength(bar, fy, fc, lambda = 1, clear = Infinity, cover = Infinity) { return develop(bar, { fy, fc, lambda, clear, cover }).value; }
-/** Hook development (mm), ACI 318-19 25.4.3.1 as rc/anchorage.js has it: not confined, not in a column's core. */
-export function hookDevelopment(bar, fy, fc, lambda = 1) { return hookDevelop(bar, { fy, fc, lambda }).value; }
+/** Hook development (mm), ACI 318-19 25.4.3.1 as rc/anchorage.js has it, not in a column's core. s = the bars' spacing: hooks of bars up to #11 at 6 db or more
+ *  apart count as confined ones do (Table 25.4.3.2, ψr = 1.0 and not 1.6). */
+export function hookDevelopment(bar, fy, fc, lambda = 1, s = 0) { return hookDevelop(bar, { fy, fc, lambda, confinedHook: bar.db <= 36 && s >= 6 * bar.db }).value; }
 
 export function checkFooting(f, loads, soilIn = {}) {
   const soil = { ...SOIL_DEFAULTS, ...soilIn };
@@ -218,9 +224,7 @@ export function checkFooting(f, loads, soilIn = {}) {
   const sumU = (k) => st.reduce((s, l) => s + (l.s[k] || 0), 0);
   const exu = (st.reduce((s, l) => s + (l.s.P || 0) * l.x / 1000, 0) + sumU('My') + h * sumU('Vx')) / Nu * 1000;
   const eyu = (st.reduce((s, l) => s + (l.s.P || 0) * l.y / 1000, 0) - sumU('Mx') + h * sumU('Vy')) / Nu * 1000;
-  // less load than in service is no fault when it tilts the footing more (0.9 dead with the wind): the corner pressure tells
-  const corner = (N, mx, my) => (N + 6000 * Math.abs(mx) / L + 6000 * Math.abs(my) / B) / A;
-  if (Nu < sumP - 0.05 && corner(Nu, Nu * exu / 1000, Nu * eyu / 1000) < corner(sumP, N * ex / 1000, N * ey / 1000)) checks.push(note('strength-low', 'ACI 318-19 13.2.6.1', { Pu: r1(Nu), P: r1(sumP) }));
+  checks.push(...lowLoad(Nu, Nu * exu, Nu * eyu, sumP, N * ex, N * ey, L, B));
   const fu = pressureField(Nu, exu, eyu, L, B);
   if (!fu.ok) { checks.push({ id: 'strength-pressure', clause: 'ACI 318-19 13.2.6.1', status: 'fail', unit: '', demand: Infinity, capacity: 0, ratio: Infinity, vars: { reason: fu.reason } }); return { checks, pressure: field.ok ? field : null, info, soil }; }
   // moment per metre and one-way shear from statics on cuts across the full width, in each direction
@@ -274,7 +278,7 @@ export function checkFooting(f, loads, soilIn = {}) {
     const face = Math.max(...cols.map((k) => (axis === 'x' ? Math.abs(k.x) + k.cx / 2 : Math.abs(k.y) + k.cy / 2))) * 1000;
     const avail = (axis === 'x' ? L : B) / 2 - face - c;
     const ld = developmentLength(lay.bar, fy, fc, lam, lay.s - lay.bar.db, c);
-    const ldh = f.mat.hooks ? hookDevelopment(lay.bar, fy, fc, lam) : Infinity;
+    const ldh = f.mat.hooks ? hookDevelopment(lay.bar, fy, fc, lam, lay.s) : Infinity;
     const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
     const need = ld;
     if (avail >= need) checks.push(mk('development-' + axis, 'ACI 318-19 25.4.2.3', need, avail, 'mm', { dir: axis, ld: Math.round(need), avail: Math.round(avail), by: 'straight' }));
@@ -329,9 +333,9 @@ export function checkWallFooting(f, load, soilIn = {}) {
   }
   // -- strength: net pressure from the factored wall load alone
   const su = load.strength || {}, Nu = su.P || 0;
-  if (Nu > 0 && Nu < (sv.P || 0) - 0.05) checks.push(note('strength-low', 'ACI 318-19 13.2.6.1', { Pu: r1(Nu), P: r1(sv.P) }));
   if (!load.strength || !(Nu > 0)) { checks.push(note('strength-loads', 'ACI 318-19 13.2.6.1')); return { checks, pressure: field.ok ? field : null, info, soil }; }
   const eyu = (Nu * yw / 1000 - (su.Mx || 0) + h * (su.Vy || 0)) / Nu * 1000;
+  checks.push(...lowLoad(Nu, 0, Nu * eyu, sv.P || 0, 0, N * ey, 1000, B));
   const fu = pressureField(Nu, 0, eyu, 1000, B);
   if (!fu.ok) { checks.push({ id: 'strength-pressure', clause: 'ACI 318-19 13.2.6.1', status: 'fail', unit: '', demand: Infinity, capacity: 0, ratio: Infinity, vars: { reason: fu.reason } }); return { checks, pressure: field.ok ? field : null, info, soil }; }
   const s = (load.wall === 'masonry' ? t / 4 : t / 2);   // the moment section, mm from the wall's middle
@@ -364,7 +368,7 @@ export function checkWallFooting(f, load, soilIn = {}) {
   // development of the cross bars past the moment section, on the shorter overhang
   const avail = Math.min(...sides.map((x) => x.over)) - c;
   const ld = developmentLength(by, fy, fc, lam, f.mat.sY - by.db, c);
-  const ldh = f.mat.hooks ? hookDevelopment(by, fy, fc, lam) : Infinity;
+  const ldh = f.mat.hooks ? hookDevelopment(by, fy, fc, lam, f.mat.sY) : Infinity;
   const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
   if (avail >= ld) checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: 'straight' }));
   else if (f.mat.hooks && avail >= ldh) checks.push(mk('development-y', 'ACI 318-19 25.4.3.1', ldh, avail, 'mm', { dir: 'y', ld: Math.round(ldh), avail: Math.round(avail), by: 'hook' }));
