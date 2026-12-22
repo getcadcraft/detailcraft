@@ -17,7 +17,7 @@ A shear tab (single plate, fin plate) is a plate welded to the column in the sho
 
 1. Select the beam.
 2. In the {{ui:Connect}} group, open {{ui:More}} and choose {{ui:Shear tabs}} (or choose {{ui:Add shear tabs}} in the {{ui:Properties}} panel).
-3. Every free end of the beam that meets a column gets a tab. Each beam end takes one connection: a shear tab or an end plate.
+3. Every free end of the beam that meets a column gets a tab. Each beam end takes one connection: a shear tab, an end plate or [flange plates](topic:flange-plates).
 
 Select a tab (click it, or a bolt) to see and change its settings. {{ui:Apply to similar}} copies it, as a shear tab, to every joint like it that has no connection yet.
 

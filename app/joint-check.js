@@ -105,7 +105,7 @@ export function jointDesc(state, conn, built = null) {
       plate: { t: p.tp, a: p.length, b: p.width, grade: p.plateGrade },
       concrete: { class: conc, ar: p.concMargin || 0, br: p.concMargin || 0, h: p.concDepth || 0 },
       anchor: { d: p.rodD, n: 4, fuk: p.anchorFuk || 0, As: boltStressArea(p.rodD) || undefined, ec, ea, eb, p: p.sy },
-      weldThroat: p.weld / Math.SQRT2 } };
+      weldThroat: p.fJoint === 1 || p.fJoint === 2 ? 0 : p.weld / Math.SQRT2 } };   // flanges with a groove weld have no fillet to bring the bend line in
   }
   // gusset: a bolted angle or flat bar, or a tube slotted over the gusset and welded (the knife plate)
   const Br = byId(conn.brace), bp = sec(state, Br), g = gradeOf(state, Br);
@@ -147,7 +147,7 @@ export function checkOne(state, conn, built, forces, na = null) {
 
 // ------------------------------------------------------------------------------------------------------------- P3: forces from the solved frame
 
-/** Where a connection's forces are: the frame member piece and its end ('i' | 'j'), or null (splices, mitres, members not in the analysis). */
+/** Where a connection's forces are: the frame member piece and its end ('i' | 'j'), or null (flange plates, splices, mitres, members not in the analysis). */
 export function endOf(state, frame, conn) {
   const piece = (id, which) => { const list = frame.parts.get(id); if (!list?.length) return null; const q = which === 'start' ? list[0] : list[list.length - 1]; return { k: q.k, end: which === 'start' ? 'i' : 'j' }; };
   if (conn.type === 'sheartab' || conn.type === 'endplate') return piece(conn.beam, conn.end);

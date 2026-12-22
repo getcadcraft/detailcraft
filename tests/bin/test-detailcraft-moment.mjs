@@ -18,7 +18,7 @@ const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 const T = await load('i18n.js'), tongue = (l) => T.init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/' + l + '.json'), 'utf8')) });
 tongue('en');
 const Md = await load('model.js'), { build } = await load('build.js'), { markParts } = await load('marks.js'), Dw = await load('drawings.js'), Sh = await load('shop.js'), Cn = await load('connections.js'), Tp = await load('conn-templates.js');
-const Gm = await load('geom.js'), Cl = await load('clash.js'), Pp = await load('prep.js'), Nc = await load('nc1.js'), Ks = await load('kiss.js'), Wl = await load('weld-list.js'), An = await load('analysis.js'), Rb = await load('rebar.js'), { writeIfc } = await load('ifc.js'), { sampleModel } = await load('sample.js');
+const Gm = await load('geom.js'), Cl = await load('clash.js'), Pp = await load('prep.js'), Nc = await load('nc1.js'), Ks = await load('kiss.js'), Wl = await load('weld-list.js'), An = await load('analysis.js'), Rb = await load('rebar.js'), Jc = await load('joint-check.js'), { writeIfc } = await load('ifc.js'), { sampleModel } = await load('sample.js');
 let pass = 0, fail = 0;
 const ok = (c, m, extra = '') => { if (c) pass++; else { fail++; console.log('FAIL ' + m + (extra !== '' ? ' — ' + extra : '')); } };
 const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b} (tol ${tol})`);
@@ -143,6 +143,10 @@ for (const rot of [0, 90]) {
   const open = make(0, { fpJoint: 2, weld: 6 }), t = drawn(open.m, open.b, open.k).flatMap(texts); ok(open.pending === 2 && t.some((x) => /\(PJP\) PENDING/.test(x)) && !t.some((x) => /0\(0\)/.test(x)), 'PJP with nothing given: PENDING');
   const dbl = make(0, { ...PJP, fpDepth: 8, fpThroat: 6, fpDouble: 1 }), d = drawn(dbl.m, dbl.b, dbl.k).flatMap(texts);
   ok(!dbl.said && Pp.partPreps(dbl.top)[0].type === 'double-bevel' && Pp.partPreps(dbl.top)[0].land === 4 && d.some((x) => /8\(6\) on each face, 45° double bevel/.test(x)), 'both faces: 8 cut from each of 20 leaves 4', dbl.said);
+  // the web plate stands between the two flange plates: its symbol keeps clear of theirs, words and broken leaders (four points each)
+  const as = drawn(dbl.m, dbl.b, dbl.k).find((x) => x.id === 'assembly:' + dbl.k.asmMark.get(dbl.id.c)).items, six = as.filter((i) => i.k === 'text' && i.s === '6'), jogs = as.filter((i) => i.pts?.length === 4 && !i.closed && i.w === 0.18);
+  const along = (l) => l.pts.slice(1).flatMap((c, i) => Array.from({ length: 21 }, (_, n) => [0, 1].map((e) => l.pts[i][e] + (c[e] - l.pts[i][e]) * n / 20)));
+  ok(six.length === 2 && jogs.length >= 2 && six.every((i) => !jogs.some((l) => along(l).some(([x, y]) => x > i.x - 1.6 && x < i.x + 0.2 && y > i.y - 0.2 && y < i.y + 1.8))) && six.every((i) => !as.some((o) => o.k === 'text' && o !== i && /^(8\(6\)|45°)$/.test(o.s) && Math.abs(o.x - i.x) < 5 && Math.abs(o.y - i.y) < 2)), 'the symbols of the three plates stand apart', JSON.stringify([six, jogs.length]));
   ok(/less than half/.test(make(0, { ...PJP, fpDouble: 1 }).said) && /less than the plate's thickness/.test(make(0, { ...PJP, fpDepth: 20 }).said) && /more than the bevel depth/.test(make(0, { ...PJP, fpThroat: 14 }).said)
     && /needs a root opening/.test(make(0, { ...CJP, fpRoot: 0 }).said) && /Bevel angles go/.test(make(0, { ...CJP, fpBevel: 80 }).said), 'warnings: S too deep, E over S, a bar with no opening, an angle out of range');
   ok(Cn.weldHides({ fpJoint: 0 }, 'fpBevel') && !Cn.weldHides({ fpJoint: 0 }, 'fpWeld') && Cn.weldHides({ fpJoint: 1 }, 'fpWeld') && Cn.weldHides({ fpJoint: 1, fpBevel: 45 }, 'fpDepth') && !Cn.weldHides({ fpJoint: 2 }, 'fpDepth'), 'the properties show only what the chosen weld needs');
@@ -169,6 +173,8 @@ for (const rot of [0, 90]) {
   ok(tb.includes('CJP TYP.') && ts.includes('8(6)') && ts.includes('TYP.') && !texts(sheet(q.id.b2)).some((s) => /CJP/.test(s)), 'and the assembly drawings carry the symbols', tb.filter((s) => /CJP/.test(s)).join(' | '));
   ok(set.filter((s) => s.kind === 'assembly').every((s) => s.items.every((i) => i.k !== 'text' || (i.a && i.a !== 'l') || i.x + i.s.length * (i.h || 2.5) * 0.45 < s.w)), 'no note runs off its sheet');
   const kiss = Ks.kissFile(q.m.state, q.b, q.k, { date: new Date(0) }).text; ok(/,CJP/.test(kiss) && /,PJP/.test(kiss) && /,Fillet/.test(kiss), 'KISS names the kinds');
+  // the EN check of a base plate: a fillet of 8 at the flanges (throat 8/√2) brings the bend line in; a groove weld has none
+  { const st = { ...q.m.state, members: q.m.state.members.map((x) => ({ ...x, material: 'S355' })) }, d = (c) => Jc.jointDesc(st, { ...st.connections.find((x) => x.id === c), params: { ...st.connections.find((x) => x.id === c).params, weld: 8, boltClass: '8.8', plateGrade: 'S235', concrete: 'C25/30', sx: 420 } }).desc; ok(d(q.id.p)?.weldThroat === 0 && Math.abs(d(q.id.p2)?.weldThroat - 5.65685) < 1e-4, 'EN base plate: no fillet counted at grooved flanges', JSON.stringify([d(q.id.p), d(q.id.p2)])); }
   const csv = Wl.weldCsv(Wl.weldRows(q.m.state, q.b, q.k)); ok(/CJP groove/.test(csv) && /PJP groove/.test(csv), 'the weld list too');
   const hs = both({}, { fJoint: 1 }, 'HSS8x8x1/2'); ok(hs.of(hs.id.p).length === 1 && hs.of(hs.id.p)[0].allRound && /needs an I-shaped column/.test(hs.said), 'a tube keeps its fillet, with a warning', hs.said);
   ok(/less than the flange's thickness/.test(both({ fJoint: 2, fBevel: 45, fDepth: 12, fThroat: 6 }).said), 'S over a flange of 11.176 is said');

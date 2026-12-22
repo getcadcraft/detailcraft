@@ -218,7 +218,7 @@ function sheetBuilder() {
         S.T(String(size), t0 - 0.8, sg < 0 ? ky - 2.4 : ky + 0.8, 2, { align: 'right' });
       }
       if (note) weldTail(S, [rx, ky], dir, note);
-      S.taken.push(box(dir, up));
+      S.taken.push(box(dir, up), ...(g ? [0.4, 0.6, 0.8].map((f) => spot(f, dir, up)) : []));   // and a groove's broken leader
       if (allAround) S.C([kx, ky], 1.2, { w: 0.18 });
       S.welds.push({ x: tip[0], y: tip[1], size, allAround, ...(both ? { both } : {}), ...(cjp ? { cjp } : {}), ...(pjp ? { pjp } : {}), ...(note ? { note } : {}) });
     },
@@ -769,7 +769,7 @@ export function assemblySheet(built, marks, row, i) {
   else S.marksAt([mainMark], { x: X((ex[0] + ex[1]) / 2), top: Yf(ev[1]) + 0.5 }, 2.6, { bold: true });
   drawHoles(S, holes, 0, 2, 1, X, Yf, 1 / nv);
   // weld symbols: at each welded part's joint with the main part (the top corner where they meet), one per part
-  for (const w of G.welds) {
+  for (const w of [...G.welds.filter((x) => x.open), ...G.welds.filter((x) => !x.open)]) {   // a groove's symbol is the larger: it finds its place first
     const b = boxes.find((bx) => w.between.includes(bx.part.id));
     if (!b || w.zone < 0) continue;   // the groove at an end's other flange is as the first one's, which says so
     const xs = b.pts.map((q) => q[0]), vs = b.pts.map((q) => q[2]);

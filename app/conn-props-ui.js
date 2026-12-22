@@ -65,7 +65,7 @@ export function mountConnProps(ctx) {
     for (const [k, v] of rows) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
     if (rows.length) out.push(info);
     out.push(el('p', { className: 'dc-note' }, tr('app.conn.note')));
-    if (['sheartab', 'endplate', 'baseplate', 'gusset', 'splice', 'mitre'].includes(c.type)) out.push(jointBlock({ ST, edit, field, numIn, selectIn }, c));
+    if (['sheartab', 'endplate', 'moment', 'baseplate', 'gusset', 'splice', 'mitre'].includes(c.type)) out.push(jointBlock({ ST, edit, field, numIn, selectIn }, c));
     out.push(templateBlock([c]));
     out.push(...(ST.welds?.connBlock(c) || []));   // MW.659: execution class and treatment
     const probs = ST.built.problems.filter((x) => x.ref === c.id);

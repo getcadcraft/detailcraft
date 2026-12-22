@@ -5595,5 +5595,6 @@
   "shopdwg.bevel.wps": "biseladas según el WPS del taller, para soldadura a tope a la chapa",
   "weld.kind.cjp": "CJP, a tope",
   "weld.kind.pjp": "PJP, a tope",
-  "ws.br.conn.moment": "Chapas de ala"
+  "ws.br.conn.moment": "Chapas de ala",
+  "frame.joint.type.moment": "Chapas de ala"
 }

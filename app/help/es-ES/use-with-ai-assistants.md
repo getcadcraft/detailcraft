@@ -47,7 +47,7 @@ Todas las longitudes están en milímetros, y los puntos `[x, y, z]` tienen z ha
 | `selection_get` | Leer | Lo que tiene seleccionado |
 | `selection_set` | Editar | Selecciona piezas, conexiones, zapatas o escaleras (por id o marca de pieza) para mostrárselas; no cambia nada |
 | `member_add` | Editar | Una viga, pilar, riostra o chapa entre dos puntos |
-| `connection_add` | Editar | Placas de testa, placas de cortante, placas de base, empalmes o cartelas donde se encuentran las piezas indicadas, igual que hacen los botones de {{ui:Connect}} |
+| `connection_add` | Editar | Placas de testa, placas de cortante, chapas de ala, placas de base, empalmes o cartelas donde se encuentran las piezas indicadas, igual que hacen los botones de {{ui:Connect}} |
 | `undo` | Editar | Deshace los últimos pasos del asistente |
 | `model_save` | Guardar | El Guardar propio de DetailCraft |
 | `model_export` | Exportar | IFC, archivos NC, BOM, programación de doblado, archivo KISS o lista de corte, igual que hacen los botones de {{ui:Output}} |

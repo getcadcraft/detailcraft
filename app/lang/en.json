@@ -5726,5 +5726,6 @@
   "shopdwg.bevel.wps": "beveled as in the shop's WPS, for a groove weld to the plate",
   "weld.kind.cjp": "CJP groove",
   "weld.kind.pjp": "PJP groove",
-  "ws.br.conn.moment": "Flange plates"
+  "ws.br.conn.moment": "Flange plates",
+  "frame.joint.type.moment": "Flange plates"
 }

@@ -5597,5 +5597,6 @@
   "shopdwg.bevel.wps": "biselados según el WPS del taller, para soldadura de ranura a la placa",
   "weld.kind.cjp": "CJP, a tope",
   "weld.kind.pjp": "PJP, a tope",
-  "ws.br.conn.moment": "Placas de patín"
+  "ws.br.conn.moment": "Placas de patín",
+  "frame.joint.type.moment": "Placas de patín"
 }
