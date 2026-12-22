@@ -36,14 +36,15 @@ export function mountFoundation(app) {
   /** The footing taken as a plate on springs (0.8 round 3, EG.5): only when the person switched it on and gave a subgrade modulus. */
   function matCheck(id) {
     const m = model(), f = m.state.footings.find((x) => x.id === id), loads = fnd().loads[id];
-    if (!f || !loads?.length || !fnd().mats?.[id]) return null;
+    if (!f || !loads?.length || !fnd().mats?.[id] || loads.some((l) => l.wall)) return null;   // a wall footing is a strip: no mat analysis
     const key = id + ':' + m.version;
     if (!matCache.has(key)) { if (matCache.size > 8) matCache.clear(); matCache.set(key, flexibleMat(f, loads, soil())); }
     return matCache.get(key);
   }
   const wallsOf = () => (fnd().walls || []).map((w) => ({ w, r: retainingWall(w, w.soil) }));
   const pilesOf = () => (fnd().piles || []).map((g) => ({ g, r: pileGroup(g.piles, g.load, g.cap) }));
-  const textOf = (c) => t(c.status === 'note' && has('fnd.chk.' + base(c.id) + '.note') ? 'fnd.chk.' + base(c.id) + '.note' : 'fnd.chk.' + base(c.id), { ...c.vars, dir: c.vars?.dir ? c.vars.dir.toUpperCase() : '', n: c.vars?.where && c.vars.where !== 'interior' ? c.vars.n + ' (' + t('fnd.where.' + c.vars.where) + ')' : c.vars?.n, status: t('fnd.status.' + c.status) });
+  const keyOf = (c) => { const k = 'fnd.chk.' + base(c.id); return (c.vars?.wall || c.vars?.why === 'wall') && has(k + '.wall') ? k + '.wall' : c.status === 'note' && has(k + '.note') ? k + '.note' : k; };
+  const textOf = (c) => t(keyOf(c), { ...c.vars, dir: c.vars?.dir ? c.vars.dir.toUpperCase() : '', n: c.vars?.where && c.vars.where !== 'interior' ? c.vars.n + ' (' + t('fnd.where.' + c.vars.where) + ')' : c.vars?.n, status: t('fnd.status.' + c.status) });
   function problems() {
     const out = [];
     for (const f of model().state.footings) {
@@ -52,7 +53,7 @@ export function mountFoundation(app) {
       const label = app.label(f.id);
       for (const c of r.checks) {
         if (c.status !== 'fail' && !(c.id === 'liftoff')) continue;
-        out.push({ id: 'fnd:' + c.id + ':' + f.id + (c.vars?.n ? ':' + c.vars.n : ''), code: 'fnd.' + base(c.id), severity: c.status === 'fail' ? 'error' : 'warning', msg: { key: 'fnd.chk.' + base(c.id), vars: c.vars },
+        out.push({ id: 'fnd:' + c.id + ':' + f.id + (c.vars?.n ? ':' + c.vars.n : ''), code: 'fnd.' + base(c.id), severity: c.status === 'fail' ? 'error' : 'warning', msg: { key: keyOf(c), vars: c.vars },
           text: label + ': ' + textOf(c) + ' (' + c.clause + ')', about: [{ kind: 'footing', id: f.id, label }], source: { kind: 'engine', name: 'detailcraft.foundation' }, clause: c.clause,
           ...(Number.isFinite(c.ratio) && c.capacity ? { req: { op: '<=', value: Math.round(c.capacity * 100) / 100, unit: c.unit }, found: { value: Math.round(c.demand * 100) / 100, unit: c.unit } } : {}) });
       }
@@ -142,23 +143,54 @@ export function mountFoundation(app) {
       const label = app.label(f.id);
       out.push(el('h4', { className: 'dc-fnd-h' }, label, ' ', el('span', { className: 'dc-note' }, `${f.L} × ${f.B} × ${f.H}`), ' ',
         el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => app.select({ kind: 'footing', id: f.id }) }, t('app.rep.select'))));
+      const WSET = ['P', 'Vy', 'Mx'], WHEAD = { P: 'pm', Vy: 'vym', Mx: 'mxm' };
+      const kindSel = (l, i) => {
+        const e = el('select', { className: 'select-cc', dataset: { fndKind: f.id + ':' + i }, title: t('fnd.load.kind'), 'aria-label': t('fnd.load.kind') },
+          ...[['', 'fnd.kind.column'], ['concrete', 'fnd.kind.concrete'], ['masonry', 'fnd.kind.masonry']].map(([v, k]) => el('option', { value: v, selected: (l.wall || '') === v }, t(k))));
+        e.addEventListener('change', () => again(t('fnd.undo.load-kind'), (x) => {
+          const q = x.loads[f.id][i];
+          if (e.value) {
+            if (!q.wall) { delete q.x; delete q.cx; delete q.cy; for (const k of ['service', 'strength']) if (q[k]) { delete q[k].Vx; delete q[k].My; } q.t = q.t || 200; }
+            q.wall = e.value;
+          } else if (q.wall) {
+            delete q.wall; delete q.t; q.x = 0; q.cx = 300; q.cy = 300;
+            for (const k of ['service', 'strength']) if (q[k]) q[k] = { P: 0, Vx: 0, Vy: 0, Mx: 0, My: 0, ...q[k] };
+          }
+        }));
+        return e;
+      };
+      const isWall = (l) => l.wall === 'concrete' || l.wall === 'masonry';
+      const wallRows = [];
       const rows = loads.map((l, i) => {
+        if (isWall(l)) {
+          const cell = (v, set, w = 7) => { const n = num(v, set); n.size = w; return el('td', {}, n); };
+          const upd = (fn) => again(t('fnd.undo.load'), (x) => { fn(x.loads[f.id][i]); });
+          const setRow = (kind) => WSET.map((k) => cell(l[kind]?.[k] ?? 0, (v) => upd((q) => { q[kind] = { P: 0, Vy: 0, Mx: 0, ...q[kind], [k]: v }; })));
+          const del = el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => again(t('fnd.undo.load-del'), (x) => { x.loads[f.id].splice(i, 1); if (!x.loads[f.id].length) delete x.loads[f.id]; }) }, t('fnd.load.del'));
+          wallRows.push(el('table', { className: 'dc-table', dataset: { fndWallLoad: f.id + ':' + i } },
+            el('thead', {}, el('tr', {}, el('th', {}), ...WSET.map((k) => el('th', {}, t('fnd.col.' + WHEAD[k]))), el('th', {}, t('fnd.col.wt')), el('th', {}, t('fnd.col.wy')), el('th', {}))),
+            el('tbody', {}, el('tr', {}, el('th', {}, t('fnd.row.service')), ...setRow('service'), cell(l.t ?? 200, (v) => { if (v >= 50 && v <= 2000) upd((q) => { q.t = v; }); else app.print(t('app.num.bad')); }), cell(l.y ?? 0, (v) => upd((q) => { q.y = v; })), el('td', {}, kindSel(l, i), ' ', del)),
+              el('tr', {}, el('th', {}, t('fnd.row.strength')), ...setRow('strength'), el('td', { colSpan: 3 })))));
+          return [];
+        }
         const cell = (v, set, w = 7) => { const n = num(v, set); n.size = w; return el('td', {}, n); };
         const upd = (fn) => again(t('fnd.undo.load'), (x) => { fn(x.loads[f.id][i]); });
         const setRow = (kind) => SET_KEYS.map((k) => cell(l[kind]?.[k] ?? 0, (v) => upd((q) => { q[kind] = { P: 0, Vx: 0, Vy: 0, Mx: 0, My: 0, ...q[kind], [k]: v }; })));
         return [
           el('tr', { dataset: { fndLoad: f.id + ':' + i } }, el('th', {}, t('fnd.row.service')), ...setRow('service'), cell(l.x, (v) => upd((q) => { q.x = v; })), cell(l.y, (v) => upd((q) => { q.y = v; })), cell(l.cx, (v) => upd((q) => { q.cx = v; })), cell(l.cy, (v) => upd((q) => { q.cy = v; })),
-            el('td', {}, el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => again(t('fnd.undo.load-del'), (x) => { x.loads[f.id].splice(i, 1); if (!x.loads[f.id].length) delete x.loads[f.id]; }) }, t('fnd.load.del')))),
+            el('td', {}, kindSel(l, i), ' ', el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => again(t('fnd.undo.load-del'), (x) => { x.loads[f.id].splice(i, 1); if (!x.loads[f.id].length) delete x.loads[f.id]; }) }, t('fnd.load.del')))),
           el('tr', {}, el('th', {}, t('fnd.row.strength')), ...setRow('strength'), el('td', { colSpan: 5 })),
         ];
       }).flat();
-      if (loads.length) out.push(el('table', { className: 'dc-table', dataset: { fndLoads: f.id } },
+      out.push(...wallRows);
+      if (rows.length) out.push(el('table', { className: 'dc-table', dataset: { fndLoads: f.id } },
         el('thead', {}, el('tr', {}, el('th', {}), ...SET_KEYS.map((k) => el('th', {}, t('fnd.col.' + k.toLowerCase()))), ...['x', 'y', 'cx', 'cy'].map((k) => el('th', {}, t('fnd.col.' + k))), el('th', {}))), el('tbody', {}, ...rows)));
       out.push(el('button', { type: 'button', className: 'dc-linkbtn', dataset: { fndAdd: f.id }, onclick: () => again(t('fnd.undo.load-add'), (x) => { (x.loads[f.id] ||= []).push({ x: 0, y: 0, cx: 300, cy: 300, service: { P: 0, Vx: 0, Vy: 0, Mx: 0, My: 0 }, strength: { P: 0, Vx: 0, Vy: 0, Mx: 0, My: 0 } }); }) }, t('fnd.load.add')));
       const r = check(f.id);
       if (!r) { out.push(el('p', { className: 'dc-note' }, t('fnd.noloads'))); continue; }
       const isMat = !!fnd().mats?.[f.id];
       out.push(el('label', { className: 'check dc-fnd-mat' }, el('input', { type: 'checkbox', checked: isMat, dataset: { fndMat: f.id }, onchange: (e) => again(t('fnd.undo.mat'), (x) => { x.mats = { ...(x.mats || {}) }; if (e.target.checked) x.mats[f.id] = true; else delete x.mats[f.id]; if (!Object.keys(x.mats).length) delete x.mats; }) }), ' ', t('fnd.mat.on')));
+      if (isMat && loads.some(isWall)) out.push(el('p', { className: 'dc-note', dataset: { fndMatWall: f.id } }, t('fnd.mat.wall')));
       out.push(el('table', { className: 'dc-table', dataset: { fndChecks: f.id } }, el('thead', {}, el('tr', {}, ...['check', 'result', 'clause'].map((k) => el('th', {}, t('fnd.col.' + k))))),
         el('tbody', {}, ...r.checks.map((c) => el('tr', { className: c.status === 'fail' ? 'is-hard' : '', dataset: { fndCheck: c.id, status: c.status } }, el('td', {}, textOf(c)), el('td', {}, t('fnd.status.' + c.status) + (c.status !== 'note' && Number.isFinite(c.ratio) ? ' ' + Math.round(c.ratio * 100) + '%' : '')), el('td', {}, c.clause))))));
       const mr = matCheck(f.id);

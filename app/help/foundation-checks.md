@@ -22,6 +22,8 @@ Each footing has a list of column loads. Use {{ui:Add a column load}} and fill i
 
 Or run the {{ui:Analysis}} tab and press {{ui:Take column loads from the Analysis}}: every support that stands on a footing becomes a column load, from the service and the factored sets you choose. A positive My loads the +x side of the footing more; a positive Mx loads the −y side more.
 
+A load can also be a wall. Change the {{ui:Load type}} of a row from {{ui:Column}} to {{ui:Wall, concrete}} or {{ui:Wall, masonry}}: the row then takes the wall's thickness, where its middle stands across the footing (0 = centered) and the loads per meter of wall (P in kN/m, Vy in kN/m, Mx in kN·m/m). The wall runs the whole length of the footing, and the column's place and size, Vx and My are dropped. Give the footing the wall alone.
+
 ## What is checked
 
 From the service loads, with the footing's own weight and the fill added:
@@ -40,6 +42,17 @@ From the factored column loads alone (ACI 318-19):
 - **Depth** above the bottom bars (150 mm).
 
 A combined footing or a mat is taken as rigid, and shear and moment come from statics on cuts across the full width.
+
+## A wall footing
+
+With one wall load on a footing, the checks are made on a strip 1 m long across the footing's width, per meter of wall. Bearing, lift-off, sliding and overturning use the strip's share of the footing's own weight and the fill, and the pressure is the footing's pressure in one direction (the eccentricity across the width only). From the factored wall load alone (ACI 318-19):
+
+- **Bending of the strip at the wall,** each side of the wall, the larger governing. The section is at the face of a concrete wall and halfway between the wall's middle and its face for a masonry wall (Table 13.2.7.1), so the same wall gives a larger moment when it is masonry. The cross bars are the footing's {{ui:Bars along B}}, the upper layer, with the least steel as for a column footing.
+- **One-way shear** at d beyond that section (13.2.7.2).
+- **Steel along the wall:** the bars along the wall against the least shrinkage and temperature steel (0.0018 for 420 MPa bars).
+- **Development** of the cross bars from the section to the bar's end, on the shorter side; **depth**; **settlement** (the footing's own length and width at its mean pressure).
+
+Not checked: punching (a wall footing has none: a note says so), a wall and a column on one footing (the checks give way to one note asking for the wall alone), a stepped footing, and seismic detailing. A footing with a wall load is not analyzed as a mat, even with the mat switch on. These are first checks for an engineer to review.
 
 ## A flexible mat on springs
 
