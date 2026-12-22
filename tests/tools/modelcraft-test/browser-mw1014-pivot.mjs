@@ -20,6 +20,7 @@ const page = await ctx.newPage();
 page.on('console', (m) => { if (m.type() === 'error' && !/WebGL|GPU stall|GL_|favicon/i.test(m.text())) problems.push(m.text()); });
 page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
 page.on('dialog', (d) => d.accept());
+page.on('response', (r) => { if (r.status() >= 400) console.log('  note: ' + r.status() + ' ' + r.url()); });
 const ev = (f, a) => page.evaluate(f, a);
 const frame = () => ev(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 200)))));
 const shot = (n) => page.screenshot({ path: path.join(OUT, n + '.png') });
@@ -202,7 +203,7 @@ try {
   ok(lk.ro && lk.dis && /Kept/.test(lk.note), 'locked folder: read only, with the reason', JSON.stringify(lk));
   // ---- a modifier stack, and a component built from inputs ----
   const st = await block([0, 0.5, 0]);
-  await ev((st) => { const mc = window.modelcraft; mc.model.change('array', (m) => { const i = m.root.insts.get(st); i.def = window.__G.modifierDef(m, m.def(i.def), [{ type: 'array', on: true, params: { mode: 'row', count: 3 } }]).id; }); mc.host.changed(); }, st);
+  await ev((st) => { const mc = window.modelcraft; mc.model.change('array', (m) => { const i = m.root.insts.get(st); i.def = window.__G.modifierDef(m, m.def(i.def), [{ type: 'array', on: true, params: { mode: 'linear', count: 3 } }]).id; }); mc.host.changed(); }, st);
   await select(st);
   const stacked = await ev((st) => { const mc = window.modelcraft, d = mc.model.def(mc.model.root.insts.get(st).def); return window.__M.isStacked(d); }, st);
   await type('mc-pos0', '700'); await select(st);
