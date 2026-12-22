@@ -266,7 +266,9 @@ export class View3D {
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
         this.root.add(new THREE.LineSegments(geo, i === 0 ? this.mats.grid : this.mats.gridFaint));
-        this.root.add(this.label(lv.name + ' (' + Math.round(lv.z) + ')', [x1 + 300, y0, lv.z], 'start'));
+        const lab = this.label(lv.name + ' (' + Math.round(lv.z) + ')', [x1 + 300, y0, lv.z], 'start');
+        lab.userData.levelZ = lv.z;   // FX.1182: the plan's cut does not clip a sprite, so applyClipping hides the labels of levels above the cut
+        this.root.add(lab);
       });
       const z0 = levels[0].z;
       for (const g of gx) { this.root.add(this.bubble(g.label, [g.at, y0 - 700, z0])); }
@@ -847,9 +849,16 @@ export class View3D {
       planes.push(new THREE.Plane(new THREE.Vector3(0, -1, 0), (y + dp) * MM), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(y - dp) * MM));
     }
     this.clipPlanes = planes;
+    this.syncLevelLabels();
     for (const [k, m] of Object.entries(this.mats || {})) if (!['hover', 'rubber', 'node'].includes(k)) { m.clippingPlanes = planes; m.needsUpdate = true; }
     for (const m of this.picMats || []) { m.clippingPlanes = planes; m.needsUpdate = true; }
     this.render();
+  }
+
+  /** FX.1182: in a plan the model above the level's cut (1.5 m over it) is cut away; the labels of the levels up there go with it (a Level 2 label showed on the Level 1 plan). */
+  syncLevelLabels() {
+    const cut = this.mode === 'plan' && this.modeOpts.level ? this.modeOpts.level.z + 1500 : Infinity;
+    this.root.traverse((o) => { if (o.isSprite && typeof o.userData.levelZ === 'number') o.visible = o.userData.levelZ <= cut + 1e-6; });
   }
 
   /** Nodes that can be picked in this view. */
