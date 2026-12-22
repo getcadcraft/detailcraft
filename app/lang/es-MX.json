@@ -1576,8 +1576,8 @@
   "conn.param.brace-edge": "Distancia de los pernos al extremo",
   "conn.param.brace-pitch": "Paso de pernos",
   "conn.param.brace-gauge": "Gramil de pernos",
-  "conn.help.lap": "Cuánto se traslapa un contraviento de tubo sobre la placa de nudo (se ranura y se suelda); no se usa en ángulos ni soleras.",
-  "conn.help.gu-bolts": "Pernos en una línea a lo largo del contraviento (ángulos y soleras).",
+  "conn.help.lap": "Cuánto se traslapa un contraviento de tubo sobre la placa de nudo (se ranura y se suelda), o cuánto entra en él la placa de su extremo; no se usa en ángulos ni soleras.",
+  "conn.help.gu-bolts": "Pernos en una línea a lo largo del contraviento (ángulos y soleras), o las filas de pernos de una placa en el extremo de un tubo.",
   "conn.help.brace-gap": "El contraviento se recorta para que su extremo libre por esta medida a todo miembro de la junta y a una placa base.",
   "conn.help.brace-gauge": "Del talón del ángulo a la línea de pernos. 0 = el centro del ala (ángulos) o el centro (soleras).",
   "conn.role.gusset": "Placa de nudo",
@@ -5473,5 +5473,6 @@
   "app.conn.choice.tubeside.0": "De un lado",
   "app.conn.choice.tubeside.1": "Del otro lado",
   "sheet.tube-slot": "{mark}: ranurar las dos paredes para la placa {plate} de {t} mm, {lap} mm de fondo.",
-  "conn.warn.gu-edge": "Un perno queda a {e} mm del borde de una placa, menos que 1.2 d0 = {min} mm."
+  "conn.warn.gu-edge": "Un perno queda a {e} mm del borde de una placa, menos que 1.2 d0 = {min} mm.",
+  "conn.err.gu-tube-size": "La placa del tubo necesita un espesor, un ancho y un traslape de 1 mm o más (ancho 0 = calculado)."
 }

@@ -124,7 +124,8 @@ export function planUse(state, tpl, connIds) {
     if (!c) { skipped.push({ id, reason: 'missing' }); continue; }
     if (c.type !== tpl.type) { skipped.push({ id, reason: 'type' }); continue; }
     const base = { ...c.params };
-    for (const k of Object.keys({ ...DEFAULTS_OF[c.type], ...(c.type === 'gusset' ? GUSSET_TUBE : {}) })) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k];
+    for (const k of Object.keys(DEFAULTS_OF[c.type])) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k];
+    if (c.type === 'gusset') for (const [k, d] of Object.entries(GUSSET_TUBE)) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k]; else if (Object.hasOwn(base, k)) base[k] = d;   // a template without them is a gusset that does not use them
     const fit = FIT[c.type] ? FIT[c.type](state, c, base, ctx) : { params: base, changes: [], skip: null };
     if (fit.skip) skipped.push({ id, reason: fit.skip }); else set.push({ id, params: fit.params, changes: fit.changes });
   }

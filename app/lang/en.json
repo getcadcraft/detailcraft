@@ -1706,8 +1706,8 @@
   "conn.param.brace-edge": "Bolt end distance",
   "conn.param.brace-pitch": "Bolt pitch",
   "conn.param.brace-gauge": "Bolt gauge",
-  "conn.help.lap": "How far a tube brace runs over the gusset (it is slotted and welded); not used for angles and flats.",
-  "conn.help.gu-bolts": "Bolts in one line along the brace (angles and flats).",
+  "conn.help.lap": "How far a tube brace runs over the gusset (it is slotted and welded), or how deep a plate in its end goes into it; not used for angles and flats.",
+  "conn.help.gu-bolts": "Bolts in one line along the brace (angles and flats), or the rows of bolts of a plate in a tube's end.",
   "conn.help.brace-gap": "The brace is cut back so its end clears every member at the joint, and a base plate, by this much.",
   "conn.help.brace-gauge": "From the heel of the angle to the bolt line. 0 = the middle of the leg (angles) or the center (flat bars).",
   "conn.role.gusset": "Gusset plate",
@@ -5602,5 +5602,6 @@
   "app.conn.choice.tubeside.0": "On one side",
   "app.conn.choice.tubeside.1": "On the other side",
   "sheet.tube-slot": "{mark}: both walls slotted for the {t} mm plate {plate}, {lap} mm deep.",
-  "conn.warn.gu-edge": "A bolt is {e} mm from the edge of a plate, less than 1.2 d0 = {min} mm."
+  "conn.warn.gu-edge": "A bolt is {e} mm from the edge of a plate, less than 1.2 d0 = {min} mm.",
+  "conn.err.gu-tube-size": "The plate in the tube needs a thickness, a width and a lap of 1 mm or more (width 0 = worked out)."
 }

@@ -738,7 +738,7 @@ function boltTubePlate(conn, p, tb, { at, across, n, tg, target }) {
     bolts.push({ conn: conn.id, d: p.boltD, length: ceil5(grip + p.allowance), grip, grade: p.grade, head: add(q, mul(n, p.tubeT / 2 + tg)), axis: mul(n, -1), kind: 'BOLT' });
   }
   const e = Math.min(p.braceEdge, (tb.w - (tb.cols - 1) * p.tubeGauge) / 2);
-  if (e < 1.2 * p.hole) problems.push(t('conn.warn.gu-edge', { e: num(e), min: num(1.2 * p.hole) }));
+  if (e < 1.2 * p.hole) problems.push(t('conn.warn.gu-edge', { e: num(Math.max(0, e)), min: num(1.2 * p.hole) }));
   if (tb.rows > 1 && p.bracePitch < 2.2 * p.hole) problems.push(t('conn.warn.pitch', { pitch: num(p.bracePitch), min: num(2.2 * p.hole) }));
   if (tb.cols > 1 && p.tubeGauge < 2.4 * p.hole) problems.push(t('conn.warn.pitch', { pitch: num(p.tubeGauge), min: num(2.4 * p.hole) }));
   if (tb.w < tb.least - 1e-6) problems.push(t('conn.warn.gu-tube-narrow', { w: num(tb.w), min: num(tb.least) }));
@@ -777,6 +777,7 @@ export function buildGusset(conn, ctx) {
   const bp = B.profile, kind = bp.kind;
   if (!['L', 'PL', 'RHS', 'CHS'].includes(kind)) return { problems: [t('conn.err.gu-brace')] };
   const bolted = p.tube === 1 && (kind === 'RHS' || kind === 'CHS');       // a plate in the tube's end, bolted
+  if (bolted && (p.tubeT < 1 || p.lap < 1 || (p.tubeW && p.tubeW < 1))) return { problems: [t('conn.err.gu-tube-size')] };
   if (bolted && S.m.type === 'plate') return buildOnPlate(conn, p, B, S);
   const N = B.m[conn.end];
   if (segDist(N, S.m.start, S.m.end) > TOL) return { problems: [t('conn.err.gu-off')] };

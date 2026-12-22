@@ -1576,8 +1576,8 @@
   "conn.param.brace-edge": "Distancia al extremo del tornillo",
   "conn.param.brace-pitch": "Paso de tornillos",
   "conn.param.brace-gauge": "Gramil de tornillos",
-  "conn.help.lap": "Cuánto se extiende la diagonal tubular sobre la cartela (va ranurada y soldada); no se usa en cantoneras ni pletinas.",
-  "conn.help.gu-bolts": "Tornillos en una sola línea a lo largo de la diagonal (cantoneras y pletinas).",
+  "conn.help.lap": "Cuánto se extiende la diagonal tubular sobre la cartela (va ranurada y soldada), o cuánto entra en ella la chapa de su extremo; no se usa en cantoneras ni pletinas.",
+  "conn.help.gu-bolts": "Tornillos en una sola línea a lo largo de la diagonal (cantoneras y pletinas), o las filas de tornillos de una chapa en el extremo de un tubo.",
   "conn.help.brace-gap": "La diagonal se recorta para que su extremo quede libre de los elementos de la unión y de una placa de base en esta distancia.",
   "conn.help.brace-gauge": "Desde el talón de la cantonera hasta la línea de tornillos. 0 = el centro del ala (cantoneras) o el centro (pletinas).",
   "conn.role.gusset": "Cartela",
@@ -5471,5 +5471,6 @@
   "app.conn.choice.tubeside.0": "A un lado",
   "app.conn.choice.tubeside.1": "Al otro lado",
   "sheet.tube-slot": "{mark}: ranurar las dos paredes para la chapa {plate} de {t} mm, {lap} mm de fondo.",
-  "conn.warn.gu-edge": "Un tornillo queda a {e} mm del borde de una chapa, menos que 1.2 d0 = {min} mm."
+  "conn.warn.gu-edge": "Un tornillo queda a {e} mm del borde de una chapa, menos que 1.2 d0 = {min} mm.",
+  "conn.err.gu-tube-size": "La chapa del tubo necesita un espesor, un ancho y un solape de 1 mm o más (ancho 0 = calculado)."
 }

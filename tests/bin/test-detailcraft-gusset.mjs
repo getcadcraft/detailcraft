@@ -14,7 +14,7 @@ const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? pro
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const Md = await load('model.js'), { build } = await load('build.js'), Mk = await load('marks.js'), Cn = await load('connections.js'), Cl = await load('clash.js'), Dw = await load('drawings.js');
-const Nc = await load('nc1.js'), { writeIfc } = await load('ifc.js'), Pt = await load('plate.js'), Fd = await load('field-details.js'), Tf = await load('transform.js'), Tp = await load('conn-templates.js'), Jc = await load('joint-check.js');
+const Nc = await load('nc1.js'), { writeIfc } = await load('ifc.js'), Pt = await load('plate.js'), Fd = await load('field-details.js'), Tf = await load('transform.js'), Tp = await load('conn-templates.js'), Jc = await load('joint-check.js'), Ag = await load('agents.js');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); } };
 const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b} (tol ${tol})`);
@@ -78,6 +78,7 @@ near(joint('HSS8x4x1/4', { tube: 1 }).b.parts.find((p) => p.role === 'Plate in t
   ok(/160 mm wide: it needs 164.4 mm/.test(say({ tubeW: 160 })), 'a plate too narrow for both walls: ' + say({ tubeW: 160 }));
   ok(/25 mm from the edge of a plate, less than 1.2 d0 = 26.4/.test(say({ tubeEnd: 25 })), 'the gusset\'s edge by the tube: ' + say({ tubeEnd: 25 }));
   ok(/25 mm from the edge/.test(say({ braceEdge: 25 })) && /45/.test(say({ bracePitch: 45 })) && /50/.test(say({ tubeGauge: 50 })), 'edges and pitches both ways');
+  for (const p of [{ tubeT: 0 }, { tubeW: 0.001 }, { lap: 0 }]) ok(/needs a thickness, a width and a lap/.test(say(p)), 'nothing is made of a plate of no size: ' + JSON.stringify(p));
   ok(/Turn the tube/.test(say({}, { rotation: 30 })), 'a tube turned 30°');
 }
 
@@ -128,6 +129,19 @@ const onPlate = (o = {}, params = {}) => {
   near(build(m.state).byId.get(id.j + '.gusset').start[1], 2000 - y0, 0.01, 'mirrored in y = 1000');
 }
 
+// the same with a support that is turned end for end in the mirror (an unequal angle)
+{
+  const m = new Md.Model(Md.starterState('Example')), id = {};
+  m.change('make', (tx) => {
+    id.c = tx.addMember({ type: 'column', profile: 'L6x4x1/2', start: [0, 0, 0], end: [0, 0, 5000] });
+    id.b = tx.addMember({ type: 'brace', profile: 'HSS6x6x1/4', start: [0, 0, 2500], end: [4000, 0, 5500] });
+    id.j = tx.addConnection({ type: 'gusset', brace: id.b, end: 'start', support: id.c, params: { tube: 1 } });
+  });
+  const y0 = build(m.state).byId.get(id.j + '.gusset').start[1], b0 = build(m.state).byId.get(id.b).start[1];
+  m.change('mirror', (tx) => Tf.transformRefs(tx, tx.s, [id.c, id.b].map((i) => ({ kind: 'member', id: i })), Tf.mirrorXf([0, 1000], [1000, 1000])));
+  const b = build(m.state); near(b.byId.get(id.j + '.gusset').start[1] - b.byId.get(id.b).start[1], b0 - y0, 0.01, 'and on an angle column');
+}
+
 // kept in files and templates; the check says it does not cover it
 {
   const { m, id, b } = joint('HSS6x6x1/4', { tube: 1, tubeW: 180, tubeSide: 1 });
@@ -136,7 +150,15 @@ const onPlate = (o = {}, params = {}) => {
   ok(p.tube === 1 && p.tubeW === 180 && p.tubeSide === 1, 'opened again as it was: ' + JSON.stringify(p));
   const tpl = Tp.templateFromConn(m.state.connections.find((c) => c.id === id.j), 'Bolted tube'), other = joint('HSS6x6x1/4', {});
   const use = Tp.planUse(other.m.state, tpl, [other.id.j]).set[0].params; ok(use.tube === 1 && use.tubeW === 180, 'a template carries it');
+  const plain = Tp.templateFromConn(other.m.state.connections.find((c) => c.id === other.id.j), 'Welded tube'); ok(Tp.planUse(m.state, plain, [id.j]).set[0].params.tube === 0, 'and one of a welded tube makes this one welded');
   const r = Jc.checkOne(m.state, m.state.connections.find((c) => c.id === id.j), b, { NEd: 100 }); ok(!r.checked, 'its strength is not checked, and nothing is claimed: ' + r.notes.join());
+}
+
+// the assistant's tools set it up as the panel does
+{
+  const { m, id } = joint('HSS6x6x1/4', {}), tool = Object.fromEntries(Ag.detailTools({ model: () => m, built: () => build(m.state), marks: () => Mk.markParts(build(m.state)), busy: () => null }).map((x) => [x.name, x]));
+  const r = tool.connection_set.run({ ids: [id.j], params: { tube: 1, tubeCols: 3, bogus: 1 } });
+  ok(r.params[id.j].tube === 1 && r.params[id.j].tubeCols === 3 && r.ignored.join() === 'bogus' && !r.problems.length && build(m.state).bolts.filter((x) => x.conn === id.j).length === 9, 'connection_set: 3 rows of 3, only the unknown name ignored: ' + r.ignored.join());
 }
 
 // a gusset that does not use it: nothing in the file, the same rectangle and weld
