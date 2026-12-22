@@ -399,6 +399,11 @@ await part('lifts', async () => {
   ok(new Set(ids).size === 3 && ids[1] === 'c2', 'two cranes with one id are two: ' + ids);
   ok(E.freeCraneId([{ id: 'c2' }]) !== 'c2', 'as one added after another was deleted');
 });
+await part('first view', async () => {   // seen in the app: the sample opened right after the page left the 3D view empty
+  const src = source('view3d.js');
+  ok(/this\.root\.scale\.setScalar\(MM\);\s*this\.root\.updateMatrixWorld\(\)/.test(src), 'a model opened before the first frame is measured in meters, as it is drawn');
+  ok(/this\.controls\.target\.copy\(at\)/.test(src), 'new controls keep what was looked at');
+});
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
