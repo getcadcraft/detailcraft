@@ -723,17 +723,19 @@ function materialMap(W, api, mid, ids, line, ref, val, clsName) {
 /**
  * The width of the strip an outline is, when it is one all along (a bent plate seen from its side: two faces the same distance apart), else 0.
  * A strip of length L and width w has the area L·w and half the perimeter L + w; then most of its edge must have the other face at w.
+ * A bend is round on its outside, so a bent plate has four sharp corners, those of its ends; an L or U cut from plate has more.
  */
 function stripWidth(o) {
   if (o.inner?.length) return 0;
   const half = outlinePerimeter(o) / 2, d = half * half - 4 * outlineArea(o);
   if (d < 0) return 0;
   const w = (half - Math.sqrt(d)) / 2, poly = tessellate(o.pts), step = Math.max(w / 2, half / 400);
-  const edges = poly.map((a, i) => { const b = poly[(i + 1) % poly.length]; return { a, d: [b[0] - a[0], b[1] - a[1]] }; });
+  const edges = poly.map((a, i) => { const b = poly[(i + 1) % poly.length]; return { a, d: [b[0] - a[0], b[1] - a[1]] }; }).filter((e) => Math.hypot(...e.d) > 1e-6);
+  const sharp = edges.filter(({ d: q }, i) => { const p = edges.at(i - 1).d; return Math.atan2(p[0] * q[1] - p[1] * q[0], p[0] * q[0] + p[1] * q[1]) > Math.PI / 6; });
+  if (sharp.length > 4) return 0;
   let same = 0;
   for (const { a, d: [dx, dy] } of edges) {
     const l = Math.hypot(dx, dy), k = Math.max(1, Math.ceil(l / step)), nx = -dy / l, ny = dx / l;   // into the plate: the outline runs counter-clockwise
-    if (!(l > 0)) continue;
     for (let i = 0; i < k; i++) {
       const s = (i + 0.5) / k, px = a[0] + dx * s, py = a[1] + dy * s;
       let near = Infinity;

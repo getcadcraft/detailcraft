@@ -121,5 +121,6 @@ function breaks(L) {
 export function sideLoop(L, t, len) {
   const xs = [0, ...breaks(L).filter((x) => x > 0 && x < len), len];
   const top = xs.map((x) => formed(L, t / 2, x)), bot = xs.map((x) => formed(L, -t / 2, x)).reverse();
-  return [...top, ...bot].map(([v, x]) => [x, v]);
+  const loop = [...top, ...bot].map(([v, x]) => [x, v]);
+  return loop.filter(([x, v], i) => { const [p, q] = loop[(i || loop.length) - 1]; return Math.hypot(x - p, v - q) > 1e-6; });   // an inside radius of 0: one corner, not ten
 }

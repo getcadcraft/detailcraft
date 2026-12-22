@@ -142,7 +142,7 @@ function waysOf(p, own, tol) {
     const bases = [[[1, 0, 0], [0, 1, 0]]];
     if (plain && (k === 'RHS' || k === 'PL') && Math.abs(w - h) < 0.1) bases.push([[1, 0, 0], [0, 0, 1]]);   // a square section, a quarter about its length
     if (plain && k === 'L' && Math.abs(w - h) < 0.1) bases.push([[-1, 0, 0], [0, 0, 1]]);                    // an equal-leg angle end for end, its legs changing places
-    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts && !p.bends) {                              // a square plate, a quarter in its plane, if its holes land on its holes
+    if (k === 'PL' && Math.abs(w - L) <= tol && !p.cuts.length && !p.endCuts && !p.bends) {                  // a square plate, a quarter in its plane, if its holes land on its holes
       const at = (f) => p.holes.map((q) => [...f(q.x - L / 2, q.y).map((c) => r(c, tol)), r(q.d, 0.1)].join()).sort().join(';');
       if (at((x, y) => [x, y]) === at((x, y) => [y, -x])) bases.push([[0, 1, 0], [-1, 0, 0]]);
     }

@@ -16,6 +16,7 @@
  */
 import { toWorld, toLocal, sub, len } from './geom.js';
 import { centroid, tessellate, inPolygon } from './plate.js';
+import { formed } from './bend.js';   // a plate bent on a press brake
 import { cell } from './csv.js';
 import { t } from './i18n.js';
 
@@ -80,6 +81,7 @@ export function effective(state, ref) {
 /** The middle of a part: of a shaped plate its centroid, else halfway along it at the middle of its section. */
 export function partMiddle(p) {
   if (p.outline) { const c = centroid(p.outline); return toWorld(p.frame, c[0], c[1], 0, p.voff); }
+  if (p.bends) { const [v, x] = formed(p.bends, 0, p.length / 2); return toWorld(p.frame, x, 0, v, p.voff); }
   return toWorld(p.frame, p.length / 2, 0, 0, p.voff);
 }
 

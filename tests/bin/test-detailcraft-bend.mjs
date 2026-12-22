@@ -42,6 +42,9 @@ console.log('Where the bends put the plate');
   // the side view's area is the flat plate's: length × thickness (the neutral line at mid-thickness), less what 10° chords cut off
   const loop = Bd.sideLoop(L, 10, 500), area = Math.abs(loop.reduce((s, [x, y], i) => { const [p, q] = loop[(i + 1) % loop.length]; return s + x * q - p * y; }, 0) / 2);
   near(area, 5000, 5, 'the side of the bent plate is as large as the flat one');
+  // an inside radius of 0: the inside is one corner, 5 above and 5 before the turned line, and no point is given twice
+  const sharp = Bd.sideLoop(Bd.layout(Bd.cleanBends([{ at: 200, angle: 90, r: 0 }]), 10), 10, 500), x0 = 200 - 5 * Math.PI / 4;
+  ok(sharp.every((p, i) => Math.hypot(...p.map((c, k) => c - sharp[(i + 1) % sharp.length][k])) > 0.1) && sharp.some(([x, v]) => Math.abs(x - x0) < 0.001 && Math.abs(v - 5) < 0.001), 'bent with no inside radius', JSON.stringify(sharp));
 }
 
 console.log('What fits');
@@ -88,6 +91,12 @@ console.log('Marks');
   ok(same === 2, 'drawn from its other end it is the same assembly, for the two ways of saying the same bend, and only those', same);
   const [p, q] = of((tx, y, i) => (i ? plate(tx, { start: [1500, y, 5], end: [1000, y, 5], bends: [{ at: 300, angle: 90, r: 10 }] }) : legs(tx, y)));
   ok(p !== q, 'the same piece standing at another place, on the same flat line, is another assembly');
+}
+
+{
+  // the weld list places a fillet at the middle of the welded part: of a bent plate, on its steel. Flat 250 is 38.219 up the turned leg: 15 + 38.219 = 53.219 high at x 1203.219
+  const { weldRows } = await load('weld-list.js'), m = model((tx) => { const b = tx.addMember({ type: 'beam', profile: 'W12x26', start: [0, 0, 0], end: [6000, 0, 0] }), p = plate(tx, { start: [1000, 0, 5], end: [1500, 0, 5], bends: [{ at: 200, angle: 90, r: 10 }] }); tx.setAttach([p], b, 6); }), { b, k } = look(m), w = weldRows(m.state, b, k)[0];
+  near(w.x, 1203.219, 0.001, 'the weld list, along'); near(w.z, 58.219, 0.001, 'and up');
 }
 
 console.log('Shop drawing, assembly drawing, NC, DXF');
@@ -140,6 +149,10 @@ console.log('IFC and USD');
   }
   const flat = await importIfc(W, api, new TextEncoder().encode(ifcOf(model((tx) => { plate(tx); plate(tx, { profile: 'PL25x100', start: [0, 900, 0], end: [300, 900, 0], outline: { pts: [[0, -50], [300, -50], [300, -45], [0, 50]] } }); }))));
   ok(flat.state.members.length === 2, 'flat ones come back', flat.state.members.length);
+  // cut from plate, not bent: an L and a U with arms of 20 in a 25 plate are narrower than they are thick, and square outside
+  const cut = [[[0, -60], [120, -60], [120, -40], [20, -40], [20, 60], [0, 60]], [[0, -60], [120, -60], [120, -40], [20, -40], [20, 40], [120, 40], [120, 60], [0, 60]]];
+  const thick = await importIfc(W, api, new TextEncoder().encode(ifcOf(model((tx) => cut.forEach((pts, i) => plate(tx, { profile: 'PL25x120', start: [0, 900 * i, 0], end: [120, 900 * i, 0], outline: { pts } }))))));
+  ok(thick.state.members.length === 2, 'and so do an L and a U cut from thick plate', JSON.stringify(thick.report.notConverted));
   // USD, in meters: 0 to 0.208 along, −0.005 to 0.303 up, 0.2 across; its volume by the divergence theorem is the flat plate's
   const { b, k } = look(m), usd = steelUsd(b, k).data, s = typeof usd === 'string' ? usd : new TextDecoder().decode(usd);
   const pts = [...s.match(/points = \[([^\]]*)\]/)[1].matchAll(/\(([^)]*)\)/g)].map((q) => q[1].split(',').map(Number)), list = (n) => s.match(new RegExp(n + ' = \\[([^\\]]*)\\]'))[1].split(',').map(Number);
