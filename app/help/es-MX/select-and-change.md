@@ -42,6 +42,10 @@ En {{ui:Planta}} y {{ui:Elevación}}, encuadre la vista con el botón derecho o 
 - Presionar sobre una pieza que no está seleccionada sigue girando o encuadrando la vista, así que un arrastre nunca mueve algo por accidente.
 - El arrastre es un solo paso de deshacer, igual que {{ui:Desplazar}}. Las conexiones siguen a sus miembros.
 
+### Estirar un miembro por un extremo
+
+Seleccione un miembro: aparece una agarradera azul en cada uno de sus extremos. Presione sobre una agarradera y arrastre para mover solo ese extremo; el otro se queda en su lugar. El extremo se mueve en el mismo plano y se ajusta a las intersecciones de rejilla igual que una pieza completa, y la barra de estado da la nueva longitud. Los agujeros conservan su distancia x desde el inicio y los despatines se quedan en su propio extremo, como cuando escribe los extremos en {{ui:Propiedades}}: después de arrastrar el inicio, revise los agujeros. Una pieza soldada a otra no tiene agarraderas: va con su pieza principal.
+
 ## Cambiar una propiedad en varios miembros
 
 Seleccione dos o más miembros. Bajo **Cambiar en todos** en el panel {{ui:Propiedades}}:

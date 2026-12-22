@@ -43,6 +43,10 @@ In {{ui:Plan}} and {{ui:Elevation}}, pan with the right or middle button while t
 - Pressing on a part that is not selected still turns or pans the view, so a drag never moves something by accident.
 - The drag is one undo step, like {{ui:Move}}. Connections follow their members.
 
+### Stretch a member by one end
+
+Select one member: a blue grip shows on each of its ends. Press on a grip and drag to move only that end; the other end stays put. The end moves in the same plane and snaps onto grid intersections the same way as a whole part, and the status bar gives the new length. Holes keep their distance x from the start end and copes stay on their own end, as when you type the ends in {{ui:Properties}}: after you drag the start, check the holes. A welded-on part has no grips: it goes with its main part.
+
 ## Change a property on many members
 
 Select two or more members. Under **Change on all of them** in the {{ui:Properties}} panel:

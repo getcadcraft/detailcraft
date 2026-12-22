@@ -5448,5 +5448,13 @@
   "frame.ps.f.w-l": "Sobrecarga de uso (kN/m)",
   "frame.ps.class.u": "Clase U: sin fisurar en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin fisurar y fisurada.",
-  "frame.ps.class.c": "Clase C: fisurada en servicio."
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "drag.end.start": "inicio",
+  "drag.end.end": "final",
+  "drag.end.grip": "Arrastre el {end} del elemento para estirarlo; el otro extremo se queda en su sitio. Esc lo devuelve.",
+  "drag.end.free": "Longitud {len} mm (pasos de 10 mm). Suelte para colocar el extremo; Esc lo devuelve.",
+  "drag.end.snap": "Longitud {len} mm: el extremo está en {node}. Suelte para colocarlo; Esc lo devuelve.",
+  "drag.end.short": "Los dos extremos quedarían en el mismo punto: no se ha cambiado nada.",
+  "drag.end.done": "Elemento estirado a {len} mm.",
+  "app.undo.stretch": "Estirar elemento"
 }

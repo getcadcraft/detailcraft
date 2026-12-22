@@ -308,6 +308,29 @@ async function start(root) {
       },
       cancel: () => { dragRefs = null; print(tr('drag.cancel')); },
     };
+    // a grip on each end of the one selected member: drag it to stretch the member (the other end stays put)
+    const gripMember = () => { const r = ST.tool === 'select' && !ST.multi.length ? ST.sel : null; const m = r && r.kind === 'member' ? ST.model.member(r.id) : null; return m && m.start && m.end && !m.attach ? m : null; };
+    ST.view.endGrips = {
+      list: () => { const m = gripMember(); return m ? [{ key: m.id + ':start', id: m.id, which: 'start', p: m.start }, { key: m.id + ':end', id: m.id, which: 'end', p: m.end }] : []; },
+      start: (g) => {
+        const m = ST.model.member(g.id);
+        if (!m) return null;
+        const fixed = g.which === 'start' ? m.end : m.start, len = (off) => Math.hypot(...[0, 1, 2].map((i) => g.p[i] + off[i] - fixed[i]));
+        print(tr('drag.end.grip', { end: tr('drag.end.' + g.which) }));
+        return {
+          points: [g.p], ghost: [[fixed, g.p]],
+          move: (off, node) => print(tr(node ? 'drag.end.snap' : 'drag.end.free', { len: mm(len(off)), node: node ? nodeName(ST.model.state, node) : '' })),
+          end: (off) => {
+            const p = g.p.map((v, i) => Math.round((v + off[i]) * 1000) / 1000);
+            if (len(off) < 1) { print(tr('drag.end.short')); return; }
+            const r = edit(tr('app.undo.stretch'), (tx) => { tx.updateMember(g.id, { [g.which]: p }); return true; });
+            if (r) print(tr('drag.end.done', { len: mm(len(off)) }) + ' ' + tr('xf.undo.hint'));
+          },
+          cancel: (click) => { if (!click) print(tr('drag.cancel')); },
+        };
+      },
+    };
+    ST.view.placing = ST.tool !== 'select'; ST.view.boxSelect = ST.tool === 'select';   // the tool chosen before the view was made (a fresh page: Select)
     // MW.631: a grip on each lap of the selected beam: drag along the bar (length kept; stops at a zone free of laps and at the bar's ends)
     let lapNow = null;
     const lapItem = () => { const r = ST.tool === 'select' && !ST.multi.length ? ST.sel : null; const it = r && r.kind === 'rc' ? ST.rcb?.byId.get(r.id) : null; return it && it.el.kind === 'beam' && it.res.info ? it : null; };

@@ -5579,5 +5579,13 @@
   "frame.ps.f.w-l": "Live load (kN/m)",
   "frame.ps.class.u": "Class U: uncracked in service.",
   "frame.ps.class.t": "Class T: in transition between uncracked and cracked.",
-  "frame.ps.class.c": "Class C: cracked in service."
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "drag.end.start": "start",
+  "drag.end.end": "end",
+  "drag.end.grip": "Drag the {end} of the member to stretch it; the other end stays put. Esc puts it back.",
+  "drag.end.free": "Length {len} mm (10 mm steps). Let go to place the end; Esc puts it back.",
+  "drag.end.snap": "Length {len} mm: the end is on {node}. Let go to place it; Esc puts it back.",
+  "drag.end.short": "Both ends would be at the same point: nothing changed.",
+  "drag.end.done": "Member stretched to {len} mm.",
+  "app.undo.stretch": "Stretch member"
 }

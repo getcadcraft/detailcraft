@@ -42,6 +42,10 @@ En {{ui:Planta}} y {{ui:Alzado}}, desplace la vista con el botón derecho o cent
 - Pulsar sobre una pieza no seleccionada sigue girando o desplazando la vista, así que un arrastre nunca mueve algo por accidente.
 - El arrastre es un paso de deshacer, como {{ui:Mover}}. Las uniones siguen a sus elementos.
 
+### Estirar un elemento por un extremo
+
+Seleccione un elemento: aparece un tirador azul en cada uno de sus extremos. Pulse sobre un tirador y arrastre para mover solo ese extremo; el otro se queda en su sitio. El extremo se mueve en el mismo plano y se ajusta a las intersecciones de ejes igual que una pieza entera, y la barra de estado da la nueva longitud. Los taladros conservan su distancia x desde el inicio y los cortes se quedan en su propio extremo, como cuando escribe los extremos en {{ui:Propiedades}}: después de arrastrar el inicio, revise los taladros. Una pieza soldada a otra no tiene tiradores: va con su pieza principal.
+
 ## Cambiar una propiedad en varios elementos
 
 Seleccione dos o más elementos. Bajo **Cambiar en todos ellos** en el panel {{ui:Propiedades}}:
