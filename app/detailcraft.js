@@ -800,7 +800,8 @@ async function start(root) {
   function selectSame(what) {
     if (ST.tool !== 'select') setTool('select');
     const got = sameRefs(ST.model.state, selected(), what, ST.marks, hiddenPhases);
-    takeLike(got, 'app.sel.same.none', (n) => tr('app.sel.same.done', { what: n, by: got.by.map((v) => (what === 'phase' ? phaseName(v) : v)).join(', ') }) + (what === 'phase' ? '' : hiddenNote()));
+    const none = selected().some((r) => r.kind === 'member') ? 'app.sel.like.unmarked' : 'app.sel.same.none';   // a member that could not be built has no mark
+    takeLike(got, none, (n) => tr('app.sel.same.done', { what: n, by: got.by.map((v) => (what === 'phase' ? phaseName(v) : v)).join(', ') }) + (what === 'phase' ? '' : hiddenNote()));
   }
   function describeRef(r) {
     if (r.kind === 'member') { const m = ST.model.member(r.id); const mk = ST.marks.partMark.get(r.id); return mk ? tr('app.ref.member.marked', { type: typeName(m.type), profile: m.profile, part: mk, asm: ST.marks.asmMark.get(r.id) || '' }) : tr('app.ref.member', { type: typeName(m.type), profile: m.profile }); }

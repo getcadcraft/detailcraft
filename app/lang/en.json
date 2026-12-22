@@ -5598,5 +5598,6 @@
   "app.sel.similar.done": "Selected everything similar: {what}.",
   "app.sel.same.none": "Select a member first: these take every member that shares its material, phase or assembly mark.",
   "app.sel.same.done": "Selected {what} ({by}).",
-  "app.sel.like.hidden": "Nothing like the selection in the phases shown."
+  "app.sel.like.hidden": "Nothing like the selection in the phases shown.",
+  "app.sel.like.unmarked": "The selected members have no assembly mark: their steel could not be built. See Problems in the report."
 }

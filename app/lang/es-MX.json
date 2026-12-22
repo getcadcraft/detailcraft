@@ -5469,5 +5469,6 @@
   "app.sel.similar.done": "Se seleccionó todo lo similar: {what}.",
   "app.sel.same.none": "Primero seleccione un miembro: estos comandos toman todos los miembros con su mismo material, fase o marca de ensamble.",
   "app.sel.same.done": "Se seleccionaron {what} ({by}).",
-  "app.sel.like.hidden": "No hay nada parecido a lo seleccionado en las fases visibles."
+  "app.sel.like.hidden": "No hay nada parecido a lo seleccionado en las fases visibles.",
+  "app.sel.like.unmarked": "Los miembros seleccionados no tienen marca de ensamble: su acero no se pudo construir. Vea Problemas en el reporte."
 }

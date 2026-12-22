@@ -102,6 +102,20 @@ await part('one mark on several assemblies', async () => {
   for (const [k, ids] of byHand) same(sameRefs(s, [{ kind: 'member', id: ids[0] }], 'mark', mk).members.map((x) => x.id), ids, 'every column of ' + k);
 });
 
+await part('a member that could not be built', async () => {
+  const m = new Md.Model(Md.starterState('Short')), id = {};   // columns 310 deep, 300 apart: nothing is left of the beam between them
+  m.change('short', (tx) => {
+    for (const x of [0, 300, 6300]) id[x] = tx.addMember({ type: 'column', profile: 'W12x50', start: [x, 0, 0], end: [x, 0, 4000] });
+    const beam = (a, b) => { const i = tx.addMember({ type: 'beam', profile: 'W16x26', start: [a, 0, 4000], end: [b, 0, 4000] }); tx.addConnection({ type: 'endplate', beam: i, end: 'start', column: id[a] }); tx.addConnection({ type: 'endplate', beam: i, end: 'end', column: id[b] }); return i; };
+    id.short = beam(0, 300); id.long = beam(300, 6300);
+  });
+  const mk = markParts(build(m.state)), ref = [{ kind: 'member', id: id.short }], ids = (g) => g.members.map((x) => x.id);
+  ok(!mk.partMark.get(id.short) && mk.partMark.get(id.long), 'the short beam is not built, the long one is');
+  ok(sameRefs(m.state, ref, 'mark', mk) === null, 'it has no assembly mark to go by');
+  same(ids(sameRefs(m.state, [...ref, { kind: 'member', id: id.long }], 'mark', mk)), [id.long], 'and is not taken by another mark');
+  same(ids(similarRefs(m.state, ref)), [id.short, id.long], 'Select similar still works on it');
+});
+
 await part('hidden phases', async () => {
   const h = new Set([2]);
   same(sim(['C1'], h), ['C1', 'C2', 'C3'], 'a column in the hidden phase is left out');
@@ -137,7 +151,7 @@ await part('the buttons and their words', async () => {
     for (const s of ['drafting', 'steel']) ok(JSON.stringify(STYLES[s].tabs).includes(`"edit.select-${w}"`), `${w}: in the ${s} layout`);
   }
   const keys = ['similar', 'material', 'phase', 'mark'].flatMap((w) => [`page.edit.select-${w}`, `input.cmd.edit.select-${w}`, `app.bar.select-${w}`])
-    .concat('app.bar.select-similar.why', 'app.bar.select-same.why', 'app.sel.similar.none', 'app.sel.similar.done', 'app.sel.same.none', 'app.sel.same.done', 'app.sel.like.hidden');
+    .concat('app.bar.select-similar.why', 'app.bar.select-same.why', 'app.sel.similar.none', 'app.sel.similar.done', 'app.sel.same.none', 'app.sel.same.done', 'app.sel.like.hidden', 'app.sel.like.unmarked');
   for (const l of ['en', 'es-MX', 'es-ES']) { const d = JSON.parse(read(`lang/${l}.json`)), miss = keys.filter((k) => !d[k]); ok(!miss.length, `${l}: ${miss.join(', ')}`); }
 });
 
