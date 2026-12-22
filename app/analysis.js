@@ -27,7 +27,7 @@
  *   - steel E 200 GPa, G 77 GPa, 7850 kg/m³ for every grade (frame-model.js STEEL);
  *   - supports at the foot of every column that nothing continues below: `bases` fixed = all six held, pinned = the
  *     three translations and the twist about the column (a base plate's rods resist that) held;
- *   - end releases: a beam end with a shear tab is pinned (both bending moments free), with an end plate rigid; a beam
+ *   - end releases: a beam end with a shear tab is pinned (both bending moments free), with an end plate or flange plates rigid; a beam
  *     end with no connection follows `beamEnds`; braces follow `braces` at both ends; `ends` overrides any of them.
  *
  *   ANALYSIS_DEFAULTS(t) → a starting analysis (Dead with self weight, Live, Dead + Live)
@@ -103,11 +103,11 @@ export function frameOf(state, analysis) {
   let nConc = 0, nCracked = 0;
   // end rules
   const endKind = new Map();         // 'memberId:start|end' → 'rigid' | 'pinned'
-  const counts = { sheartab: 0, endplate: 0, free: 0, brace: 0, own: 0 };
+  const counts = { sheartab: 0, moment: 0, endplate: 0, free: 0, brace: 0, own: 0 };
   for (const c of state.connections || []) {
     if (!isBeamEnd(c)) continue;
     const k = c.beam + ':' + c.end;
-    if (c.type === 'sheartab') { endKind.set(k, 'pinned'); counts.sheartab++; } else { endKind.set(k, 'rigid'); counts.endplate++; }
+    if (c.type === 'sheartab') { endKind.set(k, 'pinned'); counts.sheartab++; } else { endKind.set(k, 'rigid'); counts[c.type]++; }
   }
   for (const { m } of drawn) for (const end of ['start', 'end']) {
     const k = m.id + ':' + end;
@@ -217,6 +217,7 @@ export function frameOf(state, analysis) {
   const { model, warnings } = cleanFrame(raw);
   notes.push({ key: A.bases === 'pinned' ? 'frame.note.bases-pinned' : 'frame.note.bases-fixed', n: nBases });
   if (counts.endplate) notes.push({ key: 'frame.note.endplate', n: counts.endplate });
+  if (counts.moment) notes.push({ key: 'frame.note.moment', n: counts.moment });
   if (counts.sheartab) notes.push({ key: 'frame.note.sheartab', n: counts.sheartab });
   if (counts.free) notes.push({ key: A.beamEnds === 'pinned' ? 'frame.note.free-pinned' : 'frame.note.free-rigid', n: counts.free });
   if (counts.brace) notes.push({ key: A.braces === 'pinned' ? 'frame.note.braces-pinned' : 'frame.note.braces-rigid', n: counts.brace / 2 });

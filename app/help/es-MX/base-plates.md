@@ -2,7 +2,7 @@
 title: Agregar placas base y varillas de anclaje
 summary: Coloque una placa base soldada con cuatro varillas de anclaje bajo una columna, defina sus medidas y cópiela a cada columna similar.
 keywords: placa base, baseplate, varillas de anclaje, pernos de anclaje, pernos de sujeción, base de columna, pernos de cimentación, similares
-from: 619ebc64
+from: 182c7528
 ---
 
 Una conexión de placa base coloca una placa bajo la columna, acorta la columna en el espesor de la placa, la suelda a ella y agrega cuatro varillas de anclaje que atraviesan los agujeros de la placa.
@@ -46,6 +46,10 @@ Seleccione la placa base (haga clic en la placa o en una varilla). En {{ui:Placa
 | Medida, espesor de arandela | 0, 0 | 0 = el mínimo de AISC Design Guide 1 para la varilla |
 
 Longitud de varilla = empotramiento + separación de mortero + espesor de placa + saliente. Con los valores predeterminados, son 575 mm.
+
+## Soldaduras de ranura en los patines de la columna
+
+De forma predeterminada la columna se suelda a la placa con filetes todo alrededor. En una columna de perfil I, {{ui:Patines: soldadura}} permite soldar en cambio sus dos patines con soldadura de ranura, {{ui:Penetración completa (CJP)}} o {{ui:Penetración parcial (PJP)}}, con los mismos ajustes que una [placa de extremo](topic:end-plates). El alma conserva filetes por ambos lados, el bisel se corta en los patines de la columna y el plano de taller de la columna lo anota. Una columna de otra forma conserva sus filetes todo alrededor, con una advertencia.
 
 ## Detalles de la base: mortero, atiesadores, dentellón y arandelas
 
