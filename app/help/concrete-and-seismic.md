@@ -82,3 +82,5 @@ Failed lines and Look lines are listed in the Problems panel, and the table is p
 ### Not checked
 
 Shear, torsion, deflection and camber, end zone. Also not built: the losses themselves, harped or debonded strand shapes beyond the two eccentricities, other reinforcement, continuous beams, point loads, and stresses in service at the ends.
+
+For a bracket on a column, see [Corbel checks](topic:corbels).
