@@ -43,7 +43,7 @@ export function copyClip(state, refs, { connections = true } = {}) {
   const touches = (c) => membersOf(c).some((id) => mIds.has(id)) || cIds.has(c.id);
   const conns = connections ? state.connections.filter(inSet) : [];
   const leftOut = state.connections.filter((c) => touches(c) && !conns.includes(c)).length;
-  const used = new Set([...members.map((m) => m.profile.toUpperCase()), ...stairs.map((x) => x.stringer.toUpperCase())]);
+  const used = new Set([...members.map((m) => m.profile.toUpperCase()), ...stairs.flatMap((x) => ['stringer', 'railSection', 'postSection2', 'balusterBar', 'postSection', 'crossSection'].map((k) => String(x[k] || '').toUpperCase()))]);
   const profiles = state.profiles.filter((p) => used.has(p.name.toUpperCase()));
   const pts = [...members.flatMap((m) => [m.start, m.end]), ...footings.map((f) => [f.x, f.y, f.top]), ...stairs.map((x) => [x.x, x.y, x.z])];
   const base = [0, 1, 2].map((k) => Math.min(...pts.map((p) => p[k])));
@@ -95,7 +95,7 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
   }
   const ids = new Map(), refs = [];
   for (const m of clip.members) {
-    const id = tx.addMember({ ...m, start: add(m.start, off), end: add(m.end, off) });
+    const id = tx.addMember({ ...m, panel: undefined, start: add(m.start, off), end: add(m.end, off) });
     for (const h of m.holes || []) tx.addHole(id, h);
     for (const c of m.cuts || []) tx.addCut(id, c);
     for (const g of m.preps || []) { try { tx.addPrep(id, g); } catch { /* a preparation that no longer fits is left out */ } }   // FX.1153

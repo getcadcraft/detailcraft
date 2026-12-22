@@ -10,7 +10,7 @@
  */
 import { el } from './ui-util.js';
 import { t, has } from './i18n.js';
-import { plan, cleanSetup, emptySetup, cleanCrane, erectionProblems, movieData } from './erection.js';
+import { plan, cleanSetup, emptySetup, cleanCrane, freeCraneId, erectionProblems, movieData } from './erection.js';
 import { erectionHtml, MOVIE_WORDS } from './erection-html.js';
 import { readNum } from './numtext.js';
 import { sectionsCsv } from './csv.js';
@@ -163,7 +163,7 @@ export function mountErection(app) {
       el('button', { type: 'button', className: 'dc-linkbtn', dataset: { erectCsv: '' }, onclick: saveCsv }, t('app.rep.csv'))));
     out.push(el('p', { className: 'dc-note' }, t('erect.intro')));
     s.cranes.forEach((c, i) => out.push(cranePanel(c, i)));
-    out.push(el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { craneAdd: '' }, onclick: () => again(t('erect.undo.add'), (x) => { x.cranes.push(cleanCrane({ id: 'c' + (x.cranes.length + 1), name: '', at: [0, -8000], chart: [] }, x.cranes.length)); return x; }) }, t('erect.crane.add')));
+    out.push(el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { craneAdd: '' }, onclick: () => again(t('erect.undo.add'), (x) => { x.cranes.push(cleanCrane({ id: freeCraneId(x.cranes), name: '', at: [0, -8000], chart: [] }, x.cranes.length)); return x; }) }, t('erect.crane.add')));
     out.push(el('div', { className: 'dc-props' },
       ...field(t('erect.rigging'), num(s.riggingPct, (v) => again(t('erect.undo.setup'), (x) => { x.riggingPct = v; return x; }), { min: 0, max: 100 })),
       ...field(t('erect.limit'), num(Math.round(s.limit * 100), (v) => again(t('erect.undo.setup'), (x) => { x.limit = v / 100; return x; }), { min: 10, max: 100 })),

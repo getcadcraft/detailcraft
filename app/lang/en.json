@@ -5579,5 +5579,15 @@
   "frame.ps.f.w-l": "Live load (kN/m)",
   "frame.ps.class.u": "Class U: uncracked in service.",
   "frame.ps.class.t": "Class T: in transition between uncracked and cracked.",
-  "frame.ps.class.c": "Class C: cracked in service."
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "xf.note.detached": {"one": "1 member was detached from its rack or platform.", "other": "{n} members were detached from their rack or platform."},
+  "app.cut.stayed": {"one": "1 selected item that cannot be copied was left in place.", "other": "{n} selected items that cannot be copied were left in place."},
+  "model.warn.cut": {"one": "This file holds 1 thing more than this app opens: it was left out. Save asks for a new file, so the original stays whole.", "other": "This file holds {n} things more than this app opens: they were left out. Save asks for a new file, so the original stays whole."},
+  "model.warn.twice": {"one": "1 thing in this file had the same number as another. It got a new number, and what was joined to it may now be joined to the other one: check the connections.", "other": "{n} things in this file had the same number as another. They got new numbers, and what was joined to them may now be joined to the others: check the connections."},
+  "live.open.title": "A shared session is open",
+  "live.open.host": "You are the host of this session. To open another model, the session has to end for everyone. The others keep a copy of this model.",
+  "live.open.guest": "You are working in someone else's model. To open another one, you leave the session. What you did so far stays with the others.",
+  "live.open.end": "End the session",
+  "live.open.leave": "Leave the session",
+  "live.cr.noopen": "You are looking at a student's file. Go back to class first, then open or start another model."
 }

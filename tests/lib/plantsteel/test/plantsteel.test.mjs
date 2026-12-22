@@ -62,10 +62,10 @@ ok(clean({ ...defaults('rack'), tiers: [{ z: 100 }] }) === null, 'a tier under 5
   ok(cutListCsv(L).split('\n').length === L.rows.length + 3, 'csv: head, rows, total, trailing newline');
 }
 
-// platform: 2 x 1 cells of 3 m. Main beams: 2 lines x 2 bays = 4; joists: 3 x-lines x 1 bay = 3; corner columns 4 -> 11 members; 2 deck panels
+// platform: 2 x 1 cells of 3 m. Main beams: 2 lines, each one piece from corner column to corner column = 2; joists: 3 x-lines x 1 bay = 3; corner columns 4 -> 9 members; 2 deck panels
 {
   const rec = defaults('platform'), r = build(rec, { profileOf });
-  ok(r.members.length === 11 && r.parts.length === 2, 'platform: 11 members, 2 deck panels');
+  ok(r.members.length === 9 && r.parts.length === 2, 'platform: 9 members, 2 deck panels');
   const g = build({ ...rec, columns: 'grid' }, { profileOf });
   ok(g.members.length === 4 + 3 + 6, 'grid columns: 6 columns');
   ok(build({ ...rec, columns: 'none' }, { profileOf }).problems.some((p) => p.code === 'no-columns'), 'no columns is said');
@@ -80,9 +80,9 @@ ok(clean({ ...defaults('rack'), tiers: [{ z: 100 }] }) === null, 'a tier under 5
   const o2 = build({ ...rec, openings: [{ x: 1000, y: 1000, w: 500, h: 500 }] }, { profileOf });
   ok(o2.parts.length === 2 && o2.problems.some((p) => p.code === 'opening-partial'), 'an opening inside a cell is said, the panel stays');
   const sw = build({ ...rec, joist: 'x' }, { profileOf });
-  ok(sw.members.length === 11 && sw.members.some((m) => m.key === 'PM-1-1' && Math.abs(m.end[1] - m.start[1]) > 100), 'joists along x: the main beams run along y');
+  ok(sw.members.length === 9 && sw.members.some((m) => m.key === 'PM-1-1' && Math.abs(m.end[1] - m.start[1]) > 100), 'joists along x: the main beams run along y');
   const e = platformEdges(rec);
-  near(e[0].len, 6000, 1e-9, 'edge 0 is 6000 long'); near(e[1].len, 3000, 1e-9, 'edge 1 is 3000'); near(e[0].a[2], 3006, 1e-9, 'edges are at the deck top');
+  near(e[0].len, 6000, 1e-9, 'edge 0 is 6000 long'); near(e[1].len, 3000, 1e-9, 'edge 1 is 3000'); near(e[0].a[2], 3030, 1e-9, 'edges are at the top of the 30 mm bearing bars');
   ok(e[0].n[1] === -1 && e[1].n[0] === 1, 'outward normals');
   near(platformEdges({ ...rec, angle: 90 })[0].b[1], 6000, 1e-6, 'angle 90 turns the platform');
 }
@@ -96,7 +96,7 @@ ok(clean({ ...defaults('rack'), tiers: [{ z: 100 }] }) === null, 'a tier under 5
   ok(r.parts.length === 28, 'guard: 28 parts, got ' + r.parts.length);
   ok(r.parts.filter((p) => p.role === 'Rail post').length === 12 && r.parts.every((p) => p.markAs === 'hr'), 'guard: 12 posts, all marked hr');
   const top = r.parts.find((p) => p.key === 'g1s1rail');
-  near(top.start[2], 3006 + 1066.8 - 21.2, 1e-6, 'top rail centre: deck + 42 in - half the rail');
+  near(top.start[2], 3030 + 1066.8 - 21.2, 1e-6, 'top rail centre: deck + 42 in - half the rail');
   // openings: (1066.8 - 42.4 - 100 - 2 x 42.4) / 3 = 279.87 mm clear, under the 19 in = 482.6 mm limit
   near(r.stats.opening, 279.9, 0.05, 'clear opening by hand'); ok(!r.problems.some((p) => p.code === 'opening'), 'no opening problem');
   // no knee rail: (1024.4 - 100 - 42.4) / 2 = 441.0 still under 482.6

@@ -5448,5 +5448,15 @@
   "frame.ps.f.w-l": "Sobrecarga de uso (kN/m)",
   "frame.ps.class.u": "Clase U: sin fisurar en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin fisurar y fisurada.",
-  "frame.ps.class.c": "Clase C: fisurada en servicio."
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "xf.note.detached": {"one": "1 elemento se ha separado de su bastidor o plataforma.", "other": "{n} elementos se han separado de su bastidor o plataforma."},
+  "app.cut.stayed": {"one": "Se ha dejado en su sitio 1 elemento seleccionado que no se puede copiar.", "other": "Se han dejado en su sitio {n} elementos seleccionados que no se pueden copiar."},
+  "model.warn.cut": {"one": "Este archivo contiene 1 elemento más de los que esta aplicación abre: se ha dejado fuera. Guardar pedirá un archivo nuevo, para que el original quede completo.", "other": "Este archivo contiene {n} elementos más de los que esta aplicación abre: se han dejado fuera. Guardar pedirá un archivo nuevo, para que el original quede completo."},
+  "model.warn.twice": {"one": "1 elemento de este archivo tenía el mismo número que otro. Ha recibido un número nuevo, y lo que estaba unido a él puede haber quedado unido al otro: revise las uniones.", "other": "{n} elementos de este archivo tenían el mismo número que otro. Han recibido números nuevos, y lo que estaba unido a ellos puede haber quedado unido a los otros: revise las uniones."},
+  "live.open.title": "Hay una sesión compartida abierta",
+  "live.open.host": "Usted es el anfitrión de esta sesión. Para abrir otro modelo, la sesión tiene que terminar para todos. Los demás conservan una copia de este modelo.",
+  "live.open.guest": "Está trabajando en el modelo de otra persona. Para abrir otro, sale de la sesión. Lo que ha hecho hasta ahora se queda con los demás.",
+  "live.open.end": "Terminar la sesión",
+  "live.open.leave": "Salir de la sesión",
+  "live.cr.noopen": "Está mirando el archivo de un estudiante. Vuelva primero al aula; después abra o empiece otro modelo."
 }

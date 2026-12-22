@@ -10,7 +10,7 @@ import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { readNum } from './numtext.js';
 import { sectionsCsv } from './csv.js';
-import { panelOf, cutList, nestPanels, panelSvg, panelProblems, cleanPanelSpec, placePanel, panelsPdf, TIMBER, STEEL, WALL_DEFAULTS, FLOOR_DEFAULTS, ROOF_DEFAULTS } from './framing.js';
+import { panelOf, cutList, nestPanels, panelSvg, panelProblems, cleanPanelSpec, newPanelId, placePanel, panelsPdf, TIMBER, STEEL, WALL_DEFAULTS, FLOOR_DEFAULTS, ROOF_DEFAULTS } from './framing.js';
 
 const FIELDS = {
   wall: [['length', 'num'], ['height', 'num'], ['spacing', 'num'], ['size', 'size'], ['topPlates', 'num'], ['headerSize', 'size'], ['headerPlies', 'num']],
@@ -124,7 +124,7 @@ export function mountFraming(app) {
   function panel() {
     const list = panels();
     const out = [el('div', { className: 'dc-rep-head' }, el('h3', {}, t('frm.title')),
-      ...['wall', 'floor', 'roof'].map((k) => el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { frmAdd: k }, onclick: () => again(t('frm.undo.add'), (x) => { x.push({ ...DEFAULTS[k], id: 'p' + (x.length + 1) + k[0], openings: [] }); }) }, t('frm.add.' + k))),
+      ...['wall', 'floor', 'roof'].map((k) => el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { frmAdd: k }, onclick: () => again(t('frm.undo.add'), (x) => { x.push({ ...DEFAULTS[k], id: newPanelId(model().state, k), openings: [] }); }) }, t('frm.add.' + k))),
       el('button', { type: 'button', className: 'dc-linkbtn', dataset: { frmCsv: '' }, disabled: !list.length, onclick: saveCsv }, t('app.rep.csv')),
       el('button', { type: 'button', className: 'dc-linkbtn', dataset: { frmPdf: '' }, disabled: !list.length, onclick: savePdf }, t('frm.save.pdf')))];
     out.push(el('p', { className: 'dc-note' }, t('frm.intro')));

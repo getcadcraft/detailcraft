@@ -34,7 +34,7 @@ Under each panel, give where it goes (x, y, z in millimeters and the angle) and 
 
 ## PDF sheets
 
-{{ui:PDF sheets}} saves one A3 page for each panel: the panel to scale with every piece marked, the overall dimensions, the cut list and a title strip.
+{{ui:PDF sheets}} saves one A3 page for each panel: the panel to scale with every piece marked, the overall dimensions, the cut list and a title strip. A long cut list goes on, on further pages.
 
 Problems in the {{ui:Problems}} panel: an opening too near the end of a wall or to another, a header that does not fit under the top plates, a piece longer than the longest stock.
 

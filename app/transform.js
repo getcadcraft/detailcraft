@@ -16,6 +16,8 @@
  * profile placed the other way round — holes and copes follow (flange hole offsets change side, a channel's top and
  * bottom swap). Connections are not stored geometry: they follow their members. Returns
  *   { members, footings, connections (moved only with some of their members), notes[] }.
+ * A pipe rack or platform whose every member is moved or turned goes along whole: its record is moved too, and with it its deck, guard rails and ladders.
+ * Members that move without the rest of theirs, or are mirrored, are detached from it, and a note says how many.
  *
  * snapOffset(raw, points, nodes, project, { mask, px, step }) — a drag's offset (D2): the held part's points snap onto a grid
  * node within px screen pixels (only nodes reachable in the drag's plane); otherwise the offset goes in `step` mm.
@@ -26,8 +28,11 @@
 import { frame, voffFor, dot, sub } from './geom.js';
 import { getProfile, plateName } from './profiles.js';
 import { membersOf } from './connections.js';
+import { build } from './build.js';
 import { mirrorOutline } from './plate.js';
 import { mirrorPreps } from './prep.js';   // FX.1153
+import { clean as plantClean } from './plantsteel/plantsteel.js';
+import { solve as stairSolve } from './steelstair/steelstair.js';
 
 const R = Math.PI / 180;
 const I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
@@ -74,7 +79,7 @@ function rotationFor(start, end, want) {
  * One member through xf: { start, end, rotation, position, holes, cuts, shift? }.
  * For a mirror the section is re-placed by its own symmetry (see the header); `kind` is the profile kind.
  */
-export function transformMember(m, xf, kind, unequal = false) {
+export function transformMember(m, xf, kind, unequal = false, cutLength = Math.hypot(...sub(m.end, m.start))) {   // cutLength: the steel's length between its cut ends
   const f = frame(m.start, m.end, m.rotation);
   let start = applyPt(xf, m.start), end = applyPt(xf, m.end);
   const U = applyDir(xf, f.u), V = applyDir(xf, f.v);
@@ -87,25 +92,24 @@ export function transformMember(m, xf, kind, unequal = false) {
       position = m.position === 'top' ? 'bottom' : m.position === 'bottom' ? 'top' : m.position;
       for (const h of holes) {
         if (h.face === 'web') h.y = -h.y;
-        else if (h.face === 'top') h.face = 'bottom';
-        else if (h.face === 'bottom') h.face = 'top';
+        else { h.face = h.face === 'top' ? 'bottom' : 'top'; coneOver(h); }
       }
       for (const c of cuts) c.side = c.side === 'top' ? 'bottom' : 'top';
     } else if (kind === 'L' && unequal) {
       // unequal angle: its legs must stay on U and V, and U, V and the mirrored axis are left-handed, so the piece runs the other way
       // (the same piece of steel turned end for end, which is how a shop makes the opposite hand): holes and copes follow it
-      const L = Math.hypot(...sub(m.end, m.start));
       [start, end] = [end, start];
-      for (const h of holes) h.x = clean(L - h.x);
+      for (const h of holes) h.x = clean(cutLength - h.x);   // from the steel's cut start, which a connection may set back from the line's
       for (const c of cuts) c.end = c.end === 'start' ? 'end' : 'start';
       turned = true;
     } else if (kind === 'L') {
       // equal angle: symmetric about its diagonal — u' = V, v' = U; the line keeps the section where it was
       wantV = U;
+      for (const h of holes) h.face = h.face === 'web' ? 'bottom' : 'web';   // the legs trade places
       if (m.position !== 'middle') note = 'angle-offset';
     } else {
       // I-shapes, tubes, round tubes, plates, flats: symmetric about v — v' = V, u' = −U: flange and plate holes change side
-      for (const h of holes) if (h.face !== 'web') h.y = -h.y;
+      for (const h of holes) if (h.face === 'web') coneOver(h); else h.y = -h.y;
     }
   }
   start = cleanPt(start); end = cleanPt(end);
@@ -113,6 +117,9 @@ export function transformMember(m, xf, kind, unequal = false) {
   for (const h of holes) h.y = clean(h.y);
   return { start, end, rotation, position, holes, cuts, note, turned };
 }
+
+/** A countersink seen from the other side of its wall. */
+function coneOver(h) { if (h.cone) h.cone = { ...h.cone, side: h.cone.side === 'far' ? 'near' : 'far' }; }
 
 /** An angle mirrored with a top/bottom position: its line moves so the steel lands where the image is. */
 function angleShift(m, prof, out, xf) {
@@ -126,6 +133,19 @@ function angleShift(m, prof, out, xf) {
   out.end = cleanPt(out.end.map((n, i) => n + d[i]));
 }
 
+/** What moving refs does to the racks and platforms: { whole: [[record, its record moved]], loose: ids of members that would leave theirs }. */
+function plantMoves(state, refs, xf) {
+  const ids = new Set(refs.filter((r) => r.kind === 'member').map((r) => r.id)), whole = [], loose = [];
+  for (const p of state.plant || []) {
+    const mine = state.members.filter((m) => m.gen && m.gen.startsWith(p.id + ':')), go = mine.filter((m) => ids.has(m.id));
+    if (!go.length) continue;
+    const dz = xf.t[2], rec = go.length === mine.length && xf.det > 0 && plantClean({ ...p.rec, origin: cleanPt(applyPt(xf, p.rec.origin)), angle: norm360(p.rec.angle + (xf.deg || 0)),
+      baseZ: clean(p.rec.baseZ + dz), ...(p.kind === 'platform' ? { z: clean(p.rec.z + dz) } : {}) });
+    if (rec) whole.push([p, rec]); else loose.push(...go.map((m) => m.id));   // no record: a platform has its limits, under 300 it is none any more
+  }
+  return { whole, loose };
+}
+
 /**
  * Moves / rotates / mirrors every member and footing in refs, inside a model.change (tx). Connections in refs are
  * ignored (they follow their members); connections joining a moved and a staying member are counted.
@@ -136,10 +156,15 @@ export function transformRefs(tx, state, refs, xf) {
   const stairIds = new Set(refs.filter((r) => r.kind === 'stair').map((r) => r.id));
   const notes = [];
   let n = 0, nf = 0;
+  const isUnequal = (prof) => prof?.kind === 'L' && prof.h !== undefined && prof.h !== prof.b;
+  // the steel as cut, before anything moves: only when a hole has to be measured from a piece's other end
+  let made = null;
+  if (xf.det < 0 && state.members.some((m) => memberIds.has(m.id) && m.holes.length && isUnequal(getProfile(m.profile, state.profiles)))) { try { made = build(state).byId; } catch { /* a model that does not build: the lines' own lengths */ } }
+  const { whole, loose } = plantMoves(state, refs, xf);
   for (const m of state.members) {
     if (!memberIds.has(m.id)) continue;
     const prof = getProfile(m.profile, state.profiles);
-    const out = transformMember(m, xf, prof?.kind, prof?.kind === 'L' && prof.h !== undefined && prof.h !== prof.b);
+    const out = transformMember(m, xf, prof?.kind, isUnequal(prof), made?.get(m.id)?.length);
     if (out.note === 'angle-offset' && prof) angleShift(m, prof, out, xf);
     tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts,
       ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}),
@@ -147,6 +172,12 @@ export function transformRefs(tx, state, refs, xf) {
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end
     n++;
   }
+  for (const [p, rec] of whole) {
+    for (const h of tx.s.plant) if (h.kind === 'ladder' && h.rec.host.plant === p.id) h.rec = { ...h.rec, bottomZ: clean(h.rec.bottomZ + xf.t[2]) };
+    p.rec = rec;
+  }
+  for (const id of loose) tx.detachMember(id);
+  if (loose.length) notes.push({ key: 'xf.note.detached', n: loose.length });
   for (const f of state.footings) {
     if (!footingIds.has(f.id)) continue;
     const p = cleanPt(applyPt(xf, [f.x, f.y, f.top]));
@@ -157,7 +188,7 @@ export function transformRefs(tx, state, refs, xf) {
     nf++;
   }
   // a stair (0.4 D23): its foot moves; it turns with a rotation; a mirror sends its climb the mirrored way (a straight
-  // stair is its own mirror image about its center line)
+  // stair is its own mirror image about its center line, but for a handrail on one side)
   let ns = 0;
   for (const x of state.stairs || []) {
     if (!stairIds.has(x.id)) continue;
@@ -165,7 +196,8 @@ export function transformRefs(tx, state, refs, xf) {
     let dir = Number(x.dir) || 0;
     if (xf.kind === 'rotate') dir = norm360(dir + xf.deg);
     else if (xf.kind === 'mirror') dir = norm360(2 * xf.phi - dir);
-    tx.updateStair(x.id, { x: p[0], y: p[1], z: p[2], dir });
+    const rails = xf.det < 0 ? { left: 'right', right: 'left' }[x.rails] : null;
+    tx.updateStair(x.id, { x: p[0], y: p[1], z: p[2], dir, ...(rails ? { rails } : {}) });
     ns++;
   }
   let split = 0;
@@ -196,7 +228,7 @@ export function ghostLines(state, refs, base) {
 /** A stair as lines: its plan rectangle at the foot (width × run) and the climb up its middle. */
 export function stairOutline(x) {
   const a = (Number(x.dir) || 0) * R, c = Math.cos(a), s = Math.sin(a);
-  const n = Math.max(2, Math.ceil(x.rise / x.maxRiser - 1e-9)), run = (n - 1) * x.going;
+  const run = x.gen ? Math.max(0, stairSolve(x).run) || 0 : (Math.max(2, Math.ceil(x.rise / x.maxRiser - 1e-9)) - 1) * x.going;
   const P = (al, ac, up) => [x.x + c * al - s * ac, x.y + s * al + c * ac, x.z + up];
   const q = [P(0, -x.width / 2, 0), P(run, -x.width / 2, 0), P(run, x.width / 2, 0), P(0, x.width / 2, 0)];
   return [...q.map((p, i) => [p, q[(i + 1) % 4]]), [P(0, 0, 0), P(run, 0, x.rise)]];
@@ -288,6 +320,7 @@ export function applyToMany(tx, state, ids, field, value) {
     else if (field === 'position' && m.type !== 'plate') patch = { position: value };
     else if (field === 'rotation') patch = { rotation: Number(value) };
     if (!patch) { skipped++; continue; }
+    if (m.gen) tx.detachMember(m.id);   // as when it is changed by itself: made again from its rack or platform, the change would be lost
     tx.updateMember(m.id, patch);
     changed++;
   }

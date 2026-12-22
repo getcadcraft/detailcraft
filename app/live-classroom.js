@@ -529,6 +529,7 @@ export function attachClassroom(client, view, opts = {}) {
     if (mode !== 'in') return;
     let raw; try { raw = inner.snapshot(); } catch { return; }
     if (!(raw instanceof Uint8Array)) return;
+    if (raw.length > MAX_COPY) { try { raw = inner.snapshot({ lean: true }); } catch { return; } }   // an app that can leaves out its pictures
     if (raw.length > MAX_COPY) {
       big = true; publish();
       const b = sealPayload(client.c, 's', { k: 'B' }); if (b) sendQuiet([wireOp(myRoom(), 's', 'B', b)]);
@@ -618,13 +619,13 @@ export function attachClassroom(client, view, opts = {}) {
     if (!room || room.big || !cp) return { ok: false, reason: room && room.big ? 'big' : 'nocopy' };
     if (looking && looking !== r) backToClass();
     if (!looking) { try { own = inner.snapshot(); } catch { return { ok: false, reason: 'own' }; } }
+    globalThis.ccClassLookIn = { room: r, name: room.name };   // before the copy comes in: the app must neither save nor autosave it as its own
     try {
       inner.load(cp.snap, 0);
       for (const ops of cp.ops) inner.apply(ops, 'remote');
       if (inner.afterApply) inner.afterApply({ commits: 1 });
-    } catch (e) { if (own) { try { inner.load(own, 0); } catch { /* nothing more to do */ } } own = null; return { ok: false, reason: 'load' }; }
+    } catch (e) { if (own) { try { inner.load(own, 0); } catch { /* nothing more to do */ } } own = null; looking = null; globalThis.ccClassLookIn = null; return { ok: false, reason: 'load' }; }
     looking = r; helping = false;
-    globalThis.ccClassLookIn = { room: r, name: room.name };
     const f = globalThis.ccLiveFollow; if (f && f.follow) f.follow(room.c);
     emit('change');
     return { ok: true };
@@ -677,6 +678,7 @@ export function attachClassroom(client, view, opts = {}) {
   }));
   // the server hands a newcomer no earlier presence: the host says again, once, when someone arrives
   offs.push(client.on('peer', (p) => { if (mode === 'host' && p && p.state === 'in') publish(true); emit('change'); }));
+  offs.push(client.on('status', () => { if (client.final && mode === 'host') backToClassSilently(); }));   // left, lost or removed: the own file comes back as when it ends
   offs.push(client.on('ended', () => { if (mode === 'host') backToClassSilently(); mode = mode === 'off' ? 'off' : mode; emit('change'); }));
   function backToClassSilently() { if (looking) { looking = null; helping = false; if (own) { try { inner.load(own, 0); } catch { /* ended */ } own = null; } globalThis.ccClassLookIn = null; } }
 

@@ -58,7 +58,11 @@ export function mountClipboard(ctx) {
     const refs = selected();
     const r = copySelection();
     if (!r) return;
-    if (deleteRefs(refs, tr('app.undo.cut'))) print(tr('app.cut.done', { what: countText(r.counts) }) + leftOutText(r.counts));
+    const taken = (x) => ['member', 'footing', 'stair'].includes(x.kind);   // what a copy holds (copyClip); connections go with their members, the rest stays
+    if (!deleteRefs(refs.filter(taken), tr('app.undo.cut'))) return;
+    setSelection(refs.filter((x) => !taken(x) && x.kind !== 'conn'));
+    const stayed = selected().length;
+    print(tr('app.cut.done', { what: countText(r.counts) }) + leftOutText(r.counts) + (stayed ? ' ' + tr('app.cut.stayed', { n: stayed }) : ''));
   }
   function startPaste(inPlace) {
     const c = currentClip(true);
