@@ -157,6 +157,12 @@ console.log('the lift');
   const over = 5000 * 0.6 / Math.asin(0.6) - 4000; near(over, 662, 0.05, 'worked');
   near(l.hi[2], 4000, 0.6, 'the hook clears the top of the arc, not the chord'); near(l.cg[2], 3000 + over, 0.6, 'its center of gravity'); near(l.cg[0], 3000, 1e-6, 'half way along'); near(w.cg[1], over, 0.6, 'bent sideways: the load hangs off the line'); eq([t.cg, t.boxes.length], [[3000, 0, 3000], 1], 'a straight one is one box, as before');
   ok(l.id === ids && l.boxes.every((q, i) => !i || dist(q.a, l.boxes[i - 1].b) < 1e-9), 'its boxes run on along the arc');
+  // an end mitred to a post: its boxes are still square ones along the arc, as a straight member's are (the last leaned over with the cut)
+  for (const curve of [up, down]) {
+    const c = one(curve, (tx, id) => { const post = tx.addMember({ type: 'column', profile: 'W16x26', position: 'middle', start: [6000, 0, 0], end: [6000, 0, 3000], rotation: 0 }); tx.addConnection({ type: 'mitre', a: id, aEnd: 'end', b: post, bEnd: 'end' }); }), q = picks(c.m.state, c.b, c.k).find((x) => x.id === c.ids);
+    ok(c.p.endCuts, 'its end is cut: ' + JSON.stringify(c.b.problems));
+    ok(q.boxes.length > 5 && q.boxes.every((x) => { const d = x.b.map((v, k) => v - x.a[k]), L = Math.hypot(...d); return L > 1 && Math.abs(d.reduce((t, v, k) => t + v * x.v[k], 0)) < 1e-3 * L; }), `rise ${curve.rise}: its boxes are square`);
+  }
 }
 
 console.log('the solid, a window, a mirror');

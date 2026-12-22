@@ -90,11 +90,11 @@ function boxOf(p) {
   return { a, b, u: f.u, v: f.v, w, d, voff: p.voff || 0, type: p.type };
 }
 
-/** A part's boxes: one, or for a rolled part (curve.js) a row of them along its arc. */
+/** A part's boxes: one, or for a rolled part (curve.js) a row of them along its arc; ends cut at an angle are taken square, as in boxOf. */
 function boxesOf(p) {
   const box = boxOf(p);
   if (!p.curve) return [box];
-  const at = (x, u, v) => rolledPoint({ ...p, voff: 0 }, x, u, v), xs = stations(p.curve, 0, p.length);
+  const at = (x, u, v) => rolledPoint({ ...p, voff: 0, endCuts: null }, x, u, v), xs = stations(p.curve, 0, p.length);
   return xs.slice(1).map((x, i) => {
     const m = (xs[i] + x) / 2, c = at(m, 0, 0);
     return { ...box, a: at(xs[i], 0, 0), b: at(x, 0, 0), u: norm(sub(at(m, 1, 0), c)), v: norm(sub(at(m, 0, 1), c)) };
