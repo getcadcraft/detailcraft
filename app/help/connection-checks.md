@@ -34,7 +34,7 @@ For a shear tab the table starts with the bolt group resistance VRd: the number 
 - Splices and miters. They say "not checked".
 - Preloaded bolts, long joints, packing, oversized and slotted holes, prying, and the column or beam the connection is made to.
 - A single angle bolted through one leg loses strength by its eccentricity; that reduction is not built.
-- A tube slotted over a gusset.
+- A tube slotted over a gusset, or bolted to it through a plate in its end.
 
 ## EN values
 

@@ -145,6 +145,7 @@ export function transformRefs(tx, state, refs, xf) {
       ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}),
       ...(xf.det < 0 && m.preps?.length && !['C', 'L'].includes(prof?.kind) ? { preps: mirrorPreps(m.preps, m.outline?.pts?.length || 4, !!m.outline) } : {}) });   // FX.1153: the edges follow the mirrored outline   // FX.852: the outline turns over with its holes
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end
+    if (xf.det < 0) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id && c.params.tube === 1) tx.updateConnection(c.id, { tubeSide: c.params.tubeSide ? 0 : 1 });   // and a bolted tube's on the mirrored side
     n++;
   }
   for (const f of state.footings) {

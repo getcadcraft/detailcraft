@@ -44,7 +44,7 @@ import { congestion, tightShare } from './congestion.js';   // 0.8 EG.74
 import { propose as autopilotPropose, apply as autopilotApply } from './autopilot.js';   // 0.8 EG.73
 import { plan as erectionPlan, emptySetup, cleanCrane, cleanSetup } from './erection.js';   // 0.8 EG.72
 import { getHost, stackRollback, peekUndo, ToolError } from './host.js';
-import { findJoints, freeSplices, freeBraceEnds, freeMitres, isBeamEnd } from './connections.js';
+import { findJoints, freeSplices, gussetsFor, freeMitres, isBeamEnd } from './connections.js';
 import { clashCheck } from './clash.js';
 
 const LIMIT = 1000;
@@ -262,7 +262,7 @@ export function detailTools(app) {
     },
     {
       name: 'connection_add', group: 'edit', rollbackPreview: true, title: 'Add connections',
-      description: 'Connect where the given members meet, as the Connect buttons do: endplate or sheartab (at every free end of the beams that meets a column), baseplate (under each column), splice (where the pieces meet another of their profile end to end), gusset (at every brace end on a column or beam), miter (where two of the I-shaped members meet end to end at an angle). Default parameters; one undo step. Returns the new connection ids and any problems they report.',
+      description: 'Connect where the given members meet, as the Connect buttons do: endplate or sheartab (at every free end of the beams that meets a column), baseplate (under each column), splice (where the pieces meet another of their profile end to end), gusset (at every brace end on a column or beam; tube braces given with one plate are bolted to that plate), miter (where two of the I-shaped members meet end to end at an angle). Default parameters; one undo step. Returns the new connection ids and any problems they report.',
       inputSchema: obj({ type: { description: 'endplate, sheartab, baseplate, splice, gusset or mitre.', type: 'string', enum: ['endplate', 'sheartab', 'baseplate', 'splice', 'gusset', 'mitre'] }, members: { description: 'Member ids (or marks) to connect where they meet.', type: 'array', items: { type: 'string', maxLength: 255 }, minItems: 1, maxItems: 1000 } }, ['type', 'members']),
       run: (a) => {
         const s = M().state;
@@ -276,7 +276,7 @@ export function detailTools(app) {
           todo = a.members.filter((id) => s.members.find((m) => m.id === id).type === 'column' && !s.connections.some((c) => c.type === 'baseplate' && c.column === id)).map((id) => ({ type: 'baseplate', column: id }));
         } else if (a.type === 'splice') todo = freeSplices(s, a.members).map((j) => ({ type: 'splice', a: j.a, aEnd: j.aEnd, b: j.b }));
         else if (a.type === 'mitre') todo = freeMitres(s, a.members).map((j) => ({ type: 'mitre', a: j.a, aEnd: j.aEnd, b: j.b, bEnd: j.bEnd }));
-        else todo = freeBraceEnds(s, a.members).map((j) => ({ type: 'gusset', brace: j.brace, end: j.end, support: j.support }));
+        else todo = gussetsFor(s, a.members);
         if (!todo.length) throw new Error('Nowhere to add a ' + a.type + ' on those members (no free joint of that kind).');
         const ids = step('add ' + a.type + (todo.length > 1 ? 's' : ''), (tx) => todo.map((c) => tx.addConnection(c)));
         const probs = app.built().problems.filter((p) => ids.includes(p.ref)).map((p) => ({ connection: p.ref, text: p.text, hard: !!p.hard }));
