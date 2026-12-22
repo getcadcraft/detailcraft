@@ -17,6 +17,7 @@ import { tessellate } from './plate.js';
 import { UsdBuilder, V } from './usd/index.js';
 import { earcut } from './usd/earcut.js';
 import { toWorld, clipLoopV, endX } from './geom.js';
+import { cutLength } from './curve.js';
 
 const M = (p) => [p[0] / 1000, p[1] / 1000, p[2] / 1000];
 
@@ -43,7 +44,7 @@ export function steelUsd(built, marks, { format = 'usda', name = 'model' } = {})
       if (mark) b.attr(pp, 'cadcraft:mark', 'string', mark, { custom: true, uniform: true });
       b.attr(pp, 'cadcraft:profile', 'string', p.profileName, { custom: true, uniform: true });
       if (p.material) b.attr(pp, 'cadcraft:grade', 'string', p.material, { custom: true, uniform: true });
-      b.attr(pp, 'cadcraft:length', 'double', p.length / 1000, { custom: true, uniform: true, meta: unit('m') });
+      b.attr(pp, 'cadcraft:length', 'double', cutLength(p) / 1000, { custom: true, uniform: true, meta: unit('m') });
       if (Number.isFinite(p.weight)) b.attr(pp, 'cadcraft:weight', 'double', p.weight, { custom: true, uniform: true, meta: unit('kg') });
       const geo = partMesh(p);
       if (geo) b.mesh(pp, 'Body', geo, { material: steel });

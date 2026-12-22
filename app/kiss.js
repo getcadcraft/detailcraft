@@ -30,6 +30,7 @@
 import { outlineArea } from './plate.js';
 import { assemblyGeometry } from './drawings.js';
 import { boltList } from './marks.js';
+import { straight, cutLength } from './curve.js';   // a rolled part is billed as cut
 
 const KG_LB = 2.20462262185;
 const IN = 25.4;
@@ -97,12 +98,12 @@ export function kissFile(state, built, marks, { metric = kissMetric(built), date
       holes.set(k, (holes.get(k) || 0) + 1);
     }
     for (const [k, n] of holes) { const [dd, t] = k.split('|'); put('L', 'Holes', n, dd, t, 'Round'); }
-    for (const c of part.cuts.filter((x) => x.kind === 'cope')) put('L', 'Copes', 1, f2(c.depth), f2(c.length), clean('Cope ' + c.side + ' at ' + c.end, 40));
+    for (const c of straight(part).cuts.filter((x) => x.kind === 'cope')) put('L', 'Copes', 1, f2(c.depth), f2(c.length), clean('Cope ' + c.side + ' at ' + c.end, 40));
   };
   const weldsOf = (main) => built.welds.filter((w) => w.between.includes(main.id) || w.between.some((id) => marks.asmOf.get(id) === main.id));
   const dline = (dwg, rev, asm, mark, qty, part) => {
     const [type, size] = kissShape(part.profile, metric);
-    put('D', clean(dwg, 30), clean(rev, 5), clean(asm, 16), clean(mark, 16), Math.round(qty), type, clean(size, 24), grade(part.material), f2(part.length), '', clean(part.role || ROLE[part.type], 40),
+    put('D', clean(dwg, 30), clean(rev, 5), clean(asm, 16), clean(mark, 16), Math.round(qty), type, clean(size, 24), grade(part.material), f2(cutLength(part)), '', clean(part.role || ROLE[part.type], 40),
       clean(part.name || part.role || ROLE[part.type], 30), '', W(part.weight), '', part.profile.kind === 'PL' ? area((part.outline ? outlineArea(part.outline) : part.profile.b * part.length) / 1e6) : '');
   };
 

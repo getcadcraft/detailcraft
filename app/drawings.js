@@ -47,6 +47,7 @@ import { t } from './i18n.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
 import { worldCorners, worldLoops } from './plate.js';   // FX.852
+import { rolledPoint, stations, straight, alongPart, cutLength } from './curve.js';   // a member rolled to an arc
 import { paintArea } from './report.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
@@ -423,7 +424,7 @@ function gaContent(state, built, marks, view) {
       const top = part.start[2] >= part.end[2] ? part.start : part.end;
       if (top[2] < view.lo || top[2] > view.hi) continue;
       const a = P(toWorld(part.frame, 0, 0, 0, part.voff)), b = P(toWorld(part.frame, part.length, 0, 0, part.voff));
-      prims.push({ kind: 'line', pts: [a, b], style: { w: 0.35, dash: [3, 1.5] }, part, tag, along: [a, b], depth: depthOf(boxCorners(part)) });
+      prims.push({ kind: 'line', pts: part.curve ? rolledBand(part, 0, part.length, P).center : [a, b], style: { w: 0.35, dash: [3, 1.5] }, part, tag, along: [a, b], depth: depthOf(boxCorners(part)) });
       continue;
     }
     const r = clipAxis(part, view.A, view.lo, view.hi);
@@ -432,12 +433,21 @@ function gaContent(state, built, marks, view) {
     // a member slanting through an elevation's band belongs to another elevation: leave it out
     if (view.kind === 'elevation' && par < 0.98 && r[1] - r[0] < part.length - 1e-6) continue;
     if (par >= 0.98) {
-      const tm = (r[0] + r[1]) / 2;
-      for (const loop of part.profile.loops) prims.push({ kind: 'loop', pts: loop.map(([u, v]) => P(toWorld(part.frame, tm, u, v, part.voff))), style: STYLE.outline, part, tag, section: true, depth });
+      const tm = (r[0] + r[1]) / 2, at = part.curve ? (u, v) => rolledPoint(part, tm, u, v) : (u, v) => toWorld(part.frame, tm, u, v, part.voff);
+      for (const loop of part.profile.loops) prims.push({ kind: 'loop', pts: loop.map(([u, v]) => P(at(u, v))), style: STYLE.outline, part, tag, section: true, depth });
       continue;
     }
     if (part.outline && Math.abs(dot(part.frame.v, view.N)) > 0.99) {   // FX.852: seen face on: the true outline (and its cutouts)
       for (const loop of worldLoops(part)) prims.push({ kind: 'loop', pts: loop.map(P), style: STYLE.outline, part, tag, depth });
+      continue;
+    }
+    if (part.curve) {   // rolled (curve.js): the band between its outer edges along the arc
+      const band = rolledBand(part, r[0], r[1], P), along = [band.center[0], band.center[band.center.length - 1]], deep = depthOf(band.corners);
+      if (band.width / view.scaleHint < 0.8) prims.push({ kind: 'line', pts: band.center, style: STYLE.thick, part, tag, along, depth: deep });
+      else prims.push({ kind: 'loop', pts: band.loop, style: STYLE.outline, part, tag, along, depth: deep });
+      if ((part.profile.kind === 'I' || part.profile.kind === 'C') && Math.abs(dot(part.frame.v, view.N)) < 0.02) {
+        for (const sg of [1, -1]) prims.push({ kind: 'line', pts: stations(part.curve, r[0], r[1]).map((x) => P(rolledPoint(part, x, 0, sg * (part.profile.depth / 2 - part.profile.tf)))), style: STYLE.thin, owner: part.id, depth: deep });
+      }
       continue;
     }
     const pts = hull(boxCorners(part, r[0], r[1]).map(P));
@@ -465,6 +475,22 @@ function gaContent(state, built, marks, view) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const pr of prims) for (const [x, y] of pr.pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   return { prims, bbox: Number.isFinite(x0) ? { x0, y0, x1, y1 } : null };
+}
+
+/** A rolled part from x = a to b in a view: its center line, the outline of its outer edges, its widest width there (view mm) and its corners in the world. */
+function rolledBand(part, a, b, P) {
+  const w = part.profile.width / 2, d = part.profile.depth / 2, xs = stations(part.curve, a, b);
+  const center = xs.map((x) => P(rolledPoint(part, x, 0, 0)));
+  const A = center[0], B = center[center.length - 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, nx = -(B[1] - A[1]) / L, ny = (B[0] - A[0]) / L;
+  const hi = [], lo = [], corners = [];
+  let width = 0;
+  for (const x of xs) {
+    const c = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([u, v]) => rolledPoint(part, x, u, v)), q = c.map(P);
+    const k = q.map(([qx, qy]) => (qx - A[0]) * nx + (qy - A[1]) * ny);
+    hi.push(q[k.indexOf(Math.max(...k))]); lo.push(q[k.indexOf(Math.min(...k))]); corners.push(...c);
+    width = Math.max(width, Math.max(...k) - Math.min(...k));
+  }
+  return { center, loop: [...hi, ...lo.reverse()], width, corners };
 }
 
 /** Width of a projected outline across the line a→b (view mm). */
@@ -622,10 +648,11 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
 
 /**
  * Everything in an assembly in the main part's own frame: { main, subs, boxes, holes, bolts, welds, ext }.
- * Local coordinates [x, u, v]: x along the main part from its cut start, (u, v) from its section center.
+ * Local coordinates [x, u, v]: x along the main part from its cut start, (u, v) from its section center. A rolled main part (curve.js) is taken
+ * as cut, before rolling: x is measured along its center line, as on its own shop drawing, and what is welded on moves along with it, unstretched.
  */
 export function assemblyGeometry(built, marks, mainId) {
-  const main = built.byId.get(mainId);
+  const asBuilt = built.byId.get(mainId), main = straight(asBuilt);
   const subs = built.parts.filter((p) => p.id !== mainId && marks.asmOf.get(p.id) === mainId);
   const f = main.frame;
   // FX.852: a plate that is the main part of a built-up member (or has its own outline) is drawn with its face to the front:
@@ -633,9 +660,11 @@ export function assemblyGeometry(built, marks, mainId) {
   const face = main.type === 'plate' && !main.conn && !!(main.outline || (subs.length && main.asmAs));
   const loc = (w) => { const l = toLocal(f, w, main.voff); return face ? [l.x, -l.v, l.u] : [l.x, l.u, l.v]; };
   const dir = (a) => (face ? [dot(a, f.x), -dot(a, f.v), dot(a, f.u)] : [dot(a, f.x), dot(a, f.u), dot(a, f.v)]);
-  const boxes = subs.map((p) => ({ part: p, pts: boxCorners(p).map(loc), mark: marks.partMark.get(p.id), center: loc(toWorld(p.frame, p.length / 2, 0, 0, p.voff)) }));
+  const middle = (p) => loc(toWorld(p.frame, p.length / 2, 0, 0, p.voff)), shift = new Map(asBuilt.curve ? subs.map((p) => { const x = middle(p)[0]; return [p, alongPart(asBuilt, x) - x]; }) : []);
+  const on = (p, q) => (shift.has(p) ? [q[0] + shift.get(p), q[1], q[2]] : q);
+  const boxes = subs.map((p) => ({ part: p, pts: boxCorners(p).map((q) => on(p, loc(q))), mark: marks.partMark.get(p.id), center: on(p, middle(p)) }));
   const holes = [];
-  for (const p of [main, ...subs]) for (const h of p.holes) { const g = holeGeom(p, h); holes.push({ part: p, c: loc(g.c), a: dir(g.axis), t: g.t, d: g.d }); }
+  for (const p of [main, ...subs]) for (const h of p.holes) { const g = holeGeom(p, h); holes.push({ part: p, c: on(p, loc(g.c)), a: dir(g.axis), t: g.t, d: g.d }); }
   const conns = new Set(subs.map((p) => p.conn).filter(Boolean));
   const bolts = built.bolts.filter((b) => conns.has(b.conn));
   const ids = new Set([mainId, ...subs.map((p) => p.id)]);
@@ -824,7 +853,7 @@ export function assemblySheet(built, marks, row, i) {
   }
   const rowsT = [['part', 'qty', 'profile', 'length', 'material', 'kg-each', 'kg', 'paint'].map((k) => t('sheet.parts.col.' + k))];
   let total = 0, paint = 0;   // paint: gross surface, as in the phase report (m²)
-  for (const g of groups.values()) { const m2 = g.n * paintArea(g.part); total += g.n * g.part.weight; paint += m2; rowsT.push([g.mark, String(g.n), g.part.profileName, fmt(g.part.length), g.part.material, g.part.weight.toFixed(1), (g.n * g.part.weight).toFixed(1), m2.toFixed(2)]); }
+  for (const g of groups.values()) { const m2 = g.n * paintArea(g.part); total += g.n * g.part.weight; paint += m2; rowsT.push([g.mark, String(g.n), g.part.profileName, fmt(cutLength(g.part)), g.part.material, g.part.weight.toFixed(1), (g.n * g.part.weight).toFixed(1), m2.toFixed(2)]); }
   rowsT.push([t('sheet.asm.title', { mark: asmMark }), '', '', '', '', '', total.toFixed(1), paint.toFixed(2)]);
   // columns as wide as their contents (2.2 mm text), 3 mm apart; numbers right-aligned
   const right = new Set([1, 3, 5, 6, 7]);
@@ -853,6 +882,7 @@ export function assemblySheet(built, marks, row, i) {
     for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d, length: len, grade }), 22, y, 2.2); }
   }
   const notes = [];
+  for (const q of new Map([main, ...G.subs].filter((x) => x.curve).map((x) => [marks.partMark.get(x.id), x])).values()) notes.push(t('sheet.rolled', { mark: marks.partMark.get(q.id), r: fmt(q.curve.R) }));   // curve.js: these views show it as cut
   const count = (list) => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return m; };
   const to = ' ' + t('sheet.weld.to') + ' ';
   for (const [weld, n] of count(G.welds.map((w) => t('sheet.weld', { size: w.size, where: w.where.toLowerCase(), between: w.between.map((id) => marks.partMark.get(id)).join(to) }))))
@@ -1261,6 +1291,7 @@ export function partPrints(built, marks) {
   const detail = new Map(), ga = new Map();
   for (const p of built.parts) {
     const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length)];
+    if (p.curve) body.push({ curve: [p.curve.axis, r(p.curve.R), r(p.curve.dev), Math.sign(p.curve.rise)] });   // said only where a part is rolled: older prints stay good
     detail.set('part:' + p.id, crc([...body, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth)])]));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));
   }

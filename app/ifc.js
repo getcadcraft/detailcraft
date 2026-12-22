@@ -33,6 +33,7 @@ import { barOf as rcBarOf } from './rc-detail.js';   // 0.9 RC.1
 import { segments as rcSegments } from './rc/bars.js';
 import { t } from './i18n.js';
 import { arcOf } from './plate.js';
+import { cutLength } from './curve.js';
 import { stepString as S } from './ifc/step.js';   // 0.11 PERF.73: one copy of the string token
 
 const B64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
@@ -183,7 +184,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     elementOf.set(part.id, { id, st, lp });
     if (!materials.has(part.material)) materials.set(part.material, []);
     materials.get(part.material).push(id);
-    psets.push([id, [['PartMark', 'IFCLABEL', mark], ['AssemblyMark', 'IFCLABEL', marks.asmMark.get(marks.asmOf.get(part.id)) || ''], ['Profile', 'IFCLABEL', part.profileName], ['Length', 'IFCLENGTHMEASURE', part.length], ['Weight', 'IFCMASSMEASURE', part.weight], ['Phase', 'IFCINTEGER', part.phase || 1]]]);
+    psets.push([id, [['PartMark', 'IFCLABEL', mark], ['AssemblyMark', 'IFCLABEL', marks.asmMark.get(marks.asmOf.get(part.id)) || ''], ['Profile', 'IFCLABEL', part.profileName], ['Length', 'IFCLENGTHMEASURE', cutLength(part)], ['Weight', 'IFCMASSMEASURE', part.weight], ['Phase', 'IFCINTEGER', part.phase || 1]]]);
     const rec = part.member && memberRec.get(part.member);   // FX.852
     if (rec?.weld > 0 && part.attachTo) {
       const props = psets[psets.length - 1][1], wd = built.welds.find((x) => x.member === rec.attach && x.between?.[1] === part.id);

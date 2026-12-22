@@ -2,7 +2,7 @@
 title: Colocar columnas, vigas y contravientos
 summary: Elija un perfil, un material y una posición, y luego haga clic en las intersecciones de los ejes o escriba sus coordenadas para colocar miembros de acero.
 keywords: columna, viga, contraviento, miembro, colocar, perfil, material, rotación, posición, desfase, insertar, agregar por ejes
-from: d6db0dc1
+from: cac41487
 ---
 
 Los miembros se colocan en las intersecciones de los ejes: una columna en una, una viga o un contraviento entre dos. Configure primero los [ejes y niveles](topic:grids-and-levels).
@@ -76,6 +76,23 @@ Para una columna o una cimentación, el formulario tiene un solo punto: {{ui:Eje
 Cada cambio es un paso de deshacer. Debajo de los campos verá la {{ui:Marca de pieza}} del miembro, su {{ui:Ensamble}}, su {{ui:Longitud de corte}}, su {{ui:Peso}} (bruto: no se descuentan perforaciones ni recortes) y de qué catálogo proviene el perfil.
 
 Todavía no se pueden arrastrar ni hacer matrices de miembros. Para hacer otro igual, copie y pegue, o duplíquelo ({{key:Mod+D}}): vea [Copiar, pegar y duplicar](topic:copy-paste).
+
+## Curvar un miembro (rolado)
+
+1. Seleccione la viga, la columna o el contraviento.
+2. En el panel {{ui:Propiedades}}, escriba {{ui:Curva: flecha (0 = recto)}}: cuánto se separa el centro del miembro de la línea recta entre sus extremos, en mm. Una flecha positiva lo curva hacia la parte superior de su sección; una negativa, hacia la inferior.
+3. Elija {{ui:Rolado sobre}}: {{ui:Eje fuerte (en el plano del alma)}} o {{ui:Eje débil (en el plano de los patines)}}.
+
+El miembro se dibuja en arco en 3D, en plantas y en elevaciones. El radio y la longitud desarrollada (medida sobre su eje) aparecen bajo el campo. La flecha debe ser menor que la mitad del largo del miembro.
+
+- **Plano de taller:** la barra recta, a su longitud desarrollada, con sus perforaciones y recortes medidos igual. Unas notas dan el radio y el eje al que se rola, qué lado del dibujo queda por fuera de la curva, y la cuerda y la flecha para revisarlo.
+- **Archivo NC:** la barra recta que corta la sierra, con el radio, el eje y la cara exterior en sus líneas de texto.
+- **Lista de corte, peso y área de pintura:** según la longitud desarrollada.
+- **Las perforaciones y los recortes** que escriba se colocan a lo largo de la línea recta entre los extremos, desde el inicio cortado, no a lo largo del arco.
+
+La revisión de choques, el análisis y los archivos IFC y USD siguen viendo el miembro recto, sobre la línea entre sus extremos. Las conexiones también se hacen sobre esa línea: en los extremos quedan a escuadra con ella, y una a lo largo del miembro queda separada del arco. Revíselas a mano.
+
+Un modelo con un miembro curvo solo se abre en una versión de DetailCraft que tenga esta función: una anterior avisa que el archivo viene de una versión más nueva y no lo toca.
 
 ## Eliminar un miembro
 

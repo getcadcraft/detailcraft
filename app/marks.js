@@ -7,7 +7,8 @@
  * way the part could be turned over that maps its section onto itself:
  *   end for end about v (x → L − x, u → −u), end for end about u (x → L − x, v → −v), and about its
  *   own axis (u → −u, v → −v). I-shapes, HSS and plates allow all three; channels only the turn about u
- *   (their web stays on the same side); angles and round HSS compare as placed.
+ *   (their web stays on the same side); angles and round HSS compare as placed. A rolled part (curve.js) is compared as cut, with its radius,
+ *   its axis and the side its arc goes to; a round HSS with no holes and square ends is the same piece whichever way it is rolled.
  * An assembly is a main part (a member) plus the plates welded to it; assemblies share a mark when the
  * main parts share a mark and the attached parts (by mark) sit in the same places, turned the same way (a clip angle with its
  * outstanding leg up or down is not the same assembly). Turns that give the same steel (a square plate by a quarter, a pipe about
@@ -25,6 +26,7 @@ import { toLocal, endX, toWorld } from './geom.js';
 import { canonicalPlate, centroid } from './plate.js';
 import { claimKept, printOf, footingForm } from './kept-marks.js';
 import { t } from './i18n.js';
+import { straight, cutLength, alongPart } from './curve.js';
 
 const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p', hr: 'hr', ld: 'ld' };   // 0.13 FX.745: hr guard rails, ld ladders (a part's `markAs`)
 const ASM_PREFIX = { beam: 'B', column: 'C', brace: 'BR', stringer: 'ST', plate: 'P', hr: 'HR', ld: 'LD' };
@@ -66,6 +68,23 @@ function turnPoint(p, v, L) {
   return { x: flips[0] ? L - p.x : p.x, u: flips[1] ? -p.u : p.u, v: flips[2] ? -p.v : p.v };
 }
 
+/** A rolled part's bend seen after turning it over by variant v: its axis, radius and developed length, and the side the arc goes to. */
+function turnRoll(p, v, tol) {
+  const c = p.curve, over = c.axis === 'weak' ? v === 'rv' || v === 'rx' : v === 'ru' || v === 'rx';
+  return [...(isPlainTube(p) ? [] : [c.axis, (c.rise < 0) !== over ? -1 : 1]), r(c.R, tol), r(c.dev, tol)];
+}
+/** A rolled round tube with nothing else done to it has no top of its own: only its arc says how it lies. */
+const isPlainTube = (p) => !!p.curve && p.profile.kind === 'CHS' && !p.holes.length && !p.cuts.length && !p.endCuts;
+/** Such a tube's direction across, [u, v], a quarter turn from where its arc goes. */
+const tubeAcross = (c) => { const k = c.rise < 0 ? -1 : 1; return c.axis === 'weak' ? [0, -k] : [k, 0]; };
+/** The ways a part can be turned that give its own canonical form: maps of a point { x, u, v } of the part as cut. */
+function turnsOf(p, own, tol) {
+  if (p.outline) return shapeOf(p, tol).maps.map((m) => (c) => { const [x, u] = m.at(c.x, c.u); return { x, u, v: m.flip ? -c.v : c.v }; });   // a shaped main part: its own canonical ways of lying (turned over = the side coordinate changes sign)
+  const L = cutLength(p);
+  if (isPlainTube(p)) { const [a, b] = tubeAcross(p.curve); return [1, -1].map((s) => (c) => ({ x: s > 0 ? c.x : L - c.x, u: s * (a * c.u + b * c.v), v: a * c.v - b * c.u })); }   // v toward its arc's outside; as it lies and end for end
+  return variantsFor(p.profile).filter((v) => partSig(p, v, tol) === own).map((v) => (c) => turnPoint(c, v, L));
+}
+
 /** Where a welded-on part sits: the middle of its line, or a shaped plate's centroid. */
 function centerOf(p) {
   if (p.outline) { const c = centroid(p.outline); return toWorld(p.frame, c[0], c[1], 0, p.voff); }
@@ -99,11 +118,11 @@ function shapeOf(p, tol) {
 /** The part's own signature in variant v. */
 function partSig(p, v, tol) {
   if (p.outline) return JSON.stringify(['plate', 'outline', r(p.profile.t, 0.1), p.material.toUpperCase(), shapeOf(p, tol).sig]);
-  const L = p.length;
-  const holes = p.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1)]).sort(cmpArr);
-  const cuts = p.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol)]).sort(cmpArr);
-  const ends = endTrims(p, v, tol);
-  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
+  const q = straight(p), L = q.length;   // a rolled part as it is cut and drilled: two bars of one length can have their arcs' middles at different places
+  const holes = q.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1)]).sort(cmpArr);
+  const cuts = q.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol)]).sort(cmpArr);
+  const ends = endTrims(q, v, tol);
+  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : []), ...(p.curve ? [{ roll: turnRoll(p, v, tol) }] : [])]);
 }
 /**
  * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
@@ -121,7 +140,7 @@ function waysOf(p, own, tol) {
     });
   } else {
     const k = p.profile.kind, w = p.profile.width, h = p.profile.depth, L = p.length;
-    const plain = !p.holes.length && !p.cuts.length && !p.endCuts;
+    const plain = !p.holes.length && !p.cuts.length && !p.endCuts && !p.curve;
     const bases = [[[1, 0, 0], [0, 1, 0]]];
     if (plain && (k === 'RHS' || k === 'PL') && Math.abs(w - h) < 0.1) bases.push([[1, 0, 0], [0, 0, 1]]);   // a square section, a quarter about its length
     if (plain && k === 'L' && Math.abs(w - h) < 0.1) bases.push([[-1, 0, 0], [0, 0, 1]]);                    // an equal-leg angle end for end, its legs changing places
@@ -131,7 +150,8 @@ function waysOf(p, own, tol) {
     }
     const flips = { id: [1, 1], rv: [-1, -1], ru: [-1, 1], rx: [1, -1] };
     const turns = variantsFor(p.profile).filter((v) => partSig(p, v, tol) === own).map((v) => flips[v]);
-    ways = plain && k === 'CHS' ? [{ x: [1, 0, 0], u: null }, { x: [-1, 0, 0], u: null }]
+    ways = isPlainTube(p) ? [1, -1].map((s) => ({ x: [s, 0, 0], u: [0, ...tubeAcross(p.curve).map((c) => s * c)] }))
+      : plain && k === 'CHS' ? [{ x: [1, 0, 0], u: null }, { x: [-1, 0, 0], u: null }]
       : bases.flatMap(([x, u]) => turns.map(([a, b]) => ({ x: x.map((c) => c * a), u: u.map((c) => c * b) })));
   }
   WAYS.set(p, { tol, ways });
@@ -181,7 +201,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     // 0.11 PERF.36: a part's own form depends on these fields only; found again by their text after an edit elsewhere
     const had = PART_SIG.get(p);
     if (had && had.tol === tol) { ownSig.set(p.id, had.best); sigOf.set(p.id, phased ? (p.phase || 1) + '|' + had.best : had.best); continue; }
-    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : [])]);
+    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : []), ...(p.curve ? [p.curve] : [])]);
     let best = SIG_CACHE.get(fp);
     if (best === undefined) {
       best = null;
@@ -197,7 +217,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
   const groups = new Map();
   for (const p of parts) {
     const s = sigOf.get(p.id);
-    if (!groups.has(s)) groups.set(s, { sig: s, type: p.type, mtype: mt(p), profile: p.profileName, material: p.material, length: p.length, ids: [], weight: p.weight, first: p, phase: p.phase || 1 });
+    if (!groups.has(s)) groups.set(s, { sig: s, type: p.type, mtype: mt(p), profile: p.profileName, material: p.material, length: cutLength(p), ids: [], weight: p.weight, first: p, phase: p.phase || 1 });
     groups.get(s).ids.push(p.id);
   }
   const ordered = [...groups.values()].sort((a, b) => ph(a.first) - ph(b.first) || TYPE_ORDER[a.mtype] - TYPE_ORDER[b.mtype] || a.profile.localeCompare(b.profile, 'en', { numeric: true }) || b.length - a.length || (a.sig < b.sig ? -1 : 1));
@@ -232,14 +252,11 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     if (asmOf.get(p.id) !== p.id) continue;
     const subs = attached.get(p.id) || [];
     let best = null;
-    // a shaped main part: its own canonical ways of lying (turned over = the side coordinate changes sign), else the box's turns
-    const turns = p.outline
-      ? shapeOf(p, tol).maps.map((m) => (c) => { const [x, u] = m.at(c.x, c.u); return { x, u, v: m.flip ? -c.v : c.v }; })
-      : variantsFor(p.profile).filter((v) => partSig(p, v, tol) === ownSig.get(p.id)).map((v) => (c) => turnPoint(c, v, p.length));   // only turns that give the part's own canonical form
+    const turns = turnsOf(p, ownSig.get(p.id), tol);
     const lies = subs.map((s) => liesOf(s, ownSig.get(s.id), p, turns, tol));
     for (const [k, turn] of turns.entries()) {
       const at = subs.map((s, i) => {
-        const tp = turn(toLocal(p.frame, centerOf(s), p.voff));
+        const c = toLocal(p.frame, centerOf(s), p.voff), tp = turn({ ...c, x: alongPart(p, c.x) });
         return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k]];
       }).sort(cmpArr);
       // the places first, how the parts lie after them: assemblies told apart by their places keep the order of their numbers

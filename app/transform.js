@@ -71,7 +71,7 @@ function rotationFor(start, end, want) {
 }
 
 /**
- * One member through xf: { start, end, rotation, position, holes, cuts, shift? }.
+ * One member through xf: { start, end, rotation, position, holes, cuts, curve?, note, turned }.
  * For a mirror the section is re-placed by its own symmetry (see the header); `kind` is the profile kind.
  */
 export function transformMember(m, xf, kind, unequal = false) {
@@ -111,7 +111,13 @@ export function transformMember(m, xf, kind, unequal = false) {
   start = cleanPt(start); end = cleanPt(end);
   const rotation = rotationFor(start, end, wantV);
   for (const h of holes) h.y = clean(h.y);
-  return { start, end, rotation, position, holes, cuts, note, turned };
+  return { start, end, rotation, position, holes, cuts, note, turned, ...(m.curve ? { curve: curveThrough(m.curve, f, xf, frame(start, end, rotation)) } : {}) };
+}
+
+/** A rolled member's curve (curve.js): the arc goes to the side its image is on, which may be the section's other side, or its other axis (an equal angle's legs trade). */
+function curveThrough(c, f, xf, nf) {
+  const to = applyDir(xf, c.axis === 'weak' ? f.u : f.v), du = dot(to, nf.u), dv = dot(to, nf.v), weak = Math.abs(du) > Math.abs(dv);
+  return { rise: c.rise * ((weak ? du : dv) < 0 ? -1 : 1), axis: weak ? 'weak' : 'strong' };
 }
 
 /** An angle mirrored with a top/bottom position: its line moves so the steel lands where the image is. */
@@ -141,7 +147,7 @@ export function transformRefs(tx, state, refs, xf) {
     const prof = getProfile(m.profile, state.profiles);
     const out = transformMember(m, xf, prof?.kind, prof?.kind === 'L' && prof.h !== undefined && prof.h !== prof.b);
     if (out.note === 'angle-offset' && prof) angleShift(m, prof, out, xf);
-    tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts,
+    tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts, ...(out.curve ? { curve: out.curve } : {}),
       ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}),
       ...(xf.det < 0 && m.preps?.length && !['C', 'L'].includes(prof?.kind) ? { preps: mirrorPreps(m.preps, m.outline?.pts?.length || 4, !!m.outline) } : {}) });   // FX.1153: the edges follow the mirrored outline   // FX.852: the outline turns over with its holes
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end

@@ -19,6 +19,7 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 | Elevations along numbered grid lines; saved views; work planes | Use {{ui:3D}}, or {{ui:Add by grid}} |
 | Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real in every export |
 | Rounded or angled copes, other cuts and fittings | Square copes on I-shapes only |
+| Curved members in the clash check, the analysis and the IFC and USD files; connections that follow the arc | Roll a member in {{ui:Properties}}: it is drawn on its arc and made from its developed length ([Curve a member](topic:place-members#curve-a-member-rolled)); check its connections by hand |
 | Holes you add to angles and round tubes | Angle holes come from [brace gussets](topic:brace-gussets) only |
 | Imperial input | Type millimeters (25.4 per inch) |
 | Editing or removing a custom profile | Add a corrected profile under a new name |

@@ -17,6 +17,7 @@ Dos piezas comparten marca de pieza cuando coinciden todos estos puntos:
 4. La longitud de corte, con una tolerancia de 1 mm.
 5. Cada agujero: cara, posición a lo largo y a través, con 1 mm de tolerancia, y diámetro con 0.1 mm de tolerancia.
 6. Cada recorte: extremo, lado, longitud y profundidad, con 1 mm de tolerancia.
+7. Cómo está curvada, si es curva: el radio, con 1 mm de tolerancia, el eje y el lado hacia el que va su arco. Su longitud, sus agujeros y sus recortes se comparan a lo largo de su eje. Un tubo redondo sin agujeros y con extremos rectos coincide se curve como se curve.
 
 El {{ui:Nombre}} del elemento no cuenta. Tampoco su posición en el modelo, su giro ni el sentido en que se dibujó, siempre que la pieza en sí sea la misma.
 

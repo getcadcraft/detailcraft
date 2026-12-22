@@ -23,6 +23,7 @@ Si el modelo no tiene piezas, la barra de estado lo indica.
 - **Encabezado (ST):** el nombre del modelo como pedido, la marca de pieza como dibujo y pieza, la fase 1, el grado del acero, la cantidad, el perfil y sus dimensiones, la masa por metro y la superficie de pintura por metro. Los cortes de sierra son a escuadra.
 - **Contornos exteriores (AK):** el contorno del alma con los recortes ya retirados, y el contorno de cada patín acortado donde un recorte lo elimina.
 - **Perforaciones (BO):** cada perforación con su cara, posición y diámetro, incluidas las hechas por las placas de extremo y las placas base.
+- **Miembros curvos (rolados):** la barra recta que corta la sierra, a su longitud desarrollada; el radio, el eje y la cara por fuera o por dentro de la curva van como texto en el encabezado.
 
 Campo por campo, con las reglas de caras y coordenadas: [Campos del archivo NC](topic:nc1-fields).
 

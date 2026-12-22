@@ -15,6 +15,7 @@
  * EXC1 to EXC4 are only the labels the person picks between; nothing here reads or applies an execution standard.
  */
 import { toWorld, toLocal, sub, len } from './geom.js';
+import { rolledPoint } from './curve.js';
 import { centroid, tessellate, inPolygon } from './plate.js';
 import { cell } from './csv.js';
 import { t } from './i18n.js';
@@ -80,6 +81,7 @@ export function effective(state, ref) {
 /** The middle of a part: of a shaped plate its centroid, else halfway along it at the middle of its section. */
 export function partMiddle(p) {
   if (p.outline) { const c = centroid(p.outline); return toWorld(p.frame, c[0], c[1], 0, p.voff); }
+  if (p.curve) return rolledPoint(p, p.length / 2, 0, 0);
   return toWorld(p.frame, p.length / 2, 0, 0, p.voff);
 }
 

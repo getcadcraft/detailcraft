@@ -15,6 +15,7 @@
  */
 import { add, sub, mul, dot, cross, norm, toWorld, endX } from './geom.js';
 import { worldLoops } from './plate.js';
+import { rolledPoint, stations } from './curve.js';   // a member rolled to an arc
 
 const face = (loops) => {
   const l = loops[0];
@@ -48,6 +49,7 @@ function prism(c, axis, h, r, n, info) {
 
 /** A part as a solid: a plate with its outline and holes, a member with its section and cut ends (copes are not cut out). */
 export function partSolid(part) {
+  if (part.curve) return rolledSolid(part);
   if (part.profile.kind === 'PL') {
     const t = part.profile.t / 2;
     const holes = part.holes.filter((h) => h.face === 'plate').map((h) => (v) => Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return toWorld(part.frame, h.x + h.d / 2 * Math.cos(a), h.y + h.d / 2 * Math.sin(a), v, part.voff || 0); }));
@@ -55,6 +57,21 @@ export function partSolid(part) {
   }
   const end = (e) => part.profile.loops.map((l) => l.map(([u, v]) => toWorld(part.frame, endX(part, e, u, v), u, v, part.voff || 0)));
   return extrude(end('start'), end('end'), { part });
+}
+
+/**
+ * A rolled member (curve.js): its section carried through stations along it, a piece of plane faces between each two. The pieces' rings
+ * are edges only at the part's two ends; along it, the edges where the faces turn sharply.
+ */
+function rolledSolid(part) {
+  const xs = stations(part.curve, 0, part.length), last = xs.length - 2, faces = [], edges = [];
+  const ring = (x) => part.profile.loops.map((l) => l.map(([u, v]) => rolledPoint(part, x, u, v)));
+  for (let i = 0; i <= last; i++) {
+    const s = extrude(ring(xs[i]), ring(xs[i + 1]));   // its faces: the two ends, then the sides; its edges: at the start, at the end and along, for each side
+    faces.push(...s.faces.slice(2), ...(i === 0 ? [s.faces[0]] : []), ...(i === last ? [s.faces[1]] : []));
+    s.edges.forEach((e, k) => { if (k % 3 === 0 ? i === 0 : k % 3 === 1 ? i === last : e.sharp) edges.push(e); });
+  }
+  return { faces, edges, part };
 }
 
 /** A bolt through its grip: head, shank and nut (a hexagon 1.6 d across its flats), drawn at their usual size, not a standard's. */

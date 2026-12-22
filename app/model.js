@@ -13,6 +13,8 @@
  *               rotation (deg), position: top|middle|bottom, name,
  *               cuts:  [{ id, kind: 'cope', end: start|end, side: top|bottom, length, depth }],
  *               holes: [{ id, face: web|top|bottom|plate, x, y, d }] }]   x from the part's cut start, y across
+ *               curve { rise, axis: strong|weak }, optional: rolled to an arc over its line (curve.js; the file is then written as
+ *               version 5, so an older build refuses it rather than drawing it straight)
  *               FX.852, all optional: outline { pts, inner? } (a plate of any shape, plate.js; the file is then written as version 3,
  *               so an older build refuses it rather than cutting a rectangle) · attach (the id of the member this one is welded to: one
  *               assembly) · weld (that fillet's size, mm) · asmAs beam|column (the assembly mark family of a built-up main part) ·
@@ -83,6 +85,7 @@ import { cleanPrep, cleanCone, prepProblem, coneProblem, coneWall, MAX_PREPS } f
 import { cleanBuiltup } from './builtup.js';   // FX.852: the tapered welded I-beam
 import { frame, add, mul } from './geom.js';
 import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';   // DC.132: how deep an elevation looks
+import { cleanCurve, riseFits } from './curve.js';   // a member rolled to an arc
 import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
 
@@ -90,6 +93,7 @@ export const FORMAT = 'detailcraft';
 export const VERSION = 2;              // 2: phases (0.4 D13)
 export const VERSION_SHAPED = 3;       // FX.852: written only when the model holds a plate with an outline
 export const VERSION_RULES = 4;        // MW.586: written only when a concrete element sets its bars out by a rule; an older build says it cannot read the file
+export const VERSION_FORMED = 5;       // written only when a member is rolled to an arc (curve.js): an older build would draw it straight, so it says it cannot read the file
 const usesRules = (rc) => /"rule":/.test(JSON.stringify((rc && rc.elements) || []));
 export const MAX_PHASE = 999;
 export const MEMBER_TYPES = ['beam', 'column', 'brace', 'plate'];
@@ -299,6 +303,7 @@ export class Model {
     out.formatVersion = FILE_IDS;                    // 0.11 DC.27 (b): ids from session blocks; older builds ignore it
     if (this.state.members.some((m) => m.outline)) out.version = VERSION_SHAPED;   // FX.852
     if (usesRules(this.state.rc)) out.version = VERSION_RULES;   // MW.586
+    if (this.state.members.some((m) => m.curve)) out.version = VERSION_FORMED;
     // the pictures carry their PNG in the file (0.8 D8.15); one whose PNG went missing is left out rather than saved blank
     if (this.state.pictures) out.pictures = this.state.pictures.filter((p) => this.pictureSrcs.has(p.hash)).map((p) => ({ ...p, src: this.pictureSrcs.get(p.hash) }));
     return JSON.stringify(out, null, 1);
@@ -551,12 +556,13 @@ class Tx {
     if (patch.name !== undefined) next.name = cleanText(patch.name, 40);
     if (patch.rotation !== undefined) next.rotation = Number(patch.rotation);
     if (patch.noLift !== undefined) next.noLift = patch.noLift === true ? true : undefined;   // FX.1099
+    if (patch.curve !== undefined) next.curve = cleanCurve(patch.curve) || undefined;   // curve.js
     if (patch.phase !== undefined) { next.phase = cleanPhase(patch.phase); if (!next.phase) throw new Error(t('phase.err.number', { max: MAX_PHASE })); this.ensurePhase(next.phase); }
     checkMember(next, this._s.profiles);
     // FX.852: a built-up beam stops following its sizes once one of its plates is reshaped or resized by hand (a move keeps them)
     const reshaped = !patch.rigid && (patch.outline !== undefined || (patch.profile !== undefined && patch.profile !== m.profile));
     Object.assign(m, next);
-    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs', 'noLift']) if (next[k] === undefined || next[k] === null) delete m[k];
+    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs', 'noLift', 'curve']) if (next[k] === undefined || next[k] === null) delete m[k];
     this.keys.add('e:members:' + id);
     if (reshaped && m.role) this.dropBuiltup(m.attach || m.id);
   }
@@ -927,6 +933,8 @@ function checkMember(m, custom) {
   const dx = m.end[0] - m.start[0], dy = m.end[1] - m.start[1], dz = m.end[2] - m.start[2];
   if (Math.hypot(dx, dy, dz) < 1) throw new Error(t('model.err.same-points'));
   if (m.outline) shapeMember(m, custom);
+  if (m.curve && m.type === 'plate') delete m.curve;
+  if (m.curve && !riseFits(Math.hypot(dx, dy, dz), m.curve.rise)) throw new Error(t('model.err.curve-rise'));
 }
 /** FX.852: the optional shaped-plate and assembly fields of an untrusted member. */
 function shapeFields(mem, src) {
@@ -939,6 +947,8 @@ function shapeFields(mem, src) {
   if (src.noLift === true) mem.noLift = true;   // FX.1099: left out of the erection plan
   const b = src.builtup && cleanBuiltup(src.builtup);
   if (b && b.ok) mem.builtup = b.spec;
+  const cv = mem.type !== 'plate' && cleanCurve(src.curve);   // rolled to an arc (curve.js); one that does not fit its chord is let go
+  if (cv && riseFits(Math.hypot(...[0, 1, 2].map((i) => mem.end[i] - mem.start[i])), cv.rise)) mem.curve = cv;
 }
 /**
  * FX.852: a plate with an outline is checked and its line and width are made the outline's box (holes keep their place on the
@@ -1093,7 +1103,7 @@ export function readModel(text) {
   try { j = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new Error(t('model.err.not-json')); }
   if (!j || j.format !== FORMAT) throw new Error(t('model.err.not-model'));
   if (!Number.isInteger(j.version) || j.version < 1) throw new Error(t('model.err.no-version'));
-  if (j.version > VERSION_RULES) throw new Error(t('model.err.newer', { version: j.version }));
+  if (j.version > VERSION_FORMED) throw new Error(t('model.err.newer', { version: j.version }));
   const warnings = [];
   const s = emptyState(cleanText(j.name, 80) || t('model.name.untitled'));
   const gl = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
