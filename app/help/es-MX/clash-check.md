@@ -2,7 +2,7 @@
 title: Revisar interferencias
 summary: Encuentre miembros, placas, zapatas y pernos que se meten unos en otros, agrupados por conjunto y causa, y aplique las propuestas que se probaron y los despejan.
 keywords: interferencia, revisión de interferencias, colisión, solapamiento, intersección, interferencia dura, coordinación, revisar modelo, pernos, sin agujero, tuerca, propuesta, recortar, contravientos que se cruzan
-from: c24f5b67
+from: ad1f1386
 ---
 
 Abra la pestaña {{ui:Interferencias}} bajo la vista y elija {{ui:Revisar ahora}}. DetailCraft revisa cada par de partes en las fases mostradas: acero contra acero, acero contra una zapata y pernos. Lo que encuentra se agrupa por causa, lo más grave primero, y **conjunto contra conjunto**. Los lugares parecidos son una línea, con cuántos hay. Cada línea tiene:
@@ -26,7 +26,7 @@ El título de la pestaña muestra cuántas interferencias encontró la última r
 - Una propuesta solo se muestra después de **probarla en una copia**: allí los dos conjuntos quedan libres uno de otro, y lo que se cortó o movió no choca con nada con lo que antes no chocara.
 - {{ui:Aplicar}} la hace en todos los lugares parecidos; {{ui:Aplicar estas propuestas}} hace todas las de una causa. Después la revisión se ejecuta de nuevo y dice cuántas interferencias había y hay. Es un solo paso de deshacer.
 - No se propone un recorte de más de 300 mm.
-- Nada cambia hasta que lo aplique, y un miembro con una conexión, una placa o un agujero en ese extremo nunca se corta ni se mueve.
+- Nada cambia hasta que lo aplique, y un miembro con una conexión, una placa o un agujero en ese extremo, o soldado a otro miembro, nunca se corta ni se mueve. Si el miembro lo hizo un bastidor de tuberías o una plataforma, DetailCraft pregunta antes si quiere separarlo ([Acero de planta](topic:plant-steel)).
 - Una propuesta despeja el acero, y nada más. **No se revisa la resistencia.** Un extremo que se recortó sigue necesitando su conexión, y una conexión nueva empieza con medidas que no son un diseño. Haga que el ingeniero las apruebe.
 
 ## Pernos

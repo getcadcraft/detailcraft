@@ -27,7 +27,7 @@ The tab's title shows how many clashes the last check found. The check does not 
 - A proposal is only shown after it was **tried on a copy**: the two assemblies are clear of each other there, and what was cut or moved meets nothing it did not meet before.
 - {{ui:Apply}} makes it at every like place; {{ui:Apply these proposals}} makes all of a cause. The check then runs again and tells how many clashes there were and are. It is one undo step.
 - A cut back of more than 300 mm is not proposed.
-- Nothing is changed until you apply it, and a member with a connection, a plate or a hole at that end is never cut or moved.
+- Nothing is changed until you apply it, and a member with a connection, a plate or a hole at that end, or one welded to another member, is never cut or moved. For a member that a pipe rack or platform made, DetailCraft first asks whether to detach it ([Plant steel](topic:plant-steel)).
 - A proposal clears the steel, no more. **Strength is not looked at.** An end that was cut back still needs its connection, and a new connection starts with sizes that are not a design. Have the engineer approve them.
 
 ## Bolts

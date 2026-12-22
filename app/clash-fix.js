@@ -21,7 +21,7 @@
  *   applyFixes(tx, fixes)                   in one edit
  *
  * A fix is only offered after it was tried on a copy: the two assemblies are clear of each other there, and what was moved meets nothing it did
- * not meet before. Members with a connection, a plate or a hole at the end in question are left alone: moving those is a design choice.
+ * not meet before. Members with a connection, a plate or a hole at the end in question, or welded to another, are left alone: moving those is a design choice.
  * Strength is not looked at.
  */
 import { solids, solidIndex, obbOverlap, overlapOf, intended, depthIn, clashCheck } from './clash.js';
@@ -184,10 +184,10 @@ function context(state, built, marks, tol, gap) {
 const midX = (p, q) => toLocal(p.frame, mul(add(q.start, q.end), 0.5), p.voff).x;   // the middle of part q, along p
 /** The end of a member a point is at: 'start', 'end' or null. */
 function endAt(p, at) { const x = toLocal(p.frame, at, p.voff).x, z = endZone(p); return x < z ? 'start' : x > p.length - z ? 'end' : null; }
-/** Is something made at that end: a connection, a plate on it, a hole? */
+/** Is something made at that end: a connection, a hole, a plate on it (also one that runs along the member as far as there)? A member welded to another is held by it. */
 function made(ctx, p, end) {
   const z = endZone(p), near = (x) => (end === 'start' ? x < z : x > p.length - z);
-  return ctx.ends.has(p.id + ':' + end) || p.holes.some((h) => near(h.x)) || (ctx.subs.get(p.id) || []).some((q) => near(midX(p, q)));
+  return !!p.attachTo || ctx.ends.has(p.id + ':' + end) || p.holes.some((h) => near(h.x)) || (ctx.subs.get(p.id) || []).some((q) => [q.start, q.end].some((w) => near(toLocal(p.frame, w, p.voff).x)));
 }
 /** Has a sloped member a plate across it at that end that is not square to it (it stands on the column, and the end was cut square)? */
 function squareEnd(ctx, p, end) {
@@ -256,7 +256,7 @@ function shift(ctx, place) {
   // what is measured across them is to the middle of their boxes
   const mid = (p) => add(p.frame.o, mul(p.frame.v, p.voff)), apart = dot(sub(mid(B), mid(A)), n);
   for (const [p, other, off] of [[B, A, apart], [A, B, -apart]]) {
-    if (!p.member || p.holes.length || ctx.subs.has(p.id) || ctx.ends.has(p.id + ':start') || ctx.ends.has(p.id + ':end')) continue;
+    if (!p.member || p.attachTo || p.holes.length || ctx.subs.has(p.id) || ctx.ends.has(p.id + ':start') || ctx.ends.has(p.id + ':end')) continue;
     const was = solidOf(p), bolts = boltsIn(ctx, p), s0 = off >= 0 ? 1 : -1;   // the near side first
     for (const s of [s0, -s0]) {
       const by = up(half(p) + half(other) - s * off + 2, 1), vec = mul(n, s * by), there = { ...p, frame: { ...p.frame, o: add(p.frame.o, vec) } }, q = solidOf(there);
@@ -303,6 +303,7 @@ export function applyFixes(tx, fixes) {
     if (f.kind === 'connect') { tx.addConnection(f.conn); continue; }
     const m = tx.s.members.find((x) => x.id === f.member);
     if (!m) continue;
+    if (m.gen) tx.detachMember(m.id);   // a member a plant steel record made: the record would put it back at its next change
     if (f.kind === 'shift') { tx.updateMember(m.id, { start: add(m.start, f.vec), end: add(m.end, f.vec) }); continue; }
     const step = mul(norm(sub(m[f.end === 'start' ? 'end' : 'start'], m[f.end])), f.by);
     // holes are kept from the start of the member: they stay where they are when it moves

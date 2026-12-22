@@ -64,6 +64,7 @@ export function mountClash(ctx) {
     if (!all) return;
     const before = res.clashes.length, fixes = fixesOf(res.review, places);
     if (!fixes.length) { print(tr('clash.fix.none')); return; }
+    if (fixes.some((f) => ctx.model.member(f.member)?.gen) && !window.confirm(tr('plant.detach.ask'))) return;
     if (edit(tr('clash.undo.fix'), (tx) => applyFixes(tx, fixes)) === null) return;
     runClashes();
     print(tr('clash.fix.done', { n: fixes.length, before, after: ctx.clashRes.clashes.length }));

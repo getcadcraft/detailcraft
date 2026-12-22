@@ -13,7 +13,8 @@ const bi = process.argv.indexOf('--build');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? process.argv[bi + 1] : 'dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
-const Md = await load('model.js'), { build } = await load('build.js'), Mk = await load('marks.js'), Cl = await load('clash.js'), Fx = await load('clash-fix.js'), Pr = await load('profiles.js'), { sampleModel } = await load('sample.js');
+const Md = await load('model.js'), { build } = await load('build.js'), Mk = await load('marks.js'), Cl = await load('clash.js'), Fx = await load('clash-fix.js'), Pr = await load('profiles.js'), { sampleModel } = await load('sample.js'), Pl = await load('plantsteel/plantsteel.js');
+const { drawingSet } = await load('drawings.js'), { shopSet } = await load('shop.js'), Nc = await load('nc1.js'), { writeIfc } = await load('ifc.js'), { bendingSchedule } = await load('rebar.js');
 let pass = 0, fail = 0;
 const ok = (c, m, extra = '') => { if (c) pass++; else { fail++; console.log('FAIL ' + m + (extra !== '' ? ' — ' + (typeof extra === 'string' ? extra : JSON.stringify(extra)) : '')); } };
 const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b} (tol ${tol})`);
@@ -57,6 +58,11 @@ const W14 = Pr.getProfile('W14x68'), W12 = Pr.getProfile('W12x26');
   const need = (W14.d / 2 + 10 * 0.5547) / 0.83205;
   ok(cut.every((f) => f.by % 5 === 0 && f.by >= need && f.by <= need + 10), 'the ends are cut back past the flange, by fives, with no more than the 5 to spare and the rounding', [need, ...cut.map((f) => f.by)]);
   ok(!s.after.l.length, 'and nothing clashes', s.after.l);
+  // the model with them applied: saved, opened again and drawn
+  const again = new Md.Model(Md.readModel(m.toJSON()).state), o = look(again), all = (l) => { const st = l === o ? again.state : m.state, k = l.k; return JSON.stringify([[...k.partMark], drawingSet(st, l.b, k), shopSet(l.b, k), l.b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id), count: 1 })), writeIfc(st, l.b, k, bendingSchedule([]), { now: new Date('2026-12-07T00:00:00Z') })]); };
+  const text = all(o), cutLen = o.b.parts.find((p) => p.id === cut[0].member).length, both = cut.filter((f) => f.member === cut[0].member).reduce((n, f) => n + f.by, 0);
+  ok(!o.l.length && text === all(s.after) && !/NaN/.test(text), 'saved and opened again: the same marks, drawings, NC and IFC, and no clash');
+  near(cutLen, Math.hypot(6000, 4000) - both, 0.01, 'the rod is as long as its line less the two cuts');   // 7211.10
   m.undo(); ok(look(m).l.length === q.l.length, 'one undo step');
 }
 {   // an end through a thin web, square to it: the end is 100 past the web's middle, half the web is on this side of it
@@ -82,6 +88,18 @@ const W14 = Pr.getProfile('W14x68'), W12 = Pr.getProfile('W12x26');
   ok(causes(q) === 'end 1' && Fx.fixOf(q.r, q.r.groups[0].places[0]) === null, 'an end 310 past the web: by hand', causes(q));
   const held = model((tx, i) => { column(tx, 0); i.r = tx.addMember({ type: 'brace', profile: 'ROD 20', start: [0, 0, 500], end: [4000, 0, 3000] }); i.p = tx.addMember({ type: 'plate', profile: 'PL10x100', start: [200, 0, 625], end: [300, 0, 687.5], position: 'middle', rotation: 90 }); tx.setAttach([i.p], i.r, 5); }).m, h = look(held);
   ok(h.l.length && h.r.groups.every((g) => g.places.every((p) => Fx.fixOf(h.r, p) === null)), 'a rod with a plate near its end is left alone', causes(h));
+}
+{   // a flat welded along the rod, or the rod welded to another member: neither the rod nor what it is welded to is cut or moved
+  const set = (along, held) => { const { m } = model((tx) => { tx.addMember({ type: 'beam', profile: 'W12x26', position: 'middle', start: [0, -2000, 3000], end: [0, 2000, 3000] }); const r = tx.addMember({ type: 'brace', profile: 'ROD 20', start: [-100, 0, 3000], end: [4000, 0, 3000] }); if (along) tx.setAttach([tx.addMember({ type: 'plate', profile: 'PL6x20', start: [150, 0, 3013], end: [3900, 0, 3013], position: 'middle' })], r, 4); if (held) tx.setAttach([r], tx.addMember({ type: 'beam', profile: 'W12x26', position: 'middle', start: [3000, 200, 3200], end: [3000, 2000, 3200] }), 5); }), q = look(m); return [q.l.length > 0, fixesOf(q).length].join(); };
+  ok(set(false, false) === 'true,1' && set(true, false) === 'true,0' && set(false, true) === 'true,0', 'what is welded together is left as it is', [set(false, false), set(true, false), set(false, true)]);
+  const cross = (held) => { const { m } = model((tx) => { const ids = [[0, 4000], [4000, 0]].map(([a, b]) => tx.addMember({ type: 'brace', profile: 'ROD 20', start: [0, 0, a], end: [4000, 0, b] })), g = tx.addMember({ type: 'beam', profile: 'W12x26', position: 'middle', start: [8000, 0, 0], end: [9000, 0, 0] }); if (held) tx.setAttach(ids, g, 5); }); return fixesOf(look(m)).length; };
+  ok(cross(false) === 1 && cross(true) === 0, 'nor is a brace welded to another member moved', [cross(false), cross(true)]);
+}
+{   // a member a pipe rack made: cut back, it is the person's own, and the rack's next change leaves it as it is
+  const rec = Pl.clean(Pl.defaults('rack')), gens = [{ key: 'X', type: 'brace', profile: 'ROD 20', material: 'A36', start: [-100, 0, 3000], end: [4000, 0, 3000], rotation: 0, position: 'middle' }], { m } = model((tx, i) => { tx.addMember({ type: 'beam', profile: 'W12x26', position: 'middle', start: [0, -2000, 3000], end: [0, 2000, 3000] }); i.w = tx.addPlant({ rec, phase: 1 }, gens).id; });
+  const id = m.state.members.find((x) => x.gen).id, s = settle(m, look(m)), x = m.member(id).start[0];
+  m.change('rack', (tx) => tx.updatePlant(m.state.plant[0].id, rec, gens));
+  ok(s.fixes.length === 1 && x === s.fixes[0].by - 100 && m.member(id).start[0] === x && !m.member(id).gen && !look(m).l.length, 'and the clash does not come back with it', [s.fixes, x, m.member(id)]);
 }
 {   // a rod is not moved into the nut of a bolt: the plate at y 39 has its nut from 18 to 34, where the rod would be moved to (12 to 32)
   const at = (nut) => { const { m } = model((tx) => { for (const [a, b] of [[0, 4000], [4000, 0]]) tx.addMember({ type: 'brace', profile: 'ROD 20', start: [0, 0, a], end: [4000, 0, b] }); if (nut) { const p = tx.addMember({ type: 'plate', profile: 'PL10x100', start: [2300, nut * 39, 1600], end: [2300, nut * 39, 1800], position: 'middle', rotation: 90 }); tx.addHole(p, { face: 'plate', x: 100, y: 0, d: 22 }); tx.addBolt({ d: 20, length: 50, grade: 'A325', head: [2300, nut * 34, 1700], axis: [0, nut, 0] }); } }); const q = look(m), s = settle(m, q); return { n: q.l.length, y: s.fixes[0]?.vec[1], left: s.after.l.length }; };

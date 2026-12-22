@@ -2,7 +2,7 @@
 title: Comprobar interferencias
 summary: Encuentre barras, chapas, zapatas y tornillos que se introducen unos en otros, agrupados por conjunto y causa, y aplique las propuestas que se han probado y los despejan.
 keywords: interferencia, comprobación de interferencias, colisión, solapamiento, interferencia dura, coordinación, comprobar modelo, tornillos, sin taladro, tuerca, propuesta, recortar, diagonales que se cruzan
-from: c24f5b67
+from: ad1f1386
 ---
 
 Abra la pestaña {{ui:Interferencias}} bajo la vista y elija {{ui:Comprobar ahora}}. DetailCraft examina cada par de piezas en las fases mostradas: acero contra acero, acero contra zapata y tornillos. Lo que encuentra se agrupa por causa, lo más grave primero, y **conjunto contra conjunto**. Los lugares parecidos son una línea, con cuántos hay. Cada línea tiene:
@@ -26,7 +26,7 @@ El título de la pestaña indica cuántas interferencias encontró la última co
 - Una propuesta solo se muestra después de **probarla en una copia**: allí los dos conjuntos quedan libres uno de otro, y lo que se cortó o movió no choca con nada con lo que antes no chocara.
 - {{ui:Aplicar}} la hace en todos los lugares parecidos; {{ui:Aplicar estas propuestas}} hace todas las de una causa. Después la comprobación se ejecuta de nuevo y dice cuántas interferencias había y hay. Es un solo paso de deshacer.
 - No se propone un recorte de más de 300 mm.
-- Nada cambia hasta que lo aplique, y una barra con una conexión, una chapa o un taladro en ese extremo nunca se corta ni se mueve.
+- Nada cambia hasta que lo aplique, y una barra con una conexión, una chapa o un taladro en ese extremo, o soldada a otra barra, nunca se corta ni se mueve. Si la barra la hizo un bastidor de tuberías o una plataforma, DetailCraft pregunta antes si quiere separarla ([Acero de planta](topic:plant-steel)).
 - Una propuesta despeja el acero, y nada más. **No se comprueba la resistencia.** Un extremo que se recortó sigue necesitando su conexión, y una conexión nueva empieza con medidas que no son un cálculo. Haga que el ingeniero las apruebe.
 
 ## Tornillos
