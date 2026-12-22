@@ -169,5 +169,71 @@ ok(near(l90.Vx, 0, 1e-9) && near(l90.Vy, 10, 1e-9) || near(l90.Vy, -10, 1e-9), '
   const sn = st.checks.find((c) => c.id === 'settlement');
   ok(sn.status === 'note' && !/\{[a-z]+\}/i.test(I.t('fnd.chk.settlement.note', { ...sn.vars })), 'settlement without a modulus: ' + I.t('fnd.chk.settlement.note', { ...sn.vars }));
 }
+
+// ---- a wall footing: the strip under a wall, per meter (MW.1042) ----
+{
+  const db = R.BARS.get('#5').db, dW = 300 - 75 - db - db / 2;   // the cross bars (y) are the upper layer: d = H − cover − db(x) − db(y)/2
+  const wf = foot({ L: 6000, B: 1500, H: 300, mat: { barX: '#5', sX: 200, barY: '#5', sY: 200 } });
+  const wall = (o = {}, strength = { P: 300 }) => ({ y: 0, wall: 'concrete', t: 200, service: { P: 200 }, strength, ...o });
+  const rc = F.checkWallFooting(wf, wall(), { qa: 300 });
+  const fx = get(rc, 'flexure-y');
+  ok(near(fx.vars.Mu, 42.3, 1e-9) && near(fx.vars.Mu, 200 * 0.65 ** 2 / 2, 0.05), 'concrete wall: Mu = qu (B − t)²/8 = 200 × 0.65² / 2 = 42.25 kN·m/m (' + fx.vars.Mu + ')');
+  const as = requiredAs({ b: 1000, d: dW, fc: F.fcOf('4000 psi'), fy: 420, Mu: 42.25e6, phi: 0.9 });
+  ok(fx.unit === 'mm²/m' && near(fx.demand, Math.max(as, 0.0018 * 1000 * 300), 0.5), 'flexure demand = the steel for 42.25 kN·m/m, at least 540 mm²/m (' + fx.demand.toFixed(1) + ')');
+  const sh = get(rc, 'shear-y');
+  ok(near(sh.demand, 200 * (0.65 - dW / 1000), 0.01) && sh.unit === 'kN/m', 'concrete wall: Vu = qu (0.650 − d) = ' + (200 * (0.65 - dW / 1000)).toFixed(2) + ' kN/m, d = ' + dW.toFixed(1) + ' (' + sh.demand.toFixed(2) + ')');
+  const rm = F.checkWallFooting(wf, wall({ wall: 'masonry' }), { qa: 300 });
+  ok(near(get(rm, 'flexure-y').vars.Mu, 49.0, 1e-9), 'masonry wall: the section is 50 mm inside the face: Mu = 200 × 0.70² / 2 = 49.0 (' + get(rm, 'flexure-y').vars.Mu + ')');
+  ok(near(get(rm, 'shear-y').demand, 200 * (0.70 - dW / 1000), 0.01), 'masonry wall: Vu = qu (0.700 − d) (' + get(rm, 'shear-y').demand.toFixed(2) + ')');
+  ok(near(get(rc, 'steel-along').demand, 540, 1e-9) && get(rc, 'steel-along').unit === 'mm²/m' && near(get(rc, 'steel-along').capacity, R.BARS.get('#5').area * 1000 / 200, 1e-6), 'steel along: least 0.0018 × 1000 × 300 = 540 mm²/m against #5 at 200 (' + get(rc, 'steel-along').capacity.toFixed(0) + ')');
+  ok(get(rc, 'punching').status === 'note' && get(rc, 'punching').vars.why === 'wall', 'a wall footing has a punching note, no punching number');
+  ok(near(get(rc, 'depth').demand, 150, 0) && get(rc, 'development-y'), 'depth and development of the cross bars are there');
+  const dev = get(rc, 'development-y');
+  ok(near(dev.capacity, 650 - 75, 1e-9), 'development: from the face to the bar end less cover = 650 − 75 (' + dev.capacity + ')');
+  // service: the pressure on the strip, centered: (P + own weight) / B
+  const Wm = 24 * 1.5 * 0.3, qSv = (200 + Wm) / 1.5;
+  ok(near(get(rc, 'bearing').vars.q, Math.round(qSv * 10) / 10, 0.06) && !get(rc, 'liftoff'), 'bearing: q = (P + W) / B = ' + qSv.toFixed(1) + ' kPa (' + get(rc, 'bearing').vars.q + ')');
+  const col = F.checkFooting(foot({ L: 1000, B: 1500, H: 300 }), [{ x: 0, y: 0, cx: 300, cy: 300, service: { P: 200 + 24 * 1.5 * 0.3 - 24 * 1 * 1.5 * 0.3 }, strength: { P: 300 } }], { qa: 300 });
+  ok(near(get(col, 'bearing').vars.q, Math.round(((200 + Wm) / 1.5) * 10) / 10, 0.06), 'a centered wall gives the pressure of a 1 m column footing of the same total (' + get(col, 'bearing').vars.q + ')');
+  const viaCF = F.checkFooting(wf, [wall()], { qa: 300 });
+  ok(JSON.stringify(viaCF.checks) === JSON.stringify(rc.checks), 'checkFooting hands a single wall load to checkWallFooting');
+  // 150 mm off center with a service moment: e = (P·y − Mx) / N
+  const ec = F.checkWallFooting(wf, wall({ y: 150, service: { P: 200, Mx: 10 } }), { qa: 300 });
+  const N = 200 + Wm, ey = (200 * 0.15 - 10) / N * 1000, qmax = N / 1.5 * (1 + 6 * (ey / 1000) / 1.5);
+  ok(near(get(ec, 'bearing').vars.ey, Math.round(ey * 10) / 10, 0.06) && near(get(ec, 'bearing').vars.q, qmax, 0.06), 'eccentric: q = N/B (1 + 6e/B) = ' + qmax.toFixed(1) + ' (' + get(ec, 'bearing').vars.q + ')');
+  const eo = F.checkWallFooting(wf, wall({ y: 150 }), { qa: 300 });
+  // strength e = 300 × 0.15 / 300 = 150 mm: qmax = 200 (1 + 6 × 0.15 / 1.5) = 320, overhang on the +y side (1500/2 − 150 − 100) = 500 beyond the face, the −y side 800
+  const quMax = 200 * (1 + 6 * 0.15 / 1.5), quMin = 200 * (1 - 6 * 0.15 / 1.5), slope = (quMax - quMin) / 1.5;   // kPa per m, pressure rising toward +y
+  const Mminus = (L) => { const q0 = quMin; return q0 * L * L / 2 + slope * L ** 3 / 6; };   // −y overhang L, measured from the −y edge
+  ok(near(get(eo, 'flexure-y').vars.Mu, Mminus(0.8), 0.1), 'eccentric: the 800 mm overhang on the low-pressure side: M = qmin L²/2 + slope L³/6 = ' + Mminus(0.8).toFixed(2) + ' (' + get(eo, 'flexure-y').vars.Mu + ')');
+  const mPlus = (q1, L) => q1 * L * L / 2 - slope * L ** 3 / 6;   // +y overhang L: pressure at the edge quMax falling inward
+  ok(mPlus(quMax, 0.5) < Mminus(0.8) && near(get(eo, 'flexure-y').vars.at, 0.05, 1e-9), 'eccentric: the +y overhang of 500 mm gives M = ' + mPlus(quMax, 0.5).toFixed(2) + ', less; the section reported is on the −y side');
+  // lift-off: the same one-direction field as pressureField
+  const lo = F.checkWallFooting(wf, wall({ y: 0, service: { P: 100, Mx: -30 } }), { qa: 500 });
+  const Nl = 100 + Wm, el = 30 / Nl * 1000, pf = F.pressureField(Nl, 0, el, 1000, 1500);
+  ok(get(lo, 'liftoff') && pf.partial && near(get(lo, 'bearing').vars.q, Math.round(pf.qmax * 10) / 10, 0.06), 'lift-off: the same plane as pressureField (' + get(lo, 'bearing').vars.q + ' kPa, ' + get(lo, 'liftoff').vars.pct + '% off)');
+  // shear and bending can fail: a thin footing
+  const thin = F.checkWallFooting(foot({ L: 6000, B: 1500, H: 200, mat: { barX: '#5', sX: 200, barY: '#5', sY: 400 } }), wall({ strength: { P: 600 } }), { qa: 300 });
+  ok(thin.checks.some((c) => c.status === 'fail'), 'a thin footing with wide bars fails somewhere: ' + thin.checks.filter((c) => c.status === 'fail').map((c) => c.id));
+  // mixed
+  const mixed = F.checkFooting(wf, [wall(), { x: 0, y: 0, cx: 300, cy: 300, service: { P: 100 }, strength: { P: 150 } }], { qa: 300 });
+  ok(mixed.checks.length === 1 && mixed.checks[0].id === 'wall-mixed' && mixed.checks[0].status === 'note', 'a wall and a column on one footing: the one note');
+  // no strength set
+  ok(get(F.checkWallFooting(wf, { y: 0, wall: 'concrete', t: 200, service: { P: 100 } }, {}), 'strength-loads').status === 'note', 'no factored wall load: the strength checks say so');
+  // column loads untouched
+  const c1 = F.checkFooting(wf, [{ x: 0, y: 0, cx: 300, cy: 300, service: { P: 500 }, strength: { P: 700 } }], { qa: 300 });
+  ok(c1.checks.some((c) => c.id === 'punching' && c.status !== 'note') && !c1.checks.some((c) => c.vars?.wall), 'a column load gives no wall lines');
+  // the file: cleanLoad
+  const cl = F.cleanLoad({ x: 5, y: 20, cx: 400, cy: 400, wall: 'masonry', t: 150, service: { P: 100, Vx: 3, Vy: 4, Mx: 5, My: 6 }, strength: { P: 140 } });
+  ok(cl.wall === 'masonry' && cl.t === 150 && !('x' in cl) && !('cx' in cl) && cl.y === 20 && !('Vx' in cl.service) && !('My' in cl.service) && cl.service.Vy === 4 && cl.service.Mx === 5, 'cleanLoad keeps a wall, its thickness and per-meter loads only');
+  ok(F.cleanLoad({ y: 0, wall: 'steel', t: 150 }).wall === undefined && F.cleanLoad({ wall: 'concrete', t: 5 }).t === 200 && F.cleanLoad({ wall: 'concrete', t: 'x' }).t === 200 && F.cleanLoad({ wall: 'concrete', t: 99999 }).t === 200, 'cleanLoad: a bad wall word is a column; a bad thickness is 200');
+  const old = { x: 10, y: 0, cx: 300, cy: 300, service: { P: 1, Vx: 0, Vy: 0, Mx: 0, My: 0 } };
+  ok(JSON.stringify(F.cleanLoad(old)) === JSON.stringify({ x: 10, y: 0, cx: 300, cy: 300, service: old.service }) && !('wall' in F.cleanLoad({ ...old, wall: '' })), 'a column load without a wall saves as before');
+  const cf = F.cleanFoundation({ loads: { f1: [{ y: 0, wall: 'concrete', t: 200, service: { P: 100 } }] } });
+  ok(cf.loads.f1[0].wall === 'concrete', 'cleanFoundation keeps a wall load');
+  // words
+  const I2 = await load('i18n.js'), enS2 = JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8'));
+  for (const k of ['fnd.chk.flexure.wall', 'fnd.chk.shear.wall', 'fnd.chk.steel-along', 'fnd.chk.punching.wall', 'fnd.chk.wall-mixed', 'fnd.kind.concrete', 'fnd.kind.masonry', 'fnd.mat.wall']) ok(typeof enS2[k] === 'string' && enS2[k].length > 5, 'word ' + k);
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

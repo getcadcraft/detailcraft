@@ -158,6 +158,10 @@ export function checkFooting(f, loads, soilIn = {}) {
   const dX = H - c - bx.db / 2, dY = H - c - bx.db - by.db / 2, dAvg = (dX + dY) / 2;
   const A = L * B / 1e6, h = H / 1000;
   if (!loads.length) return { checks: [note('loads', 'fnd')], pressure: null, soil };
+  if (loads.some((l) => l.wall)) {   // a wall load: per meter of wall, on a strip across B (a wall and anything else on one footing is not covered)
+    if (loads.length === 1) return checkWallFooting(f, loads[0], soilIn);
+    return { checks: [note('wall-mixed', 'fnd')], pressure: null, soil };
+  }
   // -- service: bearing, sliding, overturning
   const sv = loads.map((l) => ({ ...l, ...(l.service || {}) }));
   const sumP = sv.reduce((s, l) => s + (l.service?.P || 0), 0);
@@ -260,6 +264,91 @@ export function checkFooting(f, loads, soilIn = {}) {
   checks.push(mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }));
   // punching shear at d/2 of every column; at an edge or a corner the perimeter is cut off by the footing's edge (ACI 318-19 22.6.4.1)
   for (const [i, k] of cols.entries()) checks.push(...punching(k, i + 1, { fu, L, B, dAvg, fcr, lam }));
+  return { checks, pressure: field.ok ? field : null, strength: fu, info, soil };
+}
+/**
+ * A strip footing under one wall load, per meter of wall (the load's service and strength sets are kN/m, kN·m/m; y = where the wall's middle stands
+ * across B). The strip is 1,000 mm long on the footing's x; the cross bars are the y bars (the upper layer, depth dY as checkFooting takes it),
+ * the bars along the wall the x bars. The moment section is the face of a concrete wall and halfway between the wall's middle and face for
+ * masonry (ACI 318-19 Table 13.2.7.1); the shear section is d beyond it (13.2.7.2). Settlement is the footing's own L × B at its mean pressure.
+ */
+export function checkWallFooting(f, load, soilIn = {}) {
+  const soil = { ...SOIL_DEFAULTS, ...soilIn };
+  const L = f.L, B = f.B, H = f.H, c = f.mat.cover;
+  const checks = [];
+  const fc = fcOf(f.concrete), fy = soil.fy, lam = soil.lambda, fcr = Math.sqrt(fc);
+  const bx = BARS.get(f.mat.barX), by = BARS.get(f.mat.barY);
+  const dY = H - c - bx.db - by.db / 2;
+  const h = H / 1000, Bm = B / 1000, yw = load.y || 0, t = load.t || 200;
+  const sv = load.service || {};
+  const W = soil.gammaConc * Bm * h + soil.gammaSoil * Bm * soil.fill / 1000;   // kN per meter of wall
+  const N = (sv.P || 0) + W, Vy = sv.Vy || 0;
+  const ey = N > 0 ? ((sv.P || 0) * yw / 1000 - (sv.Mx || 0) + h * Vy) / N * 1000 : 0;
+  const field = pressureField(N, 0, ey, 1000, B);
+  const info = { N: r1(N), W: r1(W), ex: 0, ey: r1(ey), qmax: field.ok ? r1(field.qmax) : null, partial: !!field.partial, wall: load.wall };
+  if (!field.ok) checks.push({ id: 'bearing', clause: 'ACI 318-19 13.2.6.1', status: 'fail', unit: 'kPa', demand: Infinity, capacity: soil.qa, ratio: Infinity, vars: { reason: field.reason, N: r1(N), ex: 0, ey: r1(ey) } });
+  else if (soil.qa > 0) checks.push(mk('bearing', 'ACI 318-19 13.2.6.1', field.qmax, soil.qa, 'kPa', { q: r1(field.qmax), qa: soil.qa, partial: field.partial ? 1 : 0, ex: 0, ey: r1(ey) }));
+  else checks.push(note('bearing', 'ACI 318-19 13.2.6.1', { q: r1(field.qmax), partial: field.partial ? 1 : 0, ex: 0, ey: r1(ey) }));
+  if (field.partial) checks.push(note('liftoff', 'ACI 318-19 13.2.6.1', { pct: Math.round(100 * (1 - contactShare(field))) }));
+  if (field.ok && N > 0) {
+    if (soil.Es > 0) {
+      const q = N / Bm, w = settlement(L, B, q, soil.Es, soil.nu);
+      checks.push(mk('settlement', 'elastic half-space, Boussinesq', w.centre, soil.slim, 'mm', { q: r1(q), centre: r1(w.centre), corner: r1(w.corner), diff: r1(w.centre - w.corner), lim: soil.slim }));
+    } else checks.push(note('settlement', 'elastic half-space, Boussinesq', { q: r1(N / Bm) }));
+  }
+  const H0 = Math.abs(Vy);
+  if (H0 > 1e-9) {
+    if (soil.mu > 0 && N > 0) checks.push(mk('sliding', 'ACI 318-19 13.2.6.1', soil.fsSlide * H0, soil.mu * N, 'kN/m', { fs: r2(soil.mu * N / H0), need: soil.fsSlide, H: r1(H0), N: r1(N) }));
+    else checks.push(note('sliding', 'ACI 318-19 13.2.6.1', { H: r1(H0) }));
+  }
+  if (N > 0) {
+    const eMax = Math.abs(ey) / (B / 2), fsOt = eMax > 0 ? 1 / eMax : Infinity;
+    if (eMax > 1e-6) checks.push(mk('overturning', 'ACI 318-19 13.2.6.1', soil.fsOt, fsOt, '', { fs: r2(fsOt), need: soil.fsOt }));
+  }
+  // -- strength: net pressure from the factored wall load alone
+  const su = load.strength || {}, Nu = su.P || 0;
+  if (!load.strength || !(Nu > 0)) { checks.push(note('strength-loads', 'ACI 318-19 13.2.6.1')); return { checks, pressure: field.ok ? field : null, info, soil }; }
+  const eyu = (Nu * yw / 1000 - (su.Mx || 0) + h * (su.Vy || 0)) / Nu * 1000;
+  const fu = pressureField(Nu, 0, eyu, 1000, B);
+  if (!fu.ok) { checks.push({ id: 'strength-pressure', clause: 'ACI 318-19 13.2.6.1', status: 'fail', unit: '', demand: Infinity, capacity: 0, ratio: Infinity, vars: { reason: fu.reason } }); return { checks, pressure: field.ok ? field : null, info, soil }; }
+  const s = (load.wall === 'masonry' ? t / 4 : t / 2);   // the moment section, mm from the wall's middle
+  const n = 400;
+  // load beyond a cut, per meter of wall: side +1 = the +y edge, −1 = the −y edge; v, m from the cut outward
+  const beyond = (cut, side) => {   // cut in mm across B
+    const e = side * B / 2, len = (e - cut) * side;   // distance from the cut to that edge (mm), may be negative
+    if (len <= 0) return { V: 0, M: 0 };
+    let V = 0, M = 0; const ds = len / n;
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) * ds, q = fu.q(0, (cut + side * u) / 1000); V += q * ds / 1000; M += q * (u / 1000) * ds / 1000; }
+    return { V, M };
+  };
+  const sides = [1, -1].map((side) => ({ side, ...beyond(yw + side * s, side), V2: beyond(yw + side * (s + dY), side).V, over: B / 2 - side * yw - s }));
+  const gov = sides.reduce((a, b) => (b.M > a.M ? b : a));
+  const Mu = gov.M, MuPerM = Mu * 1e6;
+  const AsProv = by.area * 1000 / f.mat.sY;
+  const AsReq = MuPerM > 0 ? requiredAs({ b: 1000, d: dY, fc, fy, Mu: MuPerM, phi: PHI_FLEX }) : 0;
+  const rhoMin = fy < 420 ? 0.0020 : Math.max(0.0014, 0.0018 * 420 / fy);
+  const AsMin = rhoMin * 1000 * H;
+  const FX = 'ACI 318-19 13.3.3, 22.3, Table 13.2.7.1';
+  if (AsReq === null) checks.push({ id: 'flexure-y', clause: FX, status: 'fail', unit: 'mm²/m', demand: Infinity, capacity: AsProv, ratio: Infinity, vars: { dir: 'y', Mu: r1(Mu).toFixed(1), d: Math.round(dY), reason: 'depth', wall: load.wall } });
+  else checks.push(mk('flexure-y', FX, Math.max(AsReq, AsMin), AsProv, 'mm²/m', { dir: 'y', bar: f.mat.barY, s: f.mat.sY, req: Math.round(AsReq), min: Math.round(AsMin), prov: Math.round(AsProv), Mu: r1(Mu).toFixed(1), at: r2(gov.side * s / 1000 + yw / 1000), wall: load.wall }));
+  // one-way shear at d beyond the moment section
+  const Vu = Math.max(0, ...sides.map((x) => x.V2));
+  const bs = beamShear({ bw: 1000, d: dY, h: H, fc, fyt: 420, Av: 0, s: 0, Vu: Vu * 1000, As: AsProv, lambda: lam });
+  checks.push(mk('shear-y', 'ACI 318-19 13.2.6.2, 13.2.7.2, 22.5.5.1', Vu, PHI_SHEAR * bs.Vc / 1000, 'kN/m', { dir: 'y', Vu: r1(Vu), phiVc: r1(PHI_SHEAR * bs.Vc / 1000), d: Math.round(dY), wall: load.wall }));
+  // the bars along the wall: least shrinkage and temperature steel
+  const AsAlong = bx.area * 1000 / f.mat.sX;
+  checks.push(mk('steel-along', 'ACI 318-19 24.4.3, 7.6.1', AsMin, AsAlong, 'mm²/m', { bar: f.mat.barX, s: f.mat.sX, min: Math.round(AsMin), prov: Math.round(AsAlong) }));
+  // development of the cross bars past the moment section, on the shorter overhang
+  const avail = Math.min(...sides.map((x) => x.over)) - c;
+  const ld = developmentLength(by, fy, fc, lam, f.mat.sY - by.db >= by.db && c >= by.db);
+  const ldh = f.mat.hooks ? hookDevelopment(by, fy, fc, lam) : Infinity;
+  const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
+  if (avail >= ld) checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: 'straight' }));
+  else if (f.mat.hooks && avail >= ldh) checks.push(mk('development-y', 'ACI 318-19 25.4.3.1', ldh, avail, 'mm', { dir: 'y', ld: Math.round(ldh), avail: Math.round(avail), by: 'hook' }));
+  else checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: f.mat.hooks ? 'hook-too' : 'straight', asRatio: r2(asRatio) }));
+  const above = H - c - bx.db - by.db;
+  checks.push(mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }));
+  checks.push(note('punching', 'ACI 318-19 22.6', { n: 1, why: 'wall' }));
   return { checks, pressure: field.ok ? field : null, strength: fu, info, soil };
 }
 // ---- punching at the critical section, interior, edge or corner ----
@@ -534,6 +623,14 @@ const fin = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) &
 const cleanSet = (s) => (s && typeof s === 'object' ? { P: fin(s.P, -1e7, 1e7, 0), Vx: fin(s.Vx, -1e7, 1e7, 0), Vy: fin(s.Vy, -1e7, 1e7, 0), Mx: fin(s.Mx, -1e8, 1e8, 0), My: fin(s.My, -1e8, 1e8, 0) } : null);
 export function cleanLoad(l) {
   if (!l || typeof l !== 'object') return null;
+  if (l.wall === 'concrete' || l.wall === 'masonry') {   // a wall: per meter, along the whole footing; no x, cx, cy, Vx or My
+    const out = { y: fin(l.y, -1e5, 1e5, 0), wall: l.wall, t: fin(l.t, 50, 2000, 200) };
+    const wset = (q) => { const z = cleanSet(q); return z ? { P: z.P, Vy: z.Vy, Mx: z.Mx } : null; };
+    const sv = wset(l.service), st = wset(l.strength);
+    if (sv) out.service = sv;
+    if (st) out.strength = st;
+    return out;
+  }
   const out = { x: fin(l.x, -1e5, 1e5, 0), y: fin(l.y, -1e5, 1e5, 0), cx: fin(l.cx, 50, 5000, 300), cy: fin(l.cy, 50, 5000, 300) };
   const sv = cleanSet(l.service), st = cleanSet(l.strength);
   if (sv) out.service = sv;
