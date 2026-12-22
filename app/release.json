@@ -1,8 +1,8 @@
 {
     "app": "detailcraft",
-    "version": "0.15.1",
-    "released_at": "2026-12-17 18:12 UTC",
-    "git": "dcbd4a1f26 (dev had uncommitted changes)",
+    "version": "0.16",
+    "released_at": "2026-12-21 02:52 UTC",
+    "git": "2218cae6d2 (dev had uncommitted changes)",
     "libs": {
         "cpython-wasi": "3.14.7",
         "noble-ciphers": "2.4.0",
@@ -11,5 +11,68 @@
         "three": "0.186.1",
         "wasmoon": "1.16.0"
     },
-    "notes": "CadCraft 0.15.1"
+    "notes": "CadCraft 0.16.0",
+    "thawed": [
+        {
+            "at": "2026-12-21 19:23 UTC",
+            "why": "Owner 2026-12-21: take the open contributor PRs into 0.16 (DetailCraft 18, 19, 47-56, language-packs 4) and fix five defects (MW.1212 attach-file, PHOTOSKETCH full bleed papers, option catalog, codes CSV guard, BimCraft view bar at 1440)"
+        }
+    ],
+    "patched": [
+        {
+            "at": "2026-12-21 19:24 UTC",
+            "files": [
+                "addons/python/lang/es-ES.json",
+                "addons/python/lang/es-MX.json",
+                "addons/zeman/lib/zeman.js",
+                "autopilot.js",
+                "congestion.js",
+                "constructability.js",
+                "detailcraft.js",
+                "drawings-ui.js",
+                "drawings.js",
+                "dwgout.js",
+                "export-ui.js",
+                "foundation.js",
+                "framing.js",
+                "help/coming-from.md",
+                "help/cut-list.md",
+                "help/drawings.md",
+                "help/help.en.c1.js",
+                "help/help.en.c2.js",
+                "help/help.en.c3.js",
+                "help/help.en.c4.js",
+                "help/help.en.js",
+                "help/help.en.search.js",
+                "help/help.js",
+                "help/help.sr-Cyrl.c2.js",
+                "help/help.sr-Cyrl.c3.js",
+                "help/help.sr-Cyrl.js",
+                "help/help.sr-Cyrl.search.js",
+                "help/mark-rules.md",
+                "help/marks-and-bom.md",
+                "lang/en.json",
+                "lang/es-ES.json",
+                "lang/es-MX.json",
+                "live.js",
+                "marks.js",
+                "model.js",
+                "nc1.js",
+                "nest.js",
+                "report-panel-ui.js",
+                "ui.inc",
+                "field-details.js",
+                "help/help.en.c5.js",
+                "kept-marks.js",
+                "nest-splice.js",
+                "solidview.js"
+            ],
+            "why": "Owner 2026-12-21: take the open contributor PRs into 0.16 (DetailCraft 18, 19, 47-56, language-packs 4) and fix five defects (MW.1212 attach-file, PHOTOSKETCH full bleed papers, option catalog, codes CSV guard, BimCraft view bar at 1440)"
+        }
+    ],
+    "refrozen": [
+        {
+            "at": "2026-12-21 19:25 UTC"
+        }
+    ]
 }
