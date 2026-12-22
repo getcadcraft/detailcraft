@@ -298,7 +298,7 @@ export function ncOutlines(part, built) {
     if (q?.profile.kind !== 'PL') continue;
     const loc = worldCorners(q).map((c) => { const l = toLocal(part.frame, c, part.voff); return [l.x, l.u, l.v]; });
     for (const [face, i, at] of FACES) {
-      const on = (c) => Math.abs(c[i] - at) < TOL && (i === 2 || Math.abs(c[2]) < d2), touch = loc.filter(on);
+      const on = (c) => Math.abs(c[i] - at) < TOL, touch = loc.filter(on);
       if (touch.length < 3) continue;
       const half = loc.length / 2, flat = touch.length === half && [loc.slice(0, half), loc.slice(half)].some((l) => l.every(on));   // lies on the face: its own outline
       let pts = touch.map((c) => (i === 1 ? [c[0], c[2] + d2] : [c[0], p.bf / 2 - c[1]]));

@@ -79,6 +79,14 @@ const ipe = (tx, L = 3000, y = 0) => tx.addMember({ type: 'beam', profile: 'IPE3
   eq(outl(Nc.ncOutlines(b.byId.get(id.b), b)), [['o', [400, 25], [500, 25], [700, 125], [400, 125]]], 'a four-sided plate keeps its slanted side');
 }
 
+// a plate lying on the front of the web and standing 60 out over it where the top flange is coped away for 400: its outline up to the web's edge.
+// 100 to 300 along, z 60 to 210: file y 210 to 300 (the face ends there), 360 without the cut
+{
+  const { m, id } = model((tx, id) => { id.b = ipe(tx); tx.addCut(id.b, { kind: 'cope', end: 'start', side: 'top', length: 400, depth: 30 }); plate(tx, id.b, 'PL10x200', [200, -8.55, 60], [200, -8.55, 210], { rotation: 90 }); });
+  const b = build(m.state);
+  eq(outl(Nc.ncOutlines(b.byId.get(id.b), b)), [['v', [100, 210], [300, 210], [300, 300], [100, 300]]], 'a plate past the edge of the web is cut off there, not lost');
+}
+
 // a shear tab on a column's flange: welded there; the beam it is bolted to, and a column with a bolted end plate, get none
 {
   const { m, id } = model((tx, id) => {
