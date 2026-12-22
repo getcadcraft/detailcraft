@@ -28,6 +28,8 @@
  */
 import { mainOf, membersOf } from './connections.js';
 import { dist2 } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
+import { sub, norm } from './geom.js';
+import { rolledPoint, stations } from './curve.js';   // a member rolled to an arc
 
 const TYPE_RANK = { column: 0, stringer: 3, beam: 1, brace: 2, plate: 4 };
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -88,6 +90,20 @@ function boxOf(p) {
   return { a, b, u: f.u, v: f.v, w, d, voff: p.voff || 0, type: p.type };
 }
 
+/** A part's boxes: one, or for a rolled part (curve.js) a row of them along its arc. */
+function boxesOf(p) {
+  const box = boxOf(p);
+  if (!p.curve) return [box];
+  const at = (x, u, v) => rolledPoint({ ...p, voff: 0 }, x, u, v), xs = stations(p.curve, 0, p.length);
+  return xs.slice(1).map((x, i) => {
+    const m = (xs[i] + x) / 2, c = at(m, 0, 0);
+    return { ...box, a: at(xs[i], 0, 0), b: at(x, 0, 0), u: norm(sub(at(m, 1, 0), c)), v: norm(sub(at(m, 0, 1), c)) };
+  });
+}
+
+/** The middle of a part's boxes: a rolled part's is off the line between its ends, toward its arc (its boxes are of one length). */
+const middleOf = (boxes) => [0, 1, 2].map((i) => boxes.reduce((t, b) => t + (b.a[i] + b.b[i]) / 2, 0) / boxes.length);
+
 /** What the crane lifts: one pick per assembly. */
 export function picks(state, built, marks) {
   const groups = new Map();
@@ -99,12 +115,12 @@ export function picks(state, built, marks) {
   for (const [mainId, parts] of groups) {
     const main = built.byId.get(mainId) || parts[0];
     if (main.noLift) continue;   // FX.1099: temporary works, or a crane modeled as steel: in the drawing and the lists, not a lift
-    const bx = parts.map(boxOf);
+    const each = parts.map(boxesOf), bx = each.flat(), mid = each.map(middleOf);
     const pts = bx.flatMap((b) => [b.a, b.b]);
     const lo = [0, 1, 2].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1, 2].map((i) => Math.max(...pts.map((q) => q[i])));
     const weight = parts.reduce((t, q) => t + q.weight, 0);
     // the centre of gravity of the assembly: weight-weighted centres of its parts (bolts and welds add to the rigging percentage, not here)
-    const cg = [0, 1, 2].map((i) => parts.reduce((t, q, k) => t + q.weight * (bx[k].a[i] + bx[k].b[i]) / 2, 0) / (weight || 1));
+    const cg = [0, 1, 2].map((i) => parts.reduce((t, q, k) => t + q.weight * mid[k][i], 0) / (weight || 1));
     out.push({
       id: mainId, mark: marks.asmMark?.get(mainId) || marks.partMark?.get(mainId) || mainId, type: main.type, member: main.member || null, stair: main.stair || null,
       profile: main.profileName, phase: main.phase || 1, parts: parts.map((q) => q.id), weight, cg, lo, hi, boxes: bx,

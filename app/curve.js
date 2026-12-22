@@ -21,7 +21,7 @@
 
 import { toWorld, endX } from './geom.js';
 
-export const CURVE_AXES = ['strong', 'weak'];
+const CURVE_AXES = ['strong', 'weak'];
 
 /** A member's curve from untrusted input, or null (straight). The chord check is in model.js (it needs the member's line). */
 export function cleanCurve(c) {
@@ -35,11 +35,6 @@ export function cleanCurve(c) {
 export function radiusOf(chord, rise) {
   const s = Math.abs(rise);
   return (chord * chord / 4 + s * s) / (2 * s);
-}
-
-/** The rise of an arc of this chord and radius (radius ≥ chord / 2). */
-export function riseOf(chord, R) {
-  return R - Math.sqrt(Math.max(0, R * R - chord * chord / 4));
 }
 
 /** Does the rise fit the chord (less than a half circle)? */

@@ -2,7 +2,7 @@
 title: Colocar columnas, vigas y contravientos
 summary: Elija un perfil, un material y una posición, y luego haga clic en las intersecciones de los ejes o escriba sus coordenadas para colocar miembros de acero.
 keywords: columna, viga, contraviento, miembro, colocar, perfil, material, rotación, posición, desfase, insertar, agregar por ejes
-from: cac41487
+from: e993e9ce
 ---
 
 Los miembros se colocan en las intersecciones de los ejes: una columna en una, una viga o un contraviento entre dos. Configure primero los [ejes y niveles](topic:grids-and-levels).
@@ -90,7 +90,7 @@ El miembro se dibuja en arco en 3D, en plantas y en elevaciones. El radio y la l
 - **Lista de corte, peso y área de pintura:** según la longitud desarrollada.
 - **Las perforaciones y los recortes** que escriba se colocan a lo largo de la línea recta entre los extremos, desde el inicio cortado, no a lo largo del arco.
 
-La revisión de choques, el análisis y los archivos IFC y USD siguen viendo el miembro recto, sobre la línea entre sus extremos. Las conexiones también se hacen sobre esa línea: en los extremos quedan a escuadra con ella, y una a lo largo del miembro queda separada del arco. Revíselas a mano.
+La revisión de choques, la de constructibilidad, el análisis y los archivos IFC y USD siguen viendo el miembro recto, sobre la línea entre sus extremos. Las conexiones, y las placas que le suelde, también se hacen sobre esa línea: en los extremos quedan a escuadra con ella, y una a lo largo del miembro queda separada del arco en 3D, mientras que los planos la muestran sobre la barra recta. Revíselas a mano.
 
 Un modelo con un miembro curvo solo se abre en una versión de DetailCraft que tenga esta función: una anterior avisa que el archivo viene de una versión más nueva y no lo toca.
 

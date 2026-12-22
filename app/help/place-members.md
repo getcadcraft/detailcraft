@@ -91,7 +91,7 @@ The member is drawn on its arc in 3D, in plans and in elevations. The radius and
 - **Cut list, weight and paint area:** by the developed length.
 - **Holes and copes** you type in are placed along the straight line between the ends, from the cut start, not along the arc.
 
-Clash checks, the analysis and the IFC and USD files still see the member straight, on the line between its ends. Connections are made on that line too: at the ends they stay square to it, and one along the member stands off the arc. Check them by hand.
+Clash checks, constructability checks, the analysis and the IFC and USD files still see the member straight, on the line between its ends. Connections, and plates you weld to it, are made on that line too: at the ends they stay square to it, and one along the member stands off the arc in 3D, while the drawings show it on the straight bar. Check them by hand.
 
 A model with a curved member can be opened only in a version of DetailCraft that has this feature: an older one says the file comes from a newer version and leaves it alone.
 

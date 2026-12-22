@@ -1348,7 +1348,7 @@ function bendGeometry(g, p) {
 }
 
 /** A hole plug's local matrix on a rolled part: its center on the arc, turned with the section. */
-export function bentLocal(c, center, local) {
+function bentLocal(c, center, local) {
   const [u, v, x] = bendPoint(c, ...center);
   const a = turnAt(c, center[2]);
   const turn = c.axis === 'weak' ? new THREE.Matrix4().makeRotationY(a) : new THREE.Matrix4().makeRotationX(a);

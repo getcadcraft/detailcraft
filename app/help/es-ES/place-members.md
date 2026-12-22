@@ -2,7 +2,7 @@
 title: Colocar pilares, vigas y diagonales
 summary: Elija un perfil, un material y una posición, y después haga clic en las intersecciones de la rejilla o escriba sus coordenadas para colocar piezas de acero.
 keywords: pilar, viga, diagonal, pieza, colocar, perfil, material, giro, posición, desplazamiento, insertar, añadir por rejilla
-from: cac41487
+from: e993e9ce
 ---
 
 Las piezas se colocan en las intersecciones de la rejilla: un pilar en una, una viga o una diagonal entre dos. Configure antes las [rejillas y niveles](topic:grids-and-levels).
@@ -90,7 +90,7 @@ La pieza se dibuja en arco en 3D, en plantas y en alzados. El radio y la longitu
 - **Lista de corte, peso y superficie de pintura:** según la longitud desarrollada.
 - **Los agujeros y los recortes** que escriba se colocan a lo largo de la línea recta entre los extremos, desde el inicio cortado, no a lo largo del arco.
 
-La comprobación de colisiones, el análisis y los archivos IFC y USD siguen viendo la pieza recta, sobre la línea entre sus extremos. Las conexiones también se hacen sobre esa línea: en los extremos quedan a escuadra con ella, y una a lo largo de la pieza queda separada del arco. Compruébelas a mano.
+La comprobación de colisiones, la de constructibilidad, el análisis y los archivos IFC y USD siguen viendo la pieza recta, sobre la línea entre sus extremos. Las conexiones, y las placas que le suelde, también se hacen sobre esa línea: en los extremos quedan a escuadra con ella, y una a lo largo de la pieza queda separada del arco en 3D, mientras que los planos la muestran sobre la barra recta. Compruébelas a mano.
 
 Un modelo con una pieza curva solo se abre en una versión de DetailCraft que tenga esta función: una anterior avisa de que el archivo procede de una versión más nueva y no lo toca.
 

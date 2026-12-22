@@ -424,7 +424,8 @@ function gaContent(state, built, marks, view) {
       const top = part.start[2] >= part.end[2] ? part.start : part.end;
       if (top[2] < view.lo || top[2] > view.hi) continue;
       const a = P(toWorld(part.frame, 0, 0, 0, part.voff)), b = P(toWorld(part.frame, part.length, 0, 0, part.voff));
-      prims.push({ kind: 'line', pts: part.curve ? rolledBand(part, 0, part.length, P).center : [a, b], style: { w: 0.35, dash: [3, 1.5] }, part, tag, along: [a, b], depth: depthOf(boxCorners(part)) });
+      const arc = part.curve ? rolledBand(part, 0, part.length, P).center : null;
+      prims.push({ kind: 'line', pts: arc || [a, b], style: { w: 0.35, dash: [3, 1.5] }, part, tag, along: [a, b], ...(arc ? { arc, across: 0 } : {}), depth: depthOf(boxCorners(part)) });
       continue;
     }
     const r = clipAxis(part, view.A, view.lo, view.hi);
@@ -442,9 +443,9 @@ function gaContent(state, built, marks, view) {
       continue;
     }
     if (part.curve) {   // rolled (curve.js): the band between its outer edges along the arc
-      const band = rolledBand(part, r[0], r[1], P), along = [band.center[0], band.center[band.center.length - 1]], deep = depthOf(band.corners);
-      if (band.width / view.scaleHint < 0.8) prims.push({ kind: 'line', pts: band.center, style: STYLE.thick, part, tag, along, depth: deep });
-      else prims.push({ kind: 'loop', pts: band.loop, style: STYLE.outline, part, tag, along, depth: deep });
+      const band = rolledBand(part, r[0], r[1], P), arc = band.center, label = { along: [arc[0], arc[arc.length - 1]], arc, across: band.width }, deep = depthOf(band.corners);
+      if (band.width / view.scaleHint < 0.8) prims.push({ kind: 'line', pts: arc, style: STYLE.thick, part, tag, ...label, depth: deep });
+      else prims.push({ kind: 'loop', pts: band.loop, style: STYLE.outline, part, tag, ...label, depth: deep });
       if ((part.profile.kind === 'I' || part.profile.kind === 'C') && Math.abs(dot(part.frame.v, view.N)) < 0.02) {
         for (const sg of [1, -1]) prims.push({ kind: 'line', pts: stations(part.curve, r[0], r[1]).map((x) => P(rolledPoint(part, x, 0, sg * (part.profile.depth / 2 - part.profile.tf)))), style: STYLE.thin, owner: part.id, depth: deep });
       }
@@ -534,15 +535,17 @@ function drawPrims(S, prims, M, s) {
       if (ang > Math.PI / 2 + 1e-6) ang -= Math.PI; else if (ang <= -Math.PI / 2 + 1e-6) ang += Math.PI;
       // half the width the part is drawn with across its axis, then 1.2 mm clear; either side, then along it
       const nx = -Math.sin(ang), ny = Math.cos(ang), tx = Math.cos(ang), ty = Math.sin(ang);
-      const half = pr.part ? Math.max(...prims.flatMap((q, i) => (q.part === pr.part ? mapped[i] : [])).map((q) => Math.abs((q[0] - a[0]) * nx + (q[1] - a[1]) * ny))) : 0;
+      const half = pr.arc ? pr.across / s / 2 : pr.part ? Math.max(...prims.flatMap((q, i) => (q.part === pr.part ? mapped[i] : [])).map((q) => Math.abs((q[0] - a[0]) * nx + (q[1] - a[1]) * ny))) : 0;
       const off = Math.min(half, 6) + 1.2;
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const at = (k) => (pr.arc ? M(pr.arc[Math.round((k + 0.5) * (pr.arc.length - 1))]) : [(a[0] + b[0]) / 2 + tx * k * len, (a[1] + b[1]) / 2 + ty * k * len]);   // a rolled part's label goes along its arc
       const cands = [];
       for (const along of [0, 0.25, -0.25, 0.4, -0.4]) for (const side of [off, -(off + 2.2), off + 3, -(off + 5.2)]) {
-        cands.push([(a[0] + b[0]) / 2 + tx * along * len + nx * side, (a[1] + b[1]) / 2 + ty * along * len + ny * side, { align: 'center', rot: ang }]);
+        const q = at(along);
+        cands.push([q[0] + nx * side, q[1] + ny * side, { align: 'center', rot: ang }]);
       }
       // a leader points at the part where no other part runs, so braces that cross are told apart
-      const ats = [0, 0.25, -0.25, 0.4, -0.4].map((k) => [(a[0] + b[0]) / 2 + tx * k * len, (a[1] + b[1]) / 2 + ty * k * len]);
+      const ats = [0, 0.25, -0.25, 0.4, -0.4].map(at);
       const alone = ats.filter((q) => !prims.some((o, i) => o.part && o.part !== pr.part && boxes[i][0] < q[0] + 1 && boxes[i][2] > q[0] - 1 && boxes[i][1] < q[1] + 1 && boxes[i][3] > q[1] - 1 && mapped[i].some((p, j) => j + 1 < mapped[i].length + (o.kind === 'loop' ? 1 : 0) && crossesBox(p, mapped[i][(j + 1) % mapped[i].length], { x0: q[0] - 1, x1: q[0] + 1, y0: q[1] - 1, y1: q[1] + 1 }))));
       S.labelFree(text, cands, 2.2, alone.length ? alone : ats);
     } else {

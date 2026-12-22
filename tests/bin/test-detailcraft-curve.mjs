@@ -20,7 +20,7 @@ I18n.init({ strings: words('en') });
 const C = await load('curve.js'), Md = await load('model.js'), { build } = await load('build.js'), { markParts } = await load('marks.js'), Pr = await load('profiles.js');
 const Sh = await load('shop.js'), Nc = await load('nc1.js'), D = await load('drawings.js'), Rp = await load('report.js'), { kissFile } = await load('kiss.js'), { spliceZones } = await load('nest-splice.js'), { piecesFromMarks } = await load('nest.js');
 const { transformRefs, mirrorXf, rotateXf, applyPt } = await load('transform.js'), { copyClip, readClip, pasteInto } = await load('clipboard.js'), { frame } = await load('geom.js'), { partSolid } = await load('solidview.js');
-const { writeIfc } = await load('ifc.js'), Rb = await load('rebar.js'), { steelUsd } = await load('usd-detailcraft.js'), { selectionItems } = await load('winsel.js'), { textWidth } = await load('pdf.js');
+const { writeIfc } = await load('ifc.js'), Rb = await load('rebar.js'), { steelUsd } = await load('usd-detailcraft.js'), { selectionItems } = await load('winsel.js'), { textWidth } = await load('pdf.js'), { picks } = await load('erection.js');
 
 const exportIfc = (st, b, k) => writeIfc(st, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) });
 let pass = 0, fail = 0;
@@ -36,7 +36,7 @@ const DEV = 6435.01, HOLE = 1798.54;
 
 console.log('the arc');
 {
-  near(C.radiusOf(6000, 1000), 5000, 1e-9, 'radius'); near(C.riseOf(6000, 5000), 1000, 1e-9, 'and back to the rise');
+  near(C.radiusOf(6000, 1000), 5000, 1e-9, 'radius');
   const c = C.partCurve(up, 6000, 0, 6000);
   near(c.dev, DEV, 0.01, 'developed length'); near(C.arcBetween(c, 0, 1600), HOLE, 0.01, 'along the arc to 1600');
   eq(C.bendPoint(c, 0, 0, 1600).map((v) => Math.round(v * 1e6) / 1e6), [0, 800, 1600], 'the center line there');
@@ -139,12 +139,24 @@ console.log('drawings');
   // from the lowest corner at an end (the section turned, cosine 0.8) to the top at mid-chord: 1000 + d / 2 + 0.8 d / 2, and b for the flanges in plan
   const pr = p.profile, elev = tall('elevation:y:A'), plan = tall('plan:L1');
   ok(elev.some((h) => Math.abs(h - (1000 + 0.9 * pr.d)) < 1), 'an elevation shows the arc: ' + elev + ' of ' + (1000 + 0.9 * pr.d)); ok(plan.some((h) => Math.abs(h - (1000 + 0.9 * pr.bf)) < 1), 'a plan too: ' + plan + ' of ' + (1000 + 0.9 * pr.bf));
+  // its label stands by the crown of the arc: within the width it is drawn with and the labels' own steps, not 1000 away on the line between its ends
+  const sheet = set.sheets.find((q) => q.id === 'elevation:y:A'), n = Number(/1:(\d+)/.exec(sheet.scale)[1]), label = sheet.items.find((i) => i.k === 'text' && i.s === k.partMark.get(p.id) + ' W16x26' || i.k === 'text' && i.s === k.asmMark.get(p.id) + ' W16x26');
+  const arc = sheet.items.find((i) => i.k === 'path' && i.closed && i.pts.length > 12), top = Math.max(...arc.pts.map((q) => q[1])); ok(label && Math.abs(label.y - top) < pr.d / n + 8 && 1000 / n > 8, 'its label is by the arc: ' + label?.y + ' at ' + top);
   ok(set.sheets.some((s) => texts(s).some((q) => q.includes('is rolled to R = 5000 mm'))), 'the assembly drawing says it is rolled');
 }
 {
   const { b, k, p } = one(up, (tx, id) => { tx.addHole(id, { face: 'web', x: 1600, y: 0, d: 22 }); tx.addMember({ type: 'plate', profile: 'PL10x100', start: [1600, 60, 2900], end: [1600, 60, 3100], attach: id }); }), G = D.assemblyGeometry(b, k, p.id), xs = G.boxes[0].pts.map((q) => q[0]);
   near(G.ext[0][1] - G.ext[0][0], DEV, 0.01, 'an assembly is as long as the bar'); near(G.holes[0].c[0], HOLE, 0.01, 'its hole where the part\'s own drawing has it'); near(G.boxes[0].center[0], HOLE, 0.01, 'a plate goes along'); near(Math.max(...xs) - Math.min(...xs), 10, 0.01, 'as thick as it is');
   const print = (curve) => { const q = one(curve), r = D.partPrints(q.b, q.k); return [r.detail.get('part:' + q.ids), r.ga.get('part:' + q.ids)]; }, a = print(up), c = print(down); ok(a[0] !== c[0] && a[1] !== c[1], 'a revision cloud when it is rolled the other way');
+}
+
+console.log('the lift');
+{
+  const { m, b, k, ids } = one(up), [l] = picks(m.state, b, k), s = one(null), [t] = picks(s.m.state, s.b, s.k), v = one(out), [w] = picks(v.m.state, v.b, v.k);
+  // the middle of an arc is R sin(a) / a from its center: 5000 × 0.6 / asin 0.6 = 4662.0, so 662.0 over the chord
+  const over = 5000 * 0.6 / Math.asin(0.6) - 4000; near(over, 662, 0.05, 'worked');
+  near(l.hi[2], 4000, 0.6, 'the hook clears the top of the arc, not the chord'); near(l.cg[2], 3000 + over, 0.6, 'its center of gravity'); near(l.cg[0], 3000, 1e-6, 'half way along'); near(w.cg[1], over, 0.6, 'bent sideways: the load hangs off the line'); eq([t.cg, t.boxes.length], [[3000, 0, 3000], 1], 'a straight one is one box, as before');
+  ok(l.id === ids && l.boxes.every((q, i) => !i || dist(q.a, l.boxes[i - 1].b) < 1e-9), 'its boxes run on along the arc');
 }
 
 console.log('the solid, a window, a mirror');
