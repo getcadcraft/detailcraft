@@ -53,6 +53,8 @@ export function mountReportPanel(ctx) {
       out.push(...ST.framing.panel());
     } else if (ST.reportTab === 'foundation') {
       out.push(...ST.foundation.panel());
+    } else if (ST.reportTab === 'corbel') {
+      out.push(...ST.corbel.panel());   // MW.1055
     } else if (ST.reportTab === 'rc') {
       out.push(...ST.rcUi.panel());
     } else if (ST.reportTab === 'congestion') {
