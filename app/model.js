@@ -68,6 +68,7 @@ import { clean as plantClean } from './plantsteel/plantsteel.js';   // 0.13 FX.7
 import { cleanAnalysis } from './analysis.js';
 import { readSupply } from './lib-supply/supply.js';   // 0.8 round 3 (EG.51): the supplier stock rows kept in the file
 import { cleanFraming } from './framing.js';   // 0.8 EG.6: timber and light-gauge framing panels
+import { cleanCorbels } from './corbel.js';   // MW.1055: corbels checked to ACI 318-19 16.5
 import { cleanFoundation } from './foundation.js';   // 0.8 EG.5: soil settings and column loads of the footing checks
 import { cleanSetup as cleanErection } from './erection.js';   // 0.8 EG.72: the crane setup of the erection movie
 import { cleanAcceptedDc } from './problems-detailcraft.js';
@@ -1219,6 +1220,8 @@ export function readModel(text) {
   if (er.cranes.length) s.erection = er;
   const fd = cleanFoundation(j.foundation);   // 0.8 EG.5: soil and column loads for the footing checks (foundation.js)
   if (fd) s.foundation = fd;
+  const cbl = cleanCorbels(j.corbels);   // MW.1055: nothing written when there is none, so an older file saves as before
+  if (cbl.length) s.corbels = cbl;
   const fr = cleanFraming(j.framing);   // 0.8 EG.6: framing panels (framing.js)
   if (fr) s.framing = fr;
   const sp = readSupply(j.supply);   // 0.8 round 3, EG.51: supplier stock and lead-time rows (lib/supply)
