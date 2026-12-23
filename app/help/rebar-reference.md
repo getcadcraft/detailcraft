@@ -47,7 +47,7 @@ If a mat bar's hook does not fit in the footing depth inside the cover, DetailCr
 
 ## Shapes
 
-DetailCraft stores three shapes. The bending schedule prints them as DetailCraft's codes, as ACI 315 types or as BS 8666 shape codes: choose **Bending schedule shape codes** in [DetailCraft settings](topic:settings) ({{ui:Rebar}}).
+Footing bars have three shapes. The bending schedule prints them as DetailCraft's codes, as ACI 315 types or as BS 8666 shape codes: choose **Bending schedule shape codes** in [DetailCraft settings](topic:settings) ({{ui:Rebar}}).
 
 | Code | Shape | Dimensions |
 |---|---|---|
@@ -56,6 +56,8 @@ DetailCraft stores three shapes. The bending schedule prints them as DetailCraft
 | U | Two 90° bends on the same side | A = middle, B and C = the two legs, out to out |
 
 Mat bars with {{ui:End hooks}} on are U; without, S. Starter bars with {{ui:Hook at the bottom}} on are L; without, S.
+
+The closed stirrups and ties of beams and columns are shape T, or T90 when their hooks are 90° instead of 135°: A and B are the outside width and height, C the hook's straight tail.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|

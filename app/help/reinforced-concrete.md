@@ -43,7 +43,7 @@ Select the element (in the view, or its name in the {{ui:Concrete}} tab). The {{
 
 Each change is one undo step. A change that cannot be built is refused and the status bar says why, for example "The opening does not fit inside the element with its cover."
 
-Stirrups and ties are closed, with both hooks at one corner. A beam's bars run into a concrete column at its ends to the column's far face less cover; where no column is there, give the {{ui:Support length at the start (mm)}} and at the end.
+Stirrups and ties are closed, with both hooks at one corner; the closer spacing covers at least the end zone length you type. A beam's bars run into a concrete column at its ends to the column's far face less cover; where no column is there, give the {{ui:Support length at the start (mm)}} and at the end.
 
 ### Set out by a rule
 
@@ -63,6 +63,8 @@ The line **Result** shows the count and the true spacing, for example "7 bars at
 Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut into pieces, lapped. {{ui:Laps of the bar groups}} below the element's properties sets where the laps go (see "Where the laps go"). The table {{ui:Laps and anchorage}} lists every lap and every anchorage: what is needed, with the clause and its terms, and what the detail has.
 
 - A lap length of 0 means "as needed": the length the code gives, rounded up to 25 mm.
+- A wall's horizontal bars are lapped as top-cast bars (ACI 318-19 ψt = 1.3, EN 1992-1-1 poor bond), for they have more than 300 mm of fresh concrete under them.
+- In a beam, a lapped piece lies against the other toward the middle of the depth, so it does not run into the next bar or the stirrup.
 - Type your own lap length to use it instead. If it is shorter than needed, it is a problem (see below), and it is marked * in the table.
 - Anchorage is measured from the support face to the bar's end inside the support. A beam with no known support says so instead of checking it.
 - A column standing on a footing laps with the footing's starter bars, and on another column with that column's bars: their lap is checked too.
@@ -83,7 +85,7 @@ Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut 
 
 Not covered: bars cranked into a lap, mechanical couplers and welded splices, laps in bars that follow a curve or a free shape.
 
-**ACI 318-19** (SI): straight bars in tension 25.4.2.3 (the table, with ψt, ψe, ψg, λ), standard hooks 25.4.3.1 (ψr 1.6 and ψo 1.25 taken unless known otherwise), bars in compression 25.4.9.2, tension laps 25.5.2.1 (Class B, or Class A in the settings), compression laps 25.5.5.1.
+**ACI 318-19** (SI): straight bars in tension 25.4.2.3 (the table, with ψt, ψe, ψg, λ), standard hooks 25.4.3.1 (ψr 1.6 and ψo 1.25 taken unless known otherwise), bars in compression 25.4.9.2, tension laps 25.5.2.1 (Class B, or Class A in the settings), compression laps 25.5.5.1 (over fy 550 MPa, not less than the tension lap).
 
 **EN 1992-1-1**: anchorage 8.4.4 with fbd from 8.4.2 (good or poor bond), laps 8.7.3 with α6 for every bar lapped at one section. γc, γs and αct start at the recommended values; set your national annex's.
 
@@ -108,9 +110,9 @@ The aggregate size is not known, so the clear spacing is checked without it.
 
 ## Openings, trimmers and edge bars
 
-Choose {{ui:Add an opening}} under a selected slab or wall and set where it is and its size. Bars it crosses stop at cover from its edge. Trimmer bars are added each side, in the same layer, carrying half the area of the bars cut, one anchorage length past the opening. That is DetailCraft's starting rule, not a code clause: change the {{ui:Trimmer bars}} to the engineer's. Corner bars are not added.
+Choose {{ui:Add an opening}} under a selected slab or wall and set where it is and its size. Bars it crosses stop at cover from its edge. Trimmer bars are added each side, in the same layer, carrying half the area of the bars cut, one anchorage length past the opening. That is DetailCraft's starting rule, not a code clause: change the {{ui:Trimmer bars}} to the engineer's. Corner bars are not added. When the edge of the slab or wall leaves no room for a trimmer, or cuts its length past the opening, the checks say so.
 
-U-bars round a slab's free edges and at a wall's ends have legs one lap length long.
+U-bars round a slab's free edges and at a wall's ends have legs one lap length long. At a wall's ends they stand at the spacing of the horizontal bars they close.
 
 ## Mesh sheets
 

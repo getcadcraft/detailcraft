@@ -42,18 +42,49 @@ Seleccione el elemento (en la vista o por su nombre en la pestaña {{ui:Hormigó
 
 Cada cambio es un paso de deshacer. Un cambio que no se puede construir se rechaza y la barra de estado indica el motivo, por ejemplo: "El hueco no cabe dentro del elemento con su recubrimiento."
 
-Los estribos y cercos son cerrados, con ambos ganchos en una misma esquina. Las barras de una viga entran en un pilar de hormigón en sus extremos hasta la cara lejana del pilar menos el recubrimiento; donde no hay pilar, indique la {{ui:Longitud de apoyo en el inicio (mm)}} y la del final.
+Los estribos y cercos son cerrados, con ambos ganchos en una misma esquina; la separación menor cubre al menos la longitud de la zona extrema que usted escribe. Las barras de una viga entran en un pilar de hormigón en sus extremos hasta la cara lejana del pilar menos el recubrimiento; donde no hay pilar, indique la {{ui:Longitud de apoyo en el inicio (mm)}} y la del final.
+
+### Distribuir por una regla
+
+Junto a cada campo de separación, **Distribuir por** dice cómo se colocan las barras a lo ancho (o, para estribos y cercos, en una zona de extremo o en el centro):
+
+- **Separación máxima**: las menos barras con una separación no mayor que el número que escribe. Así se colocaban siempre las barras, de modo que los archivos guardados antes de esto se abren sin cambios.
+- **Número fijo**: ese número de barras, repartidas por igual de la primera a la última. Una parrilla necesita al menos dos; una zona puede tener una.
+- **Número a una separación**: ese número de barras a la separación escrita desde el inicio. Si no caben, el formulario dice cuántas caben y mientras tanto se usa la separación escrita.
+- **Separación libre mínima**: el mayor número de barras que caben con al menos esa separación libre entre ellas (se tiene en cuenta el diámetro de la barra). Si no caben ni dos barras, se usa la separación escrita y un mensaje lo indica.
+
+La línea **Resultado** muestra el número y la separación real, por ejemplo "7 barras a 183 mm". Cuando la losa o la viga cambian de tamaño, el número sigue la regla. Las comprobaciones de separación libre y de separación máxima usan la separación real, y la tabla de doblado muestra el peso de cada marca. La regla se guarda en el archivo solo cuando no es la separación máxima habitual. Colocar barras a mano en 3D o a lo largo de una trayectoria 3D todavía no está implementado.
+
+**Barras principales de viga.** Las barras superior e inferior de una viga tienen {{ui:Distribuir por}} junto al número: **Número escrito** (como antes) o **Separación libre mínima**. Con la separación libre, el número es la mayor cantidad de barras que caben a lo ancho dentro del recubrimiento y los estribos, contando el diámetro de la barra, y **Resultado** muestra por ejemplo "5 barras a 61 mm". Haga la viga más ancha y el número sube; la comprobación de separación libre, la longitud de solape y el peso de la tabla de doblado usan ese número y la separación real. Si no caben ni dos barras, se usa el número escrito y un mensaje lo indica. La regla se guarda solo cuando usted la elige; los archivos antiguos se abren tal como estaban. El número fijo y el número a una separación no se ofrecen para las barras principales de viga (el campo de número ya es eso).
 
 ## Solapes y anclajes
 
-Las barras más largas que la {{ui:Longitud comercial de barra (mm)}} (12000 para empezar) se cortan en piezas de igual longitud, solapadas. La tabla {{ui:Solapes y anclajes}} enumera cada solape y cada anclaje: qué se necesita, con la cláusula y sus términos, y lo que tiene el detalle.
+Las barras más largas que la {{ui:Longitud comercial de barra (mm)}} (12000 para empezar) se cortan en piezas, solapadas. Los {{ui:Solapes de los grupos de barras}} bajo las propiedades del elemento fijan dónde van los solapes (véase "Dónde van los solapes"). La tabla {{ui:Solapes y anclajes}} enumera cada solape y cada anclaje: qué se necesita, con la cláusula y sus términos, y lo que tiene el detalle.
 
 - Una longitud de solape de 0 significa "según sea necesario": la longitud que da el código, redondeada hacia arriba a 25 mm.
+- Las barras horizontales de un muro se solapan como barras superiores (ACI 318-19 ψt = 1,3, EN 1992-1-1 mala adherencia), porque tienen más de 300 mm de hormigón fresco debajo.
+- En una viga, la pieza solapada va pegada a la otra hacia la mitad del canto, para no chocar con la barra vecina ni con el estribo.
 - Escriba su propia longitud de solape para usarla en su lugar. Si es menor que la necesaria, es un problema (véase abajo) y se marca con * en la tabla.
 - El anclaje se mide desde la cara de apoyo hasta el extremo de la barra dentro del apoyo. Una viga sin un apoyo conocido lo indica en lugar de comprobarlo.
 - Un pilar apoyado en una zapata solapa con las barras de arranque de la zapata, y un pilar sobre otro pilar solapa con las barras de ese pilar: su solape también se comprueba.
 
-**ACI 318-19** (SI): barras rectas en tracción 25.4.2.3 (la tabla, con ψt, ψe, ψg, λ), ganchos estándar 25.4.3.1 (se toman ψr 1.6 y ψo 1.25 salvo que se conozcan otros), barras en compresión 25.4.9.2, solapes en tracción 25.5.2.1 (Clase B, o Clase A en los ajustes), solapes en compresión 25.5.5.1.
+### Dónde van los solapes
+
+{{ui:Solapes en un grupo de barras}} ofrece tres patrones. Se aplican a las barras superior e inferior de una viga, a las barras de un pilar y a las barras de una losa o un muro.
+
+- {{ui:A separación igual}}: todas las barras del grupo solapan en las mismas secciones, repartidas por igual a lo largo del tramo (como antes).
+- {{ui:Escalonados}}: una de cada dos barras solapa más adelante, a 1.3 longitudes de solape de su vecina, de modo que no solapan a la vez más de la mitad de las barras. La longitud de solape se calcula para esa proporción. En EN 1992-1-1 son ρ1 y α6 de 8.7.3 (la mitad de las barras: α6 = 1.41 en lugar de 1.5). En ACI 318-19 la proporción no cambia la longitud: la clase fijada en Ajustes se mantiene, y la Clase A queda a su elección solo cuando solapa como máximo la mitad de las barras y el acero dispuesto es al menos el doble del necesario (DetailCraft no conoce el acero necesario). La tabla de doblado enumera entonces las dos longitudes de corte con una marca cada una, y el peso cuenta todos los solapes.
+- {{ui:En posiciones}}: escriba los lugares de los centros de solape, en milímetros a lo largo del elemento desde su inicio (una viga desde su inicio, un pilar desde su base, una losa o un muro a lo largo de la barra desde el borde). Todas las barras solapan allí. También puede arrastrar un solape: véase abajo. Un lugar fuera de las barras o a menos de un solape de otro no se usa y se lista en las comprobaciones; si las piezas siguen siendo más largas que la longitud comercial, también se lista.
+
+**Arrastrar un solape en la vista.** Seleccione una viga; cada solape muestra un agarre (una bola naranja sobre la barra). Púlselo y arrastre a lo largo de la barra: el solape conserva su longitud y se mueve con el puntero, en pasos de 5 mm. Se detiene, y la línea de estado dice por qué, en una zona sin solapes (para esa capa), en el extremo de la barra o a una longitud de solape del siguiente solape. Al soltar, el plan de solapes pasa a {{ui:En posiciones}} con el nuevo lugar escrito en la lista, en un solo paso de deshacer. La lista contiene los lugares de los solapes de esa capa y se aplica a todas las barras de la viga, así que arrastrar un solape de un grupo escalonado hace que todas las barras solapen en esos lugares. Solo vigas; los pilares, las losas y los muros se cambian escribiendo los lugares. El agarre necesita una vista que no mire de frente a lo largo de la barra.
+
+{{ui:Marcar una zona sin solapes}} añade una zona (desde, hasta y las barras que cubre: todas, superiores o inferiores), para el centro de las barras inferiores de una viga o los extremos de un pilar. Los solapes quedan fuera de ella: un solape que toca una zona se mueve al lugar más cercano, en pasos de 25 mm, donde cada pieza sigue dentro de la longitud comercial. Un solape que no puede se lista en las comprobaciones con su lugar y se queda donde estaba. Una zona puede acercar los solapes de dos vecinos a menos de la distancia de escalonamiento.
+
+{{ui:Las barras solapadas se dibujan}} elige {{ui:Lado a lado}} (la pieza solapada queda a un diámetro de barra junto a la otra), {{ui:Una línea, con una marca en cada extremo del solape}} o {{ui:Una línea, con una marca de solape}}. Esto también fija dónde se sitúan las barras en la vista 3D y en el archivo IFC, y las marcas se dibujan en la vista y en el plano de taller; las longitudes de corte y los pesos no cambian.
+
+No cubierto: barras acodadas en un solape, empalmes mecánicos y soldados, solapes en barras que siguen una curva o una forma libre.
+
+**ACI 318-19** (SI): barras rectas en tracción 25.4.2.3 (la tabla, con ψt, ψe, ψg, λ), ganchos estándar 25.4.3.1 (se toman ψr 1.6 y ψo 1.25 salvo que se conozcan otros), barras en compresión 25.4.9.2, solapes en tracción 25.5.2.1 (Clase B, o Clase A en los ajustes), solapes en compresión 25.5.5.1 (con fy mayor de 550 MPa, no menos que el solape en tracción).
 
 **EN 1992-1-1**: anclaje 8.4.4 con fbd de 8.4.2 (adherencia buena o mala), solapes 8.7.3 con α6 para cada barra solapada en una sección. γc, γs y αct empiezan con los valores recomendados; establezca los de su anexo nacional.
 
@@ -78,9 +109,9 @@ No se conoce el tamaño del árido, así que la separación libre se comprueba s
 
 ## Huecos, refuerzos y barras de borde
 
-Elija {{ui:Añadir un hueco}} bajo una losa o un muro seleccionado y defina dónde está y su tamaño. Las barras que atraviesa se detienen a un recubrimiento de su borde. Los {{ui:Refuerzos de hueco}} se añaden a cada lado, en la misma capa, con la mitad del área de las barras cortadas, y se prolongan una longitud de anclaje más allá del hueco. Es la regla de partida de DetailCraft, no una cláusula de código: cambie los refuerzos por los del ingeniero. No se añaden barras de esquina.
+Elija {{ui:Añadir un hueco}} bajo una losa o un muro seleccionado y defina dónde está y su tamaño. Las barras que atraviesa se detienen a un recubrimiento de su borde. Los {{ui:Refuerzos de hueco}} se añaden a cada lado, en la misma capa, con la mitad del área de las barras cortadas, y se prolongan una longitud de anclaje más allá del hueco. Es la regla de partida de DetailCraft, no una cláusula de código: cambie los refuerzos por los del ingeniero. No se añaden barras de esquina. Cuando el borde de la losa o del muro no deja sitio para un refuerzo, o corta su longitud más allá del hueco, las comprobaciones lo dicen.
 
-Las barras en U alrededor de los bordes libres de una losa y en los extremos de un muro tienen patillas de una longitud de solape.
+Las barras en U alrededor de los bordes libres de una losa y en los extremos de un muro tienen patillas de una longitud de solape. En los extremos de un muro van a la separación de las barras horizontales que cierran.
 
 ## Marcas de barra y tabla de doblado
 
