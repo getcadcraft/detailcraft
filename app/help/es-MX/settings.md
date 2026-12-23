@@ -1,7 +1,7 @@
 ---
 title: Configuración de DetailCraft
 summary: Empiece nuevos miembros como perfiles estadounidenses o europeos, defina qué tanto se desplaza una copia con Duplicar, elija si las copias llevan sus conexiones, y muestre u oculte pernos en la vista 3D.
-keywords: configuración, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, grado, s355, a992, desfase de duplicado, desfase al pegar, copiar conexiones, pernos, barras de anclaje, ocultar pernos, restablecer
+keywords: configuración, preferencias, tamaño de hoja, tamaño de papel, cuadro de datos, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, grado, s355, a992, desfase de duplicado, desfase al pegar, copiar conexiones, pernos, barras de anclaje, ocultar pernos, restablecer
 from: e46cea57
 ---
 
@@ -42,6 +42,8 @@ Lo que se muestra en la esquina de la vista 3D: **Cubo de vistas** (el inicial; 
 ## Planos
 
 **Tamaño de hoja**: los planos en hoja y los planos de taller se hacen en horizontal: A4, A3 (el inicial), A2, A1, ANSI B, ANSI C o ANSI D. Las ventanas de {{ui:Planos}} y de planos de taller tienen la misma lista. Vea [Planos de disposición general y de ensamble](topic:drawings).
+
+**Cuadro de datos**: en la esquina inferior derecha (el inicial), o a lo largo del lado derecho con el proyecto, el estado, las revisiones y casillas para firmar. Vea [Planos de disposición general y de ensamble](topic:drawings#put-the-title-block-down-the-side).
 
 ## Varilla
 

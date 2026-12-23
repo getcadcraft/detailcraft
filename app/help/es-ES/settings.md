@@ -1,7 +1,7 @@
 ---
 title: Ajustes de DetailCraft
 summary: Empiece nuevas piezas como perfiles estadounidenses o europeos, defina cuánto se desplaza una copia con Duplicar, elija si las copias llevan sus uniones, y muestre u oculte los tornillos en la vista 3D.
-keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer
+keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, cajetín, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer
 from: e46cea57
 ---
 
@@ -42,6 +42,8 @@ Lo que aparece en la esquina de la vista 3D: **Cubo de vista** (el inicial, arri
 ## Planos
 
 **Tamaño de hoja**: las hojas de planos y de taller se hacen en horizontal: A4, A3 (el inicial), A2, A1, ANSI B, ANSI C o ANSI D. Las ventanas de {{ui:Planos}} y de plano de taller tienen la misma lista. Véase [Planos de conjunto y de disposición general](topic:drawings).
+
+**Cajetín**: en la esquina inferior derecha (el inicial), o a lo largo del lado derecho con el proyecto, el estado, las revisiones y casillas para firmar. Véase [Planos de conjunto y de disposición general](topic:drawings#put-the-title-block-down-the-side).
 
 ## Armadura
 

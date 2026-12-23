@@ -1,7 +1,7 @@
 ---
 title: Planos de disposición general y de conjunto
 summary: Genere plantas, alzados y un plano de conjunto por cada marca de conjunto a partir del modelo, en hojas A4 a A1 o ANSI B a D, emítalos con letras de revisión y descárguelos en PDF, DWG o DXF.
-keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de pernos de anclaje, pernos de anclaje, tabla de pernos, tabla de placas base, replanteo, emisión, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo cad, exportar planos, planos, disposición general, planta, alzado, plano de conjunto, tamaño de hoja, formato de papel, a4, a3, a2, a1, ansi b, ansi c, ansi d, tabloide, 11 x 17, 22 x 34, pdf, imprimir, escala, cajetín, referencia del modelo
+keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de pernos de anclaje, pernos de anclaje, tabla de pernos, tabla de placas base, replanteo, emisión, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo cad, exportar planos, planos, disposición general, planta, alzado, plano de conjunto, tamaño de hoja, formato de papel, a4, a3, a2, a1, ansi b, ansi c, ansi d, cajetín lateral, tabloide, 11 x 17, 22 x 34, pdf, imprimir, escala, cajetín, referencia del modelo
 from: 709f8604
 ---
 
@@ -25,6 +25,12 @@ Elija el tamaño en la lista de la parte superior de la ventana {{ui:Planos}}: {
 - Una hoja mayor dibuja a una escala mayor. Las escalas son siempre estándar (1:10, 1:20, 1:25, 1:50, 1:100 y así sucesivamente).
 - El texto mantiene el mismo tamaño en todas las hojas, para que se lea bien al imprimir.
 - En una hoja pequeña, un conjunto largo y delgado puede tener una escala mayor en su canto que a lo largo de su longitud. El título de la vista indica entonces ambas escalas, y prevalecen las cotas.
+
+## Colocar el cajetín en el lateral
+
+En {{ui:Cajetín}} de los [ajustes de DetailCraft](topic:settings#drawings), elija {{ui:A lo largo del lado derecho}} para la disposición del U.S. National CAD Standard. La franja tiene, de arriba abajo: el proyecto, el título de la hoja, su estado, sus revisiones, casillas para firmar quién la dibujó, la revisó y la aprobó, y el número de plano. Las casillas de quién revisó y aprobó siempre se dejan en blanco para que firmen las personas.
+
+El estado es la descripción de la última emisión de la hoja, por ejemplo "Para aprobación" o "Emitido para fabricación". Una hoja que nunca se emitió lo dice, y también una que ha cambiado desde entonces. Los planos de pieza no tienen emisiones, así que su franja no lleva estado ni revisiones. Las hojas de menos de 400 mm de ancho (como A4) no tienen sitio para la franja y conservan el cajetín en la esquina, igual que los planos de elementos de hormigón. El dibujo dispone de menos ancho, así que un conjunto largo puede recibir una escala menor, y las hojas ya emitidas aparecen como cambiadas.
 
 ## Emitir planos y revisiones
 

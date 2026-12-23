@@ -8,6 +8,7 @@
  *   size: GA views fit the drawing area left by the frame and the title block band; assembly drawings grow their view
  *   rooms with the sheet's height (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
+ *   block (beside paper): 'corner' (the default) or 'side', the title block down the right side (sideblock.js); SHEET.w is then what is left of it.
  *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
  *
@@ -44,6 +45,7 @@ import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
 import { paperOf, DEFAULT_PAPER } from './paper.js';
 import { t } from './i18n.js';
+import { sideBlock, withStrip } from './sideblock.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
 import { worldCorners, worldLoops } from './plate.js';   // FX.852
@@ -52,7 +54,7 @@ import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
-export const SHEET = { w: 420, h: 297, key: 'A3', k: 1 };
+export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
 export const SCALES = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000];
 /** The largest standard scale (smallest denominator) at which `size` model mm fits in `room` paper mm. */
 export const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
@@ -60,10 +62,10 @@ const ratio = (n) => '1:' + n;
 const fmt = (v) => String(Math.round(v));
 const PLAN_BAND = 1000;   // an elevation's depth is a setting now (elevdepth.js, DC.132)
 let AREA = { x0: 15, x1: 405, y0: 58, y1: 270 };        // drawing area above the title block band
-function usePaper(key) {
-  const p = paperOf(key);
-  Object.assign(SHEET, { w: p.w, h: p.h, key: p.key, k: p.k });
-  AREA = { x0: 15, x1: p.w - 15, y0: 58, y1: p.h - 27 };
+function usePaper(key, block) {
+  const p = withStrip(paperOf(key), block);
+  Object.assign(SHEET, { w: p.w, h: p.h, key: p.key, k: p.k, strip: p.strip });
+  AREA = { x0: 15, x1: p.w - 15, y0: p.strip ? 16 : 58, y1: p.h - 27 };
 }
 
 const STYLE = {
@@ -385,6 +387,13 @@ function titleBlock(S, tb) {
   });
   S.P([[mid, y0 + 2.5], [mid, y1 - 12.5]], STYLE.thin);
   S.T(t('sheet.tb.footer'), x0 + 2, y0 + 1, 1.7);
+}
+
+/** The same down the right side, with the revisions, where the sheet stands in its approval, and boxes to sign. */
+function sideTitle(S, tb, log, hash, ptb) {
+  const last = log[log.length - 1], status = !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
+  sideBlock(S, SHEET, { title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
+    rows: [[t('sheet.tb.scale'), tb.scale], [t('sheet.tb.date'), tb.date], [t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.sheet'), tb.sheet]], number: [t('sheet.tb.drawing'), tb.number] });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1237,8 +1246,8 @@ export function modelRef(state) {
 }
 
 /** Every GA plan and elevation, then every assembly drawing, with title blocks. */
-export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, hiddenLines = true, titleBlock: ptb = null } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7)
-  usePaper(paper);
+export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, block = 'corner', hiddenLines = true, titleBlock: ptb = null } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7)
+  usePaper(paper, block);
   HIDDEN = hiddenLines;
   try { return makeSet(state, built, marks, date, ptb); } finally { usePaper(DEFAULT_PAPER); HIDDEN = true; }
 }
@@ -1354,9 +1363,9 @@ function makeSet(state, built, marks, date, ptb = null) {
     for (const g of r.S.regions) if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key);
     const base = cloudBase(log, hash);
     const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
-    titleBlock(r.S, { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + SHEET.key.replace('-', ' ') });
-    revisionTable(r.S, log);
-    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
+    const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + SHEET.key.replace('-', ' ') };
+    if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb); else { titleBlock(r.S, tb); revisionTable(r.S, log); }
+    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });
   return { sheets, ref, gaCount: nGa, paper: SHEET.key };
 }

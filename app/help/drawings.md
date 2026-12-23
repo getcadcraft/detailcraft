@@ -3,7 +3,7 @@ title: General-arrangement and assembly drawings
 summary: Make plans, elevations and one assembly drawing per assembly mark from the model, on A4 to A1 or ANSI B to D sheets, issue them with revision letters, and download them as PDF, DWG or DXF.
 section: tasks
 order: 62
-keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, ansi b, ansi c, ansi d, tabloid, 11 x 17, 22 x 34, pdf, print, scale, title block, model ref
+keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, ansi b, ansi c, ansi d, tabloid, 11 x 17, 22 x 34, pdf, print, scale, title block, side title block, model ref
 ---
 
 Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole set from the model as it is now. Nothing is stored: change the model, open {{ui:Drawings}} again, and the set is made again.
@@ -34,6 +34,12 @@ Pick the size in the list at the top of the {{ui:Drawings}} window: {{ui:A4}}, {
 ## Weight and paint area
 
 The part list of an assembly drawing gives the weight and the surface to paint of each part, and their totals for one assembly. Both are gross, as in the phase report: holes, copes and the faces that touch in a joint are not taken off, and a tube counts its outside only.
+
+## Put the title block down the side
+
+Under {{ui:Title block}} in [DetailCraft settings](topic:settings#drawings), choose {{ui:Down the right side}} for the layout of the U.S. National CAD Standard. The strip has, from the top: the project, the sheet's title, its status, its revisions, boxes to sign for who drew, checked and approved it, and the drawing number. The boxes for who checked and approved are always left blank for people to sign.
+
+The status is the description of the sheet's last issue, for example "For approval" or "Issued for fabrication". A sheet never issued says so, and so does one that has changed since. Part drawings have no issues, so their strip has no status or revisions. Sheets less than 400 mm wide (such as A4) have no room for the strip and keep the block in the corner, and so do the drawings of concrete elements. The drawing has less width, so a long assembly may get a smaller scale, and sheets already issued show as changed.
 
 ## Issue drawings and revisions
 

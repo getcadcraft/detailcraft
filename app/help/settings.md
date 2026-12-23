@@ -3,7 +3,7 @@ title: DetailCraft settings
 summary: Start new members as US or European shapes, set how far Duplicate moves a copy, choose whether copies bring their connections, and show or hide bolts in the 3D view.
 section: reference
 order: 5
-keywords: settings, preferences, sheet size, paper size, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, search settings, find a setting
+keywords: settings, preferences, sheet size, paper size, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, search settings, find a setting
 ---
 
 Open {{ui:Settings}} with the gear in the app bar or {{key:Mod+,}}. The first tab, {{ui:DetailCraft}}, holds the settings that belong to this app; {{ui:General}} holds the ones every CadCraft app shares (theme, toolbar, panels). DetailCraft's settings exist only in the app: you change them here, they take effect at once, and this browser remembers them. They are not saved in your model file.
@@ -43,6 +43,8 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 ## Drawings
 
 **Sheet size**: the sheet drawings and shop drawings are made on, landscape: A4, A3 (the start), A2, A1, ANSI B, ANSI C or ANSI D. The {{ui:Drawings}} and shop drawing windows have the same list. See [General-arrangement and assembly drawings](topic:drawings).
+
+**Title block**: in the lower right corner (the start), or down the right side with the project, the status, the revisions and boxes to sign. See [General-arrangement and assembly drawings](topic:drawings#put-the-title-block-down-the-side).
 
 ## Rebar
 
