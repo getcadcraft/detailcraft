@@ -31,6 +31,13 @@ const CORE = stateCore({
   refs: (op) => { const out = new Set(); const walk = (v) => { if (typeof v === 'string' && /^m\d+$/.test(v)) out.add('e:members/#' + v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; if (op.path[0] !== 'members' && op.path[0] !== 'keptMarks') walk(op.v); return [...out]; },
 });
 
+/** Lists a model has only when there is something in them (model.js). They are compared as empty ones, so the first weld or kept mark goes out as one
+ *  record and not as the whole list, and two people who each add the first keep both; an emptied one is taken off again, as the model does. */
+const OPTIONAL = ['spotWelds', 'keptMarks'];
+const whole = (s) => ({ ...s, ...Object.fromEntries(OPTIONAL.map((k) => [k, s[k] || []])) });
+const diffOf = (a, b) => CORE.diff(whole(a), whole(b));
+const applyTo = (s, ops) => { CORE.apply(s, ops); for (const k of OPTIONAL) if (s[k] && !s[k].length) delete s[k]; return s; };
+
 export function createLive(getModel) {
   let client = null, g = 0, queued = false;
   const M = () => getModel();
@@ -60,7 +67,7 @@ export function createLive(getModel) {
     app: 'detailcraft', schema: SCHEMA,
     get client() { return client; },
     onLocalChange(cb) { live.report = cb; },
-    apply(ops) { CORE.apply(M().state, ops); adopt(); changed(); },
+    apply(ops) { applyTo(M().state, ops); adopt(); changed(); },
     invert(ops) { return CORE.invert(M().state, ops); },
     touched: (ops) => CORE.touched(ops),
     /** EG.41 (studio_PART_2; the adapter line from detail_PART_3): where a step landed. A DetailCraft model is one place, so the sheet is always ''
@@ -127,8 +134,8 @@ export function createLive(getModel) {
         if (client && top && top !== top0 && !top.live) {
           top.live = true;
           const a = JSON.parse(top.before), b = m.state;
-          const ops = CORE.diff(a, b);
-          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }; client.localChange({ label: label || '', ops: [mark, ...ops], inverse: [mark, ...CORE.diff(b, a)] }); }
+          const ops = diffOf(a, b);
+          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }; client.localChange({ label: label || '', ops: [mark, ...ops], inverse: [mark, ...diffOf(b, a)] }); }
         }
         return r;
       };
