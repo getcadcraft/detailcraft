@@ -13,7 +13,7 @@ import { cleanConcrete, rcOf, suggestFloors, floorWeights, seismicCases, rayleig
 import { checkRcFrame } from './rc-design.js';
 import { cleanSlab, slabDesign, slabProblems } from './slab-design.js';
 import { cleanPrestress, prestressCheck, prestressProblems, prestressValue, prestressLimit, prestressState, STRAND_TYPES } from './rc-prestress.js';
-import { utilRamp } from './frame-design.js';
+import { utilRamp, utilByPart } from './frame-design.js';
 import { generateCombos } from './frame-combos.js';
 
 const pct = (v) => (v === null || v === undefined || !Number.isFinite(v) ? '' : (Math.round(v * 1000) / 10).toFixed(1) + ' %');
@@ -73,13 +73,7 @@ export function concretePanel(ui) {
   function utilMap(res) {
     const r = ui.result();
     if (!res || !r?.frame) return null;
-    const out = new Map();
-    for (const [id, list] of r.frame.parts) {
-      let u = null;
-      for (const q of list) { const v = res.members[q.k]?.util; if (v !== null && v !== undefined) u = Math.max(u ?? 0, v); }
-      out.set(id, u);
-    }
-    return out;
+    return utilByPart(r.frame.parts, res.members);
   }
 
   // ---- combinations (ACI 318-19 5.3.1 takes the load combinations of ASCE 7) ----

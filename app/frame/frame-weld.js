@@ -42,7 +42,7 @@
  *   segmentCapacity(seg, mat, weld, na) → { ... }      checkWelds(model, sol, groups, weld, { design }) → { ok, code, edition, groups: [...], max, notes, clauses }
  *   perimeterSegments(shape, size, parts?) → segments (I, RHS, CHS shapes welded all round)      weldTables(res, t) → report tables
  */
-import { gradeProps, cleanDesign, DEFAULT_GRADE } from './frame-design.js';
+import { gradeProps, cleanDesign, memberSteel } from './frame-design.js';
 
 export const EDITION = { 'asce-aisc': 'ANSI/AISC 360-16 Chapter J', en: 'EN 1993-1-8:2005+AC:2009' };
 const SQRT2 = Math.SQRT2, SQRT3 = Math.sqrt(3);
@@ -152,12 +152,13 @@ export function segmentChecks(seg, f, W, mat) {
   return out;
 }
 
-/** Steel of one segment: its grade (or the group's), the weaker of grade and grade2 for fu (EN). */
-function segmentMaterial(seg, W) {
+/** Steel of one segment: its own grade, else the member's (`own`, frame-design.js memberSteel); the weaker of grade and grade2 for fu (EN). */
+function segmentMaterial(seg, W, own) {
   const code = W.code;
-  const g1 = gradeProps(code, seg.grade || W.grade, seg.t || 0), g2 = seg.grade2 ? gradeProps(code, seg.grade2, 0) : g1;
+  if (!seg.grade && own.error) return { error: own.error };
+  const g1 = seg.grade ? gradeProps(code, seg.grade, seg.t || 0) : own, g2 = seg.grade2 ? gradeProps(code, seg.grade2, 0) : g1;
   if (!g1 || !g2) return { error: 'no-grade' };
-  const grade = seg.grade || W.grade, grade2 = seg.grade2 || grade;
+  const grade = seg.grade || own.grade, grade2 = seg.grade2 || grade;
   const fu = fin(seg.fu) && seg.fu > 0 ? seg.fu : Math.min(g1.fu, g2.fu), fy = Math.min(g1.fy, g2.fy);   // seg.fu: the user's own value (mill certificate) wins
   let betaW = null;
   if (code === 'en' && seg.kind === 'fillet' && W.betaW === null) {
@@ -208,7 +209,7 @@ export function checkWelds(model, sol, groups, weldIn, { n = 0 } = {}) {
     const segs = (g.segments || []).filter((s) => ['fillet', 'cjp'].includes(s.kind) && fin(s.size) && s.size > 0 && [s.y1, s.z1, s.y2, s.z2].every(fin) && segLen(s) > 0);
     if (k === undefined) { res.push({ ...row, status: 'not-checked', util: null, why: 'no-member' }); continue; }
     if (!segs.length) { res.push({ ...row, status: 'not-checked', util: null, why: 'no-segments' }); continue; }
-    const mats = segs.map((s) => segmentMaterial(s, W));
+    const own = memberSteel(model, model.members[k], W.design), mats = segs.map((s) => segmentMaterial(s, W, own));
     const bad = mats.find((m) => m.error);
     if (bad) { res.push({ ...row, status: 'not-checked', util: null, why: bad.error }); continue; }
     const P = groupProps(segs);
@@ -236,7 +237,7 @@ export function checkWelds(model, sol, groups, weldIn, { n = 0 } = {}) {
       perSet.push({ set: cb.id, name: cb.name, util: setWorst.ratio, centroid: F.c, worst: setWorst });
       if (setWorst.ratio > row.util || !row.governs) { row.util = setWorst.ratio; row.set = cb.id; row.setName = cb.name; row.governs = { segment: setWorst.segment, s: setWorst.s, check: setWorst.id, clause: setWorst.clause, demand: setWorst.demand, capacity: setWorst.capacity, unit: setWorst.unit, f: setWorst.f }; }
     }
-    row.sets = perSet; row.segments = segRows; row.status = row.util > 1 ? 'fail' : 'ok';
+    row.sets = perSet; row.segments = segRows; row.status = row.util > 1 ? 'fail' : 'ok'; row.grade = own.grade || '';
     res.push(row);
   }
   const checked = res.filter((r) => r.util !== null);
@@ -289,7 +290,7 @@ export function weldTables(res, t) {
   T.push({ title: t('frame.weld.title'), head: [t('frame.rep.item'), t('frame.rep.value')], numeric: [], rows: [
     [t('frame.weld.not-reviewed'), ''],
     [t('frame.weld.code'), res.edition],
-    [t('frame.weld.steel'), W.grade + (W.code === 'asce-aisc' ? ' · F_EXX ' + W.fexx + ' MPa' : ' · γM2 ' + W.na.steel.gammaM2)],
+    [t('frame.weld.steel'), ([...new Set(res.groups.map((g) => g.grade).filter(Boolean))].join(', ') || W.grade) + (W.code === 'asce-aisc' ? ' · F_EXX ' + W.fexx + ' MPa' : ' · γM2 ' + W.na.steel.gammaM2)],
     [t('frame.weld.method'), t('frame.weld.method-text-' + W.code)],
     [t('frame.weld.not-built'), t('frame.weld.not-built-text')],
     [t('frame.weld.counts'), t('frame.weld.counts-text', { n: res.counts.groups - res.counts.notChecked, bad: res.counts.failed, skip: res.counts.notChecked, combos: res.counts.combos })],

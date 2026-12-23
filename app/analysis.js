@@ -37,7 +37,7 @@
  *   sectionsOf(state) → [{ name, A, Iy, Iz }]  the sections the drawn members use
  * state.analysis.concrete (0.8 SU.1056, frame/frame-concrete.js): concrete sections, floors (rigid diaphragms by height) and seismic
  * settings. A floor listed there becomes `diaphragms` of the analytical model; a model with none is analysed exactly as before.
- * Results per drawn member: frame-panel.js partResults(frame.parts, sol, key); the panel itself: analysis-ui.js.
+ * Results per drawn member: frame-panel.js partResults(frame.parts, sol, key, frame.model); the panel itself: analysis-ui.js.
  */
 import { getProfile, outline } from './profiles.js';
 import { isBeamEnd } from './connections.js';
@@ -148,7 +148,7 @@ export function frameOf(state, analysis) {
       if (k === 0 && pinS) rel.i = [...(m.type === 'brace' && pinE ? RELEASES.truss : RELEASES.pinned)];
       if (k + 2 === at.length && pinE) rel.j = [...RELEASES.pinned];
       const id = m.id + (at.length > 2 ? '.' + (k + 1) : '');
-      members.push({ id, i: ni.id, j: nj.id, section: sec.id, material: mat.id, roll: (m.rotation || 0) + (sec.roll || 0), rel, from: { app: 'detailcraft', ref: m.name || m.id } });
+      members.push({ id, i: ni.id, j: nj.id, section: sec.id, material: mat.id, roll: (m.rotation || 0) + (sec.roll || 0), rel, from: { app: 'detailcraft', ref: m.name || m.id, part: m.id } });
       list.push({ k: members.length - 1, s0, s1 });
     }
     parts.set(m.id, list);

@@ -55,7 +55,7 @@ If the frame can move without bending anything — a mechanism, such as pinned b
 
 ## Signs
 
-N > 0 is tension. My > 0 puts the member's local −z side in tension: a beam sagging under gravity has My > 0. Mz > 0 puts the local −y side in tension. Deflection is measured from the straight line between the member's ends. A member's local z points up (for a column: along X); its local axes turn with the member's rotation.
+N > 0 is tension. My > 0 puts the member's local −z side in tension: a beam sagging under gravity has My > 0. Mz > 0 puts the local −y side in tension. Deflection is measured from the straight line between the member's ends, or between two joints along it when that is worse for its length; a free end is measured from the point it hangs from. A member's local z points up (for a column: along X); its local axes turn with the member's rotation.
 
 ## The report
 

@@ -38,7 +38,7 @@ Si el marco puede moverse sin flexionar nada (un mecanismo, como bases articulad
 
 ## Signos
 
-N > 0 es tensión. My > 0 pone en tensión el lado −z local del miembro: una viga que se hunde bajo gravedad tiene My > 0. Mz > 0 pone en tensión el lado −y local. La deflexión se mide desde la línea recta entre los extremos del miembro. El eje z local de un miembro apunta hacia arriba (para una columna, a lo largo de X); sus ejes locales giran con la rotación del miembro.
+N > 0 es tensión. My > 0 pone en tensión el lado −z local del miembro: una viga que se hunde bajo gravedad tiene My > 0. Mz > 0 pone en tensión el lado −y local. La deflexión se mide desde la línea recta entre los extremos del miembro, o entre dos nudos a lo largo de él cuando eso es peor para su longitud; un extremo libre se mide desde el punto del que cuelga. El eje z local de un miembro apunta hacia arriba (para una columna, a lo largo de X); sus ejes locales giran con la rotación del miembro.
 
 ## El informe
 

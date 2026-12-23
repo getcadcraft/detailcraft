@@ -2,7 +2,7 @@
 title: Revisar miembros de acero según un código de diseño
 summary: Genere combinaciones de carga según ASCE 7 o EN 1990, revise cada perfil I de acero según AISC 360 o EN 1993-1-1 y vea qué parte de su capacidad usa cada miembro. Es una ayuda hasta que un ingeniero lo haya revisado.
 keywords: diseño, revisión de diseño, diseño de acero, utilización, capacidad, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocódigo, combinaciones de carga, LRFD, Anexo Nacional, pandeo, pandeo lateral-torsional, cortante, flexión, interacción, estructural, estudiantes, ingeniero
-from: d8a90e40
+from: bbff95fd
 ---
 
 Después de ejecutar el análisis, el bloque {{ui:Revisiones de diseño}} de la pestaña {{ui:Análisis}} convierte sus fuerzas en un veredicto para cada miembro de acero: qué parte de su capacidad usa la combinación más desfavorable.
@@ -18,7 +18,7 @@ Es una **ayuda hasta que un ingeniero lo haya revisado**. Usa solo fuerzas de pr
 - **ASCE 7 + AISC 360** (EE. UU., LRFD): las combinaciones de carga de ASCE 7-16 §2.3.1 y las revisiones de miembros de ANSI/AISC 360-16.
 - **EN 1990 + EN 1993-1-1** (Eurocódigo): las combinaciones de EN 1990 (Ec. 6.10, o 6.10a y 6.10b) y las revisiones de miembros de EN 1993-1-1.
 
-Luego elija el {{ui:Grado del acero}} (A992, A36 y otros; o S235 a S450, con la resistencia de fluencia inferior por encima de 40 mm).
+Luego elija el {{ui:Grado del acero}} (A992, A36 y otros; o S235 a S450, con la resistencia de fluencia inferior por encima de 40 mm). Es para los miembros cuyo material no nombra un acero: un miembro dibujado en A36 se revisa como A36, y uno cuyo material no es un acero del código elegido aparece como *sin revisar*.
 
 ## Generar las combinaciones
 
@@ -35,7 +35,7 @@ Las revisiones, con la cláusula que sigue cada una (se listan en el informe):
 - tensión, compresión con pandeo por flexión y por torsión, flexión alrededor de ambos ejes con pandeo lateral-torsional, cortante, y flexión con fuerza axial;
 - deflexión de las combinaciones de servicio contra el {{ui:Límite de deflexión}} que defina (L/360 para empezar; es un valor del proyecto, no del código).
 
-**Longitudes.** La longitud arriostrada es una proporción de cada tramo analizado (1 = sin arriostrar); los arriostramientos se toman equidistantes desde el inicio. Los factores K multiplican la longitud para el pandeo. Una unión donde llega otro miembro divide un miembro, y cada tramo se revisa con su propia longitud, como si estuviera arriostrado en ese punto.
+**Longitudes.** La longitud arriostrada es una proporción de cada tramo analizado (1 = sin arriostrar); los arriostramientos se toman equidistantes desde el inicio. Los factores K multiplican la longitud para el pandeo. Una unión donde llega otro miembro divide un miembro, y cada tramo se revisa con su propia longitud, como si estuviera arriostrado en ese punto. Un punto donde solo actúa una carga no arriostra nada.
 
 ## Lo que no se revisa
 
