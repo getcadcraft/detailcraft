@@ -2162,6 +2162,7 @@
   "build.err.cut-plane": "El plano de corte de un inglete discurre a lo largo de este miembro, por lo que su extremo no puede cortarse por él.",
   "nc.refusal.endcut": "{profile} tiene un extremo a inglete: la exportación DSTV solo escribe extremos cortados por plano en perfiles en I.",
   "shopdwg.endcut": "{end}: corte a inglete a {web}° de la escuadra en el alma, {flange}° a través de las alas",
+  "shopdwg.endcut.plate": "{end}: corte a {across}° de la escuadra a lo ancho, {thick}° en el espesor",
   "shopdwg.end.start": "Al inicio",
   "shopdwg.end.end": "Al final",
   "input.cmd.connect.mitre": "Inglete",
@@ -5448,6 +5449,5 @@
   "frame.ps.f.w-l": "Sobrecarga de uso (kN/m)",
   "frame.ps.class.u": "Clase U: sin fisurar en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin fisurar y fisurada.",
-  "frame.ps.class.c": "Clase C: fisurada en servicio.",
-  "shopdwg.endcut.plate": "{end}: corte a {across}° de la escuadra a lo ancho, {thick}° en el espesor"
+  "frame.ps.class.c": "Clase C: fisurada en servicio."
 }

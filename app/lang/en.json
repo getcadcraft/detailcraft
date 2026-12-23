@@ -2292,6 +2292,7 @@
   "build.err.cut-plane": "A miter's cut plane runs along this member, so its end cannot be cut on it.",
   "nc.refusal.endcut": "{profile} has a miter end: DSTV export writes plane-cut ends on I-shapes only.",
   "shopdwg.endcut": "{end}: miter cut {web}° from square in the web, {flange}° across the flanges",
+  "shopdwg.endcut.plate": "{end}: cut {across}° from square across the width, {thick}° through the thickness",
   "shopdwg.end.start": "At the start",
   "shopdwg.end.end": "At the end",
   "input.cmd.connect.mitre": "Miter",
@@ -5579,6 +5580,5 @@
   "frame.ps.f.w-l": "Live load (kN/m)",
   "frame.ps.class.u": "Class U: uncracked in service.",
   "frame.ps.class.t": "Class T: in transition between uncracked and cracked.",
-  "frame.ps.class.c": "Class C: cracked in service.",
-  "shopdwg.endcut.plate": "{end}: cut {across}° from square across the width, {thick}° through the thickness"
+  "frame.ps.class.c": "Class C: cracked in service."
 }
