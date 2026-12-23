@@ -43,14 +43,14 @@ import { memberExtremes, solveFrame } from './frame-solve.js';
 import { reportData, reportTables, reportCsv, totalDirection, KN, KNM } from './frame-report.js';
 import { reportPdf } from './frame-pdf.js';
 import { toCraftScript } from './frame-craft.js';
-import { generateCombos } from './frame-combos.js';
+import { generateCombos, madeNotes } from './frame-combos.js';
 import { cleanDesign, checkFrame, designTables, utilRamp, GRADES, DEFAULT_GRADE } from './frame-design.js';
 import { cleanConcrete } from './frame-concrete.js';
 import { PLATE_MODES, plateTables } from './plate-draw.js';
 import { concretePanel } from './frame-concrete-panel.js';
 import { analyticalPanel } from './frame-analytical-panel.js';      // 0.14 MW.388: Analytical model block (show before a run, locks, JSON)
 import { normalLocks } from './frame-analytical.js';
-import { loadsPanel, cleanLoads } from './frame-loads-panel.js';      // 0.9 SU.1056b: Wind, Seismic site and ASCE 7 combinations blocks
+import { loadsPanel, cleanLoads, seismicFactors } from './frame-loads-panel.js';      // 0.9 SU.1056b: Wind, Seismic site and ASCE 7 combinations blocks
 import { breakFrame } from './frame-breakit.js';
 import { checkWelds, weldTables, FEXX_E70 } from './frame-weld.js';      // 0.10 SU.1811: Weld checks block
 import { jointWelds } from './frame-members.js';
@@ -610,13 +610,13 @@ export function framePanel(host) {
   function makeCombos() {
     const a = current(), D = cleanDesign(a.design);
     if (D.code === 'none') { host.print(t('frame.des.err.no-code')); return; }
-    const gen = generateCombos(D.code, a.cases.map((c) => ({ id: c.id, name: c.name, kind: c.kind })), { na: D.na.combos, eq: D.eq });
+    const gen = generateCombos(D.code, a.cases.map((c) => ({ id: c.id, name: c.name, kind: c.kind })), { na: D.na.combos, eq: D.eq, ...seismicFactors(a) });
     if (!gen.combos.length) { host.print(t('frame.des.err.no-made')); return; }
     change(t('frame.des.undo-gen'), (x) => {
       x.combos = [...x.combos.filter((c) => !c.limit), ...gen.combos];
       x.design = D;
     });
-    host.print(t('frame.des.made', { n: gen.combos.length, clause: D.code === 'en' ? 'EN 1990' : 'ASCE 7' }) + (gen.warnings.some((w) => w.code === 'other-skipped') ? ' ' + t('frame.des.other-skipped') : ''));
+    host.print(t('frame.des.made', { n: gen.combos.length, clause: D.code === 'en' ? 'EN 1990' : 'ASCE 7' }) + (gen.warnings.some((w) => w.code === 'other-skipped') ? ' ' + t('frame.des.other-skipped') : '') + madeNotes(gen, t));
   }
   function runDesign() {
     const a = current(), D = cleanDesign(a.design);

@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+/* SPDX-License-Identifier: Apache-2.0 */
+/**
+ * test-detailcraft-load-combos.mjs — load combinations: one wind at a time, uplift, the earthquake both ways, cases made again, wind heights, against hand calculations.
+ * No browser, invented models only.
+ *   node bin/test-detailcraft-load-combos.mjs [--build dev]
+ */
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const bi = process.argv.indexOf('--build');
+const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? process.argv[bi + 1] : 'dev');
+const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
+const { init, t, has } = await load('i18n.js');
+init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
+const AN = await load('analysis.js');
+const FC = await load('frame/frame-combos.js');
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); } };
+const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b} (tol ${tol})`);
+/** Each block on its own: one that throws is one failure, the others still run. */
+const part = async (name, fn) => { try { await fn(); } catch (e) { fail++; console.log(`FAIL ${name} threw: ${e.stack.split('\n').slice(0, 2).join(' | ')}`); } };
+
+const mem = (id, type, profile, start, end, o = {}) => ({ id, name: id, type, profile, start, end, rotation: 0, material: 'A992', ...o });
+const st = (members, o = {}) => ({ name: 't', members, connections: [], profiles: [], plates: [], ...o });
+
+await part('combinations', async () => {
+  const cs = (...k) => k.map((x, i) => ({ id: x.toUpperCase() + i, name: x + i, kind: x })), gen = (code, list, o) => FC.generateCombos(code, list, o).combos;
+  const f = (c, id) => c.factors.find((x) => x.case === id)?.f ?? 0;
+  // EN 1990: dead, live, wind to +X and to −X. Two opposite winds must not cancel, and the live load must not hold the roof down
+  const en = gen('en', cs('dead', 'live', 'wind', 'wind'));
+  ok(en.every((c) => !(f(c, 'WIND2') && f(c, 'WIND3'))), 'one wind at a time');
+  ok(en.some((c) => c.limit === 'strength' && f(c, 'DEAD0') === 1 && f(c, 'WIND2') === 1.5 && !f(c, 'LIVE1')), 'uplift: 1.0 G + 1.5 W with no live load');
+  ok(en.some((c) => f(c, 'DEAD0') === 1.35 && f(c, 'LIVE1') === 1.5 && Math.abs(f(c, 'WIND3') - 0.9) < 1e-9), 'and 1.35 G + 1.5 Q + 1.5 · 0.6 W is still there');
+  for (const code of FC.CODES) { const e = gen(code, cs('dead', 'seismic')).map((c) => f(c, 'SEISMIC1')); ok(e.some((x) => x > 0) && e.some((x) => x < 0), code + ': the earthquake pushes either way'); }
+  // ASCE 7 with SDS 1.0, rho 1.3: 1.2 + 0.2 = 1.4 D, 0.9 − 0.2 = 0.7 D, 1.3 E
+  const us = gen('asce-aisc', cs('dead', 'seismic'), { SDS: 1, rho: 1.3 });
+  for (const D of [1.4, 0.7]) for (const E of [1.3, -1.3]) ok(us.some((c) => Math.abs(f(c, 'DEAD0') - D) < 1e-9 && f(c, 'SEISMIC1') === E), `${D} D and ${E} E`);
+  // with too many, what goes first is a combination with some companions left out, never a kind of combination
+  const many = FC.generateCombos('en', cs('dead', 'live', 'snow', 'roof', ...Array(12).fill('wind')));
+  ok(many.combos.length === 190 && many.warnings.some((w) => w.code === 'too-many') && many.combos.some((c) => c.limit === 'service'), 'more than 190'); ok(has('frame.des.too-many'), 'and it is said');
+});
+
+await part('cases made again', async () => {
+  const { replaceCases } = await load('frame/frame-concrete.js');
+  const x = { cases: [{ id: 'D' }, { id: 'WX1', gen: 'wind', v: 1 }, { id: 'WY1', gen: 'wind' }], combos: [{ id: 'a', name: 'a', factors: [{ case: 'D', f: 1.2 }, { case: 'WX1', f: 1 }] }, { id: 'b', name: 'b', limit: 'strength', factors: [{ case: 'D', f: 0.9 }, { case: 'WY1', f: 1 }] }] };
+  const put = replaceCases(x, 'wind', [{ id: 'WX1', gen: 'wind', v: 2 }]);
+  ok(x.cases.length === 2 && x.cases[1].v === 2 && x.combos.length === 1 && x.combos[0].factors.length === 2, 'the wind keeps its factor when it is made again');
+  ok(put.removed.length === 1 && put.removed[0].name === 'b', 'a combination whose case is gone is taken out and named, not left without its wind');
+});
+
+await part('wind made again in the panel', async () => {
+  // a box with one floor, wind at 50 and then 70 m/s
+  const L = 6000, h = 4000, xy = [[0, 0], [L, 0], [L, L], [0, L]], out = [], btns = {};
+  const box = st([...xy.map(([a, b], i) => mem('c' + i, 'column', 'W14x90', [a, b, 0], [a, b, h])), ...xy.map(([a, b], i) => mem('b' + i, 'beam', 'W12x26', [a, b, h], [...xy[(i + 1) % 4], h]))]);
+  let A = AN.cleanAnalysis({ ...AN.ANALYSIS_DEFAULTS(), concrete: { floors: [{ id: 'F1', name: 'F1', z: h, w: 100 }] }, loads: { wind: { V: 50, vUnit: 'ms' }, site: { Ss: 1, S1: 0.3, siteClass: 'C', mp: { periods: [0, 0.2, 1], ordinates: [0.4, 1, 0.3] } } } }), res = null;
+  const inputs = {}, ui = { el: (tag, at) => { if (at?.['data-fa-site']) inputs[at['data-fa-site']] = at; return {}; }, t, C: {}, host: { print: (s) => out.push(s), version: () => 1 }, btn: (label, fn) => { btns[label] = fn; return {}; }, current: () => A, change: (l, fn) => { const y = structuredClone(A); fn(y); A = AN.cleanAnalysis(y); }, rerender() {}, result: () => res, stale: () => false, run: () => (res = AN.analyse(box, A)) };
+  for (const k of ['sel', 'head', 'field', 'note', 'link', 'table', 'td']) ui[k] = () => ({});
+  const panel = (await load('frame/frame-loads-panel.js')).loadsPanel(ui), press = (key) => { panel.blocks(); btns[t(key)](); };
+  const shear = () => { ui.run(); return Math.max(...A.combos.filter((c) => c.limit).map((c) => Math.abs(res.sol.results['combo:' + c.id].reacted[0]))); };
+  ui.run(); press('frame.ld.w.make'); press('frame.ld.c.make'); const V1 = shear();
+  A.loads.wind.V = 70; press('frame.ld.w.make');
+  ok(V1 > 1000, 'there is wind'); near(shear() / V1, (70 / 50) ** 2, 0.001, 'the combinations follow V²');
+  panel.blocks(); inputs.Ss.onchange({ target: { value: '0.5' } });
+  ok(A.loads.site.Ss === 0.5 && !A.loads.site.mp, 'another Ss drops the spectrum looked up for the old one');
+});
+
+await part('wind height', async () => {
+  const W = await load('frame/wind-asce7.js');
+  const T = [0, -10000, 10000].map((base) => W.windStories({ V: 50, exposure: 'C', floors: [4000, 8000, 12000].map((z, i) => ({ id: i, z: base + z })), base, B: 10000, L: 10000 }).total);
+  near(T[1], T[0], 1e-6, 'the same wind on a model drawn 10 m lower'); near(T[2], T[0], 1e-6, 'or higher');
+});
+
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
