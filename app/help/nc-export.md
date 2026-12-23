@@ -13,7 +13,7 @@ DetailCraft writes one DSTV NC file (`.nc1`) per part mark, for I-shapes, channe
 1. Clear the {{ui:Problems}} tab first: a connection that could not be built adds no holes.
 2. Save the model ({{key:Mod+S}}), so the NC files match a saved model.
 3. Choose {{ui:NC files}} in the {{ui:Output}} group.
-4. The browser downloads `<name> NC.zip`. The status bar says how many files it holds, and lists any marks it did not write (an angle or a round tube with a cope).
+4. The browser downloads `<name> NC.zip`. The status bar says how many files it holds, and lists any marks it did not write (an angle or a round tube with a cope, or a part with a hole on a face it does not have).
 
 Inside the zip each file is named by its part mark: `b1.nc1`, `c1.nc1`, `p1.nc1` … The zip is uncompressed and opens with any zip tool.
 
@@ -31,6 +31,7 @@ Field by field, with the face and coordinate rules: [NC file fields](topic:nc1-f
 
 - Angles and round tubes with a cope: no NC file. Their marks are listed in the status bar.
 - Holes in round tubes (DetailCraft does not make any).
+- A part with a hole on a face its section does not have, for example a top flange hole left on a beam whose profile was changed to an angle: no NC file, so the hole is never drilled in another face. The {{ui:Problems}} tab says which part; remove the hole and add it again.
 - Inner contours, part markings (scribing) and saw angles other than square. A plate's weld edge preparation is written as the standard's angle and distance and as header text; a countersunk hole is a plain hole with a header text line ([Weld edge preparation](topic:weld-preparation)).
 - Slotted holes (DetailCraft has round holes only).
 

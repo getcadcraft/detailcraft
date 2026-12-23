@@ -242,7 +242,7 @@ export function build(rec0, { profileOf = () => null } = {}) {
           const xloc = dx * cosA + dz * sinA, v = -dx * sinA + dz * cosA;
           const y = stp.rotation === 180 ? -v : v;
           if (Math.abs(y) > sd / 2 - 15) problems.push({ code: 'hole-edge', fills: { part: stp.key, tread: j } });
-          stp.holes.push({ face: 'web', x: r1(xloc), y: r1(y), d: tr.bolt + 2, tread: j });
+          stp.holes.push({ face: isPL ? 'plate' : 'web', x: r1(xloc), y: r1(y), d: tr.bolt + 2, tread: j });
         }
       }
     }

@@ -65,7 +65,7 @@ const write = (name, part) => {
       let id;
       m.change('s', (tx) => {
         id = tx.addMember({ type: 'beam', profile: nm, start: [0, 0, 0], end: [2000, 0, 0] });
-        if (k !== 'CHS') for (const h of HOLES) { try { tx.addHole(id, h); } catch { /* not on this kind */ } }
+        if (k !== 'CHS') for (const h of HOLES) if (!Pr.missesSteel(Pr.getProfile(nm), h)) tx.addHole(id, h);
         if (k !== 'L' && k !== 'CHS') tx.addCut(id, { kind: 'cope', end: 'start', side: 'top', length: 80, depth: 20 });
       });
       const part = build(m.state).byId.get(id);

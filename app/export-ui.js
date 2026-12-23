@@ -83,7 +83,7 @@ export function mountExports(ctx) {
     const enc = new TextEncoder();
     try {
       const r = await window.ccSendToMachine({ app: 'detailcraft', kind: 'nc1', files: files.map((f) => ({ name: f.name, bytes: typeof f.data === 'string' ? enc.encode(f.data) : f.data })), note: ctx.model.state.name });
-      if (r && r.ok) print(tr('ncsend.done', { n: r.sent ?? files.length }) + (skipped.length ? ' ' + tr('app.export.nc.skipped2', { marks: skipped.join(', ') }) : '') + ' ' + tr('app.export.nc.check'));
+      if (r && r.ok) print(tr('ncsend.done', { n: r.sent ?? files.length }) + (skipped.length ? ' ' + tr('app.export.nc.skipped3', { marks: skipped.join(', ') }) : '') + ' ' + tr('app.export.nc.check'));
       else if (r && r.cancelled) print(tr('ncsend.cancelled'));
       else print(tr('ncsend.failed', { error: String((r && r.error) || '') }));
     } catch (err) { print(tr('ncsend.failed', { error: String(err && err.message || err) })); }
@@ -117,7 +117,7 @@ export function mountExports(ctx) {
     const { files, skipped } = ncFiles();
     if (!files.length) { print(tr(ctx.built.parts.length ? 'app.export.nc.none2' : 'app.export.nothing')); return; }
     download(safeName() + ' NC.zip', new Blob([zip(files)], { type: 'application/zip' }));
-    print(tr('app.export.nc.done', { n: files.length }) + (skipped.length ? ' ' + tr('app.export.nc.skipped2', { marks: skipped.join(', ') }) : '') + ' ' + tr('app.export.nc.check'));
+    print(tr('app.export.nc.done', { n: files.length }) + (skipped.length ? ' ' + tr('app.export.nc.skipped3', { marks: skipped.join(', ') }) : '') + ' ' + tr('app.export.nc.check'));
   }
   // NC files: with an add-on that writes another file set switched on (window.ccAddons.exporters()), ask which; with none, the DSTV files at once, as before
   function exportNc() {

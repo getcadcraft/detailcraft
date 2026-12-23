@@ -35,7 +35,8 @@
  *   RO round HSS: the p. 9 header has no column for tubes; written as height D, flange width D, both thicknesses t,
  *      radius 0, and one contour, the tube seen from the front (v): L × D. No holes (DetailCraft has no tube holes).
  * A plate with an outline (FX.852) has its true contour in AK (arcs by their radius) and its cutouts in IK.
- * Copes on channels and RHS are notched like an I's; an angle or a round tube with a cope is refused, and so is a round tube with holes.
+ * Copes on channels and RHS are notched like an I's; an angle or a round tube with a cope is refused, and so is a round tube with holes
+ * and any part with a hole on a face its section does not have.
  * Mitre ends (0.7.1 71.20, I-shapes only: DetailCraft makes them only on I-shapes): the header's skew cut angles (p. 9: "must be
  * given in any case"; web cuts as seen on the front face, flange cuts on the bottom face; positive anti-clockwise, p. 6 — from the
  * p. 9 figure, a start whose top reaches further out than its bottom is +), and the contours follow the cut: the web's at its
@@ -50,7 +51,7 @@
  * Not written: markings (SI), saw cuts, unrolled hole positions on round tubes, bevels on anything but plates.
  */
 
-import { STEEL_DENSITY as STEEL_KG_PER_M3 } from './profiles.js';
+import { STEEL_DENSITY as STEEL_KG_PER_M3, missesSteel } from './profiles.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
 import { radiusOf, reverseLoop, rectOutline } from './plate.js';
@@ -69,6 +70,7 @@ export function ncRefusal(part) {
   if (part.endCuts && k !== 'I') return t('nc.refusal.endcut', { profile: part.profileName });
   // a round tube's holes would need their places unrolled on the tube (not written yet): refused, never written as NaN (it was, up to 0.13)
   if (k === 'CHS' && (part.holes || []).length) return t('nc.refusal.tube-holes', { profile: part.profileName });
+  if (CODE[k] && (part.holes || []).some((h) => missesSteel(part.profile, h))) return t('nc.refusal.hole-face', { profile: part.profileName });   // it would be drilled in another face
   if (CODE[k]) return null;
   return t('nc.refusal.profile', { profile: part.profileName });
 }
