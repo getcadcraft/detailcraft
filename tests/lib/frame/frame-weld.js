@@ -25,7 +25,8 @@
  * Capacity per unit length, by code (`weld.code`; the same two families as frame-design.js):
  *   'asce-aisc'  ANSI/AISC 360-16 Chapter J.   Fillet (J2.4(a), Eq. J2-4, J2-5): φ R_n/l = 0.75 · F_nw · a, F_nw = 0.60 F_EXX (1.0 + 0.50 sin^1.5 θ), θ the
  *               angle between the resultant and the weld axis (0 = longitudinal). Base metal (J4.2(b) shear rupture, only when the segment names the part
- *               thickness `t`): φ 0.60 F_u t, φ = 0.75. CJP butt (Table J2.5): tension or compression normal to the weld axis, base metal: φ 0.90 F_y t; shear
+ *               thickness `t`): φ 0.60 F_u t, φ = 0.75. Two fillets on the two faces of one plate (`pair`, set by perimeterSegments for the web and
+ *               the flanges of an I section) load the same thickness: each has t / 2. CJP butt (Table J2.5): tension or compression normal to the weld axis, base metal: φ 0.90 F_y t; shear
  *               on the effective area, base metal: φ 0.60 F_y t with φ = 1.00 (J4.2(a)).
  *  'en'         EN 1993-1-8:2005 (+AC:2009).  Fillet, simplified method §4.5.3.3 (Eq. 4.3 / 4.4): F_w,Rd = f_vw,d · a, f_vw,d = (f_u / sqrt 3) / (β_w γ_M2),
  *               f_u the lower of the parts' ultimate strengths, β_w from Table 4.1, γ_M2 from the National Annex value kept in `design.na.steel`.
@@ -132,7 +133,7 @@ export function segmentChecks(seg, f, W, mat) {
       const sinT = q > 1e-12 ? Math.sqrt(Math.max(0, 1 - Math.min(1, qL / q) ** 2)) : 0;     // θ: the angle between the resultant and the weld axis
       const Fnw = 0.60 * W.fexx * (1 + 0.5 * Math.pow(sinT, 1.5));
       add('fillet-weld', 'AISC 360-16 §J2.4(a), Eq. J2-4, J2-5', q, 0.75 * Fnw * a, 'N/mm');
-      if (seg.t > 0 && mat.fu) add('base-shear', 'AISC 360-16 §J4.2(b)', q, 0.75 * 0.60 * mat.fu * seg.t, 'N/mm');
+      if (seg.t > 0 && mat.fu) add('base-shear', 'AISC 360-16 §J4.2(b)', q, 0.75 * 0.60 * mat.fu * (seg.pair ? seg.t / 2 : seg.t), 'N/mm');
     } else {
       const beta = W.betaW ?? mat.betaW;
       add('fillet-weld', 'EN 1993-1-8 §4.5.3.3, Eq. (4.3), (4.4)', q, mat.fu / SQRT3 / (beta * W.na.steel.gammaM2) * a, 'N/mm');
@@ -257,15 +258,15 @@ export function checkWelds(model, sol, groups, weldIn, { n = 0 } = {}) {
  */
 export function perimeterSegments(shape, size, { parts = 'all', t = undefined, kind = 'fillet', grade = undefined, grade2 = undefined } = {}) {
   const S = [];
-  const add = (y1, z1, y2, z2, tt) => S.push({ id: 'w' + (S.length + 1), kind, size, y1, z1, y2, z2, ...(tt ? { t: tt } : {}), ...(grade ? { grade } : {}), ...(grade2 ? { grade2 } : {}) });
+  const add = (y1, z1, y2, z2, tt, pair) => S.push({ id: 'w' + (S.length + 1), kind, size, y1, z1, y2, z2, ...(tt ? { t: tt } : {}), ...(grade ? { grade } : {}), ...(grade2 ? { grade2 } : {}), ...(pair ? { pair } : {}) });
   if (shape.kind === 'I') {
     const { d, bf, tw, tf } = shape, r = shape.r || 0, h = d / 2;
     if (parts !== 'web') for (const sg of [1, -1]) {
-      add(-bf / 2, sg * h, bf / 2, sg * h, tf);                                        // flange outside
+      add(-bf / 2, sg * h, bf / 2, sg * h, tf, true);                                  // flange outside
       const zi = sg * (h - tf);
-      add(-bf / 2, zi, -(tw / 2 + r), zi, tf); add(tw / 2 + r, zi, bf / 2, zi, tf);    // flange inside, either side of the web
+      add(-bf / 2, zi, -(tw / 2 + r), zi, tf, true); add(tw / 2 + r, zi, bf / 2, zi, tf, true);    // flange inside, either side of the web
     }
-    if (parts !== 'flanges') for (const sy of [1, -1]) add(sy * tw / 2, -(h - tf - r), sy * tw / 2, h - tf - r, tw);
+    if (parts !== 'flanges') for (const sy of [1, -1]) add(sy * tw / 2, -(h - tf - r), sy * tw / 2, h - tf - r, tw, true);
   } else if (shape.kind === 'RHS') {
     const { h, b } = shape;
     add(-b / 2, h / 2, b / 2, h / 2, t); add(b / 2, h / 2, b / 2, -h / 2, t); add(b / 2, -h / 2, -b / 2, -h / 2, t); add(-b / 2, -h / 2, -b / 2, h / 2, t);
