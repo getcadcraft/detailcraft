@@ -18,6 +18,8 @@
 import { pack, unpack, joinPageInvite } from './live-client.js';
 import { stateCore, messages, canonical } from './live-state.js';
 import { t } from './i18n.js';
+import { pngSize } from './areaclip.js';
+import { idsHash } from './ids/record.js';
 import { attachPresence, threeView, pointsBox } from './live-presence.js';
 import { threeFollow } from './live-follow.js';   // 0.9 ED.1: follow a view (the camera)
 
@@ -31,23 +33,36 @@ const CORE = stateCore({
   refs: (op) => { const out = new Set(); const walk = (v) => { if (typeof v === 'string' && /^m\d+$/.test(v)) out.add('e:members/#' + v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; if (op.path[0] !== 'members' && op.path[0] !== 'keptMarks') walk(op.v); return [...out]; },
 });
 
+/** Every id in the model, whatever it is of (members, holes, pictures, plant steel, concrete …): a letter and a number. */
+function eachId(v, see) {
+  if (Array.isArray(v)) v.forEach((x) => eachId(x, see));
+  else if (v && typeof v === 'object') { if (typeof v.id === 'string' && /^[a-z]\d+$/.test(v.id)) see(v.id); for (const k in v) if (typeof v[k] === 'object') eachId(v[k], see); }
+}
+
+/** Texts the state only names by hash (the pictures' PNGs, the IDS): how much of them goes along with one edit (1 MB at most, its own words taken off) and with a snapshot (one frame). */
+const STEP_TEXT = 600 * 1024, SNAPSHOT_TEXT = 12 * 1024 * 1024;
+
+/** An edit that comes from others names a place in the model, never an object's own machinery (live-state.js walks the path as it is). */
+const NAMES = new Set(['__proto__', 'constructor', 'prototype']);
+const pathOk = (op) => op?.o === 'g' || (Array.isArray(op?.path) && op.path.length > 0 && op.path.every((s) => typeof s === 'string' && s !== '' && !NAMES.has(s)));
+
 export function createLive(getModel) {
-  let client = null, g = 0, queued = false;
-  const M = () => getModel();
+  let client = null, g = 0, queued = false, bound = null;
+  const M = () => bound || getModel();   // from bind on, the model the session was started on: what comes in late never reaches a file opened since
   const num = (s) => +String(s).replace(/^\D+/, '');
   function claimIds() {
     if (!client || !client.c) return;
     const s = M().state, lo = client.c * ID_BLOCK, hi = lo + ID_BLOCK;
     let next = lo + 1;
     const see = (id) => { const n = num(id); if (n > lo && n < hi && n >= next) next = n + 1; };
-    for (const k of ['members', 'connections', 'footings', 'stairs', 'bolts', 'spotWelds']) for (const x of s[k] || []) { see(x.id); for (const h of x.holes || []) see(h.id); for (const c of x.cuts || []) see(c.id); }
+    eachId(s, see);
     s.seq = Math.max(next, s.seq > lo && s.seq < hi ? s.seq : 0);
     adopt(['k:seq']);
   }
   function releaseIds() {
     const s = M().state;
     let top = s.seq || 1;
-    for (const k of ['members', 'connections', 'footings', 'stairs', 'bolts', 'spotWelds']) for (const x of s[k] || []) { top = Math.max(top, num(x.id) + 1 || 0); for (const h of [...(x.holes || []), ...(x.cuts || [])]) top = Math.max(top, num(h.id) + 1 || 0); }
+    eachId(s, (id) => { top = Math.max(top, num(id) + 1 || 0); });
     s.seq = top;
     adopt(['k:seq']);
   }
@@ -56,11 +71,30 @@ export function createLive(getModel) {
   // next local step is cut against a stale table (its `before` names chunks that are gone, and others' edits look like this person's)
   const adopt = (keys) => { const m = M(); if (m.h && typeof m.h.sync === 'function') m.h.sync(m.state, keys ? { keys } : {}); };
   const changed = () => { const m = M(); m.version++; if (!queued) { queued = true; Promise.resolve().then(() => { queued = false; M().emit('change'); }); } };
+  /** The pictures' PNGs and the IDS text that `ops` (or, without ops, the whole state) name, up to `max` characters in all. */
+  function textsOf(max, ops = null) {
+    const m = M(), said = ops && JSON.stringify(ops.map((o) => o.v ?? null)), out = [];
+    let left = max - (said ? said.length : 0);
+    const take = (h, store) => { const text = h && (!said || said.includes(h)) ? store?.get(h) : null; if (text && text.length <= left && !out.includes(text)) { out.push(text); left -= text.length; } };
+    take(m.state.ids?.hash, m.idsTexts);
+    for (const p of m.state.pictures || []) take(p.hash, m.pictureSrcs);
+    return out;
+  }
+  /** Keeps the texts that came with an edit or a snapshot, when the state names them. */
+  function keepTexts(list) {
+    if (!Array.isArray(list)) return;
+    const m = M();
+    for (const text of list.slice(0, 60)) {
+      if (typeof text !== 'string' || text.length > 8e6) continue;
+      const h = idsHash(text);
+      if ((m.state.pictures || []).some((p) => p.hash === h)) { if (pngSize(text)) m.pictureSrcs?.put(text); } else if (m.state.ids?.hash === h) m.idsTexts?.put(text);
+    }
+  }
   const live = {
     app: 'detailcraft', schema: SCHEMA,
     get client() { return client; },
-    onLocalChange(cb) { live.report = cb; },
-    apply(ops) { CORE.apply(M().state, ops); adopt(); changed(); },
+    onLocalChange(cb) { live.report = cb; if (!client) bound = null; },   // a new session starts on the model open now, not on the last one's
+    apply(ops) { const good = ops.filter(pathOk); CORE.apply(M().state, good); for (const op of good) if (op.o === 'g') keepTexts(op.texts); adopt(); changed(); },
     invert(ops) { return CORE.invert(M().state, ops); },
     touched: (ops) => CORE.touched(ops),
     /** EG.41 (studio_PART_2; the adapter line from detail_PART_3): where a step landed. A DetailCraft model is one place, so the sheet is always ''
@@ -96,18 +130,22 @@ export function createLive(getModel) {
     sheetLabel() { return t('live.where.model'); },
     /** The host's checks: every member a connection, bolt group or stair names is in the model once the edit is in. */
     validate(ops) {
-      const s = CORE.apply(JSON.parse(JSON.stringify(M().state)), ops);
+      if (!Array.isArray(ops) || !ops.every(pathOk)) return 'invalid';
+      let s;
+      try { s = CORE.apply(JSON.parse(JSON.stringify(M().state)), ops); } catch { return 'invalid'; }
       const ids = new Set((s.members || []).map((m) => m.id));
       const bad = (v) => (typeof v === 'string' && /^m\d+$/.test(v) ? !ids.has(v) : Array.isArray(v) ? v.some(bad) : v && typeof v === 'object' ? Object.values(v).some(bad) : false);
       for (const k of ['connections', 'bolts', 'stairs', 'footings']) for (const x of s[k] || []) if (bad({ ...x, id: undefined })) return 'invalid';
       return null;
     },
-    snapshot() { return pack({ v: SCHEMA, state: JSON.stringify(M().state) }); },
+    /** `lean`: without the pictures' PNGs and the IDS text (a class room's copy has a small limit). An older window reads only `state`. */
+    snapshot({ lean = false } = {}) { const texts = lean ? [] : textsOf(SNAPSHOT_TEXT); return pack({ v: SCHEMA, state: JSON.stringify(M().state), ...(texts.length ? { texts } : {}) }); },
     load(bytes) {
       const x = unpack(bytes);
       if (!x || x.v !== SCHEMA || typeof x.state !== 'string') throw new Error('live snapshot: unknown format');   // i18n-ignore (protocol)
       const m = M(), seq = m.state.seq;
       m.state = Object.assign(JSON.parse(x.state), { seq });
+      keepTexts(x.texts);
       m.undoStack = []; m.redoStack = [];
       claimIds();
       m.version++; m.emit('load');
@@ -115,7 +153,7 @@ export function createLive(getModel) {
     hash() { const s = JSON.parse(JSON.stringify(M().state)); delete s.seq; return canonical(s); },
     bind(c) {
       client = c;
-      const m = M();
+      const m = bound = getModel();
       m.undoStack = []; m.redoStack = [];
       claimIds();
       c.on('welcome', () => claimIds());
@@ -128,7 +166,7 @@ export function createLive(getModel) {
           top.live = true;
           const a = JSON.parse(top.before), b = m.state;
           const ops = CORE.diff(a, b);
-          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }; client.localChange({ label: label || '', ops: [mark, ...ops], inverse: [mark, ...CORE.diff(b, a)] }); }
+          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }, texts = textsOf(STEP_TEXT, ops); client.localChange({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...CORE.diff(b, a)] }); }
         }
         return r;
       };
