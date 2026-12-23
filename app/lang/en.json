@@ -5579,5 +5579,6 @@
   "frame.ps.f.w-l": "Live load (kN/m)",
   "frame.ps.class.u": "Class U: uncracked in service.",
   "frame.ps.class.t": "Class T: in transition between uncracked and cracked.",
-  "frame.ps.class.c": "Class C: cracked in service."
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "shopdwg.endcut.plate": "{end}: cut {across}° from square across the width, {thick}° through the thickness"
 }

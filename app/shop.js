@@ -101,7 +101,8 @@ export function shopDrawing(part, info = {}) {
   const h2 = H / 2;
   const bs = cope('start', 'bottom'), be = cope('end', 'bottom'), te = cope('end', 'top'), ts = cope('start', 'top');
   // a mitre's ends (0.7.1 71.20) where the cut face crosses the web's plane; square ends at 0 and L
-  const xs0 = (v) => (isPlate ? 0 : endX(part, 'start', 0, v)), xs1 = (v) => (isPlate ? L : endX(part, 'end', 0, v));
+  // a plate is seen on its face, its width up the sheet (a stair's flat-bar stringer)
+  const xs0 = (v) => (isPlate ? endX(part, 'start', v, 0) : endX(part, 'start', 0, v)), xs1 = (v) => (isPlate ? endX(part, 'end', v, 0) : endX(part, 'end', 0, v));
   if (bs) out.push([0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else out.push([xs0(-h2), -h2]);
   if (be) out.push([L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else out.push([xs1(-h2), -h2]);
   if (te) out.push([L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else out.push([xs1(h2), h2]);
@@ -200,10 +201,10 @@ export function shopDrawing(part, info = {}) {
   // mitre cuts (0.7.1 71.20): each cut end's angle from square, in the web's plane and across the flanges
   const deg = (k) => (Math.atan(Math.abs(k)) * 180 / Math.PI).toFixed(1);
   for (const end of ['start', 'end']) {
-    const c = !isPlate && part.endCuts && part.endCuts[end];
+    const c = part.endCuts && part.endCuts[end];
     if (!c) continue;
     ly -= 4.5;
-    T(t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
+    T(isPlate ? t('shopdwg.endcut.plate', { end: t('shopdwg.end.' + end), across: deg(c.ku), thick: deg(c.kv) }) : t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
   }
 
   titleBlock(part, info, { SHEET, P, T, thin });

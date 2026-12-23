@@ -5448,5 +5448,6 @@
   "frame.ps.f.w-l": "Sobrecarga de uso (kN/m)",
   "frame.ps.class.u": "Clase U: sin fisurar en servicio.",
   "frame.ps.class.t": "Clase T: en transición entre sin fisurar y fisurada.",
-  "frame.ps.class.c": "Clase C: fisurada en servicio."
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "shopdwg.endcut.plate": "{end}: corte a {across}° de la escuadra a lo ancho, {thick}° en el espesor"
 }

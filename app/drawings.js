@@ -37,7 +37,7 @@
  * Not drawn: hidden-line removal (outlines overlap), bolts (listed, their holes drawn).
  */
 import { textWidth } from './pdf.js';
-import { toWorld, toLocal, dot, add, sub, mul, len, endX } from './geom.js';
+import { frame, toWorld, toLocal, dot, add, sub, mul, len, endX } from './geom.js';
 import { faceThickness, getProfile } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
@@ -891,19 +891,21 @@ export function stairSheet(state, built, marks, st, i) {
   S.T(t('sheet.stair.title', { id: asm }), 22, Hs - 18, 4.2, { bold: true });
   S.T(t('sheet.stair.sub', { rule: g.rule, n: g.n, r: fmt(g.riser), g: fmt(g.going), pitch: Math.round(g.pitch * 10) / 10, f: g.flights.length, l: g.landings.length }), 22, Hs - 24, 2.6);
   // stringers: one bar per flight, the part's own length and the holes where its web has them
-  const bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)), room = W - 28 - 28;
-  const nx = pickScale(Math.max(...bars.map((b) => b.length)), room);
+  const bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)).map((p) => ({ key: p.key, part: built.byId.get(st.id + '.' + p.key) })).filter((b) => b.part), room = W - 28 - 28;
+  const nx = pickScale(Math.max(...bars.map((b) => b.part.length)), room);
   let y = Hs - 36 * k;
   S.T(t('sheet.stair.stringer'), 28, y, 2.8, { bold: true });
   for (const b of bars) {
-    const part = built.byId.get(st.id + '.' + b.key), sd = part ? part.profile.depth : 250, X = (x) => 28 + x / nx, h = sd / nx;
+    const part = b.part, L = part.length, flat = part.profile.kind === 'PL', sd = flat ? part.profile.width : part.profile.depth, X = (x) => 28 + x / nx, h = sd / nx;
     const top = y - 10;
-    S.rect(28, top - h, X(b.length), top, STYLE.outline);
-    for (const hole of b.holes) S.C([X(hole.x), top - h / 2 - hole.y / nx], Math.max(0.5, hole.d / 2 / nx), { w: 0.25 });
-    S.dimH(28, X(b.length), top + 5, top, b.length, 'stringer');
-    if (b.holes.length > 1) S.dimH(X(b.holes[0].x), X(b.holes[Math.min(2, b.holes.length - 1)].x), top - h - 4, top - h, b.holes[Math.min(2, b.holes.length - 1)].x - b.holes[0].x, 'stringer');
-    S.T(`${b.key}  ${b.profileName}  ${fmt(b.length)}`, 28, top - h - 10, 2.2);
-    const xs = b.holes.map((hole) => fmt(hole.x));
+    // the part as it is cut (build.js): its stations are from the bar's lower point, wherever the end is cut. N: the way the sheet's up is on its section
+    const N = part.frame[flat ? 'u' : 'v'], up = dot(N, frame(part.start, part.end).v) < 0 ? -1 : 1, end = (e, y) => X(endX(part, e, flat ? up * y : 0, flat ? 0 : up * y));
+    S.P([[end('start', -sd / 2), top - h], [end('end', -sd / 2), top - h], [end('end', sd / 2), top], [end('start', sd / 2), top]], { ...STYLE.outline, closed: true });
+    for (const hole of part.holes) S.C([X(hole.x), top - h / 2 + up * hole.y / nx], Math.max(0.5, hole.d / 2 / nx), { w: 0.25 });
+    S.dimH(28, X(L), top + 5, top, L, 'stringer');
+    if (part.holes.length > 1) { const far = part.holes[Math.min(2, part.holes.length - 1)]; S.dimH(X(part.holes[0].x), X(far.x), top - h - 4, top - h, far.x - part.holes[0].x, 'stringer'); }
+    S.T(`${b.key}  ${part.profileName}  ${fmt(L)}`, 28, top - h - 10, 2.2);
+    const xs = part.holes.map((hole) => fmt(hole.x));
     for (let r = 0; r * 14 < xs.length; r++) S.T((r === 0 ? t('sheet.stair.stations') + ': ' : '    ') + xs.slice(r * 14, r * 14 + 14).join('  '), 28, top - h - 14 - r * 3.4, 2);
     y = top - h - 22 - Math.ceil(xs.length / 14) * 3.4;
   }
