@@ -295,10 +295,12 @@ export function framePanel(host) {
     return t('frame.err.' + e.code, { at: pointOf(e.node), dof: e.dof !== undefined ? t('frame.dof.' + e.dof) : '', member: e.member || '' });
   }
 
+  const frameWarn = (w) => t('frame.warn.' + w.code, { node: pointOf(w.node), dof: w.dof !== undefined ? t('frame.dof.' + w.dof) : '', id: w.id ?? '' });
+
   // ---- downloads ----
   function tablesNow() {
     const data = reportData(result.frame.model, result.sol);
-    const notes = result.frame.notes.map((x) => t(x.key, { n: x.n }));
+    const notes = [...(result.frame.warnings || []).map(frameWarn), ...result.frame.notes.map((x) => t(x.key, { n: x.n }))];
     if (result.sol.secondOrder) notes.push(t('frame.so.note', { seg: result.sol.secondOrder.segments }));
     const tables = reportTables(data, t, { notes, model: result.frame.model, totals: result.frame.totals || [] });
     if (designNow()) tables.push(...designTables(designNow(), t));
@@ -674,7 +676,7 @@ export function framePanel(host) {
     if (!result || result.error) return { ok: false, error: 'no-solution' };
     const v = host.version();
     let res;
-    try { res = await breakFrame(result.frame.model, D, { B: host.breakit.B, connections: host.breakit.connections ? host.breakit.connections(result.frame) : [], cancelled: () => v !== host.version() }); }
+    try { res = await breakFrame(result.frame.model, D, { B: host.breakit.B, secondOrder: !!current().secondOrder, connections: host.breakit.connections ? host.breakit.connections(result.frame) : [], cancelled: () => v !== host.version() }); }
     catch (err) { host.print(t('frame.break.err.internal', { error: err?.message || String(err) })); return { ok: false, error: 'internal' }; }
     if (v !== host.version()) return { ok: false, error: 'stale' };      // the model changed while it ran: not wanted
     brk = { version: v, res };
@@ -705,7 +707,7 @@ export function framePanel(host) {
       el('td', {}, t('frame.break.kind-' + f.kind) + ': ' + (f.subject.label || f.subject.id)), el('td', { className: 'n' }, f.util === null || f.util === undefined ? '' : pct(f.util)),
       el('td', { className: 'n' }, f.factor === null || f.factor === undefined ? '' : Number(f.factor.toPrecision(3)) + ' ×'), td(f.failing ? t('frame.des.st.fail') : t('frame.des.st.ok')))), { 'data-fa-break-table': '' }));
     if (res.notChecked.length) out.push(note(t('frame.break.not-checked', { n: res.notChecked.length })));
-    out.push(note(t('frame.break.limits')));
+    out.push(note(t(res.secondOrder ? 'frame.break.limits-second' : 'frame.break.limits')));
     return el('div', { className: C.block + ' fa-break' }, ...out);
   }
 
@@ -865,7 +867,7 @@ export function framePanel(host) {
     out.push(note(t('frame.ui.summary', { nodes: result.frame.model.nodes.length, members: result.frame.model.members.length, dofs: sol.dofs, ms: result.ms, fz: KN(-R.applied[2]), rz: KN(R.reacted[2]) })
       + (mode === 'deflected' && shown?.scale ? ' ' + t('frame.ui.scale-used', { s: shown.scale >= 10 ? Math.round(shown.scale) : Number(shown.scale.toPrecision(2)) }) : ''), { 'data-fa-summary': '' }));
     if (R.second) out.push(note(R.second.converged ? t('frame.so.result', { n: R.second.iterations, a: R.second.amplification.toFixed(3), seg: R.second.segments }) : t('frame.so.not-converged', { n: R.second.iterations }), { className: C.note + (R.second.converged ? '' : ' fa-warn'), 'data-fa-second-result': '' }));
-    for (const w of [...sol.warnings.slice(0, 6), ...(result.frame.warnings || []).slice(0, 3)]) out.push(note(t('frame.warn.' + w.code, { node: pointOf(w.node), dof: w.dof !== undefined ? t('frame.dof.' + w.dof) : '', id: w.id ?? '' }), { className: C.note + ' fa-warn' }));
+    for (const w of [...(result.frame.warnings || []).slice(0, 8), ...sol.warnings.slice(0, 6)]) out.push(note(frameWarn(w), { 'data-fa-warn': w.code, className: C.note + ' fa-warn' }));
     if (result.frame.skipped.length) out.push(note(t('frame.ui.skipped', { n: result.frame.skipped.length, ids: result.frame.skipped.slice(0, 8).map((s) => host.member(s.id)?.label || s.id).join(', ') }), { className: C.note + ' fa-warn' }));
     const res = partResults(result.frame.parts, sol, setKey);
     const rows = [...res].sort((x, y) => y[1].ext.My.abs - x[1].ext.My.abs);
