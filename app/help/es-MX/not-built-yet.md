@@ -70,7 +70,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Hojas en vertical, A0, y hojas de tamaño propio; vistas de disposición general en rejillas sesgadas | Hojas A4 a A1 y ANSI B a D en horizontal ([Dibujos de disposición general y de ensamble](topic:drawings)); escale el PDF para imprimir en otro tamaño |
 | Símbolos de soldadura en planos de taller de una sola pieza; símbolos distintos de cordones de filete | Los planos de ensamble llevan símbolos de cordón de filete; el plano de taller indica la soldadura como texto |
 | Editar un dibujo dentro de la aplicación | Cambie el modelo y vuelva a generar el dibujo; marque el PDF en una aplicación de PDF como MarkupCraft |
-| Dibujos en DWG con objetos de cota, o el modelo a escala real en espacio modelo con las hojas como presentaciones | Cada hoja es un DWG o DXF de tamaño completo del papel, con cotas como líneas y cifras ([Dibujos de disposición general y de ensamble](topic:drawings#download)) |
+| El modelo a escala real en espacio modelo con las hojas como presentaciones | Cada hoja es un DWG o DXF de tamaño completo del papel, con objetos de cota ([Dibujos de disposición general y de ensamble](topic:drawings#download)) |
 | Perforaciones NC en tubos redondos, recortes en ángulos y tubos redondos en los archivos NC | No se escriben; vea [Campos del archivo NC](topic:nc1-fields) |
 | Biseles, marcas y contornos interiores en los archivos NC | Ninguno por ahora |
 | Perforaciones para pernos, pernos, soldaduras y cimentaciones en la exportación USD | Están en las salidas IFC, NC y lista de materiales; vea [Exportar el modelo de acero a USD](topic:usd) |
