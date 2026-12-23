@@ -6,7 +6,7 @@ order: 30
 keywords: constructability, wrench, socket, bolt access, tightening, weld size, fillet weld, minimum weld, maximum weld, water, vent hole, drain hole, galvanising, hollow section, problems, galvanizing
 ---
 
-DetailCraft looks for four kinds of trouble that no strength check finds, and lists them in the {{ui:Problems}} panel. They are warnings and notes to look at, not errors: the model still builds.
+DetailCraft looks for five kinds of trouble that no strength check finds, and lists them in the {{ui:Problems}} panel. They are warnings and notes to look at, not errors: the model still builds.
 
 ## A bolt a wrench cannot reach
 
@@ -22,7 +22,7 @@ A socket over one bolt must not touch the head of the next. The bolts of a conne
 
 AISC 360-16 Table J2.4 sets the smallest fillet weld by the thickness of the thinner part (3 mm up to 6.35 mm thick, 5 mm to 12.7, 6 mm to 19.05, 8 mm above), and J2.2b the largest along an edge of material: no bigger than the material when it is thinner than 6.35 mm, otherwise 1.6 mm less. Connections with the same size on the same thickness are listed as one problem.
 
-The thickness used is the thinnest part named by the weld, so an 8 mm weld all round a beam with a 6.35 mm web is listed.
+The smallest size uses the thinnest part named by the weld. The largest is only for a lap, where a plate or an angle's leg lies flat on another part and the weld runs along its edge: an 8 mm weld along a 6.35 mm leg is listed. Where a part stands on another (an end plate, a base plate, a shear tab, a stiffener), the clause sets no largest size and none is listed.
 
 ## Water and vents
 

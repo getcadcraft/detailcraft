@@ -2,10 +2,10 @@
 title: Comprobaciones de constructibilidad
 summary: Problemas de lo que un detallista detecta a simple vista: un tornillo al que una llave no llega, tornillos demasiado juntos para la llave de vaso, soldaduras en ángulo fuera de sus límites de tamaño, soldaduras a las que un soplete no llega y tubos que retienen agua.
 keywords: constructibilidad, llave, llave de vaso, acceso a tornillos, apriete, tamaño de soldadura, soldadura en ángulo, soldadura mínima, soldadura máxima, agua, orificio de ventilación, orificio de drenaje, galvanizado, sección hueca, problemas
-from: 96ddff3f
+from: 42017c67
 ---
 
-DetailCraft busca cuatro tipos de problema que ninguna comprobación de resistencia encuentra, y los enumera en el panel {{ui:Problemas}}. Son avisos y notas que revisar, no errores: el modelo se construye igualmente.
+DetailCraft busca cinco tipos de problema que ninguna comprobación de resistencia encuentra, y los enumera en el panel {{ui:Problemas}}. Son avisos y notas que revisar, no errores: el modelo se construye igualmente.
 
 ## Un tornillo al que una llave no llega
 
@@ -21,7 +21,7 @@ El vaso sobre un tornillo no debe tocar la cabeza del siguiente. Los tornillos d
 
 AISC 360-16 tabla J2.4 fija la soldadura en ángulo mínima según el espesor de la pieza más delgada (3 mm hasta 6.35 mm de espesor, 5 mm hasta 12.7, 6 mm hasta 19.05, 8 mm por encima), y J2.2b la máxima a lo largo de un borde de material: no mayor que el material cuando este tiene menos de 6.35 mm, y en otro caso 1.6 mm menos. Las uniones con el mismo tamaño sobre el mismo espesor se listan como un solo problema.
 
-El espesor usado es el de la pieza más delgada nombrada por la soldadura, así que una soldadura de 8 mm en todo el contorno de una viga con alma de 6.35 mm aparece en la lista.
+El tamaño mínimo usa la pieza más delgada nombrada por la soldadura. El máximo es solo para un solape, donde una placa o el ala de un angular queda plana sobre otra pieza y la soldadura corre por su borde: una soldadura de 8 mm a lo largo de un ala de 6.35 mm aparece en la lista. Donde una pieza queda de pie sobre otra (una placa de extremo, una placa base, una cartela de cortante, un rigidizador), la cláusula no fija un máximo y no se lista nada.
 
 ## Agua y ventilación
 

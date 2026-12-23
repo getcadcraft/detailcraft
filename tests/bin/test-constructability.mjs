@@ -46,6 +46,9 @@ ok(by(run(frame({ pitch: 50, weld: 4 })), 'bolts').length === 0, 'pitch 50 mm is
 // 5. fillet welds: the beam web is 6.4 mm (tw of W16x26 = 6.35?), the plate 20 mm
 const web = build(frame({ weld: 4 }).state).byId.get('m2').profile.tw;   // 6.35 mm: a quarter inch
 r = run(frame({ weld: 8 }));
+ok(by(r, 'weld').length === 0, 'weld 8 mm round a beam end on its end plate: a T joint, the edge limit is not for it');
+// a plate lying on the beam's flange, welded along its edge: a lap joint
+r = (() => { const m = frame({ weld: 4 }), top = m.state.members.find((x) => x.id === 'm2'), p = build(m.state).byId.get('m2'), z = p.frame.o[2] + p.voff + p.profile.depth / 2 + 5; m.change('p', (tx) => tx.addMember({ type: 'plate', profile: 'PL10x80', position: 'middle', start: [top.start[0] + 1000, top.start[1], z], end: [top.start[0] + 1500, top.start[1], z], attach: 'm2', weld: 8 })); return run(m); })();
 const wmax = by(r, 'weld');
 ok(wmax.length === 1 && wmax[0].msg.vars.which === 'max' && Math.abs(wmax[0].msg.vars.limit - (web - 1.6)) < 0.11, 'weld 8 mm on a ' + web + ' mm web: over ' + (web - 1.6).toFixed(1) + ' mm (AISC 360-16 J2.2b)');
 r = run(frame({ weld: 2 }));
