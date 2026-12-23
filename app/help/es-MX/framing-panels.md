@@ -2,7 +2,7 @@
 title: Paneles de armazón de madera y acero ligero
 summary: Arme paneles de muro, piso y techo en madera o acero ligero, con cada pieza, una lista de cortes, un plano de taller y el material por comprar.
 keywords: armazón, madera, madera aserrada, acero ligero, conformado en frío, poste, vigueta, cabio, dintel, poste principal, poste de apoyo, poste corto, lista de cortes, plano de taller, panel
-from: ce57c234
+from: b76a7343
 ---
 
 La pestaña {{ui:Armazón}} arma los paneles que describa y le da lo que una cuadrilla de armado y un almacén de madera piden. Los paneles se guardan en el archivo del modelo.
@@ -33,7 +33,7 @@ Bajo cada panel, indique dónde va (x, y, z en milímetros y el ángulo) y pulse
 
 ## Hojas PDF
 
-{{ui:Hojas PDF}} guarda una página A3 para cada panel: el panel a escala con cada pieza marcada, las dimensiones generales, la lista de cortes y una franja de título.
+{{ui:Hojas PDF}} guarda una página A3 para cada panel: el panel a escala con cada pieza marcada, las dimensiones generales, la lista de cortes y una franja de título. Una lista de cortes larga sigue en más páginas.
 
 Problemas en el panel {{ui:Problemas}}: una abertura demasiado cerca del extremo de un muro o de otra, un dintel que no cabe bajo las soleras superiores, una pieza más larga que el material más largo.
 
