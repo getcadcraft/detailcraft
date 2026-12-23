@@ -28,13 +28,14 @@ near(cap({ qz: 500 }).capacity, 1228.5, 'load across the weld, in its plane');
 near(cap({ qx: 300, qy: 400 }).capacity, 1228.5, 'load at an angle');
 near(cap({ qx: 300, qy: 400 }).ratio, 500 / 1228.5, 'the ratio takes the whole resultant', 1e-4);
 
-// a whole check: two 100 mm fillets under a pull of 270 kN along the member: 270000 / 200 = 1350 N/mm, 1350 / 1228.5 = 1.099, so it fails
-// (with the increase for the angle, 1.5 for a load square to the weld, it read 0.733 and passed)
+// a whole check: two 100 mm fillets 100 mm apart under a moment of 13.5 kN·m that bends the member across them: I = 2 × 100 × 50² = 500000 mm³,
+// q = 13.5e6 × 50 / 500000 = 1350 N/mm, 1350 / 1228.5 = 1.099, so it fails (with the increase for the angle it read 0.733 and passed). The load does
+// not go through the centroid, so J2.4(b)(1) does not allow the increase here
 const model = { members: [{ id: 'm1' }], combos: [{ id: 'c1', name: '1.4D', limit: 'strength' }] };
-const sol = { ok: true, results: { 'combo:c1': { ends: Float64Array.from([270000, 0, 0, 0, 0, 0, -270000, 0, 0, 0, 0, 0]) } } };
+const sol = { ok: true, results: { 'combo:c1': { ends: Float64Array.from([0, 0, 0, 0, 13.5e6, 0, 0, 0, 0, 0, -13.5e6, 0]) } } };
 const group = [{ id: 'g1', member: 'm1', end: 'i', segments: [-50, 50].map((z, i) => ({ id: 'w' + i, kind: 'fillet', size: 8, y1: -50, z1: z, y2: 50, z2: z })) }];
 const res = FW.checkWelds(model, sol, group, { code: 'asce-aisc' }), g = res.groups[0];
-near(g.util, 1.0989, 'two fillets pulled square to their length', 5e-4);
+near(g.util, 1.0989, 'two fillets under a moment', 5e-4);
 ok(g.status === 'fail' && res.counts.failed === 1, 'the group fails: ' + g.status);
 ok(g.governs.clause.includes('J2-3') && !/J2-[45]/.test(res.sources.join(' ') + res.clauses.join(' ')), 'the clause named is the one used: ' + g.governs.clause);
 const method = (r) => FW.weldTables(r, t)[0].rows.find((q) => q[0] === t('frame.weld.method'))[1];
