@@ -48,7 +48,7 @@ export function mountConnProps(ctx) {
       p.append(el('p', { className: 'dc-note' }, row ? tr('app.conn.washer-dg1', { size: ctx.r1(c.params.washerSize || row.washer), t: ctx.r1(c.params.washerT || row.washerT), rod: ctx.r1(row.rod) }) : tr('conn.warn.washer-size')));
     }
     out.push(p);
-    const bolts = ST.built.bolts.filter((b) => b.conn === c.id), weld = ST.built.welds.find((w) => w.conn === c.id);
+    const bolts = ST.built.bolts.filter((b) => b.conn === c.id || b.also === c.id), weld = ST.built.welds.find((w) => w.conn === c.id);
     const info = el('dl', { className: 'dc-props dc-block' });
     const rows = [];
     // one row per bolt length (a splice has flange and web bolts)

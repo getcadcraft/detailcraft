@@ -45,6 +45,31 @@ const CONN_BUILDERS = {
   mitre: (c, parts) => buildMitre(c, { parts }),
 };
 
+const SAME = 0.1;   // mm: two connections' holes or bolts in one place
+/**
+ * Two connections back to back on one web (a beam each side of a column or a girder) share their bolts: one bolt goes through both plates. The first
+ * is kept, its grip and length taken over both (`also`: the other connection); the other goes. Bolts of another size or grade are left as they are.
+ */
+function shareBolts(bolts) {
+  const at = new Map(), gone = new Set(), cell = (p) => p.map((v) => Math.floor(v / 300));   // 300: more than two plates and the thickest web
+  bolts.forEach((b, i) => { if (b.conn && b.kind === 'BOLT') { const k = cell(b.head).join(); if (at.has(k)) at.get(k).push(i); else at.set(k, [i]); } });
+  for (let i = 0; at.size && i < bolts.length; i++) {
+    const b = bolts[i];
+    if (!b.conn || b.kind !== 'BOLT' || gone.has(i)) continue;
+    const [x, y, z] = cell(b.head), near = [-1, 0, 1].flatMap((p) => [-1, 0, 1].flatMap((q) => [-1, 0, 1].flatMap((s) => at.get([x + p, y + q, z + s].join()) || [])));
+    for (const j of near) {
+      const q = bolts[j];
+      if (j <= i || gone.has(j) || q.conn === b.conn || q.d !== b.d || q.grade !== b.grade || dot(b.axis, q.axis) > -0.999) continue;
+      const d = sub(q.head, b.head), s = dot(d, b.axis);   // from one head to the other: both plates and the web between them
+      if (s <= Math.max(b.grip, q.grip) || s >= b.grip + q.grip || Math.hypot(...sub(d, mul(b.axis, s))) > SAME) continue;
+      bolts[i] = { ...b, grip: s, length: Math.ceil((s + b.length - b.grip) / 5 - 1e-9) * 5, also: q.conn };
+      gone.add(j);
+      break;
+    }
+  }
+  return gone.size ? bolts.filter((b, i) => !gone.has(i)) : bolts;
+}
+
 /**
  * build(state, { cache }) (0.11 PERF.36): `cache` is any object the caller keeps between calls. A connection's generator result is a pure function
  * of the connection and the members it names (the gusset also reads the other members near its node, so it is never kept), so it is kept under
@@ -96,7 +121,7 @@ export function build(state, opts = {}) {
     const cids = new Set(state.connections.map((c) => c.id));
     for (const id of [...cache.cver.keys()]) if (!cids.has(id)) { cache.cver.delete(id); cache.ctext.delete(id); }
   }
-  const plates = [], worldHoles = [], holeConn = [], bolts = [], welds = [], infos = new Map();
+  const plates = [], worldHoles = [], holeConn = [], connBolts = [], welds = [], infos = new Map();
   // 0.11 PERF.36: what drilled each part, as one short token per generator result (a kept result keeps its serial, so its holes are the same holes):
   // a part's key compares these instead of the JSON of every hole in every part on every edit. A result that is never kept (a gusset) gives its holes' text.
   const holeSrc = cache ? new Map() : null;
@@ -127,10 +152,11 @@ export function build(state, opts = {}) {
       }
     }
     const main = drafts.get(mainOf(c));
-    bolts.push(...r.bolts.map((b) => ({ ...b, phase: main?.m.phase || 1 })));
+    connBolts.push(...r.bolts.map((b) => ({ ...b, phase: main?.m.phase || 1 })));
     welds.push(...r.welds);
   }
 
+  const bolts = shareBolts(connBolts);
   const parts = [];
   const byId = new Map();
   const fresh = new Set();   // parts made by this call (a part kept from the last call is finished already: holes sorted, weight set)
@@ -269,7 +295,10 @@ export function build(state, opts = {}) {
     const h = worldHoles[k], part = byId.get(h.target);
     if (!part || !fresh.has(part)) continue;
     const l = toLocal(part.frame, h.world, part.voff);
-    part.holes.push({ face: h.face, x: l.x, y: h.face === 'web' ? l.v : l.u, d: h.d, conn: holeConn[k] });
+    const y = h.face === 'web' ? l.v : l.u;
+    // the connection on the other side of the web drilled it already: one hole
+    if (part.holes.some((q) => q.conn && q.conn !== holeConn[k] && q.face === h.face && q.d === h.d && Math.abs(q.x - l.x) < SAME && Math.abs(q.y - y) < SAME)) continue;
+    part.holes.push({ face: h.face, x: l.x, y, d: h.d, conn: holeConn[k] });
   }
   for (const p of parts) {
     if (fresh.has(p)) {

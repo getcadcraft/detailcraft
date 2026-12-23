@@ -43,7 +43,7 @@ export function fieldTypes(state, built, marks) {
   const by = new Map();
   for (const c of state.connections) {
     if (c.type === 'baseplate') continue;
-    const parts = membersOf(c).map((id) => built.byId.get(id)), plates = built.parts.filter((p) => p.conn === c.id), bolts = built.bolts.filter((b) => b.conn === c.id);
+    const parts = membersOf(c).map((id) => built.byId.get(id)), plates = built.parts.filter((p) => p.conn === c.id), bolts = built.bolts.filter((b) => b.conn === c.id || b.also === c.id);
     if (parts.some((p) => !p) || (!bolts.length && !plates.length)) continue;
     // a weld between two assemblies is made on site
     const fieldWelds = built.welds.filter((w) => w.conn === c.id && new Set(w.between.map((id) => marks.asmOf.get(id))).size > 1);
