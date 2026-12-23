@@ -47,6 +47,8 @@ import { t } from './i18n.js';
  */
 import { CATALOG, getProfile, cleanCustom, plateName } from './profiles.js';
 import { emptyState, Model, cleanText } from './model.js';
+import { cleanSettingsRc } from './rc-detail.js';
+import { holeSpot } from './drawings.js';
 import { frame, cross, dot, norm, sub, add, mul, len, toLocal, voffFor } from './geom.js';
 import { readRebar } from './rc/loose.js';   // 0.9 RC.1: IfcReinforcingBar back to its bars
 import { BARS } from './rebar.js';
@@ -338,6 +340,7 @@ function convert(W, api, mid, fallbackName) {
   // (its swept disk back to legs and bends, lib/rc/loose.js). A beam, column, slab or wall that hosts bars, or whose material is
   // concrete, is not steel: it is reported, not drawn as a flat bar or a plate.
   const rcDefs = new Map();
+  let rcSettings = null;   // the settings its bars were worked out with (one set for the model)
   for (const rid of ids(W.IFCRELDEFINESBYPROPERTIES)) {
     const r = line(rid), ps = line(ref(r?.RelatingPropertyDefinition));
     if (!ps || !/^DetailCraft( RC)?$/.test(String(val(ps.Name) || ''))) continue;
@@ -346,6 +349,7 @@ function convert(W, api, mid, fallbackName) {
     try { def = JSON.parse(String(val(prop?.NominalValue) || '')); } catch { def = null; }
     if (!def || def.format !== 'detailcraft-rc' || !def.element) continue;
     for (const o of r.RelatedObjects || []) rcDefs.set(ref(o), def.element);
+    if (def.settings && typeof def.settings === 'object') rcSettings ??= cleanSettingsRc(def.settings);
   }
   const hostIds = new Set();
   for (const rid of [...ids(W.IFCRELAGGREGATES), ...ids(W.IFCRELNESTS)]) {
@@ -369,7 +373,7 @@ function convert(W, api, mid, fallbackName) {
     const loops3 = prof.loops.map((l) => l.map((p) => { const w = world(p); return p[2] ? [w[0], w[1], w[2], p[2]] : w; }));
     if (loops3.flat(2).some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7)) return { why: t('ifcimp.why.far') };
     const thickness = depth * Math.abs(along);
-    const p = plateFromWorld({ loops3, normal, thickness, holes: prof.circles.map((c) => ({ at: world(c.c), d: Math.round(2 * c.r * toMm * 10) / 10 })) });
+    const p = plateFromWorld({ loops3, normal, thickness, holes: prof.circles.map((c) => ({ at: world(c.c), d: r2(2 * c.r * toMm) })) });
     if (p.error) return { why: t('plate.err.' + p.error) };
     // a profile extruded further than the face is wide is a cross-section (a bent or rolled shape), not a flat plate
     if (p.t > p.w + 0.01 || (type !== 'plate' && p.t > 0.25 * p.w)) return { why: t('ifcimp.why.not-plate') };
@@ -426,18 +430,23 @@ function convert(W, api, mid, fallbackName) {
           if (type !== 'plate') kind = 'PL';
         } else {
           const key = 'FLAT ' + r1(prof.dims.x) + 'x' + r1(prof.dims.y);
-          profileName = custom(customs, prof.pname, { kind: 'FLAT', b: prof.dims.x, t: prof.dims.y }, key);
+          const pl = /^PL\s*\d/i.test(prof.pname) ? getProfile(prof.pname) : null;   // the file calls it a plate of its own size: it is one
+          profileName = pl && close(pl.b, prof.dims.x) && close(pl.t, prof.dims.y) ? pl.name : custom(customs, prof.pname, { kind: 'FLAT', b: prof.dims.x, t: prof.dims.y }, key);
         }
       } else {
         const cat = catalogMatch(kind, prof.dims, prof.pname);
-        if (cat) profileName = cat;
+        let off = prof.pos.O.map((v) => v * toMm);
+        if (cat) {
+          profileName = cat;
+          const pr = kind === 'RHS' ? getProfile(cat) : null;
+          if (pr && !(close(pr.h, prof.dims.h) && close(pr.b, prof.dims.b))) { [U, V] = [V, mul(U, -1)]; off = [off[1], -off[0]]; }   // a tube lying on its side: the catalog's standing one, turned 90 degrees
+        }
         else {
           const p = { kind, ...prof.dims };
           if (kind === 'I' && !(p.r >= 0)) p.r = 0;
           profileName = custom(customs, prof.pname, p, kind + ' ' + Object.values(prof.dims).map(r1).join('x'));
         }
-        // a profile offset by half its depth along v: top / bottom of steel on the line (only when U is the profile's X)
-        const off = prof.pos.O.map((v) => v * toMm);
+        // a profile offset by half its depth along v: top / bottom of steel on the line (or along X, for a tube turned on its side)
         if (Math.abs(off[0]) < 0.01 && off[1] !== 0) {
           const pr = getProfile(profileName, [...customs.values()].map((c) => c.profile));
           const dd = pr ? pr.depth : 0;
@@ -496,13 +505,13 @@ function convert(W, api, mid, fallbackName) {
     if (!kids.has(parent)) kids.set(parent, []);
     kids.get(parent).push(...(r.RelatedObjects || []).map(ref));
   }
-  const ownProps = new Map();   // our own export's weld and built-up sizes
+  const ownProps = new Map();   // our own export's weld and built-up sizes, and phases
   for (const rid of ids(W.IFCRELDEFINESBYPROPERTIES)) {
     const r = line(rid), ps = line(ref(r?.RelatingPropertyDefinition));
     if (!ps || String(val(ps.Name) || '') !== 'DetailCraft') continue;
     const props = {};
-    for (const x of ps.HasProperties || []) { const p = line(ref(x)); const k = String(val(p?.Name) || ''); if (k === 'WeldSize' || k === 'BuiltUp') props[k] = val(p.NominalValue); }
-    if (props.WeldSize !== undefined || props.BuiltUp !== undefined) for (const o of r.RelatedObjects || []) ownProps.set(ref(o), props);
+    for (const x of ps.HasProperties || []) { const p = line(ref(x)); const k = String(val(p?.Name) || ''); if (k === 'WeldSize' || k === 'BuiltUp' || k === 'Phase') props[k] = val(p.NominalValue); }
+    if (Object.keys(props).length) for (const o of r.RelatedObjects || []) ownProps.set(ref(o), props);
   }
   const REASON = {
     IfcFooting: 'ifcimp.why.footings',
@@ -533,6 +542,7 @@ function convert(W, api, mid, fallbackName) {
   const rcReport = { elements: 0, openings: 0, regenerated, loose: 0, sizes: {}, unknownSize: 0, lengthDiff: 0, hosts: new Map() };
   model.change(t('ifcimp.undo'), (tx) => {
     if (levels.length) tx.setLevels(levels);
+    if (rcSettings) tx.setRcSettings(rcSettings);
     for (const [id, def] of rcDefs) {
       const el = line(id), cls = clsName(el);
       try { tx.addRc(def); converted[cls] = (converted[cls] || 0) + 1; rcReport.elements++; } catch (e) { skip(cls, e.message); }
@@ -561,7 +571,7 @@ function convert(W, api, mid, fallbackName) {
     const memberOf = new Map();
     for (const m of members) {
       try {
-        const nid = tx.addMember({ ...m, material: m.material || undefined }); memberOf.set(m.src, nid); converted[m.cls] = (converted[m.cls] || 0) + 1; if (m.clipped) clippedN++;
+        const nid = tx.addMember({ ...m, material: m.material || undefined, phase: Number(ownProps.get(m.src)?.Phase) || undefined }); memberOf.set(m.src, nid); converted[m.cls] = (converted[m.cls] || 0) + 1; if (m.clipped) clippedN++;
         for (const h of m.faceHoles || []) tx.addHole(nid, h);
       } catch (e) { skip(m.cls, e.message); }
     }
@@ -582,18 +592,24 @@ function convert(W, api, mid, fallbackName) {
       if (e.prof.kind === 'circle') {
         const mid = add(e.O, mul(e.ext, e.depth / 2)), l = toLocal(f, mid, voff);
         const k = pr.kind;
-        let face = null, y = 0;
+        let faces = [], y = 0;
         if (Math.abs(ax) > 0.02) { skip(cls, t('ifcimp.why.hole-slanted')); continue; }
         if (k === 'CHS') { skip(cls, t('ifcimp.why.hole-tube')); continue; }
-        if (Math.abs(au) > 0.98 && k !== 'PL') { face = 'web'; y = l.v; }
-        else if (Math.abs(av) > 0.98) { if (k === 'PL') face = 'plate'; else if (k === 'L') face = 'bottom'; else face = l.v > 0 ? 'top' : 'bottom'; y = l.u; }
-        if (!face) { skip(cls, t('ifcimp.why.hole-face')); continue; }
-        if (l.x < -0.5 || l.x > f.len + 0.5) { skip(cls, t('ifcimp.why.hole-off')); continue; }
-        const d = Math.round(2 * e.prof.r * 10) / 10, x = round3(l.x), yy = round3(y);
-        if (!m.holes.some((h) => h.face === face && Math.abs(h.x - x) < 0.5 && Math.abs(h.y - yy) < 0.5 && Math.abs(h.d - d) < 0.05)) {
-          try { tx.addHole(mid2, { face, x, y: yy, d }); } catch (err) { skip(cls, err.message); continue; }
+        if (Math.abs(au) > 0.98 && k !== 'PL') { faces = ['web']; y = l.v; }
+        else if (Math.abs(av) > 0.98) {
+          y = l.u;
+          if (k === 'PL') faces = ['plate']; else if (k === 'L') faces = ['bottom'];
+          else faces = ['top', 'bottom'].filter((face) => Math.abs(l.v - holeSpot(pr, { face, y }).v) < e.depth / 2);   // each flange or wall it goes through
+          if (!faces.length) faces = [l.v > 0 ? 'top' : 'bottom'];
         }
-        got(cls);
+        if (!faces.length) { skip(cls, t('ifcimp.why.hole-face')); continue; }
+        if (l.x < -0.5 || l.x > f.len + 0.5) { skip(cls, t('ifcimp.why.hole-off')); continue; }
+        const d = r2(2 * e.prof.r), x = round3(l.x), yy = round3(y);
+        let failed = '';
+        for (const face of faces) if (!m.holes.some((h) => h.face === face && Math.abs(h.x - x) < 0.5 && Math.abs(h.y - yy) < 0.5 && Math.abs(h.d - d) < 0.05)) {
+          try { tx.addHole(mid2, { face, x, y: yy, d }); } catch (err) { failed = err.message; }
+        }
+        if (failed) skip(cls, failed); else got(cls);
         continue;
       }
       // a rectangle: a cope when it takes the full width from one end, from the top or the bottom
@@ -621,7 +637,7 @@ function convert(W, api, mid, fallbackName) {
       if (!(d > 0) || !(L > 0)) { skip(cls, t('ifcimp.why.bolt-size')); continue; }
       const kind = /ANCHOR/i.test(String(val(fe.PredefinedType) || '')) ? 'ANCHORBOLT' : 'BOLT';
       const grade = cleanText(val(fe.ObjectType) || materialOf.get(fid) || '', 20);
-      try { tx.addBolt({ d: Math.round(d * 10) / 10, length: Math.round(L * 10) / 10, grade, kind, head: head.map(round3), axis }); got(cls); }
+      try { tx.addBolt({ d: r2(d), length: r2(L), grade, kind, head: head.map(round3), axis }); got(cls); }
       catch (err) { skip(cls, err.message); }
     }
   });
@@ -682,6 +698,7 @@ function custom(customs, pname, p, fallback) {
   const key = JSON.stringify(Object.entries(p).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 100) / 100 : v]));
   if (customs.has(key)) return customs.get(key).profile.name;
   let base = cleanText(pname || fallback, 34) || fallback;
+  if (/^PL\s*\d/i.test(base)) base = fallback;   // a plate's name is never free, whatever follows it
   let name = base, i = 2;
   const taken = (nm) => CATALOG.has(nm.toUpperCase()) || /^PL\s*\d/i.test(nm) || [...customs.values()].some((c) => c.profile.name.toUpperCase() === nm.toUpperCase());
   if (taken(name)) name = base + ' (file)';
@@ -692,7 +709,7 @@ function custom(customs, pname, p, fallback) {
   return r.profile.name;
 }
 
-/** Element id → material name (IfcMaterial, or the first of a layer / profile / constituent set). */
+/** Element id → material name (IfcMaterial, or the first of a layer / profile / constituent set), its own or else its type's. */
 function materialMap(W, api, mid, ids, line, ref, val, clsName) {
   const out = new Map();
   const nameOf = (id, d = 0) => {
@@ -715,10 +732,15 @@ function materialMap(W, api, mid, ids, line, ref, val, clsName) {
     if (!nm) continue;
     for (const o of r.RelatedObjects || []) out.set(ref(o), nm);
   }
+  for (const id of ids(W.IFCRELDEFINESBYTYPE)) {
+    const r = line(id), nm = out.get(ref(r.RelatingType));
+    if (nm) for (const o of r.RelatedObjects || []) if (!out.has(ref(o))) out.set(ref(o), nm);
+  }
   return out;
 }
 
 const r1 = (v) => String(Math.round(v * 10) / 10);
+const r2 = (v) => Math.round(v * 100) / 100;
 const round3 = (v) => Math.round(v * 1000) / 1000 + 0;
 
 /** The report as plain lines (for the dialog and the status bar). */

@@ -133,7 +133,7 @@ export function sheetDxf(sheet, { title = '', layers: set = 'dc' } = {}) {
   g(0, 'SECTION'); g(2, 'TABLES');
   const lts = layers.filter((l) => l.dash);
   g(0, 'TABLE'); g(2, 'LTYPE'); gi(70, lts.length + 1);
-  g(0, 'LTYPE'); g(2, 'CONTINUOUS'); gi(70, 0); g(3, 'Solid line'); gi(72, 65)   // i18n-ignore (the DXF's own name for it); gi(73, 0); g(40, 0);
+  g(0, 'LTYPE'); g(2, 'CONTINUOUS'); gi(70, 0); g(3, 'Solid line'); gi(72, 65); gi(73, 0); g(40, 0);   // i18n-ignore (the DXF's own name for it)
   for (const l of lts) {
     g(0, 'LTYPE'); g(2, l.lt); gi(70, 0); g(3, l.name + ' ' + l.dash.join(' ')); gi(72, 65); gi(73, l.dash.length); g(40, l.dash.reduce((s, v) => s + v, 0));
     l.dash.forEach((v, i) => g(49, i % 2 ? -v : v));

@@ -358,14 +358,23 @@ function boxCorners(part, t0 = 0, t1 = part.length) {
   return out;
 }
 
+/**
+ * Where a hole is in its section: { u, v (its middle), axis ('u' | 'v'), t (from the first face to the last), steel (the steel it goes through:
+ * both walls of a tube) }. A channel's web is at −u; an angle's leg along v too.
+ */
+export function holeSpot(p, h) {
+  if (h.face === 'plate') return { u: h.y, v: 0, axis: 'v', t: p.t, steel: p.t };
+  if (h.face === 'web') {
+    const u = p.kind === 'C' ? -p.bf / 2 + p.tw / 2 : p.kind === 'L' ? -p.b / 2 + p.t / 2 : 0, t = p.kind === 'CHS' ? p.D : faceThickness(p, 'web');
+    return { u, v: h.y, axis: 'u', t, steel: p.kind === 'RHS' || p.kind === 'CHS' ? 2 * p.t : t };
+  }
+  const t = p.kind === 'CHS' ? p.t : faceThickness(p, h.face);
+  return { u: h.y, v: (h.face === 'top' ? 1 : -1) * (p.depth / 2 - t / 2), axis: 'v', t, steel: t };
+}
 /** A hole's center (world), axis (world, unit) and the thickness it goes through. */
 export function holeGeom(part, h) {
-  const p = part.profile, f = part.frame;
-  let u = 0, v = 0, axis;
-  if (h.face === 'web') { v = h.y; if (p.kind === 'C') u = -p.bf / 2 + p.tw / 2; if (p.kind === 'L') u = -p.b / 2 + p.t / 2; axis = f.u; }   // a channel's web is at −u; an angle's leg along v too
-  else if (h.face === 'plate') { u = h.y; axis = f.v; }
-  else { u = h.y; const t = faceThickness(p, h.face); v = (h.face === 'top' ? 1 : -1) * (p.depth / 2 - t / 2); axis = f.v; }
-  return { c: toWorld(f, h.x, u, v, part.voff), axis, t: faceThickness(p, h.face === 'plate' ? 'web' : h.face), d: h.d };
+  const s = holeSpot(part.profile, h);
+  return { c: toWorld(part.frame, h.x, s.u, s.v, part.voff), axis: part.frame[s.axis], t: s.t, d: h.d };
 }
 
 function frameOfSheet(S) { S.rect(10, 10, SHEET.w - 10, SHEET.h - 10, STYLE.thick); }

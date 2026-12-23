@@ -28,7 +28,7 @@
  * Imperial files convert DetailCraft's millimeter plates and bolts to the nearest 1/16 in (sizes only; lengths stay mm).
  */
 import { outlineArea } from './plate.js';
-import { assemblyGeometry } from './drawings.js';
+import { assemblyGeometry, holeSpot } from './drawings.js';
 import { boltList } from './marks.js';
 
 const KG_LB = 2.20462262185;
@@ -72,8 +72,8 @@ export function kissShape(profile, metric) {
 }
 const f2c = (v) => String(Math.round(v * 100) / 100);
 const grade = (g) => clean(String(g).replace(/\s+Gr\s+/i, '-').replace(/\s+/g, ''), 8);
-const ROLE = { beam: 'Beam', column: 'Column', brace: 'Brace', plate: 'Plate' };
-const ASM_TYPE = { beam: 'B', column: 'C', brace: 'BR', plate: 'P' };
+const ROLE = { beam: 'Beam', column: 'Column', brace: 'Brace', plate: 'Plate', stringer: 'Stringer' };
+const ASM_TYPE = { beam: 'B', column: 'C', brace: 'BR', plate: 'P', stringer: 'ST' };
 
 export function kissFile(state, built, marks, { metric = kissMetric(built), date = new Date(), job = '', revs = null } = {}) {
   const lines = [];
@@ -82,7 +82,7 @@ export function kissFile(state, built, marks, { metric = kissMetric(built), date
   const d = date instanceof Date ? date : new Date(date);
   const mmddyy = pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + '/' + pad2(d.getFullYear() % 100);
   const hhmmss = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
-  const jobNo = (clean(job || state.job || state.name, 50).replace(/[^A-Za-z0-9_-]/g, '').toUpperCase().slice(0, 8)) || 'JOB';
+  const jobNo = (clean(job || state.job || state.name, 50).normalize('NFD').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase().slice(0, 8)) || 'JOB';
   const W = (kg) => f2(metric ? kg : kg * KG_LB);
   const area = (m2) => f2(metric ? m2 : m2 * 10.7639104167);
   put('KISS', '1.1', 'DetailCraft');
@@ -92,8 +92,7 @@ export function kissFile(state, built, marks, { metric = kissMetric(built), date
   const labor = (part) => {
     const holes = new Map();
     for (const h of part.holes) {
-      const t = part.profile.kind === 'PL' ? part.profile.t : h.face === 'web' ? (part.profile.kind === 'RHS' ? part.profile.t * 2 : part.profile.tw) : (part.profile.kind === 'RHS' ? part.profile.t : part.profile.tf);
-      const k = f2(h.d) + '|' + f2(t);
+      const k = f2(h.d) + '|' + f2(holeSpot(part.profile, h).steel);
       holes.set(k, (holes.get(k) || 0) + 1);
     }
     for (const [k, n] of holes) { const [dd, t] = k.split('|'); put('L', 'Holes', n, dd, t, 'Round'); }
