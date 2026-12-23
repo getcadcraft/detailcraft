@@ -3491,6 +3491,7 @@
   "frame.slab.prob.shear": "Cortante de la losa en una dirección {Vu} kN/m frente a φVc {phiVc} kN/m (placa {plate}, {set}).",
   "frame.rc.why.slender-sway": "la amplificación con desplazamiento (6.6.4.6) no está incluida: necesita un análisis de segundo orden",
   "frame.rc.check.rc-slender-buckling": "Columna esbelta: carga axial frente a 0,75 Pc (6.6.4.5.2)",
+  "frame.rc.check.rc-second-order": "Columna esbelta: aumento del momento frente a 1.4 (6.2.5.3)",
   "ncsend.button": "Enviar NC",
   "ncsend.title": "Envía los archivos NC a una máquina de su red (solo en Studio de escritorio). Se suben; el corte se inicia en la máquina.",
   "input.cmd.output.nc-send": "Enviar los archivos NC a una máquina",
