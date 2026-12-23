@@ -2,10 +2,10 @@
 title: Colocar zapatas con armadura
 summary: Colocar zapatas aisladas rectangulares con parrilla inferior y barras de arranque, comprobarlas y descargar la tabla de doblado.
 keywords: zapata, zapata aislada, cimentación, armadura, barras, losa de cimentación, arranques, espigas, tabla de doblado, lista de barras, hormigón, ganchos, recubrimiento
-from: 41a048be
+from: 375ac60d
 ---
 
-Este tema trata de zapatas aisladas rectangulares. Las vigas, los pilares, los forjados y los muros se tratan en [Detallar hormigón armado](topic:reinforced-concrete). Cada zapata lleva una parrilla inferior en ambos sentidos y, si lo desea, barras de arranque que salen hacia arriba desde ella. Las barras son de tamaños US #3 a #11.
+Este tema trata de zapatas aisladas rectangulares. Las vigas, los pilares, los forjados y los muros se tratan en [Detallar hormigón armado](topic:reinforced-concrete). Cada zapata lleva una parrilla inferior en ambos sentidos y, si lo desea, barras de arranque que salen hacia arriba desde ella. Las barras son de tamaños US #3 a #11 o métricas BS 4449 H8 a H40.
 
 ## Colocar una zapata
 
@@ -60,8 +60,8 @@ Cada cambio se comprueba antes de guardarse. Un cambio que no se puede construir
 Los cambios que se pueden construir pero requieren revisión aparecen bajo la zapata y en la pestaña {{ui:Problemas}}:
 
 - "Barras #11 a 59.6 mm dejan menos de 35.8 mm libres (ACI 318-19 25.2.1)." La separación libre entre barras debe ser al menos el diámetro de la barra y al menos 25.4 mm.
-- "Los ganchos #5 necesitan 254 mm de canto; solo caben 150 mm dentro del recubrimiento." Las patas de los ganchos se acortan para caber, por lo que ya no son ganchos estándar.
-- "Los ganchos de arranque llegan al recubrimiento."
+- "Los ganchos #5 necesitan 254 mm de canto; solo caben 150 mm dentro del recubrimiento." Las barras cortas van sobre las largas, así que tienen un diámetro de barra menos. Las patas de los ganchos se acortan para caber, por lo que ya no son ganchos estándar.
+- "Los ganchos de arranque llegan al recubrimiento.", o cuánto salen del lado de la zapata. Cada gancho se comprueba contra el lado hacia el que apunta.
 - "Las barras de arranque están más juntas que la separación libre mínima."
 
 ## Marcas de barras y tabla de doblado

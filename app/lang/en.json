@@ -784,6 +784,7 @@
   "rebar.warn.hooks": "{bar} hooks need {need} mm of depth; only {room} mm fits inside the cover.",
   "rebar.warn.starters-fit": "The starter bars do not fit inside the footing with {cover} mm cover.",
   "rebar.warn.starter-hooks": "The starter hooks reach into the cover.",
+  "rebar.warn.starter-hooks-out": "The starter hooks reach {over} mm past the side of the footing: use a smaller bar, move the starters in or make the footing larger.",
   "rebar.warn.starter-clear": "Starter bars are closer than the minimum clear spacing.",
   "rebar.role.bottom-long": "Bottom bars, long way",
   "rebar.role.bottom-short": "Bottom bars, short way",

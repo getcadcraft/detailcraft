@@ -654,6 +654,7 @@
   "rebar.warn.hooks": "Los ganchos de {bar} necesitan {need} mm de peralte; solo caben {room} mm dentro del recubrimiento.",
   "rebar.warn.starters-fit": "Las varillas de arranque no caben dentro de la zapata con {cover} mm de recubrimiento.",
   "rebar.warn.starter-hooks": "Los ganchos de arranque invaden el recubrimiento.",
+  "rebar.warn.starter-hooks-out": "Los ganchos de arranque salen {over} mm fuera del lado de la zapata: use una varilla menor, acerque los arranques al centro o agrande la zapata.",
   "rebar.warn.starter-clear": "Las varillas de arranque están más cerca que la separación libre mínima.",
   "rebar.role.bottom-long": "Varillas inferiores, sentido largo",
   "rebar.role.bottom-short": "Varillas inferiores, sentido corto",

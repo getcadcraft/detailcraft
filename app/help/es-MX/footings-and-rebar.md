@@ -2,10 +2,10 @@
 title: Colocar zapatas con varillas
 summary: Coloque zapatas aisladas rectangulares con una parrilla inferior y varillas de arranque, revíselas y descargue la tabla de doblado.
 keywords: zapata, zapata aislada, cimentación, varilla, refuerzo, varillas, parrilla, arranques, pasadores, tabla de doblado, lista de varillas, concreto, ganchos, recubrimiento
-from: 41a048be
+from: 375ac60d
 ---
 
-Este tema trata de zapatas aisladas rectangulares. Vigas, columnas, losas y muros están en [Detallar concreto reforzado](topic:reinforced-concrete). Cada zapata recibe una parrilla inferior en ambos sentidos y, si lo desea, varillas de arranque que salen hacia arriba. Las varillas son de tamaños US #3 a #11.
+Este tema trata de zapatas aisladas rectangulares. Vigas, columnas, losas y muros están en [Detallar concreto reforzado](topic:reinforced-concrete). Cada zapata recibe una parrilla inferior en ambos sentidos y, si lo desea, varillas de arranque que salen hacia arriba. Las varillas son de tamaños US #3 a #11 o métricas BS 4449 H8 a H40.
 
 ## Colocar una zapata
 
@@ -60,8 +60,8 @@ Cada cambio se verifica antes de conservarse. Un cambio que no se puede construi
 Los cambios que se pueden construir pero que requieren revisión aparecen debajo de la zapata y en la pestaña {{ui:Problemas}}:
 
 - "Las varillas #11 a 59.6 mm dejan menos de 35.8 mm libres (ACI 318-19 25.2.1)." La separación libre entre varillas debe ser al menos el diámetro de la varilla y al menos 25.4 mm.
-- "Los ganchos #5 necesitan 254 mm de profundidad; solo caben 150 mm dentro del recubrimiento." Las patas del gancho se recortan para caber, por lo que ya no son ganchos estándar.
-- "Los ganchos de arranque invaden el recubrimiento."
+- "Los ganchos #5 necesitan 254 mm de profundidad; solo caben 150 mm dentro del recubrimiento." Las varillas cortas van sobre las largas, así que tienen un diámetro de varilla menos. Las patas del gancho se recortan para caber, por lo que ya no son ganchos estándar.
+- "Los ganchos de arranque invaden el recubrimiento.", o cuánto salen del lado de la zapata. Cada gancho se verifica contra el lado hacia el que apunta.
 - "Las varillas de arranque están más cerca que la separación libre mínima."
 
 ## Marcas de varilla y tabla de doblado

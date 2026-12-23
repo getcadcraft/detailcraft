@@ -83,7 +83,7 @@ For BS 4449 bars the cut length is the BS 8666 formula of the bar's shape code (
 | Starters fit | The starter grid fits inside the cover | Refused if not |
 | Clear spacing | At least the larger of 25.4 mm and db (ACI 318-19 25.2.1; aggregate size not checked) | Warning |
 | Hook depth | Hook leg fits in the depth inside the cover | Warning, leg shortened |
-| Starter hooks | Hooks stay out of the cover | Warning |
+| Starter hooks | Each hook stays out of the cover, and inside the concrete, on the side it points at | Warning |
 
 ## Laps in long bars
 
