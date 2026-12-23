@@ -11,7 +11,7 @@
  * Fits are worked out for end plates (plate width against the column flange or the space between flanges, bolt gauge against the flange,
  * the column stiffeners); the other types take the numbers as they are.
  */
-import { DEFAULTS_OF, maxStiffClip, stiffFull, findJoints } from './connections.js';
+import { DEFAULTS_OF, FLANGE_JOINT, maxStiffClip, stiffFull, findJoints } from './connections.js';
 import { getProfile } from './profiles.js';
 
 export const TEMPLATE_FORMAT = 'detailcraft-connection-templates';
@@ -32,6 +32,7 @@ export function cleanTemplate(x) {
     if (typeof base[k] === 'number') { const n = Number(v); params[k] = v !== undefined && v !== null && v !== '' && Number.isFinite(n) && n >= 0 && n <= 10000 ? r3(n) : base[k]; }
     else params[k] = text(v === undefined ? base[k] : v, 30) || base[k];
   }
+  if ((x.type === 'endplate' || x.type === 'baseplate') && x.params?.fJoint > 0) for (const k of Object.keys(FLANGE_JOINT)) { const n = Number(x.params[k]); params[k] = n >= 0 && n <= 10000 ? r3(n) : 0; }   // the flanges' groove welds, when it has them
   return { name, type: x.type, params };
 }
 /** The template a connection makes: every parameter of its type. */
@@ -124,6 +125,7 @@ export function planUse(state, tpl, connIds) {
     if (c.type !== tpl.type) { skipped.push({ id, reason: 'type' }); continue; }
     const base = { ...c.params };
     for (const k of Object.keys(DEFAULTS_OF[c.type])) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k];
+    for (const k of Object.keys(FLANGE_JOINT)) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k]; else if (Object.hasOwn(base, k)) base[k] = 0;
     const fit = FIT[c.type] ? FIT[c.type](state, c, base, ctx) : { params: base, changes: [], skip: null };
     if (fit.skip) skipped.push({ id, reason: fit.skip }); else set.push({ id, params: fit.params, changes: fit.changes });
   }

@@ -48,6 +48,10 @@ Select the base plate (click the plate or a rod). Under {{ui:Plate, bolts and we
 
 Rod length = embedment + grout gap + plate thickness + projection. With the defaults that is 575 mm.
 
+## Groove welds at the column flanges
+
+By default the column is welded to the plate with fillets all round. On an I-shaped column, {{ui:Flanges: weld}} can instead weld its two flanges with a groove weld, {{ui:Complete penetration (CJP)}} or {{ui:Partial penetration (PJP)}}, with the same settings as an [end plate's](topic:end-plates). The web keeps fillets on both sides, the bevel is cut on the column's flanges, and the column's shop drawing notes it. A column of another shape keeps its fillets all round, with a warning.
+
 ## Base details: grout, stiffeners, shear lug, washers
 
 All four are off on a new base plate, and on base plates from models made before DetailCraft 0.4.

@@ -62,6 +62,14 @@ function sketch(g, x, y, { T, P }) {
   return Math.max(tk * sc, 12);
 }
 
+/** A member's ends whose flanges a connection's groove weld has beveled (build.js endBevels): a row each. */
+export function endBevelRows(part) {
+  return ['start', 'end'].filter((e) => part.endBevels?.[e]).map((e) => {
+    const g = part.endBevels[e], depth = g.depth ? t('shopdwg.bevel.depth', { s: f1(g.depth) }) : '';
+    return t('shopdwg.bevel.row', { x: f1(e === 'start' ? 0 : part.length), text: g.angle ? t(g.double ? 'shopdwg.bevel.double' : 'shopdwg.bevel.single', { angle: f1(g.angle), depth }) : t('shopdwg.bevel.wps') });
+  });
+}
+
 /** How tall the block is, in paper mm (so a sheet can put it above its title block). */
 export function prepBlockHeight(part) {
   const n = partPreps(part).length + partCones(part).length;
@@ -98,6 +106,7 @@ export function assemblyNotes(parts) {
   for (const { part, mark } of parts) {
     for (const g of partPreps(part)) out.push(t('sheet.prep', { mark: prepMark(mark, g.n), part: mark, edge: g.edge + 1, text: prepText(g) }));
     for (const h of partCones(part)) out.push(t('sheet.cone', { mark: coneMark(mark, h.n), part: mark, text: coneText(h.d, h.cone) }));
+    for (const text of endBevelRows(part)) out.push(t('sheet.bevel', { part: mark, text }));
   }
   return out;
 }

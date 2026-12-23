@@ -8,7 +8,7 @@ import { t as tr, has as hasKey } from './i18n.js';
 import { effectiveBoltClass } from './joint-check.js';
 import { BOLT_CLASSES } from './frame/frame-joint-en.js';
 import { jointBlock } from './joint-check-ui.js';   // 0.13 FX.745: the EN 1993-1-8 check of this connection
-import { isBeamEnd, CHECK_KEYS, EN_EXTRA, PARAM_LABELS, PARAM_CHOICES, PARAM_HELP, dg1Row, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
+import { isBeamEnd, CHECK_KEYS, FLANGE_JOINT, weldHides, weldKey, weldSays, EN_EXTRA, PARAM_LABELS, PARAM_CHOICES, PARAM_HELP, dg1Row, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
 import { el, fillDl } from './ui-util.js';
 import { shopRefusal } from './shop.js';
 import { nodeName } from './model.js';
@@ -32,8 +32,10 @@ export function mountConnProps(ctx) {
     for (const [k, v] of joined) dl.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
     out.push(dl);
     const p = el('div', { className: 'dc-props dc-block' }, el('p', { className: 'dc-sub' }, tr('app.conn.params')));
-    for (const [k, v] of Object.entries({ ...EN_EXTRA[c.type], ...c.params })) {
+    const all = { ...EN_EXTRA[c.type], ...c.params };
+    for (const [k, v] of [...Object.entries(all).filter(([k]) => !(k in FLANGE_JOINT)), ...Object.entries(all).filter(([k]) => k in FLANGE_JOINT)]) {
       if (CHECK_KEYS.has(k)) continue;   // the typed forces of the EN check live in the check block below
+      if (k in FLANGE_JOINT && weldHides(all, k, 'f')) continue;   // what says nothing for the weld chosen
       const set = (val) => edit(tr('app.undo.change', { what: (PARAM_LABELS[k] || k).toLowerCase() }), (tx) => tx.updateConnection(c.id, { [k]: val }));
       const choices = PARAM_CHOICES[k];
       const eff = k === 'boltClass' ? effectiveBoltClass(ST.model.state, { ...c.params, boltClass: '' }) : '';
@@ -48,14 +50,15 @@ export function mountConnProps(ctx) {
       p.append(el('p', { className: 'dc-note' }, row ? tr('app.conn.washer-dg1', { size: ctx.r1(c.params.washerSize || row.washer), t: ctx.r1(c.params.washerT || row.washerT), rod: ctx.r1(row.rod) }) : tr('conn.warn.washer-size')));
     }
     out.push(p);
-    const bolts = ST.built.bolts.filter((b) => b.conn === c.id), weld = ST.built.welds.find((w) => w.conn === c.id);
+    const bolts = ST.built.bolts.filter((b) => b.conn === c.id), welds = ST.built.welds.filter((w) => w.conn === c.id);
     const info = el('dl', { className: 'dc-props dc-block' });
     const rows = [];
     // one row per bolt length (a splice has flange and web bolts)
     const byLen = new Map();
     for (const b of bolts) { const k = b.length + '|' + ctx.r1(b.grip); if (!byLen.has(k)) byLen.set(k, []); byLen.get(k).push(b); }
     for (const g of byLen.values()) rows.push([tr(c.type !== 'baseplate' ? 'app.k.bolts' : 'app.k.anchor-rods'), tr('app.conn.bolts', { n: g.length, d: g[0].d, length: g[0].length, grade: g[0].grade, grip: ctx.r1(g[0].grip) })]);
-    if (weld) rows.push([tr('app.k.weld'), tr('app.conn.weld', { size: weld.size, where: weld.where.toLowerCase(), length: ctx.mm(weld.length) })]);
+    const said = welds.filter((w, i) => !i || w.zone !== undefined).map((w) => tr('app.conn.weld' + weldKey(w), { ...weldSays(w), length: ctx.mm(w.length) }));   // the first; of grooved flanges, every kind
+    for (const x of new Set(said)) rows.push([tr('app.k.weld'), x]);
     const plate = ST.built.byId.get(c.id + '.plate');
     if (plate) rows.push([tr('app.k.plate'), plate.profileName + ' x ' + ctx.r1(plate.length) + ' — ' + (ST.marks.partMark.get(plate.id) || '')]);
     for (const [k, v] of rows) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));

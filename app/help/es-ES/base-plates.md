@@ -2,7 +2,7 @@
 title: Añadir placas de base y barras de anclaje
 summary: Coloque una placa de base soldada con cuatro barras de anclaje bajo un pilar, defina sus dimensiones y cópiela a cada pilar similar.
 keywords: placa de base, placa base, barras de anclaje, pernos de anclaje, pernos de sujeción, base de pilar, pernos de cimentación, similar
-from: 619ebc64
+from: 182c7528
 ---
 
 Una unión con placa de base coloca una placa bajo el pilar, acorta el pilar en el espesor de la placa, suelda ambos entre sí y añade cuatro barras de anclaje que atraviesan orificios de la placa.
@@ -46,6 +46,10 @@ Seleccione la placa de base (haga clic en la placa o en una barra). En {{ui:Plac
 | Tamaño, espesor de la arandela | 0, 0 | 0 = el mínimo de AISC Design Guide 1 para la barra |
 
 Longitud de la barra = empotramiento + espacio de mortero + espesor de la placa + saliente. Con los valores predeterminados son 575 mm.
+
+## Soldaduras a tope en las alas del pilar
+
+De forma predeterminada el pilar se suelda a la chapa con cordones en ángulo todo alrededor. En un pilar de perfil I, {{ui:Alas: soldadura}} permite soldar en cambio sus dos alas a tope, {{ui:Penetración completa (CJP)}} o {{ui:Penetración parcial (PJP)}}, con los mismos ajustes que una [chapa de testa](topic:end-plates). El alma conserva cordones en ángulo por ambos lados, el bisel se corta en las alas del pilar y el plano de taller del pilar lo anota. Un pilar de otra forma conserva sus cordones en ángulo todo alrededor, con un aviso.
 
 ## Detalles de la base: mortero, rigidizadores, tope a cortante, arandelas
 

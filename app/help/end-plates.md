@@ -82,6 +82,19 @@ The connection still builds, but these appear under it and in the {{ui:Problems}
 - A plate wider than the column flange, or (on a web) wider than the space between the flanges; beam flanges that do not fit between them.
 - A bolt row too close to a beam flange, or a gauge too tight for the beam web and its weld.
 
+## Groove welds at the beam flanges
+
+By default the beam is welded to the plate with fillets all round. {{ui:Flanges: weld}} can instead weld its two flanges with a groove weld:
+
+- {{ui:Complete penetration (CJP)}}: with {{ui:CJP/PJP: bevel angle (°)}} at 0 the preparation is left to the shop's WPS and the symbol says CJP and nothing more. With an angle, set {{ui:CJP/PJP: root opening}} and {{ui:CJP: back of the weld}}: back gouged and welded from the other side, or on a steel backing bar. The bar is on the symbol and in the notes, but it is not a part of the model.
+- {{ui:Partial penetration (PJP)}}: give the bevel angle, {{ui:PJP: bevel depth S}} and {{ui:PJP: effective throat E}} as the engineer gives it. The symbol has S(E) beside the bevel, for example 8(6). While one of the three is 0, the drawings say PENDING and a warning asks for it.
+- {{ui:CJP/PJP: faces beveled}} chooses a bevel on one face or on both, once there is an angle. For PJP, S is cut on each face.
+- The web keeps fillets on both sides, of the {{ui:Fillet weld size}}.
+- The bevel is cut on the beam's flanges, not on the plate. The root opening is a note for the weld: the beam is not cut shorter by it. S must be less than the flange's thickness (half of it with both faces beveled).
+- The beam's shop drawing notes its beveled flanges at that end, for example "Flanges at x = 0: 45° bevel, S = 8 mm", and the beam gets its own part mark: it is not the piece a square-cut beam is.
+- The beam's assembly drawing has one symbol for the two flanges, with TYP. in its tail, and one for the web.
+- An older DetailCraft opens the file with the fillets all round again and does not say so.
+
 ## Stiffeners in the column, in line with the beam flanges
 
 An end plate on a column flange can add stiffeners inside the column, between its flanges, at the levels of the beam's top and bottom flanges. In the Details panel set **Column stiffeners** to one side or both sides of the web.

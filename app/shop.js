@@ -24,7 +24,7 @@ import { paperOf } from './paper.js';
 import { t } from './i18n.js';
 import { endX } from './geom.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
-import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
+import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight, endBevelRows } from './prep-draw.js';   // FX.1153/FX.1154
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200];
 const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
@@ -197,6 +197,7 @@ export function shopDrawing(part, info = {}) {
   for (const line of coneLines(part)) { ly -= 4.2; T(line, 30, ly, 2.3); }   // FX.1154: cone holes counted
   if (info.weld) { ly -= 6; T(t('shopdwg.weld', { weld: info.weld }), 30, ly, 2.5); }
   if (isPlate && prepBlockHeight(part)) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: 14 });   // FX.1153 + FX.1154
+  for (const row of endBevelRows(part)) { ly -= 4.5; T(row, 30, ly, 2.5); }   // the flanges a groove weld has beveled
   // mitre cuts (0.7.1 71.20): each cut end's angle from square, in the web's plane and across the flanges
   const deg = (k) => (Math.atan(Math.abs(k)) * 180 / Math.PI).toFixed(1);
   for (const end of ['start', 'end']) {

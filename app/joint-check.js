@@ -105,7 +105,7 @@ export function jointDesc(state, conn, built = null) {
       plate: { t: p.tp, a: p.length, b: p.width, grade: p.plateGrade },
       concrete: { class: conc, ar: p.concMargin || 0, br: p.concMargin || 0, h: p.concDepth || 0 },
       anchor: { d: p.rodD, n: 4, fuk: p.anchorFuk || 0, As: boltStressArea(p.rodD) || undefined, ec, ea, eb, p: p.sy },
-      weldThroat: p.weld / Math.SQRT2 } };
+      weldThroat: p.fJoint === 1 || p.fJoint === 2 ? 0 : p.weld / Math.SQRT2 } };   // flanges with a groove weld have no fillet to bring the bend line in
   }
   // gusset: a bolted angle or flat bar, or a tube slotted over the gusset and welded (the knife plate)
   const Br = byId(conn.brace), bp = sec(state, Br), g = gradeOf(state, Br);

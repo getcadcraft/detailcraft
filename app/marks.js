@@ -8,6 +8,7 @@
  *   end for end about v (x → L − x, u → −u), end for end about u (x → L − x, v → −v), and about its
  *   own axis (u → −u, v → −v). I-shapes, HSS and plates allow all three; channels only the turn about u
  *   (their web stays on the same side); angles and round HSS compare as placed.
+ * The bevels a connection's groove welds cut on the flanges of a member's end count too.
  * An assembly is a main part (a member) plus the plates welded to it; assemblies share a mark when the
  * main parts share a mark and the attached parts (by mark) sit in the same places, turned the same way (a clip angle with its
  * outstanding leg up or down is not the same assembly). Turns that give the same steel (a square plate by a quarter, a pipe about
@@ -89,6 +90,13 @@ function endTrims(p, v, tol) {
     });
   });
 }
+/** What a groove weld of a connection has cut: a member's ends whose flanges are beveled, turned by variant v. Nothing else adds to a form. */
+function weldCuts(p, v = 'id') {
+  if (!p.endBevels) return [];
+  return [{ ends: (v === 'rv' || v === 'ru' ? ['end', 'start'] : ['start', 'end']).map((e) => { const b = p.endBevels[e]; return b ? [b.kind, b.angle, b.depth, b.double ? 2 : 1] : 0; }) }];
+}
+/** What a weld says on the drawings, for the welds that carry a groove or say on which sides they are (connections.js); empty for every other. */
+const weldForm = (w) => (w.open || w.both ? JSON.stringify([w.kind, w.size, w.groove || 0, w.pending ? 1 : 0]) : '');
 /** A shaped plate's form: the same whichever way it was drawn. Kept per part object. */
 const SHAPE = new WeakMap();
 function shapeOf(p, tol) {
@@ -103,7 +111,7 @@ function partSig(p, v, tol) {
   const holes = p.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1)]).sort(cmpArr);
   const cuts = p.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol)]).sort(cmpArr);
   const ends = endTrims(p, v, tol);
-  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : [])]);
+  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...weldCuts(p, v), ...(mt(p) !== p.type ? [mt(p)] : [])]);
 }
 /**
  * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
@@ -181,7 +189,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     // 0.11 PERF.36: a part's own form depends on these fields only; found again by their text after an edit elsewhere
     const had = PART_SIG.get(p);
     if (had && had.tol === tol) { ownSig.set(p.id, had.best); sigOf.set(p.id, phased ? (p.phase || 1) + '|' + had.best : had.best); continue; }
-    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : [])]);
+    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : []), ...weldCuts(p)]);
     let best = SIG_CACHE.get(fp);
     if (best === undefined) {
       best = null;
@@ -227,6 +235,8 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     asmOf.set(p.id, main);
     if (main !== p.id) { if (!attached.has(main)) attached.set(main, []); attached.get(main).push(p); }
   }
+  const joined = new Map();   // part id → what its welds to the main part say (weldForm)
+  for (const w of built.welds || []) { const f = weldForm(w), id = f && w.between.find((x) => asmOf.get(x) !== x); if (f && id) joined.set(id, [...(joined.get(id) || []), f].sort()); }
   const asmSig = new Map();
   for (const p of parts) {
     if (asmOf.get(p.id) !== p.id) continue;
@@ -240,10 +250,10 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     for (const [k, turn] of turns.entries()) {
       const at = subs.map((s, i) => {
         const tp = turn(toLocal(p.frame, centerOf(s), p.voff));
-        return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k]];
+        return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k], (joined.get(s.id) || []).join()];
       }).sort(cmpArr);
       // the places first, how the parts lie after them: assemblies told apart by their places keep the order of their numbers
-      const s = JSON.stringify([partMark.get(p.id), at.map((a) => a.slice(0, 4)), at.map((a) => a[4])]);
+      const s = JSON.stringify([partMark.get(p.id), at.map((a) => a.slice(0, 4)), at.map((a) => a[4]), ...(at.some((a) => a[5]) ? [at.map((a) => a[5])] : [])]);
       if (best === null || s < best) best = s;
     }
     asmSig.set(p.id, best);
