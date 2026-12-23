@@ -2065,7 +2065,7 @@ section('General-arrangement and assembly drawings');
 }
 
 // ---------------------------------------------------------------------------
-section('Sheet sizes: A4–A1, ANSI B–D (D3)');
+section('Sheet sizes: A4–A0, ANSI B–E, landscape and upright (D3)');
 {
   const Pa = await load('paper.js');
   const { textWidth } = await load('pdf.js');
@@ -2076,7 +2076,7 @@ section('Sheet sizes: A4–A1, ANSI B–D (D3)');
   const den = (sc) => Number(String(sc).split(' / ')[0].replace('1:', ''));
   const beam = built.parts.find((p) => p.type === 'beam'), plate = built.parts.find((p) => p.type === 'plate');
   const sets = {};
-  ok(Pa.PAPER_KEYS.join() === 'A4,A3,A2,A1,ANSI-B,ANSI-C,ANSI-D' && near(Pa.paperOf('ANSI-D').w, 863.6, 1e-9) && Pa.paperOf('nope').key === 'A3', 'sheet sizes: A4, A3, A2, A1, ANSI B, C, D (34 × 22 in = 863.6 mm); unknown → A3');
+  ok(Pa.PAPER_KEYS.join() === 'A4,A3,A2,A1,A0,ANSI-B,ANSI-C,ANSI-D,ANSI-E,A3-P,A2-P,A1-P,A0-P,ANSI-C-P,ANSI-D-P,ANSI-E-P' && near(Pa.paperOf('ANSI-D').w, 863.6, 1e-9) && Pa.paperOf('nope').key === 'A3', 'sheet sizes: A4 to A0, ANSI B to E (D is 34 × 22 in = 863.6 mm), upright from A3 and ANSI C; unknown → A3');
   for (const key of Pa.PAPER_KEYS) {
     const p = Pa.paperOf(key);
     const set = Dw.drawingSet(sample.state, built, mk, { date: '2026-10-13', paper: key });

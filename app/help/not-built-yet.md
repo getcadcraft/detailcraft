@@ -69,7 +69,7 @@ DetailCraft builds six connections: a brace gusset (see [Brace gussets](topic:br
 
 | Not yet | Instead, today |
 |---|---|
-| Portrait sheets, A0, and sheets of your own size; general-arrangement views on skewed grids | Landscape A4 to A1 and ANSI B to D ([General-arrangement and assembly drawings](topic:drawings)); scale the PDF to print on another size |
+| General-arrangement views on skewed grids | Plans and elevations on the straight grids ([General-arrangement and assembly drawings](topic:drawings)) |
 | Weld symbols on single-part shop drawings; symbols other than fillets | Assembly drawings carry fillet weld symbols; the shop drawing gives the weld as text |
 | Editing a drawing in the app | Change the model and make the drawing again; mark up the PDF in a PDF app such as MarkupCraft |
 | Drawings as DWG with dimension objects, or the model at full scale in model space with the sheets as layouts | Each sheet is a full-size DWG or DXF of the paper, dimensions as lines and figures ([General-arrangement and assembly drawings](topic:drawings#download)) |

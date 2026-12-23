@@ -224,17 +224,22 @@
   "drag.cancel": "Drag canceled: nothing moved.",
   "set.paper.legend": "Drawings",
   "set.paper.label": "Sheet size",
-  "set.paper.hint": "Drawings and shop drawings are made on this sheet, landscape. A bigger sheet draws at a larger scale; the text stays the same size. The Drawings and Shop drawing windows can change it too.",
+  "set.paper.custom": "Custom size (mm)",
+  "set.paper.custom-w": "Custom sheet width (mm)",
+  "set.paper.custom-h": "Custom sheet height (mm)",
+  "set.paper.custom-pick": "Custom size (the boxes below)",
+  "set.paper.hint": "Drawings and shop drawings are made on this sheet: landscape, upright, or a custom size. A bigger sheet draws at a larger scale; the text stays the same size. The Drawings and Shop drawing windows can change it too.",
   "dwg.paper.label": "Sheet size",
   "dwg.paper.title": "Sheet size: the drawings are made again on it",
   "dwg.paper.set": "Drawings and shop drawings now go on {paper}.",
+  "paper.upright": "upright",
   "dwg.note": {
     "one": "1 sheet ({paper}) made from the model as it is now (model ref {ref}). Change the model and it is made again.",
     "other": "{n} sheets ({paper}) made from the model as it is now (model ref {ref}). Change the model and they are made again."
   },
   "shop.note": {
-    "one": "{part}, 1 off. {paper} landscape, millimeters.",
-    "other": "{part}, {n} off. {paper} landscape, millimeters."
+    "one": "{part}, 1 off. {paper}, millimeters.",
+    "other": "{part}, {n} off. {paper}, millimeters."
   },
   "dwg.format.label": "File format",
   "dwg.format.title": "PDF to print; DWG or DXF to open the sheets in a CAD program (full size: 1 unit = 1 mm on the paper)",

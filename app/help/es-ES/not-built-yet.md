@@ -67,7 +67,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 
 | Aún no | Alternativa, hoy |
 |---|---|
-| Hojas en vertical, A0 y hojas de su propio tamaño; vistas de disposición general sobre rejillas sesgadas | Hojas A4 a A1 y ANSI B a D apaisadas ([Planos de conjunto y de disposición general](topic:drawings)); escale el PDF para imprimir en otro tamaño |
+| Vistas de disposición general sobre rejillas sesgadas | Plantas y alzados sobre las rejillas rectas ([Planos de conjunto y de disposición general](topic:drawings)) |
 | Símbolos de soldadura en planos de taller de una sola pieza; símbolos distintos del de soldadura de ángulo | Los planos de conjunto llevan símbolos de soldadura de ángulo; el plano de taller indica la soldadura en texto |
 | Editar un plano en la aplicación | Cambie el modelo y vuelva a generar el plano; anote el PDF con una aplicación de PDF como MarkupCraft |
 | Planos en DWG con objetos de cota, o el modelo a escala real en el espacio modelo con las hojas como presentaciones | Cada hoja es un DWG o DXF a tamaño real del papel, con las cotas como líneas y cifras ([Planos de conjunto y de disposición general](topic:drawings#download)) |
