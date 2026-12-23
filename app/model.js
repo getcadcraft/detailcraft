@@ -115,7 +115,7 @@ export function cleanPhase(v) {
 /** The phase list with every phase a member or footing names (sorted). */
 function withUsedPhases(phases, state) {
   const out = phases.map((p) => ({ ...p }));
-  for (const x of [...state.members, ...state.footings, ...(state.stairs || []), ...(state.plant || []), ...(state.rc?.elements || [])]) if (!out.some((p) => p.n === x.phase)) out.push({ n: x.phase, name: '' });
+  for (const x of [...state.members, ...state.footings, ...(state.stairs || []), ...(state.plant || []), ...(state.rc?.elements || []), ...(state.bolts || [])]) if (!out.some((p) => p.n === x.phase)) out.push({ n: x.phase, name: '' });
   return out.sort((a, b) => a.n - b.n);
 }
 /** Which phase a connection is in: its main member's. */
@@ -180,13 +180,15 @@ export function defaultsFor(type) {
   }
 }
 
+/** Where the next model starts counting its versions: no two models share a number, so a panel that keeps a result by version never shows one model's for another. */
+let versionBase = 0;
+
 export class Model {
   static verifyHints = typeof process !== 'undefined' && process.env?.HISTORY_VERIFY === '1';   // tests: check every hinted commit against a full look
   constructor(state = starterState()) {
     this.h = new ChunkHistory({ spec: HISTORY_SPEC, limit: UNDO_DEPTH, maxBytes: UNDO_BYTES });
     this.state = state;
-    this.version = 0;
-    this.savedVersion = 0;
+    this.version = this.savedVersion = versionBase += 2 ** 24;
     this.listeners = new Set();
     this.idsTexts = idsTextStore();   // 0.7.1 71.25: IDS texts by hash, once, outside the undo snapshots (state.ids is { name, hash })
     this.pictureSrcs = idsTextStore();   // 0.8 D8.15: the pictures' PNGs (data URLs) by hash, the same way (state.pictures[].hash)
@@ -200,7 +202,8 @@ export class Model {
   get redoStack() { return this.h.redoStack; }
   set redoStack(v) { this.h.redoStack.length = 0; if (v && v.length) throw new Error('The redo stack can only be cleared.'); }   // i18n-ignore (developer error)  cmp-integration
   get dirty() { return this.version !== this.savedVersion; }
-  markSaved() { this.savedVersion = this.version; }
+  /** What a file holds now: this version, or the one that was sent to it (an edit made while it was written is still unsaved). */
+  markSaved(version = this.version) { this.savedVersion = version; }
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   emit(why) { for (const fn of this.listeners) fn(why); }
   /** 0.11 PERF.36: which chunks each version changed (the keys of `lib/history`: `e:members:<id>`, `o:members`, ...; null = unknown, everything). `dirtySince(v)` is what changed after version v,
@@ -305,9 +308,9 @@ export class Model {
   }
   picture(id) { return (this.state.pictures || []).find((p) => p.id === id) || null; }
 
-  /** Replaces the model with a file's contents (untrusted). Returns { warnings }. Throws a plain message. */
+  /** Replaces the model with a file's contents (untrusted). Returns { warnings, cut } (cut: the file held more than this app opens). Throws a plain message. */
   load(text) {
-    const { state, warnings, idsText, pictureSrcs } = readModel(text);
+    const { state, warnings, idsText, pictureSrcs, cut } = readModel(text);
     this.state = state;
     dropBlocks(this);   // 0.11 DC.27: the opener takes a new block (takeIdBlock)
     this.idsTexts = idsTextStore();
@@ -318,7 +321,7 @@ export class Model {
     this.version++; this.savedVersion = this.version;
     this._note(null);
     this.emit('load');
-    return { warnings };
+    return { warnings, cut };
   }
   /** 0.11 DC.27: a file was opened: this session hands out its new ids from a random tag of its own (history/ids.js), so two people
    *  adding members to the same file do not make the same id. `seq` is the next number; the raise is not an undo step. */
@@ -484,7 +487,7 @@ class Tx {
     p.name = cleanText(name, 40);
   }
   removePhase(n) {
-    const used = [...this._s.members, ...this._s.footings, ...(this._s.stairs || []), ...(this._s.plant || []), ...(this._s.rc?.elements || [])].filter((x) => x.phase === n).length;
+    const used = [...this._s.members, ...this._s.footings, ...(this._s.stairs || []), ...(this._s.plant || []), ...(this._s.rc?.elements || []), ...(this._s.bolts || [])].filter((x) => x.phase === n).length;
     if (used) throw new Error(t('phase.err.used', { n: used, phase: n }));
     if (this._s.phases.length <= 1) throw new Error(t('phase.err.last'));
     this._s.phases = this._s.phases.filter((p) => p.n !== n);
@@ -517,6 +520,13 @@ class Tx {
     for (const f of this._s.footings) if (ids.has('footing:' + f.id)) f.phase = ph;
     for (const x of this._s.rc?.elements || []) if (ids.has('rc:' + x.id)) x.phase = ph;
     for (const x of this._s.stairs || []) if (ids.has('stair:' + x.id)) x.phase = ph;
+    // a rack or platform goes with the last of its members, so its deck and what it makes later do too; the guard rails and ladders that were in its phase follow
+    for (const p of this._s.plant || []) {
+      const mine = this._s.members.filter((m) => m.gen && m.gen.startsWith(p.id + ':'));
+      if (p.phase === ph || !mine.some((m) => ids.has('member:' + m.id)) || mine.some((m) => m.phase !== ph)) continue;
+      for (const h of this._s.plant) if (h.rec.host?.plant === p.id && h.phase === p.phase) h.phase = ph;
+      p.phase = ph;
+    }
   }
 
   addMember(m) {
@@ -1075,7 +1085,6 @@ function cleanCut(c) {
   return { kind: 'cope', end: c.end, side: c.side, length, depth };
 }
 
-/** Reads a saved model (untrusted). { state, warnings } or throws a plain message. */
 /**
  * 0.11 DC.27: Save for an older version (0.10 and before): the model file (toJSON text) with every id above 2^31 - 1 numbered again
  * from the lowest free number, every reference rewritten (history/ids.js narrowIds), seq after the highest id, no formatVersion.
@@ -1088,6 +1097,7 @@ export function olderCopy(text) {
   obj.seq = Math.max(Number.isInteger(file.seq) && file.seq <= OLD_LIMIT ? file.seq : 1, maxOf(idNumbers(obj)) + 1);
   return JSON.stringify(obj, null, 1);
 }
+/** Reads a saved model (untrusted). { state, warnings, cut } or throws a plain message. */
 export function readModel(text) {
   let j;
   try { j = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new Error(t('model.err.not-json')); }
@@ -1095,28 +1105,42 @@ export function readModel(text) {
   if (!Number.isInteger(j.version) || j.version < 1) throw new Error(t('model.err.no-version'));
   if (j.version > VERSION_RULES) throw new Error(t('model.err.newer', { version: j.version }));
   const warnings = [];
+  let over = 0;   // what the file holds past the limits below: said in a warning, and Save does not go over that file (detailcraft.js openFile)
+  const first = (list, max) => { const a = Array.isArray(list) ? list : []; over += Math.max(0, a.length - max); return a.slice(0, max); };
   const s = emptyState(cleanText(j.name, 80) || t('model.name.untitled'));
-  const gl = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
+  const gl = (arr) => first(arr, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
   s.grids = { x: gl(j.grids?.x).sort((a, b) => a.at - b.at), y: gl(j.grids?.y).sort((a, b) => a.at - b.at) };
   { const ed = cleanElevDepth(j.elevDepth); if (ed !== null) s.elevDepth = ed; }   // DC.132: the project's default elevation depth; a file without it keeps 1000 (elevdepth.js)
-  const lv = (Array.isArray(j.levels) ? j.levels : []).slice(0, 200).map((l) => ({ name: cleanText(l?.name, 40), z: Number(l?.z) })).filter((l) => l.name && Number.isFinite(l.z));
+  const lv = first(j.levels, 200).map((l) => ({ name: cleanText(l?.name, 40), z: Number(l?.z) })).filter((l) => l.name && Number.isFinite(l.z));
   s.levels = lv.length ? lv.sort((a, b) => a.z - b.z) : s.levels;
-  for (const p of (Array.isArray(j.profiles) ? j.profiles : []).slice(0, 500)) {
+  for (const p of first(j.profiles, 500)) {
     const r = cleanCustom(p, { saved: true });
     if (r.ok && !s.profiles.some((x) => x.name.toUpperCase() === r.profile.name.toUpperCase())) s.profiles.push(r.profile); else warnings.push(t('model.warn.profile'));
   }
   const plantIds = new Set((Array.isArray(j.plant) ? j.plant : []).map((x) => String(x?.id || '')));   // 0.13 FX.745: a member keeps its `gen` tag only while the record it names is in this file (a paste brings none)
   const ids = new Set();
-  const uid = (id, prefix) => { let v = cleanText(id, 20); if (!/^[a-z]\d+$/.test(v) || ids.has(v)) v = prefix + (100000 + ids.size); ids.add(v); return v; };
+  let twice = 0, inFile = null;   // every id the file has, once a new one is needed: it must not be that of a thing further on
+  const uid = (id, prefix) => {
+    let v = cleanText(id, 20);
+    if (!/^[a-z]\d+$/.test(v) || ids.has(v)) {
+      if (ids.has(v)) twice++;
+      if (!inFile) { inFile = new Set(); const walk = (x) => { if (!x || typeof x !== 'object') return; if (typeof x.id === 'string') inFile.add(x.id.trim()); for (const k in x) if (typeof x[k] === 'object') walk(x[k]); }; walk(j); }
+      let n = 100000 + ids.size;
+      while (ids.has(prefix + n) || inFile.has(prefix + n)) n++;
+      v = prefix + n;
+    }
+    ids.add(v);
+    return v;
+  };
   let dropped = 0;
-  for (const m of (Array.isArray(j.members) ? j.members : []).slice(0, 20000)) {
+  for (const m of first(j.members, 20000)) {
     try {
       const mem = {
         id: uid(m.id, 'm'), type: MEMBER_TYPES.includes(m.type) ? m.type : 'beam', profile: cleanText(m.profile, 40), material: cleanText(m.material, 30) || 'A992',
         start: vec(m.start), end: vec(m.end), rotation: Number(m.rotation) || 0, position: ['top', 'middle', 'bottom'].includes(m.position) ? m.position : 'middle',
         name: cleanText(m.name, 40),
-        cuts: (Array.isArray(m.cuts) ? m.cuts : []).slice(0, 50).map((c) => { const k = cleanCut(c); if (k) k.id = uid(c.id, 'k'); return k; }).filter(Boolean),
-        holes: (Array.isArray(m.holes) ? m.holes : []).slice(0, 2000).map((h) => { const k = cleanHole(h); if (k) k.id = uid(h.id, 'h'); return k; }).filter(Boolean),
+        cuts: first(m.cuts, 50).map((c) => { const k = cleanCut(c); if (k) k.id = uid(c.id, 'k'); return k; }).filter(Boolean),
+        holes: first(m.holes, 2000).map((h) => { const k = cleanHole(h); if (k) k.id = uid(h.id, 'h'); return k; }).filter(Boolean),
         phase: cleanPhase(m.phase) || 1,
       };
       const preps = cleanMemberPreps(m, uid);   // FX.1153
@@ -1134,7 +1158,7 @@ export function readModel(text) {
   const heads = new Map(s.members.map((m) => [m.id, m]));
   for (const m of s.members) if (m.attach && (!heads.has(m.attach) || heads.get(m.attach).attach)) { delete m.attach; delete m.weld; delete m.role; }
   let droppedC = 0;
-  for (const c of (Array.isArray(j.connections) ? j.connections : []).slice(0, 20000)) {
+  for (const c of first(j.connections, 20000)) {
     const base = DEFAULTS_OF[c?.type] || null;
     if (!base || !membersOf(c).every((id) => memberIds.has(id)) || ((c.type === 'splice' || c.type === 'mitre') && c.a === c.b) || (c.type === 'gusset' && c.brace === c.support)) { droppedC++; continue; }
     const params = { ...base };
@@ -1157,21 +1181,21 @@ export function readModel(text) {
     s.connections.push(conn);
   }
   if (droppedC) warnings.push(t('model.warn.connections', { n: droppedC }));
-  for (const f of (Array.isArray(j.footings) ? j.footings : []).slice(0, 5000)) {
+  for (const f of first(j.footings, 5000)) {
     const r = cleanFooting(f);
     if (r.ok) s.footings.push({ id: uid(f.id, 'f'), ...r.footing, phase: cleanPhase(f.phase) || 1 }); else warnings.push(t('model.warn.footing', { error: r.error }));
   }
   s.bolts = [];
-  for (const b of (Array.isArray(j.bolts) ? j.bolts : []).slice(0, 200000)) { const c = cleanBolt(b); if (c) s.bolts.push({ id: uid(b.id, 'k'), ...c }); }
+  for (const b of first(j.bolts, 200000)) { const c = cleanBolt(b); if (c) s.bolts.push({ id: uid(b.id, 'k'), ...c }); }
   s.stairs = [];
-  for (const x of (Array.isArray(j.stairs) ? j.stairs : []).slice(0, 2000)) {
+  for (const x of first(j.stairs, 2000)) {
     const r = cleanStair(x);
     if (r.ok) s.stairs.push({ id: uid(x.id, 's'), ...r.stair, phase: cleanPhase(x.phase) || 1 }); else warnings.push(t('model.warn.stair', { name: r.error }));
   }
-  for (const x of (Array.isArray(j.plant) ? j.plant : []).slice(0, 2000)) {   // 0.13 FX.745: plant steel records (plantsteel/plantsteel.js checks every field); the key exists only when there is one
+  for (const x of first(j.plant, 2000)) {   // 0.13 FX.745: plant steel records (plantsteel/plantsteel.js checks every field); the key exists only when there is one
     const rec = plantClean(x?.rec);
     if (!rec) { warnings.push(t('model.warn.plant')); continue; }
-    const det = Array.isArray(x.detached) ? x.detached.slice(0, 5000).map((k) => cleanText(k, 40)).filter(Boolean) : [];
+    const det = first(x.detached, 5000).map((k) => cleanText(k, 40)).filter(Boolean);
     const id = uid(x.id, 'w');
     if (!s.plant) s.plant = [];
     s.plant.push({ id, kind: rec.kind, rec, phase: cleanPhase(x.phase) || 1, ...(det.length ? { detached: det } : {}) });
@@ -1180,18 +1204,18 @@ export function readModel(text) {
   if (rc) { warnings.push(...rc.warnings); delete rc.warnings; if (j.rc?.touched) rc.touched = true; s.rc = rc; }
   // phases: the file's list (numbers 1–999, names ≤ 40, no repeats), plus any a member or footing names
   const ph = [];
-  for (const p of (Array.isArray(j.phases) ? j.phases : []).slice(0, MAX_PHASE)) {
+  for (const p of first(j.phases, MAX_PHASE)) {
     const n = cleanPhase(p?.n);
     if (n && !ph.some((x) => x.n === n)) ph.push({ n, name: cleanText(p?.name, 40) });
   }
   s.phases = withUsedPhases(ph.length ? ph : [{ n: 1, name: '' }], s);
   s.numbering = { perPhase: j.numbering?.perPhase !== false };
-  const keep = new Map((Array.isArray(j.keptMarks) ? j.keptMarks : []).slice(0, 50000).map(cleanKept).filter(Boolean).map((k) => [k.id, k]));
+  const keep = new Map(first(j.keptMarks, 50000).map(cleanKept).filter(Boolean).map((k) => [k.id, k]));
   if (keep.size) s.keptMarks = [...keep.values()];
   s.connTemplates = [];   // 0.14 MW.502
-  for (const x of (Array.isArray(j.connTemplates) ? j.connTemplates : []).slice(0, MAX_TEMPLATES)) { const c = cleanTemplate(x); if (c) s.connTemplates = withTemplate(s.connTemplates, { ...c, id: uid(x.id, 't') }); }
+  for (const x of first(j.connTemplates, MAX_TEMPLATES)) { const c = cleanTemplate(x); if (c) s.connTemplates = withTemplate(s.connTemplates, { ...c, id: uid(x.id, 't') }); }
   if (!s.connTemplates.length) delete s.connTemplates;
-  s.issues = (Array.isArray(j.issues) ? j.issues : []).slice(0, 20000).map(cleanIssue).filter(Boolean);
+  s.issues = first(j.issues, 20000).map(cleanIssue).filter(Boolean);
   if (typeof j.regs === 'string' && j.regs.length < 2e5) s.regs = j.regs;   // 0.8 REG.1 step 4: the model's own regulation ticks (JSON text, add-on regs)
   const pa = cleanAcceptedDc(j.problems?.accepted);   // 0.7.1 → 0.8: accepted problems (docs/0.8-PROBLEMS-SPEC.md § File)
   if (pa.length) s.problems = { accepted: pa };
@@ -1217,7 +1241,7 @@ export function readModel(text) {
   const wq = cleanWeldQc(j.weldQc);   // MW.659
   if (wq) s.weldQc = wq;
   const spots = [];
-  for (const w of (Array.isArray(j.spotWelds) ? j.spotWelds : []).slice(0, MAX_SPOTS)) { const c = cleanSpot(w); if (c) spots.push({ id: uid(w.id, 'q'), ...c }); }
+  for (const w of first(j.spotWelds, MAX_SPOTS)) { const c = cleanSpot(w); if (c) spots.push({ id: uid(w.id, 'q'), ...c }); }
   if (spots.length) s.spotWelds = spots;
   const pics = readPictures(j.pictures);   // 0.8 D8.15: reference pictures, each with its PNG (kept by the Model, outside the state)
   if (pics.pictures.length) s.pictures = pics.pictures.map((p) => ({ ...p, id: uid(p.id, 'g') }));
@@ -1225,5 +1249,7 @@ export function readModel(text) {
   let maxSeq = 0;
   for (const id of ids) maxSeq = Math.max(maxSeq, Number(id.slice(1)) || 0);
   s.seq = Math.max(Number(j.seq) || 1, maxSeq + 1);
-  return { state: s, warnings, idsText: idsRec ? idsRec.text : null, pictureSrcs: pics.srcs };
+  if (twice) warnings.push(t('model.warn.twice', { n: twice }));
+  if (over) warnings.unshift(t('model.warn.cut', { n: over }));
+  return { state: s, warnings, cut: over > 0, idsText: idsRec ? idsRec.text : null, pictureSrcs: pics.srcs };
 }

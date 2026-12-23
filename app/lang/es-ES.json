@@ -637,6 +637,8 @@
     "other": "{n} conexiones apuntaban a piezas inexistentes y se han omitido."
   },
   "model.warn.footing": "Una zapata no era válida y se ha omitido ({error}).",
+  "model.warn.cut": {"one": "Este archivo contiene 1 elemento más de los que esta aplicación abre: se ha dejado fuera. Guardar pedirá un archivo nuevo, para que el original quede completo.", "other": "Este archivo contiene {n} elementos más de los que esta aplicación abre: se han dejado fuera. Guardar pedirá un archivo nuevo, para que el original quede completo."},
+  "model.warn.twice": {"one": "1 elemento de este archivo tenía el mismo número que otro. Ha recibido un número nuevo, y lo que estaba unido a él puede haber quedado unido al otro: revise las uniones.", "other": "{n} elementos de este archivo tenían el mismo número que otro. Han recibido números nuevos, y lo que estaba unido a ellos puede haber quedado unido a los otros: revise las uniones."},
   "rebar.err.not-footing": "No es una zapata.",
   "rebar.err.length": "La longitud debe estar entre {lo} y {hi} mm.",
   "rebar.err.width": "El ancho debe estar entre {lo} y {hi} mm.",

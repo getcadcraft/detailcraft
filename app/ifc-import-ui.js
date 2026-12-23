@@ -30,7 +30,7 @@ export function mountIfcImport(ctx) {
       }
       const { state, report } = await importIfc(ifcLib.W, ifcLib.api, await bytesOf(file), { name: file.name.replace(/\.ifc$/i, '') });
       const m = new Model(state);
-      m.version = 1;                      // an imported model is not saved yet
+      m.savedVersion = -1;                // an imported model is not saved yet
       setModel(m);
       setTool('select');
       const n = state.members.length;

@@ -84,6 +84,7 @@ import { genDefaults } from './stair-ui.js';   // 0.10 SU.1814c: the steel stair
 import { mountAutopilot } from './autopilot-ui.js';   // 0.8 EG.73: the Autopilot tab (connections for the open joints)
 import { mountErection } from './erection-ui.js';   // 0.8 EG.72: the Erection tab (crane chart, picks, the movie file)
 import { mountAnalysis } from './analysis-ui.js';   // 0.6 LC.4: the Analysis tab (frame analysis, an aid, not a code check)
+import { writeModel } from './save-file.js';
 import { mountUndoHook } from './undo-hook.js';   // 0.9 EG.77: tells Studio each finished step
 import { mountExports } from './export-ui.js';
 import { mountMitre } from './mitre-ui.js';
@@ -549,7 +550,7 @@ async function start(root) {
     ST.model.on(refresh);
     ST.model.on(() => refreshAutosave());
     ST.model.on(addonModelChanged); addonModelChanged();
-    ST.sel = null; ST.multi = []; ST.pending = null;
+    ST.sel = null; ST.multi = []; ST.pending = null; ST.clashRes = null;
     ST.shellMount?.modelChanged();
     hiddenPhases.clear(); ST.curPhase = ST.model.state.phases?.[0]?.n || 1;
     ST.saveTarget = null;
@@ -1148,7 +1149,7 @@ async function start(root) {
   ST.supply = mountSupply({ getModel: () => ST.model, edit, print, nest: nestResult, built: () => ST.built, rerender: renderReport, setProblems: (list) => ST.supplySet?.(list) });
   ST.framing = mountFraming({ getModel: () => ST.model, edit, print, download, safeName, rerender: renderReport, setProblems: (list) => ST.frmSet?.(list) });
   ST.corbel = mountCorbel({ getModel: () => ST.model, edit, print, rerender: renderReport, setProblems: (list) => ST.cbSet?.(list) });   // MW.1055
-  ST.foundation = mountFoundation({ getModel: () => ST.model, edit, print, rerender: renderReport, select, label: (id) => ST.marks?.footingMark?.get(id) || id, analysisResult: () => ST.analysis?.result || null, profileSize: (name) => { const p = getProfile(name, ST.model.state.customProfiles || []); return p ? [Math.round(p.width), Math.round(p.depth)] : null; }, setProblems: (list) => ST.fndSet?.(list) });
+  ST.foundation = mountFoundation({ getModel: () => ST.model, edit, print, rerender: renderReport, select, label: (id) => ST.marks?.footingMark?.get(id) || id, analysisResult: () => ST.analysis?.result || null, profileSize: (name) => { const p = getProfile(name, ST.model.state.profiles || []); return p ? [Math.round(p.width), Math.round(p.depth)] : null; }, setProblems: (list) => ST.fndSet?.(list) });
   // 0.9 RC.1: the Concrete tab, a concrete element's properties and the reinforcement shop drawings (rc-ui.js)
   ST.rcUi = mountRc({ getModel: () => ST.model, rb: () => ST.rcb, schedule: () => ST.schedule, edit, print, select: (ref) => { setTool('select'); select(ref); }, rerender: renderReport,
     barLabel: (b) => (rcBarOf(b)?.set === 'other' ? b : barLabel(b, ST.settings.barNames)), paper: () => ST.settings.paper, numIn, textIn, selectIn, field, phaseField, deleteSelection,
@@ -1218,19 +1219,20 @@ async function start(root) {
   async function saveModel() {
     ST.shellMount?.beforeSave();
     const name = safeName() + '.detailcraft';   // DC.130: was .detailcraft.json
-    const was = ST.saveTarget;
-    const r = await fileHost.save({ target: was, data: ST.model.toJSON(), name, types: MODEL_TYPES });
+    const was = ST.saveTarget, m = ST.model;
+    const r = await writeModel(fileHost, m, { target: was, name, types: MODEL_TYPES });
     if (!r.ok) { if (!r.cancelled) print(tr('file.save.failed', { error: String(r.error?.message || r.error || '') })); return false; }
+    const told = () => { print(r.how === 'written' ? tr('file.save.written', { file: r.path || r.name || name }) : tr('app.file.saved', { file: name })); return true; };
+    if (ST.model !== m) return told();   // another model was opened while this one was written: the file is not that one's
     if (r.target?.writable) ST.saveTarget = r.target;
-    ST.model.markSaved();
     // 2026-12-09: a NEW file the person named in the Save dialog (Studio, or a browser that saves in place) names the model: the title bar and the tab follow it.
     // A plain Save over the same file, and a download, change nothing. The file is written once more with its new name inside, so opening it shows the same name.
     const fileKey = (f) => (f && (f.path || f.name)) || '';
     if (r.how === 'written' && fileKey(r.target) && fileKey(r.target) !== fileKey(was)) {
       const stem = String(r.name || r.target?.name || '').replace(/^.*[\\/]/, '').replace(/\.(detailcraft|json)$/i, '').trim();
       if (stem && stem !== safeName() && edit(tr('app.undo.rename-model'), (tx) => tx.setName(stem))) {
-        const again = await fileHost.save({ target: ST.saveTarget, data: ST.model.toJSON(), name: safeName() + '.detailcraft', types: MODEL_TYPES });
-        if (again.ok) ST.model.markSaved();   // if this write fails the model stays marked unsaved, so the next Save writes it
+        await writeModel(fileHost, m, { target: ST.saveTarget, name: safeName() + '.detailcraft', types: MODEL_TYPES });   // if this write fails the model stays marked unsaved, so the next Save writes it
+        if (ST.model !== m) return told();
       }
     }
     renderBar();
@@ -1238,8 +1240,7 @@ async function start(root) {
     // MW.670: the start screen's picture of this file is the view as it is at this save (a browser save writes a new file)
     if (r.target?.handle || r.path) ST.docFile = r.target;
     if (ST.docFile && ST.view) { ST.view.renderNow(); fileHost.recentPicture(ST.docFile, ui.canvas); }
-    print(r.how === 'written' ? tr('file.save.written', { file: r.path || r.name || name }) : tr('app.file.saved', { file: name }));
-    return true;
+    return told();
   }
   /** 0.11 DC.27: Save for 0.10: a copy whose new ids are numbered again into the range 0.10 and older read (model.js olderCopy).
    *  Only when someone picks it; Save (Ctrl+S) always writes the model as it is. The copy is not this model's file. */
@@ -1262,7 +1263,7 @@ async function start(root) {
   async function confirmDiscard() {
     if (!ST.model.dirty) return true;
     const c = await ask({ title: tr('app.ask.unsaved.title'), text: tr('app.ask.unsaved.text', { name: ST.model.state.name }), buttons: [['cancel', tr('app.ask.cancel'), 'btn-line'], ['discard', tr('app.ask.unsaved.discard'), 'btn-line btn-danger'], ['save', tr('app.ask.unsaved.save'), 'btn-plot']] });
-    if (c === 'save') return saveModel();
+    if (c === 'save') return (await saveModel()) && confirmDiscard();   // an edit made while it was written is asked about again
     return c === 'discard';
   }
   async function newModel(closing = false) {
@@ -1316,7 +1317,7 @@ async function start(root) {
     let text;
     try { text = await file.text(); } catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); await refuseFile(file); return; }
     const m = new Model();
-    try { const { warnings } = m.load(text); m.takeIdBlock(); setModel(m); ST.saveTarget = file.writable ? file : null; ST.docFile = file.handle || file.path ? file : null; setTool('select'); print(tr('app.file.opened', { file: file.name }) + (warnings.length ? ' ' + warnings.join(' ') : '')); }
+    try { const { warnings, cut } = m.load(text); m.takeIdBlock(); setModel(m); ST.saveTarget = file.writable && !cut ? file : null; ST.docFile = (file.handle || file.path) && !cut ? file : null; setTool('select'); print(tr('app.file.opened', { file: file.name }) + (warnings.length ? ' ' + warnings.join(' ') : '')); }
     catch (err) { print(tr('app.file.open.error', { file: file.name, error: err.message })); await refuseFile(file); }
   }
   root.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); ui.drop.hidden = false; } });
@@ -1535,6 +1536,8 @@ async function start(root) {
       setModel(m);
       setTool('select');
       print(tr('file.recovered', { name: m.state.name }) + (warnings.length ? ' ' + warnings.join(' ') : ''));
+      refreshAutosave();
+      return adoc.save();                   // false = no new copy could be written: the old one is kept
     },
   });
 
