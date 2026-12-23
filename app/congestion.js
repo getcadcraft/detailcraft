@@ -6,6 +6,9 @@
  *   congestion(footing, opts) → map      a grid over the footing's plan: how tight the opening is for concrete to get down at each cell
  *   congestionProblems(map, { labelOf, t }) → [problem]   the footing's worst place, in the shared Problems shape
  *
+ * The tightest place is found from the bars' own positions (parallel mat bars, neighbouring starters) as well as from the cells: on a large footing
+ * the cells are wider than a gap and can all fall on bars. Where a mat's own gap is under the need, all of the open area is.
+ *
  * The opening at a point is the narrowest free gap in any one layer of steel the concrete passes down through: between the bars along x (the
  * bottom layer), between the bars along y (the next), between the starters' hook legs on top, each with the starters, which stand in all of them.
  * Concrete moves sideways between the layers, so gaps are not added up across them. The cell's value is `need / opening`. Over 1 means concrete (and its vibrator) will not
@@ -14,7 +17,7 @@
  * diameter, when given, raises `need` to it. Both are inputs the person gives: DetailCraft does not know the mix or the pump.
  *
  * map = { cols, rows, cell (mm), x0, y0 (local mm, the footing's centre is 0,0), values (Float32Array rows × cols, row-major from y0 up),
- *         opening (Float32Array, mm), need (mm), worst { x, y, ratio, opening }, over (cells over 1), share (0–1), bars: [{ kind, x, y, w, h }] }
+ *         opening (Float32Array, mm), need (mm), worst { x, y, ratio, opening }, over (cells over 1), share (0–1), matTight (a mat's own gap is under the need), bars: [{ kind, x, y, w, h }] }
  */
 import { BARS, layout, hookLeg } from './rebar.js';
 
@@ -32,7 +35,7 @@ function gapAt(at, intervals, lo, hi) {
     if (b <= at && b > left) left = b;
     if (a >= at && a < right) right = a;
   }
-  return Math.max(0, right - left);
+  return right - left > 1e-6 ? right - left : 0;   // the bar that ends at the cover line leaves no gap there, only rounding
 }
 
 export function congestion(f, opts = {}) {
@@ -85,7 +88,17 @@ export function congestion(f, opts = {}) {
       if (gap > 0 && ratio > worst.ratio) worst = { x, y, ratio, opening: gap };
     }
   }
-  return { cols, rows, cell: cw, x0, y0, values, opening, need, worst, over, share: over / Math.max(1, values.reduce((n, _, k) => n + (opening[k] > 0 ? 1 : 0), 0)), bars, aggregate: Number(opts.aggregate) || 0, vibrator: Number(opts.vibrator) || 0 };
+  // the gaps the positions give, which the cells may step over
+  const mid = (n, first, step) => first + step * (Math.floor((n - 1) / 2) + 0.5);
+  const exact = [
+    { mat: true, gap: lx.spacing - bx.db, x: ly.n > 1 ? mid(ly.n, -L / 2 + c + by.db / 2, ly.spacing) : 0, y: mid(lx.n, -B / 2 + c + bx.db / 2, lx.spacing) },
+    { mat: true, gap: ly.spacing - by.db, x: mid(ly.n, -L / 2 + c + by.db / 2, ly.spacing), y: lx.n > 1 ? mid(lx.n, -B / 2 + c + bx.db / 2, lx.spacing) : 0 },
+  ];
+  if (starter && f.starters.nx > 1) exact.push({ gap: f.starters.sx - starter.db, x: mid(f.starters.nx, -(f.starters.nx - 1) / 2 * f.starters.sx, f.starters.sx), y: -(f.starters.ny - 1) / 2 * f.starters.sy });
+  if (starter && f.starters.ny > 1) exact.push({ gap: f.starters.sy - starter.db, x: -(f.starters.nx - 1) / 2 * f.starters.sx, y: mid(f.starters.ny, -(f.starters.ny - 1) / 2 * f.starters.sy, f.starters.sy) });
+  for (const e of exact) { const gap = Math.max(0, e.gap), ratio = need / Math.max(gap, 0.5); if (ratio > worst.ratio + 1e-9) worst = { x: e.x, y: e.y, ratio, opening: gap }; }
+  const matTight = exact.some((e) => e.mat && need / Math.max(e.gap, 0.5) > 1 + 1e-9);
+  return { matTight, cols, rows, cell: cw, x0, y0, values, opening, need, worst, over, share: matTight ? 1 : over / Math.max(1, values.reduce((n, _, k) => n + (opening[k] > 0 ? 1 : 0), 0)), bars, aggregate: Number(opts.aggregate) || 0, vibrator: Number(opts.vibrator) || 0 };
 }
 
 /**
@@ -93,6 +106,7 @@ export function congestion(f, opts = {}) {
  * (a bar is not an opening). Returns the share of the free cells that are too tight.
  */
 export function tightShare(map) {
+  if (map.matTight) return 1;
   let free = 0, tight = 0;
   for (let k = 0; k < map.values.length; k++) { if (map.opening[k] <= 0) continue; free++; if (map.values[k] > 1) tight++; }
   return free ? tight / free : 0;
@@ -112,8 +126,8 @@ export function heat(ratio) {
 
 export function congestionProblems(map, { label = '', id = '', t = null, footing = null } = {}) {
   const share = tightShare(map);
-  if (map.worst.ratio <= 1 || share === 0) return [];
-  const vars = { mark: label, opening: Math.round(map.worst.opening * 10) / 10, need: Math.round(map.need * 10) / 10, pct: Math.round(share * 100), x: Math.round(map.worst.x), y: Math.round(map.worst.y) };
+  if (map.worst.ratio <= 1 + 1e-9) return [];
+  const vars = { mark: label, opening: Math.round(map.worst.opening * 10) / 10, need: Math.round(map.need * 10) / 10, pct: Math.max(1, Math.round(share * 100)), x: Math.round(map.worst.x), y: Math.round(map.worst.y) };
   const text = t ? t('cong.prob.tight', vars) : `${label}: the tightest place leaves ${vars.opening} mm for concrete to get down; ${vars.need} mm is needed (${vars.pct}% of the open area is tighter).`;
   return [{ id: 'cong:tight:' + id, code: 'cong.tight', severity: map.worst.opening < map.need / 2 ? 'error' : 'warning', msg: { key: 'cong.prob.tight', vars }, text, about: [{ kind: 'footing', id, label }],
     source: { kind: 'engine', name: 'detailcraft.congestion' }, req: { op: '>=', value: Math.round(map.need * 10) / 10, unit: 'mm' }, found: { value: vars.opening, unit: 'mm' } }];
