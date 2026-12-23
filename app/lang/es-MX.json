@@ -2040,6 +2040,7 @@
   "corbel.chk.shear-max.note.light": "Cortante máximo: el límite no se calcula para concreto ligero.",
   "corbel.chk.shear-max.note.hardened": "Cortante máximo: el límite no se calcula para un plano de cortante contra concreto endurecido.",
   "corbel.chk.shear-friction": "Acero por fricción de cortante: Avf = {Avf} mm² requerido (coeficiente de fricción {mu}, fy {fy} MPa).",
+  "corbel.chk.friction-fy": "La fricción por cortante se calcula con fy {used} MPa y no con los {fy} MPa escritos: el código no permite más en esa cuenta.",
   "corbel.chk.bending": "Flexión en la cara: Mu = {Mu} kN·m, acero por flexión Af = {Af} mm².",
   "corbel.chk.pull": "Acero para la fuerza hacia afuera: An = {An} mm².",
   "corbel.chk.main-steel": "Acero principal de tensión: {req} mm² requeridos contra {n} {bar} = {prov} mm² (2/3 Avf + An = {Avf23} mm², cantidad mínima {Amin} mm²). {status}",

@@ -2170,6 +2170,7 @@
   "corbel.chk.shear-max.note.light": "Greatest shear: the limit is not worked out for lightweight concrete.",
   "corbel.chk.shear-max.note.hardened": "Greatest shear: the limit is not worked out for a shear plane against hardened concrete.",
   "corbel.chk.shear-friction": "Shear friction steel: Avf = {Avf} mm² required (friction coefficient {mu}, fy {fy} MPa).",
+  "corbel.chk.friction-fy": "Shear friction is worked out with fy {used} MPa, not the {fy} MPa typed: the code allows no more there.",
   "corbel.chk.bending": "Bending at the face: Mu = {Mu} kN·m, bending steel Af = {Af} mm².",
   "corbel.chk.pull": "Steel for the outward force: An = {An} mm².",
   "corbel.chk.main-steel": "Main tension steel: {req} mm² required against {n} {bar} = {prov} mm² (2/3 Avf + An = {Avf23} mm², least amount {Amin} mm²). {status}",

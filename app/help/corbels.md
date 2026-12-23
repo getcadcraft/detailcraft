@@ -23,8 +23,8 @@ Unless you tick {{ui:Tension is prevented by the bearing detail}}, Nuc is taken 
 Every line takes the strength reduction factor 0.75 (Table 21.2.1); bearing takes 0.65.
 
 - **Scope (16.5.1):** av / d must be 1 or less and Nuc must not exceed Vu. Otherwise the corbel is outside the method, one line says so and no steel is worked out.
-- **Greatest shear (16.5.2):** Vu against the least of 0.2 fc bw d, (3.3 + 0.08 fc) bw d and 11 bw d, times 0.75. For lightweight concrete or a shear plane against hardened concrete the limit is different and is not worked out: a note says so.
-- **Shear friction steel (22.9):** Avf = Vu / (0.75 fy μ), with μ = 1.4λ for a plane cast with the column and 1.0λ against hardened concrete.
+- **Greatest shear (16.5.2.4):** Vu against the least of 0.2 fc bw d, (3.3 + 0.08 fc) bw d and 11 bw d, times 0.75. The limit is the same for a plane cast with the column and for one against hardened concrete roughened to about 6 mm (Table 22.9.4.4). For lightweight concrete it is different (16.5.2.5) and is not worked out: a note says so.
+- **Shear friction steel (22.9):** Avf = Vu / (0.75 fy μ), with μ = 1.4λ for a plane cast with the column and 1.0λ against hardened concrete. An fy over 420 MPa counts as 420 here (20.2.2.4), and a line says so.
 - **Bending at the face (16.5.4):** Mu = Vu av + Nuc (h − d), and the steel Af from it; **steel for the pull** An = Nuc / (0.75 fy).
 - **Main tension steel (16.5.5.1):** the largest of Af + An, (2/3) Avf + An and the least amount 0.04 (fc / fy) bw d, against the bars you chose.
 - **Closed ties (16.5.5.2):** Ah = 0.5 (Asc − An), where Asc is the steel required (not the steel you chose), spread over the upper two thirds of d below the main bars, against the ties you chose (two legs each).
