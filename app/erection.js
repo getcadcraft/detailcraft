@@ -123,7 +123,7 @@ function supports(state, ps) {
   for (const c of state.connections) {
     const main = memberPick(mainOf(c));
     if (!main) continue;
-    if (c.type === 'endplate' || c.type === 'sheartab') add(main, c.column);
+    if (c.type === 'endplate' || c.type === 'sheartab' || c.type === 'moment') add(main, c.column);
     else if (c.type === 'gusset') add(memberPick(c.brace), c.support);
     else if (c.type === 'splice' || c.type === 'mitre') {
       // the upper one waits for the lower one; level pieces: the second named waits for the first

@@ -24,7 +24,7 @@ The toolbar has five groups; {{ui:File}} and {{ui:Edit}} come first. In a layout
 |---|---|---|
 | {{ui:File}} | {{ui:New}}, {{ui:Open}}, {{ui:Import IFC}}, {{ui:Save}}, {{ui:Sample}} | Start a model, open a saved `.detailcraft` file (or an older `.detailcraft.json`) or an IFC file, save one, or open the sample frame |
 | {{ui:Place}} | {{ui:Select}}, {{ui:Beam}}, {{ui:Column}}, {{ui:Brace}}, {{ui:Plate}}, {{ui:Footing}}, {{ui:Stair}} | The tool the next click in the view uses |
-| {{ui:Connect}} | {{ui:End plates}}, {{ui:Base plate}}, and in {{ui:More}}: {{ui:Shear tabs}}, {{ui:Splice}}, {{ui:Gusset}}, {{ui:Similar}} | Add a connection to the selected beam, column or brace, or copy the selected connection to every joint like it |
+| {{ui:Connect}} | {{ui:End plates}}, {{ui:Base plate}}, and in {{ui:More}}: {{ui:Shear tabs}}, {{ui:Flange plates}}, {{ui:Splice}}, {{ui:Gusset}}, {{ui:Similar}} | Add a connection to the selected beam, column or brace, or copy the selected connection to every joint like it |
 | {{ui:Edit}} | {{ui:Undo}}, {{ui:Redo}}, {{ui:Copy}}, {{ui:Paste}}, {{ui:More}} | Step back and forward through edits; copy the selection and paste it. {{ui:More}} opens a menu with {{ui:Cut}}, {{ui:Copy}}, {{ui:Paste}}, {{ui:Paste in place}}, {{ui:Duplicate}}, {{ui:Delete}}, {{ui:Select all}} and {{ui:Select none}}, each with its key |
 | {{ui:Output}} | {{ui:IFC}}, {{ui:NC files}}, {{ui:BOM}}, {{ui:Shop drawing}}, {{ui:Drawings}}, and in {{ui:More}}: {{ui:Bending}}, {{ui:Weight report by phase}}, {{ui:KISS file for fabrication software}} | Download an export, or open the drawing sheets |
 

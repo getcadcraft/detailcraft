@@ -2,7 +2,7 @@
 title: Preparación de bordes para soldar y agujeros avellanados
 summary: Dé a un borde de placa una preparación de soldadura (tipo de bisel, ángulo, cara de raíz, separación de raíz, cara) y a un agujero un avellanado para soldar una varilla, y véalos en los planos de taller, la lista de preparaciones, el DXF de corte y el archivo NC.
 keywords: preparación de soldadura, preparación de bordes, bisel, chaflán, V simple, V doble, bisel simple, bisel doble, cara de raíz, separación de raíz, ranura, avellanado, agujero cónico, cono, varilla insertada, soldadura de tapón, NC, DSTV, DXF, plano de taller
-from: 8be80b57
+from: 28db65af
 ---
 
 Un borde de placa puede llevar una **preparación de bordes para soldar**: el borde se corta en ángulo para que la soldadura alcance todo el espesor. No es un corte de esquina. Un agujero puede llevar un **avellanado**: un cono cortado en una cara para poder soldar una varilla pasada por él. Ambos se guardan en el modelo, se muestran en los planos, se listan y se envían al taller hasta donde lo permite cada formato de archivo.
@@ -45,7 +45,7 @@ La profundidad se deduce de los dos diámetros y del ángulo y se muestra con el
 
 ## Límites
 
-- Las preparaciones están solo en placas (una placa libre, una placa de forma libre o una placa de una viga de canto variable), no en las placas que crea una conexión. Los avellanados están en agujeros que agrega usted mismo, en cualquier miembro.
+- Las preparaciones están solo en placas (una placa libre, una placa de forma libre o una placa de una viga de canto variable), no en las placas que crea una conexión; las [placas de patín](topic:flange-plates) con soldadura de penetración toman la suya de los ajustes de la conexión. Los avellanados están en agujeros que agrega usted mismo, en cualquier miembro.
 - Al reflejar una placa, cada preparación se mantiene en el mismo borde físico. Si cambia el contorno de una placa de modo que un borde ya no existe, su preparación se lista como desaparecida y se puede quitar.
 - Un borde que es un arco se lista y se dibuja por su cuerda recta entre los dos extremos (longitud y línea discontinua); el ángulo NC se escribe para el borde entero.
 - Las versiones anteriores abren el archivo e ignoran estos valores.

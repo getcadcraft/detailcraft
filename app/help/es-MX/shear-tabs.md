@@ -2,7 +2,7 @@
 title: Placas de cortante
 summary: Atornille el alma de una viga a una placa soldada en taller a un patín o alma de columna, también donde la viga llega a la columna en ángulo en planta o con pendiente.
 keywords: placa de cortante, placa simple, placa de aleta, conexión simple, conexión de alma, esviaje, oblicua, con pendiente, inclinada, viga en ángulo, atornillada, conectar
-from: 18afc8ab
+from: bea9e4e9
 ---
 
 Una placa de cortante (placa simple, placa de aleta) es una placa soldada a la columna en taller; en obra, el alma de la viga se atornilla a ella con una hilera vertical de pernos. DetailCraft coloca la placa, recorta la viga para que quede libre de la columna, perfora los agujeros en la placa y en el alma de la viga, agrega los pernos y la soldadura, y advierte sobre las distancias a los bordes y el ajuste.
@@ -16,7 +16,7 @@ Una placa de cortante (placa simple, placa de aleta) es una placa soldada a la c
 
 1. Seleccione la viga.
 2. En el grupo {{ui:Conectar}}, abra {{ui:Más}} y elija {{ui:Placas de cortante}} (o elija {{ui:Agregar placas de cortante}} en el panel {{ui:Propiedades}}).
-3. Cada extremo libre de la viga que llegue a una columna recibe una placa. Cada extremo de viga admite una sola conexión: una placa de cortante o una placa de extremo.
+3. Cada extremo libre de la viga que llegue a una columna recibe una placa. Cada extremo de viga admite una sola conexión: una placa de cortante, una placa de extremo o [placas de patín](topic:flange-plates).
 
 Seleccione una placa (haga clic en ella o en un perno) para ver y cambiar su configuración. {{ui:Aplicar a similares}} la copia, como placa de cortante, a cada unión parecida que aún no tenga conexión.
 

@@ -4,7 +4,8 @@
  * mountConnAdd(ctx) is called once by start(); ctx carries what the closure shared with this code: values by name, and
  * accessors for the variables start() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
-import { findJoints, isBeamEnd, freeSplices, freeBraceEnds, freeMitres, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
+import { getProfile } from './profiles.js';
+import { DEFAULTS_OF, findJoints, isBeamEnd, freeSplices, freeBraceEnds, freeMitres, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
 import { t as tr } from './i18n.js';
 
 export function mountConnAdd(ctx) {
@@ -34,6 +35,19 @@ export function mountConnAdd(ctx) {
     if (!free.length) { print(tr('app.endplate.both')); return; }
     const ids = edit(tr('app.undo.sheartabs'), (tx) => free.map((j) => tx.addConnection({ type: 'sheartab', beam: j.beam, end: j.end, column: j.column })));
     if (ids) { ST.sel = { kind: 'conn', id: ids[0] }; refresh(); print(tr('app.sheartab.added', { n: free.length })); }
+  }
+  /** Flange plates (a moment connection) at every end of the selected beam that meets a column square in plan, level or sloped. */
+  function addMoments() {
+    if (ST.sel?.kind !== 'member') return;
+    const s = ST.model.state, m = ST.model.member(ST.sel.id), joints = findJoints(s).filter((j) => j.beam === m.id);
+    const taken = new Set(s.connections.filter(isBeamEnd).map((c) => c.beam + ':' + c.end)), free = joints.filter((j) => !taken.has(j.beam + ':' + j.end));
+    const rise = Math.abs(m.start[2] - m.end[2]) / Math.hypot(m.start[0] - m.end[0], m.start[1] - m.end[1]), fit = free.filter((j) => j.face !== 'skew' && rise < 0.57);   // up to 30° (buildMoment)
+    if (!joints.length) { print(tr('app.endplate.no-joint')); return; }
+    if (!fit.length) { print(tr(free.length ? 'app.moment.skew' : 'app.endplate.both')); return; }
+    // a sloped beam's square end leans over: the bolts of the plate on its web go that much farther out
+    const lean = Math.ceil((getProfile(m.profile, s.profiles)?.depth || 0) * rise / 5) * 5, params = lean ? { eh: DEFAULTS_OF.moment.eh + lean, width: DEFAULTS_OF.moment.width + lean } : {};
+    const ids = edit(tr('app.undo.moment'), (tx) => fit.map((j) => tx.addConnection({ type: 'moment', beam: j.beam, end: j.end, column: j.column, params })));
+    if (ids) { ST.sel = { kind: 'conn', id: ids[0] }; refresh(); print(tr('app.moment.added', { n: fit.length })); }
   }
   /** Bolted splices (D21) wherever a selected beam or column meets another piece of its profile end to end. */
   function addSplices() {
@@ -106,5 +120,5 @@ export function mountConnAdd(ctx) {
     }
   }
 
-  return { addEndPlates, addShearTabs, addSplices, addGussets, addMitres, addBasePlate, applySimilar };
+  return { addEndPlates, addShearTabs, addMoments, addSplices, addGussets, addMitres, addBasePlate, applySimilar };
 }

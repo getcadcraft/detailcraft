@@ -31,7 +31,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 
 ## Conexiones
 
-DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartelas de contraviento](topic:brace-gussets)); un empalme atornillado entre dos piezas de una misma sección I (vea [Empalmes](topic:splices)); una unión a inglete entre dos secciones I que se encuentran en ángulo, solo cortada o con placas de extremo atornilladas (vea [Uniones a inglete](topic:mitres)); una placa de extremo atornillada, a ras o extendida, desde una viga de sección I vertical y nivelada hasta el patín o el alma de una columna de sección I; una placa de cortante desde una viga (a escuadra, sesgada o inclinada) hasta el patín o el alma de una columna; y una placa base de columna con cuatro barras de anclaje.
+DetailCraft construye siete conexiones: una cartela de contraviento (vea [Cartelas de contraviento](topic:brace-gussets)); un empalme atornillado entre dos piezas de una misma sección I (vea [Empalmes](topic:splices)); una unión a inglete entre dos secciones I que se encuentran en ángulo, solo cortada o con placas de extremo atornilladas (vea [Uniones a inglete](topic:mitres)); una placa de extremo atornillada, a ras o extendida, desde una viga de sección I vertical y nivelada hasta el patín o el alma de una columna de sección I; una placa de cortante desde una viga (a escuadra, sesgada o inclinada) hasta el patín o el alma de una columna; [placas de patín](topic:flange-plates) con una placa de cortante, una conexión a momento desde una viga de sección I derecha y a escuadra en planta hasta el patín o el alma de una columna de sección I; y una placa base de columna con cuatro barras de anclaje.
 
 | Todavía no | En su lugar, hoy |
 |---|---|
@@ -68,7 +68,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Todavía no | En su lugar, hoy |
 |---|---|
 | Hojas en vertical, A0, y hojas de tamaño propio; vistas de disposición general en rejillas sesgadas | Hojas A4 a A1 y ANSI B a D en horizontal ([Dibujos de disposición general y de ensamble](topic:drawings)); escale el PDF para imprimir en otro tamaño |
-| Símbolos de soldadura en planos de taller de una sola pieza; símbolos distintos de cordones de filete | Los planos de ensamble llevan símbolos de cordón de filete; el plano de taller indica la soldadura como texto |
+| Símbolos de soldadura en planos de taller de una sola pieza; soldaduras de ranura que no sean de bisel | Los planos de ensamble llevan símbolos de filete, CJP y PJP (bisel sencillo o doble); el plano de taller indica la soldadura como texto |
 | Editar un dibujo dentro de la aplicación | Cambie el modelo y vuelva a generar el dibujo; marque el PDF en una aplicación de PDF como MarkupCraft |
 | Dibujos en DWG con objetos de cota, o el modelo a escala real en espacio modelo con las hojas como presentaciones | Cada hoja es un DWG o DXF de tamaño completo del papel, con cotas como líneas y cifras ([Dibujos de disposición general y de ensamble](topic:drawings#download)) |
 | Perforaciones NC en tubos redondos, recortes en ángulos y tubos redondos en los archivos NC | No se escriben; vea [Campos del archivo NC](topic:nc1-fields) |

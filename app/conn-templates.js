@@ -11,7 +11,7 @@
  * Fits are worked out for end plates (plate width against the column flange or the space between flanges, bolt gauge against the flange,
  * the column stiffeners); the other types take the numbers as they are.
  */
-import { DEFAULTS_OF, maxStiffClip, stiffFull, findJoints } from './connections.js';
+import { DEFAULTS_OF, SIGNED_KEYS, maxStiffClip, stiffFull, findJoints } from './connections.js';
 import { getProfile } from './profiles.js';
 
 export const TEMPLATE_FORMAT = 'detailcraft-connection-templates';
@@ -29,7 +29,7 @@ export function cleanTemplate(x) {
   const base = DEFAULTS_OF[x.type], params = {};
   for (const k of Object.keys(base)) {
     const v = x.params?.[k];
-    if (typeof base[k] === 'number') { const n = Number(v); params[k] = v !== undefined && v !== null && v !== '' && Number.isFinite(n) && n >= 0 && n <= 10000 ? r3(n) : base[k]; }
+    if (typeof base[k] === 'number') { const n = Number(v); params[k] = v !== undefined && v !== null && v !== '' && Number.isFinite(n) && n >= (x.type === 'moment' && SIGNED_KEYS.has(k) ? -10000 : 0) && n <= 10000 ? r3(n) : base[k]; }
     else params[k] = text(v === undefined ? base[k] : v, 30) || base[k];
   }
   return { name, type: x.type, params };
