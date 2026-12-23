@@ -236,7 +236,7 @@ export function mountFoundation(app) {
     return out;
   }
   function wallSection() {
-    const out = [el('h4', { className: 'dc-fnd-h' }, t('fnd.wall.title')), el('p', { className: 'dc-note' }, t('fnd.wall.intro'))];
+    const out = [el('h4', { className: 'dc-fnd-h' }, t('fnd.wall.title')), el('p', { className: 'dc-note' }, t('fnd.wall.intro')), el('p', { className: 'dc-note' }, t('fnd.wall.surcharge-note'))];
     wallsOf().forEach(({ w, r }, wi) => {
       const upd = (fn) => again(t('fnd.undo.wall'), (x) => { fn(x.walls[wi]); });
       const g = (key, lo, hi) => num(w[key], (v) => upd((q) => { q[key] = v; }), lo, hi), sg = (key, lo, hi) => num(w.soil[key], (v) => upd((q) => { q.soil[key] = v; }), lo, hi);
