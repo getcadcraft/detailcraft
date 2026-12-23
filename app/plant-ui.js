@@ -249,8 +249,12 @@ export function mountPlant(ctx) {
     if (!loads.length && had < 0) return;
     if (!loads.length) { a.cases.splice(had, 1); for (const cb of a.combos) cb.factors = cb.factors.filter((f) => f.case !== 'Piping'); }
     else {
-      if (had < 0) { a.cases.push({ id: 'Piping', name: tr('plant.case.piping'), kind: 'dead', selfWeight: 0, loads }); for (const cb of a.combos) if (cb.factors.some((f) => f.case === 'D') && !cb.factors.some((f) => f.case === 'Piping')) cb.factors.push({ case: 'Piping', f: 1 }); }
-      else a.cases[had].loads = loads;
+      if (had < 0) { a.cases.push({ id: 'Piping', name: tr('plant.case.piping'), kind: 'dead', selfWeight: 0, loads }); for (const cb of a.combos) if (cb.factors.some((f) => f.case === 'D') && !cb.factors.some((f) => f.case === 'Piping')) cb.factors.push({ case: 'Piping', f: cb.factors.find((f) => f.case === 'D').f }); }   // a dead load: each combination's own factor for dead
+      else {
+        a.cases[had].loads = loads;
+        // one factor for all the dead cases of a code combination: a 1 left there by an older version is put right
+        for (const cb of a.combos) { const p = cb.factors.find((f) => f.case === 'Piping'), d = cb.factors.find((f) => f.case === 'D'); if (cb.limit && p && p.f === 1 && d) p.f = d.f; }
+      }
     }
     tx.s.analysis = cleanAnalysis(a);
   }
