@@ -88,6 +88,7 @@
     "one": "1 conexión une un miembro desplazado con uno que no se movió: revísela en Problemas.",
     "other": "{n} conexiones unen miembros desplazados con otros que no se movieron: revíselas en Problemas."
   },
+  "xf.note.detached": {"one": "1 miembro se separó de su bastidor o plataforma.", "other": "{n} miembros se separaron de su bastidor o plataforma."},
   "xf.undo.hint": "Ctrl+Z lo deshace.",
   "drag.free": "Desplazando x {x}, y {y}, z {z} mm (pasos de 10 mm). Suelte para colocarlo; Esc lo regresa.",
   "drag.snap": "Desplazando x {x}, y {y}, z {z} mm: la pieza que sostiene está en {node}. Suelte para colocarla; Esc la regresa.",
@@ -795,6 +796,7 @@
   "app.copy.done": "Se copió {what}. Ctrl+V pega (haga clic en una intersección de ejes para colocarlo); Ctrl+Shift+V pega en el mismo lugar.",
   "app.undo.cut": "Cortar",
   "app.cut.done": "Se cortó {what}. Ctrl+V lo pega; Ctrl+Z lo regresa.",
+  "app.cut.stayed": {"one": "Se dejó en su lugar 1 elemento seleccionado que no se puede copiar.", "other": "Se dejaron en su lugar {n} elementos seleccionados que no se pueden copiar."},
   "app.paste.empty": "No hay nada que pegar: primero copie algo (Ctrl+C).",
   "app.undo.duplicate": "Duplicar",
   "app.undo.paste-in-place": "Pegar en el mismo lugar",

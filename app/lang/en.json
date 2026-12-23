@@ -218,6 +218,7 @@
     "one": "1 connection joins a moved member to one that stayed: check it in Problems.",
     "other": "{n} connections join moved members to ones that stayed: check them in Problems."
   },
+  "xf.note.detached": {"one": "1 member was detached from its rack or platform.", "other": "{n} members were detached from their rack or platform."},
   "xf.undo.hint": "Ctrl+Z undoes it.",
   "drag.free": "Moving by x {x}, y {y}, z {z} mm (10 mm steps). Let go to place it; Esc puts it back.",
   "drag.snap": "Moving by x {x}, y {y}, z {z} mm: the part you hold is on {node}. Let go to place it; Esc puts it back.",
@@ -925,6 +926,7 @@
   "app.copy.done": "Copied {what}. Ctrl+V pastes (click a grid intersection for it), Ctrl+Shift+V pastes in place.",
   "app.undo.cut": "Cut",
   "app.cut.done": "Cut {what}. Ctrl+V pastes it; Ctrl+Z puts it back.",
+  "app.cut.stayed": {"one": "1 selected item that cannot be copied was left in place.", "other": "{n} selected items that cannot be copied were left in place."},
   "app.paste.empty": "Nothing to paste: copy something first (Ctrl+C).",
   "app.undo.duplicate": "Duplicate",
   "app.undo.paste-in-place": "Paste in place",

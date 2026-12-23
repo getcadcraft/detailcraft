@@ -88,6 +88,7 @@
     "one": "1 conexión une un elemento movido con uno que se quedó: compruébela en Problemas.",
     "other": "{n} conexiones unen elementos movidos con otros que se quedaron: compruébelas en Problemas."
   },
+  "xf.note.detached": {"one": "1 elemento se ha separado de su bastidor o plataforma.", "other": "{n} elementos se han separado de su bastidor o plataforma."},
   "xf.undo.hint": "Ctrl+Z lo deshace.",
   "drag.free": "Desplazando x {x}, y {y}, z {z} mm (pasos de 10 mm). Suelte para colocarla; Esc la devuelve.",
   "drag.snap": "Desplazando x {x}, y {y}, z {z} mm: la pieza que sostiene está en {node}. Suelte para colocarla; Esc la devuelve.",
@@ -795,6 +796,7 @@
   "app.copy.done": "Copiado {what}. Ctrl+V pega (pulse una intersección de rejilla para colocarla), Ctrl+Mayús+V pega en el mismo lugar.",
   "app.undo.cut": "Cortar",
   "app.cut.done": "Cortado {what}. Ctrl+V lo pega; Ctrl+Z lo devuelve.",
+  "app.cut.stayed": {"one": "Se ha dejado en su sitio 1 elemento seleccionado que no se puede copiar.", "other": "Se han dejado en su sitio {n} elementos seleccionados que no se pueden copiar."},
   "app.paste.empty": "Nada que pegar: copie algo antes (Ctrl+C).",
   "app.undo.duplicate": "Duplicar",
   "app.undo.paste-in-place": "Pegar en el mismo lugar",
