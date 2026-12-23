@@ -8,7 +8,7 @@
  *   readRebar(acc)       → { bars: [loose bar], hosts: Map(guid → { cls, name, guid }), skipped: [{ code, n }], read, lengthDiff }
  *   cleanLoose(b, bars)  → loose bar | null        (untrusted, from a saved model)
  *   looseGroups(list)    → groups (elements.js shape) for the schedule, the view and the IFC writer
- *   classify(pts)        → 'S' | 'L' | 'U' | 'T' | 'K'
+ *   classify(pts)        → 'S' | 'L' | 'U' | 'T' | 'T90' | 'K'
  *   barFor(db, bars)     → the bar size of the table within 0.6 mm of a diameter, or null
  *   loose bar = { id, bar, db, pts: [[x,y,z]…] (leg vertices, mm), rc (centre-line bend radius, 0 = sharp), mark, host?: { guid, cls, name },
  *                 fileLength? (BarLength as written in the file) }
@@ -52,6 +52,7 @@ export function classify(pts) {
     const n1 = cross(sub(pts[1], pts[0]), sub(pts[2], pts[1])), n2 = cross(sub(pts[2], pts[1]), sub(pts[3], pts[2]));
     if (dot(norm(n1), norm(n2)) > 0.99) return 'U';
   }
+  if (bd.length === 5 && bd.every((v) => near(v, 90)) && len(sub(pts[1], pts[5])) < 0.2 * len(sub(pts[2], pts[1]))) return 'T90';
   if (bd.length === 5 && near(bd[0], 135) && near(bd[4], 135) && bd.slice(1, 4).every((v) => near(v, 90))) return 'T';
   return 'K';
 }

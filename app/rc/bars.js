@@ -22,7 +22,7 @@
  * angle ranges are read from the figure and listed for the owner to confirm (docs/0.9-sessions/rc-09.md).
  *
  * Shapes (DetailCraft's codes): S straight · L one 90° bend · U two 90° bends the same way · T closed tie / stirrup with two 135°
- * hooks (A, B outside width and height, C the hook tail) · K a bar with any other bends (dims are the leg lengths).
+ * hooks (A, B outside width and height, C the hook tail) · T90 the same with two 90° hooks, each tail along the next side · K a bar with any other bends (dims are the leg lengths).
  */
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -91,14 +91,17 @@ export function centerLength(pts, rc) {
 /** Leg lengths between vertices (centre line, vertex to vertex). */
 export function legs(pts) { const o = []; for (let i = 1; i < pts.length; i++) o.push(len(sub(pts[i], pts[i - 1]))); return o; }
 
+/** How far the bar turns at vertex i (radians). */
+function turnAt(pts, i) { return Math.acos(Math.max(-1, Math.min(1, dot(norm(sub(pts[i], pts[i - 1])), norm(sub(pts[i + 1], pts[i])))))); }
+
 /** Out-to-out schedule dimensions. */
 export function outDims(shape, pts, bar, rc = 0) {
   const L = legs(pts), h = bar.db / 2;
   if (shape === 'S') return { A: L[0] };
   if (shape === 'L') return { A: L[0] + h, B: L[1] + h };
   if (shape === 'U') return { A: L[1] + 2 * h, B: L[0] + h, C: L[2] + h };
-  if (shape === 'T') {   // tail, side, side, side, side, tail: outside width and height, the tail
-    return { A: L[2] + 2 * h, B: L[1] + 2 * h, C: L[0] - rc * Math.tan(67.5 * Math.PI / 180) };
+  if (shape === 'T' || shape === 'T90') {   // tail, side, side, side, side, tail: outside width and height, the tail
+    return { A: L[2] + 2 * h, B: L[1] + 2 * h, C: L[0] - rc * Math.tan(turnAt(pts, 1) / 2) };
   }
   const o = {}; L.forEach((v, i) => { o['ABCDEFGH'[i] || 'X' + i] = v; }); return o;
 }
@@ -128,18 +131,20 @@ export function tessellate(pts, rc, seg = 6) {
   return out;
 }
 
-/** The closed tie of a rectangle (centre-line corners in a plane) with two 135° hooks at the first corner, as a polyline.
+/** The closed tie of a rectangle (centre-line corners in a plane) with two hooks of 135° (or 90°: hook) at the first corner, as a polyline.
  *  o = origin (the section's middle), ey, ez = the section's axes, w, h = centre-line width and height, tail = straight hook tail,
  *  rc = the tie's bend radius. The overlap at the hook corner is set off by one bar diameter along `ex` (so the two passes do not
  *  coincide), the way the bar is bent. */
-export function closedTie(o, ex, ey, ez, w, h, tail, db) {
+export function closedTie(o, ex, ey, ez, w, h, tail, db, hook = 135) {
   const P = (y, z, x = 0) => add(add(add(o, mul(ey, y)), mul(ez, z)), mul(ex, x));
   const y0 = -w / 2, y1 = w / 2, z0 = -h / 2, z1 = h / 2;
   const s2 = Math.SQRT1_2;
   const off = db;
+  const sides = [P(y0, z1, 0), P(y0, z0, off / 4), P(y1, z0, off / 2), P(y1, z1, off * 3 / 4), P(y0, z1, off)];
+  if (hook === 90) return [P(y0 + tail, z1, 0), ...sides, P(y0, z1 - tail, off)];   // each end goes on round the corner bar, along the next side
   return [
     P(y0 + tail * s2, z1 - tail * s2, 0),     // first tail (inside the core, toward the corner)
-    P(y0, z1, 0), P(y0, z0, off / 4), P(y1, z0, off / 2), P(y1, z1, off * 3 / 4), P(y0, z1, off),
+    ...sides,
     P(y0 + tail * s2, z1 - tail * s2, off),   // second tail
   ];
 }
