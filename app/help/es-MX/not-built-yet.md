@@ -2,7 +2,7 @@
 title: Lo que todavía no está desarrollado
 summary: Lo que esta versión temprana de DetailCraft todavía no puede hacer, y qué hacer en su lugar hoy.
 keywords: límites, limitaciones, faltantes, hoja de ruta, no compatible, próximamente, planeado, solución alterna, pendiente
-from: ea411885
+from: 393f9673
 ---
 
 DetailCraft es una versión temprana. Esta página enumera lo que todavía no hace, para que pueda planear alrededor de ello. Nada aquí es una promesa de fecha.
@@ -38,7 +38,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Placas de extremo sesgadas o inclinadas | Use [placas de cortante](topic:shear-tabs), que aceptan vigas sesgadas e inclinadas |
 | Ángulos de sujeción; placas de relleno de empalmes y empalmes entre tamaños distintos; cartelas de esquina soldadas a viga y columna; cartelas biseladas | Deténgalos en otro software, o agregue placas y perforaciones a mano como piezas sueltas; vea [Empalmes](topic:splices), [Cartelas de contraviento](topic:brace-gussets) |
 | Atiesadores de placa base biselados o ahusados; perforaciones de lechada; el hueco de cimentación para una llave de cortante | Atiesadores rectangulares; vea [Placas base](topic:base-plates) |
-| Quiebres (haunches); inglete soldado con soldadura a tope; atiesadores alineados con los patines de la otra pieza | Un [inglete](topic:mitres) con placas de extremo y atiesadores de alma, o un corte de inglete simple; agregue otras placas a mano como piezas sueltas |
+| Quiebres (haunches); ingletes soldados con soldadura a tope; atiesadores en un inglete alineados con los patines del otro miembro | Un [inglete](topic:mitres) con placas de extremo y atiesadores de alma, o un corte de inglete simple; agregue otras placas a mano como piezas sueltas |
 | Verificaciones de diseño de conexiones (resistencia) | Verifique las conexiones con los cálculos de su ingeniero; DetailCraft solo advierte sobre la distancia al borde y el espaciamiento |
 | Perforaciones alargadas | Solo perforaciones redondas |
 
@@ -57,7 +57,8 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Todavía no | En su lugar, hoy |
 |---|---|
 | Columnas redondas, espirales, vigas inclinadas o curvas, losas que no sean rectangulares, muros que no sean rectos | Vigas, columnas, losas y muros rectangulares ([Detallar concreto reforzado](topic:reinforced-concrete)) |
-| Varillas dobladas para formar un traslape, traslapes escalonados, traslapes colocados donde usted elija | Traslapes a intervalos iguales, con todas las varillas traslapadas en una sola sección (ACI clase B, EN α6 = 1.5) |
+| Varillas colocadas a mano en 3D, o repartidas a lo largo de una trayectoria 3D | Varillas colocadas según una regla sobre un ancho o una zona: número fijo, separación máxima, número a una separación, luz libre mínima; las varillas principales de una viga por luz libre mínima ([Colocar según una regla](topic:reinforced-concrete#set-out-by-a-rule)) |
+| Varillas dobladas para formar un traslape | Traslapes escalonados, a intervalos iguales o en las posiciones que escriba (o arrastrados a lo largo de la varilla de una viga), con zonas libres de traslapes ([Dónde van los traslapes](topic:reinforced-concrete#where-the-laps-go)) |
 | Varillas de esquina en aberturas, refuerzo de cortante por punzonado, detallado sísmico (ACI 318-19 capítulo 18) | Refuerzos de borde a cada lado de una abertura; revise el resto usted mismo |
 | Leer los archivos propios de un programa de diseño estructural | Exporte IFC desde ese programa: sus IfcReinforcingBar entran como varillas ([Varillas de un archivo IFC](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Códigos de forma más allá de recta, un doblez y en U; tipos ACI 315 para varillas rectas y con un gancho | Las tres formas se imprimen como BS 8666 00, 11, 21 o ACI tipo 2; vea [Referencia de varillas](topic:rebar-reference) |
@@ -72,7 +73,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Editar un dibujo dentro de la aplicación | Cambie el modelo y vuelva a generar el dibujo; marque el PDF en una aplicación de PDF como MarkupCraft |
 | Dibujos en DWG con objetos de cota, o el modelo a escala real en espacio modelo con las hojas como presentaciones | Cada hoja es un DWG o DXF de tamaño completo del papel, con cotas como líneas y cifras ([Dibujos de disposición general y de ensamble](topic:drawings#download)) |
 | Perforaciones NC en tubos redondos, recortes en ángulos y tubos redondos en los archivos NC | No se escriben; vea [Campos del archivo NC](topic:nc1-fields) |
-| Biseles, marcas y contornos interiores en los archivos NC | Ninguno por ahora |
+| Marcas y contornos interiores en archivos NC | Ninguno por ahora. Las preparaciones de bordes para soldar en placas se escriben con el ángulo y la distancia de la norma y como texto de cabecera, y los agujeros avellanados como agujeros simples con texto de cabecera; véase [Preparación de bordes para soldar](topic:weld-preparation) |
 | Perforaciones para pernos, pernos, soldaduras y cimentaciones en la exportación USD | Están en las salidas IFC, NC y lista de materiales; vea [Exportar el modelo de acero a USD](topic:usd) |
 | Traer conexiones, cimentaciones, perforaciones alargadas o rectangulares y perforaciones en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, columnas, miembros, placas, ejes, niveles, perforaciones redondas, recortes, pernos y varillas de refuerzo, y su informe enumera lo que dejó fuera |
 | Diseños personalizados de informes | Los tres archivos CSV |
@@ -87,7 +88,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 
 | Todavía no | En su lugar, hoy |
 |---|---|
-| Guardado en la nube y sincronización entre computadoras | Guarde archivos `.detailcraft.json` y compártalos como cualquier archivo. El guardado en la nube todavía no está disponible |
+| Guardado en la nube y sincronización entre computadoras | Guarde archivos `.detailcraft` y compártalos como cualquier archivo. El guardado en la nube todavía no está disponible |
 | Cursores de otras personas y etiquetas de "está editando" en una sesión de TeamWork en vivo; ejes, niveles y fases fusionados elemento por elemento | Las ediciones siguen fusionándose (ejes, niveles y fases se reemplazan completos, gana el cambio más reciente); vea [Detallar una estructura juntos, en vivo](topic:work-live) |
 | Enlaces de invitación a una sesión de TeamWork en vivo por internet | Únase con un código corto en la misma red |
 

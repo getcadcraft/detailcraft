@@ -1,8 +1,8 @@
 ---
 title: Ajustes de DetailCraft
 summary: Empiece nuevas piezas como perfiles estadounidenses o europeos, defina cuánto se desplaza una copia con Duplicar, elija si las copias llevan sus uniones, y muestre u oculte los tornillos en la vista 3D.
-keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer
-from: e46cea57
+keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer, buscar ajustes, encontrar un ajuste
+from: 78049982
 ---
 
 Abra {{ui:Ajustes}} con el engranaje de la barra de la aplicación o con {{key:Mod+,}}. La primera pestaña, {{ui:DetailCraft}}, contiene los ajustes propios de esta aplicación; {{ui:General}} contiene los que comparten todas las aplicaciones de CadCraft (tema, barra de herramientas, paneles). Los ajustes de DetailCraft solo existen en la aplicación: los cambia aquí, surten efecto de inmediato y este navegador los recuerda. No se guardan en su archivo de modelo.
@@ -51,3 +51,7 @@ Lo que aparece en la esquina de la vista 3D: **Cubo de vista** (el inicial, arri
 ## Arrastre para seleccionar
 
 **Rectángulo** (como antes) o **Lazo**: una línea a mano alzada, con {{key:Space}} para cambiar entre dentro, tocar y valla mientras arrastra. Véase [Seleccionar con una ventana](topic:select-and-change#select-with-a-window).
+
+## Buscar en los ajustes
+
+Escriba en la casilla **Buscar ajustes** en la parte superior de {{ui:Ajustes}} (o pulse {{key:Ctrl+F}} mientras Ajustes está abierto) para encontrar un ajuste sin saber en qué pestaña o sección está. La búsqueda mira el nombre del ajuste, su texto de ayuda y el nombre de la sección en la que está, en las dos pestañas. Cada palabra que escribe estrecha la lista; una sección cuyo propio nombre coincide muestra todo lo que contiene. Mientras busca, la lista de secciones se aparta y cada coincidencia se muestra una tras otra, con las partes plegadas que contienen una coincidencia abiertas. Si nada coincide, Ajustes dice "Ningún ajuste coincide". Pulse {{key:Esc}} para vaciar la casilla (púlselo otra vez para cerrar Ajustes), o elija una pestaña para volver a la vista normal.

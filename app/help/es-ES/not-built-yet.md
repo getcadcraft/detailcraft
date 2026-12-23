@@ -2,7 +2,7 @@
 title: Lo que todavía no está disponible
 summary: Lo que esta versión temprana de DetailCraft aún no puede hacer y qué hacer hoy en su lugar.
 keywords: límites, limitaciones, falta, hoja de ruta, no compatible, próximamente, previsto, alternativa, pendiente
-from: ea411885
+from: 393f9673
 ---
 
 DetailCraft es una versión temprana. Esta página indica lo que todavía no hace, para que pueda planificar. Nada de lo que aquí se indica es una promesa de fecha.
@@ -38,7 +38,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Placas de extremo sesgadas o inclinadas | Use [placas de cortante](topic:shear-tabs), que admiten vigas sesgadas e inclinadas |
 | Cartabones; placas de relleno de empalme y empalmes entre tamaños distintos; cartelas de esquina soldadas a viga y pilar; cartelas achaflanadas | Detállelos en otro software, o añada placas y agujeros a mano como piezas sueltas; consulte [Empalmes](topic:splices) y [Cartelas de diagonal](topic:brace-gussets) |
 | Rigidizadores de placa base biselados o ahusados; agujeros de mortero; el hueco de la zapata para una llave de cortante | Rigidizadores rectangulares; consulte [Placas base](topic:base-plates) |
-| Ménsulas; ingletes soldados a tope; rigidizadores alineados con las alas de la otra pieza | Un [inglete](topic:mitres) con placas de extremo y rigidizadores de alma, o un inglete simple; añada otras placas a mano como piezas sueltas |
+| Ménsulas; ingletes soldados a tope; rigidizadores en un inglete alineados con las alas del otro elemento | Un [inglete](topic:mitres) con placas de extremo y rigidizadores de alma, o un inglete simple; añada otras placas a mano como piezas sueltas |
 | Comprobaciones de diseño de la conexión (resistencia) | Compruebe las conexiones con los cálculos de su ingeniero; DetailCraft solo avisa de la distancia al borde y del espaciamiento |
 | Agujeros alargados | Solo agujeros redondos |
 
@@ -57,7 +57,8 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Aún no | Alternativa, hoy |
 |---|---|
 | Pilares redondos, espirales, vigas inclinadas o curvas, losas que no sean rectangulares, muros que no sean rectos | Vigas, pilares, losas y muros rectangulares ([Detallar hormigón armado](topic:reinforced-concrete)) |
-| Barras acodadas para formar un solape, solapes escalonados, solapes colocados donde usted elija | Solapes a intervalos iguales, con todas las barras solapadas en una misma sección (ACI clase B, EN α6 = 1.5) |
+| Barras colocadas a mano en 3D, o repartidas a lo largo de una trayectoria 3D | Barras colocadas según una regla sobre un ancho o una zona: número fijo, separación máxima, número a una separación, luz libre mínima; las barras principales de una viga por luz libre mínima ([Colocar según una regla](topic:reinforced-concrete#set-out-by-a-rule)) |
+| Barras acodadas para formar un solape | Solapes escalonados, a intervalos iguales o en las posiciones que escriba (o arrastrados a lo largo de la barra de una viga), con zonas libres de solapes ([Dónde van los solapes](topic:reinforced-concrete#where-the-laps-go)) |
 | Barras de esquina en huecos, armadura de punzonamiento, armado sísmico (ACI 318-19 capítulo 18) | Refuerzos (trimmers) a cada lado de un hueco; compruebe el resto usted mismo |
 | Leer los archivos propios de un programa de cálculo estructural | Exporte IFC desde él: sus IfcReinforcingBar entran como barras ([Barras de un archivo IFC](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Códigos de forma distintos de recta, un doblez y en U; tipos de ACI 315 para barras rectas y con un gancho | Las tres formas se imprimen como BS 8666 00, 11, 21 o ACI tipo 2; consulte [Referencia de armaduras](topic:rebar-reference) |
@@ -72,7 +73,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Editar un plano en la aplicación | Cambie el modelo y vuelva a generar el plano; anote el PDF con una aplicación de PDF como MarkupCraft |
 | Planos en DWG con objetos de cota, o el modelo a escala real en el espacio modelo con las hojas como presentaciones | Cada hoja es un DWG o DXF a tamaño real del papel, con las cotas como líneas y cifras ([Planos de conjunto y de disposición general](topic:drawings#download)) |
 | Agujeros NC en tubos redondos, recortes en cantoneras y tubos redondos en archivos NC | No se escriben; consulte [Campos del archivo NC](topic:nc1-fields) |
-| Biseles, marcas y contornos interiores en archivos NC | Ninguno por ahora |
+| Marcas y contornos interiores en archivos NC | Ninguno por ahora. Las preparaciones de bordes para soldar en placas se escriben con el ángulo y la distancia de la norma y como texto de cabecera, y los agujeros avellanados como agujeros simples con texto de cabecera; véase [Preparación de bordes para soldar](topic:weld-preparation) |
 | Agujeros de tornillos, tornillos, soldaduras y cimentaciones en la exportación USD | Están en las salidas IFC, NC y de lista de materiales; consulte [Exportar el modelo de acero a USD](topic:usd) |
 | Traer conexiones, cimentaciones, agujeros alargados o rectangulares y agujeros en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, pilares, piezas, placas, rejillas, niveles, agujeros redondos, recortes, tornillos y barras de armadura, y su informe enumera lo que dejó fuera |
 | Diseños de informe personalizados | Los tres archivos CSV |
@@ -87,7 +88,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 
 | Aún no | Alternativa, hoy |
 |---|---|
-| Guardado en la nube y sincronización entre ordenadores | Guarde los archivos `.detailcraft.json` y compártalos como cualquier otro archivo. El guardado en la nube todavía no está disponible |
+| Guardado en la nube y sincronización entre ordenadores | Guarde archivos `.detailcraft` y compártalos como cualquier archivo. El guardado en la nube todavía no está disponible |
 | Cursores de otras personas y etiquetas de «está editando» en una sesión de TeamWork; rejillas, niveles y fases combinados elemento a elemento | Las ediciones siguen combinándose (rejillas, niveles y fases se combinan por completo; gana el cambio más reciente); consulte [Detallar una estructura en equipo, en directo](topic:work-live) |
 | Enlaces de invitación a una sesión de TeamWork por internet | Únase con un código corto en la misma red |
 

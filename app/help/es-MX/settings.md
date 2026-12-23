@@ -1,8 +1,8 @@
 ---
 title: Configuración de DetailCraft
 summary: Empiece nuevos miembros como perfiles estadounidenses o europeos, defina qué tanto se desplaza una copia con Duplicar, elija si las copias llevan sus conexiones, y muestre u oculte pernos en la vista 3D.
-keywords: configuración, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, grado, s355, a992, desfase de duplicado, desfase al pegar, copiar conexiones, pernos, barras de anclaje, ocultar pernos, restablecer
-from: e46cea57
+keywords: configuración, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, grado, s355, a992, desfase de duplicado, desfase al pegar, copiar conexiones, pernos, barras de anclaje, ocultar pernos, restablecer, buscar ajustes, encontrar un ajuste
+from: 78049982
 ---
 
 Abra {{ui:Configuración}} con el engranaje de la barra de la aplicación o con {{key:Mod+,}}. La primera pestaña, {{ui:DetailCraft}}, contiene la configuración propia de esta aplicación; {{ui:General}} contiene la que comparten todas las aplicaciones de CadCraft (tema, barra de herramientas, paneles). La configuración de DetailCraft existe solo en la aplicación: la cambia aquí, surte efecto de inmediato y este navegador la recuerda. No se guarda en el archivo de su modelo.
@@ -51,3 +51,7 @@ Lo que se muestra en la esquina de la vista 3D: **Cubo de vistas** (el inicial; 
 ## Arrastrar para seleccionar
 
 **Rectángulo** (como antes) o **Lazo**: una línea a mano alzada, con {{key:Space}} para alternar entre dentro, tocando y borde mientras arrastra. Vea [Seleccionar con una ventana](topic:select-and-change#select-with-a-window).
+
+## Buscar en la configuración
+
+Escriba en la casilla **Buscar en configuración** en la parte superior de {{ui:Configuración}} (o presione {{key:Ctrl+F}} mientras Configuración está abierto) para encontrar un ajuste sin saber en qué pestaña o sección está. La búsqueda mira el nombre del ajuste, su texto de ayuda y el nombre de la sección en la que está, en las dos pestañas. Cada palabra que escribe estrecha la lista; una sección cuyo propio nombre coincide muestra todo lo que contiene. Mientras busca, la lista de secciones se aparta y cada coincidencia se muestra una tras otra, con las partes plegadas que contienen una coincidencia abiertas. Si nada coincide, Configuración dice "Ninguna configuración coincide". Presione {{key:Esc}} para vaciar la casilla (presiónelo otra vez para cerrar Configuración), o elija una pestaña para volver a la vista normal.
