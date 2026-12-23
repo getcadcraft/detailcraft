@@ -210,13 +210,28 @@ export function shopDrawing(part, info = {}) {
   return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: nx, depth: ny } };
 }
 
+/** The assemblies the pieces of a part go to (row: marks.parts'): the mark when they all go to one, else [[mark, how many of the pieces]]. */
+export function asmsOf(marks, row) {
+  const n = new Map();
+  for (const id of row.ids) { const m = marks.asmMark.get(marks.asmOf.get(id)) || ''; if (m) n.set(m, (n.get(m) || 0) + 1); }
+  return n.size > 1 ? [...n].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })) : [...n.keys()][0] || '';
+}
+/** Those in words, "B1 ×6, B2 ×2": as many as fit in the title block's cell (mm, at its text height), and how many more there are. */
+export function asmText(asm, room = 86, h = 3) {
+  if (!Array.isArray(asm)) return asm || '';
+  const say = (k) => asm.slice(0, k).map(([m, n]) => m + ' ×' + n).join(', ') + (k < asm.length ? ' ' + t('sheet.field.more', { n: asm.length - k }) : '');
+  let k = asm.length;
+  while (k > 1 && textWidth(say(k), h, true) > room) k--;
+  return say(k);
+}
+
 /** The title block, sheet heading and sheet number of a part's drawing. */
 function titleBlock(part, info, { SHEET, P, T, thin }) {
   const L = part.length;
   const tb = [SHEET.w - 190, 10, SHEET.w - 10, 64];
   P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
   const rows = [
-    [t('shopdwg.tb.part-mark'), info.mark || '', t('shopdwg.tb.assembly'), info.asmMark || ''],
+    [t('shopdwg.tb.part-mark'), info.mark || '', t('shopdwg.tb.assembly'), asmText(info.asmMark)],
     [t('shopdwg.tb.profile'), part.profileName, t('shopdwg.tb.material'), part.material],
     [t('shopdwg.tb.length'), fmtLen(L) + ' mm', t('shopdwg.tb.quantity'), String(info.count || 1)],
     [t('shopdwg.tb.weight-each'), part.weight.toFixed(1) + ' kg', t('shopdwg.tb.total'), (part.weight * (info.count || 1)).toFixed(1) + ' kg'],
@@ -338,7 +353,7 @@ export function shopSet(built, marks, info = {}) {
   const good = rows.filter((r) => !refused.includes(r.mark));
   const sheets = good.map((r, i) => {
     const part = byId.get(r.ids[0]);
-    const sheet = shopDrawing(part, { mark: r.mark, asmMark: marks.asmMark.get(marks.asmOf.get(part.id)) || '', count: r.count, model: info.model, date: info.date, paper: info.paper, weld: info.weld ? info.weld(part) : '', sheet: i + 1, sheets: good.length });
+    const sheet = shopDrawing(part, { mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, weld: info.weld ? info.weld(part) : '', sheet: i + 1, sheets: good.length });
     return { ...sheet, mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: part.length };
   });
   return { sheets, refused };
