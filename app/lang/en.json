@@ -4134,6 +4134,7 @@
   "rc.sheet.tb.check": "DetailCraft. Results are for checking by an engineer.",
   "rc.sheet.bbs.title": "Bar-bending sheet",
   "rc.sheet.bbs.sub": "Every bar of the structure by mark. Dimensions out to out in mm.",
+  "rc.sheet.bbs.sub.one": "The bars of {name} alone by mark: counts and weights are for this element. Dimensions out to out in mm.",
   "rc.sheet.bbs.mark": "Mark",
   "rc.sheet.bbs.size": "Size",
   "rc.sheet.bbs.shape": "Shape",

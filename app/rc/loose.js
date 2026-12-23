@@ -10,6 +10,8 @@
  *   looseGroups(list)    → groups (elements.js shape) for the schedule, the view and the IFC writer
  *   classify(pts)        → 'S' | 'L' | 'U' | 'T' | 'K'
  *   barFor(db, bars)     → the bar size of the table within 0.6 mm of a diameter, or null
+ *   bendKey(pts)         → [{ a, d }] each bend's angle and how far its plane is turned from the one before (to half a degree): tells apart
+ *                          bars whose legs are the same and whose bends are not
  *   loose bar = { id, bar, db, pts: [[x,y,z]…] (leg vertices, mm), rc (centre-line bend radius, 0 = sharp), mark, host?: { guid, cls, name },
  *                 fileLength? (BarLength as written in the file) }
  *
@@ -42,6 +44,15 @@ export function bends(pts) {
   const o = [];
   for (let i = 1; i < pts.length - 1; i++) { const a = norm(sub(pts[i], pts[i - 1])), b = norm(sub(pts[i + 1], pts[i])); o.push(Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) * 180 / Math.PI); }
   return o;
+}
+export function bendKey(pts) {
+  const n = [], half = (v) => Math.round(v * 2) / 2 + 0;
+  for (let i = 1; i < pts.length - 1; i++) n.push(norm(cross(sub(pts[i], pts[i - 1]), sub(pts[i + 1], pts[i]))));
+  return bends(pts).map((a, i) => {
+    if (!i) return { a: half(a), d: 0 };
+    const leg = norm(sub(pts[i + 1], pts[i])), d = half(Math.atan2(dot(cross(n[i - 1], n[i]), leg), dot(n[i - 1], n[i])) * 180 / Math.PI);
+    return { a: half(a), d: d === -180 ? 180 : d };
+  });
 }
 export function classify(pts) {
   const bd = bends(pts);
@@ -169,50 +180,55 @@ export function readRebar(acc) {
     }
     return { why: 'curve' };
   }
-  function solidOf(el) {
+  /** Every bar body of an element: one IfcReinforcingBar may hold several bars. [{ pts, rc, d } | { why }] */
+  function solidsOf(el) {
     const pds = line(ref(el.Representation));
-    if (!pds) return { why: 'no-shape' };
-    const M0 = placementOf(el);
+    if (!pds) return [{ why: 'no-shape' }];
+    const M0 = placementOf(el), other = [];
     for (const rid of pds.Representations || []) {
       const rep = line(ref(rid));
+      const got = [], items = [];
       for (const iid of rep?.Items || []) {
-        let it = line(ref(iid)), M = M0;
+        const it = line(ref(iid));
         if (it && clsName(it) === 'IfcMappedItem') {
-          const src = line(ref(it.MappingSource));
-          M = acc.mapped ? acc.mapped(M0, src, it) : M0;
-          const mr = line(ref(src?.MappedRepresentation));
-          it = mr ? line(ref((mr.Items || [])[0])) : null;
-        }
+          const src = line(ref(it.MappingSource)), mr = line(ref(src?.MappedRepresentation));
+          for (const x of mr?.Items || []) items.push([line(ref(x)), acc.mapped ? acc.mapped(M0, src, it) : M0]);
+        } else items.push([it, M0]);
+      }
+      for (const [it, M] of items) {
         if (!it) continue;
         const k = clsName(it);
         if (k === 'IfcSweptDiskSolid' || k === 'IfcSweptDiskSolidPolygonal') {
           const cv = curve(ref(it.Directrix), M);
-          if (!cv || cv.why) return { why: cv?.why || 'curve' };
+          if (!cv || cv.why) { got.push({ why: cv?.why || 'curve' }); continue; }
           const rad = Number(val(it.Radius)) * toMm;
           let rc = cv.rc;
           if (k === 'IfcSweptDiskSolidPolygonal' && it.FilletRadius !== undefined && it.FilletRadius !== null) rc = Number(val(it.FilletRadius)) * toMm;
-          return { pts: cv.pts, rc, d: 2 * rad };
-        }
+          got.push({ pts: cv.pts, rc, d: 2 * rad });
+        } else other.push({ why: 'not-swept-disk' });
       }
+      if (got.length) return [...got, ...other];
+      other.length = 0;
     }
-    return { why: 'not-swept-disk' };
+    return [{ why: 'not-swept-disk' }];
   }
   let read = 0, lengthDiff = 0;
   for (const id of ids(T.REINFORCINGBAR)) {
     const el = line(id);
     if (!el) continue;
-    const s = solidOf(el);
-    if (s.why) { skip(s.why); continue; }
-    const pts = tidy(s.pts);
-    if (pts.length < 2) { skip('curve'); continue; }
-    if (pts.some((p) => p.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7))) { skip('far'); continue; }
-    const dNom = el.NominalDiameter !== undefined && el.NominalDiameter !== null ? Number(val(el.NominalDiameter)) * toMm : s.d;
-    const bar = { pts: pts.map((p) => p.map(r3)), rc: r3(s.rc || 0), db: r3(dNom || s.d), mark: String(val(el.Tag) || '').slice(0, 20), name: String(val(el.Name) || '').slice(0, 60) };
-    if (el.BarLength !== undefined && el.BarLength !== null) bar.fileLength = r3(Number(val(el.BarLength)) * toMm);
-    const h = hostOf.get(id);
-    if (h) { bar.host = h; if (h.guid) hosts.set(h.guid, h); }
-    out.push(bar);
-    read++;
+    for (const s of solidsOf(el)) {
+      if (s.why) { skip(s.why); continue; }
+      const pts = tidy(s.pts);
+      if (pts.length < 2) { skip('curve'); continue; }
+      if (pts.some((p) => p.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7))) { skip('far'); continue; }
+      const dNom = el.NominalDiameter !== undefined && el.NominalDiameter !== null ? Number(val(el.NominalDiameter)) * toMm : s.d;
+      const bar = { pts: pts.map((p) => p.map(r3)), rc: r3(s.rc || 0), db: r3(dNom || s.d), mark: String(val(el.Tag) || '').slice(0, 20), name: String(val(el.Name) || '').slice(0, 60) };
+      if (el.BarLength !== undefined && el.BarLength !== null) bar.fileLength = r3(Number(val(el.BarLength)) * toMm);
+      const h = hostOf.get(id);
+      if (h) { bar.host = h; if (h.guid) hosts.set(h.guid, h); }
+      out.push(bar);
+      read++;
+    }
   }
   return { bars: out, hosts, skipped: [...skipped].map(([code, n]) => ({ code, n })), read, lengthDiff };
 }

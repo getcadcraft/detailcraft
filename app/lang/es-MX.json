@@ -4005,6 +4005,7 @@
   "rc.sheet.tb.check": "DetailCraft. Los resultados son para revisión por un ingeniero.",
   "rc.sheet.bbs.title": "Hoja de doblado de varillas",
   "rc.sheet.bbs.sub": "Todas las varillas de la estructura por marca. Dimensiones de extremo a extremo en mm.",
+  "rc.sheet.bbs.sub.one": "Solo las varillas de {name} por marca: las cantidades y los pesos son de este elemento. Dimensiones de extremo a extremo en mm.",
   "rc.sheet.bbs.mark": "Marca",
   "rc.sheet.bbs.size": "Diámetro",
   "rc.sheet.bbs.shape": "Forma",
