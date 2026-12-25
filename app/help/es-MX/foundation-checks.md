@@ -2,24 +2,26 @@
 title: Revisiones de cimentación
 summary: Revise zapatas, zapatas combinadas y losas de cimentación sobre el suelo que describa, asentamiento, una losa flexible sobre resortes, grupos de pilotes y muros de contención. Una ayuda para que un ingeniero la revise.
 keywords: cimentación, zapata, zapata combinada, losa de cimentación, asentamiento, módulo de balasto, resortes, columna de borde, columna de esquina, capacidad de carga, deslizamiento, volcamiento, punzonado, cortante en una dirección, flexión, desarrollo, acero mínimo, grupo de pilotes, muro de contención, ACI 318-19
-from: 85790112
+from: 6fbdf10c
 ---
 
 :::warning
-Son verificaciones de primer orden para que un ingeniero las revise, no una aprobación de diseño. La {{ui:Presión admisible de apoyo}} y el coeficiente de fricción son datos suyos: DetailCraft no conoce su suelo.
+Son verificaciones de primer orden para que un ingeniero las revise, no una aprobación de diseño. La {{ui:Presión de contacto admisible}} y el coeficiente de fricción son datos suyos: DetailCraft no conoce su suelo.
 :::
 
 La pestaña {{ui:Cimentación}} revisa las zapatas del modelo contra las cargas de columna que les asigne.
 
 ## Describir el suelo
 
-Escriba la {{ui:Presión admisible de apoyo}} y el {{ui:Coeficiente de fricción en la base}}. Ambos empiezan en 0, que significa "no capturado": la revisión entonces muestra la presión como nota y no indica que cumpla. Para el asentamiento, escriba el módulo del suelo {{ui:Es}} (MPa), su relación de Poisson y el asentamiento que admite (25 mm para empezar). Para una losa flexible, escriba un módulo de balasto {{ui:ks}}. También están el relleno sobre la zapata, el peso unitario del suelo, los factores de seguridad para deslizamiento y volcamiento (1.5 para empezar) y la resistencia a la fluencia del acero de refuerzo.
+Escriba la {{ui:Presión de contacto admisible}} y el {{ui:Coeficiente de fricción en la base}}. Ambos empiezan en 0, que significa "no capturado": la revisión entonces muestra la presión como nota y no indica que cumpla. Para el asentamiento, escriba el módulo del suelo {{ui:Es}} (MPa), su relación de Poisson y el asentamiento que admite (25 mm para empezar). Para una losa flexible, escriba un módulo de balasto {{ui:ks}}. También están el relleno sobre la zapata, el peso unitario del suelo, los factores de seguridad para deslizamiento y volcamiento (1.5 para empezar) y la resistencia a la fluencia del acero de refuerzo.
 
 ## Dar las cargas
 
 Cada zapata tiene una lista de cargas de columna. Use {{ui:Agregar una carga de columna}} y llene la fila de servicio (para capacidad de carga, deslizamiento y volcamiento) y la fila factorizada (para las revisiones de resistencia): la carga vertical P hacia abajo, las fuerzas horizontales Vx y Vy en el borde superior de la zapata, los momentos Mx y My, la posición de la columna sobre la zapata y su tamaño.
 
-O bien, ejecute la pestaña {{ui:Análisis}} y pulse {{ui:Tomar las cargas de las columnas del análisis}}: cada apoyo que está sobre una zapata se convierte en una carga de columna, a partir de los conjuntos de servicio y factorizados que elija. Un My positivo carga más el lado +x de la zapata; un Mx positivo carga más el lado −y.
+O bien, ejecute la pestaña {{ui:Análisis}} y pulse {{ui:Tomar las cargas de las columnas del análisis}}: cada apoyo que está sobre una zapata se convierte en una carga de columna, a partir de los conjuntos de servicio y factorizados que elija. Si no hay ninguna combinación de resistencia, la lista factorizada empieza en **Ninguna: sin revisiones de resistencia**. Cuando las cargas factorizadas levantan una zapata, una advertencia dice que las revisiones de resistencia no lo cubren. Una zapata cuya columna tiene un tamaño desconocido conserva las cargas que tenía, y la barra de estado la nombra. El ancho y el peralte de la columna se toman según como está girada sobre la zapata; en un ángulo cualquiera, como el cuadrado más grande que cabe dentro de ella. Un My positivo carga más el lado +x de la zapata; un Mx positivo carga más el lado −y.
+
+Una carga también puede ser un muro. Cambie el {{ui:Tipo de carga}} de una fila de {{ui:Columna}} a {{ui:Muro de concreto}} o {{ui:Muro de mampostería}}: la fila pide entonces el espesor del muro, dónde queda su centro a lo ancho de la zapata (0 = centrado) y las cargas por metro de muro (P en kN/m, Vy en kN/m, Mx en kN·m/m). El muro corre a todo lo largo de la zapata, y se dejan de usar la posición y el tamaño de la columna, Vx y My. Dé a esa zapata solo el muro.
 
 ## Qué se revisa
 
@@ -32,13 +34,24 @@ Con las cargas de servicio, y con el peso propio de la zapata y el relleno sumad
 
 Solo a partir de las cargas de columna factorizadas (ACI 318-19):
 
-- **Flexión** en la cara de la columna, con el acero mínimo (0.0018 para varillas de 420 MPa) y las varillas que dibujó.
+- **Flexión** en la cara de la columna, con el acero mínimo (0.0018 de la sección, para varillas de cualquier grado) y las varillas que dibujó.
 - **Cortante en una dirección** a d de la cara.
 - **Punzonado** a d/2 alrededor de cada columna, con el momento de la columna. Para una columna cerca de un borde, la sección crítica se corta por el borde de la zapata (tres lados en un borde, dos en una esquina; ACI 318-19 22.6.4.1 y el αs menor de la Tabla 22.6.5.2), y el momento respecto al centro de la propia sección incluye el desplazamiento de la carga.
 - **Desarrollo** de las varillas más allá de la cara de la columna, rectas o con sus ganchos.
 - **Profundidad** sobre las varillas inferiores (150 mm).
 
-Una zapata combinada o una losa se toma como rígida, y el cortante y el momento provienen de la estática en cortes a todo lo ancho.
+Una zapata combinada o una losa se toma como rígida, y el cortante y el momento provienen de la estática en cortes a todo lo ancho. Entre las columnas la parte superior puede quedar en tensión: ese momento se revisa contra el concreto simple, porque aquí una zapata no tiene varillas superiores. Se avisa si la carga vertical factorizada es menor que la de servicio, salvo que incline más la zapata.
+
+## Una zapata de muro
+
+Con una carga de muro en una zapata, las revisiones se hacen en una franja de 1 m de largo a lo ancho de la zapata, por metro de muro. La capacidad de carga, el levantamiento, el deslizamiento y el volcamiento usan la parte de la franja del peso propio de la zapata y del relleno, y la presión es la de la zapata en una dirección (solo la excentricidad a lo ancho). Solo a partir de la carga factorizada del muro (ACI 318-19):
+
+- **Flexión de la franja en el muro,** a cada lado del muro, y rige la mayor. La sección está en la cara de un muro de concreto, y a la mitad entre el centro del muro y su cara en un muro de mampostería (Tabla 13.2.7.1), así que el mismo muro da un momento mayor cuando es de mampostería. Las varillas transversales son las {{ui:Varillas a lo largo de B}} de la zapata, la capa superior, con el acero mínimo como en una zapata de columna.
+- **Cortante en una dirección** a d más allá de esa sección (13.2.7.2).
+- **Acero a lo largo del muro:** las varillas a lo largo del muro contra el acero mínimo por contracción y temperatura (0.0018 de la sección, para varillas de cualquier grado).
+- **Desarrollo** de las varillas transversales desde la sección hasta el extremo de la varilla, en el lado más corto; **profundidad**; **asentamiento** (el largo y el ancho propios de la zapata con su presión media).
+
+No se revisa: el punzonado (una zapata de muro no lo tiene: una nota lo dice), un muro y una columna en una misma zapata (en lugar de las revisiones sale una nota que pide solo el muro), una zapata escalonada ni el detallado sísmico. Una zapata con una carga de muro no se analiza como losa flexible, aunque esa opción esté activada. Son primeras revisiones para que un ingeniero las revise.
 
 ## Una losa flexible sobre resortes
 

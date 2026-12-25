@@ -94,8 +94,8 @@ ok(get(F.checkFooting(shallow, [col(300)], {}), 'depth').status === 'fail', '250
 // development: straight, #5 (small): fy / (2.1 √fc) db = 420 / (2.1 × 5.252) × 15.875 = 604.5 mm, available (2000 − 400)/2 − 75 = 725
 const dev = get(res, 'development-x');
 ok(near(F.developmentLength(R.BARS.get('#5'), 420, fc), 420 / (2.1 * Math.sqrt(fc)) * 15.875, 0.01) && dev.status === 'ok' && dev.vars.avail === 725, 'development: ld = 604.5 mm against 725 available');
-ok(near(F.developmentLength(R.BARS.get('#8'), 420, fc, 1, false), 420 / (1.1 * Math.sqrt(fc)) * 25.4, 0.01), 'development: #8, spacing or cover short: fy / (1.1 √f\'c) db');
-ok(near(F.hookDevelopment(R.BARS.get('#5'), 420, fc), 0.24 * 420 / Math.sqrt(fc) * 15.875, 0.01), 'hook development: 0.24 fy / √f\'c × db');
+ok(near(F.developmentLength(R.BARS.get('#8'), 420, fc, 1, 25, 75), 420 / (1.1 * Math.sqrt(fc)) * 25.4, 0.01), 'development: #8, spacing or cover short: fy / (1.1 √f\'c) db');
+ok(near(F.hookDevelopment(R.BARS.get('#5'), 420, fc), 420 * 1.6 * 1.25 * (fc / 105 + 0.6) / (23 * Math.sqrt(fc)) * 15.875 ** 1.5, 0.01), 'hook development: fy ψr ψo ψc / (23 √f\'c) × db^1.5, as the concrete elements have it');
 ok(F.fcOf('4000 psi') > 27.5 && F.fcOf('4000 psi') < 27.6 && F.fcOf('C30/37') === 30 && F.fcOf('35 MPa') === 35 && F.fcOf('') === 28, "f'c read from the footing's text");
 // loads not given for strength
 ok(F.checkFooting(f, [{ x: 0, y: 0, cx: 400, cy: 400, service: { P: 500 } }], { qa: 300 }).checks.some((c) => c.id === 'strength-loads' && c.status === 'note'), 'no factored loads: said, not skipped silently');
@@ -104,7 +104,7 @@ const fc2 = foot({ L: 3000, B: 1500, H: 700, starters: { on: false }, mat: { bar
 const two = [col(500, { x: -1000, cx: 300, cy: 300, strength: { P: 500 } }), col(500, { x: 1000, cx: 300, cy: 300, strength: { P: 500 } })];
 res = F.checkFooting(fc2, two, { qa: 300 });
 const qu = 1000 / 4.5;
-const mxC = get(res, 'flexure-x');
+const mxC = get(res, 'hogging-x');
 ok(near(res.strength.qmax, qu, 0.01), 'combined: uniform pressure ' + qu.toFixed(1) + ' kPa when the loads are balanced');
 ok(near(mxC.vars.Mu * 1.5, 125, 3), 'combined: the hogging moment between the columns is q B l²/2 − P l = 125 kN·m over 1.5 m (' + (mxC.vars.Mu * 1.5).toFixed(1) + ')');
 ok(near(Math.abs(mxC.vars.at), 0, 0.1), 'combined: …found at the middle of the span (' + mxC.vars.at + ')');
