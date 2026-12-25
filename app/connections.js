@@ -546,7 +546,7 @@ export function buildBasePlate(conn, ctx) {
   for (const a of [-1, 1]) for (const b of [-1, 1]) {
     const pt = add(add(Bn, mul(cv, a * p.sx / 2)), mul(cu, b * p.sy / 2));
     holes.push({ target: plate.key, world: [pt[0], pt[1], zc], face: 'plate', d: p.hole });
-    bolts.push({ conn: conn.id, d: p.rodD, length: rodLen, grip: p.tp, grade: p.grade, head: [pt[0], pt[1], Bn[2] + p.tp + p.projection], axis: [0, 0, -1], kind: 'ANCHORBOLT' });
+    bolts.push({ conn: conn.id, d: p.rodD, length: rodLen, grip: p.tp, grade: p.grade, head: [pt[0], pt[1], Bn[2] + p.tp + p.projection], axis: [0, 0, -1], kind: 'ANCHORBOLT', proj: p.projection });   // proj: the rod's top above the plate (view3d.js: its washer and nut)
   }
   const problems = [];
   const cp = C.profile, d0 = p.hole;

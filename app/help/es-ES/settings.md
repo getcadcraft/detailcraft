@@ -31,6 +31,8 @@ Véase [Copiar, pegar y duplicar](topic:copy-paste).
 
 **Mostrar tornillos y barras de anclaje** (activado al inicio). Desactívelo para ocultarlos en la vista y ver los taladros y placas de una unión congestionada. Los tornillos ocultos no se pueden pulsar; pulse la placa para seleccionar la unión. La lista de materiales, los planos y todas las exportaciones siguen incluyendo todos los tornillos y barras.
 
+Visto de cerca, un tornillo tiene su cabeza hexagonal, su arandela y su tuerca, con medidas según su diámetro, y una barra de anclaje tiene su arandela y su tuerca sobre la placa base. Sirven para ver cuánto sitio deja una unión; no están en las listas, que cuentan los tornillos como antes. De lejos, y en un modelo con más de 25.000 tornillos, los tornillos son cilindros simples para que la vista se mueva tan rápido como siempre.
+
 ## Indicador de esquina
 
 Lo que aparece en la esquina de la vista 3D: **Cubo de vista** (el inicial, arriba a la derecha: pulse una cara, arista o vértice para mirar desde allí, arrástrelo para orbitar, arrastre su anillo de brújula para girar el modelo), **Icono de ejes** (un pequeño marcador X, Y, Z abajo a la izquierda que gira con la vista: X rojo, Y verde, Z azul) o **Ninguno**. Solo en {{ui:3D}}; {{ui:Planta}} y {{ui:Alzado}} no muestran ninguno. Véase [El cubo de vista](topic:view-cube).

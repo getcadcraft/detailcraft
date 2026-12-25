@@ -32,6 +32,8 @@ See [Copy, paste and duplicate](topic:copy-paste).
 
 **Show bolts and anchor rods** (on at the start). Clear it to hide them in the view and see the holes and plates of a busy joint. Hidden bolts cannot be clicked; click the plate to select the connection. The bill of materials, drawings and every export still include every bolt and rod.
 
+Seen from near, a bolt has its hexagon head, its washer and its nut, sized from its diameter, and an anchor rod has its washer and nut on the base plate. They show how much room a joint leaves; they are not in the lists, which count bolts as before. From far off, and in a model with more than 25,000 bolts, bolts are plain cylinders so that the view moves as fast as ever.
+
 ## Corner indicator
 
 What shows in the corner of the 3D view: **View cube** (the start; top right — click a face, edge or corner to look from there, drag it to orbit, drag its compass ring to turn the model), **Axis icon** (a small X, Y, Z marker at the bottom left that turns with the view: X red, Y green, Z blue) or **None**. Only in {{ui:3D}}; {{ui:Plan}} and {{ui:Elevation}} show neither. See [The view cube](topic:view-cube).
