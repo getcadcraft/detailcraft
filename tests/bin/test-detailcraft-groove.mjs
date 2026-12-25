@@ -48,7 +48,7 @@ const both = (e = {}, f = {}, column = 'W14x90') => {
   const set = drawn(q.m, q.b, q.k), sheet = (id) => set.find((s) => s.id === 'assembly:' + q.k.asmMark.get(id)), ts = texts(sheet(q.id.c)), tb = texts(sheet(q.id.b));
   ok(tb.includes('CJP TYP.') && ts.includes('8(6)') && ts.includes('TYP.') && !texts(sheet(q.id.b2)).some((s) => /CJP/.test(s)), 'and the assembly drawings carry the symbols', tb.filter((s) => /CJP/.test(s)).join(' | '));
   ok(set.filter((s) => s.kind === 'assembly').every((s) => s.items.every((i) => i.k !== 'text' || (i.a && i.a !== 'l') || i.x + i.s.length * (i.h || 2.5) * 0.45 < s.w)), 'no note runs off its sheet');
-  const kiss = Ks.kissFile(q.m.state, q.b, q.k, { date: new Date(0) }).text; ok(/,CJP/.test(kiss) && /,PJP/.test(kiss) && /,Fillet/.test(kiss), 'KISS names the kinds');
+  const kiss = Ks.kissFile(q.m.state, q.b, q.k, { date: new Date(1970, 0, 1, 1, 0, 0) }).text; ok(/,CJP/.test(kiss) && /,PJP/.test(kiss) && /,Fillet/.test(kiss), 'KISS names the kinds');
   // the EN check of a base plate: a fillet of 8 at the flanges (throat 8/√2) brings the bend line in; a groove weld has none
   { const st = { ...q.m.state, members: q.m.state.members.map((x) => ({ ...x, material: 'S355' })) }, d = (c) => Jc.jointDesc(st, { ...st.connections.find((x) => x.id === c), params: { ...st.connections.find((x) => x.id === c).params, weld: 8, boltClass: '8.8', plateGrade: 'S235', concrete: 'C25/30', sx: 420 } }).desc; ok(d(q.id.p)?.weldThroat === 0 && Math.abs(d(q.id.p2)?.weldThroat - 5.65685) < 1e-4, 'EN base plate: no fillet counted at grooved flanges', JSON.stringify([d(q.id.p), d(q.id.p2)])); }
   const csv = Wl.weldCsv(Wl.weldRows(q.m.state, q.b, q.k)); ok(/CJP groove/.test(csv) && /PJP groove/.test(csv), 'the weld list too');
@@ -91,7 +91,7 @@ tongue('en');
   const of = (m) => {
     const b = build(m.state), k = markParts(b);
     return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items, s.dims, s.welds, s.prints])), shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
-      ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(0) }).text), file: sum(m.state.connections) };
+      ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1970, 0, 1, 1, 0, 0) }).text), file: sum(m.state.connections) };
   };
   const sample = sampleModel(), BEFORE = {
     plain: { marks: '56e8a341023c', sheets: '7acf00bdc41c', shop: '621e89eb940f', nc: 'ae18d338f89d', ifc: '9372036ea3ff', welds: '0683cfd28224', kiss: '7b5da2ebe2e4', file: 'f8b69a0c5715' },

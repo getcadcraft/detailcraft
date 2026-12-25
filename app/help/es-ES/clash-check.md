@@ -2,7 +2,7 @@
 title: Comprobar interferencias
 summary: Encuentre barras, chapas, zapatas y tornillos que se introducen unos en otros, agrupados por conjunto y causa, y aplique las propuestas que se han probado y los despejan.
 keywords: interferencia, comprobación de interferencias, colisión, solapamiento, interferencia dura, coordinación, comprobar modelo, tornillos, sin taladro, tuerca, propuesta, recortar, diagonales que se cruzan
-from: ad1f1386
+from: c3fe47e1
 ---
 
 Abra la pestaña {{ui:Interferencias}} bajo la vista y elija {{ui:Comprobar ahora}}. DetailCraft examina cada par de piezas en las fases mostradas: acero contra acero, acero contra zapata y tornillos. Lo que encuentra se agrupa por causa, lo más grave primero, y **conjunto contra conjunto**. Los lugares parecidos son una línea, con cuántos hay. Cada línea tiene:

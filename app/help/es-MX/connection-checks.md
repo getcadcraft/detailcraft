@@ -2,7 +2,7 @@
 title: Revisar una conexión según EN 1993-1-8
 summary: Escriba las fuerzas en una placa de cortante, placa de extremo, placa base o placa de nudo atornillada y vea revisados sus pernos, placas y soldaduras, o revise todas las conexiones a la vez con las fuerzas del análisis.
 keywords: revisión de conexión, EN 1993-1-8, Eurocódigo 3, cortante en pernos, aplastamiento, desgarro en bloque, placa de cortante, placa de extremo, placa base, anclas, soldadura, JRC, resistencia, utilización, ingeniero
-from: 7ef48ba0
+from: c3197fa0
 ---
 
 :::warning

@@ -2,7 +2,7 @@
 title: Revisar interferencias
 summary: Encuentre miembros, placas, zapatas y pernos que se meten unos en otros, agrupados por conjunto y causa, y aplique las propuestas que se probaron y los despejan.
 keywords: interferencia, revisión de interferencias, colisión, solapamiento, intersección, interferencia dura, coordinación, revisar modelo, pernos, sin agujero, tuerca, propuesta, recortar, contravientos que se cruzan
-from: ad1f1386
+from: c3fe47e1
 ---
 
 Abra la pestaña {{ui:Interferencias}} bajo la vista y elija {{ui:Revisar ahora}}. DetailCraft revisa cada par de partes en las fases mostradas: acero contra acero, acero contra una zapata y pernos. Lo que encuentra se agrupa por causa, lo más grave primero, y **conjunto contra conjunto**. Los lugares parecidos son una línea, con cuántos hay. Cada línea tiene:
