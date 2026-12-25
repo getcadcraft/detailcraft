@@ -170,6 +170,15 @@ export function holeFaces(p) {
   return [];
 }
 
+/**
+ * Is this hole on a face the section does not have, like a top flange hole left on a beam that became an angle? Wider than holeFaces, which is
+ * what the hole tool offers: an angle's legs ('web' and 'bottom') and a round tube's faces take holes from files and connections too.
+ */
+export function missesSteel(p, h) {
+  const faces = p.kind === 'L' ? ['web', 'bottom'] : p.kind === 'CHS' ? ['web', 'top', 'bottom'] : holeFaces(p);
+  return !faces.includes(h.face);
+}
+
 /** Thickness a hole on a face goes through. */
 export function faceThickness(p, face) {
   if (p.kind === 'PL' || p.kind === 'L') return p.t;                // an angle's legs (connection holes only: 'bottom' = the leg along u, 'web' = along v)
