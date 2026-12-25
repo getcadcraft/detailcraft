@@ -130,7 +130,7 @@ export function weldRows(state, built, marks) {
     if (!on) continue;
     const q = effective(state, { conn: w.conn || null, asm: asmOf(on.id) });
     const [x, y, z] = partMiddle(on);
-    welds.push({ mark: markOf(on.id), parts: w.between.map((id) => marks.partMark.get(id) || '').filter(Boolean).join(' + '), kind: w.kind, size: w.size, length: w.length, class: q.cls, treatment: q.treatment, x, y, z, name: '' });
+    welds.push({ mark: markOf(on.id), parts: w.between.map((id) => marks.partMark.get(id) || '').filter(Boolean).join(' + '), kind: w.kind, size: w.size || !(w.open || w.pending) ? w.size : '', length: w.length, class: q.cls, treatment: q.treatment, x, y, z, name: '' });
   }
   const spots = [];
   for (const s of state.spotWelds || []) {
@@ -143,7 +143,7 @@ export function weldRows(state, built, marks) {
 
 /** Numbers to a thousandth of a millimeter, as written in the files and the table. */
 export const fmt = (v) => (typeof v === 'number' ? String(Number(v.toFixed(3))) : String(v ?? ''));
-export const kindText = (k) => (k === 'spot' ? t('weld.kind.spot') : k === 'fillet' ? t('weld.kind.fillet') : k);
+export const kindText = (k) => (k === 'spot' ? t('weld.kind.spot') : k === 'fillet' ? t('weld.kind.fillet') : k === 'cjp' || k === 'pjp' ? t('weld.kind.' + k) : k);
 /** The weld list as CSV: a header line, then one line per weld. */
 export function weldCsv(rows) {
   const head = COLUMNS.map((c) => t('weld.col.' + c));

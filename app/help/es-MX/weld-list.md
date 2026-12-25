@@ -2,7 +2,7 @@
 title: Lista de soldaduras, clase de ejecución y soldaduras de punto
 summary: Asigne al proyecto, a un ensamblaje o a una conexión una clase de ejecución y un tratamiento de soldadura, descargue la lista de soldaduras en CSV o JSON y lea soldaduras de punto desde un archivo CSV de puntos.
 keywords: soldadura, soldaduras, lista de soldaduras, clase de ejecución, EXC1, EXC2, EXC3, EXC4, tratamiento, esmerilada a ras, borde de soldadura repasado, martillada, calidad, inspección, exportar, CSV, JSON, soldadura de punto, soldaduras de punto, importar puntos, soldadura por resistencia
-from: 57835512
+from: df836d84
 ---
 
 La pestaña {{ui:Soldaduras}} bajo la vista reúne lo que pide la revisión de calidad de un fabricante sobre las soldaduras. {{ui:Lista de soldaduras y soldaduras de punto}} en el menú {{ui:Más}} del grupo {{ui:Salida}} también la abre.
@@ -32,7 +32,7 @@ Un campo muestra {{ui:Varios}} cuando los elementos seleccionados difieren; se d
 
 ## La lista de soldaduras
 
-{{ui:Exportar CSV}} y {{ui:Exportar JSON}} descargan una línea por soldadura: la marca del ensamblaje, las marcas de las piezas, el tipo, el tamaño, la longitud, la clase, el tratamiento, x, y, z y, para una soldadura de punto, su nombre. Las longitudes y las posiciones están en milímetros. Para una soldadura de filete, x, y, z es el punto medio de la parte soldada (la segunda pieza nombrada); para una soldadura de punto es el punto mismo. La pestaña muestra las primeras 500 líneas; los archivos las incluyen todas. En el archivo JSON las claves están siempre en inglés.
+{{ui:Exportar CSV}} y {{ui:Exportar JSON}} descargan una línea por soldadura: la marca del ensamblaje, las marcas de las piezas, el tipo, el tamaño, la longitud, la clase, el tratamiento, x, y, z y, para una soldadura de punto, su nombre. Las longitudes y las posiciones están en milímetros. Para una soldadura de filete, x, y, z es el punto medio de la parte soldada (la segunda pieza nombrada); para una soldadura de punto es el punto mismo. El tipo es de filete, CJP, PJP o de punto. El tamaño de una soldadura PJP es su garganta efectiva; una CJP y una sin tamaño definido no llevan ninguno. La pestaña muestra las primeras 500 líneas; los archivos las incluyen todas. En el archivo JSON las claves están siempre en inglés.
 
 ## Soldaduras de punto desde un archivo CSV
 

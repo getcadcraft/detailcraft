@@ -21,7 +21,7 @@
  *   by theirs (IPE300) under metric; plates thickness × width (mm, or inches to 1/16 under imperial); bolts
  *   diameter × length. The standard has no quoting: commas in text are replaced by spaces and each field is cut to
  *   its length. Labor (L): Holes (count per piece, diameter, thickness through), Copes (count, web cut, flange cut),
- *   Weld (welds per piece, length, size, Fillet) — sizes in mm with two decimals, as the standard says.
+ *   Weld (welds per piece, length, size, Fillet, CJP or PJP) — sizes in mm with two decimals, as the standard says.
  *
  *   kissFile(state, built, marks, { metric, date, revs, job }) → { text, lines, counts, metric }
  *   kissMetric(built) → true when any part is not an AISC shape or a plate (the default for the Metric flag)
@@ -73,6 +73,7 @@ export function kissShape(profile, metric) {
 }
 const f2c = (v) => String(Math.round(v * 100) / 100);
 const grade = (g) => clean(String(g).replace(/\s+Gr\s+/i, '-').replace(/\s+/g, ''), 8);
+const WELD = { cjp: 'CJP', pjp: 'PJP' };
 const ROLE = { beam: 'Beam', column: 'Column', brace: 'Brace', plate: 'Plate', stringer: 'Stringer' };
 const ASM_TYPE = { beam: 'B', column: 'C', brace: 'BR', plate: 'P', stringer: 'ST' };
 
@@ -120,8 +121,8 @@ export function kissFile(state, built, marks, { metric = kissMetric(built), date
     for (const [ph, n] of [...seq].sort((x, y) => x[0] - y[0])) put('S', clean(String(ph), 10), n, clean('Phase ' + ph, 16));
     labor(main);
     const welds = new Map();
-    for (const w of weldsOf(main)) { const k = f2(w.length || 0) + '|' + f2(w.size || 0); welds.set(k, (welds.get(k) || 0) + 1); }
-    for (const [k, n] of welds) { const [len, size] = k.split('|'); put('L', 'Weld', n, len, size, 'Fillet'); }
+    for (const w of weldsOf(main)) { const k = f2(w.length || 0) + '|' + f2(w.size || 0) + '|' + (WELD[w.kind] || 'Fillet'); welds.set(k, (welds.get(k) || 0) + 1); }
+    for (const [k, n] of welds) { const [len, size, kind] = k.split('|'); put('L', 'Weld', n, len, size, kind); }
     // attached parts by mark: total quantity
     const subs = new Map();
     for (const s of G.subs) { const m = marks.partMark.get(s.id); if (!subs.has(m)) subs.set(m, { part: s, n: 0 }); subs.get(m).n++; }

@@ -73,7 +73,7 @@ DetailCraft builds seven connections: a brace gusset (see [Brace gussets](topic:
 | Not yet | Instead, today |
 |---|---|
 | General-arrangement views on skewed grids | Plans and elevations on the straight grids ([General-arrangement and assembly drawings](topic:drawings)) |
-| Weld symbols on single-part shop drawings; symbols other than fillets | Assembly drawings carry fillet weld symbols; the shop drawing gives the weld as text |
+| Weld symbols on single-part shop drawings; groove welds other than bevels | Assembly drawings carry fillet, CJP and PJP symbols (single or double bevel); the shop drawing gives the weld as text |
 | Editing a drawing in the app | Change the model and make the drawing again; mark up the PDF in a PDF app such as MarkupCraft |
 | The model at full scale in model space with the sheets as layouts | Each sheet is a full-size DWG or DXF of the paper, with dimension objects ([General-arrangement and assembly drawings](topic:drawings#download)) |
 | NC holes in round tubes, copes on angles and round tubes in NC files | Not written; see [NC file fields](topic:nc1-fields) |

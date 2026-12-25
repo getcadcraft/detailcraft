@@ -81,6 +81,19 @@ La unión se construye igualmente, pero estos avisos aparecen bajo ella y en la 
 - Una placa más ancha que el ala del pilar o (en un alma) más ancha que el espacio entre las alas; alas de viga que no caben entre ellas.
 - Una fila de tornillos demasiado cerca de un ala de viga, o un gramil demasiado estrecho para el alma de la viga y su soldadura.
 
+## Soldaduras a tope en las alas de la viga
+
+De forma predeterminada la viga se suelda a la chapa con cordones en ángulo todo alrededor. {{ui:Alas: soldadura}} permite soldar en cambio sus dos alas a tope:
+
+- {{ui:Penetración completa (CJP)}}: con {{ui:CJP/PJP: ángulo del bisel (°)}} en 0, la preparación queda al WPS del taller y el símbolo solo dice CJP. Con un ángulo, defina {{ui:CJP/PJP: separación de raíz}} y {{ui:CJP: respaldo}}: rebajado por el reverso y soldado desde el otro lado, o sobre una barra de respaldo de acero. La barra va en el símbolo y en las notas, pero no es una pieza del modelo.
+- {{ui:Penetración parcial (PJP)}}: dé el ángulo del bisel, {{ui:PJP: profundidad del bisel S}} y {{ui:PJP: garganta efectiva E}}, como la da el ingeniero. El símbolo lleva S(E) junto al bisel, por ejemplo 8(6). Mientras uno de los tres esté en 0, los planos dicen PENDIENTE y un aviso lo pide.
+- {{ui:CJP/PJP: caras biseladas}} elige un bisel en una cara o en ambas, una vez que hay un ángulo. En PJP, S se corta en cada cara.
+- El alma conserva cordones en ángulo por ambos lados, de {{ui:Tamaño de la soldadura en ángulo}}.
+- El bisel se corta en las alas de la viga, no en la chapa. La separación de raíz es una nota para la soldadura: la viga no se acorta por ella. S debe ser menor que el espesor del ala (la mitad si se biselan ambas caras).
+- El plano de taller de la viga anota sus alas biseladas en ese extremo, por ejemplo «Alas en x = 0: bisel de 45°, S = 8 mm», y la viga lleva su propia marca: no es la misma pieza que una viga cortada a escuadra.
+- El plano de conjunto de la viga lleva un símbolo para las dos alas, con TÍP. en la cola, y uno para el alma.
+- Un DetailCraft anterior abre el archivo otra vez con cordones en ángulo todo alrededor y no lo dice.
+
 ## Copiar a cada junta similar
 
 1. Seleccione la unión que ha configurado.
