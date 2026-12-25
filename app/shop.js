@@ -27,6 +27,7 @@ import { t } from './i18n.js';
 import { rowH, rowV } from './dimrows.js';
 import { endX } from './geom.js';
 import { filletLoop, pushNotch } from './cope.js';
+import { dimRec } from './dwgout.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
 import { sideLoop } from './bend.js';   // a bent plate is drawn flat, with its bend lines and its side
 import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
@@ -51,27 +52,30 @@ export function shopDrawing(part0, info = {}) {
   if (refused) return { refused };
   const SHEET = paperOf(info.paper), k = SHEET.k;
   const items = [], dims = [];
-  const P = (pts, o = {}) => items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill });
-  const T = (s, x, y, h = 2.5, o = {}) => items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold });
+  let nDim = 0;   // each dimension's pieces carry its number, its line what it measures (dwgout.js)
+  const P = (pts, o = {}) => items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) });
+  const T = (s, x, y, h = 2.5, o = {}) => items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}) });
   const C = (c, r, o = {}) => items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null });
   const draw = (dir) => ({ P, T, rec: (value, extra) => dims.push({ dir, value, label: String(value), ...extra }) });   // a row of dimrows.js
   const thin = { w: 0.18 }, hidden = { w: 0.18, dash: [1.5, 1] }, center = { w: 0.13, dash: [4, 1, 0.6, 1] };
 
   /** Horizontal dimension between paper x1 and x2 at paper y; value in model mm. */
   const dimH = (x1, x2, y, from, value, label = fmtLen(value)) => {
-    P([[x1, from], [x1, y - 1.5]], thin); P([[x2, from], [x2, y - 1.5]], thin);
-    P([[x1, y], [x2, y]], thin);
-    for (const x of [x1, x2]) P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35 });
+    const dim = ++nDim, line = { ...thin, dim };
+    P([[x1, from], [x1, y - 1.5]], line); P([[x2, from], [x2, y - 1.5]], line);
+    P([[x1, y], [x2, y]], { ...line, dimRec: dimRec('h', from, value, x2 - x1) });
+    for (const x of [x1, x2]) P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35, dim });
     const tw = textWidth(label, 2.2);
     const above = Math.abs(x2 - x1) >= tw + 1;
-    T(label, (x1 + x2) / 2, y + (above ? 0.8 : -3.2), 2.2, { align: 'center' });
+    T(label, (x1 + x2) / 2, y + (above ? 0.8 : -3.2), 2.2, { align: 'center', dim });
     dims.push({ dir: 'h', value: Math.round(value), label });
   };
   const dimV = (y1, y2, x, from, value, label = fmtLen(value)) => {
-    P([[from, y1], [x + 1.5, y1]], thin); P([[from, y2], [x + 1.5, y2]], thin);
-    P([[x, y1], [x, y2]], thin);
-    for (const y of [y1, y2]) P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35 });
-    T(label, x - 0.8, (y1 + y2) / 2, 2.2, { align: 'center', rot: Math.PI / 2 });
+    const dim = ++nDim, line = { ...thin, dim };
+    P([[from, y1], [x + 1.5, y1]], line); P([[from, y2], [x + 1.5, y2]], line);
+    P([[x, y1], [x, y2]], { ...line, dimRec: dimRec('v', from, value, y2 - y1) });
+    for (const y of [y1, y2]) P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35, dim });
+    T(label, x - 0.8, (y1 + y2) / 2, 2.2, { align: 'center', rot: Math.PI / 2, dim });
     dims.push({ dir: 'v', value: Math.round(value), label });
   };
   /** Unique sorted positions (within 0.5 mm). */

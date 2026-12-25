@@ -75,7 +75,7 @@ DetailCraft builds seven connections: a brace gusset (see [Brace gussets](topic:
 | General-arrangement views on skewed grids | Plans and elevations on the straight grids ([General-arrangement and assembly drawings](topic:drawings)) |
 | Weld symbols on single-part shop drawings; symbols other than fillets | Assembly drawings carry fillet weld symbols; the shop drawing gives the weld as text |
 | Editing a drawing in the app | Change the model and make the drawing again; mark up the PDF in a PDF app such as MarkupCraft |
-| Drawings as DWG with dimension objects, or the model at full scale in model space with the sheets as layouts | Each sheet is a full-size DWG or DXF of the paper, dimensions as lines and figures ([General-arrangement and assembly drawings](topic:drawings#download)) |
+| The model at full scale in model space with the sheets as layouts | Each sheet is a full-size DWG or DXF of the paper, with dimension objects ([General-arrangement and assembly drawings](topic:drawings#download)) |
 | NC holes in round tubes, copes on angles and round tubes in NC files | Not written; see [NC file fields](topic:nc1-fields) |
 | Markings in NC files beyond the part mark and the plates welded to an I-shape | Those two are written when you turn them on; see [Markings for the machine](topic:nc-export#markings-for-the-machine). Weld edge preparations on plates are written as the standard's angle and distance and as header text, and countersunk holes as plain holes with header text; see [Weld edge preparation](topic:weld-preparation) |
 | Bolt holes, bolts, welds and footings in the USD export | They are in the IFC, NC and BOM outputs; see [Export the steel model as USD](topic:usd) |

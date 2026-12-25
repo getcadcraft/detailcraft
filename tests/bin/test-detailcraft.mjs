@@ -2241,7 +2241,8 @@ section('Drawings as DWG and DXF (D4)');
   const set = Dw.drawingSet(sample.state, built, mk, { date: '2026-10-13' });
   const shop = shopDrawing(built.parts.find((p) => p.type === 'beam'), { mark: 'b1', model: 'Ünïcode ★ Ø22' });
   const sheets = [...set.sheets, { ...shop, number: 'S-b1', title: 'Shop drawing b1' }];
-  const kindCount = (sh) => { const c = { LINE: 0, POLY: 0, CIRCLE: 0, TEXT: 0 }; for (const it of sh.items) { if (it.k === 'text') { if (String(it.s).trim()) c.TEXT++; } else if (it.k === 'circle') c.CIRCLE++; else if (it.pts.length >= 2) c[it.pts.length === 2 && !it.closed ? 'LINE' : 'POLY']++; } return c; };
+  // what goes on the sheet as lines and words: all but the dimensions, which are DIMENSIONs with their pieces in blocks (DIM)
+  const kindCount = (sh) => { const { loose, dims } = O.dimsOf(sh), c = { LINE: 0, POLY: 0, CIRCLE: 0, TEXT: 0, DIM: dims.length }; for (const it of loose) { if (it.k === 'text') { if (String(it.s).trim()) c.TEXT++; } else if (it.k === 'circle') c.CIRCLE++; else if (it.pts.length >= 2) c[it.pts.length === 2 && !it.closed ? 'LINE' : 'POLY']++; } return c; };
   const texts = (sh) => sh.items.filter((i) => i.k === 'text' && String(i.s).trim()).map((i) => String(i.s)).sort();
   const PY = path.join(ROOT, 'tools/detailcraft-test/venv/bin/python'), CHK = path.join(ROOT, 'tools/detailcraft-test/dxf_check.py');
   const hasPy = fs.existsSync(PY) && (() => { try { execFileSync(PY, ['-c', 'import ezdxf']); return true; } catch { return false; } })();
@@ -2272,18 +2273,18 @@ section('Drawings as DWG and DXF (D4)');
     const f = path.join(OUT, 'sheet-' + sh.number + '.dxf');
     fs.writeFileSync(f, r.text, 'latin1');
     const c = kindCount(sh);
-    if (r.counts.LINE === c.LINE && (r.counts.POLYLINE || 0) === c.POLY && (r.counts.CIRCLE || 0) === c.CIRCLE && r.counts.TEXT === c.TEXT) dxfOk++;
+    if (r.counts.LINE === c.LINE && (r.counts.POLYLINE || 0) === c.POLY && (r.counts.CIRCLE || 0) === c.CIRCLE && r.counts.TEXT === c.TEXT && (r.counts.DIMENSION || 0) === c.DIM) dxfOk++;
     if (!hasPy) continue;
     const d = dump(f, ['--encoding', 'cp1252']);
     audit += d.audit_errors;
-    if (d.version === 'AC1009' && d.counts.LINE === c.LINE && (d.counts.POLYLINE || 0) === c.POLY && (d.counts.CIRCLE || 0) === c.CIRCLE && d.counts.TEXT === c.TEXT) dxfOk++;
+    if (d.version === 'AC1009' && d.counts.LINE === c.LINE && (d.counts.POLYLINE || 0) === c.POLY && (d.counts.CIRCLE || 0) === c.CIRCLE && d.counts.TEXT === c.TEXT && (d.counts.DIMENSION || 0) === c.DIM) dxfOk++;
     const want = texts(sh).map((t) => t.replace(/[^\x20-\x7e\u00a0-\u00ff]/g, (ch) => '\\U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')));
-    if (JSON.stringify(d.texts.map((t) => t[0]).sort()) === JSON.stringify(want.sort())) txtOk++;
+    if (JSON.stringify([...d.texts.map((t) => t[0]), ...d.dim_texts].sort()) === JSON.stringify(want.sort())) txtOk++;
     if (O.layersOf(sh).every((l) => !l.dash || JSON.stringify(d.linetypes[l.lt]) === JSON.stringify(l.dash.map((v) => Math.round(v * 1e4) / 1e4)))) ltOk++;
     if (d.extents[0] >= 9.9 && d.extents[1] >= 9.9 && d.extents[2] <= sh.w - 9.9 && d.extents[3] <= sh.h - 9.9) extOk++;
   }
   const n = sheets.length;
-  ok(dxfOk === (hasPy ? 2 : 1) * n, 'DXF R12 of all ' + n + ' sheets (11 drawings + a shop drawing): one LINE / POLYLINE / CIRCLE / TEXT per line, outline, circle and word' + (hasPy ? ', read back so by ezdxf' : ''), dxfOk + '/' + (hasPy ? 2 : 1) * n);
+  ok(dxfOk === (hasPy ? 2 : 1) * n, 'DXF R12 of all ' + n + ' sheets (11 drawings + a shop drawing): one DIMENSION per dimension, one LINE / POLYLINE / CIRCLE / TEXT per other line, outline, circle and word' + (hasPy ? ', read back so by ezdxf' : ''), dxfOk + '/' + (hasPy ? 2 : 1) * n);
   if (hasPy) {
     ok(audit === 0, 'ezdxf audits every DXF with no errors');
     ok(txtOk === n, 'every word on every sheet comes back from the DXF (characters outside Windows-1252 as \\U+XXXX)', txtOk + '/' + n);
@@ -2301,9 +2302,9 @@ section('Drawings as DWG and DXF (D4)');
     const ms = back.blocks.find((b) => b.name === '*Model_Space');
     const c = {}; for (const e of ms.entities) c[e.type] = (c[e.type] || 0) + 1;
     const k = kindCount(sh);
-    ok(!report.notes.length && back.version === version && c.LINE === k.LINE && (c.LWPOLYLINE || 0) === k.POLY && (c.CIRCLE || 0) === k.CIRCLE && c.TEXT === k.TEXT, sh.number + ' as DWG ' + version + ': written without notes, read back by cc-dwg with the same ' + (k.LINE + k.POLY + k.CIRCLE + k.TEXT) + ' objects', JSON.stringify({ notes: report.notes, c }));
+    ok(!report.notes.length && back.version === version && c.LINE === k.LINE && (c.LWPOLYLINE || 0) === k.POLY && (c.CIRCLE || 0) === k.CIRCLE && c.TEXT === k.TEXT && (c.DIMENSION_LINEAR || 0) === k.DIM, sh.number + ' as DWG ' + version + ': written without notes, read back by cc-dwg with the same ' + (k.LINE + k.POLY + k.CIRCLE + k.TEXT + k.DIM) + ' objects', JSON.stringify({ notes: report.notes, c }));
     const lw = Object.fromEntries(back.tables.layers.map((l) => [l.name, l.lineweight]));
-    const tv = ms.entities.filter((e) => e.type === 'TEXT').map((e) => e.value).sort();
+    const tv = [...ms.entities, ...back.blocks.filter((b) => /^\*D/.test(b.name)).flatMap((b) => b.entities)].filter((e) => e.type === 'TEXT').map((e) => e.value).sort();
     ok(lw['DC-OUTLINE'] === 35 && lw['DC-THIN'] === 18 && back.header.INSUNITS === 4 && JSON.stringify(tv) === JSON.stringify(texts(sh)), sh.number + ' ' + version + ': layer lineweights, millimeters, every word (Unicode too)');
   }
   const Rd = await import(pathToFileURL(path.join(ROOT, 'tools/civilcraft-test/dwg-readers.mjs')).href);
