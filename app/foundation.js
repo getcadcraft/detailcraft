@@ -8,7 +8,7 @@
  *                                                                    development, minimum steel and depth (strength, ACI 318-19 chapters 13, 22, 25)
  *   pressureField(N, ex, ey, L, B) → plane   the contact pressure under a rigid rectangle, with part of it lifting off when the resultant is
  *                                                                    outside the kern (no tension in the soil)
- *   pileGroup(piles, load, capacity) → { reactions, checks }          the elastic method, R = P/n ± Mx·y/Σy² ± My·x/Σx²
+ *   pileGroup(piles, load, capacity) → { reactions, checks }          the elastic method, R = P/n − Mx·y/Σy² + My·x/Σx²
  *   retainingWall(wall, soil) → { checks }                            cantilever wall on level backfill: Rankine pressure, overturning, sliding, bearing
  *   toFootingAxes(reaction, rotationDeg) → load                      an Analysis support reaction as the load on a footing, in the footing's axes
  *   check = { id, clause, demand, capacity, unit, ratio, status: 'ok' | 'fail' | 'note', vars, at? }
@@ -432,8 +432,10 @@ export function settlement(L, B, q, Es, nu = 0.3) {
  * frame library's plate elements (lib/frame/plate-mesh.js, MITC4 Mindlin plates), the soil is a Winkler bed of subgrade modulus soil.ks (kN/m³) lumped
  * on the nodes by their tributary area, and every column load is spread over the nodes of its own footprint (the load, then a linear share for the
  * moments) so that no node carries a point singularity. Two sets run: the service loads (settlement, contact pressure) and the strength loads (the
- * bending moment and shear per metre, then the same punching as above on the springs' pressure). The mat's own weight and the soil above are left
- * out (they cancel in the net pressure), as in checkFooting.
+ * bending moment and shear per metre, then the same punching as above on the springs' pressure). The mat's own weight and the soil above
+ * bend nothing (they cancel in the net pressure), but the soil carries them: they are in the contact pressure held against qa, as in checkFooting.
+ * A horizontal force on the mat's top adds its moment over the depth. The soil pushes and never pulls: a node that would rise further than those
+ * weights press it down is let go (its weight then hangs on the mat) and the frame solved again until the contact settles; the share lifted is told.
  *
  *   flexibleMat(f, loads, soil, { size }) → { ok, checks, nodes, grid, settleMax, qMax, MxPos, MxNeg, MyPos, MyNeg, … } | { ok: false, reason }
  */
@@ -462,15 +464,17 @@ export function flexibleMat(f, loads, soilIn = {}, opts = {}) {
   }
   const ks = soil.ks * 1e-6;   // kN/m³ → N/mm³
   json.supports = json.nodes.map((n) => ({ node: n.id, fix: [true, true, false, false, false, true], k: [0, 0, ks * trib.get(n.id), 0, 0, 0] }));
+  const w0 = soil.gammaConc * H / 1000 + soil.gammaSoil * soil.fill / 1000;   // kPa: the mat and the fill
   // a column's load on the nodes inside its footprint: P/n plus the moment shares, as a pile group would take them
   const spread = (l, set) => {
     const hw = (l.cx || 300) / 2 + 1, hh = (l.cy || 300) / 2 + 1;
     let at = json.nodes.filter((n) => Math.abs(n.x - l.x) <= hw && Math.abs(n.y - l.y) <= hh);
     if (!at.length) { let best = null; for (const n of json.nodes) { const d = Math.hypot(n.x - l.x, n.y - l.y); if (!best || d < best.d) best = { n, d }; } at = [best.n]; }
     const sx2 = at.reduce((a, n) => a + ((n.x - l.x) / 1000) ** 2, 0), sy2 = at.reduce((a, n) => a + ((n.y - l.y) / 1000) ** 2, 0);
+    const Mx = (set.Mx || 0) - H / 1000 * (set.Vy || 0), My = (set.My || 0) + H / 1000 * (set.Vx || 0);   // at the base, as checkFooting takes them
     return at.map((n) => {
       const dx = (n.x - l.x) / 1000, dy = (n.y - l.y) / 1000;
-      const R = (set.P || 0) / at.length + (sx2 > 1e-12 ? (set.My || 0) * dx / sx2 : 0) - (sy2 > 1e-12 ? (set.Mx || 0) * dy / sy2 : 0);   // kN, down; My loads the +x side more, Mx the −y side
+      const R = (set.P || 0) / at.length + (sx2 > 1e-12 ? My * dx / sx2 : 0) - (sy2 > 1e-12 ? Mx * dy / sy2 : 0);   // kN, down; My loads the +x side more, Mx the −y side
       return { type: 'node', node: n.id, F: [0, 0, -R * 1000, 0, 0, 0] };
     });
   };
@@ -483,19 +487,47 @@ export function flexibleMat(f, loads, soilIn = {}, opts = {}) {
   if (!sol.ok) return { ok: false, reason: 'solve', error: sol.error, checks: [{ id: 'mat-solve', clause: 'plate on springs', status: 'fail', unit: '', demand: Infinity, capacity: 0, ratio: Infinity, vars: { reason: String(sol.error?.code || sol.error || '') } }] };
   const idx = new Map(model.nodes.map((n, k) => [n.id, k]));
   const checks = [], out = { ok: true, checks, size, nodes: json.nodes.length, plates: json.plates.length, warnings };
-  const R = { service: sol.results['case:service'], strength: sol.results['case:strength'] };
+  const R = { service: sol.results['case:service'], strength: sol.results['case:strength'] }, prep = { service: sol.prep, strength: sol.prep };
+  const down = (Rs, id) => -Rs.u[6 * idx.get(id) + 2], w0mm = w0 / soil.ks * 1000;   // mm the weights press the springs by
+  // a big mat takes seconds a solve: where it lifts is found on a coarse mesh first, and the fine one then only settles its edge, to 1 % of the base
+  const big = json.nodes.length > 2500 && !opts.size, area = (ids) => ids.reduce((a, id) => a + trib.get(id), 0) / (L * B);
+  let lifted = 0, coarse = null;
+  out.lift = {};
+  for (const kind of ['service', 'strength']) {
+    let off = new Set();
+    for (let pass = 0; R[kind]; pass++) {
+      const next = new Set(json.nodes.filter((n) => down(R[kind], n.id) < -w0mm - 1e-9).map((n) => n.id));
+      const turned = [...next].filter((id) => !off.has(id)).concat([...off].filter((id) => !next.has(id)));
+      if (!turned.length || (big && pass && area(turned) < 0.01)) break;
+      off = next;
+      if (big && !pass) {
+        coarse ||= flexibleMat(f, loads, soilIn, { size: Math.sqrt(L * B / 900) });
+        if (!coarse.ok) return coarse;
+        off = new Set(json.nodes.filter((n) => coarse.lift[kind](n)).map((n) => n.id));
+      }
+      const again = pass < (big ? 5 : 40) && off.size < json.nodes.length && solveFrame(cleanFrame({ ...json,
+        supports: json.supports.map((s) => (off.has(s.node) ? { ...s, k: [0, 0, 0, 0, 0, 0] } : s)),
+        cases: json.cases.filter((c) => c.id === kind).map((c) => ({ ...c, loads: [...c.loads, ...[...off].map((id) => ({ type: 'node', node: id, F: [0, 0, -w0 * trib.get(id) / 1000, 0, 0, 0] }))] })) }).model);
+      if (!again || !again.ok) return { ok: false, reason: 'lift', checks: [{ id: 'mat-lift', clause: 'plate on springs', status: 'fail', unit: '', demand: Infinity, capacity: 0, ratio: Infinity, vars: {} }] };
+      R[kind] = again.results['case:' + kind]; prep[kind] = again.prep;
+    }
+    lifted = Math.max(lifted, area([...off]));
+    out.lift[kind] = (p) => off.size > 0 && off.has(json.nodes.reduce((a, n) => (Math.hypot(n.x - p.x, n.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? n : a)).id);
+  }
+  if (lifted > 0) checks.push(note('mat-liftoff', 'plate on springs', { pct: Math.max(1, Math.round(100 * lifted)) }));
+  out.lifted = lifted;
   if (R.service) {
-    let w = 0, q = 0, wMin = Infinity;
-    const a = new Map();
-    for (const n of json.nodes) { const k = idx.get(n.id), uz = -R.service.u[6 * k + 2]; w = Math.max(w, uz); wMin = Math.min(wMin, uz); q = Math.max(q, soil.ks * uz / 1000); a.set(n.id, uz); }
+    let w = 0, wMin = Infinity, sum = 0;
+    for (const n of json.nodes) { const uz = down(R.service, n.id); w = Math.max(w, uz); wMin = Math.min(wMin, uz); sum += Math.max(uz, -w0mm) * trib.get(n.id); }
+    const q = soil.ks * w / 1000 + w0;   // kPa on the soil, the weights with it
     out.settleMax = w; out.settleMin = wMin; out.qMax = q;
-    out.reaction = json.nodes.reduce((t, n) => t + ks * trib.get(n.id) * a.get(n.id), 0) / 1000;   // kN: the springs' total, equal to the service loads
+    out.reaction = ks * sum / 1000;   // kN: the soil's total less the weights, equal to the service loads
     if (soil.qa > 0) checks.push(mk('mat-bearing', 'plate on springs; ACI 318-19 13.2.6.1', q, soil.qa, 'kPa', { q: r1(q), qa: soil.qa, w: r2(w), diff: r2(w - wMin) }));
     else checks.push(note('mat-bearing', 'plate on springs; ACI 318-19 13.2.6.1', { q: r1(q), w: r2(w), diff: r2(w - wMin) }));
     checks.push(note('mat-settlement', 'plate on springs', { max: r2(w), min: r2(wMin), diff: r2(w - wMin) }));
   }
   if (R.strength) {
-    const nr = plateNodeResults(sol.prep, R.strength);
+    const nr = plateNodeResults(prep.strength, R.strength);
     let mxP = 0, mxN = 0, myP = 0, myN = 0, qv = 0;
     const dd = (H - f.mat.cover - BARS.get(f.mat.barX).db) ;
     const nearColumn = (n) => withLoads.some((l) => Math.abs(n.x - l.x) < (l.cx || 300) / 2 + dd && Math.abs(n.y - l.y) < (l.cy || 300) / 2 + dd);
@@ -525,11 +557,13 @@ export function flexibleMat(f, loads, soilIn = {}, opts = {}) {
         checks.push(mk('mat-hogging-' + axis, 'ACI 318-19 14.5.2.1', hog, cap, 'kN·m/m', { dir: axis, Mu: r1(hog), cap: r1(cap) }));
       }
     }
-    // one-way shear at the plate's largest transverse force against the concrete's strength at d
-    const dAvg = (layers.x.d + layers.y.d) / 2, vcap = PHI_SHEAR * 0.17 * lam0(soil) * Math.sqrt(fc) * dAvg;   // N/mm
-    checks.push(mk('mat-shear', 'ACI 318-19 22.5.5.1', M.V, vcap, 'kN/m', { Vu: r1(M.V), phiVc: r1(vcap), d: Math.round(dAvg) }));
+    // one-way shear at the plate's largest transverse force against the concrete's strength on a strip 1 m wide without stirrups, as checkFooting has it.
+    // That force can run either way, so it is held against the weaker of the two directions (each with its own bars and depth)
+    const dAvg = (layers.x.d + layers.y.d) / 2;
+    const [weak] = Object.values(layers).map((lay) => ({ d: lay.d, phiVc: PHI_SHEAR * beamShear({ bw: 1000, d: lay.d, h: H, fc, fyt: 420, Av: 0, s: 0, Vu: M.V * 1000, As: lay.bar.area * 1000 / lay.s, lambda: lam0(soil) }).Vc / 1000 })).sort((a, b) => a.phiVc - b.phiVc);
+    checks.push(mk('mat-shear', 'ACI 318-19 22.5.5.1', M.V, weak.phiVc, 'kN/m', { Vu: r1(M.V), phiVc: r1(weak.phiVc), d: Math.round(weak.d) }));
     // punching: the strength pressure is the springs' own, so the column load less the reaction inside its critical section
-    const q = (x, y) => interp(R.strength, model, idx, json, x * 1000, y * 1000, soil.ks);
+    const q = (x, y) => interp(R.strength, idx, json, x * 1000, y * 1000, soil.ks, w0mm);
     const fu = { q };
     const fcr = Math.sqrt(fc);
     for (const [i, l] of withLoads.filter((l) => l.strength).entries()) {
@@ -543,13 +577,13 @@ const PHI_PLAIN = 0.60;
 const lam0 = (soil) => soil.lambda;
 
 /** The springs' pressure (kPa) at a point (mm): the bilinear field of the node settlements times ks. */
-function interp(Rs, model, idx, json, x, y, ks) {
+function interp(Rs, idx, json, x, y, ks, w0mm) {
   // nodes lie on a grid-ish mesh: find the plate containing the point and interpolate by its bilinear shape in plate coordinates (a quad here is near rectangular)
   const byId = json._byId || (json._byId = new Map(json.nodes.map((n) => [n.id, n])));
   const hit = json._plates || (json._plates = json.plates.map((p) => { const q = p.nodes.map((i) => byId.get(i)); return { p, q, x0: Math.min(...q.map((n) => n.x)), x1: Math.max(...q.map((n) => n.x)), y0: Math.min(...q.map((n) => n.y)), y1: Math.max(...q.map((n) => n.y)) }; }));
   const e = hit.find((h) => x >= h.x0 - 1e-6 && x <= h.x1 + 1e-6 && y >= h.y0 - 1e-6 && y <= h.y1 + 1e-6);
   if (!e) return 0;
-  const u = (n) => -Rs.u[6 * idx.get(n.id) + 2];
+  const u = (n) => Math.max(-w0mm, -Rs.u[6 * idx.get(n.id) + 2]);   // where the mat has lifted, only its weight is left
   const tx = e.x1 > e.x0 ? (x - e.x0) / (e.x1 - e.x0) : 0, ty = e.y1 > e.y0 ? (y - e.y0) / (e.y1 - e.y0) : 0;
   const at = (cx, cy) => e.q.find((n) => Math.abs(n.x - cx) < 1e-6 && Math.abs(n.y - cy) < 1e-6);
   const g = (cx, cy) => { const n = at(cx, cy); return n ? u(n) : 0; };
@@ -559,8 +593,8 @@ function interp(Rs, model, idx, json, x, y, ks) {
 // ---- pile groups ----
 
 /**
- * The elastic method: every pile takes P/n plus the moment shares, R_i = P/n + Mx·y_i/Σy² + My·x_i/Σx² (a rigid cap, equal piles, with x and y from
- * the group's centroid). `cap` = { compression, tension } in kN a pile may carry (yours: from the pile's design, not from here).
+ * The elastic method: every pile takes P/n plus the moment shares, R_i = P/n − Mx·y_i/Σy² + My·x_i/Σx² (a rigid cap, equal piles, with x and y from
+ * the group's centroid): a positive My loads the +x side more and a positive Mx the −y side, as on a footing. `cap` = { compression, tension } in kN a pile may carry (yours: from the pile's design, not from here).
  */
 export function pileGroup(piles, load, cap = {}) {
   const n = piles.length;
@@ -568,7 +602,7 @@ export function pileGroup(piles, load, cap = {}) {
   const xs = piles.map((p) => (p.x - cx) / 1000), ys = piles.map((p) => (p.y - cy) / 1000);
   const sx2 = xs.reduce((s, v) => s + v * v, 0), sy2 = ys.reduce((s, v) => s + v * v, 0);
   const P = load.P || 0, Mx = load.Mx || 0, My = load.My || 0;
-  const reactions = piles.map((p, i) => P / n + (sy2 > 1e-12 ? Mx * ys[i] / sy2 : 0) + (sx2 > 1e-12 ? My * xs[i] / sx2 : 0));
+  const reactions = piles.map((p, i) => P / n - (sy2 > 1e-12 ? Mx * ys[i] / sy2 : 0) + (sx2 > 1e-12 ? My * xs[i] / sx2 : 0));
   const checks = [];
   const top = Math.max(...reactions), bot = Math.min(...reactions);
   if (cap.compression > 0) checks.push(mk('pile-compression', 'pile group, elastic method', top, cap.compression, 'kN', { n, R: r1(top), cap: cap.compression, pile: reactions.indexOf(top) + 1 }));
@@ -586,7 +620,8 @@ export function pileGroup(piles, load, cap = {}) {
 /**
  * A cantilever wall with a level backfill. wall = { H (retained height of soil above the base's top, mm), hb (base thickness), t (stem thickness,
  * constant), toe, heel (mm), embed (soil over the toe, mm, ignored for passive) }. soil = { gamma (kN/m³), phi (degrees), surcharge (kPa), qa,
- * mu (base friction), fsSlide, fsOt, gammaConc }. Active pressure is Rankine, Ka = tan²(45° − φ/2), on the vertical plane through the heel,
+ * mu (base friction), fsSlide, fsOt, gammaConc }. The surcharge may not be there: it pushes, but its weight over the heel does not count as holding
+ * the wall; the base pressure is the worse of with that weight and without. Active pressure is Rankine, Ka = tan²(45° − φ/2), on the vertical plane through the heel,
  * with the soil on the heel and the stem as weight; passive pressure is left out.
  */
 export function retainingWall(wall, soil = {}) {
@@ -603,10 +638,12 @@ export function retainingWall(wall, soil = {}) {
     { name: 'soil', W: s.gamma * heel * H, x: toe + t + heel / 2 },
     { name: 'surcharge', W: s.surcharge * heel, x: toe + t + heel / 2 },
   ];
-  const W = parts.reduce((a, p) => a + p.W, 0), Mr = parts.reduce((a, p) => a + p.W * p.x, 0);
+  const sum = (list) => [list.reduce((a, p) => a + p.W, 0), list.reduce((a, p) => a + p.W * p.x, 0)];
+  const [W, Mr] = sum(parts.filter((p) => p.name !== 'surcharge'));
   const Ho = Pa + Ps, Mo = MoPa + MoPs;
-  const e = Bw / 2 - (Mr - Mo) / W;   // eccentricity of the resultant from the middle of the base
-  const field = pressureField(W, e * 1000, 0, Bw * 1000, 1000);
+  const base = ([w, m]) => { const e = Bw / 2 - (m - Mo) / w; return { e, field: pressureField(w, e * 1000, 0, Bw * 1000, 1000) }; };   // e: the resultant from the middle of the base
+  const bare = base([W, Mr]), full = base(sum(parts));
+  const { e, field } = !full.field.ok || (bare.field.ok && full.field.qmax >= bare.field.qmax) ? full : bare;
   const checks = [];
   checks.push(mk('wall-overturning', 'Rankine; overturning about the toe', s.fsOt * Mo, Mr, 'kN·m/m', { fs: r2(Mr / Mo), need: s.fsOt, Mo: r1(Mo), Mr: r1(Mr) }));
   if (s.mu > 0) checks.push(mk('wall-sliding', 'Rankine; sliding on the base', s.fsSlide * Ho, s.mu * W, 'kN/m', { fs: r2(s.mu * W / Ho), need: s.fsSlide, H: r1(Ho), W: r1(W) }));
