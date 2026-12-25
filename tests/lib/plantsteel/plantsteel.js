@@ -123,7 +123,6 @@ export function clean(rec) {
       braceSides: ['both', 'A', 'B'].includes(rec.braceSides) ? rec.braceSides : 'both', portal: rec.portal === 'moment' ? 'moment' : 'braced', cantilever: cant, base: rec.base === 'fixed' ? 'fixed' : 'pinned', material: str(rec.material, d.material, 30),
     };
     if (!out.origin || Object.entries(out).some(([k, v]) => v === null && k !== 'cantilever')) return null;
-    if (ts[0].z <= out.baseZ + 300) return null;
   } else if (kind === 'platform') {
     const dk = rec.deck && typeof rec.deck === 'object' ? rec.deck : d.deck;
     const ops = (Array.isArray(rec.openings) ? rec.openings : []).slice(0, 50).map((o) => ({ x: num(o?.x, -1e7, 1e7, NaN), y: num(o?.y, -1e7, 1e7, NaN), w: num(o?.w, 50, 1e5, NaN), h: num(o?.h, 50, 1e5, NaN) }));
