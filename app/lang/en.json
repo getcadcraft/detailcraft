@@ -5640,5 +5640,10 @@
   "sheet.row.holes": "Holes",
   "sheet.dims-plates": "The holes of the attached plates are dimensioned on each plate's own drawing.",
   "shopdwg.row.top": "Top",
-  "shopdwg.row.bottom": "Bottom"
+  "shopdwg.row.bottom": "Bottom",
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "sheet.cope-r": "{mark}: cope {length} x {depth}, inside corner R{r}, {side} at the {end}.",
+  "app.copes.item-r": "{side} at the {end}: {length} x {depth}, R{r}",
+  "app.copes.radius": "Inside corner radius (mm)",
+  "shopdwg.cope-r": "Cope {length} x {depth}, R{r}"
 }

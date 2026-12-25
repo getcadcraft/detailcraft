@@ -17,7 +17,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 | Puntos fuera de la rejilla al hacer clic | Coloque sobre la rejilla y luego escriba las coordenadas finales |
 | Elevaciones a lo largo de ejes numerados; vistas guardadas; planos de trabajo | Use {{ui:3D}}, o {{ui:Agregar por ejes}} |
 | Perforaciones dibujadas como cortes reales en la vista 3D | Las perforaciones se ven como tapones oscuros; son reales en todas las exportaciones |
-| Recortes redondeados o angulados, recortes en ángulos y tubos redondos, otros cortes y herrajes | Recortes a escuadra en secciones I, canales y tubos rectangulares |
+| Recortes en ángulo, recortes en ángulos y tubos redondos, otros cortes y herrajes | Despatines en secciones I, canales y tubos rectangulares, a escuadra o con radio en la esquina interior ([Agregar agujeros y despatines](topic:holes-and-copes#add-a-cope)) |
 | Perforaciones que agregue a ángulos y tubos redondos | Las perforaciones de ángulos solo vienen de las [cartelas de contraviento](topic:brace-gussets) |
 | Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
 | Editar o quitar un perfil personalizado | Agregue un perfil corregido con un nombre nuevo |

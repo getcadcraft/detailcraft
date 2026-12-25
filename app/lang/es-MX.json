@@ -5511,5 +5511,10 @@
   "sheet.row.holes": "Agujeros",
   "sheet.dims-plates": "Los agujeros de las placas unidas se acotan en el plano de cada placa.",
   "shopdwg.row.top": "Superior",
-  "shopdwg.row.bottom": "Inferior"
+  "shopdwg.row.bottom": "Inferior",
+  "frame.ps.class.c": "Clase C: agrietada en servicio.",
+  "sheet.cope-r": "{mark}: recorte {length} x {depth}, esquina interior R{r}, {side} en el {end}.",
+  "app.copes.item-r": "{side} en el {end}: {length} x {depth}, R{r}",
+  "app.copes.radius": "Radio de la esquina interior (mm)",
+  "shopdwg.cope-r": "Despatín {length} x {depth}, R{r}"
 }

@@ -55,6 +55,7 @@ import { t } from './i18n.js';
 import { endX } from './geom.js';
 import { radiusOf, reverseLoop, rectOutline } from './plate.js';
 import { ncPrepValues, ncNoteLines } from './prep.js';   // FX.1153/FX.1154
+import { filletLoop, pushNotch } from './cope.js';
 
 const f2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
 const pad = (s, n = 12) => String(s).padStart(n);
@@ -79,13 +80,18 @@ export function ncRefusal(part) {
  */
 function webOutline(L, h, copes, x0 = () => 0, x1 = () => L) {
   const cs = (end, side) => copes.find((c) => c.end === end && c.side === side);
-  const pts = [];
+  const pts = [], rr = [], one = (q) => { pts.push(q); rr.push(0); };
   const bs = cs('start', 'bottom'), be = cs('end', 'bottom'), te = cs('end', 'top'), ts = cs('start', 'top');
-  if (bs) pts.push([0, bs.depth], [bs.length, bs.depth], [bs.length, 0]); else pts.push([x0(0), 0]);
-  if (be) pts.push([L - be.length, 0], [L - be.length, be.depth], [L, be.depth]); else pts.push([x1(0), 0]);
-  if (te) pts.push([L, h - te.depth], [L - te.length, h - te.depth], [L - te.length, h]); else pts.push([x1(h), h]);
-  if (ts) pts.push([ts.length, h], [ts.length, h - ts.depth], [0, h - ts.depth]); else pts.push([x0(h), h]);
-  return pts;
+  if (bs) pushNotch(pts, rr, bs, [0, bs.depth], [bs.length, bs.depth], [bs.length, 0]); else one([x0(0), 0]);
+  if (be) pushNotch(pts, rr, be, [L - be.length, 0], [L - be.length, be.depth], [L, be.depth]); else one([x1(0), 0]);
+  if (te) pushNotch(pts, rr, te, [L, h - te.depth], [L - te.length, h - te.depth], [L - te.length, h]); else one([x1(h), h]);
+  if (ts) pushNotch(pts, rr, ts, [ts.length, h], [ts.length, h - ts.depth], [0, h - ts.depth]); else one([x0(h), h]);
+  return filletLoop(pts, rr);   // a cope's inside corner with its radius: [x, y, bulge] (cope.js)
+}
+/** The web outline seen from the other face (y → h − y), walked the other way so it is counter-clockwise again; the arcs go with their edges. */
+function flipped(pts, h) {
+  const n = pts.length;
+  return pts.map((_, j) => { const q = pts[n - 1 - j], k = pts[(2 * n - 2 - j) % n][2] || 0; return k ? [q[0], h - q[1], k] : [q[0], h - q[1]]; });
 }
 /** [x0, x1] of a flange (or wall) of thickness t after the copes on its side. */
 function flangeSpan(L, copes, side, t) {
@@ -130,7 +136,7 @@ export function writeNc1(part, info) {
   const ak = (face, pts) => {
     lines.push('AK');
     const closed = [...pts, pts[0]];
-    for (const [x, y] of closed) lines.push('  ' + face + pad(f2(x)) + pad(f2(y)) + pad('0.00'));
+    closed.forEach(([x, y, k], i) => lines.push('  ' + face + pad(f2(x)) + pad(f2(y)) + pad(f2(i < pts.length && k ? radiusOf([x, y], closed[i + 1], k) : 0))));   // a row's radius: the arc to the next point, + counter-clockwise
   };
   const copes = (part.cuts || []).filter((c) => c.kind === 'cope');
   const rect = (face, x0, x1, w) => ak(face, [[x0, 0], [x1, 0], [x1, w], [x0, w]]);
@@ -153,7 +159,7 @@ export function writeNc1(part, info) {
   else if (k === 'CHS') rect('v', 0, L, p.D);
   else if (k === 'C') {
     // Y = d/2 − v: the web outline mirrored top for bottom (reversed to stay counter-clockwise)
-    ak('v', webOutline(L, p.d, copes).map(([x, y]) => [x, p.d - y]).reverse());
+    ak('v', flipped(webOutline(L, p.d, copes), p.d));
     for (const [face, side] of [['o', 'bottom'], ['u', 'top']]) { const [x0, x1] = flangeSpan(L, copes, side, p.tf); rect(face, x0, x1, p.bf); }
   } else {
     const h = k === 'RHS' ? p.h : p.d, tf = k === 'RHS' ? p.t : p.tf, w = k === 'RHS' ? p.b : p.bf;

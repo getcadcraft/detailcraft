@@ -2,7 +2,7 @@
 title: Agregar agujeros y despatines
 summary: Escriba agujeros en almas, patines y placas, y despatine los patines en el extremo de una viga, medidos desde el extremo de corte de la pieza.
 keywords: agujero, agujeros, agujero de perno, despatín, muesca, corte, despatinar, taladro, punzonar, agujero en alma, agujero en patín
-from: c9d23957
+from: efdde44f
 ---
 
 Los agujeros y los despatines se escriben por posición. Pertenecen al miembro y se mueven con él.
@@ -43,11 +43,12 @@ Los despatines son para secciones I, canales y tubos rectangulares: cortan el pa
 1. Seleccione una sección I, un canal o un tubo rectangular.
 2. En el cuadro {{ui:Despatines}}, elija el extremo ({{ui:Inicio}} o {{ui:Final}}) y el {{ui:Lado}} ({{ui:Superior}} o {{ui:Inferior}}).
 3. Escriba {{ui:Longitud (mm)}} (a lo largo de la viga desde ese extremo) y {{ui:Profundidad (mm)}} (hacia abajo desde arriba, o hacia arriba desde abajo). El formulario empieza con 100 x 40.
-4. Elija {{ui:Agregar despatín}}.
+4. Escriba {{ui:Radio de la esquina interior (mm)}}: el radio que el taller corta en la esquina interior del despatín, para que no quede una muesca en punta. El formulario empieza con 13 (½ pulg.); 0 deja la esquina a escuadra. Puede ser de hasta 50 mm, y no más que la longitud o la profundidad del despatín.
+5. Elija {{ui:Agregar despatín}}.
 
-La vista muestra el despatín recortado en el acero. La lista dice, por ejemplo, "Superior en el inicio: 100 x 40". Quítelo con su ×.
+La vista muestra el despatín recortado en el acero. La lista dice, por ejemplo, "Superior en el inicio: 100 x 40, R13". Quítelo con su ×.
 
-Los despatines son cuadrados: todavía no hay radio en la esquina interior.
+El radio se dibuja en los planos de taller y de conjunto, se escribe en la nota del despatín («recorte 100 x 40, esquina interior R13») y en el archivo NC como un arco del contorno del alma, y cuenta en la marca de la pieza. La vista 3D, la revisión de choques y el archivo IFC muestran el despatín a escuadra. Los despatines que hace una conexión son a escuadra.
 
 ## Cómo los agujeros y despatines afectan las marcas
 

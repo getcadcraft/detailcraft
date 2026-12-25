@@ -44,11 +44,12 @@ Copes are for I-shapes, channels and rectangular tubes: they cut away the top or
 1. Select an I-shape, a channel or a rectangular tube.
 2. In the {{ui:Copes}} box, pick {{ui:End}} ({{ui:Start}} or {{ui:End}}) and {{ui:Side}} ({{ui:Top}} or {{ui:Bottom}}).
 3. Type {{ui:Length (mm)}} (along the beam from that end) and {{ui:Depth (mm)}} (down from the top, or up from the bottom). The form starts at 100 x 40.
-4. Choose {{ui:Add cope}}.
+4. Type {{ui:Inside corner radius (mm)}}: the radius the shop cuts at the cope's inside corner, so it has no sharp notch. The form starts at 13 (½ in.); 0 leaves the corner square. It can be up to 50 mm, and no more than the cope's length or depth.
+5. Choose {{ui:Add cope}}.
 
-The view shows the cope cut out of the steel. The list reads, for example, "Top at the start: 100 x 40". Remove it with its ×.
+The view shows the cope cut out of the steel. The list reads, for example, "Top at the start: 100 x 40, R13". Remove it with its ×.
 
-Copes are square: there is no radius at the inside corner yet.
+The radius is drawn on the shop and assembly drawings, written in the cope's note ("cope 100 x 40, inside corner R13") and in the NC file as an arc of the web's outline, and it counts in the part mark. The 3D view, the clash check and the IFC file show the cope square. Copes made by a connection are square.
 
 ## How holes and copes affect marks
 

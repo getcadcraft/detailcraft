@@ -5509,5 +5509,10 @@
   "sheet.row.holes": "Taladros",
   "sheet.dims-plates": "Los taladros de las chapas unidas se acotan en el plano de cada chapa.",
   "shopdwg.row.top": "Superior",
-  "shopdwg.row.bottom": "Inferior"
+  "shopdwg.row.bottom": "Inferior",
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "sheet.cope-r": "{mark}: recorte {length} x {depth}, esquina interior R{r}, {side} en el {end}.",
+  "app.copes.item-r": "{side} en el {end}: {length} x {depth}, R{r}",
+  "app.copes.radius": "Radio de la esquina interior (mm)",
+  "shopdwg.cope-r": "Corte {length} x {depth}, R{r}"
 }
