@@ -5505,5 +5505,11 @@
   "xf.array.bad.many": "Eso hace más de {n} piezas de una vez: haga menos copias o una matriz de una selección más pequeña.",
   "xf.undo.array": "Matriz",
   "xf.done.array.line": {"one": "Se hizo 1 copia de {what}, a un paso de x {x}, y {y}, z {z} mm.", "other": "Se hicieron {n} copias de {what}, cada una a un paso de x {x}, y {y}, z {z} mm de la anterior."},
-  "xf.done.array.turn": {"one": "Se hizo 1 copia de {what}, girada {deg}° alrededor de {about}.", "other": "Se hicieron {n} copias de {what}, cada una girada {deg}° respecto a la anterior alrededor de {about}."}
+  "xf.done.array.turn": {"one": "Se hizo 1 copia de {what}, girada {deg}° alrededor de {about}.", "other": "Se hicieron {n} copias de {what}, cada una girada {deg}° respecto a la anterior alrededor de {about}."},
+  "frame.ps.class.c": "Clase C: agrietada en servicio.",
+  "sheet.row.plates": "Placas",
+  "sheet.row.holes": "Agujeros",
+  "sheet.dims-plates": "Los agujeros de las placas unidas se acotan en el plano de cada placa.",
+  "shopdwg.row.top": "Superior",
+  "shopdwg.row.bottom": "Inferior"
 }

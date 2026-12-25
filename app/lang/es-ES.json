@@ -5503,5 +5503,11 @@
   "xf.array.bad.many": "Eso hace más de {n} piezas de una vez: haga menos copias o una matriz de una selección más pequeña.",
   "xf.undo.array": "Matriz",
   "xf.done.array.line": {"one": "Se ha hecho 1 copia de {what}, a un paso de x {x}, y {y}, z {z} mm.", "other": "Se han hecho {n} copias de {what}, cada una a un paso de x {x}, y {y}, z {z} mm de la anterior."},
-  "xf.done.array.turn": {"one": "Se ha hecho 1 copia de {what}, girada {deg}° alrededor de {about}.", "other": "Se han hecho {n} copias de {what}, cada una girada {deg}° respecto a la anterior alrededor de {about}."}
+  "xf.done.array.turn": {"one": "Se ha hecho 1 copia de {what}, girada {deg}° alrededor de {about}.", "other": "Se han hecho {n} copias de {what}, cada una girada {deg}° respecto a la anterior alrededor de {about}."},
+  "frame.ps.class.c": "Clase C: fisurada en servicio.",
+  "sheet.row.plates": "Chapas",
+  "sheet.row.holes": "Taladros",
+  "sheet.dims-plates": "Los taladros de las chapas unidas se acotan en el plano de cada chapa.",
+  "shopdwg.row.top": "Superior",
+  "shopdwg.row.bottom": "Inferior"
 }

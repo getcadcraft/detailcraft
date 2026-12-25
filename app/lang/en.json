@@ -5634,5 +5634,11 @@
   "xf.array.bad.many": "That makes more than {n} parts in one go: make fewer copies, or array a smaller selection.",
   "xf.undo.array": "Array",
   "xf.done.array.line": {"one": "Made 1 copy of {what}, a step of x {x}, y {y}, z {z} mm.", "other": "Made {n} copies of {what}, each a step of x {x}, y {y}, z {z} mm from the one before."},
-  "xf.done.array.turn": {"one": "Made 1 copy of {what}, turned {deg}° about {about}.", "other": "Made {n} copies of {what}, each turned {deg}° from the one before about {about}."}
+  "xf.done.array.turn": {"one": "Made 1 copy of {what}, turned {deg}° about {about}.", "other": "Made {n} copies of {what}, each turned {deg}° from the one before about {about}."},
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "sheet.row.plates": "Plates",
+  "sheet.row.holes": "Holes",
+  "sheet.dims-plates": "The holes of the attached plates are dimensioned on each plate's own drawing.",
+  "shopdwg.row.top": "Top",
+  "shopdwg.row.bottom": "Bottom"
 }

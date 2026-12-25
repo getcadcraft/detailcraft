@@ -1857,7 +1857,8 @@ section('Shop drawings');
   const part = build(m.state).byId.get(id);
   const sd = shopDrawing(part, { mark: 'b7', count: 2, model: 'S', date: '2026-10-10' });
   const chain = sd.dims.filter((x) => x.dir === 'h').map((x) => x.value);
-  ok(JSON.stringify(chain.slice(0, 4)) === JSON.stringify([80, 80, 1840, 2000]) && chain.includes(4000), 'hole stations chained from the left end: 80 80 1840 2000, overall 4000', chain.join(' '));
+  ok(chain.slice(0, 6).join() === '80,80,3840,4000,2000,2000', 'stations from the left end: the web\'s 80 80 3840 and the overall 4000, then the flange\'s own 2000 2000 under the flange plan', chain.join(' '));
+  ok(['0', '80', '160', '4000'].every((v) => sd.items.some((i) => i.k === 'text' && i.s === v && i.rot)), 'running positions from the left end under the web\'s row');
   const vert = sd.dims.filter((x) => x.dir === 'v').map((x) => x.value);
   ok(vert.includes(Math.round(W16.d / 2 - 60)) && vert.includes(120) && vert.includes(Math.round(W16.d)), 'web hole heights from the underside: ' + vert.slice(0, 4).join(' '));
   ok(vert.includes(45) || vert.includes(90), 'flange gauge dimensioned in the flange plan');
@@ -2032,7 +2033,7 @@ section('General-arrangement and assembly drawings');
   ok(words.includes('Paint m²') && words.includes(area.toFixed(2)) && area > 5 && area < 15, 'B1 part list: the surface to paint, ' + area.toFixed(2) + ' m² in all');
   const bp = Cn.BASEPLATE_DEFAULTS, C1 = sh('Assembly ' + marks.assemblies.find((a) => a.main === 'c1').mark);
   const cf = C1.dims.filter((d) => d.view === 'front' && d.dir === 'h').map((d) => d.value);
-  ok(cf[cf.length - 1] === 4000 && cf[0] === bp.tp && near(cf.slice(0, -1).reduce((a, b) => a + b, 0), 4000, 2), 'column assembly: base plate ' + bp.tp + ', chain to the flange holes, overall 4000 = column 3975 + plate (' + cf.join(' ') + ')');
+  ok(cf[cf.length - 1] === 4000 && cf[0] === bp.tp && cf[1] === 3975 && cf.slice(2, -1).reduce((a, b) => a + b, 0) === 4000 && cf.filter((v) => v === ep.pitch).length === ep.rows - 1, 'column assembly: base plate ' + bp.tp + ', its flange holes in a row of their own that adds up to 4000, overall 4000 = column 3975 + plate (' + cf.join(' ') + ')');
   ok(dv(C1, 'end').includes(bp.sx) && dv(C1, 'end').includes(bp.sy) && dv(C1, 'end').includes(bp.length) && dv(C1, 'end').includes(bp.width), 'column assembly end view: rods ' + bp.sx + ' × ' + bp.sy + ' on a ' + bp.length + ' × ' + bp.width + ' plate');
   ok(dv(C1, 'front').filter((v) => v === ep.pitch).length >= 3, 'column assembly: flange hole rows chained at ' + ep.pitch);
   // made again from the model: change the end plate pitch and the model ref and the dimensions follow
@@ -2041,7 +2042,7 @@ section('General-arrangement and assembly drawings');
   const b2 = build(m2.state), k2 = Mk.markParts(b2); k2.footingMark = Mk.markFootings(m2.state.footings);
   const set2 = Dw.drawingSet(m2.state, b2, k2, { date: '2026-10-10' });
   ok(set2.ref !== set.ref && /^[0-9A-F]{8}$/.test(set2.ref), 'model ref changes with the model (' + set.ref + ' → ' + set2.ref + ')');
-  ok(set2.sheets.find((x) => x.title === 'Assembly B1').dims.filter((d) => d.view === 'end' && d.value === 80).length === 2 * (ep.rows - 1), 'drawings made again: B1 end views now dimension pitch 80');
+  ok(set2.sheets.find((x) => x.title === 'Assembly B1').dims.filter((d) => d.view === 'end' && d.run === '3 @ 80 = 240').length === 2 * (ep.rows - 1), 'drawings made again: B1 end views now dimension pitch 80');
   // PDF: all sheets, read back by poppler
   const pdf = await toPdf(set.sheets, { title: 'Sample frame drawings' });
   const pf = path.join(OUT, 'drawings.pdf');
@@ -2063,6 +2064,56 @@ section('General-arrangement and assembly drawings');
     const inked = pgms.filter((f) => { const b = fs.readFileSync(path.join(OUT, f)); let dark = 0; for (let i = b.length - 230 * 165; i < b.length; i++) if (b[i] < 128) dark++; return dark > 300; });
     ok(pgms.length === 13 && inked.length === 13, 'pdftoppm renders 13 pages, each with drawing on it (' + inked.length + ')');
   }
+}
+
+// ---------------------------------------------------------------------------
+section('Dimension rows that stay readable (dimrows.js)');
+{
+  const R = await load('dimrows.js');
+  const { textWidth } = await load('pdf.js');
+  const lab = (v) => R.spacings(v).map((x) => x.label).join(' | ');
+  ok(lab([0, 50, 125, 200, 275, 400]) === '50 | 3 @ 75 = 225 | 125' && lab([0, 75, 150, 400]) === '75 | 75 | 250', 'three equal spaces or more are grouped, two whole ones are not');
+  ok(lab([0, 50.8, 114.3, 177.8, 241.3, 400]) === '51 | 3 @ 63.5 = 190.5 | 159' && lab([0, 100, 163.5, 227, 400]) === '100 | 2 @ 63.5 = 127 | 173', 'a space of 63.5 keeps its decimal, so n x space is the total');
+  const odd = [0, 10.4, 30.8, 61.2, 101.6, 152];
+  ok(R.spacings(odd).reduce((t, x) => t + Number(x.label), 0) === 152, 'single figures add up to the overall length: ' + lab(odd));
+  const sp = R.spread([10, 10.5, 11, 40], 2.7);
+  ok(sp.every((v, i) => !i || v - sp[i - 1] >= 2.7 - 1e-9) && near(sp[1], 10.5) && sp[3] === 40, 'crowded places are pushed apart about their middle, the others stay');
+  const edge = R.spread([0, 0.5, 1], 2.7, 0, 20), full = R.spread([0, 1, 2, 3], 2.7, 0, 6);
+  ok(edge[0] === 0 && near(edge[2], 5.4) && near(full[3], 6) && near(full[1], 2), 'kept between the limits, closer together when there is no other way');
+  // a beam as a real job has it: web holes that follow a slope (10 mm steps) and flange holes, at both ends; many welded plates on a column
+  const m = new Md.Model(Md.starterState('Rows'));
+  let beam, col;
+  m.change('set', (tx) => {
+    beam = tx.addMember({ type: 'beam', profile: 'W12x26', start: [0, 0, 4000], end: [5425, 0, 4000] });
+    for (const o of [0, 5303]) for (const i of [0, 1, 2]) tx.addHole(beam, { face: 'web', x: 50.8 + 10 * i + o, y: 80 - 80 * i, d: 17.5 });
+    for (const o of [0, 5100]) for (const i of [0, 1, 2, 3]) for (const y of [-41, 41]) for (const face of ['top', 'bottom']) tx.addHole(beam, { face, x: 50 + 63.5 * i + o, y, d: 20.6 });
+    col = tx.addMember({ type: 'column', profile: 'W14x68', start: [0, 9000, 0], end: [0, 9000, 8946] });
+    const ids = [];
+    for (let i = 0; i < 14; i++) { const z = (i < 7 ? 3200 : 8000) + (i % 7) * 60; ids.push(tx.addMember({ type: 'plate', profile: 'PL' + (8 + i) + 'x100', start: [60, 9000, z], end: [160 + i, 9000, z], position: 'middle' })); }
+    tx.setAttach(ids, col, 5);
+  });
+  const b = build(m.state), mk = Mk.markParts(b);
+  const box = (it) => { const w = textWidth(it.s, it.h, it.bold), dx = it.align === 'center' ? -w / 2 : it.align === 'right' ? -w : 0; return it.rot ? [it.x - 0.75 * it.h, it.y + dx, it.x, it.y + dx + w] : [it.x + dx, it.y, it.x + dx + w, it.y + 0.75 * it.h]; };
+  const figures = (sh) => sh.items.filter((i) => i.k === 'text' && /^\d+( @ [\d.]+ = [\d.]+)?$/.test(i.s)).map((i) => [box(i), i.s]);
+  const onEach = (list) => list.flatMap(([p, s], i) => list.slice(i + 1).filter(([q]) => Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 0.2 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 0.2).map(([, s2]) => s + ' / ' + s2));
+  const sd = shopDrawing(b.byId.get(beam), { mark: 'b1', count: 1 }), texts = sd.items.filter((i) => i.k === 'text').map((i) => i.s);
+  ok(onEach(figures(sd)).length === 0, 'the beam\'s drawing: no figure printed over another', onEach(figures(sd)).join('; '));
+  ok(texts.filter((s) => s === '3 @ 63.5 = 190.5').length === 2 && ['51', '61', '71', '114', '241'].every((v) => texts.includes(v)), 'both flange groups as 3 @ 63.5, and every station as a running position');
+  const r0 = sd.items.filter((i) => i.k === 'circle').map((i) => i.r);
+  ok(Math.max(...r0) * 2 * sd.scale.length < 63.5 || Math.max(...r0.slice(6)) * 2 * sd.scale.length < 63.5, 'flange holes 63.5 apart are not drawn into each other');
+  const set = Dw.drawingSet(m.state, b, mk, { date: '2026-12-17' }), as = set.sheets.find((x) => x.id === 'assembly:' + mk.asmMark.get(col));
+  ok(onEach(figures(as)).length === 0, 'a column with 14 plates: no figure printed over another', onEach(figures(as)).join('; '));
+  // a gusset with many rows of holes on a beam: its hole heights do not run past the view
+  let host;
+  m.change('gusset', (tx) => {
+    host = tx.addMember({ type: 'beam', profile: 'W16x36', start: [0, 20000, 4000], end: [5400, 20000, 4000] });
+    const g = tx.addMember({ type: 'plate', profile: 'PL10x450', start: [2200, 20000, 4420], end: [3200, 20000, 4420], position: 'middle', rotation: 90 });
+    for (let i = 0; i < 24; i++) tx.addHole(g, { face: 'plate', x: 60 + 37 * i, y: -200 + 17 * i, d: 17.5 });
+    tx.setAttach([g], host, 6);
+  });
+  const b3 = build(m.state), mk3 = Mk.markParts(b3), gs = Dw.drawingSet(m.state, b3, mk3, { date: '2026-12-17' }).sheets.find((x) => x.id === 'assembly:' + mk3.asmMark.get(host));
+  const seenAs = gs.asm.holes.filter((h) => h.part !== gs.asm.main && Math.abs(h.a[1]) > 0.99).length;
+  ok(seenAs === 24 && gs.dims.filter((x) => x.view === 'front' && x.dir === 'v').length < 8 && onEach(figures(gs)).length === 0, 'a gusset with 24 hole heights: they stay on its own drawing', seenAs + ' holes, ' + gs.dims.filter((x) => x.view === 'front' && x.dir === 'v').length + ' heights');
 }
 
 // ---------------------------------------------------------------------------
