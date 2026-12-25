@@ -2,7 +2,7 @@
 title: Revisar una conexión según EN 1993-1-8
 summary: Escriba las fuerzas en una placa de cortante, placa de extremo, placa base o placa de nudo atornillada y vea revisados sus pernos, placas y soldaduras, o revise todas las conexiones a la vez con las fuerzas del análisis.
 keywords: revisión de conexión, EN 1993-1-8, Eurocódigo 3, cortante en pernos, aplastamiento, desgarro en bloque, placa de cortante, placa de extremo, placa base, anclas, soldadura, JRC, resistencia, utilización, ingeniero
-from: 29e1a1fc
+from: ce255c71
 ---
 
 :::warning
@@ -51,7 +51,7 @@ Los factores parciales son los valores editables del Anexo Nacional de Análisis
 2. Presione {{ui:Revisar conexiones}} en la pestaña Análisis.
 3. Cada conexión recibe una fila: la combinación de resistencia más desfavorable, su utilización y la revisión que gobierna. Una conexión por encima de 1 se lista en {{ui:Problemas}}.
 
-Las fuerzas vienen del extremo del miembro en el que está la conexión. Una placa de cortante se revisa solo a cortante; su momento propio es V por e. Una conexión que no está en el análisis, o que no tiene valores EN, lo dice.
+Las fuerzas vienen del extremo del miembro en el que está la conexión. Una placa de cortante se revisa solo a cortante; su momento propio es V por e. Si esa viga, o una con placa de extremo, lleva además una fuerza axial que cuente, la conexión dice "sin revisar", igual que una placa base con un momento que el método no cubre. Una conexión que no está en el análisis, o que no tiene valores EN, lo dice.
 
 ## El piloto automático
 

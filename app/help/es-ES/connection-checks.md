@@ -2,7 +2,7 @@
 title: Comprobar una unión según EN 1993-1-8
 summary: Escriba los esfuerzos en una cartela de cortante, chapa de testa, placa base o cartela atornillada y vea comprobados sus tornillos, placas y soldaduras, o compruebe todas las uniones a la vez con los esfuerzos del análisis.
 keywords: comprobación de unión, EN 1993-1-8, Eurocódigo 3, cortante en tornillos, aplastamiento, desgarro en bloque, cartela de cortante, chapa de testa, placa base, barras de anclaje, soldadura, JRC, resistencia, aprovechamiento, ingeniero
-from: 29e1a1fc
+from: ce255c71
 ---
 
 :::warning
@@ -51,7 +51,7 @@ Los coeficientes parciales son los valores editables del Anexo Nacional de Anál
 2. Pulse {{ui:Comprobar uniones}} en la pestaña Análisis.
 3. Cada unión recibe una fila: la combinación de resistencia más desfavorable, su aprovechamiento y la comprobación que gobierna. Una unión por encima de 1 se lista en {{ui:Problemas}}.
 
-Los esfuerzos vienen del extremo del elemento en el que está la unión. Una cartela de cortante se comprueba solo a cortante; su momento propio es V por e. Una unión que no está en el análisis, o que no tiene valores EN, lo dice.
+Los esfuerzos vienen del extremo del elemento en el que está la unión. Una cartela de cortante se comprueba solo a cortante; su momento propio es V por e. Si esa viga, o una con chapa de testa, lleva además un esfuerzo axil que cuente, la unión dice "sin comprobar", igual que una placa base con un momento que el método no cubre. Una unión que no está en el análisis, o que no tiene valores EN, lo dice.
 
 ## El piloto automático
 

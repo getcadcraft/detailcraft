@@ -52,7 +52,7 @@ The partial factors are the editable National Annex values of Analysis › Desig
 2. Press {{ui:Check connections}} in the Analysis tab.
 3. Each connection gets one row: the worst strength combination, its ratio, and the check that governs. A connection over 1 is listed in {{ui:Problems}}.
 
-The forces come from the end of the member the connection is on. A shear tab is checked for the shear only; its own moment is V times e. A connection that is not in the analysis, or has no EN values, says so.
+The forces come from the end of the member the connection is on. A shear tab is checked for the shear only; its own moment is V times e. If that beam or one with an end plate also carries an axial force that counts, the connection says "not checked", and so does a base plate with a moment the method does not cover. A connection that is not in the analysis, or has no EN values, says so.
 
 ## The autopilot
 
