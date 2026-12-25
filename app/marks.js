@@ -10,7 +10,7 @@
  *   (their web stays on the same side); angles and round HSS compare as placed. A rolled part (curve.js) is compared as cut, with its radius,
  *   its axis and the side its arc goes to; a round HSS with no holes and square ends is the same piece whichever way it is rolled.
  * A countersunk hole and a prepared plate edge (prep.js) count too, with the face they are on.
- * The bevels a connection's groove welds cut on the flanges of a member's end count too.
+ * The bevels a connection cuts for its groove welds count too.
  * An assembly is a main part (a member) plus the plates welded to it; assemblies share a mark when the
  * main parts share a mark and the attached parts (by mark) sit in the same places, turned the same way (a clip angle with its
  * outstanding leg up or down is not the same assembly). Turns that give the same steel (a square plate by a quarter, a pipe about
@@ -139,10 +139,12 @@ function endTrims(p, v, tol) {
     });
   });
 }
-/** What a groove weld of a connection has cut: a member's ends whose flanges are beveled, turned by variant v. Nothing else adds to a form. */
+/** What a groove weld of a connection has cut: a member's ends whose flanges are beveled, or a flange plate's beveled end, turned by variant v. Nothing else adds to a form. */
 function weldCuts(p, v = 'id') {
-  if (!p.endBevels) return [];
-  return [{ ends: (v === 'rv' || v === 'ru' ? ['end', 'start'] : ['start', 'end']).map((e) => { const b = p.endBevels[e]; return b ? [b.kind, b.angle, b.depth, b.double ? 2 : 1] : 0; }) }];
+  const g = p.conn && p.preps?.[0];   // a flange plate's beveled end; both faces of it are alike but for it, so the side it opens to is not a difference
+  const plate = g ? [{ bevel: [g.type, g.angle, g.land, g.gap, p.outline ? '' : v === 'rv' || v === 'ru' ? 'end' : 'start'] }] : [];
+  if (!p.endBevels) return plate;
+  return [...plate, { ends: (v === 'rv' || v === 'ru' ? ['end', 'start'] : ['start', 'end']).map((e) => { const b = p.endBevels[e]; return b ? [b.kind, b.angle, b.depth, b.double ? 2 : 1] : 0; }) }];
 }
 /** What a weld says on the drawings, for the welds that carry a groove or say on which sides they are (connections.js); empty for every other. */
 const weldForm = (w) => (w.open || w.both ? JSON.stringify([w.kind, w.size, w.groove || 0, w.pending ? 1 : 0]) : '');
@@ -166,7 +168,7 @@ function edgeForms(p, c, tol) {
 }
 /** The part's own signature in variant v. */
 function partSig(p, v, tol) {
-  if (p.outline) return JSON.stringify(['plate', 'outline', r(p.profile.t, 0.1), p.material.toUpperCase(), shapeOf(p, tol).sig]);
+  if (p.outline) return JSON.stringify(['plate', 'outline', r(p.profile.t, 0.1), p.material.toUpperCase(), shapeOf(p, tol).sig, ...weldCuts(p)]);
   const q = straight(p), L = q.length;   // a rolled part as it is cut and drilled: two bars of one length can have their arcs' middles at different places
   const holes = q.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1), ...coneForm(h.cone)]).sort(cmpArr);
   const cuts = q.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol), ...(c.r > 0 ? [r(c.r, tol)] : [])]).sort(cmpArr);

@@ -33,7 +33,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 
 ## Conexiones
 
-DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartelas de contraviento](topic:brace-gussets)); un empalme atornillado entre dos piezas de una misma sección I (vea [Empalmes](topic:splices)); una unión a inglete entre dos secciones I que se encuentran en ángulo, solo cortada o con placas de extremo atornilladas (vea [Uniones a inglete](topic:mitres)); una placa de extremo atornillada, a ras o extendida, desde una viga de sección I vertical y nivelada hasta el patín o el alma de una columna de sección I; una placa de cortante desde una viga (a escuadra, sesgada o inclinada) hasta el patín o el alma de una columna; y una placa base de columna con cuatro barras de anclaje.
+DetailCraft construye siete conexiones: una cartela de contraviento (vea [Cartelas de contraviento](topic:brace-gussets)); un empalme atornillado entre dos piezas de una misma sección I (vea [Empalmes](topic:splices)); una unión a inglete entre dos secciones I que se encuentran en ángulo, solo cortada o con placas de extremo atornilladas (vea [Uniones a inglete](topic:mitres)); una placa de extremo atornillada, a ras o extendida, desde una viga de sección I vertical y nivelada hasta el patín o el alma de una columna de sección I; una placa de cortante desde una viga (a escuadra, sesgada o inclinada) hasta el patín o el alma de una columna; [placas de patín](topic:flange-plates) con una placa de cortante, una conexión a momento desde una viga de sección I derecha y a escuadra en planta hasta el patín o el alma de una columna de sección I; y una placa base de columna con cuatro barras de anclaje.
 
 | Todavía no | En su lugar, hoy |
 |---|---|

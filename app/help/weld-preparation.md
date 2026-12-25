@@ -46,7 +46,7 @@ The depth is worked out from the two diameters and the angle and is shown with t
 
 ## Limits
 
-- Preparations are on plates only (a free plate, a shaped plate or a plate of a built-up beam), not on plates a connection makes. Countersinks are on holes you add yourself, on any member.
+- Preparations are on plates only (a free plate, a shaped plate or a plate of a built-up beam), not on plates a connection makes; [flange plates](topic:flange-plates) with a penetration weld get theirs from the connection's settings. Countersinks are on holes you add yourself, on any member.
 - Mirroring a plate keeps each preparation on the same physical edge. If you change a plate's outline so an edge no longer exists, its preparation is listed as gone and can be removed.
 - An edge that is an arc is listed and drawn by its straight chord between the two ends (length and dashed line); the NC angle is written for the edge as a whole.
 - Older builds open the file and ignore these values.

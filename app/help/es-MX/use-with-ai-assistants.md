@@ -47,7 +47,7 @@ Todas las longitudes están en milímetros; los puntos `[x, y, z]` con z hacia a
 | `selection_get` | Leer | Lo que usted tiene seleccionado |
 | `selection_set` | Editar | Selecciona miembros, conexiones, zapatas o escaleras (por id o marca de pieza) para mostrárselos; no cambia nada |
 | `member_add` | Editar | Una viga, columna, contraventeo o placa entre dos puntos |
-| `connection_add` | Editar | Placas de extremo, placas de cortante, placas base, empalmes o cartelas donde se encuentran los miembros dados, como lo hacen los botones de {{ui:Conectar}} |
+| `connection_add` | Editar | Placas de extremo, placas de cortante, placas de patín, placas base, empalmes o cartelas donde se encuentran los miembros dados, como lo hacen los botones de {{ui:Conectar}} |
 | `undo` | Editar | Revierte los últimos pasos del asistente |
 | `model_save` | Guardar | El Guardar propio de DetailCraft |
 | `model_export` | Exportar | IFC, archivos NC, BOM, programa de doblado, archivo KISS o lista de corte, como lo hacen los botones de {{ui:Salida}} |

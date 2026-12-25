@@ -54,7 +54,7 @@ All lengths are millimeters, points `[x, y, z]` with z up, as in the model.
 | `selection_get` | Read | What you have selected |
 | `selection_set` | Edit | Selects members, connections, footings or stairs (by id or part mark) to show them to you; changes nothing |
 | `member_add` | Edit | A beam, column, brace or plate between two points |
-| `connection_add` | Edit | End plates, shear tabs, base plates, splices or gussets where the given members meet, as the {{ui:Connect}} buttons do |
+| `connection_add` | Edit | End plates, shear tabs, flange plates, base plates, splices or gussets where the given members meet, as the {{ui:Connect}} buttons do |
 | `connection_get` | Read | One connection by id: its type, the members it joins and every parameter as the panel on the right shows it (millimeters, grades); use these names with `connection_set` |
 | `connection_set` | Edit | Changes parameters of one or more connections by id, as the panel on the right does. Names it does not know for that connection are listed as ignored, and the problems found on the changed connections come back |
 | `connection_delete` | Edit | Deletes connections by id; the members stay |

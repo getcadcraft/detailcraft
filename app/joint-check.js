@@ -150,7 +150,7 @@ export function checkOne(state, conn, built, forces, na = null) {
 
 // ------------------------------------------------------------------------------------------------------------- P3: forces from the solved frame
 
-/** Where a connection's forces are: the frame member piece and its end ('i' | 'j'), or null (splices, mitres, members not in the analysis). */
+/** Where a connection's forces are: the frame member piece and its end ('i' | 'j'), or null (flange plates, splices, mitres, members not in the analysis). */
 export function endOf(state, frame, conn) {
   const piece = (id, which) => { const list = frame.parts.get(id); if (!list?.length) return null; const q = which === 'start' ? list[0] : list[list.length - 1]; return { k: q.k, end: which === 'start' ? 'i' : 'j' }; };
   if (conn.type === 'sheartab' || conn.type === 'endplate') return piece(conn.beam, conn.end);

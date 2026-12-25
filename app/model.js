@@ -65,7 +65,7 @@
 import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { cleanKept } from './kept-marks.js';
 import { copeRMax } from './cope.js';
-import { BASEPLATE_DEFAULTS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, membersOf, mainOf } from './connections.js';
+import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, membersOf, mainOf } from './connections.js';
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
@@ -743,7 +743,7 @@ class Tx {
     for (const [k, v] of Object.entries(params)) {
       if (!(k in next) && k in (EN_EXTRA[c.type] || {})) next[k] = EN_EXTRA[c.type][k];   // 0.13 FX.745: an EN check parameter is written only once it is set
       if (!Object.hasOwn(next, k)) continue;   // own names only: 'constructor' or 'toString' from an assistant is not a parameter
-      if (typeof next[k] === 'number') { const n = Number(v); if (!Number.isFinite(n) || n < 0 || n > 10000) throw new Error(t('model.err.param-mm', { name: k })); next[k] = n; }
+      if (typeof next[k] === 'number') { const n = Number(v); if (!Number.isFinite(n) || n < (c.type === 'moment' && SIGNED_KEYS.has(k) ? -10000 : 0) || n > 10000) throw new Error(t('model.err.param-mm', { name: k })); next[k] = n; }
       else next[k] = cleanText(v, 30);
     }
     c.params = next;
@@ -1211,7 +1211,7 @@ export function readModel(text) {
     for (const k of Object.keys(base)) {
       const v = c.params?.[k];
       if (v === undefined) continue;
-      if (typeof base[k] === 'number') { const n = Number(v); if (Number.isFinite(n) && n >= 0 && n <= 10000) params[k] = n; }
+      if (typeof base[k] === 'number') { const n = Number(v); if (Number.isFinite(n) && n >= (c.type === 'moment' && SIGNED_KEYS.has(k) ? -10000 : 0) && n <= 10000) params[k] = n; }
       else params[k] = cleanText(v, 30) || base[k];
     }
     for (const [k, d] of Object.entries(EN_EXTRA[c.type] || {})) {   // 0.13 FX.745: kept only when the file has them

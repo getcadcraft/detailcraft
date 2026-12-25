@@ -2,7 +2,7 @@
 title: Cartelas de cortante
 summary: Atornille el alma de una viga a una placa soldada en taller a un ala o alma de pilar, también donde la viga llega al pilar con un ángulo en planta o con pendiente.
 keywords: cartela de cortante, placa simple, placa de aleta, conexión simple, conexión de alma, esviada, oblicua, inclinada, con pendiente, viga con ángulo, atornillada, conectar
-from: 18afc8ab
+from: bea9e4e9
 ---
 
 Una cartela de cortante (placa simple, placa de aleta) es una placa soldada al pilar en taller; en obra, el alma de la viga se atornilla a ella con una fila vertical de tornillos. DetailCraft coloca la cartela, recorta la viga para dejarla libre del pilar, taladra los agujeros en la cartela y en el alma de la viga, añade los tornillos y la soldadura, y avisa de las distancias al borde y del ajuste.
@@ -16,7 +16,7 @@ Una cartela de cortante (placa simple, placa de aleta) es una placa soldada al p
 
 1. Seleccione la viga.
 2. En el grupo {{ui:Conectar}}, abra {{ui:Más}} y elija {{ui:Cartelas de cortante}} (o elija {{ui:Añadir cartelas de cortante}} en el panel {{ui:Propiedades}}).
-3. Cada extremo libre de la viga que llega a un pilar recibe una cartela. Cada extremo de viga admite una sola conexión: una cartela de cortante o una placa de testa.
+3. Cada extremo libre de la viga que llega a un pilar recibe una cartela. Cada extremo de viga admite una sola conexión: una cartela de cortante, una placa de testa o [chapas de ala](topic:flange-plates).
 
 Seleccione una cartela (púlsela, o un tornillo) para ver y cambiar sus ajustes. {{ui:Aplicar a similares}} la copia, como cartela de cortante, en cada unión parecida que aún no tenga conexión.
 

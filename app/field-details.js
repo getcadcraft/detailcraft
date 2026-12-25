@@ -2,9 +2,10 @@
 /**
  * field-details.js — the connections made on site, one of each kind, for the erection drawings. No DOM. Millimeters.
  *
- *   fieldTypes(state, built, marks) → [{ type, conn, count, places: [{ a, b, n }], o, main, side, solids, bolts, plates, fieldWelds }]
+ *   fieldTypes(state, built, marks) → [{ type, conn, count, places: [{ a, b, n }], o, main, side, solids, bolts, plates, fieldWelds, shopWelds }]
  *     like connections are one type: the same parts, bolts and plates in the same places seen from the joint
  *     main, side  the two views { R, U, N, near, win } for solidview.js; side is null when one view says it all
+ *     shopWelds   the shop welds a moment connection hangs on, shown with it
  *     places      which marks they join and how many times
  *
  * The base plates have their own sheet (the anchor bolt plan) and are not repeated here.
@@ -53,17 +54,18 @@ export function fieldTypes(state, built, marks) {
     // a weld between two assemblies is made on site
     const fieldWelds = built.welds.filter((w) => w.conn === c.id && new Set(w.between.map((id) => marks.asmOf.get(id))).size > 1);
     if (!bolts.length && !fieldWelds.length) continue;
+    const shopWelds = built.welds.filter((w) => w.moment && w.conn === c.id);
     const o = middle(bolts, plates), main = mainView(c, parts, plates, o, bolts), { R, U, N } = main;
     const loc = (p) => { const q = sub(p, o); return [dot(q, R), dot(q, U), dot(q, N)]; };
     const key = JSON.stringify([c.type, parts.map((p) => [p.profileName, ...[p.frame.x, p.frame.u].map((v) => [R, U, N].map((e) => round(Math.abs(dot(v, e)), 0.02))), loc(p.frame.o).map((v, i) => (Math.abs(dot(p.frame.x, [R, U, N][i])) > 0.02 ? 0 : round(v)))]),
       plates.map((p) => [p.profileName, p.material, ...worldCorners(p).map((q) => loc(q).map((v) => round(v, 2)).join()).sort()]),
-      bolts.map((b) => [b.d, b.length, b.grade, ...loc(b.head).map((v) => round(v, 2))].join()).sort(), fieldWelds.map((w) => w.size)]);
+      bolts.map((b) => [b.d, b.length, b.grade, ...loc(b.head).map((v) => round(v, 2))].join()).sort(), fieldWelds.map((w) => w.size), ...(shopWelds.length ? [shopWelds.map((w) => [w.kind, w.size, w.groove || 0])] : [])]);
     const ab = parts.map((p) => marks.asmMark.get(marks.asmOf.get(p.id)) || marks.partMark.get(p.id) || ''), place = ab.join('|');
-    if (!by.has(key)) by.set(key, { type: c.type, conn: c, count: 0, at: new Map(), o, main, parts, plates, bolts, fieldWelds, loc });
+    if (!by.has(key)) by.set(key, { type: c.type, conn: c, count: 0, at: new Map(), o, main, parts, plates, bolts, fieldWelds, shopWelds, loc });
     const g = by.get(key);
     g.count++; g.at.set(place, (g.at.get(place) || 0) + 1);
   }
-  const order = ['endplate', 'sheartab', 'clipangle', 'splice', 'mitre', 'gusset'];
+  const order = ['moment', 'endplate', 'sheartab', 'clipangle', 'splice', 'mitre', 'gusset'];
   return [...by.values()].sort((p, q) => order.indexOf(p.type) - order.indexOf(q.type) || q.count - p.count).map((g) => finish(g, built));
 }
 
@@ -84,6 +86,16 @@ function finish(g, built) {
     if (conn.type === 'endplate') side = { R: mul(N, -1), U, N: R, near: out + 25, cut: true };
   } else if (conn.type === 'sheartab' || conn.type === 'clipangle') side = { R, U: mul(N, -1), N: U, near: Math.max(...bolts.map((b) => b.d)) , cut: true };   // just over the middle of the bolts
   else if (conn.type === 'splice') side = { R, U: mul(N, -1), N: U, near: Infinity, cut: false };
+  else if (conn.type === 'moment') {   // square to the flange plates, so that their dimensions are true at a sloped beam
+    const V = parts.find((p) => p.id === conn.beam).frame.v, d = flat(R, V), above = Math.max(...bolts.flatMap((b) => [dot(sub(b.head, o), V), dot(sub(add(b.head, mul(b.axis, b.length)), o), V)]));
+    side = { R: d, U: cross(V, d), N: V, near: above + 25, cut: false };
+    if (V[2] < 0.9999) {   // seen at a slant the column would trail away under the plate: a slice of it over the joint says enough, with the plate on this side
+      const c = parts.find((p) => p.id === conn.column), z = Math.max(...joint.map((p) => p[2])) - Math.min(c.start[2], c.end[2]), from = add(c.frame.o, mul(c.frame.x, c.frame.x[2] > 0 ? z : c.length - z));
+      const here = (s) => (s.bolt ? dot(s.bolt.axis, V) < -0.9 : !s.plate || (dot(s.part.frame.v, V) ** 2 > 0.98 && dot(sub(s.part.start, o), V) > 0));
+      side.near = Infinity;
+      side.solids = solids.filter(here).map((s) => (s.part === c ? partSolid({ ...c, start: from, end: add(from, c.frame.x), length: 1, cuts: [], endCuts: null, frame: { ...c.frame, o: from, len: 1 } }) : s));
+    }
+  }
   // a beam on a column's web: the column's near flange would hide the joint, so it is cut away
   const col = isBeamEnd(conn) ? built.byId.get(conn.column) : null;
   const front = col && Math.abs(dot(col.frame.u, R)) > 0.7 ? Math.max(...joint.map((p) => dot(sub(p, o), N))) + 10 : Infinity;

@@ -30,7 +30,7 @@ El análisis empieza con tres: **Permanente** (el peso propio de las barras, seg
 - Vigas, pilares y riostras, cada una sobre su línea de trabajo (la que dibujó), con las propiedades reales de la sección calculadas a partir de su contorno. Chapas, escaleras, zapatas y tornillos no forman parte del pórtico.
 - Una barra se divide donde el extremo de otra barra cae sobre ella, de modo que una viga que llega a un pilar a media altura se une allí.
 - **Bases de pilares**: empotradas (en el inicio) o articuladas (sujetas en su posición y contra el giro, libres para girar). Una placa de base siempre forma un apoyo; un pilar sin ella que se apoya en una viga lo sostiene la viga.
-- **Extremos de vigas**: una placa de testa es rígida, una cartela de cortante es articulada. {{ui:Extremos de viga sin conexión}} define el resto. Las **riostras** están articuladas en ambos extremos.
+- **Extremos de vigas**: una placa de testa o unas [chapas de ala](topic:flange-plates) son rígidas, una cartela de cortante es articulada. {{ui:Extremos de viga sin conexión}} define el resto. Las **riostras** están articuladas en ambos extremos.
 - Seleccione una barra para dar a sus extremos, o a la base de un pilar, una regla propia.
 - Acero en todos los elementos: E = 200 GPa, G = 77 GPa.
 

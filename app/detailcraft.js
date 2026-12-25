@@ -607,6 +607,7 @@ async function start(root) {
       case 'baseplate': return addBasePlate();
       case 'sheartabs': return addShearTabs();
       case 'clipangles': return addClipAngles();
+      case 'moments': return addMoments();
       case 'splice': return addSplices();
       case 'gusset': return addGussets();
       case 'mitre': return addMitres();
@@ -683,7 +684,7 @@ async function start(root) {
     setEdit('select-none', picked.length > 0, tr('app.bar.select-none'), tr('app.bar.select-none.why'));
     btn('endplates').disabled = !(ST.sel?.kind === 'member' && ST.model.member(ST.sel.id)?.type === 'beam');
     btn('baseplate').disabled = !(ST.sel?.kind === 'member' && ST.model.member(ST.sel.id)?.type === 'column');
-    btn('sheartabs').disabled = btn('endplates').disabled;
+    btn('sheartabs').disabled = btn('moments').disabled = btn('endplates').disabled;
     btn('clipangles').disabled = btn('endplates').disabled;
     btn('gusset').disabled = !picked.some((r) => r.kind === 'member' && ST.model.member(r.id)?.type === 'brace');
     btn('splice').disabled = !picked.some((r) => r.kind === 'member' && ['beam', 'column'].includes(ST.model.member(r.id)?.type));
@@ -899,7 +900,7 @@ async function start(root) {
     io.close(); setSelection([{ kind: 'picture', id }]);
     return tr('myobj.use.done', { name: card.name, w: mm(r.widthMm), h: mm(r.heightMm), level: lv.name });
   } }] });
-  const { addEndPlates, addShearTabs, addClipAngles, addSplices, addGussets, addMitres, addBasePlate, applySimilar } = mountConnAdd({
+  const { addEndPlates, addShearTabs, addClipAngles, addMoments, addSplices, addGussets, addMitres, addBasePlate, applySimilar } = mountConnAdd({
     ST, selected, print, refresh, edit,
     get openMitre() { return openMitre; },
   });
@@ -1136,7 +1137,7 @@ async function start(root) {
   const { openPlant } = mountPlant({ ST, print, edit, field, numIn, textIn, selectIn, profileOptions, materialOptions, root, restoreFocus });   // 0.13 FX.745
   const { memberProps } = mountMemberProps({
     plateUi, get openPlant() { return openPlant; }, renderProps,
-    ST, print, edit, deleteSelection, addEndPlates, addShearTabs, addClipAngles, addBasePlate, phaseField, field, numIn, textIn, selectIn, profileOptions, materialOptions, positionOptions, ROW_START, xfBlock,
+    ST, print, edit, deleteSelection, addEndPlates, addShearTabs, addClipAngles, addMoments, addBasePlate, phaseField, field, numIn, textIn, selectIn, profileOptions, materialOptions, positionOptions, ROW_START, xfBlock,
     get openShop() { return openShop; },
     get r1() { return r1; },
     get kg() { return kg; },
