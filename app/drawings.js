@@ -94,7 +94,7 @@ function sheetBuilder() {
       regions.push({ key, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
     },
     P(pts, o = {}) { if (pts.length >= 2) items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) }); },
-    T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}) }); },
+    T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRow ? { dimRow: o.dimRow } : {}) }); },
     C(c, r, o = {}) { items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null, fill: !!o.fill }); },
     rect(x0, y0, x1, y1, o = {}) { S.P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { ...o, closed: true }); },
     /** Horizontal dimension from paper x1 to x2, dimension line at paper y, extension lines from `from`. */
@@ -141,7 +141,7 @@ function sheetBuilder() {
       S.dimV(Y(vals[0]), Y(vals[vals.length - 1]), vals.length > 2 ? x + step : x, from, vals[vals.length - 1] - vals[0], view);
     },
     /** What a row of dimrows.js draws with, its figures counted in `view`. */
-    row: (dir, view) => ({ P: S.P, T: S.T, rec: (value, extra) => dims.push({ dir, value, view, ...extra }) }),
+    row: (dir, view) => ({ P: S.P, T: S.T, rec: (value, extra) => dims.push({ dir, value, view, ...extra }), dim: (d, from, line, a, b, value) => ({ dim: ++nDim, dimRow: { ...dimRec(d, from, value, b - a), line, a, b } }) }),
     label(s, x, y, h = 2.2, o = {}) { S.T(s, x, y, h, o); labels.push(s); S.taken.push(textBox(s, x, y, h, o)); },
     /**
      * Places a label at the first candidate [x, y, o] clear of the labels placed before and of the lines drawn. With none,

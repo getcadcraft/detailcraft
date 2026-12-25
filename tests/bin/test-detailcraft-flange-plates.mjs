@@ -135,7 +135,7 @@ for (const rot of [0, 90]) {
   ok(/45\.00/.test(Nc.writeNc1(c.top, { mark: 'p1' })) && !/45\.00/.test(Nc.writeNc1(f.top, { mark: 'p1' })), tag + ': the bevel is in the NC file');
   const set = drawn(c.m, c.b, c.k), fd = set.find((s) => s.kind === 'field'), asm = set.find((s) => s.id === 'assembly:' + c.k.asmMark.get(c.id.c));
   ok(texts(fd).includes('CJP TYP.') && texts(asm).filter((s) => s === 'CJP').length === 2 && texts(asm).some((s) => /^Complete joint penetration weld \(CJP\), 45° bevel, 6 mm root opening, on a steel backing bar/.test(s)), tag + ' CJP: symbols and notes', texts(asm).filter((s) => /CJP/.test(s)).join(' | '));
-  const say = (x) => [Ks.kissFile(x.m.state, x.b, x.k, { date: new Date(1970, 0, 1, 1, 0, 0) }).text, Wl.weldCsv(Wl.weldRows(x.m.state, x.b, x.k))]; ok(/,CJP/.test(say(c)[0]) && /CJP groove/.test(say(c)[1]) && /,PJP/.test(say(p)[0]) && /PJP groove/.test(say(p)[1]), tag + ': KISS and the weld list name the kinds');
+  const say = (x) => [Ks.kissFile(x.m.state, x.b, x.k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text, Wl.weldCsv(Wl.weldRows(x.m.state, x.b, x.k))]; ok(/,CJP/.test(say(c)[0]) && /CJP groove/.test(say(c)[1]) && /,PJP/.test(say(p)[0]) && /PJP groove/.test(say(p)[1]), tag + ': KISS and the weld list name the kinds');
   const notes = texts(asm).filter((s) => /-G\d/.test(s)); ok(notes.length === at, tag + ': each beveled edge noted once', notes.join(' | '));
   const ps = drawn(p.m, p.b, p.k).flatMap(texts); ok(ps.includes('12(9)') && ps.some((s) => /\(PJP\) 12\(9\), 45° bevel/.test(s)), tag + ' PJP: 12(9) at the symbol and in the notes');
 }
@@ -206,11 +206,11 @@ for (const rot of [0, 90]) {
   const of = (m) => {
     const b = build(m.state), k = markParts(b);
     return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items, s.dims, s.welds, s.prints])), shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
-      ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1970, 0, 1, 1, 0, 0) }).text), file: sum(m.state.connections) };
+      ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text), file: sum(m.state.connections) };
   };
   const sample = sampleModel(), BEFORE = {
-    plain: { marks: '56e8a341023c', sheets: '7acf00bdc41c', shop: '621e89eb940f', nc: 'ae18d338f89d', ifc: '9372036ea3ff', welds: '0683cfd28224', kiss: '7b5da2ebe2e4', file: 'f8b69a0c5715' },
-    sample: { marks: '11afea7792c4', sheets: '95ed4ed789f8', shop: '6e7ffe143a4b', nc: '385630643b09', ifc: '8305986df6cd', welds: 'db52aa4b6732', kiss: '15a9cdbaace5', file: '7539750e58f6' },
+    plain: { marks: '56e8a341023c', sheets: 'ac2e2cbb5f2c', shop: '3e01da8df3d3', nc: 'ae18d338f89d', ifc: 'bbe196d54a4c', welds: '0683cfd28224', kiss: '7b5da2ebe2e4', file: 'f8b69a0c5715' },
+    sample: { marks: '11afea7792c4', sheets: 'dd04911ee73b', shop: 'dc2b2478ef1c', nc: '385630643b09', ifc: '6db2f868b65f', welds: 'db52aa4b6732', kiss: '15a9cdbaace5', file: '7539750e58f6' },
   };
   const now = { plain: of(plain), sample: of(sample.state ? sample : new Md.Model(sample)) };
   if (process.argv.includes('--sums')) console.log(JSON.stringify(now));

@@ -5,7 +5,7 @@
  *   spacings(vals) → [{ a, b, n, label, each }]   the spaces between sorted positions: equal ones in a row become one, "3 @ 75 = 225"
  *   spread(at, gap, lo, hi) → [number]            the same places pushed apart to at least `gap`, each as near its own as it can be
  *   rowH(draw, o) / rowV(draw, o) → number        draws the row; returns how far out it reaches (paper mm), for what comes after it
- *     draw = { P(points, style), T(text, x, y, h, opts), rec(value, extra) }
+ *     draw = { P(points, style), T(text, x, y, h, opts), rec(value, extra), dim?(dir, from, line, a, b, value) → opts for the figure }
  *     o = { vals (model mm, sorted), at (model → paper), line (the dimension line), from (the extension lines' start), ord, lo, hi }
  *     ord: 'always' | 'need' = running positions from the first station under the row, always or only when a figure has no room
  *
@@ -73,6 +73,8 @@ function plan({ vals, at, ord }) {
   const tight = segs.some((s) => !s.fits && !s.out && !s.beside);
   return { segs, running: vals.length > 2 && (ord === 'always' || (ord === 'need' && tight)) };
 }
+/** What makes a figure of the row a DIMENSION in DWG and DXF (dwgout.js), where the sheet asks for it: it carries what it measures. */
+const measured = (draw, s, dir, from, line) => (s.n === 1 && Math.abs(Number(s.label) - (s.b - s.a)) > 0.5 ? {} : draw.dim?.(dir, from, line, s.p, s.q, s.b - s.a) || {});   // a figure rounded with its chain (up to 1 off its own space) stays text
 const record = (draw, s) => { for (let i = 0; i < s.n; i++) draw.rec(s.n > 1 ? Math.round(s.each) : Number(s.label), s.n > 1 ? { run: s.label } : {}); };
 
 /** Where a figure's middle goes along the line; null = no room for it. */
@@ -86,7 +88,7 @@ export function rowH(draw, o) {
   for (const s of segs) {
     record(draw, s);
     const c = place(s);
-    if (c !== null) T(s.label, c, y + 0.8, H, { align: 'center' });
+    if (c !== null) T(s.label, c, y + 0.8, H, { align: 'center', ...measured(draw, s, 'h', from, y) });
   }
   if (!running) return y - 1.5;
   const text = vals.map((v) => String(Math.round(v - vals[0])));
@@ -103,7 +105,7 @@ export function rowV(draw, o) {
   for (const s of segs) {
     record(draw, s);
     const c = place(s);
-    if (c !== null) T(s.label, x - 0.8, c, H, { align: 'center', rot: Math.PI / 2 });
+    if (c !== null) T(s.label, x - 0.8, c, H, { align: 'center', rot: Math.PI / 2, ...measured(draw, s, 'v', from, x) });
   }
   if (!running) return x + sg * 1.5;
   const text = vals.map((v) => String(Math.round(v - vals[0])));

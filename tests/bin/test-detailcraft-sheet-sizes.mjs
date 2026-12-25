@@ -74,7 +74,7 @@ const two = look(m.state);
 // ---- nothing asked for: the sheets are as they were
 {
   // each sheet's content hash as the code before this change gives it (recorded from that code)
-  const was = { A3: 'AF6C0211 DD13B2E1 B6E9A0B8 641C9C58 EC6369A8 7B7E00D5 FFA8EF72 8490BDED CDFB0CD8 E837A238 25A71651 281CF56E 8DDEAC1A', 'ANSI-C': '17866DBD 1463B47A 7E5B524A F5924D87 4056A08E D003EB1E DA3C7966 D2F2B969 9E81C410 D66C167C CDE9D266 AEDF19AD 39F69B6A' };
+  const was = { A3: 'AF6C0211 DD13B2E1 B6E9A0B8 641C9C58 EC6369A8 7B7E00D5 FFA8EF72 8490BDED CDFB0CD8 7106C310 297F9918 E31760BF 8DDEAC1A', 'ANSI-C': '17866DBD 1463B47A 7E5B524A F5924D87 4056A08E D003EB1E DA3C7966 D2F2B969 9E81C410 1AB43D02 4E708961 264622CE 39F69B6A' };
   for (const [paper, h] of Object.entries(was)) ok(setOf(sample, { paper }).sheets.map((s) => s.hash).join(' ') === h, paper + ': an issued sheet does not show as changed');
   const same = (a, b) => JSON.stringify(a.sheets || a) === JSON.stringify(b.sheets || b);
   ok(same(setOf(sample), setOf(sample, { paper: 'A3' })) && same(shopOf(sample), shopOf(sample, { paper: 'A3' })), 'A3 is what you get without asking');

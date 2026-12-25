@@ -80,7 +80,10 @@ export function dimsOf(sheet) {
     else pieces.set(it.dim, [it]);
   }
   const dims = [...pieces.values()].map((parts) => {
-    const line = parts.find((i) => i.dimRec), word = parts.find((i) => i.k === 'text'), { dir, from, lfac } = line.dimRec, h = dir === 'h';
+    const word = parts.find((i) => i.k === 'text');
+    // a figure of a row (dimrows.js): the row's lines are drawn once for all of it, so its own length of the line goes into its dimension
+    if (word.dimRow) { const { dir: d, line: l, a: p, b: q } = word.dimRow; parts.unshift({ k: 'path', pts: d === 'h' ? [[p, l], [q, l]] : [[l, p], [l, q]], w: 0.18, dash: null, closed: false, fill: false, dim: word.dim, dimRec: word.dimRow }); }
+    const line = parts.find((i) => i.dimRec), { dir, from, lfac } = line.dimRec, h = dir === 'h';
     const [a, b] = line.pts, x1 = h ? [a[0], from] : [from, a[1]], x2 = h ? [b[0], from] : [from, b[1]];
     const measure = Math.abs(h ? b[0] - a[0] : b[1] - a[1]) * lfac;
     const mid = h ? [word.x, word.y + word.h * CAP / 2] : [word.x - word.h * CAP / 2, word.y];

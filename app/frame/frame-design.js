@@ -89,7 +89,7 @@ function gradeNamed(code, mat) {
 
 /** The steel one member is checked with: its own override, else the grade its material names, else the project's grade. */
 export function memberSteel(model, m, design) {
-  const mat = model.materials.find((q) => q.id === m.material), shape = model.sections.find((s) => s.id === m.section)?.shape;
+  const mat = (model.materials || []).find((q) => q.id === m.material), shape = (model.sections || []).find((s) => s.id === m.section)?.shape;
   if (mat && !(mat.E > 150000)) return { error: 'not-steel' };
   const grade = design.overrides?.[m.id]?.grade || gradeNamed(design.code, mat);
   if (grade === null) return { error: 'grade-other' };

@@ -173,7 +173,7 @@ const ipe = (tx, L = 3000, y = 0) => tx.addMember({ type: 'beam', profile: 'IPE3
   const sheets = JSON.stringify(Sh.shopSet(off.built, off.marks));
   const ifc = writeIfc(m.state, off.built, off.marks, null, {}).split('\n').filter((l) => /^#\d+=IFC(BEAM|COLUMN|PLATE|EXTRUDEDAREASOLID|CARTESIANPOINT|PROPERTYSINGLEVALUE)\(/.test(l)).map((l) => l.replace(/'[0-9A-Za-z_$]{22}'/g, '')).join('\n');
   const got = { marks: sum(JSON.stringify([[...off.marks.partMark.values()], [...off.marks.asmMark.values()]])), nc: sum(JSON.stringify(off.files)), sheets: sum(sheets), ifc: sum(ifc) };
-  eq(got, { marks: '0f4ce2abbc7adc68', nc: 'db36ad71bff87d05', sheets: '121ad4338bef5c52', ifc: 'f7e9d69ab4526147' }, 'marks, NC files, shop drawings and IFC as before');
+  eq(got, { marks: '0f4ce2abbc7adc68', nc: 'db36ad71bff87d05', sheets: 'c5113bf2ae2ce346', ifc: 'f7e9d69ab4526147' }, 'marks, NC files, shop drawings and IFC as before');
   eq(no.files, off.files, 'the setting off is the same as never set');
   // and with it on, the file is the old one with blocks added before EN
   ok(names.every((n) => on.files[n].replace(/\r\n(KO|SI)\r\n[^]*(?=\r\nEN\r\n)/, '') === off.files[n]), 'on: the same file but for the markings');

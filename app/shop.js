@@ -56,9 +56,9 @@ export function shopDrawing(part0, info = {}) {
   const items = [], dims = [];
   let nDim = 0;   // each dimension's pieces carry its number, its line what it measures (dwgout.js)
   const P = (pts, o = {}) => items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) });
-  const T = (s, x, y, h = 2.5, o = {}) => items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}) });
+  const T = (s, x, y, h = 2.5, o = {}) => items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRow ? { dimRow: o.dimRow } : {}) });
   const C = (c, r, o = {}) => items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null });
-  const draw = (dir) => ({ P, T, rec: (value, extra) => dims.push({ dir, value, label: String(value), ...extra }) });   // a row of dimrows.js
+  const draw = (dir) => ({ P, T, rec: (value, extra) => dims.push({ dir, value, label: String(value), ...extra }), dim: (d, from, line, a, b, value) => ({ dim: ++nDim, dimRow: { ...dimRec(d, from, value, b - a), line, a, b } }) });   // a row of dimrows.js
   const thin = { w: 0.18 }, hidden = { w: 0.18, dash: [1.5, 1] }, center = { w: 0.13, dash: [4, 1, 0.6, 1] };
 
   /** Horizontal dimension between paper x1 and x2 at paper y; value in model mm. */
@@ -194,7 +194,8 @@ export function shopDrawing(part0, info = {}) {
     for (const [face, vals] of same ? [['both', top]] : [['top', top], ['bottom', bottom]]) {
       if (vals.length < 3) continue;
       const line = under - (under === fy(-bf / 2) ? 7 : 5);
-      under = rowH(draw('h'), { vals, at: ex, line, from: under === fy(-bf / 2) ? under - 1 : line + 1.5, ord: 'always', ...endsX });
+      // on a short sheet the row is down at the title block (to 64 mm): running positions only where a figure has no room
+      under = rowH(draw('h'), { vals, at: ex, line, from: under === fy(-bf / 2) ? under - 1 : line + 1.5, ord: !SHEET.strip && line < 70 ? 'need' : 'always', ...endsX });
       if (!same) T(t('shopdwg.row.' + face), ex(0) - 3, line - 4, 1.9, { align: 'right' });
     }
   }
