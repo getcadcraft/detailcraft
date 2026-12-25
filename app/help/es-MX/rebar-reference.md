@@ -46,7 +46,7 @@ Si el gancho de una barra de malla no cabe en el peralte de la zapata dentro del
 
 ## Formas
 
-DetailCraft guarda tres formas. La tabla de doblado las imprime como códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Configuración de DetailCraft](topic:settings) ({{ui:Varilla}}).
+Las barras de zapata tienen tres formas. La tabla de doblado las imprime como códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Configuración de DetailCraft](topic:settings) ({{ui:Varilla}}).
 
 | Código | Forma | Dimensiones |
 |---|---|---|
@@ -55,6 +55,8 @@ DetailCraft guarda tres formas. La tabla de doblado las imprime como códigos de
 | U | Dos dobleces de 90° del mismo lado | A = tramo central, B y C = las dos patas, de exterior a exterior |
 
 Las barras de malla con {{ui:Ganchos en los extremos}} activado son U; si no, S. Las barras de arranque con {{ui:Gancho en la parte inferior}} activado son L; si no, S.
+
+Los estribos y amarres cerrados de vigas y columnas son de forma T, o T90 cuando sus ganchos son de 90° en lugar de 135°: A y B son el ancho y el alto exteriores, C la cola recta del gancho.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|

@@ -42,18 +42,49 @@ Seleccione el elemento (en la vista o por su nombre en la pestaña {{ui:Concreto
 
 Cada cambio es un paso de deshacer. Un cambio que no se puede construir se rechaza y la barra de estado indica por qué, por ejemplo: «El vano no cabe dentro del elemento con su recubrimiento».
 
-Los estribos y amarres son cerrados, con ambos ganchos en una misma esquina. Las barras de una viga entran en la columna de concreto en sus extremos hasta la cara lejana de la columna menos el recubrimiento; donde no hay columna, indique la {{ui:Longitud de apoyo al inicio (mm)}} y la del final.
+Los estribos y amarres son cerrados, con ambos ganchos en una misma esquina; la separación menor cubre al menos la longitud de la zona extrema que usted escribe. Las barras de una viga entran en la columna de concreto en sus extremos hasta la cara lejana de la columna menos el recubrimiento; donde no hay columna, indique la {{ui:Longitud de apoyo al inicio (mm)}} y la del final.
+
+### Distribuir por una regla
+
+Junto a cada campo de separación, **Distribuir por** dice cómo se colocan las barras a lo ancho (o, para estribos y amarres, en una zona de extremo o en el centro):
+
+- **Separación máxima**: la menor cantidad de barras con una separación no mayor que el número que escribe. Así se colocaban siempre las barras, de modo que los archivos guardados antes de esto se abren sin cambios.
+- **Número fijo**: esa cantidad de barras, repartidas por igual de la primera a la última. Una malla necesita al menos dos; una zona puede tener una.
+- **Número a una separación**: esa cantidad de barras a la separación escrita desde el inicio. Si no caben, el formulario dice cuántas caben y mientras tanto se usa la separación escrita.
+- **Separación libre mínima**: la mayor cantidad de barras que caben con al menos esa separación libre entre ellas (se toma en cuenta el diámetro de la barra). Si no caben ni dos barras, se usa la separación escrita y un mensaje lo indica.
+
+La línea **Resultado** muestra la cantidad y la separación real, por ejemplo "7 barras a 183 mm". Cuando la losa o la viga cambian de tamaño, la cantidad sigue la regla. Las verificaciones de separación libre y de separación máxima usan la separación real, y la tabla de doblado muestra el peso de cada marca. La regla se guarda en el archivo solo cuando no es la separación máxima habitual. Colocar barras a mano en 3D o a lo largo de una trayectoria 3D todavía no está implementado.
+
+**Barras principales de viga.** Las barras superior e inferior de una viga tienen {{ui:Distribuir por}} junto al número: **Número escrito** (como antes) o **Separación libre mínima**. Con la separación libre, la cantidad es la mayor cantidad de barras que caben a lo ancho dentro del recubrimiento y los estribos, contando el diámetro de la barra, y **Resultado** muestra por ejemplo "5 barras a 61 mm". Haga la viga más ancha y la cantidad sube; la verificación de separación libre, la longitud de traslape y el peso de la tabla de doblado usan esa cantidad y la separación real. Si no caben ni dos barras, se usa la cantidad escrita y un mensaje lo indica. La regla se guarda solo cuando usted la elige; los archivos antiguos se abren tal como estaban. El número fijo y el número a una separación no se ofrecen para las barras principales de viga (el campo de cantidad ya es eso).
 
 ## Traslapes y anclaje
 
-Las barras más largas que la {{ui:Longitud de varilla comercial (mm)}} (12000 de inicio) se cortan en piezas de igual longitud, traslapadas. La tabla {{ui:Traslapes y anclaje}} enumera cada traslape y cada anclaje: lo que se requiere, con la cláusula y sus términos, y lo que tiene el detalle.
+Las barras más largas que la {{ui:Longitud de varilla comercial (mm)}} (12000 de inicio) se cortan en piezas, traslapadas. Los {{ui:Traslapes de los grupos de barras}} bajo las propiedades del elemento fijan dónde van los traslapes (vea "Dónde van los traslapes"). La tabla {{ui:Traslapes y anclaje}} enumera cada traslape y cada anclaje: lo que se requiere, con la cláusula y sus términos, y lo que tiene el detalle.
 
 - Una longitud de traslape de 0 significa «según se requiera»: la longitud que da la norma, redondeada hacia arriba a 25 mm.
+- Las varillas horizontales de un muro se traslapan como varillas superiores (ACI 318-19 ψt = 1.3, EN 1992-1-1 mala adherencia), porque tienen más de 300 mm de concreto fresco debajo.
+- En una viga, la pieza traslapada va pegada a la otra hacia la mitad del peralte, para no chocar con la varilla vecina ni con el estribo.
 - Escriba su propia longitud de traslape para usarla en su lugar. Si es menor que la requerida, es un problema (vea abajo) y se marca con * en la tabla.
 - El anclaje se mide desde la cara del apoyo hasta el extremo de la barra dentro del apoyo. Una viga sin apoyo conocido lo indica en lugar de verificarlo.
 - Una columna apoyada en una zapata se traslapa con las barras de arranque de la zapata, y con otra columna, con las barras de esa columna: su traslape también se verifica.
 
-**ACI 318-19** (SI): barras rectas en tensión 25.4.2.3 (la tabla, con ψt, ψe, ψg, λ), ganchos estándar 25.4.3.1 (se toman ψr 1.6 y ψo 1.25 salvo que se conozcan otros valores), barras en compresión 25.4.9.2, traslapes en tensión 25.5.2.1 (Clase B, o Clase A en la configuración), traslapes en compresión 25.5.5.1.
+### Dónde van los traslapes
+
+{{ui:Traslapes en un grupo de barras}} ofrece tres patrones. Se aplican a las barras superior e inferior de una viga, a las barras de una columna y a las barras de una losa o un muro.
+
+- {{ui:A separaciones iguales}}: todas las barras del grupo se traslapan en las mismas secciones, repartidas por igual a lo largo del tramo (como antes).
+- {{ui:Escalonados}}: una de cada dos barras se traslapa más adelante, a 1.3 longitudes de traslape de su vecina, de modo que no se traslapan a la vez más de la mitad de las barras. La longitud de traslape se calcula para esa proporción. En EN 1992-1-1 son ρ1 y α6 de 8.7.3 (la mitad de las barras: α6 = 1.41 en lugar de 1.5). En ACI 318-19 la proporción no cambia la longitud: la clase fijada en Configuración se mantiene, y la Clase A queda a su elección solo cuando se traslapa como máximo la mitad de las barras y el acero dispuesto es al menos el doble del requerido (DetailCraft no conoce el acero requerido). La tabla de doblado enumera entonces las dos longitudes de corte con una marca cada una, y el peso cuenta todos los traslapes.
+- {{ui:En posiciones}}: escriba los lugares de los centros de traslape, en milímetros a lo largo del miembro desde su inicio (una viga desde su inicio, una columna desde su base, una losa o un muro a lo largo de la barra desde el borde). Todas las barras se traslapan allí. También puede arrastrar un traslape: vea abajo. Un lugar fuera de las barras o a menos de un traslape de otro no se usa y se lista en las verificaciones; si las piezas siguen siendo más largas que la longitud comercial, también se lista.
+
+**Arrastrar un traslape en la vista.** Seleccione una viga; cada traslape muestra un agarre (una bola naranja sobre la barra). Púlselo y arrastre a lo largo de la barra: el traslape conserva su longitud y se mueve con el puntero, en pasos de 5 mm. Se detiene, y la línea de estado dice por qué, en una zona sin traslapes (para esa capa), en el extremo de la barra o a una longitud de traslape del siguiente traslape. Al soltar, el plan de traslapes pasa a {{ui:En posiciones}} con el nuevo lugar escrito en la lista, en un solo paso de deshacer. La lista contiene los lugares de los traslapes de esa capa y se aplica a todas las barras de la viga, así que arrastrar un traslape de un grupo escalonado hace que todas las barras se traslapen en esos lugares. Solo vigas; las columnas, losas y muros se cambian escribiendo los lugares. El agarre necesita una vista que no mire de frente a lo largo de la barra.
+
+{{ui:Marcar una zona sin traslapes}} agrega una zona (desde, hasta y las barras que cubre: todas, superiores o inferiores), para el centro de las barras inferiores de una viga o los extremos de una columna. Los traslapes quedan fuera de ella: un traslape que toca una zona se mueve al lugar más cercano, en pasos de 25 mm, donde cada pieza sigue dentro de la longitud comercial. Un traslape que no puede se lista en las verificaciones con su lugar y se queda donde estaba. Una zona puede acercar los traslapes de dos vecinos a menos de la distancia de escalonamiento.
+
+{{ui:Las barras traslapadas se dibujan}} elige {{ui:Lado a lado}} (la pieza traslapada queda a un diámetro de barra junto a la otra), {{ui:Una línea, con una marca en cada extremo del traslape}} o {{ui:Una línea, con una marca de traslape}}. Esto también fija dónde se sitúan las barras en la vista 3D y en el archivo IFC, y las marcas se dibujan en la vista y en el plano de taller; las longitudes de corte y los pesos no cambian.
+
+No cubierto: barras acodadas en un traslape, empalmes mecánicos y soldados, traslapes en barras que siguen una curva o una forma libre.
+
+**ACI 318-19** (SI): barras rectas en tensión 25.4.2.3 (la tabla, con ψt, ψe, ψg, λ), ganchos estándar 25.4.3.1 (se toman ψr 1.6 y ψo 1.25 salvo que se conozcan otros valores), barras en compresión 25.4.9.2, traslapes en tensión 25.5.2.1 (Clase B, o Clase A en la configuración), traslapes en compresión 25.5.5.1 (con fy mayor de 550 MPa, no menos que el traslape en tensión).
 
 **EN 1992-1-1**: anclaje 8.4.4 con fbd de 8.4.2 (adherencia buena o mala), traslapes 8.7.3 con α6 para cada barra traslapada en una misma sección. γc, γs y αct inician con los valores recomendados; configure los de su anexo nacional.
 
@@ -92,9 +123,9 @@ No se conoce el tamaño del agregado, así que la separación libre se verifica 
 
 ## Vanos, refuerzos y barras de borde
 
-Elija {{ui:Agregar un vano}} debajo de una losa o muro seleccionado e indique su ubicación y su tamaño. Las barras que cruza se detienen a un recubrimiento de su borde. Los {{ui:Refuerzos de abertura}} se agregan a cada lado, en la misma capa, con la mitad del área de las barras cortadas, y se prolongan una longitud de anclaje más allá del vano. Esa es la regla de inicio de DetailCraft, no una cláusula de norma: cambie los {{ui:Refuerzos de abertura}} por los del ingeniero. No se agregan barras de esquina.
+Elija {{ui:Agregar un vano}} debajo de una losa o muro seleccionado e indique su ubicación y su tamaño. Las barras que cruza se detienen a un recubrimiento de su borde. Los {{ui:Refuerzos de abertura}} se agregan a cada lado, en la misma capa, con la mitad del área de las barras cortadas, y se prolongan una longitud de anclaje más allá del vano. Esa es la regla de inicio de DetailCraft, no una cláusula de norma: cambie los {{ui:Refuerzos de abertura}} por los del ingeniero. No se agregan barras de esquina. Cuando el borde de la losa o del muro no deja lugar para un refuerzo, o corta su longitud más allá del vano, las verificaciones lo dicen.
 
-Las barras en U alrededor de los bordes libres de una losa y en los extremos de un muro tienen patas de una longitud de traslape.
+Las barras en U alrededor de los bordes libres de una losa y en los extremos de un muro tienen patas de una longitud de traslape. En los extremos de un muro van a la separación de las barras horizontales que cierran.
 
 ## Marcas de barra y tabla de doblado
 

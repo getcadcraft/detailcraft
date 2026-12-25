@@ -185,13 +185,16 @@ function matLayout(w, spec, db, issues, role) {
 /** n positions evenly from a to b (n ≥ 2). */
 const spread = (a, b, n) => (n <= 1 ? [(a + b) / 2] : Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1)));
 
+/** Steps of es that cover an end zone of length zl: the last one stands at its end or past it. */
+const endSteps = (zl, es) => Math.max(1, Math.ceil(zl / es - 1e-9));
 /** Station list for stirrups / ties between x0 and x1: end zones at es over zl, the middle at s or less. */
 export function stations(x0, x1, zl, es, s, rules = {}, db = 0, issues = null) {
   if (x1 < x0) return [];
   const span = x1 - x0;
   if (rules.ends || rules.mid) return stationsByRule(x0, x1, zl, es, s, rules, db, issues);
   if (span <= 2 * zl) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
-  const nEnd = Math.max(1, Math.floor(zl / es + 1e-9));
+  const nEnd = endSteps(zl, es);
+  if ((2 * nEnd + 1) * es >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }   // the two end zones meet, or leave less than one step
   const a = [], b = [];
   for (let i = 0; i <= nEnd; i++) { a.push(x0 + i * es); b.push(x1 - i * es); }
   const m0 = a[a.length - 1], m1 = b[b.length - 1];
@@ -222,11 +225,13 @@ function stationsByRule(x0, x1, zl, es, s, rules, db, issues) {
     return setOut(null, { length, s: sp, db, min });
   };
   if (span <= 2 * zl) { const r = by(rules.ends, span, es, 2, 'ends'); return r.pos.map((p) => x0 + p); }
-  const ep = rules.ends ? by(rules.ends, zl, es, 1, 'ends').pos : Array.from({ length: Math.max(1, Math.floor(zl / es + 1e-9)) + 1 }, (_, i) => i * es);   // no end rule: today's steps
+  const ep = rules.ends ? by(rules.ends, zl, es, 1, 'ends').pos : Array.from({ length: endSteps(zl, es) + 1 }, (_, i) => i * es);   // no end rule: the usual steps
+  const least = rules.ends ? Math.min(es, db + 25) : es;   // a gap between the zones under this has no two stirrups on one another
+  if (2 * ep[ep.length - 1] + least >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
   const a = ep.map((p) => x0 + p), b = ep.map((p) => x1 - p);
   const m0 = a[a.length - 1], m1 = b[b.length - 1], gap = m1 - m0;
   const mid = [];
-  if (rules.mid) { const r = by(rules.mid, gap, s, 2, 'middle'); for (let i = 1; i < r.n - 1; i++) mid.push(m0 + r.pos[i]); }
+  if (rules.mid) { const r = by(rules.mid, gap, s, 2, 'middle'); const on = Math.max(db, 1e-6); for (const p of r.pos) if (p >= on && p <= gap - on) mid.push(m0 + p); }   // a place on the end zones' first or last stirrup is that one
   else { const nm = Math.ceil(gap / s - 1e-9); for (let i = 1; i < nm; i++) mid.push(m0 + gap * i / nm); }
   return [...a, ...mid, ...b.reverse()];
 }
@@ -259,6 +264,10 @@ function collector(bars, settings) {
     },
   };
 }
+
+/** A horizontal bar with `below` mm of concrete cast under it in a member `h` mm high: ACI 318-19 25.4.2.5 (ψt, more than 300 mm) or
+ *  EN 1992-1-1 Figure 8.2 (poor bond: past the lowest 250 mm; in members over 600 mm, the top 300 mm). */
+function castAbove(settings, below, h) { return settings.code === 'ec2' ? (h > 600 ? h - below < 300 : h > 250 && below > 250) : below > 300; }
 
 /** The design-code options of a bar in a situation (anchorage.js `o`). */
 export function codeOpts(settings, extra = {}) {
@@ -347,7 +356,7 @@ export function elementBars(el, ctx) {
         if (r.ok) ys = r.pos.map((p) => -yMax + p); else setIssues.push({ where: role, code: r.code, vars: r.vars });
       }
       const nUse = ys.length;
-      const topBar = role === 'top' && el.h - (c + st.db + b.db / 2) > 300;   // ACI ψt / EN poor bond: more than 300 mm of concrete below
+      const topBar = role === 'top' && castAbove(S, el.h - (c + st.db + b.db / 2), el.h);
       const clear = nUse > 1 ? (2 * yMax) / (nUse - 1) - b.db : Infinity;
       const o = codeOpts(S, { top: topBar, cover: c + st.db, clear, confined: true });
       const share = lapShare(LP, nUse);
@@ -366,12 +375,12 @@ export function elementBars(el, ctx) {
           const pc = runs[bi].pieces[k];
           if (!pc) return;
           const shape = hk && (pc.first || pc.last) ? (pc.first && pc.last ? 'U' : 'L') : 'S';
-          const yy = y + (sideBySide && k % 2 ? -Math.sign(y || 1) * b.db : 0);   // a lapped piece sits beside the one it laps (toward the middle)
+          const zz = zc + (sideBySide && k % 2 ? hookDir * b.db : 0), leg = Math.min(legV + Math.abs(zz - zc), room - b.db / 2);   // a lapped piece lies against the one it laps, toward the beam's middle: beside it there may be another bar, or the stirrup
           const pts = [];
-          if (hk && pc.first) pts.push(P(pc.s + b.db / 2, yy, zc + hookDir * legV), P(pc.s + b.db / 2, yy, zc));
-          else pts.push(P(pc.s, yy, zc));
-          if (hk && pc.last) pts.push(P(pc.e - b.db / 2, yy, zc), P(pc.e - b.db / 2, yy, zc + hookDir * legV));
-          else pts.push(P(pc.e, yy, zc));
+          if (hk && pc.first) pts.push(P(pc.s + b.db / 2, y, zc + hookDir * leg), P(pc.s + b.db / 2, y, zz));
+          else pts.push(P(pc.s, y, zz));
+          if (hk && pc.last) pts.push(P(pc.e - b.db / 2, y, zz), P(pc.e - b.db / 2, y, zc + hookDir * leg));
+          else pts.push(P(pc.e, y, zz));
           if (shape === 'L' && pc.first) pts.reverse();   // the main leg first, the hook at its far end (as rebar.js draws L)
           C.add(role, spec.bar, shape, pts, rcB, { piece: k });
         });
@@ -395,7 +404,13 @@ export function elementBars(el, ctx) {
     if (el.skin.n > 0) {
       const sb = bars.get(el.skin.bar), y = el.w / 2 - c - st.db - sb.db / 2;
       const zs = spread(-el.h + c + st.db + bb.db, -c - st.db - tb.db, el.skin.n + 2).slice(1, -1);
-      for (const z of zs) for (const yy of [-y, y]) C.add('skin', el.skin.bar, 'S', [P(x0, yy, z), P(x1, yy, z)], bend(sb, 'main').rc);
+      const req = lapLen(sb, { ...codeOpts(S, { cover: c + st.db, clear: zs.length > 1 ? zs[1] - zs[0] - sb.db : Infinity, confined: true, top: castAbove(S, el.h + zs[zs.length - 1], el.h) }), lapPct: 100 }), lapUse = roundUp(req.value);
+      const run = planRun({ x0, x1, stock: S.stock, lapL: lapUse, plan: LP, role: 'skin', pieces });   // longer than the stock bar: in pieces, lapped, as the main bars
+      noteIssues(run.issues, 'skin');
+      for (const z of zs) for (const yy of [-y, y]) {
+        run.pieces.forEach((pc, k) => { const q = yy - (sideBySide && k % 2 ? Math.sign(yy) * sb.db : 0); C.add('skin', el.skin.bar, 'S', [P(pc.s, q, z), P(pc.e, q, z)], bend(sb, 'main').rc, { piece: k }); });
+        run.centres.forEach((cx) => noteLap({ role: 'skin', bar: el.skin.bar, req: req.value, provided: lapUse, auto: true, clause: req.clause, terms: req.terms, kind: 'tension', noLap: req.noLap, share: 100 }, cx));
+      }
       info.skin = { zs };
     }
     // stirrups
@@ -403,8 +418,8 @@ export function elementBars(el, ctx) {
     const wc = el.w - 2 * c - st.db, hc = el.h - 2 * c - st.db;
     const xs = stations(supInfo[0].near + el.stir.first, supInfo[1].near - el.stir.first, el.stir.ends.len, el.stir.ends.s, el.stir.s, { ends: el.stir.ends.rule, mid: el.stir.rule }, st.db, setIssues);
     for (const x of xs) {
-      const pts = closedTie(P(x, 0, -el.h / 2), ex, ey, ez, wc, hc, tail.value + rcS * Math.tan((el.stir.hook === 90 ? 45 : 67.5) * Math.PI / 180), st.db);
-      C.add('stir', el.stir.bar, 'T', pts, rcS);
+      const pts = closedTie(P(x, 0, -el.h / 2), ex, ey, ez, wc, hc, tail.value + rcS * Math.tan((el.stir.hook === 90 ? 45 : 67.5) * Math.PI / 180), st.db, el.stir.hook);
+      C.add('stir', el.stir.bar, el.stir.hook === 90 ? 'T90' : 'T', pts, rcS);
     }
     info.stations = xs; info.setIssues = setIssues; info.trueS = trueSpacing(xs, supInfo[0].near + el.stir.first, supInfo[1].near - el.stir.first, el.stir.ends.len); info.tail = tail; info.d = el.h - c - st.db - bb.db / 2;
   } else if (el.kind === 'column') {
@@ -450,7 +465,7 @@ export function elementBars(el, ctx) {
     if (el.top === 'splice') laps.push({ role: 'long', bar: el.long.bar, at: r1(H + lapUse / 2), above: true, req: lapReq.value, provided: lapUse, auto: !(el.lap > 0), clause: lapReq.clause, terms: lapReq.terms, kind: o.compression ? 'compression' : 'tension', noLap: lapReq.noLap });
     const rcS = bend(tb, 'tie').rc, tail = hookTail(tb, el.ties.hook, S.code, 'tie');
     const zs = stations(el.ties.first, H - el.ties.first, el.ties.ends.len, el.ties.ends.s, el.ties.s, { ends: el.ties.ends.rule, mid: el.ties.rule }, tb.db, setIssues);
-    for (const z of zs) C.add('tie', el.ties.bar, 'T', closedTie(P(0, 0, z), ez, ex, ey, el.w - 2 * c - tb.db, el.d - 2 * c - tb.db, tail.value + rcS * Math.tan((el.ties.hook === 90 ? 45 : 67.5) * Math.PI / 180), tb.db), rcS);
+    for (const z of zs) C.add('tie', el.ties.bar, el.ties.hook === 90 ? 'T90' : 'T', closedTie(P(0, 0, z), ez, ex, ey, el.w - 2 * c - tb.db, el.d - 2 * c - tb.db, tail.value + rcS * Math.tan((el.ties.hook === 90 ? 45 : 67.5) * Math.PI / 180), tb.db, el.ties.hook), rcS);
     info.stations = zs; info.setIssues = setIssues; info.trueS = trueSpacing(zs, el.ties.first, H - el.ties.first, el.ties.ends.len); info.positions = pos; info.clear = Math.min(clearW, clearD); info.lap = { req: lapReq, use: lapUse }; info.tail = tail;
   } else {
     panelBars(el, ctx, C, laps, info, { LP, marks, noteIssues, noteLap, withShare, sideBySide, setIssues });
@@ -500,7 +515,6 @@ function panelBars(el, ctx, C, laps, info, W) {
       const d = outer ? ly.cover + db / 2 : ly.cover + bu.db + db / 2;
       return ly.face === 0 ? d : t - d;
     };
-    const top = !wall && ly.face === 1 && t - (ly.cover + bu.db) > 300;
     const L = { face: ly.face, dirs: {} };
     for (const dir of ['u', 'v']) {
       const spec = ly[dir], b = bars.get(spec.bar), outer = dir === 'u';
@@ -508,6 +522,7 @@ function panelBars(el, ctx, C, laps, info, W) {
       const n = nOf(outer, b.db);
       const lay = matLayout(across - 2 * ce - b.db, spec, b.db, setIssues, roleOf(ly, dir, wall));
       const clear = lay.spacing - b.db;
+      const top = wall ? dir === 'u' && castAbove(S, V - ce, V) : ly.face === 1 && castAbove(S, t - (ly.cover + bu.db), t);   // a wall's horizontal bars: one lap for all, the one the high bars need
       const o = codeOpts(S, { top, cover: ly.cover, clear, confined: false, compression: false });
       const share = lapShare(LP, lay.n);
       const lapReq = withShare(lapLen(b, { ...o, lapPct: share }), share, S.code !== 'ec2');
@@ -540,7 +555,7 @@ function panelBars(el, ctx, C, laps, info, W) {
           const run = planRun({ x0: s, x1: e, stock: S.stock, lapL: lapUse, plan: LP, index: i, n: lay.n, role: zoneRole, pieces });
           noteIssues(run.issues, roleOf(ly, dir, wall));
           run.pieces.forEach((pc, k) => {
-            const qq = q + (sideBySide && k % 2 ? b.db : 0);
+            const qq = q + (sideBySide && k % 2 ? (i === lay.n - 1 ? -b.db : b.db) : 0);   // the last bar's toward the middle, not into the cover
             const pts = dir === 'u' ? [P(pc.s, qq, n), P(pc.e, qq, n)] : [P(qq, pc.s, n), P(qq, pc.e, n)];
             C.add(roleOf(ly, dir, wall), spec.bar, 'S', pts, rcB, { piece: k });
           });
@@ -564,13 +579,15 @@ function panelBars(el, ctx, C, laps, info, W) {
         const nt = Math.max(1, Math.ceil(k * b.area / 2 / tb.area - 1e-9));
         const step = tb.db + Math.max(25.4, tb.db);
         const s = Math.max(ce, a0 - roundUp(ldT.value)), e = Math.min(along - ce, a1 + roundUp(ldT.value));
+        const placed = [0, 0];   // where the opening goes down to a wall's foot (a door) there is no concrete, and nothing is asked for
         for (const side of [-1, 1]) for (let j = 0; j < nt; j++) {
           const q = side < 0 ? b0 - ly.cover - tb.db / 2 - j * step : b1 + ly.cover + tb.db / 2 + j * step;
-          if (q < ce || q > across - ce) continue;
+          if (q - tb.db / 2 < ce - 1e-6 || q + tb.db / 2 > across - ce + 1e-6) continue;   // no room before the edge's cover: counted below
+          placed[side < 0 ? 0 : 1]++;
           const pts = dir === 'u' ? [P(s, q, n), P(e, q, n)] : [P(q, s, n), P(q, e, n)];   // in the same layer as the bars it replaces
           C.add('trim-' + dir, el.trim.bar, 'S', pts, bend(tb, 'main').rc);
         }
-        trims.push({ opening: i, cut: k, each: nt, bar: el.trim.bar, ld: ldT.value, clause: ldT.clause, areaCut: k * b.area, areaEach: nt * tb.area });
+        trims.push({ opening: i, cut: k, each: nt, placed, sides: [b0 > 1e-6, b1 < across - 1e-6], reach: Math.min(a0 > 1e-6 ? a0 - s : Infinity, e - a1), bar: el.trim.bar, ld: ldT.value, clause: ldT.clause, areaCut: k * b.area, areaEach: nt * tb.area });
       });
       L.dirs[dir] = { bar: spec.bar, s: spec.s, rule: spec.rule || null, n: lay.n, spacing: lay.spacing, clear, nPos: n, ld: ld.value, lap: { req: lapReq, use: lapUse }, trims };
     }
@@ -579,9 +596,11 @@ function panelBars(el, ctx, C, laps, info, W) {
   // U-bars round a slab's free edges, at a wall's two ends
   const edgeOn = wall ? el.ends.on : el.edges.on;
   if (edgeOn) {
-    const eb = bars.get(wall ? el.ends.bar : el.edges.bar), es = wall ? el.v.s : el.edges.s;
+    const eb = bars.get(wall ? el.ends.bar : el.edges.bar), spec = wall ? el.u : { s: el.edges.s };   // a wall's end U-bars close the horizontal bars, so they stand at their spacing
     const cover = wall ? el.cover : Math.min(el.cover.bot, el.cover.top);
-    const lapE = lapLen(eb, { ...codeOpts(S, { cover, clear: es - eb.db, confined: false }), lapPct: 100 });
+    const top = wall ? castAbove(S, V - ce - eb.db, V) : castAbove(S, t - cover - eb.db, t);   // the higher leg (a slab) or the higher U-bars (a wall)
+    const es = wall ? matLayout(V - 2 * ce - eb.db, spec, eb.db, [], 'edge').spacing : spec.s;
+    const lapE = lapLen(eb, { ...codeOpts(S, { top, cover, clear: es - eb.db, confined: false }), lapPct: 100 });
     const leg = roundUp(lapE.value);
     const mid = t - 2 * cover;   // out to out through the thickness
     const rcE = bend(eb, 'main').rc;
@@ -589,9 +608,9 @@ function panelBars(el, ctx, C, laps, info, W) {
     for (const [k] of edges) {
       const alongU = k[0] === 'v';   // the edge runs along u (edges v0, v1)
       const span = alongU ? U : V;
-      const lay = layout(span - 2 * ce - eb.db, es);
+      const lay = matLayout(span - 2 * ce - eb.db, spec, eb.db, [], 'edge');
       for (let i = 0; i < lay.n; i++) {
-        const q = ce + eb.db / 2 + i * lay.spacing;
+        const q = ce + eb.db / 2 + lay.pos[i];
         const e0 = k[1] === '0' ? ce + eb.db / 2 : (alongU ? V : U) - ce - eb.db / 2, inward = k[1] === '0' ? 1 : -1;
         const n0 = cover + eb.db / 2, n1 = t - cover - eb.db / 2;
         const at = (r, n) => (alongU ? P(q, r, n) : P(r, q, n));
@@ -609,7 +628,8 @@ const roleOf = (ly, dir, wall) => (wall ? (ly.face === 1 ? 'f2-' : 'f1-') + (dir
 
 const mk = (id, code, clause, demand, capacity, op, unit, vars = {}, sev = 'warning') => {
   const okv = op === '<=' ? demand <= capacity + 1e-6 : demand >= capacity - 1e-6;
-  return { id, code, clause, status: okv ? 'ok' : 'fail', severity: sev, req: { op, value: r1(capacity), unit }, found: { value: r1(demand), unit }, vars };
+  const rnd = unit === 'pct' ? (v) => Math.round(v * 100) / 100 : r1;
+  return { id, code, clause, status: okv ? 'ok' : 'fail', severity: sev, req: { op, value: rnd(capacity), unit }, found: { value: rnd(demand), unit }, vars };
 };
 const F0 = (el) => panelFrame(el);
 const note = (id, code, clause, vars = {}) => ({ id, code, clause, status: 'note', severity: 'note', vars });
@@ -693,7 +713,12 @@ export function checkElement(el, res, ctx) {
     const below = startersBelow(el, ctx);
     if (below) {
       const sb = B(below.bar);
-      const req = lapLen(sb, { ...codeOpts(S, { cover: el.cover + tb.db, clear: info.clear, confined: true, compression: S.colLap === 'compression' }), lapPct: 100 });
+      const o = { ...codeOpts(S, { cover: el.cover + tb.db, clear: info.clear, confined: true, compression: S.colLap === 'compression' }), lapPct: 100 };
+      let req = lapLen(sb, o);
+      if (sb.db !== lb.db) {   // bars of two sizes: the smaller one's lap, but no less than the larger one develops in (ACI 318-19 25.5.2.2, and 25.5.5 in compression); EN: the longer of the two laps
+        const [small, big] = sb.db < lb.db ? [sb, lb] : [lb, sb], a = lapLen(small, o), b = aci ? develop(big, o) : lapLen(big, o);
+        req = b.value > a.value ? b : a;
+      }
       out.push(mk('lap-base', 'lap-base', req.clause, below.provided, req.value, '>=', 'mm', { from: below.from, id: below.id, bar: below.bar }));
     } else out.push(note('lap-base', 'lap-base-none', '', {}));
   } else {
@@ -712,7 +737,8 @@ export function checkElement(el, res, ctx) {
         else if (aci) { smax = Math.min(3 * t, 450); clause = ACI + (dir === 'v' ? ' 11.7.2.1' : ' 11.7.3.1'); }
         else { smax = dir === 'v' ? Math.min(3 * t, 400) : 400; clause = EC2 + (dir === 'v' ? ' 9.6.2 (3)' : ' 9.6.3 (2)'); }
         out.push(mk('s:' + tag, 'spacing', clause, D.spacing, smax, '<=', 'mm', { role: tag }));
-        for (const tr of D.trims) out.push(note('trim:' + tag + ':' + tr.opening, 'trim', tr.clause, { role: tag, cut: tr.cut, each: tr.each, bar: tr.bar, ld: r1(tr.ld), n: tr.opening + 1 }));
+        for (const tr of D.trims) if (tr.placed.some((n, i) => tr.sides[i] && n < tr.each) || tr.reach < tr.ld - 1e-6) out.push({ id: 'trim:' + tag + ':' + tr.opening, code: 'trim-short', clause: tr.clause, status: 'fail', severity: 'warning', vars: { role: tag, cut: tr.cut, each: tr.each, bar: tr.bar, ld: r1(tr.ld), n: tr.opening + 1, one: tr.placed[0], two: tr.placed[1], reach: r1(Math.max(0, tr.reach)) } });
+        else out.push(note('trim:' + tag + ':' + tr.opening, 'trim', tr.clause, { role: tag, cut: tr.cut, each: tr.each, bar: tr.bar, ld: r1(tr.ld), n: tr.opening + 1 }));
       }
     }
     // mesh layers: cover at the face and at the edges; the code's spacing and lap checks are not applied to mesh (the lap is as typed)
@@ -736,7 +762,7 @@ export function checkElement(el, res, ctx) {
     for (const dir of ['u', 'v']) {
       const As = info.layers.reduce((s, L) => s + B(L.dirs[dir].bar).area * 1000 / L.dirs[dir].spacing, 0) + meshAs(dir);
       if (!wall) {
-        if (aci) { const rho = S.fy < 420 ? 0.0020 : Math.max(0.0018 * 420 / S.fy, 0.0014); out.push(mk('rho:' + dir, 'rho-min', ACI + ' 24.4.3.2', As / (1000 * t) * 100, rho * 100, '>=', 'pct', { dir })); }
+        if (aci) { out.push(mk('rho:' + dir, 'rho-min', ACI + ' 24.4.3.2', As / (1000 * t) * 100, 0.18, '>=', 'pct', { dir })); }
         else {
           const L0 = info.layers.find((x) => x.face === 0)?.dirs[dir], M0 = meshL.find((x) => x.face === 0);
           const db0 = L0 ? B(L0.bar).db : M0 ? (M0.type.outer === 'L' ? M0.type.dL : M0.type.dC) : 10, dd = t - el.cover.bot - db0 / 2;

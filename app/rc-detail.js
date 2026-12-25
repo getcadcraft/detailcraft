@@ -113,7 +113,7 @@ export function looseGroups(list) {
     const bar = barOf(b.bar);
     if (!bar) continue;
     const shape = classify(b.pts);
-    const dims = outDims(shape === 'T' || shape === 'K' || shape === 'S' || shape === 'L' || shape === 'U' ? shape : 'K', b.pts, bar, b.rc);
+    const dims = outDims(shape, b.pts, bar, b.rc);
     const length = centerLength(b.pts, b.rc);
     const bends = shape === 'K' ? bendText(b.pts) : '';
     const key = [b.bar, shape, bends, b.mark || '', b.host?.guid || '', ...Object.values(dims).map((v) => Math.round(v)), Math.round(length)].join('|');
@@ -162,8 +162,9 @@ export function mergeSchedule(foot, rcs) {
 const r1 = (v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v);
 /** A check in words. */
 export function checkText(c) {
-  const vars = { ...c.vars, clause: c.clause, found: r1(c.found?.value), req: r1(c.req?.value), unit: c.req?.unit === 'pct' ? '%' : c.req?.unit || '' };
-  if (vars.role) vars.role = t('rc.role.' + String(vars.role).replace(/:.*$/, ''));
+  const rnd = c.req?.unit === 'pct' ? (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v) : r1;   // 0.17 % against 0.18 % must not read as 0.2 and 0.2
+  const vars = { ...c.vars, clause: c.clause, found: rnd(c.found?.value), req: rnd(c.req?.value), unit: c.req?.unit === 'pct' ? '%' : c.req?.unit || '' };
+  if (vars.role) vars.role = t('rc.role.' + String(vars.role).replace(/:.*$/, '').replace(/^(f[12])-u$/, '$1-h'));
   if (vars.end !== undefined) vars.end = t(vars.end ? 'rc.end.end' : 'rc.end.start');
   if (vars.zone) vars.zone = t('rc.zone.' + vars.zone);
   if (vars.exposure) vars.exposure = t('rc.exposure.' + vars.exposure);

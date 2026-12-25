@@ -46,7 +46,7 @@ Si el gancho de una barra de parrilla no cabe en el canto de la zapata dentro de
 
 ## Formas
 
-DetailCraft guarda tres formas. La tabla de doblado las imprime con los códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Ajustes de DetailCraft](topic:settings) ({{ui:Armadura}}).
+Las barras de zapata tienen tres formas. La tabla de doblado las imprime con los códigos de DetailCraft, como tipos de ACI 315 o como códigos de forma de BS 8666: elija **Códigos de forma de la tabla de doblado** en [Ajustes de DetailCraft](topic:settings) ({{ui:Armadura}}).
 
 | Código | Forma | Dimensiones |
 |---|---|---|
@@ -55,6 +55,8 @@ DetailCraft guarda tres formas. La tabla de doblado las imprime con los códigos
 | U | Dos curvas de 90° hacia el mismo lado | A = central, B y C = las dos patillas, de extremo a extremo |
 
 Las barras de parrilla con {{ui:Ganchos en los extremos}} activado son U; sin él, son S. Las barras de arranque con {{ui:Gancho en la parte inferior}} activado son L; sin él, son S.
+
+Los estribos y cercos cerrados de vigas y pilares son de forma T, o T90 cuando sus ganchos son de 90° en lugar de 135°: A y B son el ancho y el alto exteriores, C la cola recta del gancho.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|
