@@ -48,7 +48,7 @@ export function fieldTypes(state, built, marks) {
     let parts = membersOf(c).map((id) => built.byId.get(id)), plates = built.parts.filter((p) => p.conn === c.id);
     const host = c.type === 'gusset' && c.params.tube === 1 && parts[0]?.type === 'plate' && built.byId.get(parts[0].attachTo);   // on a gusset that is a part of its own: shown with what carries it
     if (host) { plates = [parts[0], ...plates]; parts = [host, parts[1]]; }
-    const bolts = built.bolts.filter((b) => b.conn === c.id);
+    const bolts = built.bolts.filter((b) => b.conn === c.id || b.also === c.id);
     if (parts.some((p) => !p) || (!bolts.length && !plates.length)) continue;
     // a weld between two assemblies is made on site
     const fieldWelds = built.welds.filter((w) => w.conn === c.id && new Set(w.between.map((id) => marks.asmOf.get(id))).size > 1);

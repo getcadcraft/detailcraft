@@ -697,7 +697,7 @@ export function assemblyGeometry(built, marks, mainId) {
   const holes = [];
   for (const p of [main, ...subs]) for (const h of p.holes) { const g = holeGeom(p, h); holes.push({ part: p, c: on(p, loc(g.c)), a: dir(g.axis), t: g.t, d: g.d }); }
   const conns = new Set(subs.map((p) => p.conn).filter(Boolean));
-  const bolts = built.bolts.filter((b) => conns.has(b.conn));
+  const bolts = built.bolts.filter((b) => conns.has(b.conn) || conns.has(b.also));
   const ids = new Set([mainId, ...subs.map((p) => p.id)]);
   const welds = built.welds.filter((w) => w.between.every((x) => ids.has(x)));
   const pd = face ? faceSection(main.profile.t, -main.profile.b / 2, main.profile.b / 2) : main.profile;
