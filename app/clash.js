@@ -2,7 +2,7 @@
 /**
  * clash.js — clash check between the steel parts and footings (0.4 D15). No DOM. Millimeters.
  *
- *   clashCheck(state, built, { tol = 1, phases = null }) → { clashes: [clash], pairs, checked, ms }
+ *   clashCheck(state, built, { tol = 1, phases = null, only = null }) → { clashes: [clash], pairs, checked, ms }
  *   clash = { a, b (refs), aPart, bPart (part ids or 'footing:<id>'), depth (mm, how far one is in the other),
  *             at ([x, y, z] a point inside both), kind: 'steel' | 'concrete' }
  *
@@ -10,7 +10,7 @@
  * base plate on its footing) do not. Not reported, because the model means them to meet:
  *   - the parts of one connection with each other and with the members it joins (an end plate, its beam, the column
  *     flange it is bolted to; a base plate and its column), and the members a connection joins;
- *   - bolts and anchor rods (they pass through holes) and rebar;
+ *   - bolts and anchor rods (they pass through holes; clash-fix.js looks at the bolts that do not) and rebar;
  *   - the parts of one stair (0.4 D23: treads welded between its stringers);
  *   - a base plate's shear lug and a footing (0.4 D20: the lug sits in a grout pocket the concrete is formed with).
  * A brace or beam that runs into a column with no connection between them is a clash: that joint still needs one.
@@ -169,11 +169,11 @@ function rayExit(p, d, loops) {
   }
   return best;
 }
-/** Points across A's section (corners, edge midpoints, an inner grid) at stations over [t0, t1]. */
-function samples(A, t0, t1, tol) {
+/** Points across A's section (corners, edge midpoints, an inner grid) at stations over [t0, t1]: every 10 mm and 40 at most, or every `step` mm and 400 at most. */
+function samples(A, t0, t1, tol, step = 0) {
   const sec = sectionPoints(A, tol);
   const pts = [];
-  const n = Math.max(2, Math.min(40, Math.ceil((t1 - t0) / 10)));
+  const n = Math.max(2, Math.min(step ? 400 : 40, Math.ceil((t1 - t0) / (step || 10))));
   for (let k = 0; k <= n; k++) {
     const x = t0 + (t1 - t0) * k / n;
     for (const [u, v] of sec) pts.push(toWorld(A.frame, x, u, v, A.voff));
@@ -223,7 +223,7 @@ function reach(A, B) {
 }
 
 /** The pairs a connection means to meet: Set of "idA|idB" (part ids, both ways). */
-function intended(state, built) {
+export function intended(state, built) {
   const ok = new Set();
   const pair = (a, b) => { ok.add(a + '|' + b); ok.add(b + '|' + a); };
   // 0.11 PERF.36: the parts of each connection grouped once (it was a filter over every part per connection: connections x parts, 8 s at 28,500)
@@ -241,7 +241,27 @@ function intended(state, built) {
   return ok;
 }
 
-export function clashCheck(state, built, { tol = 1, phases = null } = {}) {
+/**
+ * How far two solids are in each other: { depth, at } at the deepest point found, or null when that is no more than tol. `step`: look every so many mm
+ * (samples above). `at(point)`: the first point found that it is true for is enough.
+ */
+export function overlapOf(A, B, tol = 1, { step = 0, at = null } = {}) {
+  let best = null;
+  for (const [P, Q] of [[A, B], [B, A]]) {
+    const r = reach(P, Q);
+    if (!r) continue;
+    for (const w of samples(P, r[0], r[1], tol, step)) {
+      const d = depthIn(Q, w);
+      if (!(d > tol) || (best && d <= best.depth) || (at && !at(w))) continue;
+      best = { depth: d, at: w };
+      if (at) return best;
+    }
+  }
+  return best;
+}
+
+/** `only` = a Set of part ids: just the pairs one of them is in (a trial in clash-fix.js). */
+export function clashCheck(state, built, { tol = 1, phases = null, only = null } = {}) {
   const t0 = Date.now();
   const S = solids(state, built, phases);
   const skip = intended(state, built);
@@ -249,6 +269,7 @@ export function clashCheck(state, built, { tol = 1, phases = null } = {}) {
   let pairs = 0;
   for (const [i, j] of solidIndex(S, { margin: tol + 1 }).pairs()) {
     const A = S[i], B = S[j];
+    if (only && !only.has(A.id) && !only.has(B.id)) continue;
     if (A.kind === 'concrete' && B.kind === 'concrete') continue;
     if (skip.has(A.id + '|' + B.id)) continue;
     if (A.conn && A.conn === B.conn) continue;                  // two plates of one connection
@@ -256,15 +277,7 @@ export function clashCheck(state, built, { tol = 1, phases = null } = {}) {
     if ((A.kind === 'concrete' && B.lug) || (B.kind === 'concrete' && A.lug)) continue;
     if (!obbOverlap(A.box, B.box, tol)) continue;
     pairs++;
-    let best = null;
-    for (const [P, Q] of [[A, B], [B, A]]) {
-      const r = reach(P, Q);
-      if (!r) continue;
-      for (const w of samples(P, r[0], r[1], tol)) {
-        const d = depthIn(Q, w);
-        if (d > tol && (!best || d > best.depth)) best = { depth: d, at: w };
-      }
-    }
+    const best = overlapOf(A, B, tol);
     if (best) clashes.push({ a: A.ref, b: B.ref, aPart: A.id, bPart: B.id, depth: Math.round(best.depth * 10) / 10, at: best.at.map((v) => Math.round(v * 10) / 10), kind: A.kind === 'concrete' || B.kind === 'concrete' ? 'concrete' : 'steel' });
   }
   clashes.sort((a, b) => b.depth - a.depth);

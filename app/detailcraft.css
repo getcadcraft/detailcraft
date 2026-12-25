@@ -144,7 +144,7 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-rep { flex: 1 1 auto; overflow: auto; padding: .5rem 1rem .75rem; font-size: .875rem; min-height: 0; }
 .dc-rep:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: -2px; }
 .dc-rep-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: 0 0 .35rem; }
-.dc-rep-head h3 { font-size: .875rem; font-weight: 700; margin: 0; }
+.dc-rep-head h3, .dc-rep-head h4 { font-size: .875rem; font-weight: 700; margin: 0; }
 .dc-table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 .9rem; min-width: 100%; }
 .dc-table th, .dc-table td { text-align: left; padding: .15rem .6rem .15rem 0; border-bottom: var(--pen-1) solid var(--grid); white-space: nowrap; }
 .dc-table th { color: var(--ink-2); font-weight: 600; font-size: .8125rem; }
