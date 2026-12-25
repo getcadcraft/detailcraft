@@ -4597,6 +4597,7 @@
   "frame.weld.steel": "Steel and weld metal",
   "frame.weld.method": "Method",
   "frame.weld.method-text-asce-aisc": "Weld groups as lines, elastic vector method; fillet strength from AISC 360-16 J2.4 (the angle of the load to the weld counts), base metal from J4.2, butt welds from Table J2.5.",
+  "frame.weld.method-text-aisc": "Weld groups as lines, elastic vector method; fillet strength from AISC 360-16 J2.4(a), without the increase of J2.4(b) for the angle of the load, base metal from J4.2, butt welds from Table J2.5.",
   "frame.weld.method-text-en": "Weld groups as lines, elastic vector method; fillet resistance by the simplified method of EN 1993-1-8 4.5.3.3, butt welds from 4.7.1.",
   "frame.weld.not-built": "Not built",
   "frame.weld.not-built-text": "Partial-penetration welds, skewed fillets, plug and slot welds, intermittent welds, the instantaneous-center method, the EN directional method, fatigue and the base metal's block shear.",

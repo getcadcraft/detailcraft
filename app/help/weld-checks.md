@@ -26,7 +26,7 @@ Changing the leg or the weld metal, or editing the model, clears the table: it w
 
 ## What is checked
 
-- **ASCE 7 + AISC 360:** fillet weld metal (the angle of the load to the weld counts, J2.4), base metal shear rupture (J4.2), and full-penetration butt welds (Table J2.5).
+- **ASCE 7 + AISC 360:** fillet weld metal (J2.4(a); the increase of J2.4(b) for a load at an angle to the weld is not used, because this method does not look at how the welds deform together), base metal shear rupture (J4.2), and full-penetration butt welds (Table J2.5).
 - **EN 1990 + EN 1993:** fillet welds by the simplified method of EN 1993-1-8 4.5.3.3 and butt welds from 4.7.1.
 - Detailing warnings against the minimum and maximum leg and the minimum length, with the value they were compared with.
 
