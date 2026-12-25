@@ -219,8 +219,7 @@ export function build(state, opts = {}) {
       if (!profile) { problems.push({ ref: st.id, text: t('stair.gen.prob.section', { name: q.profileName }), hard: true }); continue; }   // a generator stair names more sections (posts, rails, balusters)
       let f = frame(q.start, q.end, q.rotation), a0 = 0, endCuts = null, start = q.start, end = q.end;
       if (q.planes) {   // 0.11 SU.1814c: a stringer's ends cut on planes (level on the floor, plumb at the floor's edge): as a mitre, the part runs between the faces' extreme points
-        const turned = Math.abs(q.rotation % 180) === 90;   // a flat bar on edge: its depth lies where the frame's v is, so the box turns with it
-        const w2 = (turned ? profile.depth : profile.width) / 2, h2 = (turned ? profile.width : profile.depth) / 2, box = [[-w2, -h2], [w2, -h2], [w2, h2], [-w2, h2]], faces = {};
+        const w2 = profile.width / 2, h2 = profile.depth / 2, box = [[-w2, -h2], [w2, -h2], [w2, h2], [-w2, h2]], faces = {};
         let a = 0, b = f.len, bad = false;
         for (const e of ['start', 'end']) {
           const pl = q.planes[e];
@@ -243,7 +242,7 @@ export function build(state, opts = {}) {
         endCuts,
         id: st.id + '.' + q.key, member: null, conn: null, stair: st.id, type: q.type, role: q.role, ifc: q.type === 'stringer' ? 'IfcMember' : q.type === 'column' ? 'IfcColumn' : 'IfcPlate', name: q.role,
         profile, profileName: profile.name, material: q.material, frame: f, voff: 0, length: f.len, start, end,
-        position: 'middle', rotation: q.rotation, holes: (q.holes || []).map((h) => ({ face: h.face, x: h.x - a0, y: h.y, d: h.d, conn: null })), cuts: [], setback: { start: 0, end: 0 }, attachTo: q.attachTo ? st.id + '.' + q.attachTo : null,
+        position: 'middle', rotation: q.rotation, holes: (q.holes || []).map((h) => ({ face: profile.kind === 'PL' ? 'plate' : h.face, x: h.x - a0, y: h.y, d: h.d, conn: null })), cuts: [], setback: { start: 0, end: 0 }, attachTo: q.attachTo ? st.id + '.' + q.attachTo : null,
         phase: st.phase || 1,
       });
     }

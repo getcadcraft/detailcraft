@@ -2295,6 +2295,7 @@
   "nc.refusal.endcut": "{profile} has a miter end: DSTV export writes plane-cut ends on I-shapes only.",
   "nc.refusal.hole-face": "{profile} has a hole on a face it does not have: DSTV export does not write the hole in another face. Remove the hole and add it again where it belongs.",
   "shopdwg.endcut": "{end}: miter cut {web}° from square in the web, {flange}° across the flanges",
+  "shopdwg.endcut.plate": "{end}: cut {across}° from square across the width, {thick}° through the thickness",
   "shopdwg.end.start": "At the start",
   "shopdwg.end.end": "At the end",
   "input.cmd.connect.mitre": "Miter",

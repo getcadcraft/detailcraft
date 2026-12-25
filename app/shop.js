@@ -110,7 +110,8 @@ export function shopDrawing(part0, info = {}) {
   const h2 = H / 2;
   const bs = cope('start', 'bottom'), be = cope('end', 'bottom'), te = cope('end', 'top'), ts = cope('start', 'top');
   // a mitre's ends (0.7.1 71.20) where the cut face crosses the web's plane; square ends at 0 and L
-  const xs0 = (v) => (isPlate ? 0 : endX(part, 'start', 0, v)), xs1 = (v) => (isPlate ? L : endX(part, 'end', 0, v));
+  // a plate is seen on its face, its width up the sheet (a stair's flat-bar stringer)
+  const xs0 = (v) => (isPlate ? endX(part, 'start', v, 0) : endX(part, 'start', 0, v)), xs1 = (v) => (isPlate ? endX(part, 'end', v, 0) : endX(part, 'end', 0, v));
   const one = (q) => { out.push(q); rr.push(0); };
   if (bs) pushNotch(out, rr, bs, [0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else one([xs0(-h2), -h2]);
   if (be) pushNotch(out, rr, be, [L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else one([xs1(-h2), -h2]);
@@ -239,10 +240,10 @@ export function shopDrawing(part0, info = {}) {
   // mitre cuts (0.7.1 71.20): each cut end's angle from square, in the web's plane and across the flanges
   const deg = (k) => (Math.atan(Math.abs(k)) * 180 / Math.PI).toFixed(1);
   for (const end of ['start', 'end']) {
-    const c = !isPlate && part.endCuts && part.endCuts[end];
+    const c = part.endCuts && part.endCuts[end];
     if (!c) continue;
     ly -= 4.5;
-    T(t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
+    T(isPlate ? t('shopdwg.endcut.plate', { end: t('shopdwg.end.' + end), across: deg(c.ku), thick: deg(c.kv) }) : t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
   }
   const pitch = Math.max(3, Math.min(4.5, (ly - 12) / (bendList.length || 1)));   // many bends on a small sheet: closer lines
   for (const line of bendNotes(bendList)) { ly -= pitch; T(line, 30, ly, 2.5, { bold: true }); }

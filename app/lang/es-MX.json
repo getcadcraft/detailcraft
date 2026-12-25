@@ -2163,6 +2163,7 @@
   "build.err.cut-plane": "El plano de corte de un inglete corre a lo largo de este miembro, así que su extremo no se puede cortar en él.",
   "nc.refusal.endcut": "{profile} tiene un extremo a inglete: la exportación DSTV escribe extremos con corte en plano solo en perfiles en I.",
   "shopdwg.endcut": "{end}: corte a inglete a {web}° de la escuadra en el alma, {flange}° a través de las alas",
+  "shopdwg.endcut.plate": "{end}: corte a {across}° de la escuadra a lo ancho, {thick}° en el espesor",
   "shopdwg.end.start": "Al inicio",
   "shopdwg.end.end": "Al final",
   "input.cmd.connect.mitre": "Inglete",
