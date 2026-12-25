@@ -62,7 +62,8 @@ Select members and footings (a single one works too), then use **Move, rotate, m
 
 - **Move:** type x, y and z in millimeters and choose {{ui:Move}}. Or choose {{ui:Pick two points}} (or press {{key:M}}): click the grid intersection to move from, then the one to move to. A dashed outline follows the pointer.
 - **Rotate in plan:** type the angle (counter-clockwise, seen from above) and choose what to turn about: the selection's middle, or a grid intersection. Columns turn with the frame.
+- **Rotate about a line (tip up, lay down):** to turn steel about a line that is not vertical. Type the angle and choose the line: along x or along y through the selection's middle at its lowest level, or {{ui:Through two points}} that you type in millimeters. The angle follows the right-hand rule about the line (from the first point to the second; along +x or +y). A frame drawn standing can be laid flat with 90 or -90, and a truss drawn flat can be stood up. Sections turn with their members. Footings and stairs cannot lean, so they stay where they are and the status bar says how many. Connections follow their members, but most need a vertical column or a level beam: [Problems](topic:troubleshooting) says which no longer fit.
 - **Mirror:** choose a grid line. The mirror image is the same profile turned the other way: an I-shape keeps its flanges, a channel faces the other way (its top and bottom swap), and holes and copes go with the part.
 - Tick **Keep the original (make a copy)** to leave the selection where it is and move, rotate or mirror a copy. Its connections come along when {{ui:Copy end plates and base plates with their members}} is on in [DetailCraft settings](topic:settings).
 
-Rotating turns about a vertical line and mirroring is in a vertical plane, so levels stay level and footings stay upright.
+Rotating in plan turns about a vertical line and mirroring is in a vertical plane, so levels stay level and footings stay upright.

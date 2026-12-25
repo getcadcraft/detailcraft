@@ -2470,6 +2470,24 @@ section('Assistants and scripts: DetailCraft\'s live tools (X.12)');
 }
 
 // view cube (docs/apps/viewcube.md): byte-identical copies of ModelCraft's modules, and the Corner indicator setting
+section('Rotate about any line: tip a frame up or lay it down (transform.js)');
+{
+  const Tf = await load('transform.js');
+  const bad = (fn) => { try { fn(); return ''; } catch (e) { return e.message; } };
+  ok(bad(() => Tf.rotateAxisXf([0, 0, 0], [0, 0, 0], 90)) === 'bad-axis' && bad(() => Tf.rotateAxisXf([0, 0, 0], [1000, 0, 0], 'x')) === 'bad-angle', 'a line needs two different points, the angle a number');
+  const z = Tf.rotateAxisXf([1000, 2000, 0], [1000, 2000, 500], 30), pl = Tf.rotateXf([1000, 2000], 30), p0 = [4000, 500, 700];
+  ok(Tf.applyPt(z, p0).every((v, i) => near(v, Tf.applyPt(pl, p0)[i], 1e-9)) && near(Tf.applyPt(z, [1000, 2000, 300])[2], 300, 1e-9), 'about a plumb line it is the rotation in plan; points on the line stay');
+  const m = new Md.Model(Md.starterState('Tip')), id = {};
+  m.change('set', (tx) => { id.c = tx.addMember({ type: 'column', profile: 'W12x65', start: [0, 0, 0], end: [0, 0, 5000] }); id.c2 = tx.addMember({ type: 'column', profile: 'W12x65', start: [6000, 0, 0], end: [6000, 0, 5000] }); id.b = tx.addMember({ type: 'beam', profile: 'C10x15.3', start: [0, 0, 5000], end: [6000, 0, 5000] }); tx.addHole(id.b, { face: 'web', x: 300, y: 40, d: 22 }); id.f = tx.addFooting({ x: 0, y: 0, top: 0 }); });
+  const refs = [id.c, id.c2, id.b].map((i) => ({ kind: 'member', id: i })).concat({ kind: 'footing', id: id.f }), hole0 = Dw.holeGeom(build(m.state).byId.get(id.b), build(m.state).byId.get(id.b).holes[0]).c;
+  const xf = Tf.rotateAxisXf([0, 0, 0], [1000, 0, 0], -90), r = m.change('lay', (tx) => Tf.transformRefs(tx, tx.s, refs, xf));
+  const b = build(m.state), beam = b.byId.get(id.b), hole1 = Dw.holeGeom(beam, beam.holes[0]).c, want = Tf.applyPt(xf, hole0);
+  ok(m.member(id.c).end.join() === '0,5000,0' && m.member(id.c2).end.join() === '6000,5000,0' && m.member(id.b).start.join() === '0,5000,0', 'a standing frame turned -90° about x lies flat: tops out along +y');
+  ok(near(beam.frame.v[1], 1, 1e-6) && hole1.every((v, i) => near(v, want[i], 0.01)), 'sections turn with their members: the channel\'s web and its hole land where the rotation sends them', hole1.join());
+  ok(r.members === 3 && r.footings === 0 && r.notes.some((n) => n.key === 'xf.note.upright' && n.n === 1) && m.state.footings[0].top === 0 && m.state.footings[0].x === 0, 'the footing cannot lean: it stays, and the note counts it');
+  m.change('back', (tx) => Tf.transformRefs(tx, tx.s, refs, Tf.rotateAxisXf([0, 0, 0], [1000, 0, 0], 90)));
+  ok(m.member(id.c).end.join() === '0,0,5000' && m.member(id.b).rotation === 0 && near(Dw.holeGeom(build(m.state).byId.get(id.b), build(m.state).byId.get(id.b).holes[0]).c[2], hole0[2], 0.01), 'turned back, everything is where it was');
+}
 section('view cube copies');
 {
   const canon = path.join(APP, '../../modelcraft/dev');

@@ -6,7 +6,7 @@
  */
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
-import { moveXf, selectionCenter, rotateXf, mirrorXf, transformRefs } from './transform.js';
+import { moveXf, selectionCenter, rotateXf, rotateAxisXf, mirrorXf, transformRefs } from './transform.js';
 import { pointAt } from './model.js';
 import { copyClip, readClip, pasteInto } from './clipboard.js';
 
@@ -54,9 +54,30 @@ export function mountXf(ctx) {
       try { xf = rotateXf(c, deg); } catch { print(tr('xf.bad.angle')); return; }
       runXf(own, xf, keep.checked, { kind: 'rotate', deg, about: about || tr('xf.rotate.middle.short') });
     });
+    // rotate about any line: one along x or y through the selection's middle (to tip a frame up or lay it down), or through two points
+    let adeg = 90, axis = 'x';
+    const p1 = [0, 0, 0], p2 = [0, 0, 1000];
+    const xyz = (p, id, key) => el('div', { className: 'dc-xyz' }, ...[0, 1, 2].map((k) => { const i = numIn(p[k], (v) => { p[k] = v; }, { id: id + k }); i.setAttribute('aria-label', tr(key, { axis: 'xyz'[k] })); return i; }));
+    const ptEls = [el('span', { className: 'k' }, tr('xf.axis.from')), xyz(p1, 'dc-xfax1', 'xf.axis.from.axis'), el('span', { className: 'k' }, tr('xf.axis.to')), xyz(p2, 'dc-xfax2', 'xf.axis.to.axis')];
+    for (const e of ptEls) e.style.display = 'none';
+    const ax = el('form', { className: 'dc-props', dataset: { xfAxis: '' } },
+      el('span', { className: 'span dc-sub2' }, tr('xf.axis.sub')),
+      ...field(tr('xf.axis.angle'), numIn(adeg, (v) => { adeg = v; }, { id: 'dc-xfaxdeg' })),
+      ...field(tr('xf.axis.line'), selectIn([['x', tr('xf.axis.x')], ['y', tr('xf.axis.y')], ['pts', tr('xf.axis.pts')]], axis, (v) => { axis = v; for (const e of ptEls) e.style.display = v === 'pts' ? '' : 'none'; }, { id: 'dc-xfaxline' })),
+      ...ptEls,
+      el('div', { className: ROW_START }, el('button', { type: 'submit', className: 'btn-line btn-sm-dc' }, tr('xf.axis.go'))));
+    ax.addEventListener('submit', (e) => {
+      e.preventDefault();
+      for (const i of ax.querySelectorAll('input')) i.dispatchEvent(new Event('change'));
+      let a = p1, b = p2;
+      if (axis !== 'pts') { const m = selectionCenter(s, own); if (!m) return; a = m; b = axis === 'x' ? [m[0] + 1000, m[1], m[2]] : [m[0], m[1] + 1000, m[2]]; }
+      let xf;
+      try { xf = rotateAxisXf(a, b, adeg); } catch (err) { print(tr(err.message === 'bad-axis' ? 'xf.bad.axis' : 'xf.bad.angle')); return; }
+      runXf(own, xf, keep.checked, { kind: 'axis', deg: adeg, about: tr('xf.axis.' + axis + '.short') });
+    });
     // mirror in a grid line
     const linesO = [...s.grids.y.map((g) => ['y:' + g.label, tr('xf.mirror.grid', { label: g.label })]), ...s.grids.x.map((g) => ['x:' + g.label, tr('xf.mirror.grid', { label: g.label })])];
-    const parts = [ro];
+    const parts = [ro, ax];
     if (linesO.length) {
       let line = linesO[0][0];
       const mi = el('form', { className: 'dc-props', dataset: { xfMirror: '' } },
