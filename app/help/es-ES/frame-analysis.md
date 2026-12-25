@@ -38,7 +38,7 @@ Si el pórtico puede moverse sin flectar nada (un mecanismo, como bases articula
 
 ## Signos
 
-N > 0 es tracción. My > 0 pone en tracción el lado local −z de la barra: una viga que flecta hacia abajo por la gravedad tiene My > 0. Mz > 0 pone en tracción el lado local −y. La flecha se mide desde la recta que une los extremos de la barra. El eje local z de una barra apunta hacia arriba (para un pilar, a lo largo de X); sus ejes locales giran con la rotación de la barra.
+N > 0 es tracción. My > 0 pone en tracción el lado local −z de la barra: una viga que flecta hacia abajo por la gravedad tiene My > 0. Mz > 0 pone en tracción el lado local −y. La flecha se mide desde la recta que une los extremos de la barra, o dos nudos a lo largo de ella cuando eso es peor para su longitud; un extremo libre se mide desde el punto del que cuelga. El eje local z de una barra apunta hacia arriba (para un pilar, a lo largo de X); sus ejes locales giran con la rotación de la barra.
 
 ## El informe
 
