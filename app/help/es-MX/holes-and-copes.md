@@ -2,7 +2,7 @@
 title: Agregar agujeros y despatines
 summary: Escriba agujeros en almas, patines y placas, y despatine los patines en el extremo de una viga, medidos desde el extremo de corte de la pieza.
 keywords: agujero, agujeros, agujero de perno, despatín, muesca, corte, despatinar, taladro, punzonar, agujero en alma, agujero en patín
-from: 33d12398
+from: c9d23957
 ---
 
 Los agujeros y los despatines se escriben por posición. Pertenecen al miembro y se mueven con él.
@@ -38,9 +38,9 @@ Un agujero cuya x está más allá de cualquiera de los extremos de la pieza apa
 
 ## Agregar un despatín
 
-Los despatines son para secciones I: cortan el patín superior o inferior (y esa altura del alma) en un extremo, para que la viga libre a otro miembro.
+Los despatines son para secciones I, canales y tubos rectangulares: cortan el patín superior o inferior (y esa altura del alma) en un extremo, para que el miembro libre a otro. En un tubo el corte se lleva su pared superior o inferior y esa altura de las dos paredes laterales. Los ángulos y los tubos redondos no llevan despatín.
 
-1. Seleccione un miembro de sección I.
+1. Seleccione una sección I, un canal o un tubo rectangular.
 2. En el cuadro {{ui:Despatines}}, elija el extremo ({{ui:Inicio}} o {{ui:Final}}) y el {{ui:Lado}} ({{ui:Superior}} o {{ui:Inferior}}).
 3. Escriba {{ui:Longitud (mm)}} (a lo largo de la viga desde ese extremo) y {{ui:Profundidad (mm)}} (hacia abajo desde arriba, o hacia arriba desde abajo). El formulario empieza con 100 x 40.
 4. Elija {{ui:Agregar despatín}}.

@@ -5619,7 +5619,6 @@
   "app.lock.on": "Lock",
   "app.lock.off": "Unlock",
   "app.lock.off-asm": "Unlock the assembly",
-  "frame.ps.class.c": "Class C: cracked in service.",
   "xf.array.sub": "Array (copies at equal steps)",
   "xf.array.count": "Copies",
   "xf.array.kind": "Spread",

@@ -5490,7 +5490,6 @@
   "app.lock.on": "Bloquear",
   "app.lock.off": "Desbloquear",
   "app.lock.off-asm": "Desbloquear el ensamble",
-  "frame.ps.class.c": "Clase C: agrietada en servicio.",
   "xf.array.sub": "Matriz (copias a paso igual)",
   "xf.array.count": "Copias",
   "xf.array.kind": "Distribución",

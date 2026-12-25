@@ -2,7 +2,7 @@
 title: Añadir taladros y cortes
 summary: Escriba taladros en almas, alas y placas, y corte las alas en el extremo de una viga, medidos desde el extremo de corte de la pieza.
 keywords: taladro, taladros, taladro de tornillo, corte, cortes, recorte, muesca, cortar, perforar, punzonar, taladro en alma, taladro en ala
-from: 33d12398
+from: c9d23957
 ---
 
 Los taladros y los cortes se escriben por posición. Pertenecen a la barra y se mueven con ella.
@@ -38,9 +38,9 @@ Un taladro cuya x esté más allá de cualquier extremo de la pieza aparece en l
 
 ## Añadir un corte
 
-Los cortes son para perfiles en I: recortan el ala superior o inferior (y esa profundidad de alma) en un extremo, para que la viga libre a otra barra.
+Los cortes son para perfiles en I, perfiles en U y tubos rectangulares: recortan el ala superior o inferior (y esa profundidad de alma) en un extremo, para que la barra libre a otra. En un tubo el corte se lleva su pared superior o inferior y esa profundidad de las dos paredes laterales. Los angulares y los tubos redondos no llevan corte.
 
-1. Seleccione una barra de perfil en I.
+1. Seleccione un perfil en I, un perfil en U o un tubo rectangular.
 2. En el cuadro {{ui:Cortes}}, elija {{ui:Final}} ({{ui:Inicio}} o {{ui:Final}}) y {{ui:Lado}} ({{ui:Superior}} o {{ui:Inferior}}).
 3. Escriba {{ui:Longitud (mm)}} (a lo largo de la viga desde ese extremo) y {{ui:Profundidad (mm)}} (hacia abajo desde arriba, o hacia arriba desde abajo). El formulario empieza con 100 x 40.
 4. Elija {{ui:Añadir corte}}.

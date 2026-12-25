@@ -5488,7 +5488,6 @@
   "app.lock.on": "Bloquear",
   "app.lock.off": "Desbloquear",
   "app.lock.off-asm": "Desbloquear el conjunto",
-  "frame.ps.class.c": "Clase C: fisurada en servicio.",
   "xf.array.sub": "Matriz (copias a paso igual)",
   "xf.array.count": "Copias",
   "xf.array.kind": "Distribución",
