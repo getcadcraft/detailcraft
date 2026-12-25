@@ -403,7 +403,7 @@ export function elementBars(el, ctx) {
     const wc = el.w - 2 * c - st.db, hc = el.h - 2 * c - st.db;
     const xs = stations(supInfo[0].near + el.stir.first, supInfo[1].near - el.stir.first, el.stir.ends.len, el.stir.ends.s, el.stir.s, { ends: el.stir.ends.rule, mid: el.stir.rule }, st.db, setIssues);
     for (const x of xs) {
-      const pts = closedTie(P(x, 0, -el.h / 2), ex, ey, ez, wc, hc, tail.value + rcS * Math.tan((el.stir.hook === 90 ? 45 : 67.5) * Math.PI / 180), st.db);
+      const pts = closedTie(P(x, 0, -el.h / 2), ex, ey, ez, wc, hc, tail.value + rcS * Math.tan((el.stir.hook === 90 ? 45 : 67.5) * Math.PI / 180), st.db, el.stir.hook === 90 ? 0 : rcS);
       C.add('stir', el.stir.bar, 'T', pts, rcS);
     }
     info.stations = xs; info.setIssues = setIssues; info.trueS = trueSpacing(xs, supInfo[0].near + el.stir.first, supInfo[1].near - el.stir.first, el.stir.ends.len); info.tail = tail; info.d = el.h - c - st.db - bb.db / 2;
@@ -450,7 +450,7 @@ export function elementBars(el, ctx) {
     if (el.top === 'splice') laps.push({ role: 'long', bar: el.long.bar, at: r1(H + lapUse / 2), above: true, req: lapReq.value, provided: lapUse, auto: !(el.lap > 0), clause: lapReq.clause, terms: lapReq.terms, kind: o.compression ? 'compression' : 'tension', noLap: lapReq.noLap });
     const rcS = bend(tb, 'tie').rc, tail = hookTail(tb, el.ties.hook, S.code, 'tie');
     const zs = stations(el.ties.first, H - el.ties.first, el.ties.ends.len, el.ties.ends.s, el.ties.s, { ends: el.ties.ends.rule, mid: el.ties.rule }, tb.db, setIssues);
-    for (const z of zs) C.add('tie', el.ties.bar, 'T', closedTie(P(0, 0, z), ez, ex, ey, el.w - 2 * c - tb.db, el.d - 2 * c - tb.db, tail.value + rcS * Math.tan((el.ties.hook === 90 ? 45 : 67.5) * Math.PI / 180), tb.db), rcS);
+    for (const z of zs) C.add('tie', el.ties.bar, 'T', closedTie(P(0, 0, z), ez, ex, ey, el.w - 2 * c - tb.db, el.d - 2 * c - tb.db, tail.value + rcS * Math.tan((el.ties.hook === 90 ? 45 : 67.5) * Math.PI / 180), tb.db, el.ties.hook === 90 ? 0 : rcS), rcS);
     info.stations = zs; info.setIssues = setIssues; info.trueS = trueSpacing(zs, el.ties.first, H - el.ties.first, el.ties.ends.len); info.positions = pos; info.clear = Math.min(clearW, clearD); info.lap = { req: lapReq, use: lapUse }; info.tail = tail;
   } else {
     panelBars(el, ctx, C, laps, info, { LP, marks, noteIssues, noteLap, withShare, sideBySide, setIssues });

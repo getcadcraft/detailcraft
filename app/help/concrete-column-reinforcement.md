@@ -40,7 +40,7 @@ Each change is one undo step.
 |---|---|
 | Longitudinal bars | 8 bars #8 (a 3 × 3 ring), each 4375 mm long: the 3600 mm column plus a 775 mm lap above it |
 | Lap | 757 mm needed for a compression lap (ACI 318-19 25.5.5.1, fy 420), 775 mm provided: the need rounded up to the next 25 mm |
-| Ties | 17 ties #3, each with a cut length of about 1359 mm, spaced 150 mm in the two 600 mm end zones and 300 mm between |
+| Ties | 17 ties #3, each with a cut length of about 1426 mm, spaced 150 mm in the two 600 mm end zones and 300 mm between |
 | Steel ratio | 2.5 % of the gross section (limits 1 % to 8 %, ACI 318-19 10.6.1.1) |
 | Clear spacing of the bars | 112 mm (needs at least 40 mm, ACI 318-19 25.2.3) |
 | Tie spacing | 300 mm (allowed 400 mm: the least of 16 bar diameters, 48 tie diameters and the smaller side, ACI 318-19 25.7.2.1) |
