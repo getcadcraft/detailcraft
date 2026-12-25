@@ -7,7 +7,7 @@
 import { drawingSet } from './drawings.js';
 import { toPdf } from './pdf.js';
 import { t as tr } from './i18n.js';
-import { PAPER_KEYS, paperLabel, DEFAULT_PAPER } from './paper.js';
+import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey } from './paper.js';
 import { sheetStatus, planIssue } from './issues.js';
 import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
@@ -65,7 +65,7 @@ export function mountDrawings(ctx) {
     return true;
   }
   ui.dwgPaper.addEventListener('change', () => {
-    setSetting('paper', PAPER_KEYS.includes(ui.dwgPaper.value) ? ui.dwgPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.dwgPaper.value) }));
+    setSetting('paper', isPaperKey(ui.dwgPaper.value) ? ui.dwgPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.dwgPaper.value) }));
     if (ctx.dwgSet && fillDrawings(Number(ui.dwgSheet.value) || 0)) drawList(ui.dwgCanvas, ctx.dwgSet.sheets[Number(ui.dwgSheet.value)]);
   });
   ui.dwgSheet.addEventListener('change', () => { if (ctx.dwgSet) { drawList(ui.dwgCanvas, ctx.dwgSet.sheets[Number(ui.dwgSheet.value)]); syncIssue(); } });
@@ -179,7 +179,7 @@ export function mountDrawings(ctx) {
   }
   ui.shopSheet.addEventListener('change', () => { if (shopSheets) { showShop(); drawShop(); } });
   ui.shopPaper.addEventListener('change', () => {
-    setSetting('paper', PAPER_KEYS.includes(ui.shopPaper.value) ? ui.shopPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.shopPaper.value) }));
+    setSetting('paper', isPaperKey(ui.shopPaper.value) ? ui.shopPaper.value : DEFAULT_PAPER, tr('dwg.paper.set', { paper: paperLabel(ui.shopPaper.value) }));
     if (shopSheets && fillShop(null, Number(ui.shopSheet.value) || 0)) drawShop();
   });
   function drawShop() { if (shopList) drawList(ui.shopCanvas, shopList); }

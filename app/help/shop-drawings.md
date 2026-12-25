@@ -1,6 +1,6 @@
 ---
 title: Make shop drawings
-summary: One sheet per part mark, made all at once: preview any of them and download one sheet or the whole set as a PDF on A4 to A1 or ANSI B to D, with holes, copes, dimensions and title block.
+summary: One sheet per part mark, made all at once: preview any of them and download one sheet or the whole set as a PDF on A4 to A0, ANSI B to E or a custom sheet, with holes, copes, dimensions and title block.
 section: tasks
 order: 110
 keywords: shop drawing, shop drawings, all parts, batch, whole set, single part drawing, fabrication drawing, pdf, detail drawing, piece drawing, print

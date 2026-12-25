@@ -1,8 +1,8 @@
 ---
 title: Crear planos de taller
-summary: Una hoja por marca de pieza, creadas todas a la vez: vista previa de cualquiera y descarga de una hoja o de todo el juego en PDF, en A4 a A1 o ANSI B a D, con agujeros, rebajes, cotas y cajetín.
+summary: Una hoja por marca de pieza, creadas todas a la vez: vista previa de cualquiera y descarga de una hoja o de todo el juego en PDF, en A4 a A0, ANSI B a E o un tamaño personalizado, con agujeros, rebajes, cotas y cajetín.
 keywords: plano de taller, planos de taller, todas las piezas, lote, juego completo, plano de una pieza, plano de fabricación, pdf, plano de detalle, plano de pieza, imprimir
-from: 1e166afa
+from: 10bb450b
 ---
 
 DetailCraft crea una hoja por marca de pieza, para cada viga, pilar, diagonal y placa del modelo, todas a la vez: no necesita seleccionarlas una a una. Las piezas idénticas comparten marca, y por tanto comparten hoja. Las hojas se generan en el momento a partir del modelo; no se guardan ni se editan.

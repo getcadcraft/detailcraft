@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * drawings.js — general-arrangement (GA) and assembly drawings made from the built model, as display
- * lists for pdf.js (one landscape sheet each, mm, y up) and the in-page preview. No DOM.
+ * lists for pdf.js (one sheet each, mm, y up) and the in-page preview. No DOM.
  *
  *   drawingSet(state, built, marks, { date, paper }) → { sheets: [sheet], ref, paper }
- *   paper: a key of paper.js PAPERS (A4–A1, ANSI B–D; default A3, 0.4 D3). Every position on a sheet comes from its
+ *   paper: a sheet key of paper.js (A4–A0, ANSI B–E, upright, custom; default A3, 0.4 D3). Every position on a sheet comes from its
  *   size: GA views fit the drawing area left by the frame and the title block band; assembly drawings grow their view
- *   rooms with the sheet's height (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
+ *   rooms with the sheet (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
  *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
@@ -42,7 +42,7 @@ import { faceThickness, getProfile } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
 import { cloudBase } from './issues.js';
-import { paperOf, DEFAULT_PAPER } from './paper.js';
+import { paperOf, paperName, DEFAULT_PAPER } from './paper.js';
 import { rowH, rowV, spacings } from './dimrows.js';
 import { t } from './i18n.js';
 import { fieldTypes } from './field-details.js';
@@ -737,9 +737,10 @@ export function assemblySheet(built, marks, row, i) {
   frameOfSheet(S);
   const [ex, eu, ev] = ext;
   // the layout from the sheet (A3: length room 262, depth 48, width 32, front view at 192, top view at 168, end views at
-  // x 362 in rooms 62 × 56, part list and notes from y 104 down): rooms grow with k, dimension gaps stay
+  // x 362 in rooms 62 × 56, part list and notes from y 104 down): rooms grow with k, dimension gaps stay;
+  // on a long low sheet (a custom size) the length keeps to what the height has room for
   const k = SHEET.k, W = SHEET.w, Hs = SHEET.h;
-  const roomX = W - 28 - 62 * k - 68, roomV = 48 * k, roomU = 32 * k;
+  const roomX = Math.min(W, 1.6 * Hs) - 28 - 62 * k - 68, roomV = 48 * k, roomU = 32 * k;
   // scales: length, then depth / width across where they would be too thin to read
   const nx = pickScale(ex[1] - ex[0], roomX);
   let nv = nx, nu = nx;
@@ -1466,7 +1467,7 @@ function makeSet(state, built, marks, date, ptb = null) {
     for (const g of r.S.regions) if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key);
     const base = cloudBase(log, hash);
     const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
-    titleBlock(r.S, { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + SHEET.key.replace('-', ' ') });
+    titleBlock(r.S, { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) });
     revisionTable(r.S, log);
     return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });

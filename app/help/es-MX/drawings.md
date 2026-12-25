@@ -1,8 +1,8 @@
 ---
 title: Planos de disposición general y de ensamble
-summary: Genere plantas, elevaciones y un plano de ensamble por marca de ensamble a partir del modelo, en hojas A4 a A1 o ANSI B a D, emítalos con letras de revisión y descárguelos en PDF, DWG o DXF.
-keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de anclajes, barras de anclaje, cuadro de barras, cuadro de placas base, trazado de ejes, emitir, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo CAD, exportar planos, planos, disposición general, ga, planta, elevación, plano de ensamble, tamaño de hoja, tamaño de papel, a4, a3, a2, a1, ansi b, ansi c, ansi d, tabloid, 11 x 17, 22 x 34, pdf, imprimir, escala, cajetín, referencia de modelo
-from: fd8051b0
+summary: Genere plantas, elevaciones y un plano de ensamble por marca de ensamble a partir del modelo, en hojas A4 a A0, ANSI B a E o de tamaño personalizado, emítalos con letras de revisión y descárguelos en PDF, DWG o DXF.
+keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de anclajes, barras de anclaje, cuadro de barras, cuadro de placas base, trazado de ejes, emitir, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo CAD, exportar planos, planos, disposición general, ga, planta, elevación, plano de ensamble, tamaño de hoja, tamaño de papel, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, vertical, tamaño personalizado, tabloid, 11 x 17, 22 x 34, pdf, imprimir, escala, cajetín, referencia de modelo
+from: 709f8604
 ---
 
 Elija {{ui:Planos}} en el grupo {{ui:Salida}}. DetailCraft genera el conjunto completo a partir del modelo tal como está ahora. No se guarda nada: cambie el modelo, abra {{ui:Planos}} otra vez, y el conjunto se vuelve a generar.
@@ -24,7 +24,7 @@ Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del mo
 
 ## Elegir el tamaño de hoja
 
-Elija el tamaño en la lista de la parte superior de la ventana {{ui:Planos}}: {{ui:A4}}, {{ui:A3}}, {{ui:A2}}, {{ui:A1}}, {{ui:ANSI B}} (11 × 17 in), {{ui:ANSI C}} (17 × 22 in) o {{ui:ANSI D}} (22 × 34 in). Todas las hojas son horizontales. El conjunto se vuelve a generar de inmediato en el nuevo tamaño, y se usa el mismo tamaño para los planos de taller. También está en la [configuración de DetailCraft](topic:settings#drawings), y este navegador lo recuerda.
+Elija el tamaño en la lista de la parte superior de la ventana {{ui:Planos}}: {{ui:A4}}, {{ui:A3}}, {{ui:A2}}, {{ui:A1}}, {{ui:A0}}, {{ui:ANSI B}} (11 × 17 in), {{ui:ANSI C}} (17 × 22 in), {{ui:ANSI D}} (22 × 34 in) o {{ui:ANSI E}} (34 × 44 in). Desde A3 y ANSI C hacia arriba, cada una está también en la lista en vertical, y un tamaño propio se escribe en la [configuración de DetailCraft](topic:settings#drawings). El conjunto se vuelve a generar de inmediato en el nuevo tamaño, y se usa el mismo tamaño para los planos de taller. La lista está también en la configuración, y este navegador recuerda su elección.
 
 - Una hoja más grande se dibuja a una escala mayor. Las escalas siempre son estándar (1:10, 1:20, 1:25, 1:50, 1:100 y así sucesivamente).
 - El texto mantiene el mismo tamaño en cada hoja, para que se lea bien al imprimir.

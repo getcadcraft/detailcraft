@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
- * shop.js — a single-part shop drawing as a display list (a landscape sheet, A3 unless info.paper names another of
- * paper.js PAPERS; mm, y up) for pdf.js and the in-page preview. No DOM.
+ * shop.js — a single-part shop drawing as a display list (a sheet, A3 unless info.paper names another of
+ * paper.js; mm, y up) for pdf.js and the in-page preview. No DOM.
  *
  *   shopDrawing(part, info) → { w, h, paper, items, dims, scale, refused? }
  * The layout comes from the sheet (A3: length room 265, depth 60, section at 372, 205): rooms grow with paper.k,
@@ -21,7 +21,7 @@
  * otherwise be under 30 mm on paper; the view title then says both scales (dimensions govern).
  */
 import { textWidth } from './pdf.js';
-import { paperOf } from './paper.js';
+import { paperOf, paperName } from './paper.js';
 import { straight, cutLength } from './curve.js';
 import { t } from './i18n.js';
 import { rowH, rowV } from './dimrows.js';
@@ -307,7 +307,7 @@ function titleBlock(part, info, { SHEET, P, T, thin }) {
   T(t('shopdwg.title', { mark: info.mark || '' }), 30, SHEET.h - 22, 5, { bold: true });
   T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: part.profileName, length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
 
-  T((info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + SHEET.key.replace('-', ' '), tb[2] - 2, tb[1] + 2.5, 1.9, { align: 'right' });
+  T((info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + paperName(SHEET.key), tb[2] - 2, tb[1] + 2.5, 1.9, { align: 'right' });
 }
 
 /** The sheet of a plate with an outline (FX.852). Coordinates are from the lower left corner of its box, as in its NC and DXF. */

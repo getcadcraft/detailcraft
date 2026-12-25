@@ -95,17 +95,22 @@
   "drag.cancel": "Arrastre cancelado: no se movió nada.",
   "set.paper.legend": "Planos",
   "set.paper.label": "Tamaño de hoja",
-  "set.paper.hint": "Los planos y los planos de taller se hacen en esta hoja, en horizontal. Una hoja más grande dibuja a mayor escala; el texto conserva su tamaño. Las ventanas Planos y Plano de taller también pueden cambiarlo.",
+  "set.paper.custom": "Tamaño personalizado (mm)",
+  "set.paper.custom-w": "Ancho de la hoja personalizada (mm)",
+  "set.paper.custom-h": "Altura de la hoja personalizada (mm)",
+  "set.paper.custom-pick": "Tamaño personalizado (los cuadros de abajo)",
+  "set.paper.hint": "Los planos y los planos de taller se hacen en esta hoja: horizontal, vertical o de tamaño personalizado. Una hoja más grande dibuja a mayor escala; el texto conserva su tamaño. Las ventanas Planos y Plano de taller también pueden cambiarlo.",
   "dwg.paper.label": "Tamaño de hoja",
   "dwg.paper.title": "Tamaño de hoja: los planos se vuelven a hacer en ella",
   "dwg.paper.set": "Los planos y planos de taller ahora van en {paper}.",
+  "paper.upright": "vertical",
   "dwg.note": {
     "one": "1 hoja ({paper}) hecha a partir del modelo tal como está ahora (ref. del modelo {ref}). Si cambia el modelo, se vuelve a hacer.",
     "other": "{n} hojas ({paper}) hechas a partir del modelo tal como está ahora (ref. del modelo {ref}). Si cambia el modelo, se vuelven a hacer."
   },
   "shop.note": {
-    "one": "{part}, 1 pieza. {paper} horizontal, milímetros.",
-    "other": "{part}, {n} piezas. {paper} horizontal, milímetros."
+    "one": "{part}, 1 pieza. {paper}, milímetros.",
+    "other": "{part}, {n} piezas. {paper}, milímetros."
   },
   "dwg.format.label": "Formato de archivo",
   "dwg.format.title": "PDF para imprimir; DWG o DXF para abrir las hojas en un programa CAD (tamaño real: 1 unidad = 1 mm en el papel)",
