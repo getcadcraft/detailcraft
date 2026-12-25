@@ -55,7 +55,7 @@ export function slabDesign(model, sol, slabIn, { sets = null } = {}) {
   if (!combos.length) return { ok: false, error: 'no-combos' };
   const prep = sol.prep;
   const fc = slab.fc, fy = slab.fy;
-  const rhoMin = fy < 420 ? 0.0020 : Math.max(0.0014, 0.0018 * 420 / fy);
+  const rhoMin = 0.0018;   // ACI 318-19 7.6.1.1 and 24.4.3.2: the same for every fy
   const out = { ok: true, slab, combos: combos.length, plates: model.plates.length, rows: [], checks: [], max: {} };
   const layers = [['bx', 'bottomX', 0], ['by', 'bottomY', 1], ['tx', 'topX', 0], ['ty', 'topY', 1]];
   const worst = Object.fromEntries(layers.map(([k]) => [k, { M: 0, plate: null, set: null }]));
@@ -75,7 +75,7 @@ export function slabDesign(model, sol, slabIn, { sets = null } = {}) {
   for (const [key, field, which] of layers) {
     const b = slab[field], top = key[0] === 't';
     // x layer outermost; for the top layers too (cover to the face)
-    const d = which === 0 ? h - slab.cover - b.d / 2 : h - slab.cover - slab[layers[which === 0 ? 1 : 0][1]].d - b.d / 2;
+    const d = which === 0 ? h - slab.cover - b.d / 2 : h - slab.cover - slab[top ? 'topX' : 'bottomX'].d - b.d / 2;   // y lies inside the x bars of its own face
     const Mu = worst[key].M * 1000;       // N·mm per m
     const req = Mu > 0 ? requiredAs({ b: 1000, d, fc, fy, Mu, phi: PHI_FLEX }) : 0;
     const min = rhoMin * 1000 * h;

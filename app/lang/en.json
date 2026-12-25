@@ -3626,6 +3626,7 @@
   "frame.slab.prob.shear": "Slab one-way shear {Vu} kN/m against φVc {phiVc} kN/m (plate {plate}, {set}).",
   "frame.rc.why.slender-sway": "sway magnification (6.6.4.6) is not built: it needs a second-order analysis",
   "frame.rc.check.rc-slender-buckling": "Slender column: axial load against 0.75 Pc (6.6.4.5.2)",
+  "frame.rc.check.rc-second-order": "Slender column: growth of the moment against 1.4 (6.2.5.3)",
   "ncsend.button": "Send NC",
   "ncsend.title": "Send the NC files to a machine on your network (Studio on the desktop only). They are uploaded; starting a cut is done at the machine.",
   "input.cmd.output.nc-send": "Send the NC files to a machine",
