@@ -2,7 +2,7 @@
 title: Refuerce una columna rectangular de concreto
 summary: Un ejemplo resuelto de detallado de una columna rectangular de concreto en DetailCraft: colóquela, dele varillas longitudinales y amarres, lea las revisiones, el traslape encima y las marcas de varilla, y dibuje su hoja de taller.
 keywords: columna de concreto, columna rectangular, refuerzo de columna, varillas longitudinales, varillas verticales, amarres, estribos, ganchos, amarres transversales, traslape, empalme, varillas de arranque, cuantía de acero de columna, 1 por ciento, 8 por ciento, separación de amarres, ACI 318-19 25.7.2, EN 1992-1-1 9.5, plano de taller, marcas de varilla, 8C1, 3C2
-from: aee2a3ca
+from: 955ecd23
 ---
 
 Este tema toma una columna cuadrada desde cero hasta un detalle revisado, dibujado y listado. Las reglas generales para vigas, losas y muros están en [Detallar concreto reforzado](topic:reinforced-concrete); esta es la parte de la columna, con números que usted puede reproducir.
@@ -39,7 +39,7 @@ Cada cambio es un paso de deshacer.
 |---|---|
 | Varillas longitudinales | 8 varillas #8 (un anillo de 3 × 3), cada una de 4375 mm de largo: la columna de 3600 mm más un traslape de 775 mm encima |
 | Traslape | 757 mm necesarios para un traslape a compresión (ACI 318-19 25.5.5.1, fy 420), 775 mm dados: la necesidad redondeada al siguiente múltiplo de 25 mm |
-| Amarres | 17 amarres #3, cada uno con una longitud de corte de unos 1359 mm, con separación de 150 mm en las dos zonas de extremo de 600 mm y de 300 mm entre ellas |
+| Amarres | 17 amarres #3, cada uno con una longitud de corte de unos 1426 mm, con separación de 150 mm en las dos zonas de extremo de 600 mm y de 300 mm entre ellas |
 | Cuantía de acero | 2.5 % de la sección bruta (límites de 1 % a 8 %, ACI 318-19 10.6.1.1) |
 | Separación libre de las varillas | 112 mm (se necesitan al menos 40 mm, ACI 318-19 25.2.3) |
 | Separación de amarres | 300 mm (permitido 400 mm: lo menor de 16 diámetros de varilla, 48 diámetros de amarre y el lado menor, ACI 318-19 25.7.2.1) |

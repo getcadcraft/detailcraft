@@ -100,8 +100,8 @@ export function outDims(shape, pts, bar, rc = 0) {
   if (shape === 'S') return { A: L[0] };
   if (shape === 'L') return { A: L[0] + h, B: L[1] + h };
   if (shape === 'U') return { A: L[1] + 2 * h, B: L[0] + h, C: L[2] + h };
-  if (shape === 'T' || shape === 'T90') {   // tail, side, side, side, side, tail: outside width and height, the tail
-    return { A: L[2] + 2 * h, B: L[1] + 2 * h, C: L[0] - rc * Math.tan(turnAt(pts, 1) / 2) };
+  if (shape === 'T' || shape === 'T90') {   // tail, side, side, side, side, tail: outside width and height (of the sides without a hook), the tail
+    return { A: L[2] + 2 * h, B: L[3] + 2 * h, C: L[0] - rc * Math.tan(turnAt(pts, 1) / 2) };
   }
   const o = {}; L.forEach((v, i) => { o['ABCDEFGH'[i] || 'X' + i] = v; }); return o;
 }
@@ -132,19 +132,21 @@ export function tessellate(pts, rc, seg = 6) {
 }
 
 /** The closed tie of a rectangle (centre-line corners in a plane) with two hooks of 135° (or 90°: hook) at the first corner, as a polyline.
- *  o = origin (the section's middle), ey, ez = the section's axes, w, h = centre-line width and height, tail = straight hook tail,
- *  rc = the tie's bend radius. The overlap at the hook corner is set off by one bar diameter along `ex` (so the two passes do not
- *  coincide), the way the bar is bent. */
-export function closedTie(o, ex, ey, ez, w, h, tail, db, hook = 135) {
+ *  o = origin (the section's middle), ey, ez = the section's axes, w, h = centre-line width and height, tail = hook tail from its vertex,
+ *  rc = the bend radius of a 135° hook. The overlap at the hook corner is set off by one bar diameter along `ex` (so the two passes do not
+ *  coincide), the way the bar is bent.
+ *  A vertex is where two centre lines meet. The side and the tail of a 135° hook are both tangent to the arc round the corner bar, so
+ *  they meet √2 · rc beyond the corner: with the vertex on the corner itself the hook starts too soon and the tie is 2√2 · rc short. */
+export function closedTie(o, ex, ey, ez, w, h, tail, db, hook = 135, rc = 0) {
   const P = (y, z, x = 0) => add(add(add(o, mul(ey, y)), mul(ez, z)), mul(ex, x));
   const y0 = -w / 2, y1 = w / 2, z0 = -h / 2, z1 = h / 2;
-  const s2 = Math.SQRT1_2;
+  const past = Math.SQRT2 * rc, s = tail * Math.SQRT1_2;
   const off = db;
   const sides = [P(y0, z1, 0), P(y0, z0, off / 4), P(y1, z0, off / 2), P(y1, z1, off * 3 / 4), P(y0, z1, off)];
   if (hook === 90) return [P(y0 + tail, z1, 0), ...sides, P(y0, z1 - tail, off)];   // each end goes on round the corner bar, along the next side
   return [
-    P(y0 + tail * s2, z1 - tail * s2, 0),     // first tail (inside the core, toward the corner)
-    ...sides,
-    P(y0 + tail * s2, z1 - tail * s2, off),   // second tail
+    P(y0 + s, z1 + past - s, 0),     // first tail (into the core, on one side of the corner bar)
+    P(y0, z1 + past, 0), P(y0, z0, off / 4), P(y1, z0, off / 2), P(y1, z1, off * 3 / 4), P(y0 - past, z1, off),
+    P(y0 - past + s, z1 - s, off),   // second tail (on its other side)
   ];
 }
