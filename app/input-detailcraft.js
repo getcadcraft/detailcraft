@@ -66,6 +66,8 @@ export const COMMANDS = [
   C('edit.my-objects', 'edit', 'bi-box-seam', M('data-edit-menu', 'my-objects'), { label: 'myobj.title' }),   // 0.12 PO.3: My objects
   C('edit.select-all', 'edit', 'bi-check2-all', M('data-edit-menu', 'select-all'), { defKeys: ['Ctrl+A'] }),
   C('edit.select-none', 'edit', 'bi-x-square', M('data-edit-menu', 'select-none'), { defKeys: ['Escape'], fixed: true }),
+  C('edit.lock', 'edit', 'bi-lock', M('data-edit-menu', 'lock')),
+  C('edit.unlock', 'edit', 'bi-unlock', M('data-edit-menu', 'unlock')),
 
   C('output.ifc', 'output', 'bi-box', T('ifc')),
   C('output.ids', 'output', 'bi-clipboard2-check', M('data-output-menu', 'ids')),   // 0.7.1 71.25: Check against IDS… (ids-ui.js)
@@ -122,7 +124,7 @@ export const STYLES = {
         ['draw', ['place.beam', 'place.column', 'place.brace', 'place.plate', 'place.shape', 'place.taper', 'place.bolt', 'place.weld', 'place.footing', 'place.stair', 'place.concrete', 'place.plant']],
         ['modify', ['place.select', 'edit.move', 'edit.copy', 'edit.paste', 'edit.duplicate', 'edit.delete']],
         ['connections', ['connect.endplates', 'connect.baseplate', 'connect.sheartabs', 'connect.splice', 'connect.gusset', 'connect.mitre', 'connect.similar']],
-        ['clipboard', ['edit.cut', 'edit.paste-in-place', 'edit.my-objects', 'edit.select-all', 'edit.select-none']],
+        ['clipboard', ['edit.cut', 'edit.paste-in-place', 'edit.my-objects', 'edit.select-all', 'edit.select-none', 'edit.lock', 'edit.unlock']],
       ]),
       tab('view', [['views', ['view.3d', 'view.plan', 'view.elevation', 'view.fit']]]),
       tab('output', [['plot', ['output.drawings', 'output.shop', 'output.rc-sheets']], ['export', ['output.ifc', 'output.ids', 'output.usd', 'output.nc', 'output.nc-send', 'output.cutdxf', 'output.kiss']], ['reports', ['output.bom', 'output.bending', 'output.rc-mesh', 'output.weldlist', 'output.report']]]),

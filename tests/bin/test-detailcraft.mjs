@@ -2488,6 +2488,34 @@ section('Rotate about any line: tip a frame up or lay it down (transform.js)');
   m.change('back', (tx) => Tf.transformRefs(tx, tx.s, refs, Tf.rotateAxisXf([0, 0, 0], [1000, 0, 0], 90)));
   ok(m.member(id.c).end.join() === '0,0,5000' && m.member(id.b).rotation === 0 && near(Dw.holeGeom(build(m.state).byId.get(id.b), build(m.state).byId.get(id.b).holes[0]).c[2], hole0[2], 0.01), 'turned back, everything is where it was');
 }
+section('Locked members: nothing changes them (lock.js)');
+{
+  const Lk = await load('lock.js');
+  const m = new Md.Model(Md.starterState('Lock')), id = {};
+  m.change('set', (tx) => { id.c = tx.addMember({ type: 'column', profile: 'W12x65', start: [0, 0, 0], end: [0, 0, 6000] }); id.b = tx.addMember({ type: 'beam', profile: 'W16x26', start: [0, 0, 4000], end: [5000, 0, 4000] }); id.p = tx.addMember({ type: 'plate', profile: 'PL10x200', start: [0, 0, 100], end: [0, 0, 300] }); tx.setAttach([id.p], id.c); });
+  const refused = (fn) => { const v = m.version, before = JSON.stringify(m.state); try { m.change('x', fn); return false; } catch (e) { return /locked|model\.err\.locked|bloque/i.test(e.message) && m.version === v && JSON.stringify(m.state) === before; } };
+  ok(Lk.lockGuard(m.state) === null, 'nothing locked: no guard, edits run as before');
+  ok(m.change('lock', (tx) => tx.setLocked([id.c], true)) === 1 && m.member(id.c).locked === true && Lk.lockedIds(m.state).has(id.p) && !Lk.lockedIds(m.state).has(id.b), 'a member locks with the parts welded to it, and nothing else');
+  ok(refused((tx) => tx.updateMember(id.c, { start: [10, 0, 0] })) && refused((tx) => tx.updateMember(id.c, { name: 'X' })) && refused((tx) => tx.addHole(id.c, { face: 'web', x: 100, y: 0, d: 22 })) && refused((tx) => tx.addCut(id.c, { kind: 'cope', end: 'end', side: 'top', length: 100, depth: 30 })), 'a locked member: no move, rename, hole or cut');
+  ok(refused((tx) => tx.removeMembers([id.c])) && refused((tx) => tx.removeMembers([id.b, id.c])) && refused((tx) => tx.setPhaseOf([{ kind: 'member', id: id.c }], 2)), 'nor delete it, alone or with others, nor move it to another phase: the whole edit is refused');
+  ok(refused((tx) => tx.updateMember(id.p, { start: [0, 0, 120] })) && refused((tx) => { const q = tx.addMember({ type: 'plate', profile: 'PL10x100', start: [0, 0, 500], end: [0, 0, 600] }); tx.setAttach([q], id.c); }), 'its welded parts are locked with it, and nothing can be welded on');
+  ok(refused((tx) => tx.addConnection({ type: 'sheartab', beam: id.b, end: 'start', column: id.c })), 'no connection to it: its plates and holes would land on the locked member');
+  ok(refused((tx) => { tx.s.members.find((x) => x.id === id.c).rotation = 90; }), 'an edit of the raw state is caught too');
+  ok(refused((tx) => { tx.setLocked([id.c], false); tx.updateMember(id.c, { start: [10, 0, 0] }); }), 'unlocking and changing in one edit is refused');
+  m.change('beam', (tx) => tx.updateMember(id.b, { end: [5000, 0, 4100] }));
+  ok(m.member(id.b).end[2] === 4100, 'the members around it still change');
+  const n = new Md.Model(); n.load(m.toJSON());
+  ok(n.member(id.c).locked === true, 'the lock is kept in the file');
+  m.change('add', (tx) => tx.addMember({ ...m.member(id.c), start: [6000, 0, 0], end: [6000, 0, 6000] }));
+  ok(m.state.members.filter((x) => x.locked).length === 1, 'a copy made from a locked member is not locked');
+  m.change('unlock', (tx) => tx.setLocked([id.c], false));
+  m.change('conn', (tx) => tx.addConnection({ type: 'sheartab', beam: id.b, end: 'start', column: id.c }));
+  ok(!m.member(id.c).locked && m.state.connections.length === 1, 'unlocked, it changes again');
+  m.change('relock', (tx) => tx.setLocked([id.b], true));
+  ok(refused((tx) => tx.updateConnection(m.state.connections[0].id, { rows: 2 })) && refused((tx) => tx.removeConnections([m.state.connections[0].id])), 'a connection to a locked member is locked: no change, no delete');
+  m.undo();
+  ok(!m.member(id.b).locked, 'undo takes the lock off, as any edit');
+}
 section('view cube copies');
 {
   const canon = path.join(APP, '../../modelcraft/dev');

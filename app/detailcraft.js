@@ -602,6 +602,8 @@ async function start(root) {
       case 'my-objects': return ST.myObjects?.open();   // 0.12 PO.3
       case 'move': return setTool('move');   // the M key's command (Edit › More), so menu styles can place and remap it
       case 'select-all': return selectAll();
+      case 'lock': return lockSelection(true);   // lock.js
+      case 'unlock': return lockSelection(false);
       case 'select-none': { const had = selected().length; setSelection([]); print(tr(had ? 'app.sel.none.done' : 'app.sel.none.already')); return; }
       case 'ifc': return exportIfc();
       case 'ids': return ST.idsUi?.open();   // 0.7.1 71.25
@@ -648,6 +650,9 @@ async function start(root) {
       else if (['save', 'ifc', 'nc', 'cutdxf', 'bom', 'bending', 'drawings', 'kiss', 'fit'].includes(a)) b.disabled = !content;
       else if (a === 'nc-send') { b.hidden = !machinesReady(); b.disabled = !content; }
     }
+    const lk = picked.filter((r) => r.kind === 'member').map((r) => ST.model.member(r.id)).filter(Boolean);
+    setEdit('lock', lk.some((m) => !m.locked), tr('app.bar.lock'), tr('app.bar.lock.why'));
+    setEdit('unlock', lk.some((m) => m.locked || ST.model.member(m.attach)?.locked), tr('app.bar.unlock'), tr('app.bar.unlock.why'));
     setEdit('select-none', picked.length > 0, tr('app.bar.select-none'), tr('app.bar.select-none.why'));
     btn('endplates').disabled = !(ST.sel?.kind === 'member' && ST.model.member(ST.sel.id)?.type === 'beam');
     btn('baseplate').disabled = !(ST.sel?.kind === 'member' && ST.model.member(ST.sel.id)?.type === 'column');
@@ -765,6 +770,14 @@ async function start(root) {
     const next = w.add ? [...selected(), ...got] : got;
     setSelection(next);
     print(tr('sel.' + kind + '.got', { n: got.length }) + (w.add ? ' ' + tr('sel.total', { n: selected().length }) : ''));
+  }
+  /** lock.js: locks the selected members (and what is welded to them), or unlocks them and the assemblies they are welded into. */
+  function lockSelection(on) {
+    const ms = selected().filter((r) => r.kind === 'member').map((r) => ST.model.member(r.id)).filter(Boolean);
+    const ids = [...new Set(ms.flatMap((m) => (on ? [m.id] : [m.id, ...(m.attach && ST.model.member(m.attach)?.locked ? [m.attach] : [])])))];
+    if (!ids.length) return print(tr('app.lock.none'));
+    const n = edit(tr(on ? 'app.undo.lock' : 'app.undo.unlock'), (tx) => tx.setLocked(ids, on));
+    if (n !== null) print(tr(on ? 'app.lock.done' : 'app.unlock.done', { n }));
   }
   function selectAll() {
     if (ST.tool !== 'select') setTool('select');
