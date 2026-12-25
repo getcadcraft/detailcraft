@@ -56,7 +56,7 @@ Con giro 0 las alas de un pilar miran en la dirección de la rejilla numerada. L
 
 ### Selección, copia y movimiento
 
-Seleccione varias piezas con {{key:Shift}}+clic o {{key:Mod+A}}, y después cópielas, córtelas, péguelas (en un nudo de rejilla, con un desplazamiento escrito o en el mismo sitio) o duplíquelas, uniones incluidas ([Copiar, pegar y duplicar](topic:copy-paste)). No hay selección por ventana, ni filtro de selección, ni mover, simetría ni matriz, y las propiedades se cambian de una pieza cada vez en el panel {{ui:Propiedades}}.
+Seleccione varias piezas con {{key:Shift}}+clic o {{key:Mod+A}}, y después cópielas, córtelas, péguelas (en un nudo de rejilla, con un desplazamiento escrito o en el mismo sitio) o duplíquelas, uniones incluidas ([Copiar, pegar y duplicar](topic:copy-paste)). {{ui:Seleccionar similares}} toma todas las piezas del mismo tipo y perfil. No hay selección por ventana, ni mover, simetría ni matriz, y las propiedades se cambian de una pieza cada vez en el panel {{ui:Propiedades}}.
 
 ### Las rejillas no arrastran los miembros
 

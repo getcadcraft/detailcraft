@@ -12,7 +12,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 | Todavía no | En su lugar, hoy |
 |---|---|
 | Arrastrar un extremo de una pieza (estirarla) | Edite {{ui:Inicio}} o {{ui:Final}} en {{ui:Extremos (x, y, z mm)}} del panel {{ui:Propiedades}} |
-| Un filtro de selección (solo vigas, solo un perfil) | Designe con una ventana y luego haga clic con {{key:Shift}} para quitar piezas |
+| Un filtro de selección por cualquier propiedad, o por varias a la vez | A partir de una pieza seleccionada, {{ui:Seleccionar similares}} (tipo y perfil), {{ui:Seleccionar mismo material}}, {{ui:Seleccionar misma fase}} o {{ui:Seleccionar mismo ensamble}} ([Seleccionar todo lo que se parece a lo seleccionado](topic:copy-paste#select-everything-like-the-selection)); o designe con una ventana y luego haga clic con {{key:Shift}} para quitar piezas |
 | Reflejar en un plano inclinado; elegir con el puntero la línea de un giro; matrices a lo largo de una trayectoria o en dos direcciones a la vez | Reflejar funciona en planta; girar, en planta o alrededor de una línea que usted escribe; una matriz hace copias en línea o girando en planta ([Hacer una matriz de la selección](topic:select-and-change#array-a-selection)): haga la matriz de la primera fila y luego la de toda la fila ([Designar por ventana, desplazar, girar, simetría y cambiar muchas piezas](topic:select-and-change)) |
 | Puntos fuera de la rejilla al hacer clic | Coloque sobre la rejilla y luego escriba las coordenadas finales |
 | Elevaciones a lo largo de ejes numerados; vistas guardadas; planos de trabajo | Use {{ui:3D}}, o {{ui:Agregar por ejes}} |

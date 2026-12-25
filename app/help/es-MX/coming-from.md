@@ -56,7 +56,7 @@ Con rotación 0, los patines de una columna miran a lo largo de la dirección de
 
 ### Selección, copia y desplazamiento
 
-Seleccione varias piezas con {{key:Shift}}+clic o {{key:Mod+A}}, luego copie, corte, pegue (sobre una intersección de ejes, con un desfase escrito, o en el mismo lugar) y duplique, incluidas las conexiones ([Copiar, pegar y duplicar](topic:copy-paste)). No hay selección por ventana, ni filtro de selección, ni desplazar, simetría ni matriz, y las propiedades se cambian un miembro a la vez en el panel {{ui:Propiedades}}.
+Seleccione varias piezas con {{key:Shift}}+clic o {{key:Mod+A}}, luego copie, corte, pegue (sobre una intersección de ejes, con un desfase escrito, o en el mismo lugar) y duplique, incluidas las conexiones ([Copiar, pegar y duplicar](topic:copy-paste)). {{ui:Seleccionar similares}} toma todos los miembros del mismo tipo y perfil. No hay selección por ventana, ni desplazar, simetría ni matriz, y las propiedades se cambian un miembro a la vez en el panel {{ui:Propiedades}}.
 
 ### Los ejes no arrastran las piezas
 

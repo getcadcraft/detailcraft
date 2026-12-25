@@ -57,7 +57,7 @@ At rotation 0 a column's flanges face along the numbered-grid direction. Beams t
 
 ### Selection, copy and move
 
-Select several parts with {{key:Shift}}+click or {{key:Mod+A}}, then copy, cut, paste (on a grid intersection, at a typed offset, or in place) and duplicate them, connections included ([Copy, paste and duplicate](topic:copy-paste)). There is no window selection, no select filter, no move, mirror or array, and properties are changed one member at a time in the {{ui:Properties}} panel.
+Select several parts with {{key:Shift}}+click or {{key:Mod+A}}, then copy, cut, paste (on a grid intersection, at a typed offset, or in place) and duplicate them, connections included ([Copy, paste and duplicate](topic:copy-paste)). {{ui:Select similar}} takes every member of the same type and profile. There is no window selection, no move, mirror or array, and properties are changed one member at a time in the {{ui:Properties}} panel.
 
 ### Grids do not drag members along
 
