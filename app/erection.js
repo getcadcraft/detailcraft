@@ -26,7 +26,7 @@
  * between two rows gets the capacity of the FARTHER row (never interpolated upwards); inside the first row the first row's capacity
  * holds; beyond the last row the crane cannot lift at all. The radius that counts is the larger of the pick-up and the set radius.
  */
-import { mainOf, membersOf } from './connections.js';
+import { isBeamEnd, mainOf, membersOf } from './connections.js';
 import { dist2 } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 
 const TYPE_RANK = { column: 0, stringer: 3, beam: 1, brace: 2, plate: 4 };
@@ -123,7 +123,7 @@ function supports(state, ps) {
   for (const c of state.connections) {
     const main = memberPick(mainOf(c));
     if (!main) continue;
-    if (c.type === 'endplate' || c.type === 'sheartab') add(main, c.column);
+    if (isBeamEnd(c)) add(main, c.column);
     else if (c.type === 'gusset') add(memberPick(c.brace), c.support);
     else if (c.type === 'splice' || c.type === 'mitre') {
       // the upper one waits for the lower one; level pieces: the second named waits for the first

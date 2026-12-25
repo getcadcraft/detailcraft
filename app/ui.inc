@@ -26,6 +26,7 @@ $__groupMore = [
     ]],
     'connect' => [Lang::t('tool.conn.more.title'), [
         ['sheartabs', Lang::t('page.tool.sheartabs'), Lang::t('page.tool.sheartabs.title')],
+        ['clipangles', Lang::t('page.tool.clipangles'), Lang::t('page.tool.clipangles.title')],
         ['splice', Lang::t('page.tool.splice'), Lang::t('page.tool.splice.title')],
         ['gusset', Lang::t('page.tool.gusset'), Lang::t('page.tool.gusset.title')],
         ['mitre', Lang::t('page.tool.mitre'), Lang::t('page.tool.mitre.title')],

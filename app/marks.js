@@ -15,7 +15,7 @@
  * Plates with an outline (FX.852) are compared by their shape (plate.js canonicalPlate): the same piece gets the same mark
  * however it was drawn, turned or flipped, and different outlines of the same box get different marks. A built-up main part
  * says its assembly's family (asmAs: a tapered welded beam is B, not P).
- * Part marks: b beam, c column, br brace, st stair stringer, p plate. Assembly marks: B, C, BR, ST (a stair), P.
+ * Part marks: b beam, c column, br brace, st stair stringer, p plate, a a connection's angle. Assembly marks: B, C, BR, ST (a stair), P.
  * Marks kept since a drawing with them was issued (`kept`, kept-marks.js) stay as they were; every other mark is numbered round them.
  * Phases (0.4 D13): with perPhase and parts in more than one phase, each phase is numbered on its own and its marks
  * carry the phase: "2-b1", "2-B1", footings "2-F1". Identical pieces in different phases then have different marks
@@ -26,9 +26,9 @@ import { canonicalPlate, centroid } from './plate.js';
 import { claimKept, printOf, footingForm } from './kept-marks.js';
 import { t } from './i18n.js';
 
-const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p', hr: 'hr', ld: 'ld' };   // 0.13 FX.745: hr guard rails, ld ladders (a part's `markAs`)
-const ASM_PREFIX = { beam: 'B', column: 'C', brace: 'BR', stringer: 'ST', plate: 'P', hr: 'HR', ld: 'LD' };
-const TYPE_ORDER = { column: 0, beam: 1, brace: 2, stringer: 3, plate: 4, hr: 5, ld: 6 };
+const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p', angle: 'a', hr: 'hr', ld: 'ld' };   // 0.13 FX.745: hr guard rails, ld ladders (a part's `markAs`)
+const ASM_PREFIX = { beam: 'B', column: 'C', brace: 'BR', stringer: 'ST', plate: 'P', angle: 'A', hr: 'HR', ld: 'LD' };
+const TYPE_ORDER = { column: 0, beam: 1, brace: 2, stringer: 3, plate: 4, hr: 5, ld: 6, angle: 7 };
 /** The mark family of a part: its `markAs` when that is one of the families above (guard rails, ladders), else its type. */
 const mt = (p) => (p.markAs && Object.hasOwn(PART_PREFIX, p.markAs) ? p.markAs : p.type);
 

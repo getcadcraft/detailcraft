@@ -1259,6 +1259,51 @@ section('Anchor bolt plan with rod schedule (D18)');
 }
 
 // ---------------------------------------------------------------------------
+section('Clip angles');
+{
+  const CA = Cn.CLIPANGLE_DEFAULTS, Nc = await load('nc1.js'), Ns = await load('nest.js'), Fd = await load('field-details.js'), An = await load('clash.js');
+  const make = (o = {}) => {
+    const m = new Md.Model(Md.starterState('Clips')), id = {};
+    m.change('set', (tx) => {
+      id.c1 = tx.addMember({ type: 'column', profile: 'W12x50', start: [0, 0, 0], end: [0, 0, 6000], rotation: o.rot || 0 }); id.c2 = tx.addMember({ type: 'column', profile: 'W12x50', start: [5000, 0, 0], end: [5000, 0, 6000], rotation: o.rot || 0 });
+      id.b = tx.addMember({ type: 'beam', profile: o.beam || 'W16x26', start: [0, 0, 4000], end: [5000, 0, 4000 + (o.rise || 0)], position: 'top' });
+      id.j1 = tx.addConnection({ type: 'clipangle', beam: id.b, end: 'start', column: id.c1, params: o.p || {} }); id.j2 = tx.addConnection({ type: 'clipangle', beam: id.b, end: 'end', column: id.c2, params: o.p || {} });
+    });
+    const b = build(m.state); return { m, id, b, k: Mk.markParts(b), part: (s) => b.byId.get(s), ang: b.parts.filter((x) => x.type === 'angle') };
+  };
+  const W12 = Pr.getProfile('W12x50'), W16 = Pr.getProfile('W16x26'), L4 = Pr.getProfile('L4x4x3/8');
+  for (const rot of [0, 90]) {
+    const q = make({ rot }), beam = q.part(q.id.b), col = q.part(q.id.c1);
+    const flat = q.b.infos.get(q.id.j1).face;
+    ok(q.ang.length === 4 && new Set(q.ang.map((x) => q.k.partMark.get(x.id))).size === 1 && q.k.partMark.get(q.ang[0].id) === 'a1' && q.ang.every((x) => q.k.asmOf.get(x.id) === q.id.b), 'rotation ' + rot + ': two angles at each end, all one mark, shipped with the beam', q.ang.map((x) => q.k.partMark.get(x.id)).join());
+    const f = flat === 'flange' ? W12.d / 2 : W12.tw / 2, tc = flat === 'flange' ? W12.tf : W12.tw;
+    ok(near(beam.length, 5000 - 2 * (f + CA.gap), 0.01) && beam.holes.length === 6 && beam.holes.every((h) => h.face === 'web') && near(beam.holes[0].x, CA.gWeb - CA.gap, 0.01), flat + ': the beam stops at the gap, three holes in its web at each end');
+    ok(col.holes.length === 6 && col.holes.every((h) => (flat === 'flange' ? h.face !== 'web' : h.face === 'web')), flat + ': six holes in the column');
+    // every bolt goes through steel with a hole there, and its grip is what it clamps
+    const at = (p, h) => Dw.holeGeom(p, h).c, all = q.b.parts.flatMap((p) => p.holes.map((h) => at(p, h)));
+    ok(q.b.bolts.length === 18 && q.b.bolts.every((x) => { const on = all.filter((c) => { const d = [0, 1, 2].map((i) => c[i] - x.head[i]), s = d[0] * x.axis[0] + d[1] * x.axis[1] + d[2] * x.axis[2]; return Math.hypot(...d.map((v, i) => v - s * x.axis[i])) < 0.02 && s > 0 && s < x.grip; }); return on.length === (x.shop ? 3 : 2); }), flat + ': each bolt passes the holes it should, two at the column, three at the web');
+    ok(q.b.bolts.filter((x) => x.shop).every((x) => near(x.grip, W16.tw + 2 * L4.t, 0.01)) && q.b.bolts.filter((x) => !x.shop).every((x) => near(x.grip, L4.t + tc, 0.01)), flat + ': grips');
+    ok(!An.clashCheck(q.m.state, q.b).clashes.length, flat + ': no clash');
+  }
+  const one = make({ p: { sides: 1, webWeld: 1 } });
+  ok(one.ang.length === 2 && one.part(one.id.b).holes.length === 0 && one.b.welds.length === 2 && one.b.bolts.length === 6 && !one.b.bolts.some((x) => x.shop), 'one angle, welded: no holes in the beam, a weld at each end, three site bolts');
+  for (const legs of [0, 1]) {
+    const u = make({ beam: 'W24x76', p: { angle: 'L6x4x1/2', legs, gCol: legs ? 90 : 62, gWeb: legs ? 62 : 90 } }), a = u.ang[0], far = (d) => { const w = a.profile.loops[0].flatMap(([p, q]) => [0, a.length].map((x) => [0, 1, 2].map((i) => a.frame.o[i] + a.frame.x[i] * x + a.frame.u[i] * p + a.frame.v[i] * q))).map((p) => p[d]); return Math.max(...w) - Math.min(...w); };
+    ok(near(far(0), legs ? 101.6 : 152.4, 0.1) && near(far(1), legs ? 152.4 : 101.6, 0.1) && u.ang.every((x) => u.k.partMark.get(x.id) === 'a1'), 'L6x4: the long leg on the ' + (legs ? 'column' : 'beam'), far(0) + ' ' + far(1));
+  }
+  const bad = [[{ rise: 400 }, /square/], [{ p: { angle: 'L9x9x9' } }, /not an angle/], [{ p: { angle: 'W16x26' } }, /not an angle/]].map(([o, re]) => { const q = make(o); return !q.ang.length && q.b.problems.some((x) => x.hard && re.test(x.text)); });
+  ok(bad.every(Boolean), 'a sloped beam, an unknown name and a section that is no angle are refused with the reason', bad.join());
+  ok(make({ p: { gCol: 95 } }).b.problems.some((x) => /leg on the column/.test(x.text)) && make({ p: { gWeb: 30 } }).b.problems.some((x) => /heel/.test(x.text)) && make({ p: { rows: 5 } }).b.problems.some((x) => /between the beam/.test(x.text)) && !make().b.problems.length, 'warnings for edges, the heel and the depth; none to start');
+  // its files and drawings
+  const q = make(), a1 = q.ang[0], nc = Nc.readNc1(Nc.writeNc1(a1, { mark: 'a1', count: 4 })), bo = nc.blocks.find((x) => x.type === 'BO').rows;
+  ok(bo.filter((x) => x.face === 'u').every((x) => near(x.nums[1], CA.gWeb, 0.01)) && bo.filter((x) => x.face === 'v').every((x) => near(x.nums[1], CA.gCol, 0.01)) && bo.length === 6, 'NC: three holes in each leg, measured from the heel', JSON.stringify(bo.map((x) => [x.face, ...x.nums])));
+  ok(Ns.piecesFromMarks(q.k).some((x) => x.mark === 'a1' && x.count === 4), 'cut from bars with the rest');
+  const set = Dw.drawingSet(q.m.state, q.b, q.k, {}), tx = (s) => s.items.filter((i) => i.k === 'text').map((i) => i.s).join('|'), asm = tx(set.sheets.find((s) => s.id === 'assembly:B1')), fld = set.sheets.filter((s) => s.kind === 'field').map(tx).join('|');
+  ok(/6 x bolt [^|]*\(fitted in the shop\)/.test(asm) && /a1\|4\|L4x4x3\/8/.test(asm) && /Clip angles/.test(fld) && /\|6 x bolt/.test(fld) && !/9 x bolt/.test(fld), 'the assembly says which bolts go in at the shop; the site detail has only the others', fld.slice(0, 400));
+  ok(/Ø22 in the other leg/.test(tx(shopDrawing(a1, { mark: 'a1', count: 4 }))), 'the angle has its own drawing');
+  ok(Cn.similarJoints({ ...q.m.state, connections: q.m.state.connections.slice(0, 1) }, q.m.state.connections[0]).length === 1 && Md.readModel(JSON.stringify(q.m.state)).state.connections[0].params.angle === 'L4x4x3/8', 'copied to similar joints, kept in the file');
+}
+
 section('Cut-list nesting into stock lengths with kerf (D24)');
 {
   const N = await load('nest.js');

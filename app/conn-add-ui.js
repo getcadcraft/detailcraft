@@ -35,6 +35,17 @@ export function mountConnAdd(ctx) {
     const ids = edit(tr('app.undo.sheartabs'), (tx) => free.map((j) => tx.addConnection({ type: 'sheartab', beam: j.beam, end: j.end, column: j.column })));
     if (ids) { ST.sel = { kind: 'conn', id: ids[0] }; refresh(); print(tr('app.sheartab.added', { n: free.length })); }
   }
+  /** Clip angles at every end of the selected beam that meets a column square and level. */
+  function addClipAngles() {
+    if (ST.sel?.kind !== 'member') return;
+    const id = ST.sel.id, s = ST.model.state, m = ST.model.member(id);
+    const joints = findJoints(s).filter((j) => j.beam === id), taken = new Set(s.connections.filter(isBeamEnd).map((c) => c.beam + ':' + c.end));
+    const free = joints.filter((j) => !taken.has(j.beam + ':' + j.end)), fit = free.filter((j) => j.face !== 'skew' && Math.abs(m.start[2] - m.end[2]) < 1);
+    if (!joints.length) { print(tr('app.endplate.no-joint')); return; }
+    if (!fit.length) { print(tr(free.length ? 'app.clipangle.skew' : 'app.endplate.both')); return; }
+    const ids = edit(tr('app.undo.clipangles'), (tx) => fit.map((j) => tx.addConnection({ type: 'clipangle', beam: j.beam, end: j.end, column: j.column })));
+    if (ids) { ST.sel = { kind: 'conn', id: ids[0] }; refresh(); print(tr('app.clipangle.added', { n: fit.length })); }
+  }
   /** Bolted splices (D21) wherever a selected beam or column meets another piece of its profile end to end. */
   function addSplices() {
     const ids = selected().filter((r) => r.kind === 'member').map((r) => r.id);
@@ -106,5 +117,5 @@ export function mountConnAdd(ctx) {
     }
   }
 
-  return { addEndPlates, addShearTabs, addSplices, addGussets, addMitres, addBasePlate, applySimilar };
+  return { addEndPlates, addShearTabs, addClipAngles, addSplices, addGussets, addMitres, addBasePlate, applySimilar };
 }
