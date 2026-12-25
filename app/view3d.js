@@ -73,6 +73,7 @@ export class View3D {
     this.scene.add(sun);
     this.root = new THREE.Group();
     this.root.scale.setScalar(MM);
+    this.root.updateMatrixWorld();   // a model opened before the first frame is drawn is measured with it
     this.scene.add(this.root);
     this.overlay = new THREE.Group();
     this.overlay.scale.setScalar(MM);
@@ -142,8 +143,10 @@ export class View3D {
   }
 
   makeControls() {
+    const at = this.controls?.target.clone(), cam = this.camera, pos = cam.position.clone(), turn = cam.quaternion.clone();
     this.controls?.dispose();
-    this.controls = new OrbitControls(this.camera, this.canvas);
+    this.controls = new OrbitControls(cam, this.canvas);   // it turns the camera to 0,0,0 at once: put back what was looked at
+    if (at) { this.controls.target.copy(at); cam.position.copy(pos); cam.quaternion.copy(turn); this.controls.update(); }
     this.controls.enableDamping = false;
     this.controls.screenSpacePanning = true;
     if (this.camera.isOrthographicCamera) {

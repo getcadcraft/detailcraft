@@ -768,6 +768,8 @@
     "other": "{n} connections pointed at missing parts and were left out."
   },
   "model.warn.footing": "A footing was not valid and was left out ({error}).",
+  "model.warn.cut": {"one": "This file holds 1 thing more than this app opens: it was left out. Save asks for a new file, so the original stays whole.", "other": "This file holds {n} things more than this app opens: they were left out. Save asks for a new file, so the original stays whole."},
+  "model.warn.twice": {"one": "1 thing in this file had the same number as another. It got a new number, and what was joined to it may now be joined to the other one: check the connections.", "other": "{n} things in this file had the same number as another. They got new numbers, and what was joined to them may now be joined to the others: check the connections."},
   "rebar.err.not-footing": "Not a footing.",
   "rebar.err.length": "Length must be {lo}–{hi} mm.",
   "rebar.err.width": "Width must be {lo}–{hi} mm.",
