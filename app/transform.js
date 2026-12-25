@@ -152,7 +152,7 @@ export function transformRefs(tx, state, refs, xf) {
   const memberIds = new Set(refs.filter((r) => r.kind === 'member').map((r) => r.id));
   const footingIds = new Set(refs.filter((r) => r.kind === 'footing').map((r) => r.id));
   const stairIds = new Set(refs.filter((r) => r.kind === 'stair').map((r) => r.id));
-  const notes = [];
+  const notes = [], turned = new Set();
   let n = 0, nf = 0;
   // about a line that is not plumb, only steel turns: a footing or a stair would lean, so they stay and the note says how many
   if (xf.kind === 'rotate3' && Math.abs(Math.abs(xf.axis[2]) - 1) > 1e-9) {
@@ -169,8 +169,11 @@ export function transformRefs(tx, state, refs, xf) {
       ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}),
       ...(xf.det < 0 && m.preps?.length && !['C', 'L'].includes(prof?.kind) ? { preps: mirrorPreps(m.preps, m.outline?.pts?.length || 4, !!m.outline) } : {}) });   // FX.1153: the edges follow the mirrored outline   // FX.852: the outline turns over with its holes
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end
+    if (out.turned) turned.add(m.id);
     n++;
   }
+  // a mirror puts a bolted tube's gusset on the mirrored side: the side is counted from the brace and the support's direction, so a support turned end for end has changed it already
+  if (xf.det < 0) for (const c of state.connections) if (c.type === 'gusset' && c.params.tube === 1 && memberIds.has(c.brace) && !turned.has(c.support)) tx.updateConnection(c.id, { tubeSide: c.params.tubeSide ? 0 : 1 });
   for (const f of state.footings) {
     if (!footingIds.has(f.id)) continue;
     const p = cleanPt(applyPt(xf, [f.x, f.y, f.top]));

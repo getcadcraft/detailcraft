@@ -24,16 +24,18 @@ function middle(bolts, plates) {
 }
 
 /** The main view: both members' axes in the sheet's plane, the member that is carried to the right, up is up. */
-function mainView(c, parts, plates, o) {
+function mainView(c, parts, plates, o, bolts) {
   const away = (p) => norm(sub(mul(add(p.start, p.end), 0.5), o));
   if (isBeamEnd(c)) { const R = flat(away(parts[0].type === 'column' || parts[0].id === c.column ? parts[1] : parts[0]), Z); return { R, U: Z, N: cross(R, Z) }; }
   const a = parts[0].frame.x, b = parts[1].frame.x;
   let N = c.type === 'gusset' ? plates[0].frame.v : c.type === 'splice' ? parts[0].frame.u : norm(cross(a, b));
   if (!(len(N) > 0.5)) N = parts[0].frame.u;
+  const tube = c.type === 'gusset' && c.params.tube === 1 && bolts.length;
+  if (tube) N = bolts[0].axis;   // a tube's plate is smaller than the gusset: seen from its own side, or the gusset hides it
   let U = Math.abs(N[2]) < 0.9 ? flat(Z, N) : flat(c.type === 'splice' ? parts[0].frame.v : away(parts[1]), N);
   if (Math.abs(N[2]) >= 0.9 && N[2] < 0) N = mul(N, -1);
   let R = cross(U, N);
-  if (dot(away(c.type === 'splice' ? parts[1] : parts.find((p) => p.id === c.brace) || parts[1]), R) < -1e-6 && Math.abs(N[2]) < 0.9) { N = mul(N, -1); R = cross(U, N); }
+  if (dot(away(c.type === 'splice' ? parts[1] : parts.find((p) => p.id === c.brace) || parts[1]), R) < -1e-6 && Math.abs(N[2]) < 0.9 && !tube) { N = mul(N, -1); R = cross(U, N); }
   return { R, U, N };
 }
 
@@ -43,12 +45,15 @@ export function fieldTypes(state, built, marks) {
   const by = new Map();
   for (const c of state.connections) {
     if (c.type === 'baseplate') continue;
-    const parts = membersOf(c).map((id) => built.byId.get(id)), plates = built.parts.filter((p) => p.conn === c.id), bolts = built.bolts.filter((b) => b.conn === c.id);
+    let parts = membersOf(c).map((id) => built.byId.get(id)), plates = built.parts.filter((p) => p.conn === c.id);
+    const host = c.type === 'gusset' && c.params.tube === 1 && parts[0]?.type === 'plate' && built.byId.get(parts[0].attachTo);   // on a gusset that is a part of its own: shown with what carries it
+    if (host) { plates = [parts[0], ...plates]; parts = [host, parts[1]]; }
+    const bolts = built.bolts.filter((b) => b.conn === c.id);
     if (parts.some((p) => !p) || (!bolts.length && !plates.length)) continue;
     // a weld between two assemblies is made on site
     const fieldWelds = built.welds.filter((w) => w.conn === c.id && new Set(w.between.map((id) => marks.asmOf.get(id))).size > 1);
     if (!bolts.length && !fieldWelds.length) continue;
-    const o = middle(bolts, plates), main = mainView(c, parts, plates, o), { R, U, N } = main;
+    const o = middle(bolts, plates), main = mainView(c, parts, plates, o, bolts), { R, U, N } = main;
     const loc = (p) => { const q = sub(p, o); return [dot(q, R), dot(q, U), dot(q, N)]; };
     const key = JSON.stringify([c.type, parts.map((p) => [p.profileName, ...[p.frame.x, p.frame.u].map((v) => [R, U, N].map((e) => round(Math.abs(dot(v, e)), 0.02))), loc(p.frame.o).map((v, i) => (Math.abs(dot(p.frame.x, [R, U, N][i])) > 0.02 ? 0 : round(v)))]),
       plates.map((p) => [p.profileName, p.material, ...worldCorners(p).map((q) => loc(q).map((v) => round(v, 2)).join()).sort()]),

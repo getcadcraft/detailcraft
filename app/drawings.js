@@ -949,6 +949,7 @@ export function assemblySheet(built, marks, row, i) {
   const to = ' ' + t('sheet.weld.to') + ' ';
   for (const [weld, n] of count(G.welds.map((w) => t('sheet.weld', { size: w.size, where: w.where.toLowerCase(), between: w.between.map((id) => marks.partMark.get(id)).join(to) }))))
     notes.push(t('sheet.weld.note', { weld, n }));
+  for (const note of new Set(G.welds.filter((w) => w.slot).map((w) => t('sheet.tube-slot', { mark: marks.partMark.get(w.between[0]), plate: marks.partMark.get(w.between[1]), t: String(Math.round(w.slot.t * 10) / 10), lap: fmt(w.slot.lap) })))) notes.push(note);
   // holes per part, said once per part mark
   const perPart = new Map();
   for (const h of holes) { const k = h.part.id + '|' + h.d; perPart.set(k, (perPart.get(k) || 0) + 1); }

@@ -2,7 +2,7 @@
 title: Revisar una conexión según EN 1993-1-8
 summary: Escriba las fuerzas en una placa de cortante, placa de extremo, placa base o placa de nudo atornillada y vea revisados sus pernos, placas y soldaduras, o revise todas las conexiones a la vez con las fuerzas del análisis.
 keywords: revisión de conexión, EN 1993-1-8, Eurocódigo 3, cortante en pernos, aplastamiento, desgarro en bloque, placa de cortante, placa de extremo, placa base, anclas, soldadura, JRC, resistencia, utilización, ingeniero
-from: 3fea4798
+from: 29e1a1fc
 ---
 
 :::warning
@@ -33,7 +33,7 @@ En una placa de cortante, la tabla empieza por la resistencia del grupo de perno
 - Empalmes e ingletes. Dicen "no revisado".
 - Pernos pretensados, conexiones largas, placas de relleno, agujeros sobredimensionados y alargados, efecto palanca, y la columna o la viga a la que se hace la conexión.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
-- Un tubo ranurado sobre una placa de nudo.
+- Un tubo ranurado sobre una placa de nudo, o atornillado a ella con una placa en su extremo.
 
 ## Valores EN
 

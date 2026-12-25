@@ -4,7 +4,7 @@
  * mountConnAdd(ctx) is called once by start(); ctx carries what the closure shared with this code: values by name, and
  * accessors for the variables start() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
-import { findJoints, isBeamEnd, freeSplices, freeBraceEnds, freeMitres, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
+import { findJoints, isBeamEnd, freeSplices, gussetsFor, freeMitres, similarMitres, similarBraceEnds, similarSplices, similarJoints, similarColumns } from './connections.js';
 import { t as tr } from './i18n.js';
 
 export function mountConnAdd(ctx) {
@@ -55,14 +55,14 @@ export function mountConnAdd(ctx) {
     const cids = edit(tr('app.undo.splice'), (tx) => free.map((j) => tx.addConnection({ type: 'splice', a: j.a, aEnd: j.aEnd, b: j.b })));
     if (cids) { ST.sel = { kind: 'conn', id: cids[0] }; refresh(); print(tr('app.splice.added2', { n: free.length })); }
   }
-  /** Brace gussets (D22) at every end of the selected braces that lands on a column or beam. */
+  /** Brace gussets (D22) at every end of the selected braces that lands on a column or beam; tubes selected with one plate are bolted to that plate. */
   function addGussets() {
     const ids = selected().filter((r) => r.kind === 'member').map((r) => r.id);
     if (!ids.length) return;
-    const free = freeBraceEnds(ST.model.state, ids);
+    const free = gussetsFor(ST.model.state, ids);
     if (!free.length) { print(tr('app.gusset.none')); return; }
-    const cids = edit(tr('app.undo.gusset'), (tx) => free.map((j) => tx.addConnection({ type: 'gusset', brace: j.brace, end: j.end, support: j.support })));
-    if (cids) { ST.sel = { kind: 'conn', id: cids[0] }; refresh(); print(tr('app.gusset.added', { n: free.length })); }
+    const cids = edit(tr('app.undo.gusset'), (tx) => free.map((j) => tx.addConnection(j)));
+    if (cids) { ST.multi = []; ST.sel = { kind: 'conn', id: cids[0] }; refresh(); print(tr('app.gusset.added', { n: free.length })); }
   }
   /**
    * Mitres (0.7.1 71.20) where the selected I-shaped members meet end to end at an angle: the Mitre dialog, with a preview,
