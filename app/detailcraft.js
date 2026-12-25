@@ -86,6 +86,7 @@ import { mountAutopilot } from './autopilot-ui.js';   // 0.8 EG.73: the Autopilo
 import { mountErection } from './erection-ui.js';   // 0.8 EG.72: the Erection tab (crane chart, picks, the movie file)
 import { mountAnalysis } from './analysis-ui.js';   // 0.6 LC.4: the Analysis tab (frame analysis, an aid, not a code check)
 import { mountUndoHook } from './undo-hook.js';   // 0.9 EG.77: tells Studio each finished step
+import { leaveSession } from './live-session.js';
 import { mountExports } from './export-ui.js';
 import { mountMitre } from './mitre-ui.js';
 import { mountXf } from './xf-ui.js';
@@ -547,11 +548,14 @@ async function start(root) {
     catch (err) { print(err.message || String(err)); renderProps(); return null; }
   }
 
+  ST.model.on(sessionLoaded);
   function setModel(m) {
+    leaveSession(liveNow());   // confirmDiscard asked; one that began since ends too, while the model it is on is still here
     ST.model = m;
     undoHook.attach();
     ST.model.on(refresh);
     ST.model.on(() => refreshAutosave());
+    ST.model.on(sessionLoaded);
     ST.model.on(addonModelChanged); addonModelChanged();
     ST.sel = null; ST.multi = []; ST.pending = null;
     ST.shellMount?.modelChanged();
@@ -1260,7 +1264,10 @@ async function start(root) {
   }
   // MW.1212 (lab): the open model for About > Report a problem's "Attach a copy of the open file": what Save writes now, built only at Send
   window.ccAboutFile = { name: () => safeName() + '.detailcraft', size: () => null, bytes: () => new Blob([ST.model.toJSON()], { type: 'application/json' }) };   // i18n-ignore: a file name
+  /** The teacher looks in on a student's file (live-classroom.js): it is on screen in place of the own one and is not saved from here. */
+  const lookingIn = () => { if (!globalThis.ccClassLookIn) return false; print(tr('live.cr.nosave')); return true; };
   async function saveModel() {
+    if (lookingIn()) return false;   // it must not go over the teacher's file
     ST.shellMount?.beforeSave();
     const name = safeName() + '.detailcraft';   // DC.130: was .detailcraft.json
     const was = ST.saveTarget;
@@ -1289,6 +1296,7 @@ async function start(root) {
   /** 0.11 DC.27: Save for 0.10: a copy whose new ids are numbered again into the range 0.10 and older read (model.js olderCopy).
    *  Only when someone picks it; Save (Ctrl+S) always writes the model as it is. The copy is not this model's file. */
   async function saveOlder() {
+    if (lookingIn()) return false;
     ST.shellMount?.beforeSave();
     let data;
     try { data = olderCopy(ST.model.toJSON()); } catch { print(tr('file.older.full')); return false; }
@@ -1304,7 +1312,20 @@ async function start(root) {
     if (files?.[0]) await openFile(files[0]);
   }
   fileHost.onOpenFiles(async (files) => { if (files?.[0]) await openFile(files[0]); });
+  /** The session this window is in, or null. */
+  function liveNow() { const c = fileHost.live?.client; return c && !c.final ? c : null; }
+  /** Someone else's file came in with the session in place of the one open here: Save must not go over that one. */
+  function sessionLoaded(why) { const c = why === 'load' && !globalThis.ccClassLookIn ? liveNow() : null; if (c && c.role !== 'host') { ST.saveTarget = null; ST.docFile = null; } }
+  /** Asked before another model takes this one's place (every way to open one comes through here). */
   async function confirmDiscard() {
+    if (globalThis.ccClassLookIn) { print(tr('live.cr.noopen')); return false; }   // the teacher's own file waits behind the student's: it would come back over the new one
+    const session = liveNow();
+    if (session) {
+      const host = session.role === 'host';
+      if (await ask({ title: tr('live.open.title'), text: tr(host ? 'live.open.host' : 'live.open.guest'), buttons: [['cancel', tr('app.ask.cancel'), 'btn-line'], ['leave', tr(host ? 'live.open.end' : 'live.open.leave'), 'btn-plot']] }) !== 'leave') return false;
+      leaveSession(session);
+      if (globalThis.ccClassLookIn) return false;
+    }
     if (!ST.model.dirty) return true;
     const c = await ask({ title: tr('app.ask.unsaved.title'), text: tr('app.ask.unsaved.text', { name: ST.model.state.name }), buttons: [['cancel', tr('app.ask.cancel'), 'btn-line'], ['discard', tr('app.ask.unsaved.discard'), 'btn-line btn-danger'], ['save', tr('app.ask.unsaved.save'), 'btn-plot']] });
     if (c === 'save') return saveModel();
@@ -1560,9 +1581,17 @@ async function start(root) {
   // ---- autosave and crash recovery (0.4 1.2): the open model is the document ----
   const autosave = new Autosave({ app: 'detailcraft' });
   // 0.10 PERF.24: the first copy is the whole model, then only what each edit changed (lib/history; the open model is followed when a file opens)
-  const adoc = autosave.doc({ id: 'open', name: ST.model.state.name, journal: followJournal(() => ST.model.autosaveJournal()) });
+  // while a teacher looks in on a student's file (live-classroom.js) nothing is written: the copy kept is of the own file
+  const openJournal = followJournal(() => ST.model.autosaveJournal());
+  let lastEpoch = null;
+  const ownJournal = {
+    base: () => (globalThis.ccClassLookIn ? null : openJournal.base()), delta: () => (globalThis.ccClassLookIn ? null : openJournal.delta()),
+    epoch: () => (globalThis.ccClassLookIn ? lastEpoch : (lastEpoch = openJournal.epoch())),
+  };
+  const adoc = autosave.doc({ id: 'open', name: ST.model.state.name, journal: ownJournal });
   ST.copyPending = false;
   function refreshAutosave() {
+    if (globalThis.ccClassLookIn) return;
     if (ST.model.dirty) { adoc.rename(ST.model.state.name); adoc.changed(); ST.copyPending = true; }
     else if (ST.copyPending) { adoc.clean(); ST.copyPending = false; }
   }
