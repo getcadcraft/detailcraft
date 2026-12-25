@@ -1,7 +1,7 @@
 ---
 title: Planos de disposición general y de ensamble
 summary: Genere plantas, elevaciones y un plano de ensamble por marca de ensamble a partir del modelo, en hojas A4 a A0, ANSI B a E o de tamaño personalizado, emítalos con letras de revisión y descárguelos en PDF, DWG o DXF.
-keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de anclajes, barras de anclaje, cuadro de barras, cuadro de placas base, trazado de ejes, emitir, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo CAD, exportar planos, planos, disposición general, ga, planta, elevación, plano de ensamble, tamaño de hoja, tamaño de papel, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, vertical, tamaño personalizado, tabloid, 11 x 17, 22 x 34, objeto de cota, pdf, imprimir, escala, cajetín, referencia de modelo
+keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de anclajes, barras de anclaje, cuadro de barras, cuadro de placas base, trazado de ejes, emitir, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo CAD, exportar planos, planos, disposición general, ga, planta, elevación, plano de ensamble, tamaño de hoja, tamaño de papel, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, vertical, tamaño personalizado, tabloid, 11 x 17, 22 x 34, objeto de cota, pdf, imprimir, escala, cajetín, cuadro de datos a un lado, referencia de modelo
 from: 709f8604
 ---
 
@@ -33,6 +33,12 @@ Elija el tamaño en la lista de la parte superior de la ventana {{ui:Planos}}: {
 ## Peso y área de pintura
 
 La lista de partes de un plano de ensamble da el peso y la superficie a pintar de cada parte, y sus totales para un ensamble. Ambos son brutos, como en el informe de fase: no se descuentan agujeros, recortes ni las caras que se tocan en una unión, y un tubo solo cuenta su cara exterior.
+
+## Poner el cuadro de datos a un lado
+
+En {{ui:Cuadro de datos}} de la [configuración de DetailCraft](topic:settings#drawings), elija {{ui:A lo largo del lado derecho}} para la disposición del U.S. National CAD Standard. La franja tiene, de arriba abajo: el proyecto, el título de la hoja, su estado, sus revisiones, casillas para firmar quién la dibujó, la revisó y la aprobó, y el número de plano. Las casillas de quién revisó y aprobó siempre se dejan en blanco para que firmen las personas.
+
+El estado es la descripción de la última emisión de la hoja, por ejemplo "Para aprobación" o "Emitido para fabricación". Una hoja que nunca se emitió lo dice, y también una que ha cambiado desde entonces. Los planos de parte no tienen emisiones, así que su franja no lleva estado ni revisiones. Las hojas de menos de 400 mm de ancho (como A4) no tienen espacio para la franja y conservan el cuadro de datos en la esquina, igual que los planos de elementos de concreto. El dibujo dispone de menos ancho, así que un ensamble largo puede recibir una escala menor, y las hojas ya emitidas aparecen como cambiadas.
 
 ## Emitir planos y revisiones
 

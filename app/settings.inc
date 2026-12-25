@@ -80,6 +80,13 @@
       <label>× <input type="number" class="field-cc" name="dcPaperH" min="210" max="2000" step="1" inputmode="numeric" aria-label="<?= Lang::e('set.paper.custom-h') ?>"></label>
     </span>
   </div>
+  <div class="shell-row">
+    <label for="dc-set-block"><?= Lang::e('set.block.label') ?></label>
+    <select id="dc-set-block" class="select-cc" name="dcBlock">
+      <option value="corner"><?= Lang::e('set.block.corner') ?></option>
+      <option value="side"><?= Lang::e('set.block.side') ?></option>
+    </select>
+  </div>
   <p class="shell-hint-text"><?= Lang::e('set.paper.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="output" class="shell-set">

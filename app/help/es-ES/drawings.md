@@ -1,7 +1,7 @@
 ---
 title: Planos de disposición general y de conjunto
 summary: Genere plantas, alzados y un plano de conjunto por cada marca de conjunto a partir del modelo, en hojas A4 a A0, ANSI B a E o de tamaño personalizado, emítalos con letras de revisión y descárguelos en PDF, DWG o DXF.
-keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de pernos de anclaje, pernos de anclaje, tabla de pernos, tabla de placas base, replanteo, emisión, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo cad, exportar planos, planos, disposición general, planta, alzado, plano de conjunto, tamaño de hoja, formato de papel, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, vertical, tamaño personalizado, tabloide, 11 x 17, 22 x 34, objeto de cota, pdf, imprimir, escala, cajetín, referencia del modelo
+keywords: líneas ocultas, eliminación de líneas ocultas, discontinua, nube de revisión, nubes, triángulo de revisión, planta de pernos de anclaje, pernos de anclaje, tabla de pernos, tabla de placas base, replanteo, emisión, revisión, rev, tabla de revisiones, reemisión, registro de emisiones, transmisión, dwg, dxf, archivo cad, exportar planos, planos, disposición general, planta, alzado, plano de conjunto, tamaño de hoja, formato de papel, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, vertical, tamaño personalizado, tabloide, 11 x 17, 22 x 34, objeto de cota, pdf, imprimir, escala, cajetín, cajetín lateral, referencia del modelo
 from: 709f8604
 ---
 
@@ -33,6 +33,12 @@ Elija el tamaño en la lista de la parte superior de la ventana {{ui:Planos}}: {
 ## Peso y superficie de pintura
 
 La lista de piezas de un plano de conjunto da el peso y la superficie a pintar de cada pieza, y sus totales para un conjunto. Ambas son brutas, como en el informe de fase: no se descuentan agujeros, recortes ni las caras que se tocan en una unión, y un tubo solo cuenta su cara exterior.
+
+## Colocar el cajetín en el lateral
+
+En {{ui:Cajetín}} de los [ajustes de DetailCraft](topic:settings#drawings), elija {{ui:A lo largo del lado derecho}} para la disposición del U.S. National CAD Standard. La franja tiene, de arriba abajo: el proyecto, el título de la hoja, su estado, sus revisiones, casillas para firmar quién la dibujó, la revisó y la aprobó, y el número de plano. Las casillas de quién revisó y aprobó siempre se dejan en blanco para que firmen las personas.
+
+El estado es la descripción de la última emisión de la hoja, por ejemplo "Para aprobación" o "Emitido para fabricación". Una hoja que nunca se emitió lo dice, y también una que ha cambiado desde entonces. Los planos de pieza no tienen emisiones, así que su franja no lleva estado ni revisiones. Las hojas de menos de 400 mm de ancho (como A4) no tienen sitio para la franja y conservan el cajetín en la esquina, igual que los planos de elementos de hormigón. El dibujo dispone de menos ancho, así que un conjunto largo puede recibir una escala menor, y las hojas ya emitidas aparecen como cambiadas.
 
 ## Emitir planos y revisiones
 

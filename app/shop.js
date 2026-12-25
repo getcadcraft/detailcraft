@@ -3,6 +3,7 @@
  * shop.js — a single-part shop drawing as a display list (a sheet, A3 unless info.paper names another of
  * paper.js; mm, y up) for pdf.js and the in-page preview. No DOM.
  *
+ *   info.block 'side' puts the title block down the right side (sideblock.js).
  *   shopDrawing(part, info) → { w, h, paper, items, dims, scale, refused? }
  * The layout comes from the sheet (A3: length room 265, depth 60, section at 372, 205): rooms grow with paper.k,
  * text sizes and dimension gaps stay.
@@ -25,6 +26,7 @@ import { paperOf, paperName } from './paper.js';
 import { straight, cutLength } from './curve.js';
 import { t } from './i18n.js';
 import { rowH, rowV } from './dimrows.js';
+import { sideBlock, withStrip } from './sideblock.js';
 import { endX } from './geom.js';
 import { filletLoop, pushNotch } from './cope.js';
 import { dimRec } from './dwgout.js';
@@ -50,7 +52,7 @@ export function shopDrawing(part0, info = {}) {
   const part = straight(part0);
   const refused = shopRefusal(part);
   if (refused) return { refused };
-  const SHEET = paperOf(info.paper), k = SHEET.k;
+  const SHEET = withStrip(paperOf(info.paper), info.block), k = SHEET.k;
   const items = [], dims = [];
   let nDim = 0;   // each dimension's pieces carry its number, its line what it measures (dwgout.js)
   const P = (pts, o = {}) => items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) });
@@ -255,7 +257,7 @@ export function shopDrawing(part0, info = {}) {
   if (part.rolled) for (const line of rollNotes(part.rolled, SHEET.w - 190 - 34)) { ly -= 4.2; T(line, 30, ly, 2.5, { bold: true }); }
 
   titleBlock(part, info, { SHEET, P, T, thin });
-  return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: nx, depth: ny } };
+  return { w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: nx, depth: ny } };
 }
 
 /** What the shop needs to roll a part (curve.js rollData): the radius and the axis, which side of the elevation is the outside of the bend, then the chord and rise it is checked by. Lines no wider than `room`, clear of the title block. */
@@ -291,8 +293,6 @@ export function asmText(asm, room = 86, h = 3) {
 /** The title block, sheet heading and sheet number of a part's drawing. */
 function titleBlock(part, info, { SHEET, P, T, thin }) {
   const L = part.length;
-  const tb = [SHEET.w - 190, 10, SHEET.w - 10, 64];
-  P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
   const rows = [
     [t('shopdwg.tb.part-mark'), info.mark || '', t('shopdwg.tb.assembly'), asmText(info.asmMark)],
     [t('shopdwg.tb.profile'), part.profileName, t('shopdwg.tb.material'), part.material],
@@ -300,6 +300,20 @@ function titleBlock(part, info, { SHEET, P, T, thin }) {
     [t('shopdwg.tb.weight-each'), part.weight.toFixed(1) + ' kg', t('shopdwg.tb.total'), (part.weight * (info.count || 1)).toFixed(1) + ' kg'],
     [t('shopdwg.tb.model'), info.model || '', t('shopdwg.tb.date'), info.date || ''],
   ];
+  const no = (info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + paperName(SHEET.key);
+  if (SHEET.strip) {   // down the right side (sideblock.js): the mark at its foot, the model at its head
+    const cells = [...rows.slice(0, 4).flatMap(([a, b, c, d]) => [[a, b], [c, d]]).slice(1), rows[4].slice(2), [t('sheet.tb.sheet'), no]];
+    sideBlock({ P, T }, SHEET, { title: t('shopdwg.title', { mark: info.mark || '' }), project: info.model ? [info.model] : [], sign: '', rows: cells, number: rows[0].slice(0, 2) });
+  } else cornerBlock(rows, { SHEET, P, T, thin });
+  T(t('shopdwg.title', { mark: info.mark || '' }), 30, SHEET.h - 22, 5, { bold: true });
+  T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: part.profileName, length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
+  if (!SHEET.strip) T(no, SHEET.w - 12, 12.5, 1.9, { align: 'right' });
+}
+
+/** The rows in a box in the lower right corner. */
+function cornerBlock(rows, { SHEET, P, T, thin }) {
+  const tb = [SHEET.w - 190, 10, SHEET.w - 10, 64];
+  P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
   rows.forEach((r, i) => {
     const y = tb[3] - 9 - i * 9;
     P([[tb[0], y - 2.2], [tb[2], y - 2.2]], thin);
@@ -308,10 +322,6 @@ function titleBlock(part, info, { SHEET, P, T, thin }) {
   });
   P([[tb[0] + 90, tb[1]], [tb[0] + 90, tb[3]]], thin);
   T(t('shopdwg.tb.footer'), tb[0] + 2, tb[1] + 2.5, 1.9);
-  T(t('shopdwg.title', { mark: info.mark || '' }), 30, SHEET.h - 22, 5, { bold: true });
-  T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: part.profileName, length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
-
-  T((info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + paperName(SHEET.key), tb[2] - 2, tb[1] + 2.5, 1.9, { align: 'right' });
 }
 
 /** The sheet of a plate with an outline (FX.852). Coordinates are from the lower left corner of its box, as in its NC and DXF. */
@@ -401,13 +411,13 @@ function shapedDrawing(part, info, g) {
   prepBlock({ part, mark: info.mark, T, P, x: nx0, y: ny - 6, minY: 68 });   // FX.1153 + FX.1154
 
   titleBlock(part, info, g);
-  return { w: SHEET.w, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: n, depth: n } };
+  return { w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: n, depth: n } };
 }
 const fmt1 = (v) => String(Math.round(v * 10) / 10 + 0);
 
 /**
  * Every part mark's shop drawing, in the marks' order: what would otherwise be made one selection at a time.
- * info: model, date, paper, weld(part) → the weld line for that part or ''.
+ * info: model, date, paper, block, weld(part) → the weld line for that part or ''.
  */
 export function shopSet(built, marks, info = {}) {
   const byId = new Map(built.parts.map((p) => [p.id, p]));
@@ -416,7 +426,7 @@ export function shopSet(built, marks, info = {}) {
   const good = rows.filter((r) => !refused.includes(r.mark));
   const sheets = good.map((r, i) => {
     const part = byId.get(r.ids[0]);
-    const sheet = shopDrawing(part, { mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, weld: info.weld ? info.weld(part) : '', sheet: i + 1, sheets: good.length });
+    const sheet = shopDrawing(part, { mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, block: info.block, weld: info.weld ? info.weld(part) : '', sheet: i + 1, sheets: good.length });
     return { ...sheet, mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: cutLength(part) };
   });
   return { sheets, refused };

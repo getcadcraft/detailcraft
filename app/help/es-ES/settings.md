@@ -1,7 +1,7 @@
 ---
 title: Ajustes de DetailCraft
 summary: Empiece nuevas piezas como perfiles estadounidenses o europeos, defina cuánto se desplaza una copia con Duplicar, elija si las copias llevan sus uniones, y muestre u oculte los tornillos en la vista 3D.
-keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, tamaño personalizado, vertical, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer, archivos nc, marca de pieza, trazado, buscar ajustes, encontrar un ajuste
+keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, tamaño personalizado, vertical, cajetín, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer, archivos nc, marca de pieza, trazado, buscar ajustes, encontrar un ajuste
 from: 78049982
 ---
 
@@ -46,6 +46,8 @@ Lo que aparece en la esquina de la vista 3D: **Cubo de vista** (el inicial, arri
 **Tamaño de hoja**: la hoja en la que se hacen los planos y los planos de taller: A4, A3 (el inicial), A2, A1, A0, ANSI B, ANSI C, ANSI D o ANSI E, apaisada, y desde A3 y ANSI C hacia arriba también vertical. Las ventanas de {{ui:Planos}} y de plano de taller tienen la misma lista. Véase [Planos de conjunto y de disposición general](topic:drawings).
 
 **Tamaño personalizado (mm)**: escriba un ancho y una altura, o elija {{ui:Tamaño personalizado (las casillas de abajo)}} en la lista, y los planos van en esa hoja. Puede medir de 297 a 2000 mm de ancho y de 210 a 2000 mm de alto: en una hoja más estrecha no caben las notas y las tablas de los planos, por eso A4 y ANSI B tampoco se ofrecen en vertical. En una hoja vertical o alta las vistas se colocan como en una apaisada, a la escala que permite su anchura; el resto de la altura queda libre. En una larga y baja es el ancho lo que queda libre.
+
+**Cajetín**: en la esquina inferior derecha (el inicial), o a lo largo del lado derecho con el proyecto, el estado, las revisiones y casillas para firmar. Véase [Planos de conjunto y de disposición general](topic:drawings#put-the-title-block-down-the-side).
 
 ## Armadura
 
