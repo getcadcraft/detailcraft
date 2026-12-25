@@ -142,6 +142,15 @@ function partSig(p, v, tol) {
   return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(mt(p) !== p.type ? [mt(p)] : []), ...(p.curve ? [{ roll: turnRoll(p, v, tol) }] : []), ...(p.bends ? [{ bends: turnBends(p, v, tol) }] : [])]);
 }
 /**
+ * The turns (named as turnHole, turnCut and turnPoint take them) that lay part p on part q, a piece with the same mark. Both go by way of the
+ * form they share: seen as they lie, two such pieces can round to different numbers.
+ */
+export function turnsOnto(p, q, tol = 1) {
+  const all = VARIANTS.all, onto = (s) => { const sigs = variantsFor(s.profile).map((v) => [partSig(s, v, tol), v]), best = sigs.map((a) => a[0]).sort()[0]; return sigs.filter((a) => a[0] === best).map((a) => all.indexOf(a[1])); };
+  const back = onto(q);
+  return [...new Set(onto(p).flatMap((a) => back.map((b) => all[a ^ b])))];   // two turns one after the other: the numbers in VARIANTS.all, exclusive or
+}
+/**
  * The ways a part's own form can lie on it: [{ x, u }], the form's x and u directions in the part's own (x, u, v) axes; u null = any
  * turn about x is the same (a pipe). Two parts of one mark lie the same way when these, seen from the main part, are the same set.
  */

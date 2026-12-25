@@ -11,6 +11,7 @@
  *   bolts    show bolts and anchor rods in the 3D view (default on)
  *   corner   corner indicator in the 3D view: view cube (default) / axis icon / none (viewcube.js)
  *   kiss     KISS file sizes: auto (imperial when every shape is AISC) / imperial / metric
+ *   ncMarks  part marks (SI) and the outlines of welded plates (KO) in the NC files (default off)
  *   [data-assistants-settings]   Settings › Assistants (0.4 X.12): host.js mounts it (AGENTS-SPEC §7)
  *   barNames ASTM bars as #5 (imperial) or #16 (soft metric) · shapeCodes bending schedule codes dc / aci / bs8666 (D9)
  *   paper    sheet size for drawings and shop drawings (paper.js keys; default A3; the select is filled by detailcraft.js)
@@ -95,5 +96,10 @@
     <label><input type="radio" name="dcKiss" value="metric"> <?= Lang::e('set.kiss.metric') ?></label>
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.kiss.hint') ?></p>
+</fieldset>
+<fieldset data-sec-group="output" class="shell-set">
+  <legend><?= Lang::e('set.ncmarks.legend') ?></legend>
+  <label class="shell-check"><input type="checkbox" name="dcNcMarks"> <?= Lang::e('set.ncmarks.label') ?></label>
+  <p class="shell-hint-text"><?= Lang::e('set.ncmarks.hint') ?></p>
 </fieldset>
 <div data-assistants-settings data-sec-group="help" data-sec-group-label="<?= Lang::e('set.group.help') ?>"></div>

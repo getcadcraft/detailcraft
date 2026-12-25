@@ -3,7 +3,7 @@ title: NC file fields
 summary: What DetailCraft writes in each DSTV NC file, field by field, and how faces and coordinates are measured.
 section: reference
 order: 40
-keywords: nc1, dstv, nc file, st block, ak, bo, header, faces, coordinates, cnc, format
+keywords: nc1, dstv, nc file, st block, ak, bo, si, ko, markings, header, faces, coordinates, cnc, format
 ---
 
 Each `.nc1` file describes one part mark. Lines end with CR LF. Text fields carry plain ASCII; other characters become "?". The second line is a comment, `** DetailCraft <mark>.nc1`.
@@ -46,6 +46,13 @@ Each contour is closed (the first point is repeated at the end) and runs counter
 
 One line per hole: face, x, y, diameter, depth 0 (through). All holes are included, the ones you typed and the ones connections made. A hole through the side walls of a rectangular HSS is written twice, once on v and once on h.
 
+## Markings (KO and SI)
+
+Only with {{ui:Write the part mark and the outlines of welded plates}} on in {{ui:Settings}} (see [Markings for the machine](topic:nc-export#markings-for-the-machine)).
+
+- **KO:** one block per plate welded to an I-shape and per face it touches (v, h, o or u), after the holes. Face, x, y and radius 0 per line, closed and counter-clockwise like an outer contour.
+- **SI:** one line: face v, x and y of the text's lower left corner, angle 0, height 10 with the flag `r` (the text turns with the piece), then the part mark.
+
 ## Faces and coordinates
 
 Each profile is placed as the standard's figure of profile positions draws it (DSTV 1998, p. 7): x along the part, Y across, Z up from the behind face, with the zero point at the outside corner. DetailCraft never mirrors a part to fit the figure.
@@ -67,4 +74,4 @@ Check how your machine software reads channel faces before cutting: some program
 
 ## Not written
 
-Inner contours, markings (SI), saw angles other than square, a countersink's large diameter and angle (written as header text; see [Weld edge preparation](topic:weld-preparation)), slotted holes, holes in round tubes (DetailCraft has none), and copes on angles and round tubes.
+Marked outlines on anything but an I-shape, saw angles other than square, a countersink's large diameter and angle (written as header text; see [Weld edge preparation](topic:weld-preparation)), slotted holes, holes in round tubes (DetailCraft has none), and copes on angles and round tubes.

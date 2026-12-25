@@ -1,8 +1,8 @@
 ---
 title: Campos del archivo NC
 summary: Qué escribe DetailCraft en cada archivo NC DSTV, campo por campo, y cómo se miden las caras y las coordenadas.
-keywords: nc1, dstv, archivo nc, bloque st, ak, bo, encabezado, caras, coordenadas, cnc, formato
-from: 1b676fc1
+keywords: nc1, dstv, archivo nc, bloque st, ak, bo, si, ko, marcado, encabezado, caras, coordenadas, cnc, formato
+from: faef3f3f
 ---
 
 Cada archivo `.nc1` describe una marca de pieza. Las líneas terminan con CR LF. Los campos de texto llevan ASCII simple; los demás caracteres se convierten en "?". La segunda línea es un comentario, `** DetailCraft <marca>.nc1`.
@@ -45,6 +45,13 @@ Cada contorno está cerrado (el primer punto se repite al final) y recorre en se
 
 Una línea por perforación: cara, x, y, diámetro, profundidad 0 (pasante). Se incluyen todas las perforaciones, las que usted escribió y las que hicieron las conexiones. Una perforación que atraviesa las paredes laterales de un HSS rectangular se escribe dos veces, una en v y otra en h.
 
+## Marcado (KO y SI)
+
+Solo con {{ui:Escribir la marca de pieza y los contornos de las placas soldadas}} activado en {{ui:Configuración}} (vea [Marcado para la máquina](topic:nc-export#markings-for-the-machine)).
+
+- **KO:** un bloque por cada placa soldada a un perfil I y por cada cara que toca (v, h, o o u), después de las perforaciones. En cada línea la cara, x, y y radio 0; cerrado y en sentido antihorario como un contorno exterior.
+- **SI:** una línea: cara v, x e y de la esquina inferior izquierda del texto, ángulo 0, altura 10 con el indicador `r` (el texto gira con la pieza) y la marca de pieza.
+
 ## Caras y coordenadas
 
 Cada perfil se coloca como lo dibuja la figura de posiciones de perfiles de la norma (DSTV 1998, p. 7): x a lo largo de la pieza, Y a través, Z hacia arriba desde la cara trasera, con el punto cero en la esquina exterior. DetailCraft nunca refleja una pieza para ajustarla a la figura.
@@ -66,4 +73,4 @@ Revise cómo su software de máquina interpreta las caras de los canales antes d
 
 ## No se escribe
 
-Biseles, contornos interiores, marcado (SI), ángulos de corte distintos de la escuadra, perforaciones alargadas, perforaciones en tubos redondos (DetailCraft no tiene ninguna), y recortes en ángulos y tubos redondos.
+Contornos marcados en lo que no sea un perfil I, ángulos de corte distintos de la escuadra, el diámetro mayor y el ángulo de un avellanado (se escriben como texto de encabezado; vea [Preparación de bordes para soldar](topic:weld-preparation)), perforaciones alargadas, perforaciones en tubos redondos (DetailCraft no tiene ninguna), y recortes en ángulos y tubos redondos.

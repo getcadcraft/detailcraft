@@ -5794,5 +5794,13 @@
   "app.sel.same.none": "Select a member first: these take every member that shares its material, phase or assembly mark.",
   "app.sel.same.done": "Selected {what} ({by}).",
   "app.sel.like.hidden": "Nothing like the selection in the phases shown.",
-  "app.sel.like.unmarked": "The selected members have no assembly mark: their steel could not be built. See Problems in the report."
+  "app.sel.like.unmarked": "The selected members have no assembly mark: their steel could not be built. See Problems in the report.",
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "set.ncmarks.legend": "Markings in NC files",
+  "set.ncmarks.label": "Write the part mark and the outlines of welded plates",
+  "set.ncmarks.hint": "For machines that scribe or print on the steel. Each NC file gets its part mark (SI) and, on an I-shape, where each plate welded to it sits (KO).",
+  "app.set.ncmarks.on": "NC files carry the part mark and the outlines of welded plates.",
+  "app.set.ncmarks.off": "NC files carry no markings.",
+  "app.export.nc.unmarked": "Without the outlines of the welded plates, because the pieces with the same part mark do not all have them at the same places: {marks}. Set those plates from the assembly drawings.",
+  "app.export.nc.unsigned": "Without the part mark, because there is no clear place for it on the front face: {marks}."
 }
