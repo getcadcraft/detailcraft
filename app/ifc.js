@@ -35,6 +35,7 @@ import { t } from './i18n.js';
 import { arcOf } from './plate.js';
 import { cutLength } from './curve.js';
 import { formed as formedAt, turnAt as foldAt, sideLoop } from './bend.js';   // a plate bent on a press brake
+import { holeSpot } from './drawings.js';
 import { stepString as S } from './ifc/step.js';   // 0.11 PERF.73: one copy of the string token
 
 const B64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
@@ -147,7 +148,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     }
     const n = pts.length;
     const segs = idx.map(([k, i0, len]) => k + '((' + Array.from({ length: len + 1 }, (_, j) => ((i0 - 1 + j) % n) + 1).join(',') + '))');
-    const list = w.add('IFCCARTESIANPOINTLIST2D((' + pts.map((p) => '(' + p.map(R).join(',') + ')').join(',') + '),$)');
+    const list = w.add('IFCCARTESIANPOINTLIST2D((' + pts.map((p) => '(' + p.map(R).join(',') + ')').join(',') + '))');
     return w.add('IFCINDEXEDPOLYCURVE(' + list + ',(' + segs.join(',') + '),.F.)');
   };
   /** A shaped plate's solid in the part's placement (X = u, Y = v, Z = x): profile (x, u) extruded along v. */
@@ -205,10 +206,8 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     // holes
     const p = part.profile;
     part.holes.forEach((h, i) => {
-      let c, axis, depth;
-      if (h.face === 'web') { c = [0, h.y + part.voff, h.x]; axis = [1, 0, 0]; depth = (p.kind === 'RHS' ? p.b : p.tw) + 2; }
-      else if (h.face === 'plate') { c = [h.y, part.voff, h.x]; axis = [0, 1, 0]; depth = p.t + 2; }
-      else { const sg = h.face === 'top' ? 1 : -1, t = p.kind === 'RHS' ? p.t : p.tf; c = [h.y, part.voff + sg * (p.depth / 2 - t / 2), h.x]; axis = [0, 1, 0]; depth = t + 2; }
+      const at = holeSpot(p, h), depth = at.t + 2;   // 1 mm past the steel on each side
+      let c = [at.u, at.v + part.voff, h.x], axis = at.axis === 'u' ? [1, 0, 0] : [0, 1, 0];
       if (part.bends) { const [v, x] = formedAt(part.bends, 0, h.x), a = foldAt(part.bends, h.x); c = [h.y, part.voff + v, x]; axis = [0, Math.cos(a), -Math.sin(a)]; }   // a bent plate: where the bends put the hole
       const start = sub(c, mul(axis, depth / 2));
       const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt(start) + ',' + w.dir(axis) + ',' + w.dir(anyPerp(axis)) + ')') + ')');
@@ -250,12 +249,15 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
   }
 
   // fasteners
-  built.bolts.forEach((b, i) => {
+  const nthBolt = new Map();   // a connection's bolts are numbered within it, so its ids stay when another connection goes
+  built.bolts.forEach((b) => {
+    const from = b.conn || b.loose, i = nthBolt.get(from) || 0;
+    nthBolt.set(from, i + 1);
     const st = storeyFor(Math.min(b.head[2], b.head[2] + b.axis[2] * b.length));
     const lp = place(st, b.head, b.axis, anyPerp(b.axis));
     const circ = w.add('IFCCIRCLEPROFILEDEF(.AREA.,$,' + pos2(0, 0) + ',' + R(b.d / 2) + ')');
     const label = (b.kind === 'ANCHORBOLT' ? 'Anchor rod ' : 'Bolt ') + b.d + ' x ' + b.length + ' ' + b.grade;   // i18n-ignore (IFC element name, a data format)
-    const id = w.add('IFCMECHANICALFASTENER(' + S(seed('bolt' + (b.conn || b.loose) + ':' + i)) + ',$,' + S(label) + ',$,' + S(b.grade) + ',' + lp + ',' + shape([extrude(circ, b.length)]) + ',$,' + R(b.d) + ',' + R(b.length) + ',' + E(b.kind) + ')');
+    const id = w.add('IFCMECHANICALFASTENER(' + S(seed('bolt' + from + ':' + i)) + ',$,' + S(label) + ',$,' + S(b.grade) + ',' + lp + ',' + shape([extrude(circ, b.length)]) + ',$,' + R(b.d) + ',' + R(b.length) + ',' + E(b.kind) + ')');
     st.contents.push(id);
   });
 
@@ -284,7 +286,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
           else { pts.push(Wp(sg.m), Wp(sg.b)); idx.push('IFCARCINDEX((' + i0 + ',' + (i0 + 1) + ',' + (i0 + 2) + '))'); }
         }
         const rel = pts.map((p) => [p[0], p[1], p[2] - st.lv.z]);
-        const list = w.add('IFCCARTESIANPOINTLIST3D((' + rel.map((p) => '(' + p.map(R).join(',') + ')').join(',') + '),$)');
+        const list = w.add('IFCCARTESIANPOINTLIST3D((' + rel.map((p) => '(' + p.map(R).join(',') + ')').join(',') + '))');
         const curve = w.add('IFCINDEXEDPOLYCURVE(' + list + ',(' + idx.join(',') + '),.F.)');
         const disk = w.add('IFCSWEPTDISKSOLID(' + curve + ',' + R(b.db / 2) + ',$,$,$)');
         const blp = w.add('IFCLOCALPLACEMENT(' + st.lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + O + ',$,$)') + ')');
@@ -303,14 +305,14 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
   if (rcb) {
     const barCurve = (pts, rc, st) => {
       const rel = (p) => [p[0], p[1], p[2] - st.lv.z];
-      if (!(rc > 0.01)) return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + pts.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '),$)') + ',$,.F.)');
+      if (!(rc > 0.01)) return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + pts.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '))') + ',$,.F.)');
       const segs = rcSegments(pts, rc), list = [segs[0].a], idx = [];
       for (const g of segs) {
         const i0 = list.length;
         if (g.k === 'L') { list.push(g.b); idx.push('IFCLINEINDEX((' + i0 + ',' + (i0 + 1) + '))'); }
         else { list.push(g.m, g.b); idx.push('IFCARCINDEX((' + i0 + ',' + (i0 + 1) + ',' + (i0 + 2) + '))'); }
       }
-      return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + list.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '),$)') + ',(' + idx.join(',') + '),.F.)');
+      return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + list.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '))') + ',(' + idx.join(',') + '),.F.)');
     };
     const PRED_BAR = { stir: '.LIGATURE.', tie: '.LIGATURE.', edge: '.EDGE.' };
     const writeBar = (g, pts, st, key, mark, desc) => {
@@ -344,7 +346,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       if (!materials.has(mat)) materials.set(mat, []);
       materials.get(mat).push(hid);
       const { id: _id, ...def } = el;
-      psets.push([hid, [['Definition', 'IFCTEXT', JSON.stringify({ format: 'detailcraft-rc', version: 1, element: def })], ['Phase', 'IFCINTEGER', el.phase || 1]]]);
+      psets.push([hid, [['Definition', 'IFCTEXT', JSON.stringify({ format: 'detailcraft-rc', version: 1, element: def, settings: rcb.settings })], ['Phase', 'IFCINTEGER', el.phase || 1]]]);
       (B.openings || []).forEach(([u0, v0, u1, v1], i) => {
         const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt([(u0 + u1) / 2, (v0 + v1) / 2, -1]) + ',$,$)') + ')');
         const rect = w.add('IFCRECTANGLEPROFILEDEF(.AREA.,$,' + pos2(0, 0) + ',' + R(u1 - u0) + ',' + R(v1 - v0) + ')');
