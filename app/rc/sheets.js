@@ -137,6 +137,7 @@ export function elementSheet(item, o) {
     for (const p of pcs) {
       const [u0, v0, u1, v1] = p.rect;
       P([[rx(u0), ry(v0)], [rx(u1), ry(v0)], [rx(u1), ry(v1)], [rx(u0), ry(v1)]], { w: 0.3, closed: true, dash: L.face === 1 ? [2, 1] : null });
+      for (const [a0, b0, a1, b1] of p.cuts || []) P([[rx(a0), ry(b0)], [rx(a1), ry(b0)], [rx(a1), ry(b1)], [rx(a0), ry(b1)]], { w: 0.3, closed: true, dash: L.face === 1 ? [2, 1] : null });
       P([[rx(u0), ry(v0)], [rx(u1), ry(v1)]], { w: 0.13, dash: L.face === 1 ? [2, 1] : null });
       const cx = rx((u0 + u1) / 2), cy = ry((v0 + v1) / 2), tw = o.textWidth(p.mark, 2.4);
       if (tw < (u1 - u0) * sE && 2.4 < (v1 - v0) * sE) T_(p.mark, cx, cy - 0.8);
@@ -254,7 +255,7 @@ export function bendingSheets(rows, o) {
       T(o.w('rc.sheet.bbs.totals', { n, m: m.toFixed(1), kg: kg.toFixed(1) }), x0 + 1, y + 3, 2.6, { bold: true });
       if (!rows.length) T(o.w('rc.sheet.bbs.none'), x0 + 1, y + 12, 2.6);
     }
-    K.frameAndTitle(o.w('rc.sheet.bbs.title'), o.w('rc.sheet.bbs.sub', { codes: o.codesName || '' }), (o.first || 0) + pi + 1, o.total || pages.length);
+    K.frameAndTitle(o.w('rc.sheet.bbs.title'), o.sub || o.w('rc.sheet.bbs.sub', { codes: o.codesName || '' }), (o.first || 0) + pi + 1, o.total || pages.length);
     return { w: S.w, h: S.h, paper: S.key, items: K.items, dims: K.dims, title: o.w('rc.sheet.bbs.title'), kind: 'rc-bending', rows: page.map((r) => r.mark) };
   });
 }

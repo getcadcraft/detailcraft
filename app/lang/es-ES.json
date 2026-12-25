@@ -4028,6 +4028,7 @@
   "rc.sheet.tb.check": "DetailCraft. Los resultados son para comprobación por un ingeniero.",
   "rc.sheet.bbs.title": "Listado de doblado de barras",
   "rc.sheet.bbs.sub": "Todas las barras de la estructura por marca. Cotas de exterior a exterior en mm.",
+  "rc.sheet.bbs.sub.one": "Solo las barras de {name} por marca: las cantidades y los pesos son de este elemento. Cotas de exterior a exterior en mm.",
   "rc.sheet.bbs.mark": "Marca",
   "rc.sheet.bbs.size": "Diámetro",
   "rc.sheet.bbs.shape": "Forma",
