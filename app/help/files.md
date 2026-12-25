@@ -82,7 +82,7 @@ Text in the PDF uses the standard Helvetica font. Characters it does not have (o
 
 ## Units
 
-DetailCraft works in millimeters throughout: grids, levels, coordinates, profiles, holes and every export. Profile names keep their published form (W12x50 is a US designation even though its dimensions are shown in mm). There is no imperial input yet.
+DetailCraft works in millimeters throughout: grids, levels, coordinates, profiles, holes and every export. Profile names keep their published form (W12x50 is a US designation even though its dimensions are shown in mm). A length can also be typed in feet and inches, and it is turned into millimeters ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)).
 
 ## Online and offline
 

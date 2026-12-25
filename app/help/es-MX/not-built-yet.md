@@ -21,7 +21,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 | Recortes en ángulo, recortes en ángulos y tubos redondos, otros cortes y herrajes | Despatines en secciones I, canales y tubos rectangulares, a escuadra o con radio en la esquina interior ([Agregar agujeros y despatines](topic:holes-and-copes#add-a-cope)) |
 | Placas dobladas en la revisión de choques; doblar una placa con contorno propio; dobleces a lo largo | Doblar una placa rectangular a lo ancho en {{ui:Propiedades}} ([Doblar una placa](topic:plates-and-profiles#bend-a-plate)) |
 | Perforaciones que agregue a ángulos y tubos redondos | Las perforaciones de ángulos solo vienen de las [cartelas de contraviento](topic:brace-gussets) |
-| Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
+| Planos y listas en pies y pulgadas; ejes, niveles y perfiles personalizados escritos en pies y pulgadas | Van en milímetros (25.4 por pulgada). Casi todas las demás longitudes se pueden escribir en pies y pulgadas ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)) |
 | Editar o quitar un perfil personalizado | Agregue un perfil corregido con un nombre nuevo |
 
 ## Escaleras

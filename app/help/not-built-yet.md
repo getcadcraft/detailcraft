@@ -22,7 +22,7 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 | Angled copes, copes on angles and round tubes, other cuts and fittings | Copes on I-shapes, channels and rectangular tubes, square or with a radius at the inside corner ([Add holes and copes](topic:holes-and-copes#add-a-cope)) |
 | Bent plates in the clash check; bending a plate with an outline of its own; folds along the length | Bend a rectangular plate across its width in {{ui:Properties}} ([Bend a plate](topic:plates-and-profiles#bend-a-plate)) |
 | Holes you add to angles and round tubes | Angle holes come from [brace gussets](topic:brace-gussets) only |
-| Imperial input | Type millimeters (25.4 per inch) |
+| Drawings and lists in feet and inches; grids, levels and custom profiles typed in feet and inches | They are in millimeters (25.4 per inch). Most other lengths can be typed in feet and inches ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)) |
 | Editing or removing a custom profile | Add a corrected profile under a new name |
 
 ## Stairs
