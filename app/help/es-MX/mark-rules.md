@@ -19,6 +19,7 @@ Dos piezas comparten una marca de pieza cuando coinciden todos estos puntos:
 6. Cada corte: extremo, lado, longitud y profundidad, dentro de 1 mm.
 7. Cómo está rolada, si es curva: el radio, con 1 mm de tolerancia, el eje y el lado hacia el que va su arco. Su longitud, sus perforaciones y sus recortes se comparan a lo largo de su eje. Un HSS redondo sin perforaciones y con extremos rectos coincide de cualquier modo que se role.
 8. Cada doblez de una placa: posición, dentro de 1 mm, radio interior, dentro de 0.1 mm, y ángulo y sentido, dentro de 0.1°.
+9. En una placa, cada preparación de borde; en cualquier pieza, cada avellanado y la cara hacia la que abre.
 
 El {{ui:Nombre}} del miembro no cuenta. Tampoco su posición en el modelo, su rotación ni la forma en que se dibujó, siempre que la pieza sea la misma.
 
