@@ -2,7 +2,7 @@
 title: Configuración de DetailCraft
 summary: Empiece nuevos miembros como perfiles estadounidenses o europeos, defina qué tanto se desplaza una copia con Duplicar, elija si las copias llevan sus conexiones, y muestre u oculte pernos en la vista 3D.
 keywords: configuración, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, grado, s355, a992, desfase de duplicado, desfase al pegar, copiar conexiones, pernos, barras de anclaje, ocultar pernos, restablecer, archivos nc, marca de pieza, trazado, buscar ajustes, encontrar un ajuste
-from: 9b1463d6
+from: 78049982
 ---
 
 Abra {{ui:Configuración}} con el engranaje de la barra de la aplicación o con {{key:Mod+,}}. La primera pestaña, {{ui:DetailCraft}}, contiene la configuración propia de esta aplicación; {{ui:General}} contiene la que comparten todas las aplicaciones de CadCraft (tema, barra de herramientas, paneles). La configuración de DetailCraft existe solo en la aplicación: la cambia aquí, surte efecto de inmediato y este navegador la recuerda. No se guarda en el archivo de su modelo.

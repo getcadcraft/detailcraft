@@ -2,7 +2,7 @@
 title: Ajustes de DetailCraft
 summary: Empiece nuevas piezas como perfiles estadounidenses o europeos, defina cuánto se desplaza una copia con Duplicar, elija si las copias llevan sus uniones, y muestre u oculte los tornillos en la vista 3D.
 keywords: ajustes, preferencias, tamaño de hoja, tamaño de papel, planos, opciones, acero, aisc, en, europeo, perfiles estadounidenses, perfil predeterminado, calidad, s355, a992, desplazamiento de duplicado, desplazamiento al pegar, copiar uniones, tornillos, barras de anclaje, ocultar tornillos, restablecer, archivos nc, marca de pieza, trazado, buscar ajustes, encontrar un ajuste
-from: 9b1463d6
+from: 78049982
 ---
 
 Abra {{ui:Ajustes}} con el engranaje de la barra de la aplicación o con {{key:Mod+,}}. La primera pestaña, {{ui:DetailCraft}}, contiene los ajustes propios de esta aplicación; {{ui:General}} contiene los que comparten todas las aplicaciones de CadCraft (tema, barra de herramientas, paneles). Los ajustes de DetailCraft solo existen en la aplicación: los cambia aquí, surten efecto de inmediato y este navegador los recuerda. No se guardan en su archivo de modelo.

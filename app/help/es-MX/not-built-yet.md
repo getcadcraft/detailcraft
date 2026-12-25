@@ -2,7 +2,7 @@
 title: Lo que todavía no está desarrollado
 summary: Lo que esta versión temprana de DetailCraft todavía no puede hacer, y qué hacer en su lugar hoy.
 keywords: límites, limitaciones, faltantes, hoja de ruta, no compatible, próximamente, planeado, solución alterna, pendiente
-from: 7a95f850
+from: 393f9673
 ---
 
 DetailCraft es una versión temprana. Esta página enumera lo que todavía no hace, para que pueda planear alrededor de ello. Nada aquí es una promesa de fecha.
@@ -40,7 +40,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Placas de extremo sesgadas o inclinadas | Use [placas de cortante](topic:shear-tabs), que aceptan vigas sesgadas e inclinadas |
 | Ángulos de sujeción; placas de relleno de empalmes y empalmes entre tamaños distintos; cartelas de esquina soldadas a viga y columna; cartelas biseladas | Deténgalos en otro software, o agregue placas y perforaciones a mano como piezas sueltas; vea [Empalmes](topic:splices), [Cartelas de contraviento](topic:brace-gussets) |
 | Atiesadores de placa base biselados o ahusados; perforaciones de lechada; el hueco de cimentación para una llave de cortante | Atiesadores rectangulares; vea [Placas base](topic:base-plates) |
-| Quiebres (haunches); inglete soldado con soldadura a tope; atiesadores alineados con los patines de la otra pieza | Un [inglete](topic:mitres) con placas de extremo y atiesadores de alma, o un corte de inglete simple; agregue otras placas a mano como piezas sueltas |
+| Quiebres (haunches); ingletes soldados con soldadura a tope; atiesadores en un inglete alineados con los patines del otro miembro | Un [inglete](topic:mitres) con placas de extremo y atiesadores de alma, o un corte de inglete simple; agregue otras placas a mano como piezas sueltas |
 | Verificaciones de diseño de conexiones (resistencia) | Verifique las conexiones con los cálculos de su ingeniero; DetailCraft solo advierte sobre la distancia al borde y el espaciamiento |
 | Perforaciones alargadas | Solo perforaciones redondas |
 

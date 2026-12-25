@@ -2,7 +2,7 @@
 title: Lo que todavía no está disponible
 summary: Lo que esta versión temprana de DetailCraft aún no puede hacer y qué hacer hoy en su lugar.
 keywords: límites, limitaciones, falta, hoja de ruta, no compatible, próximamente, previsto, alternativa, pendiente
-from: 7a95f850
+from: 393f9673
 ---
 
 DetailCraft es una versión temprana. Esta página indica lo que todavía no hace, para que pueda planificar. Nada de lo que aquí se indica es una promesa de fecha.
@@ -40,7 +40,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Placas de extremo sesgadas o inclinadas | Use [placas de cortante](topic:shear-tabs), que admiten vigas sesgadas e inclinadas |
 | Cartabones; placas de relleno de empalme y empalmes entre tamaños distintos; cartelas de esquina soldadas a viga y pilar; cartelas achaflanadas | Detállelos en otro software, o añada placas y agujeros a mano como piezas sueltas; consulte [Empalmes](topic:splices) y [Cartelas de diagonal](topic:brace-gussets) |
 | Rigidizadores de placa base biselados o ahusados; agujeros de mortero; el hueco de la zapata para una llave de cortante | Rigidizadores rectangulares; consulte [Placas base](topic:base-plates) |
-| Ménsulas; ingletes soldados a tope; rigidizadores alineados con las alas de la otra pieza | Un [inglete](topic:mitres) con placas de extremo y rigidizadores de alma, o un inglete simple; añada otras placas a mano como piezas sueltas |
+| Ménsulas; ingletes soldados a tope; rigidizadores en un inglete alineados con las alas del otro elemento | Un [inglete](topic:mitres) con placas de extremo y rigidizadores de alma, o un inglete simple; añada otras placas a mano como piezas sueltas |
 | Comprobaciones de diseño de la conexión (resistencia) | Compruebe las conexiones con los cálculos de su ingeniero; DetailCraft solo avisa de la distancia al borde y del espaciamiento |
 | Agujeros alargados | Solo agujeros redondos |
 
