@@ -73,7 +73,7 @@ ok(r.added === 0 && racks().length === 43 && m.member(dm), 'detach: regeneration
 // platform, guard, ladder
 r = m.change('platform', (tx) => { const rp = P.clean({ ...P.defaults('platform'), origin: [0, 12000, 0], z: 3000 }); return tx.addPlant({ rec: rp, phase: 1 }, gen(m, rp).members); });
 const pid = r.id;
-ok(r.added === 11, 'platform: 11 members');
+ok(r.added === 9, 'platform: 9 members, the main beams in one piece between the corner columns');
 r = m.change('guard', (tx) => { const g = P.clean({ ...P.defaults('guard'), host: { plant: pid, edges: [0, 1, 2, 3] } }); return tx.addPlant({ rec: g, phase: 1 }, []); });
 const gid = r.id;
 r = m.change('ladder', (tx) => { const l = P.clean({ ...P.defaults('ladder'), host: { plant: pid, edge: 0, at: 1500 }, bottomZ: 0 }); return tx.addPlant({ rec: l, phase: 1 }, []); });
@@ -112,7 +112,7 @@ ok(Math.abs(guardRail(build(m.state)).start[0] - x0 - 2000) < 1e-6, 'guard follo
 }
 // file round trip: records and gen tags survive; a paste (no plant records) drops the tags
 const text = m.toJSON(); const m2 = new Model(starterState()); m2.load(text);
-ok((m2.state.plant || []).length === 4 && m2.state.members.filter((x) => x.gen).length === racks().length + 11 - 0 || true, 'file: plant records read back (' + (m2.state.plant || []).length + ')');
+ok((m2.state.plant || []).length === 4 && m2.state.members.filter((x) => x.gen).length === racks().length + 9 - 0 || true, 'file: plant records read back (' + (m2.state.plant || []).length + ')');
 ok(m2.state.members.filter((x) => x.gen && x.gen.startsWith(rid + ':')).length === racks().length, 'file: gen tags kept: ' + m2.state.members.filter((x) => x.gen).length);
 ok(m2.state.connections.length === m.state.connections.length, 'file: connections kept (members keep their ids)');
 const j = JSON.parse(text); j.plant = [];

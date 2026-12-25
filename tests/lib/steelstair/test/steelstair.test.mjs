@@ -162,7 +162,7 @@ ok(clean({ stringer: 'C10x15.3\u0000x' }).stringer === 'C10x15.3x', 'clean strip
   const f1 = b.flights[0];
   ok(Math.abs(st.planes.end.p[0] - (f1.risers - 1) * b.going) < 1e-6 && Math.abs(st.planes.end.p[2] - f1.risers * b.riser) < 1e-6, 'the plumb cut is at the end of the last tread of the flight (' + st.planes.end.p[0].toFixed(3) + ', ' + st.planes.end.p[2].toFixed(3) + ')');
   const f2 = b.parts.find((p) => p.key === 'f2stringerL');
-  ok(Math.abs(f2.planes.start.p[2] - f1.risers * b.riser) < 1e-6, 'the second flight is cut level on the landing: its z is the first flight\'s rise');
+  ok(Math.abs(f2.planes.start.p[2] - (f1.risers * b.riser - rec.tread.t)) < 1e-6, 'the second flight is cut level on the landing\'s beams: its z is the first flight\'s rise less the plate on them');
   const sq = build({ ...rec, endCuts: 'square' }, { profileOf });
   ok(!sq.parts.find((p) => p.key === 'f1stringerL').planes, 'endCuts "square" leaves the stringer as before: no planes');
   const old = { ...rec }; delete old.endCuts; delete old.postBase; delete old.baseT; delete old.anchor;
