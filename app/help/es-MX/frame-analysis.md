@@ -29,7 +29,7 @@ El análisis empieza con tres: **Muerta** (el peso propio de los miembros, a par
 
 - Vigas, columnas y contraventeos, cada uno sobre su línea de trabajo (la línea que dibujó), con las propiedades reales de la sección calculadas a partir de su contorno. Placas, escaleras, zapatas y pernos no forman parte del marco.
 - Un miembro se divide donde termina en él el extremo de otro miembro, así que una viga que llega a una columna a media altura se une allí.
-- **Bases de columna**: empotradas (el inicio) o articuladas (sujetas en su lugar y contra la torsión, libres de girar). Una placa base siempre hace un apoyo.
+- **Bases de columna**: empotradas (el inicio) o articuladas (sujetas en su lugar y contra la torsión, libres de girar). Una placa base siempre hace un apoyo; una columna sin ella que se apoya en una viga la sostiene la viga.
 - **Extremos de viga**: una placa de extremo es rígida; una placa de cortante es articulada. {{ui:Extremos de viga sin conexión}} define el resto. Los **contraventeos** están articulados en ambos extremos.
 - Seleccione un miembro para darle a sus extremos, o a la base de una columna, una regla propia.
 - Acero en todo: E = 200 GPa, G = 77 GPa.

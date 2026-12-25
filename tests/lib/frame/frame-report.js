@@ -58,7 +58,7 @@ export function reportData(model, sol, { n = 40 } = {}) {
     row.defl = d;
     return row;
   });
-  return { sets, envelope, counts: { nodes: model.nodes.length, members: model.members.length, supports: model.supports.length, cases: model.cases.length, combos: model.combos.length, dofs: sol.dofs }, warnings: sol.warnings || [] };
+  return { sets, envelope, counts: { nodes: model.nodes.length, members: model.members.length, supports: model.supports.length, cases: model.cases.length, combos: model.combos.length, dofs: sol.dofs }, secondOrder: !!sol.secondOrder, warnings: sol.warnings || [] };
 }
 
 const trim = (v, d = 3) => String(Number(v.toFixed(d)) || 0);
@@ -88,7 +88,7 @@ export function reportTables(data, t, { notes = [], model = null, totals = [] } 
   const ratio = (r) => (Number.isFinite(r) && r < 1e7 ? 'L/' + Math.round(r) : '');
   T.push({ title: t('frame.rep.about'), head: [t('frame.rep.item'), t('frame.rep.value')], numeric: [], rows: [
     [t('frame.rep.not-a-check'), ''],
-    [t('frame.rep.method'), t('frame.rep.method-text')],
+    [t('frame.rep.method'), t(data.secondOrder ? 'frame.rep.method-text-second' : 'frame.rep.method-text')],
     [t('frame.rep.units'), t('frame.rep.units-text')],
     [t('frame.rep.signs'), t('frame.rep.signs-text')],
     [t('frame.rep.size'), t('frame.rep.size-text', data.counts)],

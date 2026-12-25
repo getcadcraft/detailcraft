@@ -361,7 +361,7 @@ export function checkFrame(model, sol, design, { n = 48 } = {}) {
   return {
     ok: true, code: D.code, edition: D.code === 'en' ? EN.EDITION + ' + EN 1990' : AISC.EDITION + ' + ASCE 7-16', design: D,
     members, max: checked.reduce((a, m) => Math.max(a, m.util), 0), counts: { checked: checked.length, failed: checked.filter((m) => m.status === 'fail').length, partial: checked.filter((m) => m.status === 'partial').length, notChecked: members.length - checked.length },
-    clauses: [...clauses].sort(), combos: strength.length, modulus,
+    clauses: [...clauses].sort(), combos: strength.length, modulus, secondOrder: !!sol.secondOrder,
   };
 }
 
@@ -391,7 +391,7 @@ export function designTables(res, t) {
     [t('frame.des.not-reviewed'), ''],
     [t('frame.des.code'), res.edition],
     [t('frame.des.grade'), D.grade + (D.code === 'en' ? ' (EN 10025-2)' : '')],
-    [t('frame.des.first-order'), t('frame.des.first-order-text')],
+    [t('frame.des.first-order'), t(res.secondOrder ? 'frame.des.second-order-text' : 'frame.des.first-order-text')],
     [t('frame.des.lengths'), t('frame.des.lengths-text', { ky: D.ky, kz: D.kz, lb: D.lbRatio })],
     ...(res.modulus ? [[t('frame.des.modulus'), t('frame.des.modulus-text', res.modulus)]] : []),
     [t('frame.des.not-built'), t('frame.des.not-built-text')],
