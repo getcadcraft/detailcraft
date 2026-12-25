@@ -28,7 +28,7 @@ Si el modelo no tiene piezas, zapatas ni barras, la barra de estado indica "Toda
 | Zapatas | IfcFooting (zapata aislada), con el texto del hormigón como material |
 | Cada barra | IfcReinforcingBar con su marca, diámetro, área y longitud, barrida a lo largo de su eje real con arcos reales en los dobleces |
 
-La etiqueta de cada pieza es su marca de pieza. Cada elemento lleva además un conjunto de propiedades "DetailCraft" con sus marcas, perfil y peso. Cada elemento se sitúa en la planta más alta que esté a su altura más baja o por debajo de ella. Los materiales se agrupan por grado.
+La etiqueta de cada pieza es su marca de pieza. Cada elemento lleva además un conjunto de propiedades "DetailCraft" con sus marcas, perfil y peso. Cada elemento se sitúa en la planta más alta que esté a su altura más baja o por debajo de ella. Los materiales se agrupan por grado. Una pieza curva se escribe recta, sobre la línea entre sus extremos, con su longitud desarrollada como longitud.
 
 ## Identificadores estables para las re-exportaciones
 

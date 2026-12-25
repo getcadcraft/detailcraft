@@ -23,6 +23,7 @@ Si el modelo no tiene piezas, la barra de estado lo indica.
 - **Cabecera (ST):** el nombre del modelo como pedido, la marca de pieza como plano y pieza, la fase 1, la calidad del acero, la cantidad, el perfil y sus dimensiones, la masa por metro y la superficie de pintura por metro. Los cortes de sierra son a escuadra.
 - **Contornos exteriores (AK):** el alma con los recortes practicados, y cada ala acortada donde un recorte la elimina.
 - **Agujeros (BO):** cada agujero con su cara, posición y diámetro, incluidos los agujeros hechos por las placas de extremo y las placas base.
+- **Piezas curvas:** la barra recta que corta la sierra, a su longitud desarrollada; el radio, el eje y la cara por fuera o por dentro de la curva van como texto en la cabecera.
 
 Campo por campo, con las reglas de caras y coordenadas: [Campos del archivo NC](topic:nc1-fields).
 

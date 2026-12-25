@@ -24,6 +24,7 @@ If the model has no parts, the status bar says so.
 - **Header (ST):** the model name as the order, the part mark as drawing and piece, phase 1, the material grade, the quantity, the profile and its dimensions, mass per meter and paint surface per meter. Saw cuts are square.
 - **Outer contours (AK):** the web outline with any copes notched out, and each flange outline shortened where a cope removes it.
 - **Holes (BO):** every hole with its face, position and diameter, including the holes made by end plates and base plates.
+- **Curved (rolled) members:** the straight bar the saw cuts, at its developed length; the radius, the axis and the face outside or inside the bend are header text.
 
 Field by field, with the face and coordinate rules: [NC file fields](topic:nc1-fields).
 

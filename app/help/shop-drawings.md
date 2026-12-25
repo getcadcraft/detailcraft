@@ -26,6 +26,7 @@ For an I-shape:
 - **Section** through the profile.
 - **Dimensions:** chained hole positions along the part plus the overall length, web hole heights, the gauge, and cope sizes.
 - **Hole list:** each group of holes, for example "8 x Ø22 in the top flange".
+- **Rolling**, for a curved member: it is drawn straight, at its developed length, with the radius, the axis, the outside of the bend, and the chord and rise to check it by.
 - **Weld**, when the part has plates welded to it.
 - **Title block:** part mark, assembly mark, profile, material, length, quantity, weight each and total, model name and date.
 

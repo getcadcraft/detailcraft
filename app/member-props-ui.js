@@ -9,6 +9,7 @@ import { t as tr } from './i18n.js';
 import { getProfile, plateName, holeFaces } from './profiles.js';
 import { nodeName } from './model.js';
 import { shopRefusal } from './shop.js';
+import { rollData, cutLength } from './curve.js';
 import { COPE_R_MAX } from './cope.js';
 
 /** The sections a cope can be asked for by hand. An angle or a round tube is not coped (the NC writer refuses them with one). */
@@ -51,6 +52,15 @@ export function mountMemberProps(ctx) {
     lift.addEventListener('change', () => upd(tr('app.undo.no-lift'), { noLift: lift.checked }));
     lift.title = tr('app.f.no-lift-help');
     p.append(...field(tr('app.f.no-lift'), lift));
+    if (m.type !== 'plate') {   // curve.js: rolled to an arc over its line; 0 = straight
+      const cv = m.curve || null, axis = cv ? cv.axis : 'strong';
+      p.append(...field(tr('app.f.curve-rise'), numIn(cv ? cv.rise : 0, (v) => upd(tr('app.undo.curve'), { curve: v ? { rise: v, axis } : null }), { id: 'dc-curve-rise' })));
+      if (cv) {
+        p.append(...field(tr('app.f.curve-axis'), selectIn([['strong', tr('app.curve.strong')], ['weak', tr('app.curve.weak')]], axis, (v) => upd(tr('app.undo.curve'), { curve: { rise: cv.rise, axis: v } }), { id: 'dc-curve-axis' })));
+        const r = part && rollData(part);
+        if (r) p.append(el('p', { className: 'dc-note', id: 'dc-curve-data' }, tr('app.curve.data', { r: r.R, dev: r.dev })));
+      }
+    }
     out.push(p);
     const ends = el('div', { className: 'dc-props dc-block' }, el('p', { className: 'dc-sub' }, tr('app.member.ends')));
     for (const end of ['start', 'end']) {
@@ -61,7 +71,7 @@ export function mountMemberProps(ctx) {
     out.push(ends);
     if (part) {
       const info = el('dl', { className: 'dc-props dc-block' });
-      const rows = [[tr('app.k.part-mark'), ST.marks.partMark.get(m.id)], [tr('app.k.assembly'), ST.marks.asmMark.get(ST.marks.asmOf.get(m.id))], [tr('app.k.cut-length'), tr('app.unit.mm', { v: ctx.r1(part.length) })], [tr('app.k.weight'), tr('app.member.weight', { kg: ctx.kg(part.weight), mass: part.profile.mass.toFixed(2) })], [tr('app.k.profile-from'), part.profile.massPub !== undefined ? PROFILE_SOURCES[part.profile.source] : part.profile.massFrom]];
+      const rows = [[tr('app.k.part-mark'), ST.marks.partMark.get(m.id)], [tr('app.k.assembly'), ST.marks.asmMark.get(ST.marks.asmOf.get(m.id))], [tr('app.k.cut-length'), tr('app.unit.mm', { v: ctx.r1(cutLength(part)) })], [tr('app.k.weight'), tr('app.member.weight', { kg: ctx.kg(part.weight), mass: part.profile.mass.toFixed(2) })], [tr('app.k.profile-from'), part.profile.massPub !== undefined ? PROFILE_SOURCES[part.profile.source] : part.profile.massFrom]];
       if (part.setback.start || part.setback.end) rows.push([tr('app.k.cut-back'), tr('app.member.cut-back', { start: ctx.r1(part.setback.start), end: ctx.r1(part.setback.end) })]);
       for (const [k, v] of rows) if (v) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
       out.push(info);

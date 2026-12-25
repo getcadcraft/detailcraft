@@ -28,7 +28,7 @@ Si el modelo no tiene piezas, zapatas ni varillas, la barra de estado dice «Tod
 | Zapatas | IfcFooting (zapata aislada), con la descripción del concreto como material |
 | Cada varilla | IfcReinforcingBar con su marca, diámetro, área y longitud, barrida sobre su eje real, con curvas verdaderas en los dobleces |
 
-La etiqueta de cada pieza es su marca de pieza. Cada elemento también lleva un conjunto de propiedades «DetailCraft» con sus marcas, perfil y peso. Cada elemento se ubica en el nivel más alto que esté a la altura de su punto más bajo o por debajo de él. Los materiales se agrupan por grado.
+La etiqueta de cada pieza es su marca de pieza. Cada elemento también lleva un conjunto de propiedades «DetailCraft» con sus marcas, perfil y peso. Cada elemento se ubica en el nivel más alto que esté a la altura de su punto más bajo o por debajo de él. Los materiales se agrupan por grado. Un miembro curvo (rolado) se escribe recto, sobre la línea entre sus extremos, con su longitud desarrollada como longitud.
 
 ## Identificadores estables para reexportar
 

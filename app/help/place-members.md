@@ -78,6 +78,23 @@ Each change is one undo step. Below the fields you see the member's {{ui:Part ma
 
 Members cannot be dragged or arrayed yet. To make another member like it, copy and paste it, or duplicate it ({{key:Mod+D}}): see [Copy, paste and duplicate](topic:copy-paste).
 
+## Curve a member (rolled)
+
+1. Select the beam, column or brace.
+2. In the {{ui:Properties}} panel, type {{ui:Curve: rise (0 = straight)}}: how far the middle of the member stands off the straight line between its ends, in mm. A positive rise curves it toward the top of its section, a negative one toward the bottom.
+3. Choose {{ui:Rolled about}}: {{ui:Strong axis (in the plane of the web)}} or {{ui:Weak axis (in the plane of the flanges)}}.
+
+The member is drawn on its arc in 3D, in plans and in elevations. The radius and the developed length (measured along its center line) show under the field. The rise must be less than half the member's length.
+
+- **Shop drawing:** the bar straight, at its developed length, with its holes and copes measured the same way. Notes give the radius and the axis to roll it to, which side of the drawing is the outside of the bend, and the chord and rise to check it by.
+- **NC file:** the straight bar the saw cuts, with the radius, the axis and the outside face in its text lines.
+- **Cut list, weight and paint area:** by the developed length.
+- **Holes and copes** you type in are placed along the straight line between the ends, from the cut start, not along the arc.
+
+Clash checks, constructability checks, the analysis and the IFC and USD files still see the member straight, on the line between its ends. Connections, and plates you weld to it, are made on that line too: at the ends they stay square to it, and one along the member stands off the arc in 3D, while the drawings show it on the straight bar. Check them by hand.
+
+A model with a curved member can be opened only in a version of DetailCraft that has this feature: an older one says the file comes from a newer version and leaves it alone.
+
 ## Delete a member
 
 Select it and press {{key:Delete}} or {{key:Backspace}}, or choose {{ui:Delete}}. Connections on it go too. {{key:Mod+Z}} brings everything back.

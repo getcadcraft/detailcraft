@@ -17,6 +17,7 @@ DetailCraft es una versión temprana. Esta página indica lo que todavía no hac
 | Puntos fuera de la rejilla al hacer clic | Coloque sobre la rejilla y luego escriba las coordenadas de los extremos |
 | Alzados según líneas de rejilla numeradas; vistas guardadas; planos de trabajo | Use {{ui:3D}} o {{ui:Añadir por rejilla}} |
 | Agujeros dibujados como cortes reales en la vista 3D | Los agujeros se ven como tapones oscuros; son reales en todas las exportaciones |
+| Piezas curvas en la comprobación de colisiones, el análisis y los archivos IFC y USD; conexiones que sigan el arco | Curvar una pieza en {{ui:Propiedades}}: se dibuja en arco y se fabrica por su longitud desarrollada ([Curvar una pieza](topic:place-members#curve-a-member-rolled)); compruebe sus conexiones a mano |
 | Recortes en ángulo, recortes en angulares y tubos redondos, otros cortes y herrajes | Recortes en perfiles en I, perfiles en U y tubos rectangulares, a escuadra o con radio en la esquina interior ([Añadir taladros y cortes](topic:holes-and-copes#add-a-cope)) |
 | Agujeros que añada en cantoneras y tubos redondos | Los agujeros de cantonera solo proceden de las [cartelas de diagonal](topic:brace-gussets) |
 | Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |

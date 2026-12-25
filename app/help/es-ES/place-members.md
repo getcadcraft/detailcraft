@@ -2,7 +2,7 @@
 title: Colocar pilares, vigas y diagonales
 summary: Elija un perfil, un material y una posición, y después haga clic en las intersecciones de la rejilla o escriba sus coordenadas para colocar piezas de acero.
 keywords: pilar, viga, diagonal, pieza, colocar, perfil, material, giro, posición, desplazamiento, insertar, añadir por rejilla
-from: d6db0dc1
+from: e993e9ce
 ---
 
 Las piezas se colocan en las intersecciones de la rejilla: un pilar en una, una viga o una diagonal entre dos. Configure antes las [rejillas y niveles](topic:grids-and-levels).
@@ -76,6 +76,23 @@ Para un pilar o una cimentación, el formulario tiene un solo punto: {{ui:Rejill
 Cada cambio es un paso de deshacer. Debajo de los campos verá la {{ui:Marca de pieza}}, el {{ui:Conjunto}}, la {{ui:Longitud de corte}}, el {{ui:Peso}} (bruto: no se descuentan agujeros ni recortes) y el catálogo del que procede el perfil.
 
 Las piezas todavía no se pueden arrastrar ni formar en matriz. Para hacer otra igual, cópiela y péguela, o duplíquela ({{key:Mod+D}}): consulte [Copiar, pegar y duplicar](topic:copy-paste).
+
+## Curvar una pieza
+
+1. Seleccione la viga, el pilar o la diagonal.
+2. En el panel {{ui:Propiedades}}, escriba {{ui:Curva: flecha (0 = recto)}}: cuánto se separa el centro de la pieza de la línea recta entre sus extremos, en mm. Una flecha positiva la curva hacia la parte superior de su sección; una negativa, hacia la inferior.
+3. Elija {{ui:Curvado sobre}}: {{ui:Eje fuerte (en el plano del alma)}} o {{ui:Eje débil (en el plano de las alas)}}.
+
+La pieza se dibuja en arco en 3D, en plantas y en alzados. El radio y la longitud desarrollada (medida sobre su eje) aparecen bajo el campo. La flecha debe ser menor que la mitad de la longitud de la pieza.
+
+- **Plano de taller:** la barra recta, a su longitud desarrollada, con sus agujeros y recortes medidos igual. Unas notas dan el radio y el eje al que se curva, qué lado del dibujo queda por fuera de la curva, y la cuerda y la flecha para comprobarlo.
+- **Archivo NC:** la barra recta que corta la sierra, con el radio, el eje y la cara exterior en sus líneas de texto.
+- **Lista de corte, peso y superficie de pintura:** según la longitud desarrollada.
+- **Los agujeros y los recortes** que escriba se colocan a lo largo de la línea recta entre los extremos, desde el inicio cortado, no a lo largo del arco.
+
+La comprobación de colisiones, la de constructibilidad, el análisis y los archivos IFC y USD siguen viendo la pieza recta, sobre la línea entre sus extremos. Las conexiones, y las placas que le suelde, también se hacen sobre esa línea: en los extremos quedan a escuadra con ella, y una a lo largo de la pieza queda separada del arco en 3D, mientras que los planos la muestran sobre la barra recta. Compruébelas a mano.
+
+Un modelo con una pieza curva solo se abre en una versión de DetailCraft que tenga esta función: una anterior avisa de que el archivo procede de una versión más nueva y no lo toca.
 
 ## Borrar una pieza
 

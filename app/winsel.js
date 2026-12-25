@@ -15,6 +15,7 @@
  * Uses lasso-core.js (the shared copy) for the inside / touching tests.
  */
 import { lassoSelect } from './lasso-core.js';
+import { rolledPoint, stations } from './curve.js';
 
 const corner = (o, x, u, v, a, b, c) => [0, 1, 2].map((i) => o[i] + x[i] * a + u[i] * b + v[i] * c);
 const EDGES = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
@@ -36,7 +37,12 @@ export function selectionItems(state, built, hiddenPhases = null) {
   for (const p of built.parts) {
     if (!shown(p.phase)) continue;
     const f = p.frame, w = p.profile.width / 2, h = p.profile.depth / 2;
-    const segs = boxSegs(f.o, f.x, f.u, f.v, [0, p.length], [-w, w], [p.voff - h, p.voff + h]);
+    let segs;
+    if (p.curve) {   // rolled (curve.js): its four corner lines along the arc and its two end rings
+      const rings = stations(p.curve, 0, p.length).map((x) => [[-w, -h], [w, -h], [w, h], [-w, h]].map(([u, v]) => rolledPoint(p, x, u, v)));
+      segs = [rings[0], rings[rings.length - 1]].flatMap((r) => r.map((q, i) => [q, r[(i + 1) % 4]]));
+      for (let i = 1; i < rings.length; i++) for (let k = 0; k < 4; k++) segs.push([rings[i - 1][k], rings[i][k]]);
+    } else segs = boxSegs(f.o, f.x, f.u, f.v, [0, p.length], [-w, w], [p.voff - h, p.voff + h]);
     push(p.member ? { kind: 'member', id: p.member } : p.stair ? { kind: 'stair', id: p.stair } : { kind: 'conn', id: p.conn }, segs);
   }
   for (const f of state.footings) {

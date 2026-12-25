@@ -47,6 +47,7 @@
  * the other side) follow the radius of the edge's first AK point (prep.js ncPrepValues), and each preparation is also written as a plain text line in the
  * header's four free lines. A countersunk hole (FX.1154) is written as a PLAIN hole in BO: the standard's p. 11 countersink flag carries one diameter and
  * a depth only (no large diameter, no angle), so the cone is written as text in the header lines instead.
+ * A rolled part (curve.js) is written as the straight bar the saw cuts, at its developed length; the radius, the axis and the side are header text.
  * Not written: markings (SI), saw cuts, unrolled hole positions on round tubes, bevels on anything but plates.
  */
 
@@ -56,6 +57,7 @@ import { endX } from './geom.js';
 import { radiusOf, reverseLoop, rectOutline } from './plate.js';
 import { ncPrepValues, ncNoteLines } from './prep.js';   // FX.1153/FX.1154
 import { filletLoop, pushNotch } from './cope.js';
+import { straight } from './curve.js';
 
 const f2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
 const pad = (s, n = 12) => String(s).padStart(n);
@@ -99,11 +101,18 @@ function flangeSpan(L, copes, side, t) {
   return [a && a.depth >= t ? a.length : 0, b && b.depth >= t ? L - b.length : L];
 }
 
+/** A rolled part's text lines: the radius and the axis, and a face of the file that is on the outside of the bend or inside it (a round tube has none). */
+function rollNotes(kind, r) {
+  if (!r) return [];
+  const [face, out] = r.axis === 'weak' ? [kind === 'L' ? 'u' : 'v', r.side < 0] : kind === 'L' ? ['v', r.side < 0] : [kind === 'C' ? 'u' : 'o', r.side > 0];
+  return [t('nc1.roll', { r: r.R, axis: t('nc1.roll.' + r.axis) }), ...(kind === 'CHS' ? [] : [t(out ? 'nc1.roll.out' : 'nc1.roll.in', { face })])];
+}
+
 /**
  * NC1 text for a part. info: { order, mark, count, phase }.
  */
-export function writeNc1(part, info) {
-  const p = part.profile, L = part.length;
+export function writeNc1(part0, info) {
+  const part = straight(part0), p = part.profile, L = part.length;
   const isPlate = p.kind === 'PL', k = p.kind;
   const lines = ['ST', '** DetailCraft ' + txt(info.mark) + '.nc1'];
   const field = (v) => lines.push('  ' + v);
@@ -128,7 +137,7 @@ export function writeNc1(part, info) {
   const skew = ec ? [ang(ec.start, true), ang(ec.end, true), ang(ec.start, false), ang(ec.end, false)] : [0, 0, 0, 0];
   for (const a of skew) lines.push(pad((Math.abs(a) < 0.000005 ? 0 : a).toFixed(5)));
   // the four free text lines of ST: edge preparations and countersinks as plain text (FX.1153/FX.1154), else '-'
-  const notes = ncNoteLines(part, info.mark);
+  const notes = [...rollNotes(k, part.rolled), ...ncNoteLines(part, info.mark)];
   for (let i = 0; i < 4; i++) field(notes[i] ? txt(notes[i]) : '-');
   const prepV = isPlate ? ncPrepValues(part) : new Map();   // FX.1153: welding preparation values after the radius (standard p. 14)
 
