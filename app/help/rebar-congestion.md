@@ -10,7 +10,7 @@ The {{ui:Congestion}} tab draws a heat map of each footing as seen from above. P
 
 ## What the map measures
 
-Concrete goes down through the steel one layer after another and can move sideways between the layers. So at each point the map takes the narrowest free gap in any one layer: between the bottom-mat bars, between the next layer of bars, and between the starter bars' hook legs on top. The starters stand through all of them.
+Concrete goes down through the steel one layer after another and can move sideways between the layers. So at each point the map takes the narrowest free gap in any one layer: between the bottom-mat bars, between the next layer of bars, and between the starter bars' hook legs on top. The starters stand through all of them. The gaps between mat bars and between starters are also measured from the bars themselves, so a gap narrower than the map's cells is not missed on a large footing.
 
 ## What counts as tight
 

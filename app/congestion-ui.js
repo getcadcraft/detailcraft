@@ -54,11 +54,11 @@ export function mountCongestion(app) {
         'aria-label': t('cong.map.label', { mark: app.label(f.id), worst: Math.round(map.worst.opening * 10) / 10, need: Math.round(map.need * 10) / 10 }) });
       canvas.style.cssText = 'width:100%;max-width:22rem;aspect-ratio:' + (f.L / f.B).toFixed(3) + ';image-rendering:pixelated;border:1px solid var(--line, #888);display:block';
       draw(canvas, map);
-      const tight = map.worst.ratio > 1 && share > 0;
+      const tight = map.worst.ratio > 1 + 1e-9;
       out.push(el('div', { className: 'dc-cong', dataset: { congFooting: f.id } },
         el('div', { className: 'dc-rep-head' }, el('h3', {}, app.label(f.id)), el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => app.select({ kind: 'footing', id: f.id }) }, t('app.rep.select'))),
         canvas,
-        el('p', { className: tight ? 'dc-note is-hard' : 'dc-note' }, tight ? t('cong.tight', { opening: Math.round(map.worst.opening * 10) / 10, need: Math.round(map.need * 10) / 10, pct: Math.round(share * 100) }) : t('cong.ok', { need: Math.round(map.need * 10) / 10, worst: Math.round(map.worst.opening) }))));
+        el('p', { className: tight ? 'dc-note is-hard' : 'dc-note' }, tight ? t('cong.tight', { opening: Math.round(map.worst.opening * 10) / 10, need: Math.round(map.need * 10) / 10, pct: Math.max(1, Math.round(share * 100)) }) : t('cong.ok', { need: Math.round(map.need * 10) / 10, worst: Math.round(map.worst.opening) }))));
     }
     out.push(el('p', { className: 'dc-note' }, t('cong.note')));
     return out;

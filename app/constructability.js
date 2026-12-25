@@ -42,6 +42,24 @@ function perp(a) {
   return [u, cross(a, u)];
 }
 
+/**
+ * Do two welded parts lie face on face? AISC 360 J2.2b (b) limits a fillet along the edge of a part, which is a lap joint; a T joint (an
+ * end plate, a base plate, a shear tab on a flange, a stiffener) has no such limit. An angle is taken to lie on its leg.
+ */
+function laps(a, b) {
+  if (!a?.frame || !b?.frame) return false;
+  if (a.profile.kind === 'L' || b.profile.kind === 'L') return true;
+  const flat = (p) => p.profile.kind === 'PL' || p.profile.kind === 'FLAT';
+  if (!flat(a)) [a, b] = [b, a];
+  if (!flat(a)) return false;
+  const n = a.frame.v, t2 = a.profile.t / 2, mid = (p) => p.frame.o.map((x, i) => x + p.frame.x[i] * p.length / 2 + p.frame.v[i] * (p.voff || 0));
+  const d = sub(mid(a), mid(b)), touch = (at, half) => Math.abs(Math.abs(at) - half - t2) < 2;
+  if (flat(b)) return Math.abs(dot(n, b.frame.v)) > 0.999 && touch(dot(d, b.frame.v), b.profile.t / 2);
+  const { width, depth, tw, kind } = b.profile, u = dot(d, b.frame.u), v = dot(d, b.frame.v);
+  if (Math.abs(dot(n, b.frame.v)) > 0.999) return touch(v, depth / 2);
+  return Math.abs(dot(n, b.frame.u)) > 0.999 && Math.abs(v) < depth / 2 && (touch(u, width / 2) || (kind === 'I' && touch(u, tw / 2)));
+}
+
 /** Does a point lie inside the OBB of a solid (with margin)? */
 function inBox(S, p, m = 2) {   // the same sums as dot(sub(p, c), axis), without a vector per call
   const c = S.box.c, ax = S.box.ax, h = S.box.h, x = p[0] - c[0], y = p[1] - c[1], z = p[2] - c[2];
@@ -49,7 +67,7 @@ function inBox(S, p, m = 2) {   // the same sums as dot(sub(p, c), axis), withou
   return true;
 }
 
-const REF = (b) => (b.conn ? { kind: 'conn', id: b.conn } : b.loose ? { kind: 'bolt', id: b.loose } : null);
+const REF = (b) => (b.conn ? { kind: 'conn', id: b.conn } : b.loose ? { kind: 'bolt', id: b.loose } : b.stair ? { kind: 'stair', id: b.stair } : null);
 
 export function constructability(state, built, optsIn = {}) {
   const o = { ...CONS_DEFAULTS, ...optsIn };
@@ -165,13 +183,13 @@ export function constructability(state, built, optsIn = {}) {
       const thin = Math.min(...ts);
       const min = thin <= 6.35 ? 3 : thin <= 12.7 ? 5 : thin <= 19.05 ? 6 : 8;
       const max = thin < 6.35 ? thin : thin - 1.6;
-      const which = w.size < min - 1e-6 ? 'min' : w.size > max + 1e-6 ? 'max' : null;
+      const which = w.size < min - 1e-6 ? 'min' : w.size > max + 1e-6 && laps(...w.between.map((id) => built.byId.get(id))) ? 'max' : null;
       if (!which) continue;
       const key = which + ':' + w.size + ':' + r1(thin);
       if (!groups.has(key)) groups.set(key, { which, size: w.size, limit: which === 'min' ? min : r1(max), t: r1(thin), conns: new Set() });
-      groups.get(key).conns.add(w.conn || w.member);   // FX.852: a weld between members belongs to its main part
+      groups.get(key).conns.add(w.conn || w.member || w.stair || w.plant);   // FX.852: a weld between members belongs to its main part
     }
-    for (const [key, g] of groups) push('weld', 'warning', { n: g.conns.size, conns: [...g.conns].slice(0, 6).join(', '), size: g.size, limit: g.limit, t: g.t, which: g.which }, [...g.conns].map((id) => ({ kind: /^m\d/.test(id) ? 'member' : 'conn', id })), key);
+    for (const [key, g] of groups) push('weld', 'warning', { n: g.conns.size, conns: [...g.conns].slice(0, 6).join(', '), size: g.size, limit: g.limit, t: g.t, which: g.which }, [...g.conns].filter((id) => !/^w\d/.test(id)).map((id) => ({ kind: /^m\d/.test(id) ? 'member' : /^s\d/.test(id) ? 'stair' : 'conn', id })), key);
   }
   if (on.has('weldaccess')) {
     const groups = new Map(), weldKeys = new Set();

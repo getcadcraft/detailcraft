@@ -2,10 +2,10 @@
 title: Revisiones de constructibilidad
 summary: Problemas de lo que un detallista detecta a simple vista: un perno al que una llave no llega, pernos demasiado juntos para el dado, soldaduras de filete fuera de sus límites de tamaño, soldaduras que una antorcha no alcanza y tubos que retienen agua.
 keywords: constructibilidad, llave de tuercas, dado, acceso a pernos, apriete, tamaño de soldadura, soldadura de filete, soldadura mínima, soldadura máxima, agua, agujero de ventilación, agujero de drenaje, galvanizado, sección hueca, problemas
-from: 96ddff3f
+from: 42017c67
 ---
 
-DetailCraft busca cuatro tipos de problemas que ninguna revisión de resistencia encuentra, y los lista en el panel {{ui:Problemas}}. Son advertencias y notas para revisar, no errores: el modelo se sigue construyendo.
+DetailCraft busca cinco tipos de problemas que ninguna revisión de resistencia encuentra, y los lista en el panel {{ui:Problemas}}. Son advertencias y notas para revisar, no errores: el modelo se sigue construyendo.
 
 ## Un perno al que una llave no alcanza
 
@@ -21,7 +21,7 @@ El dado sobre un perno no debe tocar la cabeza del siguiente. Los pernos de una 
 
 AISC 360-16 Tabla J2.4 fija la soldadura de filete más pequeña según el espesor de la parte más delgada (3 mm hasta 6.35 mm de espesor, 5 mm hasta 12.7, 6 mm hasta 19.05, 8 mm por encima), y J2.2b la más grande a lo largo de un borde de material: no mayor que el material cuando es más delgado que 6.35 mm, y si no, 1.6 mm menos. Las conexiones con el mismo tamaño sobre el mismo espesor se listan como un solo problema.
 
-El espesor usado es la parte más delgada que nombra la soldadura, así que una soldadura de 8 mm en todo el contorno de una viga con un alma de 6.35 mm se lista.
+El tamaño mínimo usa la parte más delgada que nombra la soldadura. El máximo es solo para un traslape, donde una placa o el ala de un ángulo queda plana sobre otra pieza y la soldadura corre por su borde: una soldadura de 8 mm a lo largo de un ala de 6.35 mm se lista. Donde una pieza queda de pie sobre otra (una placa de extremo, una placa base, una placa de cortante, un atiesador), la cláusula no fija un máximo y no se lista nada.
 
 ## Agua y ventilación
 
