@@ -5618,5 +5618,22 @@
   "app.lock.is-asm": "Locked with its assembly ({main}): it cannot be moved, changed or deleted until the assembly is unlocked.",
   "app.lock.on": "Lock",
   "app.lock.off": "Unlock",
-  "app.lock.off-asm": "Unlock the assembly"
+  "app.lock.off-asm": "Unlock the assembly",
+  "frame.ps.class.c": "Class C: cracked in service.",
+  "xf.array.sub": "Array (copies at equal steps)",
+  "xf.array.count": "Copies",
+  "xf.array.kind": "Spread",
+  "xf.array.line": "In a line",
+  "xf.array.turn": "Turning in plan",
+  "xf.array.step": "Step in x, y, z (mm)",
+  "xf.array.axis": "Step in {axis} (mm)",
+  "xf.array.angle": "Angle between copies (°, counter-clockwise)",
+  "xf.array.go": "Make copies",
+  "xf.array.bad.count": "Copies is a whole number from 1 to 100.",
+  "xf.array.bad.step": "The step is three numbers in millimeters, at least 1 mm long in all.",
+  "xf.array.bad.angle": "The angle is a number of degrees; all the copies together turn less than a full circle.",
+  "xf.array.bad.many": "That makes more than {n} parts in one go: make fewer copies, or array a smaller selection.",
+  "xf.undo.array": "Array",
+  "xf.done.array.line": {"one": "Made 1 copy of {what}, a step of x {x}, y {y}, z {z} mm.", "other": "Made {n} copies of {what}, each a step of x {x}, y {y}, z {z} mm from the one before."},
+  "xf.done.array.turn": {"one": "Made 1 copy of {what}, turned {deg}° about {about}.", "other": "Made {n} copies of {what}, each turned {deg}° from the one before about {about}."}
 }

@@ -14,7 +14,7 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 |---|---|
 | Dragging one end of a member (stretching it) | Edit {{ui:Start}} or {{ui:End}} under {{ui:Ends (x, y, z mm)}} in the {{ui:Properties}} panel |
 | A select filter (only beams, only one profile) | Drag a window, then {{key:Shift}}+click to take parts out |
-| Array a selection; mirroring in a sloped plane; picking a rotation's line with the pointer | Copy and paste it at an offset, or {{ui:Duplicate}} it; mirror works in plan, rotate in plan or about a line you type ([Select by window, move, rotate, mirror, change many](topic:select-and-change)) |
+| Mirroring in a sloped plane; picking a rotation's line with the pointer; arrays along a path or in two directions at once | Mirror works in plan, rotate in plan or about a line you type; an array makes copies in a line or turning in plan ([Array a selection](topic:select-and-change#array-a-selection)): array the first row, then array the whole row ([Select by window, move, rotate, mirror, change many](topic:select-and-change)) |
 | Points off the grid while clicking | Place on the grid, then type the end coordinates |
 | Elevations along numbered grid lines; saved views; work planes | Use {{ui:3D}}, or {{ui:Add by grid}} |
 | Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real in every export |

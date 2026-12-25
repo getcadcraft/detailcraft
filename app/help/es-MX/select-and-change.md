@@ -75,3 +75,15 @@ Bloquee los miembros que ya terminó, para que nada los cambie por error mientra
 - Un cambio que tocaría algo bloqueado se rechaza completo, y la barra de estado lo dice. Si borra una columna bloqueada junto con una viga libre, no se borra ninguna.
 - Sus {{ui:Propiedades}} dicen que está bloqueado y muestran {{ui:Desbloquear}}. En una pieza soldada a un miembro bloqueado muestran {{ui:Desbloquear el ensamble}}. {{ui:Desbloquear}} en el menú {{ui:Edición}} › {{ui:Más}} desbloquea los miembros seleccionados.
 - El bloqueo se guarda en el archivo. Una copia de un miembro bloqueado no queda bloqueada. {{key:Ctrl}}+{{key:Z}} deshace un bloqueo como cualquier otro cambio.
+
+## Hacer una matriz de la selección
+
+**Matriz (copias a paso igual)**, debajo de **Desplazar, girar, simetría** en el panel {{ui:Propiedades}}, hace varias copias de la selección de una vez. El original se queda donde está.
+
+1. Escriba el número de **Copias** (de 1 a 100).
+2. Elija cómo se distribuyen:
+   - **En línea:** escriba el paso en x, y y z en milímetros. Cada copia queda un paso más allá de la anterior, así que 4 copias a un paso de 6000 en y llenan las cuatro crujías siguientes.
+   - **Girando en planta:** escriba el ángulo entre copias y elija alrededor de qué giran: el centro de la selección o una intersección de rejilla. Todas las copias juntas deben girar menos de una vuelta completa; 3 copias a 90° hacen cuatro en anillo con el original.
+3. Elija {{ui:Hacer copias}}.
+
+Las copias quedan seleccionadas, y {{key:Ctrl}}+{{key:Z}} las quita todas en un solo paso. Sus conexiones las acompañan cuando {{ui:Copiar placas de extremo y placas base con sus miembros}} está activado en [configuración de DetailCraft](topic:settings), y las copias de las mismas piezas reciben las mismas marcas.

@@ -77,3 +77,15 @@ Lock the members you are done with, so that nothing changes them by mistake whil
 - An edit that would change something locked is refused whole, and the status bar says so. Deleting a locked column together with a free beam deletes neither.
 - Its {{ui:Properties}} say it is locked and show {{ui:Unlock}}. For a part welded to a locked member they show {{ui:Unlock the assembly}}. {{ui:Unlock}} in the {{ui:Edit}} › {{ui:More}} menu unlocks the members selected.
 - The lock is kept in the saved file. A copy of a locked member is not locked. {{key:Ctrl}}+{{key:Z}} undoes a lock like any other edit.
+
+## Array a selection
+
+**Array (copies at equal steps)**, under **Move, rotate, mirror** in the {{ui:Properties}} panel, makes several copies of the selection in one go. The original stays where it is.
+
+1. Type the number of **Copies** (1 to 100).
+2. Choose how they are spread:
+   - **In a line:** type the step in x, y and z in millimeters. Each copy is one step on from the one before, so 4 copies at a step of 6000 in y fill the next four bays.
+   - **Turning in plan:** type the angle between copies and choose what they turn about: the selection's middle or a grid intersection. All the copies together must turn less than a full circle; 3 copies at 90° make four in a ring with the original.
+3. Choose {{ui:Make copies}}.
+
+The copies are selected afterwards, and {{key:Ctrl}}+{{key:Z}} takes them all back in one step. Their connections come along when {{ui:Copy end plates and base plates with their members}} is on in [DetailCraft settings](topic:settings), and copies of the same parts get the same part marks.
