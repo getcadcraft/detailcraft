@@ -28,11 +28,13 @@ import { rowH, rowV } from './dimrows.js';
 import { endX } from './geom.js';
 import { filletLoop, pushNotch } from './cope.js';
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
+import { sideLoop } from './bend.js';   // a bent plate is drawn flat, with its bend lines and its side
 import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight } from './prep-draw.js';   // FX.1153/FX.1154
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200];
 const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
 const fmtLen = (v) => String(Math.round(v));
+const tenth = (v) => String(Math.round(v * 10) / 10);
 const ratio = (n) => '1:' + String(n);
 const HOLES_IN = { plate: 'shopdwg.holes.plate', web: 'shopdwg.holes.web', top: 'shopdwg.holes.top', bottom: 'shopdwg.holes.bottom' };
 const HOLES_IN_LEG = { web: 'shopdwg.holes.leg-up', bottom: 'shopdwg.holes.leg-flat' };   // an angle: the leg the elevation shows, and the other one
@@ -156,6 +158,14 @@ export function shopDrawing(part0, info = {}) {
   });
 
   let under = Infinity;   // how low the flange plan's dimensions reach
+  // a bent plate (bend.js): each bend line across the flat plate, named B1, B2 …, and their places along it over the view
+  const bendList = isPlate && part.bends ? part.bends.bends : [];
+  bendList.forEach((q, i) => {
+    P([[ex(q.at), ey(-h2) - 2], [ex(q.at), ey(h2) + 2]], center);
+    T('B' + (i + 1), ex(q.at) + 1.2, ey(h2) - 3.4, 2.2, { bold: true });
+  });
+  if (bendList.length) { const at = [0, ...bendList.map((q) => q.at), L]; for (let i = 1; i < at.length; i++) dimH(ex(at[i - 1]), ex(at[i]), ey(h2) + 9, ey(h2) + 3, at[i] - at[i - 1]); }
+
   // top flange plan (members with flange holes)
   if (flangeHoles.length) {
     const bf = p.width, nf = pickScale(bf, 40 * k), sf = Math.max(sy, 1 / nf);
@@ -194,6 +204,15 @@ export function shopDrawing(part0, info = {}) {
       for (const u of uniq(faceHoles.map((h) => h.y))) P([[CX + u * ss, CY - D / 2 * ss - 2], [CX + u * ss, CY + D / 2 * ss + 2]], center);
       dimH(CX - W / 2 * ss, CX + W / 2 * ss, CY - D / 2 * ss - 8, CY - D / 2 * ss - 1, W);
       T('t = ' + fmtLen(D), CX + W / 2 * ss + 3, CY - 1, 2.2);
+      if (part.bends) {   // the side of the bent plate, seen along its bend lines, with its outside sizes
+        const loop = sideLoop(part.bends, p.t, L), xs = loop.map((q) => q[0]), vs = loop.map((q) => q[1]);
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), v0 = Math.min(...vs), v1 = Math.max(...vs);
+        const nb = pickScale(Math.max(x1 - x0, v1 - v0), 50 * k), sb = 1 / nb, BY = CY - 30 * k - (v1 - v0) * sb, L0 = CX - (x1 - x0) / 2 * sb;
+        T(t('shopdwg.view.bent', { scale: ratio(nb) }), CX, BY + (v1 - v0) * sb + 6, 3, { bold: true, align: 'center' });
+        P(loop.map(([x, v]) => [L0 + (x - x0) * sb, BY + (v - v0) * sb]), { w: 0.5, closed: true });
+        dimH(L0, L0 + (x1 - x0) * sb, BY - 6, BY - 1, x1 - x0);
+        dimV(BY, BY + (v1 - v0) * sb, L0 - 5, L0 - 1, v1 - v0);
+      }
     } else {
       for (const loop of p.loops) P(loop.map(([u, v]) => [CX + u * ss, CY + v * ss]), { w: 0.5, closed: true });
       // the web's middle and half its thickness (a tube's hole goes through both walls)
@@ -225,6 +244,8 @@ export function shopDrawing(part0, info = {}) {
     ly -= 4.5;
     T(t('shopdwg.endcut', { end: t('shopdwg.end.' + end), web: deg(c.kv), flange: deg(c.ku) }), 30, ly, 2.5);
   }
+  const pitch = Math.max(3, Math.min(4.5, (ly - 12) / (bendList.length || 1)));   // many bends on a small sheet: closer lines
+  for (const line of bendNotes(bendList)) { ly -= pitch; T(line, 30, ly, 2.5, { bold: true }); }
 
   if (part.rolled) for (const line of rollNotes(part.rolled, SHEET.w - 190 - 34)) { ly -= 4.2; T(line, 30, ly, 2.5, { bold: true }); }
 
@@ -240,6 +261,11 @@ function rollNotes(r, room) {
     if (last !== undefined && textWidth(longer, 2.5, true) > room) lines.push(word); else lines[Math.max(0, lines.length - 1)] = longer;
     return lines;
   }, []));
+}
+
+/** A bent plate's bends (bend.js layout): where, which way and how far, and the inside radius; seen as drawn, from the face shown. */
+function bendNotes(list) {
+  return list.map((q, i) => t('shopdwg.bend', { n: i + 1, at: fmtLen(q.at), way: t(q.angle > 0 ? 'shopdwg.bend.up' : 'shopdwg.bend.down'), angle: tenth(Math.abs(q.angle)), r: tenth(q.r) }));
 }
 
 /** The title block, sheet heading and sheet number of a part's drawing. */

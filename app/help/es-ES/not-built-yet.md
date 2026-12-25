@@ -19,6 +19,7 @@ DetailCraft es una versión temprana. Esta página indica lo que todavía no hac
 | Agujeros dibujados como cortes reales en la vista 3D | Los agujeros se ven como tapones oscuros; son reales en todas las exportaciones |
 | Piezas curvas en la comprobación de colisiones, el análisis y los archivos IFC y USD; conexiones que sigan el arco | Curvar una pieza en {{ui:Propiedades}}: se dibuja en arco y se fabrica por su longitud desarrollada ([Curvar una pieza](topic:place-members#curve-a-member-rolled)); compruebe sus conexiones a mano |
 | Recortes en ángulo, recortes en angulares y tubos redondos, otros cortes y herrajes | Recortes en perfiles en I, perfiles en U y tubos rectangulares, a escuadra o con radio en la esquina interior ([Añadir taladros y cortes](topic:holes-and-copes#add-a-cope)) |
+| Placas plegadas en la comprobación de colisiones; plegar una placa con contorno propio; plegados a lo largo | Plegar una placa rectangular a lo ancho en {{ui:Propiedades}} ([Plegar una placa](topic:plates-and-profiles#bend-a-plate)) |
 | Agujeros que añada en cantoneras y tubos redondos | Los agujeros de cantonera solo proceden de las [cartelas de diagonal](topic:brace-gussets) |
 | Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
 | Editar o quitar un perfil a medida | Añada un perfil corregido con un nombre nuevo |
@@ -75,7 +76,7 @@ DetailCraft construye seis conexiones: una cartela de diagonal (consulte [Cartel
 | Agujeros NC en tubos redondos, recortes en cantoneras y tubos redondos en archivos NC | No se escriben; consulte [Campos del archivo NC](topic:nc1-fields) |
 | Biseles, marcas y contornos interiores en archivos NC | Ninguno por ahora |
 | Agujeros de tornillos, tornillos, soldaduras y cimentaciones en la exportación USD | Están en las salidas IFC, NC y de lista de materiales; consulte [Exportar el modelo de acero a USD](topic:usd) |
-| Traer conexiones, cimentaciones, agujeros alargados o rectangulares y agujeros en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, pilares, piezas, placas, rejillas, niveles, agujeros redondos, recortes, tornillos y barras de armadura, y su informe enumera lo que dejó fuera |
+| Traer conexiones, cimentaciones, placas plegadas, agujeros alargados o rectangulares y agujeros en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, pilares, piezas, placas, rejillas, niveles, agujeros redondos, recortes, tornillos y barras de armadura, y su informe enumera lo que dejó fuera |
 | Diseños de informe personalizados | Los tres archivos CSV |
 
 ## Paneles

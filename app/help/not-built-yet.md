@@ -20,6 +20,7 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 | Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real in every export |
 | Rounded or angled copes, other cuts and fittings | Square copes on I-shapes only |
 | Angled copes, copes on angles and round tubes, other cuts and fittings | Copes on I-shapes, channels and rectangular tubes, square or with a radius at the inside corner ([Add holes and copes](topic:holes-and-copes#add-a-cope)) |
+| Bent plates in the clash check; bending a plate with an outline of its own; folds along the length | Bend a rectangular plate across its width in {{ui:Properties}} ([Bend a plate](topic:plates-and-profiles#bend-a-plate)) |
 | Holes you add to angles and round tubes | Angle holes come from [brace gussets](topic:brace-gussets) only |
 | Imperial input | Type millimeters (25.4 per inch) |
 | Editing or removing a custom profile | Add a corrected profile under a new name |
@@ -78,7 +79,7 @@ DetailCraft builds seven connections: a brace gusset (see [Brace gussets](topic:
 | NC holes in round tubes, copes on angles and round tubes in NC files | Not written; see [NC file fields](topic:nc1-fields) |
 | Markings and inner contours in NC files | None today. Weld edge preparations on plates are written as the standard's angle and distance and as header text, and countersunk holes as plain holes with header text; see [Weld edge preparation](topic:weld-preparation) |
 | Bolt holes, bolts, welds and footings in the USD export | They are in the IFC, NC and BOM outputs; see [Export the steel model as USD](topic:usd) |
-| Bringing connections, footings, slotted or rectangular holes and holes in round tubes in from an IFC file | {{ui:Import IFC}} brings in beams, columns, members, plates, grids, levels, round holes, copes, bolts and reinforcing bars, and its report lists what it left out |
+| Bringing connections, footings, bent plates, slotted or rectangular holes and holes in round tubes in from an IFC file | {{ui:Import IFC}} brings in beams, columns, members, plates, grids, levels, round holes, copes, bolts and reinforcing bars, and its report lists what it left out |
 | Custom report layouts | The three CSV files |
 
 ## Panels

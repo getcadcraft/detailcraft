@@ -25,6 +25,7 @@ If the model has no parts, the status bar says so.
 - **Outer contours (AK):** the web outline with any copes notched out, and each flange outline shortened where a cope removes it.
 - **Holes (BO):** every hole with its face, position and diameter, including the holes made by end plates and base plates.
 - **Curved (rolled) members:** the straight bar the saw cuts, at its developed length; the radius, the axis and the face outside or inside the bend are header text.
+- **Bent plates:** the flat plate, with its bends in header text lines: place along the plate, angle (+ up, - down) and inside radius.
 
 Field by field, with the face and coordinate rules: [NC file fields](topic:nc1-fields).
 

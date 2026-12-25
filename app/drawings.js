@@ -50,6 +50,7 @@ import { viewOf } from './solidview.js';
 import { worldCorners, worldLoops, tessellate } from './plate.js';   // FX.852
 import { filletLoop, pushNotch } from './cope.js';
 import { rolledPoint, stations, straight, alongPart, cutLength } from './curve.js';   // a member rolled to an arc
+import { formed, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { paintArea } from './report.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
@@ -427,6 +428,7 @@ function gaContent(state, built, marks, view) {
       // sloped member in plan: dashed, full length, on the level its upper end reaches
       const top = part.start[2] >= part.end[2] ? part.start : part.end;
       if (top[2] < view.lo || top[2] > view.hi) continue;
+      if (part.bends) { prims.push(...bentPrims(part, view, P, tag)); continue; }
       const a = P(toWorld(part.frame, 0, 0, 0, part.voff)), b = P(toWorld(part.frame, part.length, 0, 0, part.voff));
       const arc = part.curve ? rolledBand(part, 0, part.length, P).center : null;
       prims.push({ kind: 'line', pts: arc || [a, b], style: { w: 0.35, dash: [3, 1.5] }, part, tag, along: [a, b], ...(arc ? { arc, across: 0 } : {}), depth: depthOf(boxCorners(part)) });
@@ -437,6 +439,7 @@ function gaContent(state, built, marks, view) {
     const depth = depthOf(boxCorners(part, r[0], r[1]));
     // a member slanting through an elevation's band belongs to another elevation: leave it out
     if (view.kind === 'elevation' && par < 0.98 && r[1] - r[0] < part.length - 1e-6) continue;
+    if (part.bends) { prims.push(...bentPrims(part, view, P, tag)); continue; }
     if (par >= 0.98) {
       const tm = (r[0] + r[1]) / 2, at = part.curve ? (u, v) => rolledPoint(part, tm, u, v) : (u, v) => toWorld(part.frame, tm, u, v, part.voff);
       for (const loop of part.profile.loops) prims.push({ kind: 'loop', pts: loop.map(([u, v]) => P(at(u, v))), style: STYLE.outline, part, tag, section: true, depth });
@@ -496,6 +499,27 @@ function rolledBand(part, a, b, P) {
     width = Math.max(width, Math.max(...k) - Math.min(...k));
   }
   return { center, loop: [...hi, ...lo.reverse()], width, corners };
+}
+
+/** A bent plate (bend.js) in a GA view: seen along its bend lines, its true side; else each leg and each bend outlined. */
+function bentPrims(part, view, P, tag) {
+  const B = part.bends, t2 = part.profile.t / 2, w = part.profile.width / 2;
+  const at = (u, v, x) => { const [V, X] = formed(B, v, x); return toWorld(part.frame, X, u, V, part.voff); };
+  const prim = (pts, over) => { const d = over.map((p) => dot(p, view.N)); return { kind: 'loop', pts, style: STYLE.outline, part, depth: [Math.min(...d), Math.max(...d)] }; };
+  const cuts = [0, ...B.bends.flatMap((q) => [q.s0, q.s1]), part.length], pieces = [];
+  for (let i = 0; i + 1 < cuts.length; i++) {   // leg, bend, leg …
+    const n = i % 2 ? 8 : 1, pts = [];
+    for (let k = 0; k <= n; k++) for (const [u, v] of [[-w, -t2], [w, -t2], [w, t2], [-w, t2]]) pts.push(at(u, v, cuts[i] + (cuts[i + 1] - cuts[i]) * k / n));
+    pieces.push(pts);
+  }
+  const out = Math.abs(dot(part.frame.u, view.N)) > 0.98
+    ? [prim(sideLoop(B, part.profile.t, part.length).map(([x, v]) => P(toWorld(part.frame, x, 0, v, part.voff))), pieces.flat())]
+    : pieces.map((pts) => prim(hull(pts.map(P)), pts));
+  // the mark is written along the leg that shows longest
+  let along = null, best = 0;
+  for (let i = 0; i + 1 < cuts.length; i += 2) { const a = P(at(0, 0, cuts[i])), b = P(at(0, 0, cuts[i + 1])), l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > best) { best = l; along = [a, b]; } }
+  Object.assign(out[0], { tag, along });
+  return out;
 }
 
 /** Width of a projected outline across the line a→b (view mm). */
@@ -932,6 +956,7 @@ export function assemblySheet(built, marks, row, i) {
   for (const q of new Map([main, ...G.subs].map((x) => [marks.partMark.get(x.id), x])).values()) for (const c of q.cuts || []) if (c.r > 0) notes.push(t('sheet.cope-r', { mark: marks.partMark.get(q.id), length: fmt(c.length), depth: fmt(c.depth), r: fmt(c.r || 0), side: t('app.side.' + c.side).toLowerCase(), end: t('app.word.' + c.end) }));
   if (tight && band - 4.4 * (notes.length + 2) > 55) notes.push(t('sheet.dims-plates'));   // a small sheet has no room for it
   notes.push(...assemblyNotes([main, ...G.subs].map((q) => ({ part: q, mark: marks.partMark.get(q.id) }))));   // FX.1153 / FX.1154
+  for (const [mark, q] of new Map([main, ...G.subs].filter((q) => q.bends).map((q) => [marks.partMark.get(q.id), q]))) notes.push(t('sheet.bent', { mark, n: q.bends.bends.length }));   // bend.js
   notes.push(t('sheet.dims-from'));
   // above the title block (its top is at 52); what does not fit starts in a column of its own to the left, beside the part list
   const notesX = W - 165, colW = Math.max(...notes.map((n) => textWidth(n, 2.1))) + 6;
@@ -1330,7 +1355,7 @@ export function partPrints(built, marks) {
   const crc = (o) => crc32(new TextEncoder().encode(JSON.stringify(o))).toString(16).toUpperCase().padStart(8, '0');
   const detail = new Map(), ga = new Map();
   for (const p of built.parts) {
-    const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length)];
+    const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length), ...(p.bends ? [p.bends.bends.map((q) => [r(q.at), r(q.angle), r(q.r)])] : [])];
     if (p.curve) body.push({ curve: [p.curve.axis, r(p.curve.R), r(p.curve.dev), Math.sign(p.curve.rise)] });   // said only where a part is rolled: older prints stay good
     detail.set('part:' + p.id, crc([...body, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth), ...(c.r > 0 ? [r(c.r)] : [])])]));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));

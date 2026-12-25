@@ -19,6 +19,7 @@ Two parts share a part mark when all of these match:
 5. Every hole: face, position along and across, within 1 mm, and diameter within 0.1 mm.
 6. Every cope: end, side, length and depth, within 1 mm.
 7. How it is rolled, when it is curved: the radius within 1 mm, the axis and the side its arc goes to. Its length, holes and copes are compared along its center line. A round HSS with no holes and square ends matches whichever way it is rolled.
+8. Every bend of a plate: place, within 1 mm, inside radius, within 0.1 mm, and angle and way, within 0.1°.
 
 The member's {{ui:Name}} does not count. Neither do its position in the model, its rotation, nor which way it was drawn, as long as the part itself is the same.
 

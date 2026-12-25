@@ -19,6 +19,8 @@
  *               so an older build refuses it rather than cutting a rectangle) · attach (the id of the member this one is welded to: one
  *               assembly) · weld (that fillet's size, mm) · asmAs beam|column (the assembly mark family of a built-up main part) ·
  *               builtup { d0, d1, bf, tf, tw } on the web of a tapered welded I-beam, and role web|top|bottom on its three plates
+ *               bends [{ at, angle, r? }], optional, on a rectangular plate: bent on a press brake across its width (bend.js; the file
+ *               is then written as version 5, so an older build refuses it rather than drawing it flat)
  *   connections: [{ id, type: 'endplate', beam, end: start|end, column, params }
  *                 { id, type: 'baseplate', column, params }
  *                 { id, type: 'splice', a, aEnd: start|end, b, params }   (0.4 D21)
@@ -90,12 +92,13 @@ import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';
 import { cleanCurve, riseFits } from './curve.js';   // a member rolled to an arc
 import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
+import { cleanBends, check as checkBends, MAX_BENDS } from './bend.js';   // a plate bent on a press brake
 
 export const FORMAT = 'detailcraft';
 export const VERSION = 2;              // 2: phases (0.4 D13)
 export const VERSION_SHAPED = 3;       // FX.852: written only when the model holds a plate with an outline
 export const VERSION_RULES = 4;        // MW.586: written only when a concrete element sets its bars out by a rule; an older build says it cannot read the file
-export const VERSION_FORMED = 5;       // written only when a member is rolled to an arc (curve.js): an older build would draw it straight, so it says it cannot read the file
+export const VERSION_FORMED = 5;       // written only when a member is rolled to an arc (curve.js) or a plate is bent (bend.js): an older build would draw it straight or flat, so it says it cannot read the file
 const usesRules = (rc) => /"rule":/.test(JSON.stringify((rc && rc.elements) || []));
 export const MAX_PHASE = 999;
 export const MEMBER_TYPES = ['beam', 'column', 'brace', 'plate'];
@@ -309,7 +312,7 @@ export class Model {
     out.formatVersion = FILE_IDS;                    // 0.11 DC.27 (b): ids from session blocks; older builds ignore it
     if (this.state.members.some((m) => m.outline)) out.version = VERSION_SHAPED;   // FX.852
     if (usesRules(this.state.rc)) out.version = VERSION_RULES;   // MW.586
-    if (this.state.members.some((m) => m.curve)) out.version = VERSION_FORMED;
+    if (this.state.members.some((m) => m.curve || m.bends)) out.version = VERSION_FORMED;
     // the pictures carry their PNG in the file (0.8 D8.15); one whose PNG went missing is left out rather than saved blank
     if (this.state.pictures) out.pictures = this.state.pictures.filter((p) => this.pictureSrcs.has(p.hash)).map((p) => ({ ...p, src: this.pictureSrcs.get(p.hash) }));
     return JSON.stringify(out, null, 1);
@@ -542,7 +545,7 @@ class Tx {
     };
     if (m.panel) mem.panel = cleanText(m.panel, 40);   // 0.8 round 3 (EG.6): a piece of a placed framing panel
     if (m.gen) mem.gen = cleanText(m.gen, 60);   // 0.13 FX.745: '<plant id>:<key>', a member a plant steel record made
-    shapeFields(mem, m);   // FX.852
+    shapeFields(mem, m, this._s.profiles);   // FX.852
     if (mem.attach && !this._mem(mem.attach)) delete mem.attach;
     checkMember(mem, this._s.profiles);
     this.ensurePhase(mem.phase);
@@ -563,12 +566,17 @@ class Tx {
     if (patch.rotation !== undefined) next.rotation = Number(patch.rotation);
     if (patch.noLift !== undefined) next.noLift = patch.noLift === true ? true : undefined;   // FX.1099
     if (patch.curve !== undefined) next.curve = cleanCurve(patch.curve) || undefined;   // curve.js
+    if (patch.bends !== undefined) {   // bend.js
+      const b = cleanBends(patch.bends);
+      if (b.length !== (patch.bends || []).length) throw new Error(t('bend.err.values', { max: MAX_BENDS }));
+      next.bends = b.length ? b : undefined;
+    }
     if (patch.phase !== undefined) { next.phase = cleanPhase(patch.phase); if (!next.phase) throw new Error(t('phase.err.number', { max: MAX_PHASE })); this.ensurePhase(next.phase); }
     checkMember(next, this._s.profiles);
     // FX.852: a built-up beam stops following its sizes once one of its plates is reshaped or resized by hand (a move keeps them)
     const reshaped = !patch.rigid && (patch.outline !== undefined || (patch.profile !== undefined && patch.profile !== m.profile));
     Object.assign(m, next);
-    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs', 'noLift', 'curve']) if (next[k] === undefined || next[k] === null) delete m[k];
+    for (const k of ['outline', 'attach', 'weld', 'builtup', 'role', 'asmAs', 'noLift', 'curve', 'bends']) if (next[k] === undefined || next[k] === null) delete m[k];
     this.keys.add('e:members:' + id);
     if (reshaped && m.role) this.dropBuiltup(m.attach || m.id);
   }
@@ -952,9 +960,14 @@ function checkMember(m, custom) {
   if (m.outline) shapeMember(m, custom);
   if (m.curve && m.type === 'plate') delete m.curve;
   if (m.curve && !riseFits(Math.hypot(dx, dy, dz), m.curve.rise)) throw new Error(t('model.err.curve-rise'));
+  if (m.bends) {   // bend.js: across a rectangular plate only
+    const pl = getProfile(m.profile, custom);
+    if (m.type !== 'plate' || pl.kind !== 'PL') delete m.bends;
+    else { const why = m.outline ? 'outline' : checkBends(m.bends, Math.hypot(dx, dy, dz), pl.t); if (why) throw new Error(t('bend.err.' + why)); }
+  }
 }
 /** FX.852: the optional shaped-plate and assembly fields of an untrusted member. */
-function shapeFields(mem, src) {
+function shapeFields(mem, src, custom) {
   if (src.outline && mem.type === 'plate') mem.outline = src.outline;
   if (typeof src.attach === 'string' && /^[a-z]\d+$/.test(src.attach) && src.attach !== mem.id) mem.attach = src.attach;
   const w = Number(src.weld);
@@ -966,6 +979,8 @@ function shapeFields(mem, src) {
   if (b && b.ok) mem.builtup = b.spec;
   const cv = mem.type !== 'plate' && cleanCurve(src.curve);   // rolled to an arc (curve.js); one that does not fit its chord is let go
   if (cv && riseFits(Math.hypot(...[0, 1, 2].map((i) => mem.end[i] - mem.start[i])), cv.rise)) mem.curve = cv;
+  const bends = mem.type === 'plate' && !mem.outline ? cleanBends(src.bends) : [], pl = bends.length && getProfile(mem.profile, custom);   // bend.js; bends that do not fit the plate are let go
+  if (pl && pl.kind === 'PL' && !checkBends(bends, Math.hypot(...[0, 1, 2].map((i) => mem.end[i] - mem.start[i])), pl.t)) mem.bends = bends;
 }
 /**
  * FX.852: a plate with an outline is checked and its line and width are made the outline's box (holes keep their place on the
@@ -1136,7 +1151,7 @@ export function readModel(text) {
   const plantIds = new Set((Array.isArray(j.plant) ? j.plant : []).map((x) => String(x?.id || '')));   // 0.13 FX.745: a member keeps its `gen` tag only while the record it names is in this file (a paste brings none)
   const ids = new Set();
   const uid = (id, prefix) => { let v = cleanText(id, 20); if (!/^[a-z]\d+$/.test(v) || ids.has(v)) v = prefix + (100000 + ids.size); ids.add(v); return v; };
-  let dropped = 0;
+  let dropped = 0, unbent = 0;
   for (const m of (Array.isArray(j.members) ? j.members : []).slice(0, 20000)) {
     try {
       const mem = {
@@ -1151,13 +1166,15 @@ export function readModel(text) {
       if (preps.length) mem.preps = preps;
       if (m.panel) mem.panel = cleanText(m.panel, 40);
       if (typeof m.gen === 'string' && plantIds.has(m.gen.split(':')[0])) mem.gen = cleanText(m.gen, 60);   // 0.13 FX.745
-      shapeFields(mem, m);   // FX.852
+      shapeFields(mem, m, s.profiles);   // FX.852
       if (m.locked === true) mem.locked = true;   // lock.js; a copy pasted from it (addMember) is not locked
       checkMember(mem, s.profiles);
       s.members.push(mem);
+      if (Array.isArray(m.bends) && m.bends.length !== (mem.bends || []).length) unbent++;
     } catch { dropped++; }
   }
   if (dropped) warnings.push(t('model.warn.members', { n: dropped }));
+  if (unbent) warnings.push(t('model.warn.bends', { n: unbent }));
   const memberIds = new Set(s.members.map((m) => m.id));
   // FX.852: an assembly link must name a member of this file that is not itself welded to another
   const heads = new Map(s.members.map((m) => [m.id, m]));

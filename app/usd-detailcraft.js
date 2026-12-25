@@ -14,6 +14,7 @@
  * holes, bolts, welds and footings (they are in the IFC, NC and BOM outputs) — the report says so.
  */
 import { tessellate } from './plate.js';
+import { sideLoop } from './bend.js';   // a plate bent on a press brake
 import { UsdBuilder, V } from './usd/index.js';
 import { earcut } from './usd/earcut.js';
 import { toWorld, clipLoopV, endX } from './geom.js';
@@ -62,6 +63,9 @@ function partMesh(p) {
   // FX.852: a shaped plate is its outline extruded through the thickness (the same frame turn as clash.js)
   if (p.outline) p = { ...p, outline: null, cuts: [], endCuts: null, length: p.profile.t, voff: 0, profile: { ...p.profile, loops: [p.outline.pts, ...(p.outline.inner || [])].map((l) => tessellate(l)) },
     frame: { o: [0, 1, 2].map((i) => p.frame.o[i] + p.frame.v[i] * ((p.voff || 0) - p.profile.t / 2)), x: p.frame.v, u: p.frame.x, v: p.frame.u } };
+  // a bent plate (bend.js) is its side, seen along its bend lines, extruded across its width
+  if (p.bends) p = { ...p, cuts: [], endCuts: null, length: p.profile.b, voff: 0, profile: { ...p.profile, loops: [sideLoop(p.bends, p.profile.t, p.length).map(([x, v]) => [v, x])] },
+    frame: { o: toWorld(p.frame, 0, -p.profile.b / 2, 0, p.voff || 0), x: p.frame.u, u: p.frame.v, v: p.frame.x } };
   const pr = p.profile, L = p.length, f = p.frame, voff = p.voff || 0;
   if (!pr || !pr.loops || !pr.loops.length || !(L > 0)) return null;
   const copes = (p.cuts || []).filter((c) => c.type === undefined || c.type === 'cope' || c.length);

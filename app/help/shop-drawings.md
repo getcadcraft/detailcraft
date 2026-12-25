@@ -32,7 +32,7 @@ For an I-shape:
 
 For a channel, angle or hollow section the sheet is the same, looking at the web or the side: a tube's walls are hidden (dashed) lines, the section gives the wall thickness.
 
-For a plate: the plate face with its holes, and its edge as the section.
+For a plate: the plate face with its holes, and its edge as the section. A [bent plate](topic:plates-and-profiles#bend-a-plate) is drawn flat, with its bend lines, and from the side as bent.
 
 ## Scales
 

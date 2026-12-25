@@ -37,6 +37,7 @@
  */
 import { tessellate as tessellateOutline } from './plate.js';
 import { bendPoint, turnAt, stations } from './curve.js';   // a member rolled to an arc
+import { formed as formedAt, turnAt as foldAt, sideLoop } from './bend.js';   // a plate bent on a press brake
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { clipLoopV, endX } from './geom.js';
@@ -327,7 +328,8 @@ export class View3D {
         if (h.face === 'web') { c = [pr.kind === 'C' ? -pr.bf / 2 + pr.tw / 2 : pr.kind === 'L' ? -pr.b / 2 + pr.t / 2 : 0, h.y, h.x]; axis = [1, 0, 0]; len = (pr.kind === 'RHS' ? pr.b : pr.kind === 'L' ? pr.t : pr.tw) + 2; }
         else if (h.face === 'plate') { c = [h.y, 0, h.x]; axis = [0, 1, 0]; len = pr.t + 2; }
         else { const s = h.face === 'top' ? 1 : -1, t = pr.kind === 'RHS' || pr.kind === 'L' ? pr.t : pr.tf; c = [h.y, s * (pr.depth / 2 - t / 2), h.x]; axis = [0, 1, 0]; len = t + 2; }
-        const local = new THREE.Matrix4().compose(new THREE.Vector3(...c), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...axis)), new THREE.Vector3(h.d, h.d, len));
+        let local = new THREE.Matrix4().compose(new THREE.Vector3(...c), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...axis)), new THREE.Vector3(h.d, h.d, len));
+        if (p.bends) local = bentPlateLocal(p.bends, c, local);
         const hm = basis.clone().multiply(p.curve ? bentLocal(p.curve, c, local) : local);
         holes.push(hm);
         if (rec) rec.holes.push(hm);
@@ -599,7 +601,8 @@ export class View3D {
         if (h.face === 'web') { c = [pr.kind === 'C' ? -pr.bf / 2 + pr.tw / 2 : pr.kind === 'L' ? -pr.b / 2 + pr.t / 2 : 0, h.y, h.x]; axis = [1, 0, 0]; len = (pr.kind === 'RHS' ? pr.b : pr.kind === 'L' ? pr.t : pr.tw) + 2; }
         else if (h.face === 'plate') { c = [h.y, 0, h.x]; axis = [0, 1, 0]; len = pr.t + 2; }
         else { const sg = h.face === 'top' ? 1 : -1, t = pr.kind === 'RHS' || pr.kind === 'L' ? pr.t : pr.tf; c = [h.y, sg * (pr.depth / 2 - t / 2), h.x]; axis = [0, 1, 0]; len = t + 2; }
-        const local = new THREE.Matrix4().compose(new THREE.Vector3(...c), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...axis)), new THREE.Vector3(h.d, h.d, len));
+        let local = new THREE.Matrix4().compose(new THREE.Vector3(...c), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...axis)), new THREE.Vector3(h.d, h.d, len));
+        if (p.bends) local = bentPlateLocal(p.bends, c, local);
         const hm = basis.clone().multiply(p.curve ? bentLocal(p.curve, c, local) : local);
         r.holes.push(hm);
         inc.holeMesh.setMatrixAt(inc.holeUsed, hm);
@@ -669,7 +672,7 @@ export class View3D {
     const pr = p.profile, loops = pr.loops;
     // the profile is told apart by its name and its measured shape (a model's own profile may share a catalog name): width, depth, area and the outline's size
     const key = pr.name + '|' + pr.width + '|' + pr.depth + '|' + pr.area + '|' + loops.length + '|' + loops.reduce((n, l) => n + l.length, 0) + '|' + Math.round(p.length * 1000)
-      + '|' + (p.cuts.length ? JSON.stringify(p.cuts) : '') + '|' + (p.endCuts ? JSON.stringify(p.endCuts) : '') + (p.outline ? '|' + JSON.stringify(p.outline) : '') + (p.curve ? '|c' + JSON.stringify(p.curve) : '');
+      + '|' + (p.cuts.length ? JSON.stringify(p.cuts) : '') + '|' + (p.endCuts ? JSON.stringify(p.endCuts) : '') + (p.outline ? '|' + JSON.stringify(p.outline) : '') + (p.curve ? '|c' + JSON.stringify(p.curve) : '') + (p.bends ? '|f' + JSON.stringify(p.bends.list) : '');
     let ent = this.geoCache.get(key);
     if (!ent) {
       if (this.geoCache.size > 6000) this.geoCache.clear();
@@ -1366,6 +1369,7 @@ function transformed(src, m) {
 
 export function partGeometry(p) {
   if (p.outline) return shapedGeometry(p);   // FX.852
+  if (p.bends) return bentGeometry(p);
   const pr = p.profile, L = p.length;
   const copes = p.cuts.filter((c) => c.kind === 'cope');
   const cuts = new Set([0, L]);
@@ -1425,6 +1429,20 @@ function shapedGeometry(p) {
   const g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, steps: 1, curveSegments: 1 });
   g.applyMatrix4(new THREE.Matrix4().set(0, 1, 0, 0, 0, 0, 1, -t / 2, 1, 0, 0, 0, 0, 0, 0, 1));   // (x, y, depth) → (u = y, v = depth − t/2, x)
   return g;
+}
+
+/** A bent plate (bend.js): its side, seen along its bend lines (x along, y = v), extruded across the width, put into the part's (u, v, x) axes. */
+function bentGeometry(p) {
+  const { b, t } = p.profile, shape = new THREE.Shape(sideLoop(p.bends, t, p.length).map(([x, v]) => new THREE.Vector2(x, v)));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: b, bevelEnabled: false, steps: 1, curveSegments: 1 });
+  g.applyMatrix4(new THREE.Matrix4().set(0, 0, -1, b / 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1));   // (x, y, depth) → (u = b/2 − depth, v = y, x)
+  return g;
+}
+
+/** A hole plug's local matrix on a bent plate: its center where the bends put it, turned with the plate. */
+function bentPlateLocal(L, c, local) {
+  const [v, x] = formedAt(L, c[1], c[2]);
+  return new THREE.Matrix4().makeTranslation(c[0], v, x).multiply(new THREE.Matrix4().makeRotationX(-foldAt(L, c[2]))).multiply(new THREE.Matrix4().makeTranslation(-c[0], -c[1], -c[2])).multiply(local);
 }
 
 /** Plane-cut ends (mitres, 0.7.1 71.20): the end caps' vertices moved onto the cut faces, so the solid ends on the plane. */

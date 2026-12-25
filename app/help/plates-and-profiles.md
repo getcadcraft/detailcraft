@@ -21,6 +21,19 @@ To resize a placed plate, select it and change {{ui:Thickness (mm)}} or {{ui:Wid
 
 Plates you place are parts of their own (mark p, assembly P). End plates and base plates made by connections are plates too, but you change them through their connection; see [End plates](topic:end-plates).
 
+## Bend a plate
+
+A rectangular plate can be bent on a press brake, across its full width. Select the plate; under {{ui:Bends}} in the {{ui:Properties}} panel, type where the bend line is ({{ui:At (mm along the flat plate)}}, from the plate's start), the {{ui:Angle (°)}}, the {{ui:Way}} ({{ui:Up}} or {{ui:Down}}) and the {{ui:Inside radius (mm)}} (the plate's thickness at first), and choose {{ui:Add bend}}. Add more the same way; the cross beside a bend takes it off.
+
+- The plate's line is the flat plate as it is cut: its length is the flat length, measured at mid-thickness. The first leg stays on the line; each bend turns what comes after it.
+- {{ui:Up}} is toward the plate's top face, the face its shop drawing shows.
+- Each bend takes (inside radius + half the thickness) × its angle of flat plate. A bend that does not fit between the ends and the next bend is refused. A plate takes up to 8 bends.
+- The 3D view, plans, elevations and the IFC and USD files show the plate bent; its shop drawing shows it flat with each bend line named (B1, B2 …), their places along it, a note for each bend and a side view with its outside sizes. The NC file is the flat plate, its bends in a note. The assembly drawing shows it flat, as cut, and says so.
+- Clash and constructability checks, the {{ui:Erection}} plan and spot welds read from a file see the plate flat. Plates with an outline of their own cannot be bent yet.
+- {{ui:Import IFC}} does not bring a bent plate back: its report lists it.
+- A model with a bent plate does not open in a DetailCraft made before bent plates: it says the file is from a newer version.
+
+
 ## Add a custom profile
 
 When the section you need is not in the catalog, make it from its dimensions. A custom profile belongs to the model and is saved with it. To use it in every new model, keep it in My profiles, described under "Keep a profile for new models" below.

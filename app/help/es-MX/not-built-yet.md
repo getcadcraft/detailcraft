@@ -19,6 +19,7 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 | Perforaciones dibujadas como cortes reales en la vista 3D | Las perforaciones se ven como tapones oscuros; son reales en todas las exportaciones |
 | Miembros curvos en la revisión de choques, el análisis y los archivos IFC y USD; conexiones que sigan el arco | Rolar un miembro en {{ui:Propiedades}}: se dibuja en arco y se fabrica por su longitud desarrollada ([Curvar un miembro](topic:place-members#curve-a-member-rolled)); revise sus conexiones a mano |
 | Recortes en ángulo, recortes en ángulos y tubos redondos, otros cortes y herrajes | Despatines en secciones I, canales y tubos rectangulares, a escuadra o con radio en la esquina interior ([Agregar agujeros y despatines](topic:holes-and-copes#add-a-cope)) |
+| Placas dobladas en la revisión de choques; doblar una placa con contorno propio; dobleces a lo largo | Doblar una placa rectangular a lo ancho en {{ui:Propiedades}} ([Doblar una placa](topic:plates-and-profiles#bend-a-plate)) |
 | Perforaciones que agregue a ángulos y tubos redondos | Las perforaciones de ángulos solo vienen de las [cartelas de contraviento](topic:brace-gussets) |
 | Entrada en unidades imperiales | Escriba milímetros (25.4 por pulgada) |
 | Editar o quitar un perfil personalizado | Agregue un perfil corregido con un nombre nuevo |
@@ -75,7 +76,7 @@ DetailCraft construye seis conexiones: una cartela de contraviento (vea [Cartela
 | Perforaciones NC en tubos redondos, recortes en ángulos y tubos redondos en los archivos NC | No se escriben; vea [Campos del archivo NC](topic:nc1-fields) |
 | Biseles, marcas y contornos interiores en los archivos NC | Ninguno por ahora |
 | Perforaciones para pernos, pernos, soldaduras y cimentaciones en la exportación USD | Están en las salidas IFC, NC y lista de materiales; vea [Exportar el modelo de acero a USD](topic:usd) |
-| Traer conexiones, cimentaciones, perforaciones alargadas o rectangulares y perforaciones en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, columnas, miembros, placas, ejes, niveles, perforaciones redondas, recortes, pernos y varillas de refuerzo, y su informe enumera lo que dejó fuera |
+| Traer conexiones, cimentaciones, placas dobladas, perforaciones alargadas o rectangulares y perforaciones en tubos redondos desde un archivo IFC | {{ui:Importar IFC}} trae vigas, columnas, miembros, placas, ejes, niveles, perforaciones redondas, recortes, pernos y varillas de refuerzo, y su informe enumera lo que dejó fuera |
 | Diseños personalizados de informes | Los tres archivos CSV |
 
 ## Paneles
