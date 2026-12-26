@@ -34,7 +34,7 @@ El análisis empieza con tres: **Muerta** (el peso propio de los miembros, a par
 - Seleccione un miembro para darle a sus extremos, o a la base de una columna, una regla propia.
 - Acero en todo: E = 200 GPa, G = 77 GPa.
 
-Si el marco puede moverse sin flexionar nada (un mecanismo, como bases articuladas sin contraventeo en una dirección), la ejecución se detiene y dice dónde y en qué dirección; sujételo ahí con un apoyo, una unión rígida o un contraventeo.
+Si el marco puede moverse sin flexionar nada (un mecanismo, como bases articuladas sin contraventeo en una dirección), la ejecución se detiene y dice dónde y en qué dirección. Si hay extremos de miembros que no tocan ningún otro miembro ni tienen apoyo, dice cuántos y lista los más cercanos, cada uno con el miembro más próximo y a qué distancia está; elija un nombre para ir al miembro. Una correa que no llega a su viga es uno de esos extremos: únala primero, porque un apoyo puesto ahí escondería la separación. El extremo libre de un voladizo también sale en la lista, y no es una falla. La parte alta libre de una columna solo sale si hay un miembro a menos de 1 m. Si no, sujete ese punto con un apoyo, una unión rígida o un contraventeo.
 
 ## Signos
 

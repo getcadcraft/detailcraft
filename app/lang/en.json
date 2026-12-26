@@ -6026,5 +6026,11 @@
   "app.conn.choice.tubeside.1": "On the other side",
   "sheet.tube-slot": "{mark}: both walls slotted for the {t} mm plate {plate}, {lap} mm deep.",
   "conn.warn.gu-edge": "A bolt is {e} mm from the edge of a plate, less than 1.2 d0 = {min} mm.",
-  "conn.err.gu-tube-size": "The plate in the tube needs a thickness, a width and a lap of 1 mm or more (width 0 = worked out)."
+  "conn.err.gu-tube-size": "The plate in the tube needs a thickness, a width and a lap of 1 mm or more (width 0 = worked out).",
+  "frame.err.mechanism-loose": "The frame can move without bending anything (a mechanism) at {at}, {dof}. If one of those ends should rest on a member, join it first: a support put there would hide the gap. Otherwise hold that place with a support, a fixed joint or a brace. Then run again.",
+  "frame.loose.n": {"one": "1 member end touches no other member and has no support.", "other": "{n} member ends touch no other member and have no support."},
+  "frame.loose.near": "The nearest member is {member}, {d} away.",
+  "frame.loose.row": "at {at}: {d} from {member}",
+  "frame.loose.alone": "at {at}: there is no other member",
+  "frame.loose.more": {"one": "and 1 more", "other": "and {n} more"}
 }

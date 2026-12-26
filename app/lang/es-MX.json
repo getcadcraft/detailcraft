@@ -5893,5 +5893,11 @@
   "app.conn.choice.tubeside.1": "Del otro lado",
   "sheet.tube-slot": "{mark}: ranurar las dos paredes para la placa {plate} de {t} mm, {lap} mm de fondo.",
   "conn.warn.gu-edge": "Un perno queda a {e} mm del borde de una placa, menos que 1.2 d0 = {min} mm.",
-  "conn.err.gu-tube-size": "La placa del tubo necesita un espesor, un ancho y un traslape de 1 mm o más (ancho 0 = calculado)."
+  "conn.err.gu-tube-size": "La placa del tubo necesita un espesor, un ancho y un traslape de 1 mm o más (ancho 0 = calculado).",
+  "frame.err.mechanism-loose": "El marco puede moverse sin flexionar nada (un mecanismo) en {at}, {dof}. Si uno de esos extremos debe apoyarse en un miembro, únalo primero: un apoyo puesto ahí escondería la separación. Si no, sujete ese punto con un apoyo, una unión rígida o un contraviento. Después vuelva a ejecutar.",
+  "frame.loose.n": {"one": "1 extremo de miembro no toca ningún otro miembro ni tiene apoyo.", "other": "{n} extremos de miembros no tocan ningún otro miembro ni tienen apoyo."},
+  "frame.loose.near": "El miembro más cercano es {member}, a {d}.",
+  "frame.loose.row": "en {at}: a {d} de {member}",
+  "frame.loose.alone": "en {at}: no hay otro miembro",
+  "frame.loose.more": {"one": "y 1 más", "other": "y {n} más"}
 }
