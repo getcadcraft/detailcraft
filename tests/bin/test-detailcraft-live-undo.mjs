@@ -117,6 +117,13 @@ const prof = (w, i = 0) => w.m.state.members[i].profile, alike = (...ws) => ws.e
   a.m.redo(); go(); a.m.redo(); go();
   ok(b.m.state.members.length === n + 1 && prof(b, n) === 'W18X35' && !a.skipped.length && alike(a, b), 'and both come again', [b.m.state.members.length, a.skipped]);
 }
+{   // changed twice, deleted, and everything undone and done again
+  const { people: [a, b], go } = session(['Ana', 'Ben']), id = a.m.state.members[1].id, end = () => b.m.state.members.find((m) => m.id === id)?.end[0] ?? 0, seen = [];
+  for (const x of [7000, 8000, 9000]) { a.m.change('move', (tx) => { tx.updateMember(id, { end: [x, 3000, 4000] }); }); go(); }
+  a.m.change('delete', (tx) => { tx.removeMembers([id]); }); go();
+  for (const what of ['undo', 'redo']) for (let i = 0; i < 4; i++) { a.m[what](); go(); seen.push(end()); }
+  ok(seen.join() === '9000,8000,7000,6000,7000,8000,9000,0' && !a.skipped.length && alike(a, b), 'through a delete too', [seen, a.skipped]);
+}
 for (const ownOk of [false, true]) {   // pressed three times before the server has answered
   const { people: [a, b], go } = session(['Ana', 'Ben'], ownOk);
   for (const p of ['W18X35', 'W21X44', 'W16X40']) { set(a, p); go(); }

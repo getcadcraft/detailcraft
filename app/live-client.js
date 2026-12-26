@@ -904,7 +904,7 @@ export class LiveClient {
   record(cm, p, inverse) {
     const entry = { label: cm.label, ops: cm.ops, inverse, touched: cm.touched || [], q: cm.q, was: cm.was || new Map() };
     const kind = p ? p.kind : 'do', back = (this.person || this).backTo;
-    if (p?.of?.was && kind !== 'do') for (const [k, r] of entry.was) if (p.of.was.has(k) && this.sameAs(k, r, p.of.q)) back.set(k + ' @ ' + cm.q, p.of.was.get(k));   // nobody wrote between them
+    if (p?.of?.was && kind !== 'do') for (const [k, r] of entry.was) if (p.of.was.has(k) && (!r || this.sameAs(k, r, p.of.q))) back.set(k + ' @ ' + cm.q, p.of.was.get(k));   // nobody wrote between them (0: not since the object came back)
     if (back.size > 200000) back.clear();
     if (kind === 'undo') this.redoStack.push(Object.assign(entry, { label: p.of ? p.of.label : cm.label }));
     else {
