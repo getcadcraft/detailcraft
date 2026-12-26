@@ -16,7 +16,7 @@ It is an **aid until an engineer has reviewed it**. It uses first-order forces o
 
 {{ui:Design code}} is saved with the model; pick one of two families:
 
-- **ASCE 7 + AISC 360** (US, LRFD): the load combinations of ASCE 7-16 §2.3.1 and the member checks of ANSI/AISC 360-16.
+- **ASCE 7 + AISC 360** (US, LRFD): the load combinations of ASCE 7-16 §2.3.1 and §2.3.6 and the member checks of ANSI/AISC 360-16.
 - **EN 1990 + EN 1993-1-1** (Eurocode): the combinations of EN 1990 (Eq. 6.10, or 6.10a and 6.10b) and the member checks of EN 1993-1-1.
 
 Then pick the {{ui:Steel grade}} (A992, A36 and others; or S235 to S450, with the lower yield strength above 40 mm). It is for the members whose material names no steel: a member drawn in A36 is checked as A36, and one whose material is not a steel of the code you picked reads *not checked*.
@@ -25,7 +25,7 @@ Then pick the {{ui:Steel grade}} (A992, A36 and others; or S235 to S450, with th
 
 Give each load case its **kind** (dead, live, roof live, snow, wind, seismic) in the case list, then press {{ui:Make combinations}}. DetailCraft writes the code's combinations as combinations of your cases: every strength combination the code lists for the kinds you have, and serviceability combinations for deflection. The ones you typed yourself stay; they are not checked against the code. A case of kind {{ui:Other}} is not combined.
 
-For the Eurocode the factors are the **recommended values** of EN 1990 Annex A1 (γG 1.35, γQ 1.5, the ψ values of imposed, snow and wind loads) and EN 1993-1-1 (γM0 = γM1 = 1.0). Your country's National Annex changes some of them: open {{ui:National Annex values}}, type yours, and make the combinations again. They are saved in the model.
+For the Eurocode the factors are the **recommended values** of EN 1990 Annex A1 (γG 1.35, γQ 1.5, the ψ values of imposed, snow and wind loads) and EN 1993-1-1 (γM0 = γM1 = 1.0). Your country's National Annex changes some of them: open {{ui:National Annex values}}, type yours, and make the combinations again. They are saved in the model. A load beside the leading one is also left out, for where it helps: a live load that holds a roof down against the wind. Of two live cases each also goes alone; three or more go all together or not at all.
 
 ## Check the members
 

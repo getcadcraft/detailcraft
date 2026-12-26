@@ -6,7 +6,7 @@
  * member checks (frame-design.js) then read the combinations marked `limit: 'strength'`.
  *
  * Two families, chosen per project:
- *   'asce-aisc'  ASCE 7-16 §2.3.1 basic combinations for strength design (LRFD), with W taken as the strength-level wind
+ *   'asce-aisc'  ASCE 7-16 §2.3.1 and, with earthquake, §2.3.6 combinations for strength design (LRFD), with W taken as the strength-level wind
  *                load; serviceability: D + L, D + (Lr or S), D + 0.6 W (a common reading of ASCE 7 Appendix C, the engineer
  *                sets the project's own)
  *   'en'         EN 1990 Eq. (6.10), or (6.10a) + (6.10b) with ξ, for the persistent and transient STR/GEO situation;
@@ -19,8 +19,8 @@
  * snow, roof and seismic case is its own alternative (one combination each). Cases of kind 'other' are not combined
  * (warning code 'other-skipped'). A combination whose leading action has no case is not made.
  *
- * EN: a wind, a snow and a roof case go along at most one of each (two winds never blow at once), and the gravity actions beside the leading one, and
- * the wind, are also left out, for where they help (a live load against uplift).
+ * EN: a wind, a snow and a roof case go along at most one of each (two winds never blow at once), and every action beside the leading one is also left
+ * out, for where it helps (a live load against uplift). Of two live cases each also goes alone; three or more go all together or not at all.
  * ASCE seismic: with SDS the vertical effect 0.2 SDS D is in, and rho multiplies E, as combos-asce7.js has them; without SDS the warning is 'no-sds'.
  * An earthquake may push either way, so every seismic case enters with + and with −.
  *
@@ -39,7 +39,7 @@ export const EN_NA = Object.freeze({
   psi1: Object.freeze({ live: 0.5, roof: 0, snow: 0.2, wind: 0.2 }),
   psi2: Object.freeze({ live: 0.3, roof: 0, snow: 0, wind: 0 }),
 });
-const VAR = ['live', 'roof', 'snow', 'wind'];
+const VAR = ['live', 'roof', 'snow', 'wind'], GRAV = ['live', 'roof', 'snow'];
 
 export function cleanNA(x) {
   const n = (v, d, lo = 0, hi = 3) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : d);
@@ -67,13 +67,13 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
   if (cases.some((c) => c.kind === 'other')) warnings.push({ code: 'other-skipped' });
   const rows = [];   // { name, clause, limit, terms: [[caseId, f, kind]] }
   const seen = new Set();
-  const add = (clause, limit, terms, later = false) => {      // later: the first to go when there are more than `max`
+  const add = (clause, limit, terms, rank = 0) => {      // rank: the highest are left out first when there are more than `max`
     const t = terms.map(([c, f]) => [c, Math.round(f * 1e6) / 1e6]).filter(([, f]) => f !== 0);
     if (!t.length) return;
     const key = limit + '|' + t.map(([c, f]) => c + '*' + f).sort().join('+');
     if (seen.has(key)) return;
     seen.add(key);
-    rows.push({ clause, limit, terms: t, later });
+    rows.push({ clause, limit, terms: t, rank });
   };
 
   if (code === 'asce-aisc') {
@@ -88,9 +88,9 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
       ['ASCE 7-16 §2.3.1 (3)', 'LrS', [['D', 1.2], ['LrS', 1.6], ['L', 1]]],
       ['ASCE 7-16 §2.3.1 (3)', 'LrS', [['D', 1.2], ['LrS', 1.6], ['W', 0.5]], 'W'],
       ['ASCE 7-16 §2.3.1 (4)', 'W', [['D', 1.2], ['W', 1], ['L', 1], ['LrS', 0.5]]],
-      ['ASCE 7-16 §2.3.1 (5)', 'E', [['D', 1.2 + ev], ['E', rho], ['L', 1], ['S', 0.2]]],
-      ['ASCE 7-16 §2.3.1 (6)', 'W', [['D', 0.9], ['W', 1]]],
-      ['ASCE 7-16 §2.3.1 (7)', 'E', [['D', 0.9 - ev], ['E', rho]]],
+      ['ASCE 7-16 §2.3.6 (6)', 'E', [['D', 1.2 + ev], ['E', rho], ['L', 1], ['S', 0.2]]],
+      ['ASCE 7-16 §2.3.1 (5)', 'W', [['D', 0.9], ['W', 1]]],
+      ['ASCE 7-16 §2.3.6 (7)', 'E', [['D', 0.9 - ev], ['E', rho]]],
     ];
     const pool = { D, L, LrS, S, W, E };
     for (const [clause, lead, terms, need] of spec) {
@@ -118,13 +118,19 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
     const T = cleanNA(na);
     const G = of('dead'), Q = VAR.flatMap((k) => of(k).map((id) => ({ id, kind: k }))), E = of('seismic');
     const g = (f) => G.map((c) => [c, f]);
-    /** What stands beside the leading action, factors f(kind): the other live cases together with one roof and one snow case, or none of them; each with one wind or none. */
+    /**
+     * What stands beside the leading action, factors f(kind): the other live cases together or none (when they are two, each alone too), and one or none of
+     * the roof, snow and wind cases. `rank`, for when there are too many: 0 everything or nothing beside, 1 all the gravity or only a wind, 2 the rest.
+     */
     const beside = (lead, f) => {
-      const ids = (k) => (f(k) ? of(k).filter((id) => id !== lead?.id) : []), live = ids('live'), one = (k) => (lead?.kind !== k && ids(k).length ? ids(k) : [null]);
-      const gravity = product([['roof', one('roof')], ['snow', one('snow')]]).map((p) => [...live.map((id) => [id, f('live')]), ...(p.roof ? [[p.roof, f('roof')]] : []), ...(p.snow ? [[p.snow, f('snow')]] : [])]);
-      if (gravity[0].length) gravity.push([]);
-      const winds = one('wind')[0] ? [...one('wind'), null] : [null];
-      return gravity.flatMap((q) => winds.map((w) => ({ terms: [...q, ...(w ? [[w, f('wind')]] : [])], later: (!q.length && gravity.length > 1) !== (!w && winds.length > 1) })));
+      const ids = (k) => (f(k) ? of(k).filter((id) => id !== lead?.id) : []), live = ids('live');
+      const one = (k) => [...(lead?.kind !== k ? ids(k).map((id) => [id]) : []), []];
+      const slots = { live: live.length ? [live, ...(live.length === 2 ? live.map((id) => [id]) : []), []] : [[]], roof: one('roof'), snow: one('snow'), wind: one('wind') };
+      return product(Object.entries(slots)).map((p) => {
+        const terms = VAR.flatMap((k) => p[k].map((id) => [id, f(k)])), less = (k) => p[k].length < slots[k][0].length;
+        const some = GRAV.some(less), none = GRAV.every((k) => !p[k].length);
+        return { terms, rank: !terms.length ? 0 : some && !none ? 2 : some !== less('wind') ? 1 : 0 };
+      });
     };
     const variants = eq === '6.10ab'
       ? [['6.10a', 'all0', 1], ['6.10b', 'lead', T.xi]]
@@ -132,19 +138,19 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
     for (const [name, mode, xi] of variants) {
       for (const [gf, gname] of [[T.gammaG * xi, 'sup'], [T.gammaGinf, 'inf']]) {
         if (gname === 'inf' && mode === 'all0') continue;      // (6.10a) is written for the unfavourable permanent actions
-        for (const lead of mode === 'lead' ? Q : [null]) for (const b of beside(lead, (k) => T.gammaQ * T.psi0[k])) add('EN 1990 Eq. (' + name + ')', 'strength', [...g(gf), ...(lead ? [[lead.id, T.gammaQ]] : []), ...b.terms], b.later);
+        for (const lead of mode === 'lead' ? Q : [null]) for (const b of beside(lead, (k) => T.gammaQ * T.psi0[k])) add('EN 1990 Eq. (' + name + ')', 'strength', [...g(gf), ...(lead ? [[lead.id, T.gammaQ]] : []), ...b.terms], b.rank < 2 ? b.rank : lead?.kind !== 'wind' ? 4 : gname === 'inf' ? 2 : 3);      // of the rest, uplift stays the longest
         if (G.length) add('EN 1990 Eq. (' + name + ')', 'strength', g(gf));      // every variable action helps, or there is none
       }
     }
-    for (const e of E) for (const sg of [1, -1]) for (const b of beside(null, (k) => T.psi2[k])) add('EN 1990 Eq. (6.12b)', 'strength', [...g(1), [e, sg], ...b.terms], b.later);
+    for (const e of E) for (const sg of [1, -1]) for (const b of beside(null, (k) => T.psi2[k])) add('EN 1990 Eq. (6.12b)', 'strength', [...g(1), [e, sg], ...b.terms], b.rank);
     if (service) {
-      for (const lead of Q) for (const b of beside(lead, (k) => T.psi0[k])) add('EN 1990 Eq. (6.14)', 'service', [...g(1), [lead.id, 1], ...b.terms], b.later);
+      for (const lead of Q) for (const b of beside(lead, (k) => T.psi0[k])) add('EN 1990 Eq. (6.14)', 'service', [...g(1), [lead.id, 1], ...b.terms], b.rank < 2 ? b.rank : 5);
       if (!Q.length) add('EN 1990 Eq. (6.14)', 'service', g(1));
     }
   } else warnings.push({ code: 'bad-code' });
 
   let rowsOut = rows;
-  if (rowsOut.length > max) { warnings.push({ code: 'too-many', n: rowsOut.length, max }); rowsOut = [...rowsOut.filter((r) => !r.later), ...rowsOut.filter((r) => r.later)].slice(0, max); }
+  if (rowsOut.length > max) { warnings.push({ code: 'too-many', n: rowsOut.length, max }); rowsOut = [0, 1, 2, 3, 4, 5].flatMap((n) => rowsOut.filter((r) => r.rank === n)).slice(0, max); }
   // strength first, then service; stable numbering
   rowsOut = [...rowsOut.filter((r) => r.limit === 'strength'), ...rowsOut.filter((r) => r.limit !== 'strength')];
   const combos = rowsOut.map((r, k) => ({
