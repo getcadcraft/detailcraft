@@ -70,7 +70,7 @@ try {
   // floors
   await page.click('[data-fa-eq-find]');
   await page.waitForSelector('[data-fa-eq-floors] tbody tr');
-  ok(await page.locator('[data-fa-eq-floors] tbody tr').count() === 2, 'Find floors: the two levels where beams meet');
+  ok(await page.locator('[data-fa-eq-floors] tbody tr').count() === 2, 'Find floors: the two levels where beams close a bay');
   // the weights come from the Dead case's own weight (the helper), not typed
   await page.click('[data-fa-eq-weights]');
   await page.waitForFunction(() => window.detailcraft.model.state.analysis.concrete.floors.every((f) => f.w > 0));
