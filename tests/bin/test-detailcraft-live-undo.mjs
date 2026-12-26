@@ -124,6 +124,12 @@ const prof = (w, i = 0) => w.m.state.members[i].profile, alike = (...ws) => ws.e
   for (const what of ['undo', 'redo']) for (let i = 0; i < 4; i++) { a.m[what](); go(); seen.push(end()); }
   ok(seen.join() === '9000,8000,7000,6000,7000,8000,9000,0' && !a.skipped.length && alike(a, b), 'through a delete too', [seen, a.skipped]);
 }
+for (const again of [false, true]) {   // what Ben wrote before Ana deleted the piece came back with it: her older undos do not write over it, whoever deletes it once more
+  const { people: [a, b], go } = session(['Ana', 'Ben']), id = a.m.state.members[1].id, move = (p, x) => { p.m.change('move', (tx) => { tx.updateMember(id, { end: [x, 3000, 4000] }); }); go(); }, end = () => b.m.state.members.find((m) => m.id === id)?.end[0];
+  move(a, 7000); move(a, 8000); move(b, 5000); a.m.change('delete', (tx) => { tx.removeMembers([id]); }); go(); a.m.undo(); go();
+  if (again) { b.m.change('delete', (tx) => { tx.removeMembers([id]); }); go(); b.m.undo(); go(); }
+  a.m.undo(); go(); ok(end() === 5000 && a.skipped.length === 1 && a.skipped[0].reason === 'changed' && a.skipped[0].byName === 'Ben' && alike(a, b), 'and what another person wrote stays' + (again ? ', deleted twice' : ''), [end(), a.skipped]);
+}
 for (const ownOk of [false, true]) {   // pressed three times before the server has answered
   const { people: [a, b], go } = session(['Ana', 'Ben'], ownOk);
   for (const p of ['W18X35', 'W21X44', 'W16X40']) { set(a, p); go(); }
