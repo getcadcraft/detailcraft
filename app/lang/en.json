@@ -365,6 +365,8 @@
   "rep.continued": "(continued)",
   "rep.boltsof": "Bolts and anchor rods",
   "rep.rebarof": "Rebar in this phase's footings: {kg} kg (see the bending schedule).",
+  "rep.rebar.all": "Rebar in this phase's footings and concrete: {kg} kg (see the bending schedule).",
+  "rep.rebar.loose": "Bars read from a file, in no phase",
   "rep.note": "Weights are gross: holes and copes are not taken off. Paint area is the outside of each section along its cut length (both faces and the edges of a plate); ends and holes are not counted.",
   "rep.page": "Page {n} of {of}",
   "rep.csv.summary": "Material and weight report: summary by phase",

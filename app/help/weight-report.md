@@ -17,7 +17,7 @@ In the {{ui:Output}} group, open {{ui:More}} and choose {{ui:Weight report by ph
 
 - **Weights** are gross, as in the bill of materials: the profile's weight per meter times the cut length. Holes and copes are not taken off.
 - **Paint area** is the outside of the section along the cut length: for an I-shape every face of the flanges and web, for a plate both faces and the edges, for a tube the outside only. The ends and the holes are not counted.
-- **Rebar** is the weight of the bars in the phase's footings, from the [bending schedule](topic:footings-and-rebar).
+- **Rebar** is the weight of the bars in the phase's footings and in its concrete beams, columns, slabs and walls, from the [bending schedule](topic:footings-and-rebar). Bars read from a file that have no phase get a line of their own in the summary, so the total is that of the schedule. Welded mesh sheets are not in it: they have their own list in the {{ui:Concrete}} tab.
 - A connection's plates and bolts count in the phase of its main member. See [Phases](topic:phases).
 
 With [marks per phase](topic:phases#marks-per-phase) on, each phase has its own marks (1-b1, 2-b1). With it off, a mark can appear in more than one phase: each phase lists the pieces it has.

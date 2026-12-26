@@ -2,13 +2,14 @@
 /**
  * report.js — the material and weight report, phase by phase (0.4 D14). No DOM.
  *
- *   phaseReport(state, built, marks, schedule) → { phases: [phaseRow], totals }
+ *   phaseReport(state, built, marks, schedule) → { phases: [phaseRow], totals, loose }
  *     phaseRow = { n, name, rows: [{ mark, type, profile, material, length, count, unitWeight, weight, paint }],
  *                  bolts: [{ kind, d, length, grade, count }], rebar (kg), totals: { parts, weight, paint, bolts, rebar } }
  *     Rows are the parts of that phase grouped by part mark (with marks per phase off, one mark can be in several
  *     phases: it gets a row in each). Weights are gross (holes and copes not taken off), as in the bill of materials.
  *     Paint area = the section's outside perimeter × the cut length (m²): both faces and the edges of a plate, the
- *     outside of a tube; ends and holes not counted. Rebar = the bars of the phase's footings.
+ *     outside of a tube; ends and holes not counted. Rebar = the bars of the phase's footings and concrete
+ *     elements (rc-phases.js); loose = kg of those read from a file, in no phase: a line of their own, and in the total.
  *   reportCsv(report) → CSV text: a summary table, then one table per phase (parts, then bolts, then rebar)
  *   reportSheets(report, { paper, model, date }) → display lists for pdf.js: the summary first, then each phase,
  *     tables carried over to as many pages as they need; every page framed, titled and numbered "page n of N"
@@ -16,7 +17,7 @@
  */
 import { t } from './i18n.js';
 import { outlineArea, outlinePerimeter } from './plate.js';
-import { BARS } from './rebar.js';
+import { phaseBars } from './rc-phases.js';
 import { boltList } from './marks.js';
 import { toCsv } from './csv.js';
 import { textWidth } from './pdf.js';
@@ -40,15 +41,16 @@ export function phaseReport(state, built, marks, schedule) {
     const r = rows.get(key);
     r.count++; r.weight += part.weight; r.paint += paintArea(part);
   }
+  const bars = phaseBars(state, schedule, (n) => byN.get(n) || null, phases[0]);
   const order = { column: 0, beam: 1, brace: 2, plate: 3 };
   for (const ph of phases) {
     ph.rows.sort((a, b) => order[a.type] - order[b.type] || a.mark.localeCompare(b.mark, 'en', { numeric: true }));
     ph.bolts = boltList(built.bolts.filter((b) => of(b.phase) === ph));
-    ph.rebar = state.footings.filter((f) => of(f.phase) === ph).reduce((s, f) => s + (schedule.byFooting.get(f.id) || []).reduce((t2, { group: g }) => t2 + g.count * g.length * BARS.get(g.bar).mass / 1000, 0), 0);
+    ph.rebar = bars.kg.get(ph) || 0; ph.concrete = bars.concrete.has(ph);
     ph.totals = { parts: ph.rows.reduce((s, r) => s + r.count, 0), weight: ph.rows.reduce((s, r) => s + r.weight, 0), paint: ph.rows.reduce((s, r) => s + r.paint, 0), bolts: ph.bolts.reduce((s, b) => s + b.count, 0), rebar: ph.rebar };
   }
   const sum = (k) => phases.reduce((s, p) => s + p.totals[k], 0);
-  return { phases, totals: { parts: sum('parts'), weight: sum('weight'), paint: sum('paint'), bolts: sum('bolts'), rebar: sum('rebar') } };
+  return { phases, totals: { parts: sum('parts'), weight: sum('weight'), paint: sum('paint'), bolts: sum('bolts'), rebar: sum('rebar') + bars.loose }, loose: bars.loose };
 }
 
 export const phaseTitle = (ph) => (ph.name ? t('rep.phase.named', { n: ph.n, name: ph.name }) : t('phase.default', { n: ph.n }));
@@ -57,6 +59,7 @@ export const phaseTitle = (ph) => (ph.name ? t('rep.phase.named', { n: ph.n, nam
 export function reportTables(rep) {
   const summary = [[t('rep.col.phase'), t('rep.col.parts'), t('rep.col.steel'), t('rep.col.paint'), t('rep.col.bolts'), t('rep.col.rebar')],
     ...rep.phases.map((p) => [phaseTitle(p), String(p.totals.parts), kg1(p.totals.weight), m2(p.totals.paint), String(p.totals.bolts), kg1(p.totals.rebar)]),
+    ...(rep.loose ? [[t('rep.rebar.loose'), '', '', '', '', kg1(rep.loose)]] : []),
     [t('rep.total'), String(rep.totals.parts), kg1(rep.totals.weight), m2(rep.totals.paint), String(rep.totals.bolts), kg1(rep.totals.rebar)]];
   const phases = rep.phases.map((p) => ({
     title: phaseTitle(p),
@@ -65,7 +68,7 @@ export function reportTables(rep) {
       [t('rep.total'), '', '', '', '', String(p.totals.parts), '', kg1(p.totals.weight), m2(p.totals.paint)]],
     bolts: [[t('rep.col.fastener'), t('rep.col.dia'), t('rep.col.blen'), t('rep.col.grade'), t('rep.col.count')],
       ...p.bolts.map((b) => [t(b.kind === 'ANCHORBOLT' ? 'rep.rod' : 'rep.bolt'), String(b.d), String(b.length), b.grade, String(b.count)])],
-    rebar: p.rebar,
+    rebar: p.rebar, concrete: p.concrete,
   }));
   return { summary, phases };
 }
@@ -132,7 +135,7 @@ export function reportSheets(rep, { paper = 'A3', model = '', date = '' } = {}) 
     table(p.title, p.parts, new Set([4, 5, 6, 7, 8]));
     if (p.bolts.length > 1) table(t('rep.boltsof'), p.bolts, new Set([1, 2, 4]));
     if (y < bottom) newPage();
-    text(t('rep.rebarof', { kg: kg1(p.rebar) }), 20, y, { h: 2.4 });
+    text(t(p.concrete ? 'rep.rebar.all' : 'rep.rebarof', { kg: kg1(p.rebar) }), 20, y, { h: 2.4 });
     y -= line * 2;
   }
   pages.forEach((pg, i) => pg.items.push({ k: 'text', s: t('rep.page', { n: i + 1, of: pages.length }), x: P.w - 20, y: 14, h: 2.2, align: 'right', rot: 0, bold: false }));
