@@ -2,7 +2,7 @@
 title: Revisar miembros de concreto y generar cargas sísmicas
 summary: Defina el refuerzo de vigas y columnas de concreto, revíselos según ACI 318-19, genere fuerzas laterales equivalentes según ASCE 7-22 en diafragmas rígidos y vea la deriva de entrepiso. Una ayuda para que un ingeniero lo revise.
 keywords: concreto, concreto reforzado, ACI 318, ACI 318-19, varilla, viga, columna, cortante, amarres, sísmico, sismo, fuerza lateral equivalente, ELF, ASCE 7-22, deriva, deriva de entrepiso, pisos, diafragma rígido, peso de entrepiso, utilización, estructural, ingeniero
-from: 255e774d
+from: aeb042a9
 ---
 
 Los bloques {{ui:Miembros de concreto}} y {{ui:Cargas sísmicas}} de la pestaña {{ui:Análisis}} revisan vigas y columnas de concreto reforzado, y generan las fuerzas laterales de un sismo sobre los pisos de un marco. Ambos siguen la ejecución de la pestaña {{ui:Análisis}} y se guardan con el modelo.
@@ -41,7 +41,7 @@ Complete los valores de diseño: SDS, SD1, S1, R, Ie, Cd, TL, el sistema estruct
 
 **Columnas esbeltas (ACI 318-19 6.6.4.5).** Para un marco que usted llama sin desplazamiento, una columna cuyo k·ℓu/r sea mayor que 34 + 12·M1/M2 (como máximo 40) se diseña para el momento amplificado Mc = δns · M2: δns = Cm / (1 − Pu / 0.75 Pc), Pc = π² (EI)eff / (k ℓu)² con (EI)eff = 0.4 Ec Ig / (1 + βdns), y el momento mínimo de Pu (15 + 0.03 h). βdns (0.6 al inicio) es la parte de la carga axial mayorada que es sostenida: escríbala usted. Una columna cuyo Pu alcance 0.75 Pc falla con su propia revisión. El informe enumera los números de cada columna esbelta. En un marco con **desplazamiento**, una columna esbelta sigue *revisada parcialmente*: su amplificación necesita un análisis de segundo orden, que no está construido.
 
-**Losas.** Cuando el modelo tiene placas, un bloque {{ui:Refuerzo de losa}} toma los momentos de placa de cada combinación de resistencia y, con la regla de Wood–Armer (flexión y torsión juntas), calcula el acero que necesita cada capa por metro: inferior y superior, en x y en y. Usted da el espesor, el recubrimiento y las varillas; la tabla muestra lo necesario contra lo dado, y el cortante unidireccional contra φVc, y una capa que quede corta es un problema con su cláusula. La deflexión, el punzonamiento en columnas y las varillas de refuerzo de borde en aberturas no están cubiertos, y un momento sobre un apoyo converge lentamente con placas de cuatro nodos.
+**Losas.** Cuando el modelo tiene placas, un bloque {{ui:Refuerzo de losa}} toma los momentos de placa de cada combinación de resistencia y, con la regla de Wood–Armer (flexión y torsión juntas), calcula el acero que necesita cada capa por metro: inferior y superior, en x y en y. Usted da el espesor, el recubrimiento y las varillas; la tabla muestra lo necesario contra lo dado, y el cortante unidireccional contra φVc, y una capa que quede corta es un problema con su cláusula. Si las varillas son demasiadas para que la losa quede controlada por tensión (ACI 318-19 7.3.3.1), más varillas ayudan poco: esa capa se juzga por su resistencia φMn, sin contar las varillas de la otra cara, y la falta de control por tensión es un problema aparte. La deflexión, el punzonamiento en columnas y las varillas de refuerzo de borde en aberturas no están cubiertos, y un momento sobre un apoyo converge lentamente con placas de cuatro nodos.
 
 Cada piso que enumere se vuelve un diafragma rígido en el análisis: sus vigas no llevan fuerza axial por el movimiento del piso. La exportación de CraftScript no se hace para un modelo con pisos.
 
