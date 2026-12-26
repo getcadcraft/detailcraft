@@ -563,6 +563,7 @@
   "ifcimp.unit.converted": "converted unit",
   "ifcimp.warn.unit": "The length unit could not be read; millimeters assumed.",
   "ifcimp.warn.placement": "A {cls} placement was read as the origin.",
+  "ifcimp.warn.bolt-bodies": "Fasteners made of several bodies that could not be read one by one: {n}. Each came in as a single bolt; check how many there should be.",
   "ifcimp.warn.clipped": {
     "one": "{n} member had clipped ends (IfcBooleanClippingResult); they came in at their full extrusion length, without the clipping.",
     "other": "{n} members had clipped ends (IfcBooleanClippingResult); they came in at their full extrusion length, without the clipping."
