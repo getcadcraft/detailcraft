@@ -101,7 +101,7 @@ export function createLive(getModel) {
     app: 'detailcraft', schema: SCHEMA,
     get client() { return client; },
     onLocalChange(cb) { live.report = cb; if (!client) bound = null; },   // a new session starts on the model open now, not on the last one's
-    apply(ops) { const good = ops.filter(pathOk); applyTo(M().state, good); for (const op of good) if (op.o === 'g') keepTexts(op.texts); adopt(); changed(); },
+    apply(ops) { const good = ops.filter(pathOk); applyTo(M().state, good); for (const op of good) if (op.o === 'g') keepTexts(op.texts); adopt(); for (const st of [...M().undoStack, ...M().redoStack]) st.stale = true; changed(); },   // stale: the model's own step would take back what came in since
     invert(ops) { return CORE.invert(M().state, ops); },
     touched: (ops) => CORE.touched(ops),
     /** EG.41 (studio_PART_2; the adapter line from detail_PART_3): where a step landed. A DetailCraft model is one place, so the sheet is always ''
@@ -165,23 +165,36 @@ export function createLive(getModel) {
       claimIds();
       c.on('welcome', () => claimIds());
       const orig = { change: m.change, undo: m.undo, redo: m.redo };
+      const send = (label, a, b) => {
+        const ops = diffOf(a, b);
+        if (!ops.length) return;
+        const mark = { o: 'g', g: 's' + (++g) }, texts = textsOf(STEP_TEXT, ops);
+        (live.report || ((s) => client.localChange(s)))({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...diffOf(b, a)] });   // report: the client, or the class room between (live-classroom.js)
+      };
+      // In a class room nobody else edits the file open here and the session's undo does not know it: the model's own steps do.
+      const own = () => !!client?.adapter?.ownSteps;
+      const can = (st) => m[st].length > 0 && !m[st].at(-1).stale;
+      const step = (k, st) => {
+        if (!can(st)) return null;
+        const a = JSON.parse(JSON.stringify(m.state)), l = orig[k].call(m);
+        send(l, a, m.state);
+        return l;
+      };
       m.change = function (label, fn) {
         const n = m.undoStack.length, top0 = m.undoStack[n - 1];
         const r = orig.change.call(m, label, fn);
         const top = m.undoStack[m.undoStack.length - 1];
         if (client && top && top !== top0 && !top.live) {
           top.live = true;
-          const a = JSON.parse(top.before), b = m.state;
-          const ops = diffOf(a, b);
-          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }, texts = textsOf(STEP_TEXT, ops); client.localChange({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...diffOf(b, a)] }); }
+          send(label, JSON.parse(top.before), m.state);
         }
         return r;
       };
       const topLabel = (st) => (st.length ? st[st.length - 1].label || '' : '');
-      m.undo = () => { const l = topLabel(client.undoStack); if (!client.undo()) return null; m.emit('undo'); return l; };
-      m.redo = () => { const l = topLabel(client.redoStack); if (!client.redo()) return null; m.emit('redo'); return l; };
-      Object.defineProperty(m, 'canUndo', { configurable: true, get: () => !!client && (client.canUndo() || client.pending.some((p) => p.kind === 'do')) });
-      Object.defineProperty(m, 'canRedo', { configurable: true, get: () => !!client && client.canRedo() });
+      m.undo = () => { if (own()) return step('undo', 'undoStack'); const l = topLabel(client.undoStack); if (!client.undo()) return null; m.emit('undo'); return l; };
+      m.redo = () => { if (own()) return step('redo', 'redoStack'); const l = topLabel(client.redoStack); if (!client.redo()) return null; m.emit('redo'); return l; };
+      Object.defineProperty(m, 'canUndo', { configurable: true, get: () => (own() ? can('undoStack') : !!client && (client.canUndo() || client.pending.some((p) => p.kind === 'do'))) });
+      Object.defineProperty(m, 'canRedo', { configurable: true, get: () => (own() ? can('redoStack') : !!client && client.canRedo()) });
       live.restore = () => { for (const k of ['change', 'undo', 'redo', 'canUndo', 'canRedo']) delete m[k]; };
       return live;
     },

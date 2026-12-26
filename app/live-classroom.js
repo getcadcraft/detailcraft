@@ -308,6 +308,14 @@ export function attachClassroom(client, view, opts = {}) {
   const origRecord = client.record;
   client.record = function record(cm, p, inv) { if (p && p.kind === 'cls') return undefined; return origRecord.call(this, cm, p, inv); };
   offs.push(() => { client.record = origRecord; });
+  // Until the host's snapshot is in, this window does not know whether it is a class room's: what was edited while waiting is held back.
+  const origSend = client.sendEdit;
+  let held = false;
+  client.sendEdit = function sendEdit(p) { if (mode === 'off' && client.loading) { held = true; return undefined; } return origSend.call(this, p); };
+  offs.push(() => { client.sendEdit = origSend; });
+  offs.push(client.on('status', ({ status }) => { const go = held && status === 'live'; held = false; if (go) for (const p of client.pending) if (!p.by || p.by === client) client.sendEdit(p); }));
+  /** The session's undo starts afresh: what it held is of another file, or of before the class room (and would go out readable). */
+  const freshUndo = () => { client.undoStack = []; client.redoStack = []; };
   function sendQuiet(ops, touched) {
     const p = { n: ++client.n, label: '', ops, inverse: [], touched: touched || [{ k: 'room:' + (mode === 'host' ? looking || '' : myRoom()), m: 'r' }], applied: true, kind: 'cls', of: null, sent: false };
     client.pending.push(p); client.sendEdit(p);
@@ -362,10 +370,12 @@ export function attachClassroom(client, view, opts = {}) {
     return client.localChange({ label: '', ops: [fwd], inverse: [inv] });
   }
 
-  // x numbers are per window: an op is ours only when its direction is the one this window sends
-  const isOwn = (o) => !!(o.x && keep.has(o.x) && o.d === sharedDir());
+  // x numbers are per window: an op is ours only when its room and direction are the ones this window sends
+  const isOwn = (o) => !!(o.x && keep.has(o.x) && o.d === sharedDir() && o.r === (mode === 'in' ? myRoom() : looking));
   const wrapped = {
     __cls: true, app: inner.app, schema: inner.schema,
+    /** True while the file open here is this window's own and nobody else edits it: the app undoes there with its own steps. */
+    get ownSteps() { return mode !== 'off' && !helpActive() && !looking; },
     onLocalChange() {},                                              // LiveClient registered with the app's adapter before we were here
     touched(ops) {
       const out = [];
@@ -478,7 +488,7 @@ export function attachClassroom(client, view, opts = {}) {
     if (p.k === 'O' && Array.isArray(p.ops) && Number.isSafeInteger(p.j) && p.j > tApplied) {
       tApplied = p.j;
       try { inner.apply(p.ops, 'remote'); thumbDirty = true; } catch { /* the file no longer takes it */ }
-    } else if (p.k === 'H') { helperOn = !!p.on; emit('helper', { on: helperOn, name: hostName }); emit('change'); }
+    } else if (p.k === 'H') { helperOn = !!p.on; freshUndo(); emit('helper', { on: helperOn, name: hostName }); emit('change'); }
     else if (p.k === 'R') sendSnapshot();
   }
   function retryStash() {
@@ -504,7 +514,7 @@ export function attachClassroom(client, view, opts = {}) {
   // ---- the student ----------------------------------------------------------------------------------------------------------------
   async function enterPending() {
     if (mode !== 'off') return;
-    mode = 'pending'; inner.__pendingSince = now();
+    mode = 'pending'; inner.__pendingSince = now(); client.pending = []; freshUndo();
     const h = hostPeer(); hostName = h ? clean(h.p.name, 24) : '';
     emit('notice', { name: hostName || T('live.cr.someone') }); emit('change');
     try { await loadCrypto(); keys = newKeyPair(); publish(); } catch (e) { emit('error', e); }
@@ -625,7 +635,7 @@ export function attachClassroom(client, view, opts = {}) {
       for (const ops of cp.ops) inner.apply(ops, 'remote');
       if (inner.afterApply) inner.afterApply({ commits: 1 });
     } catch (e) { if (own) { try { inner.load(own, 0); } catch { /* nothing more to do */ } } own = null; looking = null; globalThis.ccClassLookIn = null; return { ok: false, reason: 'load' }; }
-    looking = r; helping = false;
+    looking = r; helping = false; freshUndo();
     const f = globalThis.ccLiveFollow; if (f && f.follow) f.follow(room.c);
     emit('change');
     return { ok: true };
@@ -650,7 +660,7 @@ export function attachClassroom(client, view, opts = {}) {
   }
   function helpOff() {
     if (!helping) return;
-    const room = store.rooms.get(looking); helping = false;
+    const room = store.rooms.get(looking); helping = false; freshUndo();
     if (room) { const b = sealPayload(room.c, 't', { k: 'H', on: 0 }); if (b) sendQuiet([wireOp(looking, 't', 'H', b)], [{ k: 'room:' + looking, m: 'r' }]); }
     emit('change');
   }
