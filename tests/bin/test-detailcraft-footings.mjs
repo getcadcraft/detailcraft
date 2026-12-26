@@ -41,13 +41,13 @@ const by = (r, id) => r.checks.find((c) => c.id === id);
 
 await part('a combined footing', () => {
   const r = F.checkFooting(foot({ L: 5800, B: 2000, H: 700 }), [col(850, { x: -1900 }), col(850, { x: 1900 })], { qa: 300 });
-  // 1700 / 5.8 = 293.1 kN/m; in the middle 293.1 · 2.9² / 2 − 850 · 1.9 = −382.5 kN·m, over 2 m: 191.2; plain concrete 0.6 · 0.42 √28 · 700² / 6 = 108.9 kN·m/m
+  // 1700 / 5.8 = 293.1 kN/m; in the middle 293.1 · 2.9² / 2 − 850 · 1.9 = −382.5 kN·m, over 2 m: 191.25; plain concrete 0.6 · 0.42 √28 · 700² / 6 = 108.9 kN·m/m
   const top = by(r, 'hogging-x');
   near(top.vars.Mu, 191.2, 0.2, 'tension on top between the columns'); near(top.ratio, 191.2 / 108.9, 0.01, 'against the plain concrete'); ok(top.status === 'fail', 'which fails: there are no top bars');
   // at the outer face of a column 0.8 m stand out: 146.55 · 0.8² / 2 = 46.9
   near(by(r, 'flexure-x').vars.Mu, 46.9, 0.3, 'the bottom bars have their own moment');
   ok(!by(r, 'hogging-y') && !by(F.checkFooting(foot({ L: 2000, B: 2000, H: 500 }), [col(700)], {}), 'hogging-x'), 'none across, nor under one column');
-  ok(t('fnd.chk.hogging', { ...top.vars, dir: 'X', status: 'x' }).includes('191.2'), 'and it has words');
+  ok(t('fnd.chk.hogging', { ...top.vars, dir: 'X', status: 'x' }).includes(String(top.vars.Mu)), 'and it has words');
 });
 
 await part('minimum steel and anchorage of a footing', () => {
