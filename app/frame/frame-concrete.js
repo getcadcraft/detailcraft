@@ -328,7 +328,7 @@ export function concreteTables({ rc, elf: E, drift, concrete, slab, prestress, l
   if (slab?.ok) {
     /* i18n-ignore-start: symbols and units */
     T.push({ title: tr('frame.slab.title'), head: [tr('frame.slab.layer'), 'Mu (kN·m/m)', 'd (mm)', tr('frame.slab.need'), tr('frame.slab.prov'), tr('frame.des.util'), tr('frame.slab.where')], numeric: [1, 2, 3, 4, 5],
-      rows: slab.rows.map((r) => [tr('frame.slab.l.' + r.key), f2(r.Mu, 1), f2(r.d, 0), f2(r.need, 0), f2(r.prov, 0) + ' (' + r.bar + ' @ ' + r.s + ')', pc(r.ratio), r.plate + ' · ' + r.set])
+      rows: slab.rows.map((r) => [tr('frame.slab.l.' + r.key), f2(r.Mu, 1), f2(r.d, 0), f2(r.need, 0), f2(r.prov, 0) + ' (' + r.bar + ' @ ' + r.s + ')', pc(r.ratio), r.plate + ' · ' + r.set + (r.over ? ' · ' + tr('frame.slab.no-tension') : '')])
         .concat(slab.checks.map((c) => [tr('frame.slab.shear'), '', f2(c.d, 0), f2(c.demand / 1000, 1) + ' kN/m', f2(c.capacity / 1000, 1) + ' kN/m', pc(c.ratio), c.plate + ' · ' + c.set])) });
     /* i18n-ignore-end */
   }
