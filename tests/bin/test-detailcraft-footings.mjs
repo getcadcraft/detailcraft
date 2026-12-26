@@ -129,7 +129,7 @@ await part('the worst combination for a footing', () => {
   ok(F.worstSet(f, sets).i === 1 && F.worstSet({ ...f, concrete: 'see notes' }, sets).i === 1, 'the heaviest here, also when the strength is not known');
   const up = F.worstSet(f, [[only(-50)], ...sets, [only(-90)]]);
   ok(up.i === 2 && up.uplift.join() === '4,0', 'the ones that pull it up are told apart, the hardest first', up);
-  // more than 24: the shortened list finds what all of them would
+  // many of them, with moments that lift part of the base too
   const many = Array.from({ length: 40 }, (_, k) => [{ ...only(500 + 7 * k), strength: { P: 500 + 7 * k, Mx: 60 * Math.sin(k), My: 60 * Math.cos(2 * k) } }]);
   const top = many.map((s) => Math.max(...F.checkFooting(f, s, {}).checks.filter((c) => c.status !== 'note' && c.id !== 'overturning').map((c) => c.ratio)));
   near(top[F.worstSet(f, many).i], Math.max(...top), 1e-9, 'of 40 combinations');

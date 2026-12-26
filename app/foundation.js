@@ -139,7 +139,7 @@ function strip(field, axis, cut, n = 200) {
   const len = axis === 'x' ? Lm : Bm, wid = axis === 'x' ? Bm : Lm;
   const t0 = Math.max(cut, -len / 2), t1 = len / 2;
   if (t1 <= t0) return { V: 0, M: 0 };
-  const ds = (t1 - t0) / n, m = 80, dw = wid / m;
+  const ds = (t1 - t0) / n, m = field.partial ? 80 : 1, dw = wid / m;   // with all of the base in contact the middle of a row is its mean
   let V = 0, M = 0;
   for (let i = 0; i < n; i++) {
     const t = t0 + (i + 0.5) * ds;
@@ -306,25 +306,16 @@ const SERVICE_IDS = ['bearing', 'settlement', 'sliding', 'overturning'];
 /**
  * Of several sets for one footing (each its list of column loads with `kind` = 'service' | 'strength' filled in), the one the checks go worst with:
  * { i, uplift }, uplift = the strength sets that pull the footing up, the hardest first: they have no strength checks. With no allowable pressure
- * the highest pressure ranks. A concrete with no f'c is ranked as 28 MPa. Over 24 sets on a single column, only those are checked that are the most of
- * something: the vertical load, the pressure at a corner, the moments, the horizontal force, and these against the vertical load.
+ * the highest pressure ranks. A concrete with no f'c is ranked as 28 MPa.
  */
 export function worstSet(f, sets, soil = {}, kind = 'strength') {
-  const h = f.H / 1000, q = { ...SOIL_DEFAULTS, ...soil }, W = kind === 'service' ? (q.gammaConc * h + q.gammaSoil * q.fill / 1000) * f.L * f.B / 1e6 : 0;
-  const traits = sets.map((set) => {
-    const s = set.map((l) => ({ P: 0, Vx: 0, Vy: 0, Mx: 0, My: 0, ...l[kind], x: l.x / 1000, y: l.y / 1000 })), sum = (fn) => s.reduce((a, l) => a + fn(l), 0);
-    const N = sum((l) => l.P) + W, V = Math.hypot(sum((l) => l.Vx), sum((l) => l.Vy)), mx = sum((l) => l.P * l.x + l.My + h * l.Vx), my = sum((l) => l.P * l.y - l.Mx + h * l.Vy);
-    const kx = 6000 * mx / f.L, ky = 6000 * my / f.B, n = Math.max(N, 1e-9);
-    return [N, -N, ...[-1, -0.5, 0, 0.5, 1].flatMap((a) => [-1, -0.5, 0, 0.5, 1].map((b) => N + a * kx + b * ky)), V, V / n, Math.abs(mx) / n, Math.abs(my) / n, ...s.flatMap((l) => [l.P, l.Mx, -l.Mx, l.My, -l.My])];
-  });
-  const uplift = kind === 'strength' ? [...sets.keys()].filter((i) => traits[i][0] < 0).sort((a, b) => traits[a][0] - traits[b][0]) : [];
-  let pick = [...sets.keys()].filter((i) => !uplift.includes(i));
+  const all = [...sets.keys()], P = (i) => sets[i].reduce((a, l) => a + (l[kind]?.P || 0), 0);
+  const uplift = kind === 'strength' ? all.filter((i) => P(i) < 0).sort((a, b) => P(a) - P(b)) : [], pick = all.filter((i) => !uplift.includes(i));
   if (!pick.length) return { i: uplift[0] ?? -1, uplift };
-  if (pick.length > 24 && kind === 'strength' && sets[0].length === 1 && !sets[0][0].wall) pick = [...new Set(traits[0].map((_, c) => pick.reduce((b, i) => (traits[i][c] > traits[b][c] ? i : b))))].sort((a, b) => a - b);
   const g = fcOf(f.concrete) ? f : { ...f, concrete: '28 MPa' };
   const score = (i) => {
     const { checks } = checkFooting(g, sets[i], soil), own = checks.filter((c) => c.status !== 'note' && SERVICE_IDS.includes(c.id) === (kind === 'service')).map((c) => c.ratio).sort((a, b) => b - a);
-    return kind === 'service' && !(q.qa > 0) ? [own[0] > 1 ? own[0] : 0, checks.find((c) => c.id === 'bearing')?.vars.q ?? 0, ...own] : own;
+    return kind === 'service' && !(soil.qa > 0) ? [own[0] > 1 ? own[0] : 0, checks.find((c) => c.id === 'bearing')?.vars.q ?? 0, ...own] : own;
   };
   const worse = (a, b) => { for (const [k, v] of a.entries()) if (Math.abs(v - (b[k] ?? 0)) > 1e-9) return v > (b[k] ?? 0); return false; };
   return { i: pick.map((i) => ({ i, s: score(i) })).reduce((a, b) => (worse(b.s, a.s) ? b : a)).i, uplift };
