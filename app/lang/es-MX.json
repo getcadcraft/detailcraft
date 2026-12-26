@@ -433,6 +433,7 @@
   "ifcimp.unit.converted": "unidad convertida",
   "ifcimp.warn.unit": "No se pudo leer la unidad de longitud; se asumieron milímetros.",
   "ifcimp.warn.placement": "Una ubicación {cls} se leyó como el origen.",
+  "ifcimp.warn.bolt-bodies": "Sujetadores hechos de varios cuerpos que no se pudieron leer uno por uno: {n}. Cada uno entró como un solo perno; revise cuántos debe haber.",
   "ifcimp.warn.clipped": {
     "one": "{n} miembro tenía extremos recortados (IfcBooleanClippingResult); entró con su longitud de extrusión completa, sin el recorte.",
     "other": "{n} miembros tenían extremos recortados (IfcBooleanClippingResult); entraron con su longitud de extrusión completa, sin el recorte."

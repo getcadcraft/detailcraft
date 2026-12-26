@@ -42,7 +42,7 @@ import { t } from './i18n.js';
  *   anything else (a slot, a round tube's hole, a notch in the middle) is reported with its reason.
  * Bolts (0.4 D11): IfcMechanicalFastener / IfcFastener become loose bolts (model bolts): head = where the body's
  *   extrusion starts (else the placement), axis = the extrusion (else the placement's Z), diameter and length from
- *   NominalDiameter / NominalLength (else the body), grade from ObjectType (else the material), ANCHORBOLT kept.
+ *   NominalDiameter / NominalLength (else the body), one with several rods in it as so many bolts, grade from ObjectType (else the material), ANCHORBOLT kept.
  * Length units: IfcSIUnit (any prefix) or an IfcConversionBasedUnit (foot, inch) — all converted to mm.
  */
 import { CATALOG, getProfile, cleanCustom, plateName } from './profiles.js';
@@ -185,8 +185,8 @@ function convert(W, api, mid, fallbackName) {
       } else found.push({ bad: c });
     };
     for (const it of rep.Items || []) walk(ref(it), I4());
-    if (found.some((f) => f.bad)) return { why: found.find((f) => f.bad).bad === SCALED ? t('ifcimp.why.scaled') : t('ifcimp.why.not-extrusion', { cls: found.find((f) => f.bad).bad }) };
-    if (found.length !== 1) return { why: found.length ? t('ifcimp.why.solids', { n: found.length }) : t('ifcimp.why.no-extrusion') };
+    if (found.some((f) => f.bad)) return { all: found, why: found.find((f) => f.bad).bad === SCALED ? t('ifcimp.why.scaled') : t('ifcimp.why.not-extrusion', { cls: found.find((f) => f.bad).bad }) };
+    if (found.length !== 1) return { all: found, why: found.length ? t('ifcimp.why.solids', { n: found.length }) : t('ifcimp.why.no-extrusion') };
     if (found[0].tapered) return { why: t('ifcimp.why.tapered') };
     return { ...found[0], clipped };
   }
@@ -483,7 +483,9 @@ function convert(W, api, mid, fallbackName) {
   /** An opening's or fastener's extrusion in world mm: { O (base of the profile's center), ext, depth, prof } or { why }. */
   const extrusionOf = (el) => {
     const b = bodySolid(el);
-    if (b.why) return { why: b.why };
+    return b.why ? { why: b.why, all: b.all } : extrusionAt(el, b);
+  };
+  const extrusionAt = (el, b) => {
     const pd = line(ref(b.solid.SweptArea));
     if (!pd) return { why: t('ifcimp.why.no-profile') };
     const Mel = el.ObjectPlacement ? placement(ref(el.ObjectPlacement)) : I4();
@@ -494,6 +496,19 @@ function convert(W, api, mid, fallbackName) {
     if (c === 'IfcCircleProfileDef') return { O, ext, depth, prof: { kind: 'circle', r: n(pd.Radius) } };
     if (c === 'IfcRectangleProfileDef') return { O, ext, depth, prof: { kind: 'rect', x: n(pd.XDim), y: n(pd.YDim), X: norm(applyDir(Ms, pos.X)), Y: norm(applyDir(Ms, pos.Y)) } };
     return { why: t('ifcimp.why.opening-shape', { cls: c }) };
+  };
+  /** The bolts in a fastener of several bodies: its round extrusions longer than thick (a head, a nut or a washer is not), those that touch on one line taken as one. None when they do not all run the same way: a bent rod. */
+  const rodsOf = (el, all) => {
+    const rods = [], round = all.filter((f) => f.solid && !f.tapered).map((f) => extrusionAt(el, f)).filter((x) => x.prof?.kind === 'circle' && x.depth > 2 * x.prof.r).sort((a, b) => b.depth - a.depth);
+    if (round.some((e) => Math.abs(dot(e.ext, round[0].ext)) < 0.9999)) return rods;
+    for (const e of round) {
+      const same = (r) => {
+        const v = sub(e.O, r.O), from = dot(v, r.ext), to = from + e.depth * dot(e.ext, r.ext);
+        return len(cross(v, r.ext)) < 1 && Math.min(from, to) < r.depth + 1 && Math.max(from, to) > -1;
+      };
+      if (!rods.some(same)) rods.push(e);
+    }
+    return rods;
   };
 
   // everything else that is a physical element, counted by class
@@ -540,6 +555,7 @@ function convert(W, api, mid, fallbackName) {
     for (let i = 0; i < list.length; i++) skip(cls, why);
   }
 
+  let boltsN = 0, bundleN = 0;   // loose bolts made; fasteners of several bodies that could not be told apart
   let clippedN = 0, plateGroups = 0, builtUpN = 0, weldedN = 0;   // FX.1152: what the report says about plate groups
   const rcReport = { elements: 0, openings: 0, regenerated, loose: 0, sizes: {}, unknownSize: 0, lengthDiff: 0, hosts: new Map() };
   model.change(t('ifcimp.undo'), (tx) => {
@@ -633,13 +649,17 @@ function convert(W, api, mid, fallbackName) {
       const fe = line(fid), cls = clsName(fe);
       const e = extrusionOf(fe);
       const Mel = fe.ObjectPlacement ? placement(ref(fe.ObjectPlacement)) : I4();
-      const head = e.why ? mul(Mel.O, toMm) : e.O, axis = e.why ? norm(Mel.Z) : e.ext;
-      const d = fe.NominalDiameter !== undefined && fe.NominalDiameter !== null ? n(fe.NominalDiameter) : e.prof?.kind === 'circle' ? 2 * e.prof.r : NaN;
-      const L = fe.NominalLength !== undefined && fe.NominalLength !== null ? n(fe.NominalLength) : e.why ? NaN : e.depth;
-      if (!(d > 0) || !(L > 0)) { skip(cls, t('ifcimp.why.bolt-size')); continue; }
+      const rods = e.all?.length > 1 ? rodsOf(fe, e.all) : [];
+      const list = (rods.length > 1 ? rods : [e]).map((b) => ({
+        head: b.why ? mul(Mel.O, toMm) : b.O, axis: b.why ? norm(Mel.Z) : b.ext,
+        d: fe.NominalDiameter !== undefined && fe.NominalDiameter !== null ? n(fe.NominalDiameter) : b.prof?.kind === 'circle' ? 2 * b.prof.r : NaN,
+        L: fe.NominalLength !== undefined && fe.NominalLength !== null ? n(fe.NominalLength) : b.why ? NaN : b.depth,
+      }));
+      if (list.some(({ d, L }) => !(d > 0) || !(L > 0))) { skip(cls, t('ifcimp.why.bolt-size')); continue; }
+      if (e.all?.length > 1 && !rods.length) bundleN++;
       const kind = /ANCHOR/i.test(String(val(fe.PredefinedType) || '')) ? 'ANCHORBOLT' : 'BOLT';
       const grade = cleanText(val(fe.ObjectType) || materialOf.get(fid) || '', 20);
-      try { tx.addBolt({ d: r2(d), length: r2(L), grade, kind, head: head.map(round3), axis }); got(cls); }
+      try { for (const { d, L, head, axis } of list) { tx.addBolt({ d: r2(d), length: r2(L), grade, kind, head: head.map(round3), axis }); boltsN++; } got(cls); }
       catch (err) { skip(cls, err.message); }
     }
   });
@@ -687,11 +707,12 @@ function convert(W, api, mid, fallbackName) {
     }
   }
   if (clippedN) warnings.push(t('ifcimp.warn.clipped', { n: clippedN }));
+  if (bundleN) warnings.push(t('ifcimp.warn.bolt-bodies', { n: bundleN }));
   if (plateGroups > builtUpN) warnings.push(t('ifcimp.warn.plate-groups', { n: plateGroups - builtUpN }));   // FX.1152
   const notList = [...notConverted].map(([k, nn]) => { const [cls, why] = k.split('|'); return { cls, n: nn, why }; }).sort((a, b) => b.n - a.n || a.cls.localeCompare(b.cls));
   return {
     state: model.state,
-    report: { schema, unit: unitName, toMm, converted, notConverted: notList, rc: { ...rcReport, hosts: [...rcReport.hosts].map(([name, n]) => ({ name, n })) }, grids: model.state.grids.x.length + model.state.grids.y.length, levels: levels.length, customProfiles: [...customs.values()].map((c) => c.profile.name), builtUp: builtUpN, welded: weldedN, warnings: [...new Set(warnings)] },
+    report: { schema, unit: unitName, toMm, converted, notConverted: notList, rc: { ...rcReport, hosts: [...rcReport.hosts].map(([name, n]) => ({ name, n })) }, grids: model.state.grids.x.length + model.state.grids.y.length, levels: levels.length, customProfiles: [...customs.values()].map((c) => c.profile.name), bolts: boltsN, builtUp: builtUpN, welded: weldedN, warnings: [...new Set(warnings)] },
   };
 }
 
@@ -699,12 +720,13 @@ function convert(W, api, mid, fallbackName) {
 function custom(customs, pname, p, fallback) {
   const key = JSON.stringify(Object.entries(p).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 100) / 100 : v]));
   if (customs.has(key)) return customs.get(key).profile.name;
-  let base = cleanText(pname || fallback, 34) || fallback;
+  let base = cleanText(pname || fallback, 34).trim() || fallback;
   if (/^PL\s*\d/i.test(base)) base = fallback;   // a plate's name is never free, whatever follows it
   let name = base, i = 2;
+  const ending = (end) => base.slice(0, 40 - end.length).trim() + end;   // a name has 40 characters at most (profiles.js cleanCustom)
   const taken = (nm) => CATALOG.has(nm.toUpperCase()) || /^PL\s*\d/i.test(nm) || [...customs.values()].some((c) => c.profile.name.toUpperCase() === nm.toUpperCase());
-  if (taken(name)) name = base + ' (file)';
-  while (taken(name)) name = base + ' (' + i++ + ')';
+  if (taken(name)) name = ending(' (file)');
+  while (taken(name)) name = ending(' (' + i++ + ')');
   const r = cleanCustom({ ...p, name });
   if (!r.ok) return null;
   customs.set(key, r);
@@ -783,7 +805,7 @@ export function reportLines(report) {
   lines.push(t('ifcimp.rep.schema', { schema: report.schema, unit: report.unit, factor: Number(report.toMm.toPrecision(6)) }));
   lines.push(t('ifcimp.rep.brought', { what: conv.length ? conv.map(([k, nn]) => nn + ' ' + k).join(', ') : t('ifcimp.rep.no-steel'), levels: report.levels, grids: report.grids }));
   if (report.customProfiles.length) lines.push(t('ifcimp.rep.custom', { list: report.customProfiles.join(', ') }));
-  const holes = (report.converted.IfcOpeningElement || 0) + (report.converted.IfcOpeningStandardCase || 0) - (report.rc?.openings || 0), bolts = (report.converted.IfcMechanicalFastener || 0) + (report.converted.IfcFastener || 0);
+  const holes = (report.converted.IfcOpeningElement || 0) + (report.converted.IfcOpeningStandardCase || 0) - (report.rc?.openings || 0), bolts = report.bolts || 0;
   if (holes || bolts) lines.push(t('ifcimp.rep.holes', { holes, bolts }));
   if (report.builtUp) lines.push(t('ifcimp.rep.builtup', { n: report.builtUp, welds: report.welded || 0 }));   // FX.1152
   const rc = report.rc;   // 0.9 RC.1: what was read of the reinforcement
