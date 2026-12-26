@@ -57,6 +57,9 @@ await part('Eurocode: what helps is left out', async () => {
   // more than are kept: each wind alone on the dead load, and with everything beside it, stay
   const w = Array.from({ length: 12 }, (_, i) => 'W' + (i + 4)), many = strength(list('dead', 'live', 'live', 'snow', ...Array(12).fill('wind')));
   ok(w.every((id) => many.some((c) => c.factors.length === 2 && f(c, 'D0') === 1 && f(c, id) === 1.5) && many.some((c) => c.factors.length === 5 && f(c, 'D0') === 1.35 && f(c, id) === 1.5)), 'the plain ones are kept');
+  // a building with four winds has more than are kept: whichever wind lifts, its uplift is not among those left out
+  const full = list('dead', 'live', 'live', 'snow', 'roof', 'wind', 'wind', 'wind', 'wind'), kept = strength(full);
+  for (const id of ['W5', 'W6', 'W7', 'W8']) near(Math.max(...kept.map((c) => c.factors.reduce((s, x) => s + x.f * ({ D0: -20, L1: -8, L2: 10, S3: -5, R4: -6, [id]: 30 }[x.case] || 0), 0))), 35.5, 1e-9, 'uplift of a full building, ' + id);
 });
 
 await part('ASCE 7-16: the number of each combination', async () => {

@@ -67,7 +67,7 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
   if (cases.some((c) => c.kind === 'other')) warnings.push({ code: 'other-skipped' });
   const rows = [];   // { name, clause, limit, terms: [[caseId, f, kind]] }
   const seen = new Set();
-  const add = (clause, limit, terms, rank = 0) => {      // rank: the highest go first when there are more than `max`
+  const add = (clause, limit, terms, rank = 0) => {      // rank: the highest are left out first when there are more than `max`
     const t = terms.map(([c, f]) => [c, Math.round(f * 1e6) / 1e6]).filter(([, f]) => f !== 0);
     if (!t.length) return;
     const key = limit + '|' + t.map(([c, f]) => c + '*' + f).sort().join('+');
@@ -120,7 +120,7 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
     const g = (f) => G.map((c) => [c, f]);
     /**
      * What stands beside the leading action, factors f(kind): the other live cases together or none (when they are two, each alone too), and one or none of
-     * the roof, snow and wind cases. `rank`: what goes first when there are too many; 0 everything or nothing beside, 1 all the gravity or only a wind, 2 the rest.
+     * the roof, snow and wind cases. `rank`, for when there are too many: 0 everything or nothing beside, 1 all the gravity or only a wind, 2 the rest.
      */
     const beside = (lead, f) => {
       const ids = (k) => (f(k) ? of(k).filter((id) => id !== lead?.id) : []), live = ids('live');
@@ -138,19 +138,19 @@ export function generateCombos(code, cases, { na = null, eq = '6.10', service = 
     for (const [name, mode, xi] of variants) {
       for (const [gf, gname] of [[T.gammaG * xi, 'sup'], [T.gammaGinf, 'inf']]) {
         if (gname === 'inf' && mode === 'all0') continue;      // (6.10a) is written for the unfavourable permanent actions
-        for (const lead of mode === 'lead' ? Q : [null]) for (const b of beside(lead, (k) => T.gammaQ * T.psi0[k])) add('EN 1990 Eq. (' + name + ')', 'strength', [...g(gf), ...(lead ? [[lead.id, T.gammaQ]] : []), ...b.terms], b.rank);
+        for (const lead of mode === 'lead' ? Q : [null]) for (const b of beside(lead, (k) => T.gammaQ * T.psi0[k])) add('EN 1990 Eq. (' + name + ')', 'strength', [...g(gf), ...(lead ? [[lead.id, T.gammaQ]] : []), ...b.terms], b.rank < 2 ? b.rank : lead?.kind !== 'wind' ? 4 : gname === 'inf' ? 2 : 3);      // of the rest, uplift stays the longest
         if (G.length) add('EN 1990 Eq. (' + name + ')', 'strength', g(gf));      // every variable action helps, or there is none
       }
     }
     for (const e of E) for (const sg of [1, -1]) for (const b of beside(null, (k) => T.psi2[k])) add('EN 1990 Eq. (6.12b)', 'strength', [...g(1), [e, sg], ...b.terms], b.rank);
     if (service) {
-      for (const lead of Q) for (const b of beside(lead, (k) => T.psi0[k])) add('EN 1990 Eq. (6.14)', 'service', [...g(1), [lead.id, 1], ...b.terms], b.rank);
+      for (const lead of Q) for (const b of beside(lead, (k) => T.psi0[k])) add('EN 1990 Eq. (6.14)', 'service', [...g(1), [lead.id, 1], ...b.terms], b.rank < 2 ? b.rank : 5);
       if (!Q.length) add('EN 1990 Eq. (6.14)', 'service', g(1));
     }
   } else warnings.push({ code: 'bad-code' });
 
   let rowsOut = rows;
-  if (rowsOut.length > max) { warnings.push({ code: 'too-many', n: rowsOut.length, max }); rowsOut = [0, 1, 2].flatMap((n) => rowsOut.filter((r) => r.rank === n)).slice(0, max); }
+  if (rowsOut.length > max) { warnings.push({ code: 'too-many', n: rowsOut.length, max }); rowsOut = [0, 1, 2, 3, 4, 5].flatMap((n) => rowsOut.filter((r) => r.rank === n)).slice(0, max); }
   // strength first, then service; stable numbering
   rowsOut = [...rowsOut.filter((r) => r.limit === 'strength'), ...rowsOut.filter((r) => r.limit !== 'strength')];
   const combos = rowsOut.map((r, k) => ({
