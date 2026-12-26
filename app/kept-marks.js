@@ -8,7 +8,8 @@
  *   ids  the parts (an assembly's main parts, the footings) that had the mark
  *
  *   claimKept(groups, kept, kind, { phased }) → { marks: Map(group → mark), taken: Set(marks) }
- *     groups  [{ print, ids, phase, letters }], each a kind of piece that needs one mark
+ *     groups  [{ print, old, ids, phase, letters }], each a kind of piece that needs one mark; old: the print of its form as it was before
+ *             every weld counted (null = the same), which older marks were kept by
  *     1. A group with the form a mark was kept for has that mark.
  *     2. A mark whose form is gone from the model stays with the parts that had it, when they were all changed: that is a
  *        revision of the same drawing. When they became different pieces, the largest group keeps it.
@@ -29,14 +30,15 @@ export function claimKept(groups, kept, kind, { phased = false } = {}) {
   for (const g of groups) for (const id of g.ids) of.set(id, g);
   const shared = (k) => { const n = new Map(); for (const id of k.ids) { const g = of.get(id); if (g && g.letters === lettersOf(k.m)) n.set(g, (n.get(g) || 0) + 1); } return n; };
   const by = new Map();
-  for (const g of groups) (by.get(g.print) || by.set(g.print, []).get(g.print)).push(g);
-  const left = [];
-  for (const k of list) {
-    const n = shared(k);
-    const g = (by.get(k.s) || []).filter((x) => !marks.has(x) && x.letters === lettersOf(k.m) && (!phased || x.phase === k.p || n.has(x)))
-      .sort((a, b) => (n.get(b) || 0) - (n.get(a) || 0) || a.phase - b.phase)[0];
-    if (g) marks.set(g, k.m); else left.push([k, n]);
-  }
+  for (const g of groups) for (const s of g.old ? [g.print, g.old] : [g.print]) (by.get(s) || by.set(s, []).get(s)).push(g);
+  let left = list.map((k) => [k, shared(k)]);
+  const drawn = (k, g) => (of.get(k.ids[0]) === g ? 1 : 0);   // the piece its sheet was drawn from
+  for (const old of [false, true]) left = left.filter(([k, n]) => {   // by the whole form first, then by the older one: most of its pieces keep the mark
+    const g = (by.get(k.s) || []).filter((x) => (x.print !== k.s) === old && !marks.has(x) && x.letters === lettersOf(k.m) && (!phased || x.phase === k.p || n.has(x)))
+      .sort((a, b) => (n.get(b) || 0) - (n.get(a) || 0) || a.phase - b.phase || drawn(k, b) - drawn(k, a))[0];
+    if (g) marks.set(g, k.m);
+    return !g;
+  });
   const pairs = left.flatMap(([k, n]) => [...n].map(([g, c]) => ({ k, g, c }))).sort((a, b) => b.c - a.c || a.k.m.localeCompare(b.k.m, 'en', { numeric: true }));
   const done = new Set();
   for (const { k, g } of pairs) if (!done.has(k) && !marks.has(g)) { marks.set(g, k.m); done.add(k); }

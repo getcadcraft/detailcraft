@@ -34,6 +34,7 @@ Issuing a sheet ([Issue drawings and revisions](topic:drawings#issue-drawings-an
 - A kept mark stays with its piece whatever else changes. New and changed pieces take numbers nobody has had.
 - When every piece with a kept mark is changed, the mark stays: it is a revision of that drawing, and an issued assembly sheet says it changed since its last issue. Part drawings are not issued, so they do not say so: send the changed ones to the shop again.
 - When only some of them are changed, those take a new mark and the others keep theirs.
+- Assemblies that differ only in a weld had one mark before DetailCraft compared welds. If such a mark is kept, it stays with most of its pieces and the others take a new one: check the welds of that drawing and issue it again.
 - The number of a piece that was deleted is not used again.
 - {{ui:Renumber everything}} lets the kept marks go. Use it only before anything has gone to the shop: an issued drawing may then name another piece. Undo brings them back.
 

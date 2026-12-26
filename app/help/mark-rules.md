@@ -54,7 +54,7 @@ Because numbering follows that order, adding or changing one part can shift the 
 
 - Every part that is not welded to another part is the main part of its own assembly.
 - End plates are welded to their beam, and base plates to their column, so they belong to that member's assembly.
-- Two assemblies share a mark when their main parts share a part mark and their attached parts have the same marks at the same places (within 1 mm), allowing the same turns as the main part.
+- Two assemblies share a mark when their main parts share a part mark and their attached parts have the same marks at the same places (within 1 mm), allowing the same turns as the main part, and the welds between them are the same: kind, size, groove, one side or both, all round. A weld's length does not count.
 - The assembly prefix follows the main part: a beam with two end plates is a B assembly.
 
 Plates you place with the {{ui:Plate}} tool are not welded to anything, so each is its own P assembly.

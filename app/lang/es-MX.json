@@ -1211,6 +1211,8 @@
   "shopdwg.holes.top": "{n} x Ø{d} en el patín superior",
   "shopdwg.holes.bottom": "{n} x Ø{d} en el patín inferior",
   "shopdwg.weld": "Soldadura: {weld}",
+  "shopdwg.weld.in": "Soldadura en {asm}: {weld}",
+  "shopdwg.weld.differ": "La soldadura no es la misma en todos los ensambles: ver los planos de ensamble",
   "shopdwg.tb.part-mark": "Marca de pieza",
   "shopdwg.tb.assembly": "Ensamble",
   "shopdwg.tb.profile": "Perfil",

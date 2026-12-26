@@ -52,7 +52,7 @@ Como la numeración sigue ese orden, añadir o cambiar una pieza puede desplazar
 
 - Cada pieza que no está soldada a otra pieza es la pieza principal de su propio conjunto.
 - Las placas de testa van soldadas a su viga, y las placas de base a su pilar, así que pertenecen al conjunto de ese elemento.
-- Dos conjuntos comparten marca cuando sus piezas principales comparten marca de pieza y sus piezas unidas tienen las mismas marcas en los mismos puntos (con 1 mm de tolerancia), permitiendo los mismos giros que la pieza principal.
+- Dos conjuntos comparten marca cuando sus piezas principales comparten marca de pieza y sus piezas unidas tienen las mismas marcas en los mismos puntos (con 1 mm de tolerancia), permitiendo los mismos giros que la pieza principal, y las soldaduras entre ellas son iguales: clase, tamaño, preparación, por un lado o por los dos, en todo el perímetro. La longitud de una soldadura no cuenta.
 - El prefijo del conjunto sigue a la pieza principal: una viga con dos placas de testa es un conjunto B.
 
 Las placas que coloque con la herramienta {{ui:Placa}} no van soldadas a nada, así que cada una es su propio conjunto P.

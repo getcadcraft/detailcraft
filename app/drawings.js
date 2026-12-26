@@ -56,6 +56,7 @@ import { filletLoop, pushNotch } from './cope.js';
 import { rolledPoint, stations, straight, alongPart, cutLength } from './curve.js';   // a member rolled to an arc
 import { formed, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { paintArea } from './report.js';
+import { weldForm, countedBefore } from './marks.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 
@@ -892,7 +893,7 @@ export function assemblySheet(built, marks, row, i) {
     const faced = w.open ? opens([b.part.id]) : 0, right = faced ? faced > 0 : tip[0] <= xMidPaper;
     if (faced) tip[0] = X(right ? bx1 : bx0);
     // the same weld at the same spot (a plate on each side of the web) is one symbol; the notes count the places
-    if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size && q.allAround === !!w.allRound)) continue;
+    if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size && q.allAround === !!w.allRound && !!q.both === !!w.both)) continue;
     S.weldSymbol(tip, w.size, { ...weldLook(w), tail: w.zone ? t('sheet.weld.typ') : '', dir: right ? 1 : -1 });
   }
 
@@ -1444,14 +1445,18 @@ function contentHash(items) {
 /**
  * Prints of every part and footing (0.4 D19), CRC-32 of what a sheet shows of it, so a cloud marks only a change you can
  * see there: { detail (assembly drawings, anchor plan): profile, material, ends, turn, holes, cuts; ga (plans and
- * elevations, which draw no holes or copes): profile, material, ends, turn, and the assembly mark written beside it }.
+ * elevations, which draw no holes or copes): profile, material, ends, turn, and the assembly mark written beside it;
+ * weld: the welds of each welded-on part in its assembly (assembly drawings); fieldWeld: the site welds of a connection's part (site details) }.
+ * Welds have prints of their own, stored as 'part:weld:<id>': a sheet issued without them does not cloud every weld.
  * A footing: its size, place, bars and mark.
  */
 export function partPrints(built, marks) {
   const r = (v) => Math.round(v * 10) / 10;
   const crc = (o) => crc32(new TextEncoder().encode(JSON.stringify(o))).toString(16).toUpperCase().padStart(8, '0');
-  const detail = new Map(), ga = new Map(), said = new Map();
-  for (const w of built.welds) if (w.open || w.both) for (const id of w.between) said.set(id, [...(said.get(id) || []), [w.kind, w.size, w.groove || 0, w.zone ?? null]]);
+  const detail = new Map(), ga = new Map(), said = new Map(), weld = new Map(), fieldWeld = new Map(), weldsOf = new Map();
+  for (const w of built.welds) for (const id of w.between) (weldsOf.get(id) || weldsOf.set(id, []).get(id)).push(w);
+  const weldPrint = (l) => crc(l.map((w) => weldForm(w) + (w.zone || 0)).sort());
+  for (const w of built.welds) if (countedBefore(w)) for (const id of w.between) said.set(id, [...(said.get(id) || []), [w.kind, w.size, w.groove || 0, w.zone ?? null]]);
   for (const p of built.parts) {
     const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length), ...(p.bends ? [p.bends.bends.map((q) => [r(q.at), r(q.angle), r(q.r)])] : [])];
     if (p.curve) body.push({ curve: [p.curve.axis, r(p.curve.R), r(p.curve.dev), Math.sign(p.curve.rise)] });   // said only where a part is rolled: older prints stay good
@@ -1461,10 +1466,13 @@ export function partPrints(built, marks) {
     const made = [...(p.preps?.length ? [{ preps: p.preps }] : []), ...(p.holes.some((h) => h.cone) ? [{ cones: p.holes.map((h) => h.cone || 0) }] : [])];
     const cut = [...(p.endBevels ? [{ ends: p.endBevels }] : []), ...(said.has(p.id) ? [{ welds: said.get(p.id) }] : [])];   // what a groove weld cuts, and what those welds say
     detail.set('part:' + p.id, crc([...body, ...made, ...cut, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth), ...(c.r > 0 ? [r(c.r)] : [])])]));
+    const main = marks.asmOf.get(p.id), own = weldsOf.get(p.id) || [];
+    if (main !== p.id) weld.set('part:' + p.id, weldPrint(own.filter((w) => w.between.every((id) => marks.asmOf.get(id) === main))));
+    if (p.conn) fieldWeld.set('part:' + p.id, weldPrint(own.filter((w) => new Set(w.between.map((id) => marks.asmOf.get(id))).size > 1)));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));
   }
   for (const ft of built.footings || []) { const { id, ...f } = ft.f; const v = crc([f, marks.footingMark?.get(id) || '']); detail.set('footing:' + id, v); ga.set('footing:' + id, v); }
-  return { detail, ga };
+  return { detail, ga, weld, fieldWeld };
 }
 
 /**
@@ -1472,10 +1480,11 @@ export function partPrints(built, marks) {
  * cloudBase), each with a revision triangle carrying the revision letter. Scalloped: arcs bulging outward, about 4 mm.
  * Drawn after the content hash, so a cloud never counts as a change itself. Returns the clouds' boxes.
  */
-function revisionClouds(S, prints, base) {
+function revisionClouds(S, prints, base, welds) {
   const byKey = new Map();
   for (const g of S.regions) {
-    if (base.parts[g.key] !== undefined && base.parts[g.key] === prints.get(g.key)) continue;
+    const was = base.parts[weldKey(g.key)], sameWelds = was === undefined || !welds?.has(g.key) || was === welds.get(g.key);
+    if (sameWelds && base.parts[g.key] !== undefined && base.parts[g.key] === prints.get(g.key)) continue;
     (byKey.get(g.key) || byKey.set(g.key, []).get(g.key)).push(g);
   }
   const clouds = [];
@@ -1492,6 +1501,8 @@ function revisionClouds(S, prints, base) {
   }
   return clouds;
 }
+/** Under which name a part's weld print is stored with an issue. */
+const weldKey = (key) => key.replace('part:', 'part:weld:');
 /** A closed scalloped outline round a box (counter-clockwise, arcs bulging out). */
 function cloudPath(b) {
   const pts = [], side = (ax, ay, bx, by) => {
@@ -1549,10 +1560,10 @@ function makeSet(state, built, marks, date, ptb = null) {
     const log = (state.issues || []).filter((x) => x.sheet === r.id);
     const rev = log.length ? log[log.length - 1].rev : '';
     const allPrints = r.kind === 'plan' || r.kind === 'elevation' ? printSets.ga : printSets.detail;
-    const prints = {};
-    for (const g of r.S.regions) if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key);
+    const prints = {}, weldPrints = r.kind === 'assembly' ? printSets.weld : r.kind === 'field' ? printSets.fieldWeld : null;   // the sheets that show welds
+    for (const g of r.S.regions) { if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key); if (weldPrints?.has(g.key)) prints[weldKey(g.key)] = weldPrints.get(g.key); }
     const base = cloudBase(log, hash);
-    const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
+    const clouds = base ? revisionClouds(r.S, allPrints, base, weldPrints) : [];
     const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
     if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb); else { titleBlock(r.S, tb); revisionTable(r.S, log); }
     return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };

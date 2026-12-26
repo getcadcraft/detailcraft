@@ -26,7 +26,7 @@ Para un perfil I:
 - **Cotas:** posiciones de agujeros en cadena a lo largo de la pieza más la longitud total, alturas de los agujeros del alma, el gramil y las dimensiones de los recortes.
 - **Lista de agujeros:** cada grupo de agujeros, por ejemplo «8 x Ø22 en el patín superior».
 - **Rolado**, en un miembro curvo: se dibuja recto, a su longitud desarrollada, con el radio, el eje, el lado de afuera de la curva, y la cuerda y la flecha para revisarlo.
-- **Soldadura**, cuando la pieza tiene placas soldadas.
+- **Soldadura**, cuando la pieza tiene placas soldadas. Cuando placas con una misma marca se sueldan de forma distinta, la hoja da la soldadura en cada ensamble; la hoja de un miembro dice que no son iguales.
 - **Cajetín:** marca de pieza, marca de ensamble, perfil, material, longitud, cantidad, peso unitario y total, nombre del modelo y fecha.
 
 Para un canal, un ángulo o una sección hueca, la hoja es igual, vista desde el alma o desde el lado: las paredes de un tubo se muestran como líneas ocultas (discontinuas), y la sección indica el espesor de pared.

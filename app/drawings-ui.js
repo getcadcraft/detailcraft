@@ -160,7 +160,8 @@ export function mountDrawings(ctx) {
   /** (Re)makes the set: one sheet per part mark, on the chosen sheet size. Opens on the part's own mark, else on sheet `at`. */
   function fillShop(partId, at) {
     const date = new Date().toISOString().slice(0, 10);
-    const weld = (part) => { const w = ctx.built.welds.find((x) => x.between.includes(part.id)); return w ? tr('app.shop.weld' + weldKey(w), weldSays(w)) : ''; };
+    const first = new Map(); for (const w of ctx.built.welds) for (const id of w.between) if (!first.has(id)) first.set(id, w);
+    const weld = (part) => { const w = first.get(part.id); return w ? tr('app.shop.weld' + weldKey(w), weldSays(w)) : ''; };
     const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, weld });
     if (!set.sheets.length) { print(tr('app.dwg.empty')); return false; }
     shopSheets = set.sheets;

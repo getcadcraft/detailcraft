@@ -218,7 +218,7 @@ export function build(state, opts = {}) {
   }
   for (const [id, d] of drafts) {   // FX.852: the fillets of parts welded on by hand or by a built-up member
     if (!(d.m.weld > 0) || !d.m.attach || !byId.has(id) || !byId.has(d.m.attach)) continue;
-    welds.push({ member: d.m.attach, kind: 'fillet', size: d.m.weld, between: [d.m.attach, id], length: byId.get(id).length, where: t('build.weld.both-sides') });
+    welds.push({ member: d.m.attach, kind: 'fillet', size: d.m.weld, between: [d.m.attach, id], length: byId.get(id).length, where: t('build.weld.both-sides'), both: true });
   }
   const plSeen = cache ? new Map() : null;
   for (const p of plates) {
@@ -276,7 +276,7 @@ export function build(state, opts = {}) {
         phase: st.phase || 1,
       });
     }
-    for (const w of g.welds) welds.push({ stair: st.id, kind: 'fillet', size: w.size, between: w.between.map((k) => st.id + '.' + k), length: w.length, where: w.where });
+    for (const w of g.welds) welds.push({ stair: st.id, kind: 'fillet', size: w.size, between: w.between.map((k) => st.id + '.' + k), length: w.length, where: w.where, ...(w.both ? { both: true } : {}) });
   }
   // 0.13 FX.745: plant steel. A rack's and a platform's members are real members (above); a platform's deck panels, every guard rail and every ladder are parts made here from the record.
   if (state.plant && state.plant.length) {

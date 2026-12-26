@@ -26,7 +26,7 @@ Para un perfil en I:
 - **Cotas:** posiciones de los agujeros encadenadas a lo largo de la pieza más la longitud total, alturas de los agujeros del alma, el gramil y las medidas de los rebajes.
 - **Lista de agujeros:** cada grupo de agujeros, por ejemplo "8 x Ø22 en el ala superior".
 - **Curvado**, en una pieza curva: se dibuja recta, a su longitud desarrollada, con el radio, el eje, el lado exterior de la curva, y la cuerda y la flecha para comprobarlo.
-- **Soldadura**, cuando la pieza tiene placas soldadas.
+- **Soldadura**, cuando la pieza tiene placas soldadas. Cuando placas con una misma marca se sueldan de forma distinta, la hoja da la soldadura en cada conjunto; la hoja de una barra dice que no son iguales.
 - **Cajetín:** marca de pieza, marca de conjunto, perfil, material, longitud, cantidad, peso unitario y total, nombre del modelo y fecha.
 
 Para un perfil en U, un angular o un perfil hueco, la hoja es la misma, mirando el alma o el lateral: las paredes de un tubo son líneas ocultas (de trazos), y la sección da el espesor de pared.
