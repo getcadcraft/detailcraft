@@ -2,7 +2,7 @@
 title: Comprobar una unión según EN 1993-1-8
 summary: Escriba los esfuerzos en una cartela de cortante, chapa de testa, placa base o cartela atornillada y vea comprobados sus tornillos, placas y soldaduras, o compruebe todas las uniones a la vez con los esfuerzos del análisis.
 keywords: comprobación de unión, EN 1993-1-8, Eurocódigo 3, cortante en tornillos, aplastamiento, desgarro en bloque, cartela de cortante, chapa de testa, placa base, barras de anclaje, soldadura, JRC, resistencia, aprovechamiento, ingeniero
-from: b686263b
+from: 2a6d7535
 ---
 
 :::warning
@@ -32,7 +32,7 @@ En una cartela de cortante, la tabla empieza por la resistencia del grupo de tor
 - Una chapa de testa que transmite momento (necesita el método de componentes). Dice "no comprobado".
 - [Chapas de ala](topic:flange-plates), empalmes e ingletes. Dicen "no comprobado".
 - Tornillos pretensados, uniones largas, chapas de relleno, agujeros sobredimensionados y alargados, efecto palanca, y el pilar o la viga a los que se hace la unión.
-- Al levantarse, la soldadura del pilar a la placa base y el agarre de las barras de anclaje en el hormigón.
+- Al levantarse, la soldadura del pilar a la placa base, el agarre de las barras de anclaje en el hormigón, y las barras a tracción y cortante a la vez.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
 - Un tubo ranurado sobre una cartela, o atornillado a ella con una chapa en su extremo.
 

@@ -77,12 +77,12 @@ await part('base plate in uplift', () => {
     near(p?.Rd ?? 0, Rd, 0.1, `a plate of ${t} in uplift`); near(row(r, 'anchorTension').Rd, 564.5, 0.1, 'and its anchors');
     ok(r.checked && r.governing.id === 'basePlateUplift' && r.ok === (t === 25), `150 kN on a plate of ${t}: ${r.governing.ratio}`);
   }
-  ok(go(25, -150e3).notes.includes('baseUpliftOnly') && has('frame.joint.note.baseupliftonly') && has('frame.joint.row.baseplateuplift'), 'what is left out is said');
+  ok(go(25, -150e3).notes.includes('baseUpliftOpen') && has('frame.joint.note.baseupliftopen') && has('frame.joint.row.baseplateuplift'), 'what is left out is said');
   const near0 = go(25, -150e3, 0, { weldThroat: 70 });      // the weld reaches the anchors: no lever arm
   ok(!near0.checked && near0.notes.includes('notChecked.baseUplift'), 'anchors at the weld are no pass');
   ok(!go(10, -150e3, 10e6).ok && !go(25, -150e3, 10e6).checked, 'with a moment too: a plate that fails is told, one that does not is still no pass');
   // compression and moment as before
-  for (const [N, M, id] of [[300e3, 0, 'concreteBearing'], [0, 30e6, 'baseMoment'], [0, 0, 'concreteBearing']]) ok(!row(go(25, N, M), 'basePlateUplift') && row(go(25, N, M), id) && !go(25, N, M).notes.includes('baseUpliftOnly'), 'no uplift row: ' + id);
+  for (const [N, M, id] of [[300e3, 0, 'concreteBearing'], [0, 30e6, 'baseMoment'], [0, 0, 'concreteBearing']]) ok(!row(go(25, N, M), 'basePlateUplift') && row(go(25, N, M), id) && !go(25, N, M).notes.includes('baseUpliftOpen'), 'no uplift row: ' + id);
   near(row(go(25, 300e3), 'concreteBearing').Rd, 1042.3, 1, 'the bearing'); near(row(go(25, 0, 30e6), 'baseMoment').Rd, 67.4, 0.1, 'the moment');
 });
 

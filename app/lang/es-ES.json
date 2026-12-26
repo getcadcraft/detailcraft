@@ -5012,7 +5012,7 @@
   "frame.joint.note.notchecked.basetensionmoment": "Sin comprobar: tracción y momento juntos en esta base. Los anclajes de un lado llevan más de su parte.",
   "frame.joint.note.notchecked.baseweakmoment": "Sin comprobar: el momento alrededor del eje débil del pilar. El método usado aquí cubre solo la flexión alrededor del eje fuerte.",
   "frame.joint.note.notchecked.baseuplift": "Sin comprobar: la flexión de la placa al levantarse. Las barras de anclaje están demasiado cerca del ala para el método usado aquí.",
-  "frame.joint.note.baseupliftonly": "Al levantarse solo se comprueban las barras de anclaje y la flexión de la placa: no la soldadura del pilar a la placa ni el agarre de las barras en el hormigón.",
+  "frame.joint.note.baseupliftopen": "Al levantarse no se comprueban tres cosas: la soldadura del pilar a la placa, el agarre de las barras en el hormigón, y las barras a tracción y cortante a la vez.",
   "frame.ui.kind-total": "Fuerza total sobre barras",
   "frame.total.f-value": "Fuerza total (kN)",
   "frame.total.f-share": "Reparto",

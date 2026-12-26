@@ -33,7 +33,7 @@ For a shear tab the table starts with the bolt group resistance VRd: the number 
 - An end plate that carries moment (it needs the component method). It says "not checked".
 - [Flange plates](topic:flange-plates), splices and miters. They say "not checked".
 - Preloaded bolts, long joints, packing, oversized and slotted holes, prying, and the column or beam the connection is made to.
-- In uplift, the weld of the column to the base plate and how the anchor rods hold in the concrete.
+- In uplift, the weld of the column to the base plate, how the anchor rods hold in the concrete, and the rods in tension and shear at once.
 - A single angle bolted through one leg loses strength by its eccentricity; that reduction is not built.
 - A tube slotted over a gusset, or bolted to it through a plate in its end.
 

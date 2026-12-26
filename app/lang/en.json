@@ -5147,7 +5147,7 @@
   "frame.joint.note.notchecked.basetensionmoment": "Not checked: tension and moment together on this base. The anchors of one side carry more than their share.",
   "frame.joint.note.notchecked.baseweakmoment": "Not checked: the moment about the column's weak axis. The method used here covers bending about the strong axis only.",
   "frame.joint.note.notchecked.baseuplift": "Not checked: the plate's bending in uplift. The anchor rods are too close to the flange for the method used here.",
-  "frame.joint.note.baseupliftonly": "In uplift only the anchor rods and the plate's bending are checked: not the column's weld to the plate, nor how the rods hold in the concrete.",
+  "frame.joint.note.baseupliftopen": "In uplift three things are not checked: the column's weld to the plate, how the rods hold in the concrete, and the rods in tension and shear at once.",
   "frame.ui.kind-total": "Total force over members",
   "frame.total.f-value": "Total force (kN)",
   "frame.total.f-share": "Shared",
