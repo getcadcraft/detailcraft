@@ -933,7 +933,7 @@
   "sheet.loose.title": "Pernos y anclas sueltos (se envían con cada ensamble y se colocan en obra)",
   "sheet.loose.bolt": "{n} x perno Ø{d} x {length} {grade}",
   "sheet.loose.rod": "{n} x ancla Ø{d} x {length} {grade}",
-  "sheet.loose.differ": "Las piezas con esta marca no llevan los mismos pernos:",
+  "sheet.loose.differ": "Las piezas con esta marca no llevan los mismos pernos o anclas:",
   "sheet.loose.at": "{at} en la elevación {z}",
   "sheet.loose.none": "ninguno",
   "sheet.loose.pieces": {
@@ -941,8 +941,8 @@
     "other": "{n} piezas"
   },
   "sheet.loose.others": {
-    "one": "{n} pieza más con otros pernos: ver el modelo",
-    "other": "{n} piezas más con otros pernos: ver el modelo"
+    "one": "{n} pieza más con otros pernos o anclas: ver el modelo",
+    "other": "{n} piezas más con otros pernos o anclas: ver el modelo"
   },
   "sheet.notes": "Notas",
   "sheet.weld": "Soldadura de filete de {size} mm, {where} ({between})",
