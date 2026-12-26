@@ -9,6 +9,7 @@
  *   rooms with the sheet (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
  *   block (beside paper): 'corner' (the default) or 'side', the title block down the right side (sideblock.js); SHEET.w is then what is left of it.
+ *   office (beside paper): the office's name, address lines and drawn by for the title blocks, as office.js keeps them.
  *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
  *
@@ -47,7 +48,7 @@ import { cloudBase } from './issues.js';
 import { paperOf, paperName, DEFAULT_PAPER } from './paper.js';
 import { rowH, rowV, spacings } from './dimrows.js';
 import { t } from './i18n.js';
-import { sideBlock, withStrip } from './sideblock.js';
+import { sideBlock, withStrip, fitText } from './sideblock.js';
 import { fieldTypes } from './field-details.js';
 import { viewOf } from './solidview.js';
 import { dimRec } from './dwgout.js';
@@ -58,6 +59,7 @@ import { formed, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { paintArea } from './report.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
+import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
 export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
@@ -436,8 +438,9 @@ export function holeGeom(part, h) {
 
 function frameOfSheet(S) { S.rect(10, 10, SHEET.w - 10, SHEET.h - 10, STYLE.thick); }
 
-function titleBlock(S, tb) {
+function titleBlock(S, tb, office) {
   const x0 = SHEET.w - 170, y0 = 10, x1 = SHEET.w - 10, y1 = 52, mid = SHEET.w - 90;
+  const box = office.name || office.address.length ? x1 - OFFICE_BOX : x1;   // the office's name and address take the right end of the rows
   S.rect(x0, y0, x1, y1, STYLE.thick);
   S.T(tb.title, x0 + 2, y1 - 6, 3.6, { bold: true });
   if (tb.subtitle || tb.project) S.T([tb.subtitle, ...(tb.project || [])].filter(Boolean).join('   '), x0 + 2, y1 - 10.5, 2.2);   // tb.project: the project's name, client and drawn by (SC.7, SuperCad Studio's export set)
@@ -445,18 +448,27 @@ function titleBlock(S, tb) {
   S.P([[x0, y1 - 12.5], [x1, y1 - 12.5]], STYLE.thin);
   rows.forEach((r, i) => {
     const y = y1 - 12.5 - (i + 1) * 8.5;
-    S.P([[x0, y], [x1, y]], STYLE.thin);
-    S.T(r[0], x0 + 2, y + 5.6, 1.8); S.T(r[1] || '', x0 + 2, y + 1.6, 2.6, { bold: i === 0 });
-    S.T(r[2], mid + 2, y + 5.6, 1.8); S.T(r[3] || '', mid + 2, y + 1.6, 2.6);
+    S.P([[x0, y], [i < rows.length - 1 ? box : x1, y]], STYLE.thin);
+    // beside the office's box a long value (a model's name) is written smaller, never into the box
+    const [name, nh] = box < x1 ? fitText(r[1], 2.6, mid - x0 - 3, i === 0) : [r[1] || '', 2.6], [value, vh] = box < x1 ? fitText(r[3], 2.6, box - mid - 3) : [r[3] || '', 2.6];
+    S.T(r[0], x0 + 2, y + 5.6, 1.8); S.T(name, x0 + 2, y + 1.6, nh, { bold: i === 0 });
+    S.T(r[2], mid + 2, y + 5.6, 1.8); S.T(value, mid + 2, y + 1.6, vh);
   });
   S.P([[mid, y0 + 2.5], [mid, y1 - 12.5]], STYLE.thin);
+  const dateRow = y1 - 12.5 - rows.length * 8.5;
+  if (box < x1) officeBox(S, [box, dateRow, x1, y1 - 12.5], office);
+  if (tb.drawnBy) {   // who drew it, beside the date
+    const [value, h] = fitText(tb.drawnBy, 2.6, mid - x0 - 43);
+    S.P([[x0 + 40, dateRow], [x0 + 40, dateRow + 8.5]], STYLE.thin);
+    S.T(t('sheet.side.drawn'), x0 + 42, dateRow + 5.6, 1.8); S.T(value, x0 + 42, dateRow + 1.6, h);
+  }
   S.T(t('sheet.tb.footer'), x0 + 2, y0 + 1, 1.7);
 }
 
 /** The same down the right side, with the revisions, where the sheet stands in its approval, and boxes to sign. */
-function sideTitle(S, tb, log, hash, ptb) {
+function sideTitle(S, tb, log, hash, ptb, office) {
   const last = log[log.length - 1], status = !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
-  sideBlock(S, SHEET, { title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
+  sideBlock(S, SHEET, { office, title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
     rows: [[t('sheet.tb.scale'), tb.scale], [t('sheet.tb.date'), tb.date], [t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.sheet'), tb.sheet]], number: [t('sheet.tb.drawing'), tb.number] });
 }
 
@@ -1429,10 +1441,10 @@ export function modelRef(state) {
 }
 
 /** Every GA plan and elevation, then every assembly drawing, with title blocks. */
-export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, block = 'corner', hiddenLines = true, titleBlock: ptb = null } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7)
+export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, block = 'corner', hiddenLines = true, titleBlock: ptb = null, office = [] } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7); office: the office's fields (office.js)
   usePaper(paper, block);
   HIDDEN = hiddenLines;
-  try { return makeSet(state, built, marks, date, ptb); } finally { usePaper(DEFAULT_PAPER); HIDDEN = true; }
+  try { return makeSet(state, built, marks, date, ptb, officeWords(office)); } finally { usePaper(DEFAULT_PAPER); HIDDEN = true; }
 }
 /** The sheet's content hash (issues.js): CRC-32 of what is drawn, before the title block and revision table. */
 function contentHash(items) {
@@ -1530,7 +1542,7 @@ function revisionTable(S, log) {
   });
 }
 
-function makeSet(state, built, marks, date, ptb = null) {
+function makeSet(state, built, marks, date, ptb, office) {
   const ref = modelRef(state);
   const raw = [];
   [...state.levels].sort((a, b) => a.z - b.z).forEach((lv, i) => { const s = planSheet(state, built, marks, lv, i); if (s) raw.push(s); });
@@ -1554,7 +1566,8 @@ function makeSet(state, built, marks, date, ptb = null) {
     const base = cloudBase(log, hash);
     const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
     const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
-    if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb); else { titleBlock(r.S, tb); revisionTable(r.S, log); }
+    tb.drawnBy = ptb?.drawnBy ? '' : office.drawnBy;   // a project's own drawn by is printed with its name and client: not two names
+    if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb, office); else { titleBlock(r.S, tb, office); revisionTable(r.S, log); }
     return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });
   return { sheets, ref, gaCount: nGa, paper: SHEET.key };

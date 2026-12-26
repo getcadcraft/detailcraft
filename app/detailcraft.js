@@ -11,7 +11,8 @@
  * Paste follows the pointer and lands on the grid intersection clicked (or a typed offset / grid in Properties),
  * Paste in place keeps the coordinates, Duplicate pastes at the Settings offset. Each is one undo step.
  * Settings › DetailCraft (settings.inc; localStorage "detailcraft.settings"): steel for new members (US / EN),
- * the duplicate/paste offset, copy connections with members, show bolts in 3D.
+ * the duplicate/paste offset, copy connections with members, show bolts in 3D; the office's name, address lines and drawn by,
+ * kept as { key, label, value } fields (office.js) and printed in the title block of drawings and shop drawings.
  * Select and change (0.4 D1): a drag in Plan / Elevation (Shift+drag in 3D) draws a selection window (winsel.js: to the
  * right = wholly inside, to the left = touching; Shift adds); Properties of a selection has "Change on all of them" (one
  * property on many members, transform.js applyToMany) and "Move, rotate, mirror" (transform.js; by offset, by picking two
@@ -48,6 +49,7 @@ import { mountDetailShell } from './shell-mount.js';   // 0.8 round 3: the shell
 import { writeIfc, guidFor } from './ifc.js';
 import { mountIds } from './ids-ui.js';   // 0.7.1 71.25: Output › Check against IDS… (cc-ids in ./ids/)
 import { shopRefusal } from './shop.js';
+import { cleanFields, officeTyped, officeFill, OFFICE_BOXES } from './office.js';   // the office's name, address lines and drawn by (title blocks)
 import { toPdf } from './pdf.js';
 import { sampleModel } from './sample.js';
 import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey, customKey, paperOf } from './paper.js';
@@ -371,7 +373,7 @@ async function start(root) {
 
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500 } };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500 }, office: [] };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -402,6 +404,7 @@ async function start(root) {
         }
         if (['imperial', 'metric'].includes(v.barNames)) out.barNames = v.barNames;
         if (['dc', 'aci', 'bs8666'].includes(v.shapeCodes)) out.shapeCodes = v.shapeCodes;
+        out.office = cleanFields(v.office);
       }
     } catch { /* private window or a damaged value: the defaults */ }
     return out;
@@ -445,6 +448,7 @@ async function start(root) {
     if (pp) fillPaper(pp, true);
     const sz = paperOf(ST.settings.paper);   // the custom size boxes start from the sheet chosen
     for (const [n, v] of [['dcPaperW', sz.w], ['dcPaperH', sz.h]]) if (q(n)) q(n).value = String(Math.round(v));
+    officeFill(ST.settings.office, q, document.activeElement);
   }
   /** A sheet-size list (Settings, the Drawings and Shop drawing dialogs): the standard sheets, a custom size when it is the one chosen,
    * and in Settings (pick) an entry that takes the size typed in its boxes. */
@@ -488,6 +492,7 @@ async function start(root) {
       else if (t.name === 'dcShapeCodes') { setSetting('shapeCodes', ['dc', 'aci', 'bs8666'].includes(t.value) ? t.value : 'dc'); renderReport(); }
       else if (t.name === 'dcDragSel') { setSetting('dragSel', t.value === 'lasso' ? 'lasso' : 'rect'); if (ST.view) ST.view.lasso = ST.settings.dragSel === 'lasso'; }
       else if (t.name === 'dcBlock') setSetting('block', t.value === 'side' ? 'side' : 'corner');
+      else if (OFFICE_BOXES[t.name]) setSetting('office', officeTyped(ST.settings.office, t.name, t.value, tr));
       else if (t.name === 'dcKiss') setSetting('kiss', ['auto', 'imperial', 'metric'].includes(t.value) ? t.value : 'auto');
       else if (t.name === 'dcNcMarks') setSetting('ncMarks', t.checked, tr(t.checked ? 'app.set.ncmarks.on' : 'app.set.ncmarks.off'));
       else if (t.name === 'dcPaper' || t.name === 'dcPaperW' || t.name === 'dcPaperH') {   // the list, or a size typed in the boxes, brought inside the limits
