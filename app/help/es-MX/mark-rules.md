@@ -52,7 +52,7 @@ Como la numeración sigue ese orden, agregar o cambiar una pieza puede desplazar
 
 - Toda pieza que no esté soldada a otra pieza es la pieza principal de su propio ensamblaje.
 - Las placas de extremo se sueldan a su viga, y las placas base a su columna, así que pertenecen al ensamblaje de ese miembro.
-- Dos ensamblajes comparten una marca cuando sus piezas principales comparten una marca de pieza y sus piezas unidas tienen las mismas marcas en los mismos lugares (dentro de 1 mm), permitiendo los mismos giros que la pieza principal.
+- Dos ensamblajes comparten una marca cuando sus piezas principales comparten una marca de pieza y sus piezas unidas tienen las mismas marcas en los mismos lugares (dentro de 1 mm), permitiendo los mismos giros que la pieza principal, y las soldaduras entre ellas son iguales: clase, tamaño, ranura, por un lado o por ambos, en todo el perímetro. La longitud de una soldadura no cuenta.
 - El prefijo del ensamblaje sigue a la pieza principal: una viga con dos placas de extremo es un ensamblaje B.
 
 Las placas que coloque con la herramienta {{ui:Placa}} no están soldadas a nada, así que cada una es su propio ensamblaje P.

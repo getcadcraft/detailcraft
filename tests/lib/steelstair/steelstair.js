@@ -237,7 +237,7 @@ export function build(rec0, { profileOf = () => null } = {}) {
       if (rec.treadType === 'folded') add({ key: key + 'n', type: 'plate', group: asm, role: roleOf.nosing, profileName: 'PL' + tEff + 'x' + tr.fold, material: rec.material,
         start: P(front + tEff / 2, rec.width / 2, top - tEff - tr.fold / 2), end: P(front + tEff / 2, -rec.width / 2, top - tEff - tr.fold / 2), rotation: 90, attachTo: key });
       // i18n-ignore: part role and weld note: written into marks, cut list, NC, IFC and matched by name
-      for (const sg of [fk + 'stringerL', fk + 'stringerR']) welds.push({ between: [sg, key], size: Math.min(6, tr.t), length: fixBolt ? 0 : 2 * depth, where: 'treads to stringers', bolted: fixBolt });
+      for (const sg of [fk + 'stringerL', fk + 'stringerR']) welds.push({ between: [sg, key], size: Math.min(6, tr.t), length: fixBolt ? 0 : 2 * depth, where: 'treads to stringers', bolted: fixBolt, ...(fixBolt ? {} : { both: true }) });
       // bolted treads: two holes through each stringer web at the tread's end flange (a folded pan's returned end, a chequer or grating tread's clip), 0.3 and 0.7 of the depth
       if (fixBolt) for (const f of [0.3, 0.7]) {
         const af = front + f * depth, zf = top - tEff - tr.fold / 2;

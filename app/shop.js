@@ -243,6 +243,7 @@ export function shopDrawing(part0, info = {}) {
   for (const [k, n] of groups) { ly -= 4.5; const [where, d] = k.split('|'); const at = p.kind === 'L' ? HOLES_IN_LEG[where] : HOLES_IN[where]; T(at ? t(at, { n, d }) : n + ' x Ø' + d + ' ' + where, 30, ly, 2.5); }
   for (const line of coneLines(part)) { ly -= 4.2; T(line, 30, ly, 2.3); }   // FX.1154: cone holes counted
   if (info.weld) { ly -= 6; T(t('shopdwg.weld', { weld: info.weld }), 30, ly, 2.5); }
+  for (const line of info.weldLines || []) { ly -= 4.5; T(line, 30, ly, 2.5); }
   if (isPlate && prepBlockHeight(part)) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: 14 });   // FX.1153 + FX.1154
   for (const row of endBevelRows(part)) { ly -= 4.5; T(row, 30, ly, 2.5); }   // the flanges a groove weld has beveled
   // mitre cuts (0.7.1 71.20): each cut end's angle from square, in the web's plane and across the flanges
@@ -407,6 +408,7 @@ function shapedDrawing(part, info, g) {
   for (const [d, count] of groups) { ny -= 4.5; T(t('shopdwg.holes.plate', { n: count, d }), nx0, ny, 2.5); }
   for (const h of part.holes.slice(0, 8)) { ny -= 3.8; T(t('shopdwg.hole.at', { d: fmt1(h.d), x: fmt1(h.x), y: fmt1(h.y + w / 2) }), nx0, ny, 2.2); }
   if (info.weld) { ny -= 6; T(t('shopdwg.weld', { weld: info.weld }), nx0, ny, 2.5); }
+  for (const line of info.weldLines || []) { ny -= 4.5; T(line, nx0, ny, 2.5); }
   ny -= 6; T(t('shopdwg.area', { area: (outlineArea(o) / 1e6).toFixed(4), cut: Math.round(outlinePerimeter(o)) }), nx0, ny, 2.4);
   ny -= 4.5; T(t('shopdwg.origin'), nx0, ny, 2.2);
   for (const line of coneLines(part)) { ny -= 4.2; T(line, nx0, ny, 2.2); }   // FX.1154
@@ -416,6 +418,19 @@ function shapedDrawing(part, info, g) {
   return { w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items, dims, scale: { length: n, depth: n } };
 }
 const fmt1 = (v) => String(Math.round(v * 10) / 10 + 0);
+
+/**
+ * Pieces with one mark can be welded differently, each in its own assembly: [] when the weld line (`say`) is the same for all of them; else a
+ * plate's sheet has one for each assembly mark, up to four, and a member's says that they differ; so does a plate's welded in two ways under one mark.
+ */
+function weldLines(row, part, byId, marks, say) {
+  const ways = new Map();
+  for (const id of row.ids) { const w = say(byId.get(id)); if (w) (ways.get(w) || ways.set(w, []).get(w)).push(id); }
+  if (ways.size < 2) return [];
+  const at = [...ways].map(([weld, ids]) => ({ weld, asm: asmsOf(marks, { ids }), in: new Set(ids.map((id) => marks.asmMark.get(marks.asmOf.get(id)))) }));
+  if (part.type !== 'plate' || at.length > 4 || new Set(at.flatMap((q) => [...q.in])).size < at.reduce((n, q) => n + q.in.size, 0)) return [t('shopdwg.weld.differ')];
+  return at.map((q) => t('shopdwg.weld.in', { asm: asmText(q.asm, 40, 2.5), weld: q.weld }));
+}
 
 /**
  * Every part mark's shop drawing, in the marks' order: what would otherwise be made one selection at a time.
@@ -428,7 +443,8 @@ export function shopSet(built, marks, info = {}) {
   const good = rows.filter((r) => !refused.includes(r.mark));
   const sheets = good.map((r, i) => {
     const part = byId.get(r.ids[0]);
-    const sheet = shopDrawing(part, { mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, block: info.block, weld: info.weld ? info.weld(part) : '', sheet: i + 1, sheets: good.length });
+    const lines = info.weld ? weldLines(r, part, byId, marks, info.weld) : [];
+    const sheet = shopDrawing(part, { mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, block: info.block, weld: info.weld && !lines.length ? info.weld(part) : '', weldLines: lines, sheet: i + 1, sheets: good.length });
     return { ...sheet, mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: cutLength(part) };
   });
   return { sheets, refused };

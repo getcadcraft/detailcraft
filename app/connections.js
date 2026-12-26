@@ -582,7 +582,7 @@ function columnStiffeners(conn, p, B, C, beamTop, problems) {
       out.plates.push({ key, role: t('conn.role.col-stiffener'), profileName: 'PL' + num(p.cstT) + 'x' + num(w), material: p.plateGrade || 'A36',
         start: st, end: en, rotation: 0, position: 'middle', attachTo: conn.column, ...(outline ? { outline } : {}) });
       // fillets both sides of the plate: along the web (its length less the clips) and along each flange (its width less the clip)
-      out.welds.push({ conn: conn.id, kind: 'fillet', size: p.cstWeld, between: [conn.column, key], length: 2 * (L - 2 * c) + 4 * (w - c), where: t('conn.weld.col-stiffener') });
+      out.welds.push({ conn: conn.id, kind: 'fillet', size: p.cstWeld, between: [conn.column, key], length: 2 * (L - 2 * c) + 4 * (w - c), where: t('conn.weld.col-stiffener'), both: true });
     });
   });
   return out;
@@ -699,7 +699,7 @@ export function buildShearTab(conn, ctx) {
   return {
     setbacks: [{ member: conn.beam, end: conn.end, by: setback }],
     plates: [plate], holes, bolts,
-    welds: [{ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, plate.key], length: 2 * (pHi - pLo), where: t('conn.weld.tab'), ...(moment ? { both: true, moment: true, ...(p.weld ? {} : { pending: true }) } : {}) }],
+    welds: [{ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, plate.key], length: 2 * (pHi - pLo), where: t('conn.weld.tab'), both: true, ...(moment ? { moment: true, ...(p.weld ? {} : { pending: true }) } : {}) }],
     problems: [...new Set(problems)],
     info: { face: onWeb ? 'web' : 'flange', skew, slope },
   };
@@ -867,7 +867,7 @@ export function buildBasePlate(conn, ctx) {
       const st = { key: conn.id + '.st' + (i + 1), role: t('conn.role.stiffener'), profileName: 'PL' + num(p.stiffT) + 'x' + num(p.stiffH), material: p.plateGrade || 'A36',
         start: [a[0], a[1], z], end: [b[0], b[1], z], rotation: 90, position: 'middle', attachTo: conn.column };
       plates.push(st);
-      welds.push({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, st.key], length: 2 * (p.stiffH + (to - from)), where: t('conn.weld.stiffener') });
+      welds.push({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, st.key], length: 2 * (p.stiffH + (to - from)), where: t('conn.weld.stiffener'), both: true });
     });
   } else if (p.stiffeners) problems.push(t('conn.warn.stiff-count'));
   // shear lug: a vertical plate under the base plate, in line with the column depth
@@ -1182,7 +1182,7 @@ export function buildGusset(conn, ctx) {
   let outline = null;
   if (ring) { const turn = Math.sign(dot(frame(c0, c1, rot).u, wv)) || 1, l = ring.map(([a, w]) => [a - a0, turn * (w - wm)]); outline = { pts: turn > 0 ? l : reverseLoop(l) }; }
   plates.push({ ...(outline ? { outline } : {}), key: gkey, role: t('conn.role.gusset'), profileName: outline ? plateName(tg, Math.round((top - w0) * 100) / 100) : 'PL' + num(tg) + 'x' + num(Math.round(w1 - w0)), material: p.plateGrade || 'A36', start: c0, end: c1, rotation: rot, position: 'middle', attachTo: conn.support });
-  welds.unshift({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.support, gkey], length: 2 * foot, where: t('conn.weld.gusset') });
+  welds.unshift({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.support, gkey], length: 2 * foot, where: t('conn.weld.gusset'), both: true });
   return { setbacks, plates, holes, bolts, welds, problems: [...new Set(problems)], info: { mode, setback } };
 }
 
@@ -1356,7 +1356,7 @@ export function buildMitre(conn, ctx) {
         const key = conn.id + '.s' + tag + (sg > 0 ? '1' : '2');
         out_.plates.push({ key, role: t('conn.role.mitre-stiffener'), profileName: 'PL' + num(p.stiffT) + 'x' + num(wS), material: p.plateGrade || 'A36',
           start: st, end: en, rotation: rot, position: 'middle', attachTo: P.m.id });
-        out_.welds.push({ conn: conn.id, kind: 'fillet', size: Math.min(p.weld, p.stiffT), between: [P.m.id, key], length: 2 * hS + 4 * wS, where: t('conn.weld.mitre-stiffener') });
+        out_.welds.push({ conn: conn.id, kind: 'fillet', size: Math.min(p.weld, p.stiffT), between: [P.m.id, key], length: 2 * hS + 4 * wS, where: t('conn.weld.mitre-stiffener'), both: true });
       }
     }
   }

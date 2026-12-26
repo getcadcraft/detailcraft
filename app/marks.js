@@ -14,7 +14,7 @@
  * An assembly is a main part (a member) plus the plates welded to it; assemblies share a mark when the
  * main parts share a mark and the attached parts (by mark) sit in the same places, turned the same way (a clip angle with its
  * outstanding leg up or down is not the same assembly). Turns that give the same steel (a square plate by a quarter, a pipe about
- * its axis) count as the same way.
+ * its axis) count as the same way. The welds between its parts count too: kind, size, groove, both sides, all round (weldForm).
  * Plates with an outline (FX.852) are compared by their shape (plate.js canonicalPlate): the same piece gets the same mark
  * however it was drawn, turned or flipped, and different outlines of the same box get different marks. A built-up main part
  * says its assembly's family (asmAs: a tapered welded beam is B, not P).
@@ -146,8 +146,11 @@ function weldCuts(p, v = 'id') {
   if (!p.endBevels) return plate;
   return [...plate, { ends: (v === 'rv' || v === 'ru' ? ['end', 'start'] : ['start', 'end']).map((e) => { const b = p.endBevels[e]; return b ? [b.kind, b.angle, b.depth, b.double ? 2 : 1] : 0; }) }];
 }
-/** What a weld says on the drawings, for the welds that carry a groove or say on which sides they are (connections.js); empty for every other. */
-const weldForm = (w) => (w.open || w.both ? JSON.stringify([w.kind, w.size, w.groove || 0, w.pending ? 1 : 0]) : '');
+/** What a weld says on the drawings: two pieces alike but for it are welded differently. Not its length. */
+export const weldForm = (w) => JSON.stringify([w.kind, w.size, w.groove || 0, w.pending ? 1 : 0, w.both ? 1 : 0, w.allRound ? 1 : 0]);
+/** The welds that counted before every weld did: those of grooved flanges and of moment connections. Marks were kept, and sheets issued, by them alone. */
+export const countedBefore = (w) => !!(w.open || (w.both && (w.moment || w.zone === 0)));
+const oldWeldForm = (w) => (countedBefore(w) ? JSON.stringify([w.kind, w.size, w.groove || 0, w.pending ? 1 : 0]) : '');
 /** A shaped plate's form: the same whichever way it was drawn. Kept per part object. */
 const SHAPE = new WeakMap();
 function shapeOf(p, tol) {
@@ -285,7 +288,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
   const next = (count, pre, taken) => { do count[pre] = (count[pre] || 0) + 1; while (taken.has(pre + count[pre])); return pre + count[pre]; };
   const claim = (list, kind, form, letters) => {
     if (!kept.length) return { marks: new Map(), taken: new Set() };
-    const as = new Map(list.map((g) => [{ print: printOf(form(g)), ids: g.ids, phase: (g.first || g.main).phase || 1, letters: letters(g) }, g])), c = claimKept([...as.keys()], kept, kind, { phased });
+    const as = new Map(list.map((g) => [{ print: printOf(form(g)), old: g.old ? printOf(g.old) : null, ids: g.ids, phase: (g.first || g.main).phase || 1, letters: letters(g) }, g])), c = claimKept([...as.keys()], kept, kind, { phased });
     return { marks: new Map([...c.marks].map(([q, m]) => [as.get(q), m])), taken: c.taken };
   };
   const partKept = claim(ordered, 'part', (g) => ownSig.get(g.ids[0]), (g) => PART_PREFIX[g.mtype]);
@@ -312,11 +315,14 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     asmOf.set(p.id, main);
     if (main !== p.id) { if (!attached.has(main)) attached.set(main, []); attached.get(main).push(p); }
   }
-  const joined = new Map();   // part id → what its welds to the main part say (weldForm)
-  for (const w of built.welds || []) { const f = weldForm(w), id = f && w.between.find((x) => asmOf.get(x) !== x); if (f && id) joined.set(id, [...(joined.get(id) || []), f].sort()); }
-  const asmSig = new Map();
-  for (const p of parts) {
-    if (asmOf.get(p.id) !== p.id) continue;
+  const joined = new Map(), before = new Map();   // part id → what its welds in the assembly say (weldForm; as it was before every weld counted)
+  const say = (m, id, f) => m.set(id, [...(m.get(id) || []), f].sort());
+  for (const w of built.welds || []) {
+    const on = w.between.filter((x) => asmOf.get(x) !== x), f = oldWeldForm(w);
+    if (new Set(w.between.map((x) => asmOf.get(x))).size === 1) for (const id of on) say(joined, id, weldForm(w));   // a site weld is not on the piece
+    if (f && on.length) say(before, on[0], f);
+  }
+  const asmForm = (p, said) => {
     const subs = attached.get(p.id) || [];
     let best = null;
     const turns = turnsOf(p, ownSig.get(p.id), tol);
@@ -324,19 +330,22 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     for (const [k, turn] of turns.entries()) {
       const at = subs.map((s, i) => {
         const c = toLocal(poseOf(p), centerOf(s), p.voff), tp = turn({ ...c, x: alongPart(p, c.x) });
-        return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k], (joined.get(s.id) || []).join()];
+        return [partMark.get(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k], (said.get(s.id) || []).join()];
       }).sort(cmpArr);
       // the places first, how the parts lie after them: assemblies told apart by their places keep the order of their numbers
       const s = JSON.stringify([partMark.get(p.id), at.map((a) => a.slice(0, 4)), at.map((a) => a[4]), ...(at.some((a) => a[5]) ? [at.map((a) => a[5])] : [])]);
       if (best === null || s < best) best = s;
     }
-    asmSig.set(p.id, best);
-  }
+    return best;
+  };
+  const asmSig = new Map();
+  for (const p of parts) if (asmOf.get(p.id) === p.id) asmSig.set(p.id, asmForm(p, joined));
   const agroups = new Map();
   for (const [id, s] of asmSig) {
     if (!agroups.has(s)) agroups.set(s, { sig: s, ids: [], main: built.byId.get(id) });
     agroups.get(s).ids.push(id);
   }
+  if (kept.length) for (const g of agroups.values()) { const old = asmForm(g.main, before); if (old !== g.sig) g.old = old; }
   const fam = (p) => (p.asmAs && attached.has(p.id) && Object.hasOwn(ASM_PREFIX, p.asmAs) ? p.asmAs : mt(p));
   const aordered = [...agroups.values()].sort((a, b) => ph(a.main) - ph(b.main) || TYPE_ORDER[fam(a.main)] - TYPE_ORDER[fam(b.main)] || partMark.get(a.main.id).localeCompare(partMark.get(b.main.id), 'en', { numeric: true }) || (a.sig < b.sig ? -1 : 1));
   const acount = {}, asmKept = claim(aordered, 'asm', (g) => g.sig, (g) => ASM_PREFIX[fam(g.main)]);

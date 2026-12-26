@@ -79,6 +79,7 @@ tongue('en');
 
 // ---- 5. a model that uses none of it: the same marks, drawings, NC, IFC, lists and file as before. The sums were taken with the app as it was
 // before these welds (0.16.0), by this same code; numbers are rounded to 0.001 first.
+// The two sums of the sheets were taken again since: a weld on both sides has its second triangle, and a sheet keeps the prints of its welds.
 {
   const plain = model((tx) => {
     const C = [[0, 0, 0], [6000, 0, 0], [12000, 0, 90], [0, 6000, 90], [6000, 6000, 30]].map(([x, y, r]) => tx.addMember({ type: 'column', profile: 'W12x65', start: [x, y, 0], end: [x, y, 8000], rotation: r })), P = [[0, 0], [6000, 0], [12000, 0], [0, 6000], [6000, 6000]];
@@ -94,8 +95,8 @@ tongue('en');
       ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text), file: sum(m.state.connections) };
   };
   const sample = sampleModel(), BEFORE = {
-    plain: { marks: '56e8a341023c', sheets: 'ac2e2cbb5f2c', shop: '3e01da8df3d3', nc: 'ae18d338f89d', ifc: 'bbe196d54a4c', welds: '0683cfd28224', kiss: '7b5da2ebe2e4', file: 'f8b69a0c5715' },
-    sample: { marks: '11afea7792c4', sheets: 'dd04911ee73b', shop: 'dc2b2478ef1c', nc: '385630643b09', ifc: '6db2f868b65f', welds: 'db52aa4b6732', kiss: '15a9cdbaace5', file: '7539750e58f6' },
+    plain: { marks: '56e8a341023c', sheets: '1ee27778b73e', shop: '3e01da8df3d3', nc: 'ae18d338f89d', ifc: 'bbe196d54a4c', welds: '0683cfd28224', kiss: '7b5da2ebe2e4', file: 'f8b69a0c5715' },
+    sample: { marks: '11afea7792c4', sheets: '92ddc34e2c2c', shop: 'dc2b2478ef1c', nc: '385630643b09', ifc: '6db2f868b65f', welds: 'db52aa4b6732', kiss: '15a9cdbaace5', file: '7539750e58f6' },
   };
   const now = { plain: of(plain), sample: of(sample.state ? sample : new Md.Model(sample)) };
   if (process.argv.includes('--sums')) console.log(JSON.stringify(now));
