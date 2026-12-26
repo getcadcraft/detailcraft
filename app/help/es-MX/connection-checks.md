@@ -2,7 +2,7 @@
 title: Revisar una conexión según EN 1993-1-8
 summary: Escriba las fuerzas en una placa de cortante, placa de extremo, placa base o placa de nudo atornillada y vea revisados sus pernos, placas y soldaduras, o revise todas las conexiones a la vez con las fuerzas del análisis.
 keywords: revisión de conexión, EN 1993-1-8, Eurocódigo 3, cortante en pernos, aplastamiento, desgarro en bloque, placa de cortante, placa de extremo, placa base, anclas, soldadura, JRC, resistencia, utilización, ingeniero
-from: c3197fa0
+from: b686263b
 ---
 
 :::warning
@@ -24,7 +24,7 @@ En una placa de cortante, la tabla empieza por la resistencia del grupo de perno
 |---|---|
 | Placa de cortante | pernos a cortante, aplastamiento en la placa y en el alma de la viga, desgarro en bloque de ambos, cortante y flexión de la placa (el momento es V por la distancia desde la cara de la columna a la línea de pernos) y las soldaduras |
 | Placa de extremo, solo cortante | cortante del alma de la viga, pernos a cortante, aplastamiento en la placa y en la columna, soldaduras del alma |
-| Placa base | concreto bajo la placa, y con momento la sección en T y el concreto juntos; anclas a tensión; cortante en la base por fricción y por las anclas |
+| Placa base | concreto bajo la placa, y con momento la sección en T y el concreto juntos; al levantarse, las anclas a tensión y la flexión de la placa; cortante en la base por fricción y por las anclas |
 | Placa de nudo con angular o pletina atornillados | pernos, aplastamiento en la diagonal y en la placa de nudo, sección bruta y neta de la diagonal, la soldadura al soporte como una fuerza repartida en su longitud |
 
 ### Qué no se revisa
@@ -32,6 +32,7 @@ En una placa de cortante, la tabla empieza por la resistencia del grupo de perno
 - Una placa de extremo que transmite momento (necesita el método de componentes). Dice "no revisado".
 - [Placas de patín](topic:flange-plates), empalmes e ingletes. Dicen "no revisado".
 - Pernos pretensados, conexiones largas, placas de relleno, agujeros sobredimensionados y alargados, efecto palanca, y la columna o la viga a la que se hace la conexión.
+- Al levantarse, la soldadura de la columna a la placa base y el agarre de las anclas en el concreto.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
 - Un tubo ranurado sobre una placa de nudo, o atornillado a ella con una placa en su extremo.
 
