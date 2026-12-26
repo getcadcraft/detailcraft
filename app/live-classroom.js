@@ -16,7 +16,8 @@
  * (noble, the libraries live-crypto.js already uses). The other students receive the commit and cannot open it; they also cannot forge
  * one to the teacher or from the teacher. The teacher's public key comes in the host's own presence, which the server attributes to the
  * host. What is NOT hidden from other students: that a student sent something, when, and how big (the envelope); the room name `s<id>`.
- * While the teacher helps (below), the keys an edit touches (`s<id>/e:42`) are sent in the clear so the server can check versions.
+ * While the teacher helps (below), the keys an edit touches go as keyed marks (`s<id>/<hash>`): the server can check versions, and the
+ * others see that two edits touch the same thing, not what it is.
  *
  * Roles. The teacher is the host (spec § 2). Looking in is read-only: the teacher's own edits are taken back (the Viewer rule). A student
  * is an editor of their own room only: nothing but sealed envelopes ever reaches another student's model, and the envelope for room X
@@ -169,7 +170,7 @@ export class ClassStore {
     let x = this.rooms.get(r);
     if (!x) {
       x = { r, c, name, edits: 0, lastEdit: 0, thumb: null, thumbAt: 0, thumbs: 0, thumbsDropped: 0, snap: null, snapAt: 0, ops: [], opsBytes: 0,
-        parts: null, tsent: 0, big: false, seenI: 0, wantSnap: false, gaps: 0 };
+        parts: null, tsent: 0, big: false, seenI: 0, snapId: 0, wantSnap: false, doubt: false, gaps: 0 };
       this.rooms.set(r, x);
     }
     if (c) x.c = c;
@@ -181,7 +182,7 @@ export class ClassStore {
     const x = this.room(r);
     if (!p || !Array.isArray(p.ops) || !Number.isSafeInteger(p.i) || p.i <= 0) return false;
     if (p.i <= x.seenI) return false;                              // a repeat
-    if (x.seenI && p.i !== x.seenI + 1) { x.gaps++; x.wantSnap = true; }   // an edit we did not see: the copy cannot be trusted, ask for a fresh snapshot
+    if (x.seenI && p.i !== x.seenI + 1) { x.gaps++; x.wantSnap = true; x.doubt = true; }   // an edit we did not see: the copy cannot be trusted, ask for a fresh snapshot
     x.seenI = p.i;
     const size = sizeOfOps(p.ops);
     x.ops.push({ i: p.i, ops: p.ops, size }); x.opsBytes += size;
@@ -207,7 +208,7 @@ export class ClassStore {
     let total = 0; for (let i = 0; i < parts.of; i++) { const d = parts.got.get(i); if (!d) return null; total += d.length; }
     const bytes = new Uint8Array(total); let at = 0;
     for (let i = 0; i < parts.of; i++) { const d = parts.got.get(i); bytes.set(d, at); at += d.length; }
-    return { bytes, enc: parts.enc, upto: parts.upto, tj: parts.tj };
+    return { id: parts.id, bytes, enc: parts.enc, upto: parts.upto, tj: parts.tj };
   }
   /** A decoded snapshot replaces the copy; edits it already contains are dropped, later ones stay. */
   setSnapshot(r, raw, upto, tj) {
@@ -272,14 +273,15 @@ export function attachClassroom(client, view, opts = {}) {
 
   // mode: 'off' (an ordinary Live session: everything passes), 'host', 'pending' (a student before joining), 'in' (a student in the class), 'left'
   let mode = 'off';
+  let unsure = 0;                        // ticks left to wait for the host's presence, which says whether this is a class room
   let keys = null;                       // { sk, pk }
   const pairs = new Map();               // "c|dir" → key
   const store = new ClassStore({ now });
   const keep = new Map();                // x → { ops } the plain ops of this window's own sealed edits
-  let xid = 0, opsSent = 0, tcount = 0, tApplied = 0, sinceSnap = 0, snapId = 0;
+  let xid = 0, opsSent = 0, tApplied = 0, sinceSnap = 0, snapId = 0;
   let looking = null, helping = false, own = null, helperOn = false, hostName = '';
   let thumbDirty = true, thumbAt = 0, thumbBusy = false, lastThumbMs = 0;
-  let big = false;
+  let big = false, owed = false;         // owed: the teacher's key had not come when the first copy was to go
   const stash = new Map();               // room → sealed ops that arrived before the student's key did
 
   const modelOps = (ops) => ops.filter((o) => !isClsOp(o));
@@ -308,20 +310,28 @@ export function attachClassroom(client, view, opts = {}) {
   const origRecord = client.record;
   client.record = function record(cm, p, inv) { if (p && p.kind === 'cls' || mode === 'host' && !helping) return undefined; return origRecord.call(this, cm, p, inv); };
   offs.push(() => { client.record = origRecord; });
-  // Until the host's snapshot is in, this window does not know whether it is a class room's: what was edited while waiting is held back.
+  // Until the host's snapshot is in (or, without one, his presence), this window does not know whether it is a class room's: what was edited while waiting is held back.
   const origSend = client.sendEdit;
   let held = false;
-  client.sendEdit = function sendEdit(p) { if (mode === 'off' && client.loading) { held = true; return undefined; } return origSend.call(this, p); };
+  client.sendEdit = function sendEdit(p) { if (mode === 'off' && (client.loading || unsure)) { held = true; return undefined; } return origSend.call(this, p); };
   offs.push(() => { client.sendEdit = origSend; });
-  offs.push(client.on('status', ({ status }) => { const go = held && status === 'live'; held = false; if (go) for (const p of client.pending) if (!p.by || p.by === client) client.sendEdit(p); }));
+  const letGo = () => { const go = held; held = false; if (go) for (const p of client.pending) if (!p.by || p.by === client) client.sendEdit(p); };
+  offs.push(client.on('loaded', () => { unsure = 0; }));
+  offs.push(client.on('status', ({ status }) => { if (status !== 'live') held = false; else if (!unsure) letGo(); }));   // cut off meanwhile: the next welcome sends them
   /** The session's undo starts afresh: what it held is of another file, or of before the class room (and would go out readable). */
   const freshUndo = () => { client.undoStack = []; client.redoStack = []; };
   function sendQuiet(ops, touched) {
+    if (client.role === 'viewer') return;                            // who may only look sends nothing: the session would refuse it
     const p = { n: ++client.n, label: '', ops, inverse: [], touched: touched || [{ k: 'room:' + (mode === 'host' ? looking || '' : myRoom()), m: 'r' }], applied: true, kind: 'cls', of: null, sent: false };
     client.pending.push(p); client.sendEdit(p);
   }
+  /** What an edit touches, named by keyed marks: the two of them see that it is the same thing, the others do not see what. */
   const helpTouched = (room, ops) => {
-    let t = []; try { t = (inner.touched(ops) || []).map((x) => Object.assign({}, x, { k: room + '/' + x.k })); } catch { t = []; }
+    let t = [];
+    try {
+      const key = keyFor(Number(room.slice(1)), 's2t'), mark = (s) => hex(need().sha256(new Uint8Array([...key, ...te.encode(s)]))).slice(0, 24);
+      t = (inner.touched(ops) || []).map((x) => Object.assign({}, x, { k: room + '/' + mark(x.k) }, x.f ? { f: mark(x.f) } : {}));
+    } catch { t = []; }
     return t.length ? t : [{ k: 'room:' + room, m: 'r' }];
   };
   /** An edit of the model, sealed: plain ops kept here, sealed ones on the wire. Returns the wire op, or null (no key yet). */
@@ -335,9 +345,8 @@ export function attachClassroom(client, view, opts = {}) {
     let sealedB = null;
     Object.defineProperty(op, 'b', { enumerable: true, get() {
       if (sealedB) return sealedB;
-      const payload = dir === 's' ? { k: 'O', i: ++opsSent, ops: innerOps } : { k: 'O', j: ++tcount, ops: innerOps };
+      const payload = dir === 's' ? { k: 'O', i: ++opsSent, ops: innerOps } : { k: 'O', j: store.onTeacherOps(room, innerOps), ops: innerOps };   // counted for each student
       sealedB = sealPayload(studentC, dir, payload) || new Uint8Array(0);
-      if (dir === 't') store.onTeacherOps(room, innerOps);
       if (dir === 's') { sinceSnap++; thumbDirty = true; }
       return sealedB;
     } });
@@ -360,7 +369,7 @@ export function attachClassroom(client, view, opts = {}) {
         emit('readonly', { room: looking });
         return null;
       }
-    } else if (mode !== 'in') return null;                          // pending / left: stays in this window, shared with no one
+    } else if (mode !== 'in' || client.role === 'viewer') return null;   // pending / left, or may only look: stays in this window, shared with no one
     const c = sharedC(); if (!c) return null;
     const dir = sharedDir();
     const fwd = sealedEdit(c, dir, step.ops);
@@ -440,6 +449,7 @@ export function attachClassroom(client, view, opts = {}) {
 
   // ---- what arrives from someone else ------------------------------------------------------------------------------------------
   function foreign(o) {
+    if (stash.has(o.r)) { stashFor(o); return; }                       // after what waits for a key: an older copy must not come in after a newer one
     if (mode === 'host') {
       if (o.d !== 's') return;
       const c = Number(String(o.r).slice(1));
@@ -470,13 +480,17 @@ export function attachClassroom(client, view, opts = {}) {
     } else if (plain.k === 'T') {
       if (store.onThumb(o.r, plain)) emit('change');
     } else if (plain.k === 'B') {                                      // the student says the file is too large to copy
-      room.big = true; room.snap = null; room.ops = []; room.opsBytes = 0; emit('change');   // a stale copy must not be looked at
+      room.big = true; room.wantSnap = false; room.snap = null; room.ops = []; room.opsBytes = 0; emit('change');   // a stale copy must not be looked at
     }
   }
   async function finishSnapshot(r, done) {
     let raw = done.bytes;
     if (done.enc === 'deflate') { try { raw = await inflate(raw); } catch { return; } }
+    const x = store.room(r);
+    if (done.id < x.snapId) return;                                    // a newer one was unpacked first
+    x.snapId = done.id;
     store.setSnapshot(r, raw, done.upto, done.tj);
+    if (x.doubt && done.tj >= x.tsent) { x.doubt = false; if (looking === r) { try { showCopy(r); } catch { /* the copy stays as it was */ } } }
     emit('change');
   }
   function askSnapshot(c) {
@@ -489,7 +503,12 @@ export function attachClassroom(client, view, opts = {}) {
     if (p.k === 'O' && Array.isArray(p.ops) && Number.isSafeInteger(p.j) && p.j > tApplied) {
       tApplied = p.j;
       try { inner.apply(p.ops, 'remote'); thumbDirty = true; } catch { /* the file no longer takes it */ }
-    } else if (p.k === 'H') { helperOn = !!p.on; freshUndo(); if (!helperOn) setTimeout(sendSnapshot, 0); emit('helper', { on: helperOn, name: hostName }); emit('change'); }
+    } else if (p.k === 'H') {
+      helperOn = !!p.on; freshUndo();
+      if (!helperOn) setTimeout(sendSnapshot, 0);
+      else for (const e of [...client.pending].reverse()) if (!e.applied) wrapped.apply(e.inverse, 'rollback');   // what waits comes after the teacher's
+      emit('helper', { on: helperOn, name: hostName }); emit('change');
+    }
     else if (p.k === 'R') setTimeout(sendSnapshot, 0);   // once the edits waiting are back in the file
   }
   function retryStash() {
@@ -518,17 +537,19 @@ export function attachClassroom(client, view, opts = {}) {
     mode = 'pending'; inner.__pendingSince = now(); client.pending = []; freshUndo();
     const h = hostPeer(); hostName = h ? clean(h.p.name, 24) : '';
     emit('notice', { name: hostName || T('live.cr.someone') }); emit('change');
-    try { await loadCrypto(); keys = newKeyPair(); publish(); } catch (e) { emit('error', e); }
+    try { await ownKeys(); publish(); } catch (e) { emit('error', e); }
   }
+  /** One pair of keys, also when somebody joins while they are being made: the teacher is told of one, and cannot open what another sealed. */
+  const ownKeys = async () => { await loadCrypto(); keys = keys || newKeyPair(); };
   async function accept() {
     if (mode !== 'pending') return false;
-    if (!keys) { await loadCrypto(); keys = newKeyPair(); }
-    mode = 'in'; opsSent = 0; tcount = 0; tApplied = 0; sinceSnap = 0; thumbDirty = true;
+    await ownKeys(); if (mode !== 'pending') return false;
+    mode = 'in'; opsSent = 0; tApplied = 0; sinceSnap = 0; thumbDirty = true;
     publish();
     // the teacher's key may not have reached us yet: wait for it before the first sealed message
     let tries = 0;
     while (!keyFor(client.c, 't2s') && tries++ < 100) await new Promise((r) => setTimeout(r, 30));
-    sendSnapshot(); sendThumb(true);
+    owed = !keyFor(client.c, 't2s'); sendSnapshot(); sendThumb(true);
     emit('change');
     return true;
   }
@@ -547,11 +568,11 @@ export function attachClassroom(client, view, opts = {}) {
       return;
     }
     big = false;
-    const upto = opsSent, tj = tApplied;
+    const upto = opsSent, tj = tApplied, id = ++snapId;
     let data = raw, enc = '';
     if (raw.length > 4096 && typeof CompressionStream !== 'undefined') { try { data = await deflate(raw); enc = 'deflate'; } catch { data = raw; enc = ''; } }
     sinceSnap = 0;
-    const id = ++snapId, of = Math.max(1, Math.ceil(data.length / CHUNK));
+    const of = Math.max(1, Math.ceil(data.length / CHUNK));
     for (let i = 0; i < of; i++) {
       const b = sealPayload(client.c, 's', { k: 'S', id, i, of, enc, upto, tj, data: data.subarray(i * CHUNK, (i + 1) * CHUNK) });
       if (!b) return;
@@ -600,6 +621,7 @@ export function attachClassroom(client, view, opts = {}) {
     if (others().length) return { ok: false, reason: 'busy' };
     await loadCrypto(); keys = newKeyPair();
     mode = 'host'; store.clear(); publish();
+    client.savedFile('sha256:none');                                 // no file has this mark: who comes with the one saved before gets the marker, not what was changed since
     emit('change');
     return { ok: true };
   }
@@ -632,14 +654,17 @@ export function attachClassroom(client, view, opts = {}) {
     if (!looking) { try { own = inner.snapshot(); } catch { return { ok: false, reason: 'own' }; } }
     globalThis.ccClassLookIn = { room: r, name: room.name };   // before the copy comes in: the app must neither save nor autosave it as its own
     try {
-      inner.load(cp.snap, 0);
-      for (const ops of cp.ops) inner.apply(ops, 'remote');
-      if (inner.afterApply) inner.afterApply({ commits: 1 });
+      showCopy(r);
     } catch (e) { if (own) { try { inner.load(own, 0); } catch { /* nothing more to do */ } } own = null; looking = null; globalThis.ccClassLookIn = null; return { ok: false, reason: 'load' }; }
     looking = r; helping = false; freshUndo();
     const f = globalThis.ccLiveFollow; if (f && f.follow) f.follow(room.c);
     emit('change');
     return { ok: true };
+  }
+  function showCopy(r) {
+    const cp = store.copy(r); inner.load(cp.snap, 0);
+    for (const ops of cp.ops) inner.apply(ops, 'remote');
+    if (inner.afterApply) inner.afterApply({ commits: 1 });
   }
   function backToClass() {
     if (!looking) return;
@@ -662,6 +687,7 @@ export function attachClassroom(client, view, opts = {}) {
   function helpOff() {
     if (!helping) return;
     const room = store.rooms.get(looking); helping = false; freshUndo();
+    if (room) room.doubt = true;                                     // an edit of each may have crossed: the student's next copy says how it ended
     if (room) { const b = sealPayload(room.c, 't', { k: 'H', on: 0 }); if (b) sendQuiet([wireOp(looking, 't', 'H', b)], [{ k: 'room:' + looking, m: 'r' }]); }
     emit('change');
   }
@@ -670,25 +696,33 @@ export function attachClassroom(client, view, opts = {}) {
   function tick() {
     if (mode === 'off') {
       const h = hostPeer(), pr = h ? (rawPresence(h.c) || {}).cls : null;
-      if (pr && pr.on === 1 && client.role !== 'host' && client.welcomed) enterPending();     // a log catch-up joiner never saw the marker
+      if (pr && pr.on === 1 && client.role !== 'host' && client.welcomed) { unsure = 0; held = false; enterPending(); }     // a log catch-up joiner never saw the marker
+      else if (unsure && client.welcomed && (h && rawPresence(h.c) || !--unsure)) { unsure = 0; letGo(); }
       return;
     }
     publish();
     if (stash.size) retryStash();
     if (mode === 'in') {
       const h = hostPeer(); if (h) hostName = clean(h.p.name, 24);
+      if (owed && keyFor(client.c, 't2s')) { owed = false; sendSnapshot(); }
       sendThumb();
     }
-    if (mode === 'host') emit('tick');
+    if (mode === 'host') { for (const { c, p } of others()) if (p.role !== 'viewer' && (store.rooms.get(roomOf(c)) || {}).wantSnap) askSnapshot(c); emit('tick'); }
   }
   const h = timers.set(tick, 1000);
   offs.push(() => timers.clear(h));
-  offs.push(client.on('welcome', ({ }) => {
+  let known = false, looks = false;
+  offs.push(client.on('welcome', (b) => {
+    // in with the file the host saved: no marker comes, and the host's presence says a moment later what this is
+    if ((!known || unsure) && mode === 'off' && b.catchup === 'log' && client.role !== 'host') unsure = 3;
+    known = true; looks = client.role === 'viewer';
     if (mode === 'in') { setTimeout(sendSnapshot, 0); }          // after a drop the teacher may have missed a stretch: a fresh copy
     emit('change');                                               // the role is known now: the teacher's button can show
   }));
   // the server hands a newcomer no earlier presence: the host says again, once, when someone arrives
-  offs.push(client.on('peer', (p) => { if (mode === 'host' && p && p.state === 'in') publish(true); emit('change'); }));
+  offs.push(client.on('peer', (p) => { if (p && p.state === 'in' && (mode === 'host' || mode !== 'off' && p.role === 'host')) publish(true); emit('change'); }));
+  // may edit from now on: the teacher gets the file
+  offs.push(client.on('peer', () => { const may = looks && client.role !== 'viewer'; looks = client.role === 'viewer'; if (may && mode === 'in') setTimeout(() => { sendSnapshot(); sendThumb(true); }, 0); }));
   offs.push(client.on('status', () => { if (client.final && mode === 'host') backToClassSilently(); }));   // left, lost or removed: the own file comes back as when it ends
   offs.push(client.on('ended', () => { if (mode === 'host') backToClassSilently(); mode = mode === 'off' ? 'off' : mode; emit('change'); }));
   function backToClassSilently() { if (looking) { looking = null; helping = false; if (own) { try { inner.load(own, 0); } catch { /* ended */ } own = null; } globalThis.ccClassLookIn = null; } }
