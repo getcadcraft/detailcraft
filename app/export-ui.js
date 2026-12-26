@@ -68,11 +68,11 @@ export function mountExports(ctx) {
    * no room for the part mark.
    */
   function ncFiles() {
-    const files = [], skipped = [], unmarked = [], unsigned = [];
+    const files = [], skipped = [], bought = boughtMarks(), unmarked = [], unsigned = [];
     for (const row of ctx.marks.parts) {
       const part = ctx.built.byId.get(row.ids[0]);
       const why = ncRefusal(part);
-      if (why) { skipped.push(row.mark); continue; }
+      if (why) { if (!part.bought) skipped.push(row.mark); continue; }
       const info = { order: ctx.model.state.name, mark: row.mark, count: row.count, phase: String(part.phase || 1) };
       if (ctx.settings.ncMarks) {
         const ko = markOutlines(row.ids, ctx.built);
@@ -83,17 +83,19 @@ export function mountExports(ctx) {
       if (info.sign && !/^SI\r$/m.test(data)) unsigned.push(row.mark);
       files.push({ name: row.mark + '.nc1', data });
     }
-    return { files, skipped, unmarked, unsigned };
+    return { files, skipped, bought, unmarked, unsigned };
   }
+  /** The marks of grating: bought to size, so no file cuts it. */
+  const boughtMarks = () => ctx.marks.parts.filter((r) => ctx.built.byId.get(r.ids[0]).bought).map((r) => r.mark);
   /** What the person is told about the marks with no file, with no plate outlines and with no part mark in it. */
-  const ncNotes = (made) => [['skipped3', made.skipped], ['unmarked', made.unmarked], ['unsigned', made.unsigned]].map(([k, marks]) => (marks.length ? ' ' + tr('app.export.nc.' + k, { marks: marks.join(', ') }) : '')).join('');
+  const ncNotes = (made) => [['skipped3', made.skipped], ['bought', made.bought], ['unmarked', made.unmarked], ['unsigned', made.unsigned]].map(([k, marks]) => (marks?.length ? ' ' + tr('app.export.nc.' + k, { marks: marks.join(', ') }) : '')).join('');
   // 0.8 round 3 (EG.40): "Send NC to a machine…". Studio's desktop shell offers `window.ccSendToMachine({ app, kind, files: [{ name, bytes }], note }) → Promise<{ ok, sent, error? }>`
   // (the dialog that picks the machine, studio_PART_3) and the bridge `cadcraftDesktop.machines`; without both the button stays hidden. Files are uploaded, never started from here.
   const machinesReady = () => !!(window.ccSendToMachine && window.cadcraftDesktop && window.cadcraftDesktop.machines);
   async function sendNc() {
     if (!machinesReady()) { print(tr('ncsend.none')); return; }
     const made = ncFiles(), { files } = made;
-    if (!files.length) { print(tr(ctx.built.parts.length ? 'app.export.nc.none2' : 'app.export.nothing')); return; }
+    if (!files.length) { print(tr(ctx.built.parts.length ? 'app.export.nc.none2' : 'app.export.nothing') + ncNotes(made)); return; }
     const enc = new TextEncoder();
     try {
       const r = await window.ccSendToMachine({ app: 'detailcraft', kind: 'nc1', files: files.map((f) => ({ name: f.name, bytes: typeof f.data === 'string' ? enc.encode(f.data) : f.data })), note: ctx.model.state.name });
@@ -129,7 +131,7 @@ export function mountExports(ctx) {
   }
   function exportNc1() {
     const made = ncFiles(), { files } = made;
-    if (!files.length) { print(tr(ctx.built.parts.length ? 'app.export.nc.none2' : 'app.export.nothing')); return; }
+    if (!files.length) { print(tr(ctx.built.parts.length ? 'app.export.nc.none2' : 'app.export.nothing') + ncNotes(made)); return; }
     download(safeName() + ' NC.zip', new Blob([zip(files)], { type: 'application/zip' }));
     print(tr('app.export.nc.done', { n: files.length }) + ncNotes(made) + ' ' + tr('app.export.nc.check'));
   }
@@ -147,9 +149,9 @@ export function mountExports(ctx) {
   /** FX.852: one DXF per plate mark, the true outline and holes at full size, zipped. */
   function exportCutDxf() {
     const files = cutFiles(ctx.built, ctx.marks);
-    if (!files.length) { print(tr('app.export.cutdxf.none')); return; }
+    if (!files.length) { print(tr('app.export.cutdxf.none') + ncNotes({ bought: boughtMarks() })); return; }
     download(safeName() + ' DXF.zip', new Blob([zip(files)], { type: 'application/zip' }));
-    print(tr('app.export.cutdxf.done', { n: files.length }));
+    print(tr('app.export.cutdxf.done', { n: files.length }) + ncNotes({ bought: boughtMarks() }));
   }
   function exportBom() {
     const t = bomTables(ctx.marks, ctx.built.bolts);

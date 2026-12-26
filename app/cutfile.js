@@ -7,7 +7,7 @@
  *       contours the same way; layer HOLES: one CIRCLE per round hole; layer PREP (only when the plate has an edge preparation or a cone
  *       hole, FX.1153/1154): TEXT notes with the values, nothing to cut. Nothing else is in the file (no border), so a
  *       cutting program takes every entity as a cut.
- *   cutFiles(built, marks) → [{ name: '<mark> t<thickness> <material> x<count>.dxf', data }] for every plate mark.
+ *   cutFiles(built, marks) → [{ name: '<mark> t<thickness> <material> x<count>.dxf', data }] for every plate mark but grating, which is bought.
  */
 import { outlineOf } from './plate.js';
 import { dxfNotes } from './prep.js';   // FX.1153/FX.1154: edge preparation and cone notes
@@ -54,7 +54,7 @@ export function cutFiles(built, marks) {
   const files = [];
   for (const row of marks.parts) {
     const part = built.byId.get(row.ids[0]);
-    if (!part || part.profile.kind !== 'PL' || part.type !== 'plate') continue;
+    if (!part || part.profile.kind !== 'PL' || part.type !== 'plate' || part.bought) continue;
     const name = [safe(row.mark), 't' + safe(part.profile.t), safe(part.material), 'x' + row.count].filter(Boolean).join(' ') + '.dxf';
     files.push({ name, data: plateDxf(part, row.mark) });
   }

@@ -102,7 +102,7 @@ export function kissFile(state, built, marks, { metric = kissMetric(built), date
   };
   const weldsOf = (main) => built.welds.filter((w) => w.between.includes(main.id) || w.between.some((id) => marks.asmOf.get(id) === main.id));
   const dline = (dwg, rev, asm, mark, qty, part) => {
-    const [type, size] = kissShape(part.profile, metric);
+    const [type, size] = part.bought ? ['MI', part.profileName.toUpperCase().replaceAll(' X ', 'X')] : kissShape(part.profile, metric);   // grating is no plate; the field has 24 places
     put('D', clean(dwg, 30), clean(rev, 5), clean(asm, 16), clean(mark, 16), Math.round(qty), type, clean(size, 24), grade(part.material), f2(cutLength(part)), '', clean(part.role || ROLE[part.type], 40),
       clean(part.name || part.role || ROLE[part.type], 30), '', W(part.weight), '', part.profile.kind === 'PL' ? area((part.outline ? outlineArea(part.outline) : part.profile.b * part.length) / 1e6) : '');
   };

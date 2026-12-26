@@ -1676,6 +1676,8 @@
   "app.bars.note.bs": "Concrete {m3} m³. Bends: BS 8666:2020 minimum radius; hook legs = the minimum end projection P; cut lengths by its shape code formulas. Bars: {source}.",
   "nc.refusal.tube-holes": "{profile} (round HSS) has holes: DSTV export does not write holes in round tubes yet.",
   "nc.refusal.profile": "DSTV export does not know the profile {profile}.",
+  "nc.refusal.bought": "{profile} is bought to size, not cut here: it has no NC file, cutting file or shop drawing.",
+  "app.export.nc.bought": "No file for grating, which is bought to size and not cut here: {marks}.",
   "nc.refusal.cope": "{profile} ({kind}) has a cope: DSTV export writes copes on I-shapes, channels and rectangular HSS only.",
   "app.export.nc.none2": "None of the parts can go to an NC file.",
   "app.export.nc.skipped2": "Not written (an angle or round tube with a cope): {marks}.",

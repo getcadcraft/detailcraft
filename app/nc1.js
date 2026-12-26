@@ -89,6 +89,7 @@ function bendLines(bends, room) {
 const CODE = { I: 'I', C: 'U', L: 'L', RHS: 'M', CHS: 'RO', PL: 'B' };
 export function ncRefusal(part) {
   const k = part.profile.kind;
+  if (part.bought) return t('nc.refusal.bought', { profile: part.profileName });   // grating: the plate it is drawn as is not a piece to cut
   const KIND = { L: 'nc.kind.l', CHS: 'nc.kind.chs' };
   if ((k === 'L' || k === 'CHS') && (part.cuts || []).some((c) => c.kind === 'cope')) return t('nc.refusal.cope', { profile: part.profileName, kind: t(KIND[k]) });
   if (part.endCuts && k !== 'I') return t('nc.refusal.endcut', { profile: part.profileName });

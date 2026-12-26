@@ -11,13 +11,13 @@ Plant steel makes the frames of a process plant from a few numbers. Open it with
 ## What each one makes
 
 - **Pipe rack**: columns on two lines, a beam across at each frame on every tier, longitudinal struts between the frames, and braces in the bays you choose (cross, K or one diagonal, on one side or both). You can add a cantilever, choose pinned or fixed bases, and ask for moment connections across the rack. For each tier you can type the pipe load in kN per meter; it goes into the frame analysis as a load on the tier beams.
-- **Platform**: main beams and joists on a grid of spans, columns at the corners, at every grid point, or none (the platform then hangs off steel that is already there), and a deck of grating or chequer plate. Grating is drawn as the solid plate of the same weight (bearing bar depth times thickness, over the pitch); the cut list says so. An opening that covers a whole deck cell takes that panel out.
+- **Platform**: main beams and joists on a grid of spans, columns at the corners, at every grid point, or none (the platform then hangs off steel that is already there), and a deck of grating or chequer plate. Grating is drawn as the solid plate of the same weight (bearing bar depth times thickness, over the pitch); the cut list says so. It is named by its bars (Grating 30x3/30 x 2980: depth x thickness / pitch x width) and bought to size: it has a mark and a weight, and no NC file, cutting file or shop drawing. An opening that covers a whole deck cell takes that panel out.
 - **Guard rail**: top rail, midrail, an optional knee rail, posts and a toe plate round the edges you tick on a platform. A ladder on the same platform opens its own gap; type more gaps for gates.
 - **Fixed ladder**: two stiles and rungs from a bottom level up to the landing, stiles carried above it, with an optional cage.
 
 ## Members, parts and what you can do with them
 
-A rack's and a platform's beams, columns and braces are **ordinary members**. They take connections, marks, shop sheets, NC files, IFC and the frame analysis like members you drew. Guard rails, ladders and deck panels are parts the model makes from their settings; they get marks **hr**, **ld** and **p** (assemblies HR, LD and P) and their own shop and assembly sheets.
+A rack's and a platform's beams, columns and braces are **ordinary members**. They take connections, marks, shop sheets, NC files, IFC and the frame analysis like members you drew. Guard rails, ladders and deck panels are parts the model makes from their settings; they get marks **hr**, **ld** and **p** (assemblies HR, LD and P) and their own shop and assembly sheets; grating has no shop sheet.
 
 Press {{ui:Place and connect it}} to run the connection autopilot on the new members: shear tabs where a beam meets a column, base plates, and gussets where a brace lands. It is the same autopilot as Connect, with the pipe loads you typed as the end shear. Joints between a joist and a main beam are not made.
 
