@@ -44,7 +44,8 @@ import { reportData, reportTables, reportCsv, totalDirection, KN, KNM } from './
 import { reportPdf } from './frame-pdf.js';
 import { toCraftScript } from './frame-craft.js';
 import { generateCombos, madeNotes } from './frame-combos.js';
-import { cleanDesign, checkFrame, designTables, deflRows, utilByPart, jointsOf, partDeflection, utilRamp, GRADES, DEFAULT_GRADE } from './frame-design.js';
+import { cleanDesign, checkFrame, designTables, deflRows, utilByPart, jointsOf, partDeflection, utilRamp, lengthsText, GRADES, DEFAULT_GRADE } from './frame-design.js';
+import { resultText } from './frame-status.js';
 import { cleanConcrete } from './frame-concrete.js';
 import { PLATE_MODES, plateTables } from './plate-draw.js';
 import { concretePanel } from './frame-concrete-panel.js';
@@ -707,7 +708,8 @@ export function framePanel(host) {
     if (r && r.factor !== null) out.push(note(t(r.bounded === false ? 'frame.break.reserve-unbounded' : 'frame.break.reserve', { f: Number(r.factor.toPrecision(3)) }), { 'data-fa-break-reserve': '' }));
     out.push(table([t('frame.break.col-what'), t('frame.des.util'), t('frame.break.col-factor'), t('frame.des.state')], [1, 2], res.findings.map((f) => el('tr', { 'data-fa-break-row': f.kind + ':' + (f.failing ? 'fail' : 'ok') },
       el('td', {}, t('frame.break.kind-' + f.kind) + ': ' + (f.subject.label || f.subject.id)), el('td', { className: 'n' }, f.util === null || f.util === undefined ? '' : pct(f.util)),
-      el('td', { className: 'n' }, f.factor === null || f.factor === undefined ? '' : Number(f.factor.toPrecision(3)) + ' ×'), td(f.failing ? t('frame.des.st.fail') : t('frame.des.st.ok')))), { 'data-fa-break-table': '' }));
+      el('td', { className: 'n' }, f.factor === null || f.factor === undefined ? '' : Number(f.factor.toPrecision(3)) + ' ×'), td(t('frame.des.st.' + (f.failing ? 'fail' : f.status || 'ok'))))), { 'data-fa-break-table': '' }));
+    out.push(note(t('frame.des.counts-text', { n: res.counts.checked, partial: res.counts.partial, bad: res.counts.failed, skip: res.counts.notChecked, combos: res.counts.combos }), { 'data-fa-break-counts': '' }));
     if (res.notChecked.length) out.push(note(t('frame.break.not-checked', { n: res.notChecked.length })));
     out.push(note(t(res.secondOrder ? 'frame.break.limits-second' : 'frame.break.limits')));
     return el('div', { className: C.block + ' fa-break' }, ...out);
@@ -780,7 +782,7 @@ export function framePanel(host) {
     if (bent.length) out.push(note(t('frame.des.defl-over', { n: bent.length, lim: res.design.deflLimit, list: bent.slice(0, 8).map((m) => (host.member(m.defl.part)?.label || m.defl.part) + ' (' + pct(m.defl.ratio) + ')').join(', ') }), { className: C.note + ' fa-warn', 'data-fa-des-defl': '' }));
     const rows = [...res.members.entries()].sort((x, y) => (y[1].util ?? -1) - (x[1].util ?? -1));
     const idOf = (k) => { for (const [id, list] of result.frame.parts) if (list.some((q) => q.k === k)) return id; return null; };
-    out.push(table([t('frame.rep.member'), t('frame.rep.section'), t('frame.des.util'), t('frame.des.state'), t('frame.des.governs'), t('frame.des.set')], [2], rows.map(([k, m]) => {
+    out.push(table([t('frame.rep.member'), t('frame.rep.section'), t('frame.des.util'), t('frame.des.state'), t('frame.des.governs'), t('frame.des.set'), t('frame.des.len-both') + ' (mm)'], [2, 6], rows.map(([k, m]) => {
       const id = idOf(k), lab = id ? host.member(id)?.label || id : m.id;
       const rgb = m.util === null ? null : utilRamp(m.util).map((v) => Math.round(v * 255)).join(',');
       return el('tr', { 'data-fa-des-row': m.status },
@@ -788,8 +790,9 @@ export function framePanel(host) {
         td(m.section),
         el('td', { className: 'n' }, rgb ? el('span', { className: 'fa-util', style: '--fa-util:rgb(' + rgb + ')' }, pct(m.util)) : ''),
         td(t('frame.des.st.' + m.status)),
-        td(m.status === 'not-checked' ? t('frame.des.why.' + m.why) : t('frame.des.check.' + m.check.id) + ' · ' + m.check.clause + (m.partial?.length ? ' · ' + t('frame.des.partial', { why: t('frame.des.why.' + m.partial[0]) }) : '')),
-        td(m.status === 'not-checked' ? '' : (m.sets.find((q) => q.set === m.set)?.name || '')));
+        td(resultText(m, t)),
+        td(m.status === 'not-checked' ? '' : (m.sets.find((q) => q.set === m.set)?.name || '')),
+        td(lengthsText(m)));
     }), { 'data-fa-des-table': '' }));
     out.push(note(t('frame.des.signs')));
     return el('div', { className: C.block + ' fa-design' }, ...out);

@@ -55,7 +55,7 @@ export async function breakFrame(model, design, { B, connections = [], secondOrd
   const checked = chk.members.filter((m) => m.util !== null).sort((a, b) => b.util - a.util);
   checked.forEach((m, i) => {
     if (i > 0 && m.util <= 1) return;
-    findings.push({ id: 'member:' + m.id, kind: 'member', subject: { kind: 'member', id: m.id, label: m.ref || m.id }, util: m.util, factor: m.util > 0 ? 1 / m.util : null, failing: m.util > 1,
+    findings.push({ id: 'member:' + m.id, kind: 'member', subject: { kind: 'member', id: m.id, label: m.ref || m.id }, util: m.util, factor: m.util > 0 ? 1 / m.util : null, failing: m.util > 1, status: m.status,
       what: { section: m.section, set: m.set, check: m.check && m.check.id, at: m.check && Number.isFinite(m.check.x) ? Math.round(m.check.x) : null },
       clause: m.check && m.check.clause, where: undefined });
   });
@@ -112,5 +112,5 @@ export async function breakFrame(model, design, { B, connections = [], secondOrd
     ...conn.filter((c) => c.util > 1).map((c) => ({ kind: 'connection', id: c.id, level: 'fail' })),
     ...(conn[0] && conn[0].util <= 1 ? [{ kind: 'connection', id: conn[0].id, level: 'weakest' }] : []),
   ];
-  return { ok: true, secondOrder: !!sol.secondOrder, code: chk.code, edition: chk.edition, findings: ranked, combo: gov, combos, members: checked, reserve, connections: conn, notChecked, highlight };
+  return { ok: true, secondOrder: !!sol.secondOrder, code: chk.code, edition: chk.edition, findings: ranked, combo: gov, combos, counts: { ...chk.counts, combos: chk.combos }, members: checked, reserve, connections: conn, notChecked, highlight };
 }

@@ -2,7 +2,7 @@
 title: Comprobar miembros de acero según una norma de cálculo
 summary: Genere combinaciones de carga a partir de ASCE 7 o EN 1990, compruebe cada perfil en I de acero según AISC 360 o EN 1993-1-1 y vea cuánta capacidad utiliza cada miembro. Es una ayuda hasta que un ingeniero la haya revisado.
 keywords: cálculo, comprobación de cálculo, cálculo de acero, aprovechamiento, utilización, capacidad, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocódigo, combinaciones de carga, LRFD, Anexo Nacional, pandeo, pandeo lateral por torsión, cortante, flexión, interacción, estructural, estudiantes, ingeniero
-from: bbff95fd
+from: 1015c276
 ---
 
 Después de ejecutar el análisis, el bloque {{ui:Design checks}} de la pestaña {{ui:Analysis}} convierte sus esfuerzos en un veredicto para cada miembro de acero: qué parte de su capacidad utiliza la combinación más desfavorable.
@@ -35,11 +35,21 @@ Las comprobaciones, con la cláusula que siguen (figuran en el informe):
 - tracción, compresión con pandeo por flexión y por torsión, flexión respecto a los dos ejes con pandeo lateral por torsión, cortante y flexión con axil;
 - flecha de las combinaciones de servicio frente al {{ui:Deflection limit}} que fije (L/360 para empezar; es un valor del proyecto, no de la norma).
 
-**Longitudes.** La longitud arriostrada es una fracción de cada tramo analizado (1 = sin arriostrar); los arriostramientos se toman equidistantes desde el inicio. Los factores K multiplican la longitud para el pandeo. Una unión en la que llega otro miembro divide un miembro, y cada tramo se comprueba por su propia longitud, como arriostrado allí. Un punto en el que solo actúa una carga no arriostra nada.
+**Longitudes.** Un miembro está sujeto donde hay un apoyo, un forjado u otro miembro que lo cruza (a 60° o menos de la perpendicular) y que a su vez está sujeto o unido más allá, y **solo en esa dirección**: una viga que llega a media altura de un pilar por un lado acorta su longitud de pandeo en ese sentido, no en el otro. Un punto en el que solo actúa una carga no sujeta nada. La longitud arriostrada es una fracción de la longitud entre dos puntos sujetos (1 = sin otros arriostramientos); los arriostramientos se toman equidistantes desde el primero. Los factores K multiplican la longitud para el pandeo. La tabla y el informe muestran las longitudes usadas. No se verifica si esos miembros lo sujetan de verdad: un ingeniero debe confirmar las longitudes y K. La cabeza de un pilar a la que llega una viga no se toma como libre, aunque nada la sujete en el otro sentido, y tampoco un pórtico que puede desplazarse: escriba K para ellos.
 
 ## Qué no se comprueba
 
-Un miembro muestra **no comprobado**, con el motivo, en lugar de un número, cuando su sección no es una forma que conocen las comprobaciones (ángulos, UPN; los tubos rectangulares y redondos se comprueban cuando sus paredes son compactas), cuando es un perfil personalizado (soldado), o cuando una parte es esbelta (AISC) o de clase 4 (Eurocódigo) en flexión. Una parte esbelta en compresión excluye las comprobaciones de compresión, y el miembro aparece como *cumple, comprobado en parte*. Las soldaduras de los nudos tienen [su propia comprobación](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante junto con flexión, uniones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de hormigón y las cargas sísmicas tienen [sus propias comprobaciones](topic:concrete-and-seismic). Véase [Aún no incluido](topic:not-built-yet).
+Un miembro muestra **no comprobado**, con el motivo, en lugar de un número, cuando su sección no es una forma que conocen las comprobaciones (ángulos, UPN; los tubos rectangulares y redondos se comprueban cuando sus paredes son compactas), cuando es un perfil personalizado (soldado), o cuando una parte es esbelta (AISC) o de clase 4 (Eurocódigo) en flexión.
+
+También muestra **no comprobado** cuando su esfuerzo principal no tiene comprobación aquí:
+
+- torsión que usa el miembro más que todo lo comprobado, o más de un quinto de su resistencia de fluencia a cortante;
+- compresión en una sección con una parte esbelta (clase 4), de más del 1 % de su resistencia de fluencia, de más del 5 % de su resistencia a pandeo, o mayor que todo lo comprobado;
+- compresión con un extremo libre de desplazarse, cuando el miembro cumple con su K y no cumpliría con K = 2. Escriba K = 2 o más.
+
+Un miembro aparece como *cumple, comprobado parcialmente*, con el motivo, cuando ese esfuerzo es menor: torsión de más del 1 % de la resistencia de fluencia a cortante, cualquier compresión en una sección esbelta, compresión con un extremo libre y K menor que 2, de más del 1 % de la resistencia a pandeo con K = 2. También el que termina en una unión donde la pieza siguiente sigue en línea y nada sujeta la unión en una dirección: su longitud de pandeo real es mayor que la usada. El porcentaje y el color del miembro son de lo que se comprobó.
+
+Las soldaduras de los nudos tienen [su propia comprobación](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante junto con flexión, uniones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de hormigón y las cargas sísmicas tienen [sus propias comprobaciones](topic:concrete-and-seismic). Véase [Aún no incluido](topic:not-built-yet).
 
 ## El informe
 
