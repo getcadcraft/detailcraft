@@ -100,7 +100,7 @@ export function kissFile(state, built, marks, { metric = kissMetric(built), date
     for (const [k, n] of holes) { const [dd, t] = k.split('|'); put('L', 'Holes', n, dd, t, 'Round'); }
     for (const c of straight(part).cuts.filter((x) => x.kind === 'cope')) put('L', 'Copes', 1, f2(c.depth), f2(c.length), clean('Cope ' + c.side + ' at ' + c.end, 40));
   };
-  const weldsOf = (main) => built.welds.filter((w) => w.between.includes(main.id) || w.between.some((id) => marks.asmOf.get(id) === main.id));
+  const weldsOf = (main) => built.welds.filter((w) => !w.site && (w.between.includes(main.id) || w.between.some((id) => marks.asmOf.get(id) === main.id)));   // a site weld is no shop work of either assembly
   const dline = (dwg, rev, asm, mark, qty, part) => {
     const [type, size] = kissShape(part.profile, metric);
     put('D', clean(dwg, 30), clean(rev, 5), clean(asm, 16), clean(mark, 16), Math.round(qty), type, clean(size, 24), grade(part.material), f2(cutLength(part)), '', clean(part.role || ROLE[part.type], 40),

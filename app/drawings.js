@@ -1143,12 +1143,12 @@ function drawHoles(S, holes, i, j, k, Fi, Fj, r) {
 // ---------------------------------------------------------------------------------------------
 // Field connections
 
-/** A field fillet weld (AWS A2.4): the flag at the knee stands for site work. Arrow at tip, reference line to the right (dir 1) or left. */
-function fieldWeld(S, tip, size, dir) {
+/** A field fillet weld (AWS A2.4): the flag at the knee stands for site work. Arrow at tip, reference line to the right (dir 1) or left; both sides of the joint, or the arrow side only. */
+function fieldWeld(S, tip, size, dir, both = true) {
   const k = [tip[0] + dir * 7, tip[1] + 9], x0 = Math.min(k[0], k[0] + dir * 14), a = Math.atan2(9, dir * 7), ca = Math.cos(a), sa = Math.sin(a);
   S.P([tip, k, [k[0] + dir * 14, k[1]]], { w: 0.18 });
   S.P([tip, [tip[0] + 1.6 * ca - 0.55 * sa, tip[1] + 1.6 * sa + 0.55 * ca], [tip[0] + 1.6 * ca + 0.55 * sa, tip[1] + 1.6 * sa - 0.55 * ca]], { w: 0.18, closed: true, fill: true });
-  for (const sg of [1, -1]) {   // both sides of the plate; the upright leg always on the left
+  for (const sg of both ? [1, -1] : [-1]) {   // both sides of the plate (under the line is the arrow side); the upright leg always on the left
     S.P([[x0 + 7, k[1]], [x0 + 7, k[1] + sg * 2.6], [x0 + 9.6, k[1]]], { w: 0.18 });
     S.T(String(size), x0 + 6.2, sg > 0 ? k[1] + 0.8 : k[1] - 2.6, 2, { align: 'right' });
   }
@@ -1226,7 +1226,7 @@ export function fieldSheets(state, built, marks) {
       const bolts = new Map();
       for (const b of g.bolts) if (!b.shop) { const q = [b.d, b.length, b.grade].join('|'); bolts.set(q, (bolts.get(q) || 0) + 1); }
       for (const [q, n] of bolts) { const [d, length, grade] = q.split('|'); notes.push(t('sheet.loose.bolt', { n, d, length, grade })); }
-      for (const size of new Set(g.fieldWelds.map((w) => w.size))) notes.push(t('sheet.field.weld', { size }));
+      for (const s of new Set(g.fieldWelds.map((w) => t(w.toe ? 'sheet.field.weld-angle' : 'sheet.field.weld', { size: w.size })))) notes.push(s);
       for (const s of new Set(g.shopWelds.map((w) => t('sheet.field.shop', { weld: weldWords(w, marks) })))) notes.push(s);
       const slope = g.type === 'moment' ? built.infos.get(g.conn.id).slope : 0;
       if (slope > 0.06) notes.push(t('sheet.field.slope', { angle: fmt1(slope), rise: fmt(Math.tan(slope * Math.PI / 180) * 1000) }));
@@ -1251,7 +1251,10 @@ export function fieldSheets(state, built, marks) {
         const w = (v.win[1] - v.win[0]) / n, r = detailView(S, g, v, x + w / 2, cy, n, marks, j === 0);
         if (j && v.cut) S.T(t('sheet.field.section'), x + w / 2, cy + (v.win[3] - v.win[2]) / 2 / n + 2, 2.1, { align: 'center', bold: true });
         else if (j) S.T(t(g.type === 'moment' && v.N[2] < 0.9999 ? 'sheet.view.normal' : 'sheet.view.top'), x + w / 2, cy + (v.win[3] - v.win[2]) / 2 / n + 2, 2.1, { align: 'center', bold: true });
-        if (!j) for (const wd of g.fieldWelds) {   // the arrow on the plate's edge where the brace runs over it
+        // clip angles welded to the column: one symbol at the edge of the angle, for the far angle too (the note says each)
+        const toe = !j && g.fieldWelds.find((w) => w.toe);
+        if (toe) { const q = r.loc(toe.toe); fieldWeld(S, [r.X(q[0]), r.Y(q[1])], toe.size, -1, false); }
+        if (!j) for (const wd of g.fieldWelds.filter((w) => !w.toe)) {   // the arrow on the plate's edge where the brace runs over it
           const brace = g.parts.find((p) => wd.between.includes(p.id)), plate = g.plates.find((p) => wd.between.includes(p.id));
           if (!brace || !plate) continue;
           const e = [brace.start, brace.end].sort((a, b) => len(sub(a, g.o)) - len(sub(b, g.o)))[0], q = r.loc(e), side = brace.profile.depth / 2, dir = r.loc(add(brace.frame.o, mul(brace.frame.x, brace.length)));
