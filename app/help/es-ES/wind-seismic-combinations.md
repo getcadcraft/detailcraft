@@ -13,7 +13,7 @@ Crear casos de carga de viento para un edificio cerrado y rígido, tomar los val
 
 ## Pasos
 
-1. Abra la pestaña {{ui:Análisis}} y pulse {{ui:Ejecutar}}, para que se conozcan las plantas y el tamaño del edificio. Si un bloque indica que no hay plantas, pulse {{ui:Buscar plantas}} en él.
+1. Abra la pestaña {{ui:Análisis}} y pulse {{ui:Ejecutar}}, para que se conozcan las plantas y el tamaño del edificio. Si un bloque indica que no hay plantas, pulse {{ui:Buscar plantas}} en él; añada en {{ui:Cargas sísmicas}} la planta que no encuentre.
 2. En {{ui:Cargas de viento (procedimiento direccional ASCE 7)}}, elija la {{ui:Edición}}, escriba la {{ui:Velocidad básica del viento V}} de su mapa de viento y elija su {{ui:Unidad de velocidad}}; después, la {{ui:Exposición}} y el {{ui:Cerramiento}}. Kzt, Kd, G, la elevación del terreno, el Cp de sotavento, la excentricidad y la dirección también están ahí.
 3. Lea la presión en cada planta y la fuerza sobre cada planta en la tabla, y después elija {{ui:Crear casos de viento}}. Los casos son +X, -X, +Y y -Y.
 4. En {{ui:Emplazamiento y sistema sísmico (ASCE 7)}}, elija la edición y escriba Ss y S1 (SMS, SM1 y S1 para ASCE 7-22), la clase de emplazamiento de la A a la D, la categoría de riesgo y el sistema resistente a fuerzas sísmicas. O escriba la latitud y la longitud y elija {{ui:Consultar en USGS (en línea)}}; consulta el servicio en línea solo cuando lo pulsa.

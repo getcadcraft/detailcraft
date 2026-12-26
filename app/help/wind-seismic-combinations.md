@@ -14,7 +14,7 @@ Make wind load cases for an enclosed, rigid building, take the seismic values fo
 
 ## Steps
 
-1. Open the {{ui:Analysis}} tab and choose {{ui:Run}}, so the floors and the size of the building are known. If a block says there are no floors, choose {{ui:Find floors}} in it.
+1. Open the {{ui:Analysis}} tab and choose {{ui:Run}}, so the floors and the size of the building are known. If a block says there are no floors, choose {{ui:Find floors}} in it; add a floor it does not find under {{ui:Seismic loads}}.
 2. In {{ui:Wind loads (ASCE 7 directional procedure)}}, pick the {{ui:Edition}}, type the {{ui:Basic wind speed V}} from your wind map and choose its {{ui:Speed unit}}, then the {{ui:Exposure}} and the {{ui:Enclosure}}. Kzt, Kd, G, the ground elevation, the leeward Cp, the eccentricity and the direction are there too.
 3. Read the pressure at every floor and the force on each floor in the table, then choose {{ui:Make wind cases}}. The cases are +X, -X, +Y and -Y.
 4. In {{ui:Seismic site and system (ASCE 7)}}, pick the edition and type Ss and S1 (SMS, SM1 and S1 for ASCE 7-22), the site class A to D, the risk category and the seismic force-resisting system. Or type the latitude and longitude and choose {{ui:Look up from USGS (online)}}; it asks the online service only when you press it.

@@ -38,6 +38,7 @@ is([...two, ties[0]], [], 'joined along one side only');
 is([...two, ...ties], [4000], 'joined along both sides');
 is([...portal(0), beam('again', [0, 0, 4000], [3000, 0, 4000])], [], 'two beams on one line are one side, not a bay');
 is([...two, ...ties, beam('m1', [0, 0, 2000], [6000, 0, 2000]), ...X.map((x) => beam('g' + x, [x, 0, 500], [x, 5000, 500]))], [4000], 'only the level with a closed bay, not the girts');
+is([...two, ...ties, ...[0, 5000].map((y) => beam('g' + y + 'y', [0, y, 2000], [6000, y, 2000])), ...X.map((x) => beam('g' + x, [x, 0, 2000], [x, 5000, 2000]))], [2000, 4000], 'girts round all four walls do close one: a person has to take them out');
 is([...two, ...ties, ...X.map((x) => beam('g' + x, [x, 0, 0], [x, 5000, 0])), ...[0, 5000].map((y) => beam('g' + y + 'y', [0, y, 0], [6000, y, 0]))], [4000], 'beams at the feet are no floor');
 
 { // what the floor did to two frames that nothing joins: the one with the load was held by the other
