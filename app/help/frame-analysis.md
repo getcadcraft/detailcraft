@@ -51,7 +51,7 @@ The analysis starts with three: **Dead** (the members' own weight, from their dr
 - A point load's distance from the start of its member can be typed: select the member and change the field beside the load in the list under the Loads block (in the lab build).
 - Steel everywhere: E = 200 GPa, G = 77 GPa.
 
-If the frame can move without bending anything — a mechanism, such as pinned bases with no bracing in one direction — the run stops and says where and which way. If member ends touch no other member and have no support, it counts them and lists the nearest ones, each with the member nearest to it and how far away that is; choose a name to go to the member. A purlin that stops short of its beam is such an end: join it first, for a support put there would hide the gap. A cantilever's free end is listed too, and is not a fault. The free top of a post is listed only when a member is within 1 m. Otherwise hold the place with a support, a rigid joint or a brace.
+If the frame can move without bending anything — a mechanism, such as pinned bases with no bracing in one direction — the run stops and says where and which way. If member ends touch no other member and have no support, it counts them and lists the nearest ones, each with the member nearest to it and how far away that is; choose a name to go to the member. A purlin that stops short of its beam is such an end: join it first, for a support put there would hide the gap. A cantilever's free end is listed too, and is not a fault. The free top of a post is listed only when a member is within 1 m. If every end is as it should be, hold the frame at the place the message gives with a support, a rigid joint or a brace.
 
 ## Signs
 
