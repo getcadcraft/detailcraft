@@ -44,6 +44,7 @@ const HOLES_IN_LEG = { web: 'shopdwg.holes.leg-up', bottom: 'shopdwg.holes.leg-f
 
 export function shopRefusal(part) {
   if (!part) return t('shopdwg.err.select');
+  if (part.bought) return t('nc.refusal.bought', { profile: part.profileName });
   if (['I', 'C', 'L', 'RHS', 'CHS', 'PL'].includes(part.profile.kind)) return null;
   return t('shopdwg.err.kind', { profile: part.profileName });
 }

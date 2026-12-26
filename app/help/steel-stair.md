@@ -32,7 +32,7 @@ A rule set that is not here is not guessed: the stair then follows the plain 600
 
 - **Risers and going.** The fewest risers whose 2 × riser + going sits in the middle of the rule's range, without the going falling under the rule's minimum. With a run given, the going is the run over the treads and anything outside the rule is said.
 - **Flights and landings.** A flight higher than the rule allows is split with a landing as wide as the stair and not less than the rule's minimum; you can also ask for landings. A landing is a frame of two side beams and two cross angles under a cover, on two posts.
-- **Treads.** Chequer plate is a welded plate (6 mm by default, the pattern is not added to the weight). A folded plate pan has a return at the nosing and is bolted through the stringer web: two holes 2 mm larger than the bolt at 0.3 and 0.7 of the depth. Grating is drawn as the plate of equal weight (bearing bar depth × thickness ÷ pitch); the cross bars and banding are not counted and the cut list says so.
+- **Treads.** Chequer plate is a welded plate (6 mm by default, the pattern is not added to the weight). A folded plate pan has a return at the nosing and is bolted through the stringer web: two holes 2 mm larger than the bolt at 0.3 and 0.7 of the depth. Grating is drawn as the plate of equal weight (bearing bar depth × thickness ÷ pitch); the cross bars and banding are not counted and the cut list says so. It is bought to size: no NC file, cutting file or shop drawing.
 - **Rails.** A pipe top rail on posts along each flight and each landing, a baluster gap that no sphere larger than the rule's opening passes (100 mm at most by default).
 
 ## Drawings, cut list, export

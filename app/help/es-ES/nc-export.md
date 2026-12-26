@@ -46,6 +46,7 @@ Una máquina que no puede marcar debería saltarse estos bloques; pruebe antes u
 - Cantoneras y tubos redondos con recorte: no hay archivo NC. Sus marcas aparecen en la barra de estado.
 - Agujeros en tubos redondos (DetailCraft no genera ninguno).
 - Contornos marcados en lo que no sea un perfil en I, y ángulos de sierra distintos de a escuadra. La preparación de bordes para soldar de una placa se escribe con el ángulo y la distancia de la norma y como texto de cabecera; un agujero avellanado es un agujero simple con una línea de texto en la cabecera ([Preparación de bordes para soldar](topic:weld-preparation)).
+- Rejillas de tableros, peldaños y descansillos: se compran a medida, no se cortan de placa. Sus marcas aparecen en la barra de estado, aquí y con los archivos DXF de corte.
 - Agujeros alargados (DetailCraft solo tiene agujeros redondos).
 
 ## Comprobar antes de mecanizar

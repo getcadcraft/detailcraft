@@ -2,7 +2,7 @@
 title: Generador de escaleras de acero
 summary: Una escalera de acero a partir de la altura entre plantas, la longitud y el ancho: el desnivel y la huella según un conjunto de normas que elija, descansillos, barandillas y balaustres, planos de taller y una lista de corte con pesos.
 keywords: escalera de acero, generador de escaleras, zanca, peldaño, chapa estriada, rejilla, bandeja plegada, descansillo, pasamanos, balaustres, desnivel, huella, osha, ibc, approved document k, lista de corte, pesos, plano de taller
-from: a4f0a985
+from: 07efe77f
 ---
 
 El generador de escaleras crea una escalera de acero completa a partir de unos pocos datos: las zancas, los peldaños, descansillos cuando el tramo es demasiado alto, pasamanos con postes y balaustres, los agujeros de fijación en las zancas, una lista de corte con pesos y los planos de taller. Parte de la herramienta {{ui:Escalera}}, como la escalera sencilla (véase Escaleras), con un interruptor más.
@@ -31,7 +31,7 @@ Un conjunto de normas que no esté aquí no se adivina: la escalera entonces sig
 
 - **Contrahuellas y huella.** Las menos contrahuellas cuya 2 × contrahuella + huella queda en el centro del rango de la norma, sin que la huella baje del mínimo de la norma. Con una longitud dada, la huella es la longitud entre los peldaños, y cualquier valor fuera de la norma se indica.
 - **Tramos y descansillos.** Un tramo más alto de lo que permite la norma se divide con un descansillo tan ancho como la escalera y no menor que el mínimo de la norma; también puede pedir descansillos. Un descansillo es un marco de dos vigas laterales y dos angulares transversales bajo una cubierta, sobre dos postes.
-- **Peldaños.** La chapa estriada es una placa soldada (6 mm por defecto; el estriado no suma al peso). Una bandeja de chapa plegada tiene un retorno en el narizal y se atornilla al alma de la zanca: dos agujeros 2 mm mayores que el tornillo, a 0.3 y 0.7 de la profundidad. La rejilla se dibuja como una placa de igual peso (profundidad de la barra portante × espesor ÷ paso); las barras transversales y las bandas no se cuentan, y la lista de corte lo indica.
+- **Peldaños.** La chapa estriada es una placa soldada (6 mm por defecto; el estriado no suma al peso). Una bandeja de chapa plegada tiene un retorno en el narizal y se atornilla al alma de la zanca: dos agujeros 2 mm mayores que el tornillo, a 0.3 y 0.7 de la profundidad. La rejilla se dibuja como una placa de igual peso (profundidad de la barra portante × espesor ÷ paso); las barras transversales y las bandas no se cuentan, y la lista de corte lo indica. Se compra a medida: no tiene archivo NC, archivo de corte ni plano de taller.
 - **Barandillas.** Un pasamanos superior de tubo sobre postes a lo largo de cada tramo y cada descansillo, con una separación de balaustres que ninguna esfera mayor que la abertura de la norma atraviesa (100 mm como máximo por defecto).
 
 ## Planos, lista de corte y exportación

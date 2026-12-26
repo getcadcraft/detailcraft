@@ -11,6 +11,7 @@
  *          main part an end/base plate is welded to), weight (kg) }
  * part.stair: the stair a stringer or tread belongs to (0.4 D23; ids "<stair>.stringerL", "<stair>.tread3" …; type
  * 'stringer' or 'plate'; the treads and the right stringer are attached to the left one, so a stair is one assembly).
+ * part.bought: grating, drawn as the plate of its weight (profile) and called what it is (profileName): bought to size, not cut from plate.
  * part.outline: a shaped plate's outline (plate.js; FX.852): its weight is that face × thickness, not the box.
  * part.attachTo also comes from a member's own `attach` (a built-up member, an imported assembly); `weld` makes a fillet.
  * part.phase: the member's phase; a plate's is its main member's (0.4 D13). bolt.phase: its connection's (the main
@@ -271,7 +272,7 @@ export function build(state, opts = {}) {
       finish({
         endCuts,
         id: st.id + '.' + q.key, member: null, conn: null, stair: st.id, type: q.type, role: q.role, ifc: q.type === 'stringer' ? 'IfcMember' : q.type === 'column' ? 'IfcColumn' : 'IfcPlate', name: q.role,
-        profile, profileName: profile.name, material: q.material, frame: f, voff: 0, length: f.len, start, end,
+        profile, profileName: q.label || profile.name, ...(q.bought ? { bought: true } : {}), material: q.material, frame: f, voff: 0, length: f.len, start, end,
         position: 'middle', rotation: q.rotation, holes: (q.holes || []).map((h) => ({ face: profile.kind === 'PL' ? 'plate' : h.face, x: h.x - a0, y: h.y, d: h.d, conn: null })), cuts: [], setback: { start: 0, end: 0 }, attachTo: q.attachTo ? st.id + '.' + q.attachTo : null,
         phase: st.phase || 1,
       });
@@ -294,7 +295,7 @@ export function build(state, opts = {}) {
         const f = frame(q.start, q.end, q.rotation);
         finish({
           id: pl.id + '.' + q.key, member: null, conn: null, plant: pl.id, type: q.type, role: q.role, ifc: IFC_CLASS[q.type] || 'IfcMember', name: q.role, markAs: q.markAs || null,
-          profile, profileName: profile.name, material: q.material, frame: f, voff: 0, length: f.len, start: q.start, end: q.end, position: q.position || 'middle', rotation: q.rotation,
+          profile, profileName: q.label || profile.name, ...(q.bought ? { bought: true } : {}), material: q.material, frame: f, voff: 0, length: f.len, start: q.start, end: q.end, position: q.position || 'middle', rotation: q.rotation,
           holes: [], cuts: [], setback: { start: 0, end: 0 }, endCuts: null, attachTo: q.attachTo ? pl.id + '.' + q.attachTo : null, phase: pl.phase || 1,
         });
       }

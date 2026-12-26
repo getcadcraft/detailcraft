@@ -1545,6 +1545,8 @@
   "app.bars.note.bs": "Concreto {m3} m³. Dobleces: radio mínimo de BS 8666:2020; patas de gancho = la proyección mínima del extremo P; longitudes de corte según las fórmulas de sus códigos de forma. Varillas: {source}.",
   "nc.refusal.tube-holes": "{profile} (HSS redondo) tiene agujeros: la exportación DSTV todavía no escribe agujeros en tubos redondos.",
   "nc.refusal.profile": "La exportación DSTV no conoce el perfil {profile}.",
+  "nc.refusal.bought": "{profile} se compra a la medida, no se corta aquí: no tiene archivo NC, archivo de corte ni plano de taller.",
+  "app.export.nc.bought": "Sin archivo para la rejilla, que se compra a la medida y no se corta aquí: {marks}.",
   "nc.refusal.cope": "{profile} ({kind}) tiene un despatín: la exportación DSTV escribe despatines solo en perfiles I, canales y HSS rectangulares.",
   "app.export.nc.none2": "Ninguna de las piezas puede ir a un archivo NC.",
   "app.export.nc.skipped2": "No se escribió (un ángulo o tubo redondo con despatín): {marks}.",

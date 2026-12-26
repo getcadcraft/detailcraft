@@ -95,10 +95,10 @@ export function spliceList(res) {
 
 /**
  * FX.852: the plates to cut, one row per plate mark (header first, total last): thickness, material, the blank (the plate's
- * box) and the true face area and weight. Plates are not nested: [] when there are none.
+ * box) and the true face area and weight. Plates are not nested, and grating is bought: [] when there are none.
  */
 export function plateCutTable(built, marks) {
-  const rows = marks.parts.filter((p) => p.type === 'plate' && built.byId.get(p.ids[0])?.profile.kind === 'PL');
+  const rows = marks.parts.filter((p) => p.type === 'plate' && built.byId.get(p.ids[0])?.profile.kind === 'PL' && !built.byId.get(p.ids[0]).bought);
   if (!rows.length) return [];
   let count = 0, area = 0, weight = 0;
   const out = rows.map((r) => {
