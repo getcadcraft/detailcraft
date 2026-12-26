@@ -235,6 +235,8 @@
   "rep.continued": "(continúa)",
   "rep.boltsof": "Pernos y anclas",
   "rep.rebarof": "Varilla en las zapatas de esta fase: {kg} kg (vea la tabla de doblado).",
+  "rep.rebar.all": "Varilla en las zapatas y el concreto de esta fase: {kg} kg (vea la tabla de doblado).",
+  "rep.rebar.loose": "Varillas leídas de un archivo, sin fase",
   "rep.note": "Los pesos son brutos: no se descuentan agujeros ni despatines. El área de pintura es el exterior de cada sección a lo largo de su longitud de corte (ambas caras y los cantos de una placa); no se cuentan extremos ni agujeros.",
   "rep.page": "Página {n} de {of}",
   "rep.csv.summary": "Reporte de material y peso: resumen por fase",

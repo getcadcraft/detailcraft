@@ -2,7 +2,7 @@
 title: Reporte de materiales y peso por fase
 summary: Longitudes de corte, cantidades, pesos y áreas de pintura por fase, con sus pernos y varillas, en tabla, CSV o PDF.
 keywords: reporte, peso, tonelaje, kg, pintura, área de pintura, área superficial, recubrimiento, longitud de corte, lista de materiales, fase, BOM, csv, pdf
-from: 337d6d92
+from: de9448ac
 ---
 
 En el grupo {{ui:Salida}}, abra {{ui:Más}} y elija {{ui:Reporte de peso por fase}}, o abra la pestaña {{ui:Por fase}} debajo de la vista. Muestra:
@@ -16,7 +16,7 @@ En el grupo {{ui:Salida}}, abra {{ui:Más}} y elija {{ui:Reporte de peso por fas
 
 - **Los pesos son brutos**, como en la lista de materiales: el peso por metro del perfil multiplicado por la longitud de corte. No se descuentan agujeros ni recortes.
 - **El área de pintura** es el exterior del perfil a lo largo de la longitud de corte: en un perfil en I, todas las caras de los patines y el alma; en una placa, ambas caras y los cantos; en un tubo, solo el exterior. Los extremos y los agujeros no se cuentan.
-- **Las varillas** son el peso de las barras de las zapatas de la fase, según el [programa de doblado](topic:footings-and-rebar).
+- **Las varillas** son el peso de las varillas de las zapatas de la fase y de sus trabes, columnas, losas y muros de concreto, según el [programa de doblado](topic:footings-and-rebar). Las varillas leídas de un archivo que no tienen fase van en una línea aparte del resumen, así que el total es el del programa. Las hojas de malla soldada no están incluidas: tienen su propia lista en la pestaña {{ui:Concreto}}.
 - Las placas y pernos de una conexión cuentan en la fase de su miembro principal. Vea [Fases](topic:phases).
 
 Con [marcas por fase](topic:phases#marks-per-phase) activadas, cada fase tiene sus propias marcas (1-b1, 2-b1). Con la opción desactivada, una marca puede aparecer en más de una fase: cada fase lista las piezas que tiene.

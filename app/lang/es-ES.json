@@ -235,6 +235,8 @@
   "rep.continued": "(continúa)",
   "rep.boltsof": "Tornillos y barras de anclaje",
   "rep.rebarof": "Armadura en las zapatas de esta fase: {kg} kg (véase la tabla de doblado).",
+  "rep.rebar.all": "Armadura en las zapatas y el hormigón de esta fase: {kg} kg (véase la tabla de doblado).",
+  "rep.rebar.loose": "Barras leídas de un archivo, sin fase",
   "rep.note": "Los pesos son brutos: no se descuentan taladros ni cortes. El área de pintura es el exterior de cada perfil a lo largo de su longitud de corte (ambas caras y los cantos de una placa); no se cuentan extremos ni taladros.",
   "rep.page": "Página {n} de {of}",
   "rep.csv.summary": "Informe de materiales y pesos: resumen por fase",
