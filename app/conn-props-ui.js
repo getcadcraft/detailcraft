@@ -60,7 +60,7 @@ export function mountConnProps(ctx) {
     const byLen = new Map();
     for (const b of bolts) { const k = b.length + '|' + ctx.r1(b.grip); if (!byLen.has(k)) byLen.set(k, []); byLen.get(k).push(b); }
     for (const g of byLen.values()) rows.push([tr(c.type !== 'baseplate' ? 'app.k.bolts' : 'app.k.anchor-rods'), tr('app.conn.bolts', { n: g.length, d: g[0].d, length: g[0].length, grade: g[0].grade, grip: ctx.r1(g[0].grip) })]);
-    const said = welds.filter((w, i) => !i || w.zone !== undefined || w.moment || tube).map((w) => tr('app.conn.weld' + weldKey(w), { ...weldSays(w), length: ctx.mm(w.length) }));   // the first; of grooved flanges, every kind; of a bolted tube's gusset, both
+    const said = welds.filter((w, i) => !i || w.zone !== undefined || w.moment || w.site || tube).map((w) => tr('app.conn.weld' + weldKey(w), { ...weldSays(w), length: ctx.mm(w.length) }));   // the first; of grooved flanges, every kind; a site weld beside a shop one; of a bolted tube's gusset, both
     for (const x of tube ? said : new Set(said)) rows.push([tr('app.k.weld'), x]);
     const plate = ST.built.byId.get(c.id + '.plate') || ST.built.byId.get(c.id + '.angle1');
     if (plate) rows.push([tr(plate.type === 'angle' ? 'app.k.angles' : 'app.k.plate'), plate.profileName + ' x ' + ctx.r1(plate.length) + ' — ' + (ST.marks.partMark.get(plate.id) || '')]);

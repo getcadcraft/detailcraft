@@ -12,7 +12,8 @@
  *   cons.bolts    bolts so close that the socket over one touches the head of the next.
  *   cons.weld     fillet weld sizes outside the limits of AISC 360-16 J2.2b and Table J2.4: the smallest by the thinner part's thickness
  *                 (3 mm to 6.35 mm thick, 5 mm to 12.7, 6 mm to 19.05, 8 mm above) and, along an edge of material under 6.35 mm, no bigger than
- *                 the material, else 1.6 mm less.
+ *                 the material, else 1.6 mm less. A weld that says its edge and face (a clip angle's to the column, along the leg's edge onto a flange
+ *                 or web) takes the smallest from the thinner of the two and the biggest from the edge it runs along.
  *   cons.water    a hollow section that holds water or cannot be galvanised: an open upper end of an upright or sloping tube (rain runs in), and a
  *                 tube closed at both ends (it needs a vent and a drain hole: hot-dip galvanising practice, ISO 14713-2).
  *
@@ -178,15 +179,15 @@ export function constructability(state, built, optsIn = {}) {
     for (const w of built.welds || []) {
       if (w.kind !== 'fillet' || !w.size) continue;
       const th = (id) => { const p = built.byId.get(id); const pr = p?.profile; if (!pr) return null; const t = pr.t ?? Math.min(pr.tf ?? Infinity, pr.tw ?? Infinity); return Number.isFinite(t) ? t : null; };
-      const ts = (w.between || []).map(th).filter((t) => t != null);
+      const ts = w.edge ? [w.edge, w.face] : (w.between || []).map(th).filter((t) => t != null);
       if (!ts.length) continue;
-      const thin = Math.min(...ts);
+      const thin = Math.min(...ts), along = w.edge || thin;   // along: the part whose edge the fillet runs on
       const min = thin <= 6.35 ? 3 : thin <= 12.7 ? 5 : thin <= 19.05 ? 6 : 8;
-      const max = thin < 6.35 ? thin : thin - 1.6;
+      const max = along < 6.35 ? along : along - 1.6;
       const which = w.size < min - 1e-6 ? 'min' : w.size > max + 1e-6 && laps(...w.between.map((id) => built.byId.get(id))) ? 'max' : null;
       if (!which) continue;
-      const key = which + ':' + w.size + ':' + r1(thin);
-      if (!groups.has(key)) groups.set(key, { which, size: w.size, limit: which === 'min' ? min : r1(max), t: r1(thin), conns: new Set() });
+      const said = which === 'max' ? along : thin, key = which + ':' + w.size + ':' + r1(said);
+      if (!groups.has(key)) groups.set(key, { which, size: w.size, limit: which === 'min' ? min : r1(max), t: r1(said), conns: new Set() });
       groups.get(key).conns.add(w.conn || w.member || w.stair || w.plant);   // FX.852: a weld between members belongs to its main part
     }
     for (const [key, g] of groups) push('weld', 'warning', { n: g.conns.size, conns: [...g.conns].slice(0, 6).join(', '), size: g.size, limit: g.limit, t: g.t, which: g.which }, [...g.conns].filter((id) => !/^w\d/.test(id)).map((id) => ({ kind: /^m\d/.test(id) ? 'member' : /^s\d/.test(id) ? 'stair' : 'conn', id })), key);

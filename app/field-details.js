@@ -84,7 +84,7 @@ function finish(g, built) {
     // from the member, just outside the plate: the plate with its bolts, the member in section
     const out = Math.max(...bolts.flatMap((b) => [dot(sub(b.head, o), R), dot(sub(add(b.head, mul(b.axis, b.length)), o), R)]));
     if (conn.type === 'endplate') side = { R: mul(N, -1), U, N: R, near: out + 25, cut: true };
-  } else if (conn.type === 'sheartab' || conn.type === 'clipangle') side = { R, U: mul(N, -1), N: U, near: Math.max(...bolts.map((b) => b.d)) , cut: true };   // just over the middle of the bolts
+  } else if (conn.type === 'sheartab' || conn.type === 'clipangle') side = { R, U: mul(N, -1), N: U, near: bolts.length ? Math.max(...bolts.map((b) => b.d)) : conn.params.boltD, cut: true };   // just over the middle of the bolts (a joint all welded has none)
   else if (conn.type === 'splice') side = { R, U: mul(N, -1), N: U, near: Infinity, cut: false };
   else if (conn.type === 'moment') {   // square to the flange plates, so that their dimensions are true at a sloped beam
     const V = parts.find((p) => p.id === conn.beam).frame.v, d = flat(R, V), above = Math.max(...bolts.flatMap((b) => [dot(sub(b.head, o), V), dot(sub(add(b.head, mul(b.axis, b.length)), o), V)]));
