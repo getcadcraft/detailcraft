@@ -21,7 +21,8 @@
  *   Stirrups are closed ties with two 135° hooks (or 90°), first at `first` from each support face, at ends.s over ends.len, s between.
  * Column { x, y, z0, z1, w (local x), d (local y), rot, cover, long { bar, nw, nd } (bars on a w face and a d face, corners counted
  *        on both), ties { bar, hook, s, ends { len, s }, first }; top: 'splice' (bars go on a lap length above z1 for the column
- *        above) | 'hook' (90° hooks into the floor) | 'straight'; lap (0 = auto) }
+ *        above) | 'hook' (90° hooks into the floor) | 'straight'; lap (0 = auto); crossTies (absent = none) { mode: 'auto' } |
+ *        { mode: 'hand', w, d } the middle bars of the width faces and of the depth faces that get one (1 = next to the first corner) }
  * Slab { x, y (middle), L (local x), B, rot, z (top), t, cover { bot, top }; bot { u, v } and top { on, u, v } mats ({ bar, s });
  *        edges { on, bar, s } U-bars round the free edges; open [{ x, y (middle, from the slab's middle), w, h }]; trim { bar }; lap }
  * Wall { a, b ([x, y], the wall's centre line), z0, z1, t, cover, faces 1 | 2, u (horizontal) and v (vertical)
@@ -32,7 +33,7 @@
  */
 import { develop, hookDevelop, lap as lapLen, roundUp, fctm, ACI, EC2 } from './anchorage.js';
 import { cleanLapPlan, lapShare, planRun, lapMarks } from './laps.js';   // 0.14 MW.501
-import { bend, hookTail, outDims, cutLength, closedTie } from './bars.js';
+import { bend, hookTail, outDims, cutLength, closedTie, crossTie } from './bars.js';
 import { cleanRule, setOut } from './setout.js';   // 0.14 MW.586
 import { cleanMeshLayers, layMesh, assignMarks, MESH_LAYERS, FACE_OF } from './mesh.js';
 
@@ -123,6 +124,10 @@ export function cleanElement(e, bars) {
     if (!long) return bad('bars'); if (!ties || !bars.has(ties.bar)) return bad('stirrups');
     const top = ['splice', 'hook', 'straight'].includes(e.top) ? e.top : D.top;
     Object.assign(out, { x, y, z0, z1, w, d, rot, cover: c, long, ties, top, lap: num(e.lap ?? 0, 0, 20000) ?? 0 });
+    const mode = e.crossTies?.mode;   // written only when the person turns cross-ties on, so older files read and write as before
+    const middle = (list, n) => [...new Set((Array.isArray(list) ? list.slice(0, 40) : []).map(Number).filter((i) => Number.isInteger(i) && i >= 1 && i <= n - 2))].sort((a, b) => a - b);
+    if (mode === 'auto') out.crossTies = { mode };
+    else if (mode === 'hand') out.crossTies = { mode, w: middle(e.crossTies.w, long.nw), d: middle(e.crossTies.d, long.nd) };
   } else if (e.kind === 'slab') {
     const x = num(e.x, -1e7, 1e7), y = num(e.y, -1e7, 1e7), z = num(e.z, -1e6, 1e6), L = num(e.L, 300, 1e5), B = num(e.B, 300, 1e5), t = num(e.t ?? D.t, 80, 3000), rot = num(e.rot ?? 0, -360, 360);
     if ([x, y, z, rot].some((v) => v === null)) return bad('position'); if (L === null || B === null || t === null) return bad('size');
@@ -167,6 +172,36 @@ export function cleanElement(e, bars) {
   const lp = cleanLapPlan(e.lapPlan);   // MW.501: kept only when it differs from equal steps drawn side by side, so older files read and write as before
   if (lp.mode !== 'equal' || lp.at.length || lp.free.length || lp.draw !== 'side') out.lapPlan = lp;
   return { ok: true, element: out };
+}
+
+// ---------------------------------------------------------------- cross-ties of a rectangular column
+
+/** The fewest middle bars of a face of n bars to hold, evenly, so that no two held bars (the corners count) are more than `gap` bars apart. */
+function everyNth(n, gap) {
+  const m = Math.ceil((n - 1) / gap - 1e-9);
+  return Array.from({ length: Math.max(0, m - 1) }, (_, j) => Math.round((j + 1) * (n - 1) / m));
+}
+/** The middle bars of a face that need a cross-tie: n bars at `s` between centres, db their diameter.
+ *  ACI 318-19 25.7.2.3: every corner and alternate bar held, and no bar farther than 150 mm clear from a held one (past that, all of them).
+ *  EN 1992-1-1 9.5.3 (6): no bar farther than 150 mm from a held bar, taken between centres (the stricter reading). */
+export function crossTiesNeeded(n, s, db, code) {
+  if (code !== 'ec2') return everyNth(n, s - db > 150 + 1e-6 ? 1 : 2);
+  const k = Math.floor(150 / s + 1e-9);
+  return everyNth(n, k < 1 ? 1 : 2 * k + 1);
+}
+/** What a face's held bars leave wrong: null, or { found } = the distance from a bar that needs a cross-tie to the held bar (null when,
+ *  under ACI, two bars side by side are held by nothing). held = the middle bars with a cross-tie. */
+function faceUnheld(n, held, s, db, aci) {
+  const at = [0, ...held, n - 1];
+  let worst = null;
+  for (let i = 1; i < at.length; i++) {
+    const gap = at[i] - at[i - 1];
+    if (gap < 2) continue;
+    if (aci && gap > 2) return { found: null };
+    const far = aci ? s - db : Math.floor(gap / 2) * s;
+    if (far > 150 + 1e-6 && (!worst || far > worst.found)) worst = { found: far };
+  }
+  return worst;
 }
 
 // ---------------------------------------------------------------- placing bars
@@ -467,6 +502,21 @@ export function elementBars(el, ctx) {
     const zs = stations(el.ties.first, H - el.ties.first, el.ties.ends.len, el.ties.ends.s, el.ties.s, { ends: el.ties.ends.rule, mid: el.ties.rule }, tb.db, setIssues);
     for (const z of zs) C.add('tie', el.ties.bar, el.ties.hook === 90 ? 'T90' : 'T', closedTie(P(0, 0, z), ez, ex, ey, el.w - 2 * c - tb.db, el.d - 2 * c - tb.db, tail.value + rcS * Math.tan((el.ties.hook === 90 ? 45 : 67.5) * Math.PI / 180), tb.db, el.ties.hook, rcS), rcS);
     info.stations = zs; info.setIssues = setIssues; info.trueS = trueSpacing(zs, el.ties.first, H - el.ties.first, el.ties.ends.len); info.positions = pos; info.clear = Math.min(clearW, clearD); info.lap = { req: lapReq, use: lapUse }; info.tail = tail;
+    // cross-ties: across the depth at bars of the width faces, then across the width at bars of the depth faces
+    const sw = 2 * xm / (el.long.nw - 1), sd = 2 * ym / (el.long.nd - 1), ct = el.crossTies;
+    const wAt = ct?.mode === 'auto' ? crossTiesNeeded(el.long.nw, sw, lb.db, S.code) : ct?.w || [];
+    const dAt = ct?.mode === 'auto' ? crossTiesNeeded(el.long.nd, sd, lb.db, S.code) : ct?.d || [];
+    info.crossTies = { w: wAt, d: dAt, sw, sd };
+    const t135 = hookTail(tb, 135, S.code, 'tie').value, t90 = hookTail(tb, 90, S.code, 'tie').value, beside = (lb.db + tb.db) / 2;
+    const across = (at, i, z) => (z2, end) => {   // one cross-tie: P(u, v) with u along the leg, v toward the bar's far side
+      const P2 = at === 'w' ? (u, v) => P(-xm + i * sw + v, u, z2) : (u, v) => P(u, -ym + i * sd + v, z2);
+      return crossTie(P2, -beside, (at === 'w' ? el.d : el.w) / 2 - c - tb.db / 2, end, t135, t90, rcS);
+    };
+    zs.forEach((z, level) => {   // it lies on the tie of its level (the two directions on one another), the 90° hook alternating end for end
+      const end = level % 2 ? -1 : 1;
+      for (const i of wAt) C.add('xtie', el.ties.bar, 'CT', across('w', i, z)(z + tb.db, end), rcS);
+      for (const i of dAt) C.add('xtie', el.ties.bar, 'CT', across('d', i, z)(z + 2 * tb.db, end), rcS);
+    });
   } else {
     panelBars(el, ctx, C, laps, info, { LP, marks, noteIssues, noteLap, withShare, sideBySide, setIssues });
     info.setIssues = setIssues;
@@ -693,10 +743,6 @@ export function checkElement(el, res, ctx) {
       out.push(mk('tie-s', 'tie-s', ACI + ' 25.7.2.1', el.ties.rule ? info.trueS.mid || el.ties.s : el.ties.s, smax, '<=', 'mm', { zone: 'middle' }));
       out.push(mk('tie-s-end', 'tie-s', ACI + ' 25.7.2.1', el.ties.ends.rule ? info.trueS.ends || el.ties.ends.s : el.ties.ends.s, smax, '<=', 'mm', { zone: 'ends' }));
       out.push(mk('tie-size', 'tie-size', ACI + ' 25.7.2.2', tb.db, lb.db <= 32.3 + 1e-6 ? 9.5 : 12.7, '>=', 'mm', { bar: el.ties.bar }));
-      // 25.7.2.3: with one perimeter tie only the corner bars are held; a face's middle bar is fine within 150 mm clear of a corner bar
-      const span = (nf, half) => (nf > 3 ? Infinity : nf === 3 ? half - lb.db : 0);
-      const worst = Math.max(span(el.long.nw, el.w / 2 - el.cover - tb.db - lb.db / 2), span(el.long.nd, el.d / 2 - el.cover - tb.db - lb.db / 2));
-      if (worst > 150) out.push({ id: 'crossties', code: 'crossties', clause: ACI + ' 25.7.2.3', status: 'fail', severity: 'warning', req: { op: '<=', value: 150, unit: 'mm' }, found: { value: Number.isFinite(worst) ? r1(worst) : null, unit: 'mm' }, vars: {} });
     } else {
       out.push(mk('rho-min', 'as-min', EC2 + ' 9.5.2 (2)', Ast, 0.002 * Ag, '>=', 'mm²', { ned: 1 }));
       out.push(mk('rho-max', 'as-max', EC2 + ' 9.5.2 (3)', Ast, 0.04 * Ag, '<=', 'mm²', {}));
@@ -709,6 +755,14 @@ export function checkElement(el, res, ctx) {
       out.push(mk('tie-zone', 'tie-zone', EC2 + ' 9.5.3 (4)', el.ties.ends.len, Math.max(el.w, el.d), '>=', 'mm', {}));
       out.push(mk('tie-size', 'tie-size', EC2 + ' 9.5.3 (1)', tb.db, Math.max(6, lb.db / 4), '>=', 'mm', { bar: el.ties.bar }));
     }
+    // the perimeter tie holds the corner bars; a middle bar is held by a cross-tie or near enough to a held one (crossTiesNeeded)
+    const X = info.crossTies;
+    const bad2 = [faceUnheld(el.long.nw, X.w, X.sw, lb.db, aci), faceUnheld(el.long.nd, X.d, X.sd, lb.db, aci)].filter(Boolean);
+    const xc = aci ? ACI + ' 25.7.2.3' : EC2 + ' 9.5.3 (6)', req = { op: '<=', value: 150, unit: 'mm' };
+    if (bad2.length) {
+      const alt = bad2.some((q) => q.found === null);
+      out.push({ id: 'crossties', code: alt ? 'crossties-alt' : aci ? 'crossties' : 'crossties-held', clause: xc, status: 'fail', severity: 'warning', req, found: { value: alt ? null : r1(Math.max(...bad2.map((q) => q.found))), unit: 'mm' }, vars: {} });
+    } else if (X.w.length || X.d.length) out.push({ id: 'crossties', code: 'crossties-ok', clause: xc, status: 'ok', severity: 'warning', req, vars: {} });
     // the bars from below: a footing's starters or the column under this one
     const below = startersBelow(el, ctx);
     if (below) {

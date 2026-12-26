@@ -50,9 +50,19 @@ All of these are in the element's {{ui:Checks}} list; the lap is also in {{ui:La
 
 ## Cross-ties
 
-With one perimeter tie, only the corner bars are held. ACI 318-19 25.7.2.3 lets a middle bar on a face go without support if it is within 150 mm clear of a corner bar. With 3 bars on a face, as above, that is met. With 4 or more bars on a face it is not, and DetailCraft says so as a warning ({{ui:Checks}} and Problems): "cross-ties" are needed. **Cross-ties are not drawn yet**: add them in the drawing by hand, or choose fewer bars on the face.
+With one perimeter tie, only the corner bars are held. A cross-tie is one straight bar across the section that hooks round a middle bar at each end. DetailCraft adds them when you turn them on: choose {{ui:Cross-ties}} in the {{ui:Properties}} panel. A column starts with {{ui:None}}.
 
-For EN 1992-1-1, DetailCraft checks the bar size (at least 8 mm), the number of bars (at least 4), the steel area (0.2 % to 4 % of the section), the clear spacing and the link spacing (9.5.2 and 9.5.3).
+- {{ui:Where the code needs them}}: the fewest that answer the rule below, spread evenly, and worked out again when the size or the bars change.
+- {{ui:Chosen by hand}}: tick the middle bars yourself, counted from the corner at the start of the face. It starts from what was there. A cross-tie at a bar of a width face crosses the depth of the column to the same bar on the other face; one at a bar of a depth face crosses the width.
+
+The rules, which {{ui:Checks}} and Problems warn about when they are not met:
+
+- **ACI 318-19 25.7.2.3**: every corner bar and every other bar is held, and no bar is more than 150 mm clear of a held one. So 4 or more bars on a face need cross-ties, and 3 need one only when the middle bar is more than 150 mm clear of the corner bars. Past 150 mm clear between neighbors, every middle bar is held.
+- **EN 1992-1-1 9.5.3 (6)**: no bar is more than 150 mm from a held bar. The clause speaks of bars in the compression zone; DetailCraft takes every face of a column as one. It measures the distance between bar centers, the stricter reading.
+
+Each cross-tie is the tie bar size, with a 135° hook at one end and a 90° hook at the other (ACI 318-19 25.3.5, used for both codes), and the 90° hook changes end at each tie level. One stands at every tie level, on the tie. They are in the view, in the elevation and the section of the shop drawing, and in the bending schedule as shape CT: A is the length out to out, B the tail of the 135° hook, C the tail of the 90° hook.
+
+On the worked column, set {{ui:Bars on a width face}} to 5 and widen the column to 600 mm: with {{ui:Where the code needs them}}, the middle bar of each width face gets a cross-tie at all 17 tie levels.
 
 ## The lap, the footing and the column below
 
@@ -70,6 +80,6 @@ Choose {{ui:Shop drawing}} beside the column for a sheet with the column in elev
 ## What this does not do
 
 - Round columns and spirals, and columns that are not rectangular: not built.
-- Corner and cross-ties inside the section, and seismic detailing (ACI 318-19 chapter 18): not built.
+- Diamond and other shaped ties inside the section, and seismic detailing (ACI 318-19 chapter 18): not built.
 - Splices at positions you choose, or staggered: all bars lap at one section.
 - Whether the bars are enough for the load: that is the engineer's design.
