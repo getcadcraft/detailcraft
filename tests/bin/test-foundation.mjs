@@ -96,7 +96,7 @@ const dev = get(res, 'development-x');
 ok(near(F.developmentLength(R.BARS.get('#5'), 420, fc), 420 / (2.1 * Math.sqrt(fc)) * 15.875, 0.01) && dev.status === 'ok' && dev.vars.avail === 725, 'development: ld = 604.5 mm against 725 available');
 ok(near(F.developmentLength(R.BARS.get('#8'), 420, fc, 1, 25, 75), 420 / (1.1 * Math.sqrt(fc)) * 25.4, 0.01), 'development: #8, spacing or cover short: fy / (1.1 √f\'c) db');
 ok(near(F.hookDevelopment(R.BARS.get('#5'), 420, fc), 420 * 1.6 * 1.25 * (fc / 105 + 0.6) / (23 * Math.sqrt(fc)) * 15.875 ** 1.5, 0.01), 'hook development: fy ψr ψo ψc / (23 √f\'c) × db^1.5, as the concrete elements have it');
-ok(F.fcOf('4000 psi') > 27.5 && F.fcOf('4000 psi') < 27.6 && F.fcOf('C30/37') === 30 && F.fcOf('35 MPa') === 35 && F.fcOf('') === 28, "f'c read from the footing's text");
+ok(F.fcOf('4000 psi') > 27.5 && F.fcOf('4000 psi') < 27.6 && F.fcOf('C30/37') === 30 && F.fcOf('35 MPa') === 35 && F.fcOf('') === null, "f'c read from the footing's text");
 // loads not given for strength
 ok(F.checkFooting(f, [{ x: 0, y: 0, cx: 400, cy: 400, service: { P: 500 } }], { qa: 300 }).checks.some((c) => c.id === 'strength-loads' && c.status === 'note'), 'no factored loads: said, not skipped silently');
 // ---- a combined footing: two columns 2 m apart, 3000 × 1500

@@ -2,7 +2,7 @@
 title: Revisiones de cimentación
 summary: Revise zapatas, zapatas combinadas y losas de cimentación sobre el suelo que describa, asentamiento, una losa flexible sobre resortes, grupos de pilotes y muros de contención. Una ayuda para que un ingeniero la revise.
 keywords: cimentación, zapata, zapata combinada, losa de cimentación, asentamiento, módulo de balasto, resortes, columna de borde, columna de esquina, capacidad de carga, deslizamiento, volcamiento, punzonado, cortante en una dirección, flexión, desarrollo, acero mínimo, grupo de pilotes, muro de contención, ACI 318-19
-from: 6fbdf10c
+from: 42869428
 ---
 
 :::warning
@@ -19,7 +19,7 @@ Escriba la {{ui:Presión de contacto admisible}} y el {{ui:Coeficiente de fricci
 
 Cada zapata tiene una lista de cargas de columna. Use {{ui:Agregar una carga de columna}} y llene la fila de servicio (para capacidad de carga, deslizamiento y volcamiento) y la fila factorizada (para las revisiones de resistencia): la carga vertical P hacia abajo, las fuerzas horizontales Vx y Vy en el borde superior de la zapata, los momentos Mx y My, la posición de la columna sobre la zapata y su tamaño.
 
-O bien, ejecute la pestaña {{ui:Análisis}} y pulse {{ui:Tomar las cargas de las columnas del análisis}}: cada apoyo que está sobre una zapata se convierte en una carga de columna, a partir de los conjuntos de servicio y factorizados que elija. Si no hay ninguna combinación de resistencia, la lista factorizada empieza en **Ninguna: sin revisiones de resistencia**. Cuando las cargas factorizadas levantan una zapata, una advertencia dice que las revisiones de resistencia no lo cubren. Una zapata cuya columna tiene un tamaño desconocido conserva las cargas que tenía, y la barra de estado la nombra. El ancho y el peralte de la columna se toman según como está girada sobre la zapata; en un ángulo cualquiera, como el cuadrado más grande que cabe dentro de ella. Un My positivo carga más el lado +x de la zapata; un Mx positivo carga más el lado −y.
+O bien, ejecute la pestaña {{ui:Análisis}} y pulse {{ui:Tomar las cargas de las columnas del análisis}}: cada apoyo que está sobre una zapata se convierte en una carga de columna, a partir de los conjuntos de servicio y factorizados que elija. Las dos listas empiezan en {{ui:La peor para cada zapata}}: cada zapata se queda con la combinación con la que peor salen sus revisiones, y la barra de estado la nombra, junto con las que levantan la zapata. En una zapata con una sola columna y más de 24 combinaciones factorizadas solo se revisan las más extremas. Tome las cargas otra vez después de cambiar una zapata, el suelo o el análisis. Si no hay ninguna combinación de resistencia, la lista factorizada empieza en **Ninguna: sin revisiones de resistencia**. Cuando las cargas factorizadas levantan una zapata, una advertencia dice que las revisiones de resistencia no lo cubren. Una zapata cuya columna tiene un tamaño desconocido conserva las cargas que tenía, y la barra de estado la nombra. El ancho y el peralte de la columna se toman según como está girada sobre la zapata; en un ángulo cualquiera, como el cuadrado más grande que cabe dentro de ella. Un My positivo carga más el lado +x de la zapata; un Mx positivo carga más el lado −y.
 
 Una carga también puede ser un muro. Cambie el {{ui:Tipo de carga}} de una fila de {{ui:Columna}} a {{ui:Muro de concreto}} o {{ui:Muro de mampostería}}: la fila pide entonces el espesor del muro, dónde queda su centro a lo ancho de la zapata (0 = centrado) y las cargas por metro de muro (P en kN/m, Vy en kN/m, Mx en kN·m/m). El muro corre a todo lo largo de la zapata, y se dejan de usar la posición y el tamaño de la columna, Vx y My. Dé a esa zapata solo el muro.
 
@@ -31,6 +31,8 @@ Con las cargas de servicio, y con el peso propio de la zapata y el relleno sumad
 - **Deslizamiento:** la fricción por la carga vertical contra la fuerza horizontal.
 - **Volcamiento:** la distancia de la resultante al borde.
 - **Asentamiento:** el asentamiento elástico de la presión media sobre un semiespacio con el módulo que dio, en el centro y en una esquina (solución de Timoshenko y Goodier para un rectángulo flexible), contra el límite. Es una cota superior para una zapata rígida y omite una capa de suelo de profundidad limitada, el alivio por el suelo excavado y la consolidación. Sin módulo, muestra la presión como nota.
+
+La resistencia del concreto se lee del concreto de la zapata: `28 MPa`, `4000 psi`, `280 kg/cm2` o `C30/37`. Si el texto no dice una que se pueda leer, no se revisan la flexión, el cortante, el punzonado, el desarrollo ni la losa sobre resortes, y la tabla y {{ui:Problemas}} lo dicen. Las demás revisiones y el acero mínimo sí se hacen.
 
 Solo a partir de las cargas de columna factorizadas (ACI 318-19):
 

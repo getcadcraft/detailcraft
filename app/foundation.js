@@ -6,6 +6,7 @@
  *
  *   checkFooting(footing, loads, soil) → { checks: [check], pressure, ... }   bearing, sliding, overturning (service) and shear, punching, flexure,
  *                                                                    development, minimum steel and depth (strength, ACI 318-19 chapters 13, 22, 25)
+ *   worstSet(footing, sets, soil, kind) → { i, uplift }              of several service or strength sets, the one the checks go worst with
  *   pressureField(N, ex, ey, L, B) → plane   the contact pressure under a rigid rectangle, with part of it lifting off when the resultant is
  *                                                                    outside the kern (no tension in the soil)
  *   pileGroup(piles, load, capacity) → { reactions, checks }          the elastic method, R = P/n − Mx·y/Σy² + My·x/Σx²
@@ -40,13 +41,16 @@ export const SOIL_DEFAULTS = Object.freeze({ qa: 0, mu: 0, fill: 0, gammaSoil: 1
 const PHI_FLEX = 0.9, PHI_SHEAR = 0.75, PHI_PLAIN = 0.60;
 const r1 = (v) => Math.round(v * 10) / 10, r2 = (v) => Math.round(v * 100) / 100;
 
-/** The concrete's f'c in MPa from the footing's text: "4000 psi", "28 MPa", "C30/37" (f'ck of the cylinder). */
+/**
+ * The concrete's f'c in MPa from the footing's text: "4000 psi", "4,000 psi", "28 MPa", "28,5 MPa", "C30/37" (the cylinder's), "280 kg/cm2"
+ * (kgf: 0.0980665 MPa). In psi a comma parts thousands, in MPa and kg/cm2 it is a decimal. null when the text gives none: it is not made up.
+ */
 export function fcOf(text) {
-  const s = String(text || '');
-  let m = s.match(/(\d+(?:\.\d+)?)\s*psi/i); if (m) return Number(m[1]) * 0.00689476;
-  m = s.match(/C(\d+)\s*\/\s*\d+/i); if (m) return Number(m[1]);
-  m = s.match(/(\d+(?:\.\d+)?)\s*MPa/i); if (m) return Number(m[1]);
-  return 28;
+  const s = String(text || ''), num = (a, b) => Number(a + '.' + (b || 0)) || null;
+  let m = s.match(/(?<!\d|\d[.,])(?:(\d{1,3}(?:[., ]\d{3})+)|(\d+))(?:[.,](\d+))?\s*psi/i); if (m) return num((m[1] || m[2]).replace(/\D/g, ''), m[3]) * 0.00689476 || null;
+  m = s.match(/C\s*(\d+)\s*\/\s*\d+/i); if (m) return num(m[1]);
+  m = s.match(/(?<!\d|\d[.,])(\d+)(?:[.,](\d+))?\s*MPa/i); if (m) return num(m[1], m[2]);
+  m = s.match(/(?<!\d|\d[.,])(\d+)(?:[.,](\d+))?\s*kgf?\s*\/\s*cm\s*(?:\^?2|²)/i); return m ? num(m[1], m[2]) * 0.0980665 || null : null;
 }
 
 /** A support reaction of the Analysis (N, N·mm, global axes, the force the support puts on the structure) as the load on the footing under it. */
@@ -166,6 +170,9 @@ function lowLoad(Nu, mxu, myu, P, mx, my, L, B) {
   const corner = (n, a, b) => n + 6 * Math.abs(a) / L + 6 * Math.abs(b) / B;
   return Nu < P - 0.05 && corner(Nu, mxu, myu) < corner(P, mx, my) ? [note('strength-low', 'ACI 318-19 13.2.6.1', { Pu: r1(Nu), P: r1(P) })] : [];
 }
+/** With no f'c the checks that go by it are not made: one note says so, and the least steel, which does not go by it, is checked alone. */
+const noStrength = (f) => note('concrete', 'ACI 318-19 19.2.1.1', { conc: f.concrete || '' });
+const leastSteel = (dir, bar, s, H) => { const min = RHO_MIN * 1000 * H, prov = BARS.get(bar).area * 1000 / s; return mk('least-' + dir, 'ACI 318-19 7.6.1.1', min, prov, 'mm²/m', { dir, bar, s, min: Math.round(min), prov: Math.round(prov) }); };
 /** Straight development length of a bottom bar in tension (mm), the concrete elements' own (rc/anchorage.js, ACI 318-19 Table 25.4.2.3): clear spacing and cover in mm. */
 export function developmentLength(bar, fy, fc, lambda = 1, clear = Infinity, cover = Infinity) { return develop(bar, { fy, fc, lambda, clear, cover }).value; }
 /** Hook development (mm), ACI 318-19 25.4.3.1 as rc/anchorage.js has it, not in a column's core. s = the bars' spacing as they are set out (it can be under the typed one): hooks of bars up to #11 at 6 db or more
@@ -254,8 +261,10 @@ export function checkFooting(f, loads, soilIn = {}) {
   const wide = (axis) => (axis === 'x' ? B : L);
   const layers = { x: { bar: bx, s: f.mat.sX, d: dX, name: f.mat.barX }, y: { bar: by, s: f.mat.sY, d: dY, name: f.mat.barY } };
   const fcr = Math.sqrt(fc);
+  if (!fc) checks.push(noStrength(f));
   for (const axis of ['x', 'y']) {
     const lay = layers[axis], b = wide(axis);
+    if (!fc) { checks.push(leastSteel(axis, lay.name, lay.s, H)); continue; }
     // flexure: the largest moment on a cut across this direction's bars that pulls at the bottom, and the largest that pulls at the top (between columns)
     const { bot: sc, top } = scan(axis);
     const MuPerM = sc.M / (b / 1000) * 1e6;   // N·mm per metre of width
@@ -290,8 +299,35 @@ export function checkFooting(f, loads, soilIn = {}) {
   const above = H - c - bx.db - by.db;
   checks.push(mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }));
   // punching shear at d/2 of every column; at an edge or a corner the perimeter is cut off by the footing's edge (ACI 318-19 22.6.4.1)
-  for (const [i, k] of cols.entries()) checks.push(...punching(k, i + 1, { fu, L, B, dAvg, fcr, lam }));
+  if (fc) for (const [i, k] of cols.entries()) checks.push(...punching(k, i + 1, { fu, L, B, dAvg, fcr, lam }));
   return { checks, pressure: field.ok ? field : null, strength: fu, info, soil };
+}
+const SERVICE_IDS = ['bearing', 'settlement', 'sliding', 'overturning'];
+/**
+ * Of several sets for one footing (each its list of column loads with `kind` = 'service' | 'strength' filled in), the one the checks go worst with:
+ * { i, uplift }, uplift = the strength sets that pull the footing up, the hardest first: they have no strength checks. With no allowable pressure
+ * the highest pressure ranks. A concrete with no f'c is ranked as 28 MPa. Over 24 sets on a single column, only those are checked that are the most of
+ * something: the vertical load, the pressure at a corner, the moments, the horizontal force, and these against the vertical load.
+ */
+export function worstSet(f, sets, soil = {}, kind = 'strength') {
+  const h = f.H / 1000, q = { ...SOIL_DEFAULTS, ...soil }, W = kind === 'service' ? (q.gammaConc * h + q.gammaSoil * q.fill / 1000) * f.L * f.B / 1e6 : 0;
+  const traits = sets.map((set) => {
+    const s = set.map((l) => ({ P: 0, Vx: 0, Vy: 0, Mx: 0, My: 0, ...l[kind], x: l.x / 1000, y: l.y / 1000 })), sum = (fn) => s.reduce((a, l) => a + fn(l), 0);
+    const N = sum((l) => l.P) + W, V = Math.hypot(sum((l) => l.Vx), sum((l) => l.Vy)), mx = sum((l) => l.P * l.x + l.My + h * l.Vx), my = sum((l) => l.P * l.y - l.Mx + h * l.Vy);
+    const kx = 6000 * mx / f.L, ky = 6000 * my / f.B, n = Math.max(N, 1e-9);
+    return [N, -N, ...[-1, -0.5, 0, 0.5, 1].flatMap((a) => [-1, -0.5, 0, 0.5, 1].map((b) => N + a * kx + b * ky)), V, V / n, Math.abs(mx) / n, Math.abs(my) / n, ...s.flatMap((l) => [l.P, l.Mx, -l.Mx, l.My, -l.My])];
+  });
+  const uplift = kind === 'strength' ? [...sets.keys()].filter((i) => traits[i][0] < 0).sort((a, b) => traits[a][0] - traits[b][0]) : [];
+  let pick = [...sets.keys()].filter((i) => !uplift.includes(i));
+  if (!pick.length) return { i: uplift[0] ?? -1, uplift };
+  if (pick.length > 24 && kind === 'strength' && sets[0].length === 1 && !sets[0][0].wall) pick = [...new Set(traits[0].map((_, c) => pick.reduce((b, i) => (traits[i][c] > traits[b][c] ? i : b))))].sort((a, b) => a - b);
+  const g = fcOf(f.concrete) ? f : { ...f, concrete: '28 MPa' };
+  const score = (i) => {
+    const { checks } = checkFooting(g, sets[i], soil), own = checks.filter((c) => c.status !== 'note' && SERVICE_IDS.includes(c.id) === (kind === 'service')).map((c) => c.ratio).sort((a, b) => b - a);
+    return kind === 'service' && !(q.qa > 0) ? [own[0] > 1 ? own[0] : 0, checks.find((c) => c.id === 'bearing')?.vars.q ?? 0, ...own] : own;
+  };
+  const worse = (a, b) => { for (const [k, v] of a.entries()) if (Math.abs(v - (b[k] ?? 0)) > 1e-9) return v > (b[k] ?? 0); return false; };
+  return { i: pick.map((i) => ({ i, s: score(i) })).reduce((a, b) => (worse(b.s, a.s) ? b : a)).i, uplift };
 }
 /**
  * A strip footing under one wall load, per meter of wall (the load's service and strength sets are kN/m, kN·m/m; y = where the wall's middle stands
@@ -339,6 +375,11 @@ export function checkWallFooting(f, load, soilIn = {}) {
   checks.push(...lowLoad(Nu, 0, Nu * eyu, sv.P || 0, 0, N * ey, 1000, B));
   const fu = pressureField(Nu, 0, eyu, 1000, B);
   if (!fu.ok) { checks.push({ id: 'strength-pressure', clause: 'ACI 318-19 13.2.6.1', status: 'fail', unit: '', demand: Infinity, capacity: 0, ratio: Infinity, vars: { reason: fu.reason } }); return { checks, pressure: field.ok ? field : null, info, soil }; }
+  const AsMin = RHO_MIN * 1000 * H, AsAlong = bx.area * 1000 / f.mat.sX, above = H - c - bx.db - by.db;
+  // the bars along the wall: least shrinkage and temperature steel
+  const along = mk('steel-along', 'ACI 318-19 24.4.3, 7.6.1', AsMin, AsAlong, 'mm²/m', { bar: f.mat.barX, s: f.mat.sX, min: Math.round(AsMin), prov: Math.round(AsAlong) });
+  const rest = [mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }), note('punching', 'ACI 318-19 22.6', { n: 1, why: 'wall' })];
+  if (!fc) return { checks: [...checks, noStrength(f), leastSteel('y', f.mat.barY, f.mat.sY, H), along, ...rest], pressure: field.ok ? field : null, strength: fu, info, soil };
   const s = (load.wall === 'masonry' ? t / 4 : t / 2);   // the moment section, mm from the wall's middle
   const n = 400;
   // load beyond a cut, per meter of wall: side +1 = the +y edge, −1 = the −y edge; v, m from the cut outward
@@ -354,8 +395,6 @@ export function checkWallFooting(f, load, soilIn = {}) {
   const Mu = gov.M, MuPerM = Mu * 1e6;
   const AsProv = by.area * 1000 / f.mat.sY;
   const AsReq = MuPerM > 0 ? requiredAs({ b: 1000, d: dY, fc, fy, Mu: MuPerM, phi: PHI_FLEX }) : 0;
-  const rhoMin = RHO_MIN;
-  const AsMin = rhoMin * 1000 * H;
   const FX = 'ACI 318-19 13.3.3, 22.3, Table 13.2.7.1';
   if (AsReq === null) checks.push({ id: 'flexure-y', clause: FX, status: 'fail', unit: 'mm²/m', demand: Infinity, capacity: AsProv, ratio: Infinity, vars: { dir: 'y', Mu: r1(Mu).toFixed(1), d: Math.round(dY), reason: 'depth', wall: load.wall } });
   else checks.push(mk('flexure-y', FX, Math.max(AsReq, AsMin), AsProv, 'mm²/m', { dir: 'y', bar: f.mat.barY, s: f.mat.sY, req: Math.round(AsReq), min: Math.round(AsMin), prov: Math.round(AsProv), Mu: r1(Mu).toFixed(1), at: r2(gov.side * s / 1000 + yw / 1000), wall: load.wall }));
@@ -363,9 +402,7 @@ export function checkWallFooting(f, load, soilIn = {}) {
   const Vu = Math.max(0, ...sides.map((x) => x.V2));
   const bs = beamShear({ bw: 1000, d: dY, h: H, fc, fyt: 420, Av: 0, s: 0, Vu: Vu * 1000, As: AsProv, lambda: lam });
   checks.push(mk('shear-y', 'ACI 318-19 13.2.6.2, 13.2.7.2, 22.5.5.1', Vu, PHI_SHEAR * bs.Vc / 1000, 'kN/m', { dir: 'y', Vu: r1(Vu), phiVc: r1(PHI_SHEAR * bs.Vc / 1000), d: Math.round(dY), wall: load.wall }));
-  // the bars along the wall: least shrinkage and temperature steel
-  const AsAlong = bx.area * 1000 / f.mat.sX;
-  checks.push(mk('steel-along', 'ACI 318-19 24.4.3, 7.6.1', AsMin, AsAlong, 'mm²/m', { bar: f.mat.barX, s: f.mat.sX, min: Math.round(AsMin), prov: Math.round(AsAlong) }));
+  checks.push(along);
   // development of the cross bars past the moment section, on the shorter overhang
   const avail = Math.min(...sides.map((x) => x.over)) - c;
   const at = layout(L - 2 * c - by.db, f.mat.sY).spacing;
@@ -375,9 +412,7 @@ export function checkWallFooting(f, load, soilIn = {}) {
   if (avail >= ld) checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: 'straight' }));
   else if (f.mat.hooks && avail >= ldh) checks.push(mk('development-y', 'ACI 318-19 25.4.3.1', ldh, avail, 'mm', { dir: 'y', ld: Math.round(ldh), avail: Math.round(avail), by: 'hook' }));
   else checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: f.mat.hooks ? 'hook-too' : 'straight', asRatio: r2(asRatio) }));
-  const above = H - c - bx.db - by.db;
-  checks.push(mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }));
-  checks.push(note('punching', 'ACI 318-19 22.6', { n: 1, why: 'wall' }));
+  checks.push(...rest);
   return { checks, pressure: field.ok ? field : null, strength: fu, info, soil };
 }
 // ---- punching at the critical section, interior, edge or corner ----
@@ -472,6 +507,7 @@ export function flexibleMat(f, loads, soilIn = {}, opts = {}) {
   const soil = { ...SOIL_DEFAULTS, ...soilIn };
   if (!(soil.ks > 0)) return { ok: false, reason: 'ks', checks: [note('mat-ks', 'plate on springs')] };
   const L = f.L, B = f.B, H = f.H, fc = fcOf(f.concrete);
+  if (!fc) return { ok: false, reason: 'fc', checks: [note('mat-fc', 'plate on springs', { conc: f.concrete || '' })] };   // how the mat bends goes by it
   const withLoads = loads.filter((l) => l.service || l.strength);
   if (!withLoads.length) return { ok: false, reason: 'loads', checks: [note('loads', 'fnd')] };
   // the mesh must resolve the column footprints (the peak moment under a column keeps rising until a column is three or more elements wide), within ~8000 nodes

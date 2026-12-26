@@ -100,5 +100,57 @@ await part("the column's size and the factored set from the analysis", () => {
   ok(l.service.P === 100 && !l.strength, 'with no strength combination, an unfactored case does not pass for one', l);
 });
 
+await part("the strength of the concrete, as its text says it", () => {
+  // 1 psi = 0.00689476 MPa, 1 kgf/cm² = 0.0980665 MPa
+  for (const [text, fc] of [['28 MPa', 28], ['28,5 MPa', 28.5], ['4000 psi', 27.579], ['3,000 psi', 20.684], ['4,500 psi', 31.026], ['4 500 psi', 31.026], ['175 kg/cm2', 17.162], ['280 kgf/cm²', 27.459], ['C30/37', 30]]) near(F.fcOf(text), fc, 0.001, text);
+  for (const text of ['see notes', '', 'C25', '4 ksi', '0 MPa']) ok(F.fcOf(text) === null, '"' + text + '" gives no strength', F.fcOf(text));
+  const at = (concrete, o = {}) => F.checkFooting(foot({ L: 2000, B: 2000, H: 450, concrete, mat: { barX: '#5', sX: 200 }, ...o }), [col(950, { service: { P: 700 } })], { qa: 250 });
+  // d = 450 − 75 − 15.9 / 2 = 367; 950 / 4 · 2 · (1 − 0.2 − 0.367) = 205.6 kN; 0.75 · 0.66 λs ∛ρ √fc · 2000 · d with λs = √(2 / (1 + 0.004 · 367)) = 0.900 and ρ = 995 / (1000 · 367)
+  near(by(at('28 MPa'), 'shear-x').ratio, 0.851, 0.003, 'shear with 28 MPa'); near(by(at('175 kg/cm2'), 'shear-x').ratio, 0.851 * Math.sqrt(28 / 17.162), 0.004, 'and with 175 kg/cm2, as the square root says');
+  ok(by(at('28 MPa'), 'shear-x').status === 'ok' && by(at('175 kg/cm2'), 'shear-x').status === 'fail', 'which does not carry it');
+  const r = at('see notes'), ids = r.checks.map((c) => c.id);
+  ok(by(r, 'concrete')?.status === 'note' && by(r, 'concrete').vars.conc === 'see notes', 'no strength: it is told', ids);
+  ok(!ids.some((i) => /^(flexure|hogging|shear|punching|development)/.test(i)), 'and nothing that goes by it is given', ids);
+  ok(JSON.stringify(by(r, 'bearing')) === JSON.stringify(by(at('28 MPa'), 'bearing')) && by(r, 'depth').status === 'ok', 'the rest is as it was');
+  // 0.0018 · 1000 · 450 = 810 mm²/m; a #5 is 199 or 200 mm²: 1000 at 200, 667 at 300
+  ok(by(r, 'least-x').status === 'ok' && by(at('see notes', { mat: { barX: '#5', sX: 300 } }), 'least-x').status === 'fail', 'the least steel is checked all the same');
+  const wall = F.checkFooting(foot({ L: 2000, B: 2000, H: 450, concrete: 'see notes' }), [{ wall: 'concrete', y: 0, t: 200, service: { P: 200 }, strength: { P: 280 } }], { qa: 250 });
+  ok(['bearing', 'concrete', 'least-y', 'steel-along', 'depth', 'punching'].every((i) => by(wall, i)) && !by(wall, 'shear-y') && !by(wall, 'flexure-y'), 'the same under a wall', wall.checks.map((c) => c.id));
+  const mat = F.flexibleMat(foot({ L: 2000, B: 2000, H: 450, concrete: 'see notes' }), [col(950)], { ks: 20000 });
+  ok(!mat.ok && mat.reason === 'fc' && by(mat, 'mat-fc'), 'no mat on springs without it', mat.reason);
+  for (const c of [by(r, 'concrete'), by(r, 'least-x'), by(mat, 'mat-fc')]) { const k = 'fnd.chk.' + c.id.replace(/-x$/, ''); ok(t(k, { ...c.vars, status: '' }) !== k, k + ' has words'); }
+});
+
+await part('the worst combination for a footing', () => {
+  // 600 kN dead, 200 kN live: 1.4 D = 840, 1.2 D + 1.6 L = 1040. d = 400 − 75 − 19.05 − 9.5 = 296 across: 1040 / 4 · 2 · (1 − 0.2 − 0.296)
+  const f = foot({ L: 2000, B: 2000, H: 400 }), only = (P) => ({ x: 0, y: 0, cx: 400, cy: 400, strength: { P } }), sets = [840, 1040, 540].map((P) => [only(P)]);
+  const y = (s) => by(F.checkFooting(f, s, {}), 'shear-y').ratio;
+  near(y(sets[1]) / y(sets[0]), 1040 / 840, 1e-6, 'shear goes by the load'); near(by(F.checkFooting(f, sets[1], {}), 'shear-y').vars.Vu, 262, 0.7, 'the shear by hand');
+  ok(F.worstSet(f, sets).i === 1 && F.worstSet({ ...f, concrete: 'see notes' }, sets).i === 1, 'the heaviest here, also when the strength is not known');
+  const up = F.worstSet(f, [[only(-50)], ...sets, [only(-90)]]);
+  ok(up.i === 2 && up.uplift.join() === '4,0', 'the ones that pull it up are told apart, the hardest first', up);
+  // more than 24: the shortened list finds what all of them would
+  const many = Array.from({ length: 40 }, (_, k) => [{ ...only(500 + 7 * k), strength: { P: 500 + 7 * k, Mx: 60 * Math.sin(k), My: 60 * Math.cos(2 * k) } }]);
+  const top = many.map((s) => Math.max(...F.checkFooting(f, s, {}).checks.filter((c) => c.status !== 'note' && c.id !== 'overturning').map((c) => c.ratio)));
+  near(top[F.worstSet(f, many).i], Math.max(...top), 1e-9, 'of 40 combinations');
+  const serve = [[{ ...only(0), service: { P: 600 } }], [{ ...only(0), service: { P: 500, My: 150 } }]];
+  ok(F.worstSet(f, serve, { qa: 300 }, 'service').i === 1 && F.worstSet(f, serve, {}, 'service').i === 1, 'the service set that presses hardest, with an allowable pressure or without');
+});
+
+await part('the tab starts from the worst combination', () => {
+  const m = new Md.Model(Md.starterState()); let id;
+  m.change('m', (tx) => { tx.addMember({ type: 'column', profile: 'W10X49', material: 'A992', start: [0, 0, 0], end: [0, 0, 3000] }); id = tx.addFooting({ x: 0, y: 0, top: 0, L: 2000, B: 2000, H: 400, concrete: '28 MPa' }); });
+  const set = (name, P) => ({ name, reactions: Float64Array.from([0, 0, P * 1000, 0, 0, 0]) }), combos = [['s1', '1.4 D', 'strength', 840], ['s2', '1.2 D + 1.6 L', 'strength', 1040], ['s3', '0.9 D + W', 'strength', -30], ['v1', 'D', 'service', 600], ['v2', 'D + L', 'service', 800]];
+  const result = { frame: { model: { nodes: [{ id: 'n1', x: 0, y: 0, z: 0 }], supports: [{ node: 'n1' }], combos: combos.map(([c, , limit]) => ({ id: c, limit })) } }, sol: { results: { 'case:1': set('D', 600), ...Object.fromEntries(combos.map(([c, n, , P]) => ['combo:' + c, set(n, P)])) } } };
+  const said = [], ui = mountFoundation({ getModel: () => m, edit: (l, fn) => m.change(l, fn), print: (s) => said.push(s), rerender() {}, select() {}, label: () => 'F1', analysisResult: () => result, profileSize: () => [254, 254] }), box = new Node('div');
+  box.append(...ui.panel()); box.find('fndTake').click();
+  const l = m.state.foundation.loads[id][0];
+  ok(l.service.P === 800 && l.strength.P === 1040, 'each kind has its worst', [l.service.P, l.strength.P]);
+  ok(said.at(-1).includes('F1: D + L / 1.2 D + 1.6 L') && said.at(-1).includes('F1 (0.9 D + W)'), 'they are named, and the one that pulls it up', said.at(-1));
+  m.change('m', (tx) => { tx.s.footings = tx.s.footings.map((f) => ({ ...f, concrete: 'see notes' })); });
+  const p = ui.problems().find((x) => x.code === 'fnd.concrete');
+  ok(p?.severity === 'warning' && p.text.includes('“see notes”'), 'a concrete with no strength is among the problems', p?.text);
+});
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
