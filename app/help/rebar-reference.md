@@ -57,7 +57,7 @@ Footing bars have three shapes. The bending schedule prints them as DetailCraft'
 
 Mat bars with {{ui:End hooks}} on are U; without, S. Starter bars with {{ui:Hook at the bottom}} on are L; without, S.
 
-The closed stirrups and ties of beams and columns are shape T, or T90 when their hooks are 90° instead of 135°: A and B are the outside width and height, C the hook's straight tail.
+The closed stirrups and ties of beams and columns are shape T, or T90 when their hooks are 90° instead of 135°: A and B are the outside width and height, C the hook's straight tail. A column's cross-ties are shape CT: A is the length out to out, B the tail of the 135° hook, C the tail of the 90° hook.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|
