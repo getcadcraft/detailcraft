@@ -114,6 +114,17 @@ await part('an ordinary session', async () => {
   set(T, 'W18X35'); await go(); ok(profs(a) === profs(T), 'edits are shared', [profs(a), profs(T)]);
   T.m.undo(); await go(); ok(profs(a) === profs(T) && profs(T).startsWith('W12X40'), 'and undone', [profs(a), profs(T)]);
 });
+await part('both at once while helping', async () => {
+  const { people: [T, a, b], go } = await classOf(FILES);
+  add(a, 'W21X44'); await go(); await T.room.lookIn('s2'); T.room.helpOn('s2'); await go();
+  set(b, 'W10X33'); set(a, 'W18X35', 1); set(T, 'W24X55'); await go();
+  ok(profs(a) === 'W24X55,W18X35' && profs(T) === profs(a), 'edits that cross are in both windows', [profs(a), profs(T)]);
+  a.m.undo(); T.m.undo(); await go(); ok(profs(a) === 'W14X90,W21X44' && profs(T) === profs(a), 'and undone in both', [profs(a), profs(T)]);
+  set(a, 'W8X31'); set(T, 'W14X74'); await go(); ok(profs(a) === profs(T) && profs(a) === 'W14X74,W21X44', 'on one piece the later one stays, in both', [profs(a), profs(T)]);
+  set(T, 'W12X40', 1); T.room.helpOff(); add(a, 'W10X49'); await go();            // helping stops with an edit of each unanswered
+  ok(copyOf(T, a) === profs(a) && profs(a) === 'W14X74,W12X40,W10X49', 'the copy is the file again when helping stops', [copyOf(T, a), profs(a)]);
+  T.m.undo(); await go(); ok(profs(a) === 'W14X74,W12X40,W10X49', "and undo does not reach the student's file any more", profs(a));
+});
 await part('helping', async () => {
   const { people: [T, a, b], go } = await classOf(FILES);
   for (const p of ['W18X35', 'W14X74', 'W21X44', 'W10X33']) set(a, p);

@@ -306,7 +306,7 @@ export function attachClassroom(client, view, opts = {}) {
   // ---- sending -------------------------------------------------------------------------------------------------------------------
   // Streams that are not edits (snapshots, pictures, controls) go out as pending edits of kind 'cls': no undo entry, no redo reset.
   const origRecord = client.record;
-  client.record = function record(cm, p, inv) { if (p && p.kind === 'cls') return undefined; return origRecord.call(this, cm, p, inv); };
+  client.record = function record(cm, p, inv) { if (p && p.kind === 'cls' || mode === 'host' && !helping) return undefined; return origRecord.call(this, cm, p, inv); };
   offs.push(() => { client.record = origRecord; });
   // Until the host's snapshot is in, this window does not know whether it is a class room's: what was edited while waiting is held back.
   const origSend = client.sendEdit;
@@ -365,7 +365,7 @@ export function attachClassroom(client, view, opts = {}) {
     const dir = sharedDir();
     const fwd = sealedEdit(c, dir, step.ops);
     const inv = sealedEdit(c, dir, step.inverse);
-    keep.get(fwd.x).inv = inv;
+    keep.get(fwd.x).inv = inv; keep.get(inv.x).of = keep.get(fwd.x);
     if (dir === 's') maybeSnapshot();
     return client.localChange({ label: '', ops: [fwd], inverse: [inv] });
   }
@@ -392,10 +392,10 @@ export function attachClassroom(client, view, opts = {}) {
       for (const o of ops) {
         if (!isClsOp(o) || !isOwn(o)) continue;
         const e = keep.get(o.x);
-        if (!helpActive() && e.inv) { inv.unshift(e.inv); continue; }       // nothing else touches this model: its inverse still holds
+        if ((!helpActive() || !e.out) && e.inv) { inv.unshift(e.inv); continue; }       // nothing else touches this model, or the edit is in it already: its inverse still holds
         let innerInv = []; try { innerInv = inner.invert(e.ops); } catch { innerInv = []; }
         const w = sealedEdit(o.r === myRoom() ? client.c : (store.rooms.get(o.r) || {}).c || 0, o.d, innerInv);
-        e.inv = w; inv.unshift(w);
+        e.inv = w; keep.get(w.x).of = e; inv.unshift(w);
       }
       return inv;
     },
@@ -409,8 +409,9 @@ export function attachClassroom(client, view, opts = {}) {
         if (!isClsOp(o)) continue;
         if (isOwn(o)) {                                               // one of ours
           const e = keep.get(o.x);
-          if (origin === 'own') continue;                              // the commit of an edit already applied here
-          if (!helpActive()) continue;                                 // nothing else changes this model: a rollback and a re-apply cancel out
+          if (origin === 'own' || origin === 'rebase') { if (!e.out) continue; e.out = false; }   // in the file already, unless it was rolled back below
+          else if (!helpActive()) continue;                            // nothing else changes this model: a rollback and a re-apply cancel out
+          else if (origin === 'rollback' && e.of) e.of.out = true;
           try { inner.apply(e.ops, origin); } catch { /* it no longer applies */ }
           continue;
         }
@@ -488,8 +489,8 @@ export function attachClassroom(client, view, opts = {}) {
     if (p.k === 'O' && Array.isArray(p.ops) && Number.isSafeInteger(p.j) && p.j > tApplied) {
       tApplied = p.j;
       try { inner.apply(p.ops, 'remote'); thumbDirty = true; } catch { /* the file no longer takes it */ }
-    } else if (p.k === 'H') { helperOn = !!p.on; freshUndo(); emit('helper', { on: helperOn, name: hostName }); emit('change'); }
-    else if (p.k === 'R') sendSnapshot();
+    } else if (p.k === 'H') { helperOn = !!p.on; freshUndo(); if (!helperOn) setTimeout(sendSnapshot, 0); emit('helper', { on: helperOn, name: hostName }); emit('change'); }
+    else if (p.k === 'R') setTimeout(sendSnapshot, 0);   // once the edits waiting are back in the file
   }
   function retryStash() {
     for (const [r, list] of [...stash]) {
