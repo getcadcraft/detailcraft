@@ -3,7 +3,7 @@ title: DetailCraft settings
 summary: Start new members as US or European shapes, set how far Duplicate moves a copy, choose whether copies bring their connections, and show or hide bolts in the 3D view.
 section: reference
 order: 5
-keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting
+keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by
 ---
 
 Open {{ui:Settings}} with the gear in the app bar or {{key:Mod+,}}. The first tab, {{ui:DetailCraft}}, holds the settings that belong to this app; {{ui:General}} holds the ones every CadCraft app shares (theme, toolbar, panels). DetailCraft's settings exist only in the app: you change them here, they take effect at once, and this browser remembers them. They are not saved in your model file.
@@ -40,7 +40,7 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 
 ## Reset
 
-{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown), along with the {{ui:General}} ones.
+{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty), along with the {{ui:General}} ones.
 
 ## Drawings
 
@@ -49,6 +49,10 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 **Custom size (mm)**: type a width and a height, or pick {{ui:Custom size (the boxes below)}} in the list, and the drawings go on that sheet. It can be 297 to 2000 mm wide and 210 to 2000 mm high: on a narrower sheet the notes and tables of the drawings do not fit, so A4 and ANSI B are not offered upright either. On an upright or tall sheet the views are laid out as on a landscape one, at the scale its width allows; the rest of the height stays free. On a long, low one it is the width that stays free.
 
 **Title block**: in the lower right corner (the start), or down the right side with the project, the status, the revisions and boxes to sign. See [General-arrangement and assembly drawings](topic:drawings#put-the-title-block-down-the-side).
+
+## Your office
+
+**Office name**, **Address** (three lines) and **Drawn by**: printed in the title block of general-arrangement, assembly and shop drawings. Fill in the ones you want; the others are left out. See [General-arrangement and assembly drawings](topic:drawings#put-your-office-on-the-title-block).
 
 ## Rebar
 

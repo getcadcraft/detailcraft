@@ -3,7 +3,7 @@ title: General-arrangement and assembly drawings
 summary: Make plans, elevations and one assembly drawing per assembly mark from the model, on A4 to A0, ANSI B to E or custom sheets, issue them with revision letters, and download them as PDF, DWG or DXF.
 section: tasks
 order: 62
-keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, upright, portrait, custom size, tabloid, 11 x 17, 22 x 34, dimension object, pdf, print, scale, title block, side title block, model ref
+keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, upright, portrait, custom size, tabloid, 11 x 17, 22 x 34, dimension object, pdf, print, scale, title block, side title block, model ref, office name, address, drawn by
 ---
 
 Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole set from the model as it is now. Nothing is stored: change the model, open {{ui:Drawings}} again, and the set is made again.
@@ -45,6 +45,10 @@ Pick the size in the list at the top of the {{ui:Drawings}} window: {{ui:A4}}, {
 ## Weight and paint area
 
 The part list of an assembly drawing gives the weight and the surface to paint of each part, and their totals for one assembly. Both are gross, as in the phase report: holes, copes and the faces that touch in a joint are not taken off, and a tube counts its outside only.
+
+## Put your office on the title block
+
+Type your office's name, up to three address lines and who draws under {{ui:Your office}} in [DetailCraft settings](topic:settings#your-office). General-arrangement, assembly and shop drawings then carry them. With the title block in the corner, the name and address take a box at its right end, and who drew goes beside the date (on a shop drawing with that box, at its foot). With the block down the side, the name and address head the strip and who drew goes in its {{ui:Drawn}} box. The block stays the same size, so long text is wrapped, written smaller or, at the very longest, cut short. With the boxes empty the sheets are as before. Filling them in does not make an issued sheet show as changed. The reinforcement drawings of concrete elements and the framing panel sheets do not carry them yet.
 
 ## Put the title block down the side
 
