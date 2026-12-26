@@ -37,7 +37,7 @@ const bought = (what, x, n, name) => {
   ok(plateCutTable(x.b, x.k).length === 0, what + ': not in the plates to cut');
   const s = shopSet(x.b, x.k), marks = x.k.parts.filter((r) => r.type === 'plate').map((r) => r.mark);
   ok(marks.length === 1 && s.refused.join() === marks.join() && !s.sheets.some((q) => marks.includes(q.mark)), what + ': no shop drawing', s.refused.join());
-  const rows = bill(x); ok(rows.length === 1 && rows[0][6] === 'MI' && rows[0][7] === name.toUpperCase(), what + ': not a plate in the KISS file', rows.map((r) => r.slice(5, 8).join()).join());
+  const rows = bill(x); ok(rows.length === 1 && rows[0][6] === 'MI' && rows[0][7] === name.toUpperCase().replace(' X ', 'X'), what + ': not a plate in the KISS file', rows.map((r) => r.slice(5, 8).join()).join());
 };
 // bars 30 x 3 at 30: 3 mm of steel; a panel 2980 x 2980 x 3 x 7850e-9 = 209.1 kg
 const d = look(deck('grating')); bought('deck', d, 2, 'Grating 30x3/30 x 2980'); ok(d.plates.every((p) => near(p.weight, 209.14, 0.05)), 'deck: the weight of its bars', d.plates[0].weight);
