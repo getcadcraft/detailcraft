@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
- * test-detailcraft-rc-crossties.mjs — cross-ties in rectangular columns (rc/elements.js, rc/bars.js): which middle bars get one, the bar's
+ * test-detailcraft-rc-crossties.mjs — cross-ties in rectangular columns (rc/crossties.js, rc/bars.js): which middle bars get one, the bar's
  * shape and cut length against figures worked by hand, the check, the schedule, the section drawing, and a file from before. DOM-free.
  *   node bin/test-detailcraft-rc-crossties.mjs
  */
@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const APP = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'public_html/assets/apps/detailcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
-const M = await load('model.js'), R = await load('rc-detail.js'), B = await load('rc/bars.js'), E = await load('rc/elements.js'), S = await load('rc/sheets.js');
+const M = await load('model.js'), R = await load('rc-detail.js'), B = await load('rc/bars.js'), E = await load('rc/elements.js'), X = await load('rc/crossties.js'), S = await load('rc/sheets.js');
 let pass = 0, fail = 0;
 const ok = (c, m, x) => { if (c) pass++; else { fail++; console.log('FAIL ' + m + (x === undefined ? '' : ' — ' + JSON.stringify(x))); } };
 const near = (a, b, m, tol = 0.5) => ok(Math.abs(a - b) <= tol, m + ': ' + a + ' vs ' + b);
@@ -27,7 +27,7 @@ const count = (gs) => gs.reduce((s, g) => s + g.count, 0);
 const chk = (it) => it.checks.find((c) => c.id === 'crossties');
 
 // ---- which middle bars need one
-const need = (n, s, code = 'aci') => E.crossTiesNeeded(n, s, 25.4, code);
+const need = (n, s, code = 'aci') => X.crossTiesNeeded(n, s, 25.4, code);
 same(need(2, 300), [], '2 bars: none'); same(need(3, 150), [], '3 bars, 125 mm clear: none'); same(need(3, 200), [1], '3 bars, 175 mm clear');
 same(need(4, 120), [2], '4 bars close together: one of the two'); same(need(5, 120), [2], '5 bars close together: the middle one');
 same(need(6, 120), [2, 3], '6 bars: every other bar'); same(need(5, 200), [1, 2, 3], '175 mm clear: every middle bar');
@@ -87,8 +87,8 @@ ok(chk(item({ crossTies: { mode: 'hand', w: [2], d: [] } })).status === 'ok', 't
 const across = xties(hand).find((x) => Math.abs(x.dims.A - 520) < 1);
 ok(across && across.count === levels.length, 'the one across the width is 600 - 2 x 40 out to out', across?.dims);
 near(across.polys[0][0][2], levels[0] + 2 * db, 'and lies on the other', 0.01);
-const short = item({ w: 700, long: { bar: '#8', nw: 4, nd: 3 }, crossTies: { mode: 'hand', w: [1], d: [] } });   // 187.8 mm between centers, 162.4 clear
-ok(chk(short).status === 'fail' && chk(short).code === 'crossties' && Math.abs(chk(short).found.value - 162.5) < 0.5, 'an unheld bar past 150 mm clear warns with the distance', chk(short));
+const short = item({ w: 700, long: { bar: '#8', nw: 4, nd: 3 }, crossTies: { mode: 'hand', w: [1], d: [] } });   // 191.85 mm between centers, 166.45 clear
+ok(chk(short).status === 'fail' && chk(short).code === 'crossties' && Math.abs(chk(short).found.value - 166.45) < 0.1, 'an unheld bar past 150 mm clear warns with the distance', chk(short));
 
 // ---- larger ties: the 90° tail is 12 db (ACI 318-19 Table 25.3.2), and flipping the ends is still one bar
 const big = item({ crossTies: { mode: 'auto' }, ties: { bar: '#6', hook: 135, s: 300, ends: { len: 600, s: 150 }, first: 50 } });
