@@ -276,6 +276,7 @@ export function attachClassroom(client, view, opts = {}) {
   let unsure = 0;                        // ticks left to wait for the host's presence, which says whether this is a class room
   let keys = null;                       // { sk, pk }
   const pairs = new Map();               // "c|dir" → key
+  const said = new Map();                // c → the key last heard: whose line is down has no presence, and what is made meanwhile must open there later
   const store = new ClassStore({ now });
   const keep = new Map();                // x → { ops } the plain ops of this window's own sealed edits
   let xid = 0, opsSent = 0, tApplied = 0, sinceSnap = 0, snapId = 0;
@@ -291,8 +292,9 @@ export function attachClassroom(client, view, opts = {}) {
   // ---- keys ----------------------------------------------------------------------------------------------------------------------
   function keyFor(studentC, dir) {
     if (!keys) return null;
-    const other = mode === 'host' ? unhex((rawPresence(studentC) || {}).cls && rawPresence(studentC).cls.pk) : unhex(((rawPresence(teacherC()) || {}).cls || {}).pk);
+    const who = mode === 'host' ? studentC : 0, other = unhex(((rawPresence(who || teacherC()) || {}).cls || {}).pk) || said.get(who);   // 0: the teacher
     if (!other) return null;
+    said.set(who, other);
     const id = studentC + '|' + dir + '|' + hex(other);
     let k = pairs.get(id);
     if (!k) { k = pairKey(keys.sk, other, client.session || '', roomOf(studentC), dir); pairs.set(id, k); }
@@ -308,7 +310,7 @@ export function attachClassroom(client, view, opts = {}) {
   // ---- sending -------------------------------------------------------------------------------------------------------------------
   // Streams that are not edits (snapshots, pictures, controls) go out as pending edits of kind 'cls': no undo entry, no redo reset.
   const origRecord = client.record;
-  client.record = function record(cm, p, inv) { if (p && p.kind === 'cls' || mode === 'host' && !helping) return undefined; return origRecord.call(this, cm, p, inv); };
+  client.record = function record(cm, p, inv) { if (p && p.kind === 'cls' || mode === 'host' && !helping || cm.ops.some((o) => isClsOp(o) && !isOwn(o))) return undefined; return origRecord.call(this, cm, p, inv); };
   offs.push(() => { client.record = origRecord; });
   // Until the host's snapshot is in (or, without one, his presence), this window does not know whether it is a class room's: what was edited while waiting is held back.
   const origSend = client.sendEdit;
@@ -504,7 +506,7 @@ export function attachClassroom(client, view, opts = {}) {
       tApplied = p.j;
       try { inner.apply(p.ops, 'remote'); thumbDirty = true; } catch { /* the file no longer takes it */ }
     } else if (p.k === 'H') {
-      helperOn = !!p.on; freshUndo();
+      helperOn = !!p.on; freshUndo(); tApplied = Math.max(tApplied, p.j | 0);
       if (!helperOn) setTimeout(sendSnapshot, 0);
       else for (const e of [...client.pending].reverse()) if (!e.applied) wrapped.apply(e.inverse, 'rollback');   // what waits comes after the teacher's
       emit('helper', { on: helperOn, name: hostName }); emit('change');
@@ -615,10 +617,12 @@ export function attachClassroom(client, view, opts = {}) {
     for (const [c, p] of client.peers || []) if (c !== client.c && p && !gone(p) && !p.of && p.role !== 'host') out.push({ c, p });
     return out;
   };
+  /** Somebody is in, or was and may come back (line lost), and would send readable what was done meanwhile. */
+  const been = () => others().length > 0 || [...client.peers || []].some(([c, p]) => c !== client.c && p && p.state === 'gone' && !p.of && p.role !== 'host');
   async function start() {
     if (mode === 'host') return { ok: true };
     if (client.role !== 'host') return { ok: false, reason: 'role' };
-    if (others().length) return { ok: false, reason: 'busy' };
+    if (been()) return { ok: false, reason: 'busy' };
     await loadCrypto(); keys = newKeyPair();
     mode = 'host'; store.clear(); publish();
     client.savedFile('sha256:none');                                 // no file has this mark: who comes with the one saved before gets the marker, not what was changed since
@@ -687,8 +691,8 @@ export function attachClassroom(client, view, opts = {}) {
   function helpOff() {
     if (!helping) return;
     const room = store.rooms.get(looking); helping = false; freshUndo();
-    if (room) room.doubt = true;                                     // an edit of each may have crossed: the student's next copy says how it ended
-    if (room) { const b = sealPayload(room.c, 't', { k: 'H', on: 0 }); if (b) sendQuiet([wireOp(looking, 't', 'H', b)], [{ k: 'room:' + looking, m: 'r' }]); }
+    if (room) room.doubt = true;                                     // an edit of each may have crossed, or been refused (j: none before this is still to come): the student's next copy says how it ended
+    if (room) { const b = sealPayload(room.c, 't', { k: 'H', on: 0, j: room.tsent }); if (b) sendQuiet([wireOp(looking, 't', 'H', b)], [{ k: 'room:' + looking, m: 'r' }]); }
     emit('change');
   }
 
@@ -737,7 +741,7 @@ export function attachClassroom(client, view, opts = {}) {
     start, end, accept, leave, lookIn, backToClass, helpOn, helpOff, roster, counts, tick, publish, sendSnapshot, sendThumb,
     others,
     on(ev, f) { if (!listeners.has(ev)) listeners.set(ev, new Set()); listeners.get(ev).add(f); return () => listeners.get(ev).delete(f); },
-    canStart: () => client.role === 'host' && mode !== 'host' && !others().length,
+    canStart: () => client.role === 'host' && mode !== 'host' && !been(),
     detach() { for (const f of offs.reverse()) { try { f(); } catch { /* gone */ } } offs.length = 0; if (globalThis.ccClassroom === api) globalThis.ccClassroom = null; },
   };
   const detach = () => api.detach();
