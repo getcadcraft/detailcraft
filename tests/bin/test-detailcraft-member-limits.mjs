@@ -62,6 +62,8 @@ await part('an end free to sway', () => {
   ok(k2.status === 'fail', 'with K = 2 it fails'); near(k2.util, 300 / 112, 0.05, 'by this much');
   const low = check([col('W12X50', 9000)], [down(9000, 60)])[0], low2 = check([col('W12X50', 9000)], [down(9000, 60)], [], { ...US, ky: 2, kz: 2 })[0];
   ok(low.status === 'partial' && low.partial.join() === 'free-end-k' && low2.status === 'ok', '60 kN passes either way: partly checked with K = 1, whole with K = 2');
+  // the end of a column over its beams, with next to nothing on it (0.1 kN)
+  ok(check([col('W12X50', 4650), strut.x, strut.y], [down(4650, 0.1)], [far.x, far.y]).every((q) => q.status === 'ok'), 'a short end over the top beams is not partly checked for its own weight');
   // a strut half way up, along x: sideways the whole 9 m is free, not its upper half
   const half = check([col('W12X50', 9000), strut.x], [down(9000, 300)], [far.x]);
   ok(half.every((q) => q.why === 'free-end-k'), 'held one way at mid height: ' + half.map((q) => q.why ?? q.util));

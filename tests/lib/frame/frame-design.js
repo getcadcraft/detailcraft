@@ -506,7 +506,6 @@ export function checkFrame(model, sol, design, { n = 48 } = {}) {
       const pushed = Math.min(...d.N);
       push = Math.max(push, r.push);
       if (r.noComp) { noComp = r.noComp; partial.add(noComp.why); if (axialCounts(pushed, S.sec.A, S.fy)) main = noComp; }
-      if (S.sway && pushed < -1) partial.add('free-end-k');
       if (S.spliced && (pushed < -1 || maxAbs(d.My) > 1000)) partial.add('spliced-length');
       for (const w of r.partial) partial.add(w);
       const worst = r.checks.reduce((a, b) => (b.ratio > a.ratio ? b : a), { ratio: -1 });
@@ -519,6 +518,7 @@ export function checkFrame(model, sol, design, { n = 48 } = {}) {
     row.torsion = maxT;
     const twist = torsionShare(S.shape, S.sec.J, maxT, S.fy);
     if (twist > SMALL) partial.add('torsion');
+    if (S.sway && push > SMALL) partial.add('free-end-k');      // not for the end of a column over its top beam, with its own weight only
     if (noComp && isMain(push, row.util, MOST.compression)) main ||= noComp;
     if (isMain(twist, row.util, MOST.torsion)) main ||= { why: 'torsion', clause: D.code === 'en' ? 'EN 1993-1-1 §6.2.7' : 'AISC 360-16 §H3' };
     // it passes with the K given and would not with K = 2
