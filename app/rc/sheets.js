@@ -190,9 +190,11 @@ export function elementSheet(item, o) {
     P([[CX - secU * ss / 2, CY - secV * ss / 2], [CX + secU * ss / 2, CY - secV * ss / 2], [CX + secU * ss / 2, CY + secV * ss / 2], [CX - secU * ss / 2, CY + secV * ss / 2]], { w: 0.5, closed: true });
     const cutAt = dot(secO, secN) + 0;   // the plane through secO, normal secN
     let nearTie = null, nearD = Infinity;
+    const crossTies = [];
     for (const g of res.groups) {
       const b = o.bar(g.bar);
       for (const pts of g.polys) {
+        if (g.shape === 'CT') { crossTies.push({ pts, g, b }); continue; }
         if (isTie(g.shape)) {   // the tie nearest the cut, drawn whole
           const d = Math.abs(dot(pts[1], secN) - cutAt);
           if (d < nearD) { nearD = d; nearTie = { pts, g }; }
@@ -208,6 +210,10 @@ export function elementSheet(item, o) {
       }
     }
     if (nearTie) P(tessellate(nearTie.pts, nearTie.g.rc, 4).map((p) => [sx(p), sy(p)]), { w: 0.3 });
+    for (const x of crossTies) {   // and the cross-ties lying on it (up to two bar diameters above)
+      const up = nearTie ? dot(x.pts[1], secN) - dot(nearTie.pts[1], secN) : -1;
+      if (up > 0 && up <= 2 * x.b.db + 1) P(tessellate(x.pts, x.g.rc, 4).map((p) => [sx(p), sy(p)]), { w: 0.3 });
+    }
     dimH(CX - secU * ss / 2, CX + secU * ss / 2, CY - secV * ss / 2 - 8, CY - secV * ss / 2 - 1, secU);
     dimV(CY - secV * ss / 2, CY + secV * ss / 2, CX - secU * ss / 2 - 6, CX - secU * ss / 2 - 1, secV);
   }
@@ -218,7 +224,7 @@ export function elementSheet(item, o) {
   return { w: S.w, h: S.h, paper: S.key, items: K.items, dims: K.dims, title, kind: 'rc-element', scale: scaleE, labels };
 }
 
-const isTie = (shape) => shape === 'T' || shape === 'T90';
+const isTie = (shape) => shape === 'T' || shape === 'T90' || shape === 'CT';
 
 /** A shape's sketch in a box (x, y bottom-left, w × h). */
 function sketch(K, shape, x, y, wdt, h) {
@@ -227,6 +233,7 @@ function sketch(K, shape, x, y, wdt, h) {
   if (shape === 'S') P([[L, (B + T2) / 2], [R, (B + T2) / 2]], { w: 0.35 });
   else if (shape === 'L') P([[L, B], [R, B], [R, T2]], { w: 0.35 });
   else if (shape === 'U') P([[L, T2], [L, B], [R, B], [R, T2]], { w: 0.35 });
+  else if (shape === 'CT') P([[L + 2.5, T2 - 3], [L, (B + T2) / 2 - 1], [L, B], [R, B], [R, T2 - 2]], { w: 0.35 });
   else if (shape === 'T90') P([[L + 4, T2], [L, T2], [L, B], [R, B], [R, T2 - 1], [L + 0.8, T2 - 1], [L + 0.8, T2 - 5]], { w: 0.35 });
   else if (shape === 'T') { P([[L + 2, B], [R, B], [R, T2], [L, T2], [L, B + 1], [L + 2, B]], { w: 0.35 }); P([[L, T2], [L + 2.5, T2 - 2.5]], { w: 0.35 }); P([[L + 0.6, T2], [L + 3.1, T2 - 2.5]], { w: 0.35 }); }
   else P([[L, B], [(L + R) / 2, T2], [R, B]], { w: 0.35 });

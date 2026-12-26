@@ -314,7 +314,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       }
       return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + list.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '))') + ',(' + idx.join(',') + '),.F.)');
     };
-    const PRED_BAR = { stir: '.LIGATURE.', tie: '.LIGATURE.', edge: '.EDGE.' };
+    const PRED_BAR = { stir: '.LIGATURE.', tie: '.LIGATURE.', xtie: '.LIGATURE.', edge: '.EDGE.' };
     const writeBar = (g, pts, st, key, mark, desc) => {
       const b = rcBarOf(g.bar);
       const disk = w.add('IFCSWEPTDISKSOLID(' + barCurve(pts, g.rc, st) + ',' + R(b.db / 2) + ',$,$,$)');

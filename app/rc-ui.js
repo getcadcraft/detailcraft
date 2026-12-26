@@ -190,11 +190,23 @@ export function mountRc(app) {
         ...N(t('rc.f.sup0'), e.sup[0], (v) => set({ sup: [v, e.sup[1]] }), 'sup0'), ...N(t('rc.f.sup1'), e.sup[1], (v) => set({ sup: [e.sup[0], v] }), 'sup1'),
         ...N(t('rc.f.lap.top'), e.lap.top, (v) => set({ lap: { top: v } }), 'lap-top'), ...N(t('rc.f.lap.bot'), e.lap.bot, (v) => set({ lap: { bot: v } }), 'lap-bot'));
     } else if (e.kind === 'column') {
+      const ct = e.crossTies, mode = ct?.mode || 'none', at = it.res.info.crossTies || { w: [], d: [] };
+      const cross = E(t('rc.f.cross'), [['none', t('rc.cross.none')], ['auto', t('rc.cross.auto')], ['hand', t('rc.cross.hand')]], mode,
+        (v) => set({ crossTies: v === 'none' ? null : v === 'auto' ? { mode: v } : { mode: v, w: at.w, d: at.d } }), 'cross');   // by hand starts from what is there
+      if (mode === 'hand') for (const [face, n] of [['w', e.long.nw], ['d', e.long.nd]]) {
+        if (n < 3) continue;
+        const boxes = Array.from({ length: n - 2 }, (_, k) => {
+          const i = el('input', { type: 'checkbox', checked: ct[face].includes(k + 1), id: 'dc-rc-cross-' + face + (k + 1) });
+          i.addEventListener('change', () => set({ crossTies: { [face]: i.checked ? [...ct[face], k + 1] : ct[face].filter((x) => x !== k + 1) } }));
+          return el('label', {}, i, ' ' + (k + 1) + ' ');
+        });
+        cross.push(...app.field(t(face === 'w' ? 'rc.f.cross.w' : 'rc.f.cross.d'), el('span', { dataset: { rcCross: face } }, ...boxes)));
+      }
       rows.push(...N(t('rc.f.w'), e.w, (v) => set({ w: v }), 'w'), ...N(t('rc.f.d'), e.d, (v) => set({ d: v }), 'd'), ...N(t('rc.f.rot'), e.rot, (v) => set({ rot: v }), 'rot'), ...N(t('rc.f.cover'), e.cover, (v) => set({ cover: v }), 'cover'),
         ...B(t('rc.f.long.bar'), e.long.bar, (v) => set({ long: { bar: v } }), 'long-bar'), ...N(t('rc.f.long.nw'), e.long.nw, (v) => set({ long: { nw: v } }), 'long-nw'), ...N(t('rc.f.long.nd'), e.long.nd, (v) => set({ long: { nd: v } }), 'long-nd'),
         ...B(t('rc.f.tie.bar'), e.ties.bar, (v) => set({ ties: { bar: v } }), 'tie-bar'), ...E(t('rc.f.stir.hook'), [['135', '135°'], ['90', '90°']], String(e.ties.hook), (v) => set({ ties: { hook: Number(v) } }), 'tie-hook'),
         ...N(t('rc.f.stir.first'), e.ties.first, (v) => set({ ties: { first: v } }), 'tie-first'), ...N(t('rc.f.stir.endlen'), e.ties.ends.len, (v) => set({ ties: { ends: { len: v } } }), 'tie-endlen'),
-        ...zone(e.ties, 'ends', (o) => ({ ties: { ends: o } }), 'tie-ends'), ...zone(e.ties, 'mid', (o) => ({ ties: o }), 'tie-s'),
+        ...zone(e.ties, 'ends', (o) => ({ ties: { ends: o } }), 'tie-ends'), ...zone(e.ties, 'mid', (o) => ({ ties: o }), 'tie-s'), ...cross,
         ...E(t('rc.f.coltop'), [['splice', t('rc.coltop.splice')], ['hook', t('rc.coltop.hook')], ['straight', t('rc.coltop.straight')]], e.top, (v) => set({ top: v }), 'top'),
         ...N(t('rc.f.lap'), e.lap, (v) => set({ lap: v }), 'lap'));
     } else if (e.kind === 'slab') {

@@ -21,7 +21,7 @@
  *   Stirrups are closed ties with two 135° hooks (or 90°), first at `first` from each support face, at ends.s over ends.len, s between.
  * Column { x, y, z0, z1, w (local x), d (local y), rot, cover, long { bar, nw, nd } (bars on a w face and a d face, corners counted
  *        on both), ties { bar, hook, s, ends { len, s }, first }; top: 'splice' (bars go on a lap length above z1 for the column
- *        above) | 'hook' (90° hooks into the floor) | 'straight'; lap (0 = auto) }
+ *        above) | 'hook' (90° hooks into the floor) | 'straight'; lap (0 = auto); crossTies (absent = none, see crossties.js) }
  * Slab { x, y (middle), L (local x), B, rot, z (top), t, cover { bot, top }; bot { u, v } and top { on, u, v } mats ({ bar, s });
  *        edges { on, bar, s } U-bars round the free edges; open [{ x, y (middle, from the slab's middle), w, h }]; trim { bar }; lap }
  * Wall { a, b ([x, y], the wall's centre line), z0, z1, t, cover, faces 1 | 2, u (horizontal) and v (vertical)
@@ -33,6 +33,7 @@
 import { develop, hookDevelop, lap as lapLen, roundUp, fctm, ACI, EC2 } from './anchorage.js';
 import { cleanLapPlan, lapShare, planRun, lapMarks } from './laps.js';   // 0.14 MW.501
 import { bend, hookTail, outDims, cutLength, closedTie } from './bars.js';
+import { cleanCrossTies, placeCrossTies, crossTieChecks } from './crossties.js';   // RC.3
 import { cleanRule, setOut } from './setout.js';   // 0.14 MW.586
 import { cleanMeshLayers, layMesh, assignMarks, MESH_LAYERS, FACE_OF } from './mesh.js';
 
@@ -123,6 +124,8 @@ export function cleanElement(e, bars) {
     if (!long) return bad('bars'); if (!ties || !bars.has(ties.bar)) return bad('stirrups');
     const top = ['splice', 'hook', 'straight'].includes(e.top) ? e.top : D.top;
     Object.assign(out, { x, y, z0, z1, w, d, rot, cover: c, long, ties, top, lap: num(e.lap ?? 0, 0, 20000) ?? 0 });
+    const ct = cleanCrossTies(e.crossTies, long);   // written only when turned on, so older files read and write as before
+    if (ct) out.crossTies = ct;
   } else if (e.kind === 'slab') {
     const x = num(e.x, -1e7, 1e7), y = num(e.y, -1e7, 1e7), z = num(e.z, -1e6, 1e6), L = num(e.L, 300, 1e5), B = num(e.B, 300, 1e5), t = num(e.t ?? D.t, 80, 3000), rot = num(e.rot ?? 0, -360, 360);
     if ([x, y, z, rot].some((v) => v === null)) return bad('position'); if (L === null || B === null || t === null) return bad('size');
@@ -467,6 +470,7 @@ export function elementBars(el, ctx) {
     const zs = stations(el.ties.first, H - el.ties.first, el.ties.ends.len, el.ties.ends.s, el.ties.s, { ends: el.ties.ends.rule, mid: el.ties.rule }, tb.db, setIssues);
     for (const z of zs) C.add('tie', el.ties.bar, el.ties.hook === 90 ? 'T90' : 'T', closedTie(P(0, 0, z), ez, ex, ey, el.w - 2 * c - tb.db, el.d - 2 * c - tb.db, tail.value + rcS * Math.tan((el.ties.hook === 90 ? 45 : 67.5) * Math.PI / 180), tb.db, el.ties.hook, rcS), rcS);
     info.stations = zs; info.setIssues = setIssues; info.trueS = trueSpacing(zs, el.ties.first, H - el.ties.first, el.ties.ends.len); info.positions = pos; info.clear = Math.min(clearW, clearD); info.lap = { req: lapReq, use: lapUse }; info.tail = tail;
+    info.crossTies = placeCrossTies(C, el, { P, tb, lb, code: S.code, xm, ym, levels: zs, rc: rcS });
   } else {
     panelBars(el, ctx, C, laps, info, { LP, marks, noteIssues, noteLap, withShare, sideBySide, setIssues });
     info.setIssues = setIssues;
@@ -693,10 +697,6 @@ export function checkElement(el, res, ctx) {
       out.push(mk('tie-s', 'tie-s', ACI + ' 25.7.2.1', el.ties.rule ? info.trueS.mid || el.ties.s : el.ties.s, smax, '<=', 'mm', { zone: 'middle' }));
       out.push(mk('tie-s-end', 'tie-s', ACI + ' 25.7.2.1', el.ties.ends.rule ? info.trueS.ends || el.ties.ends.s : el.ties.ends.s, smax, '<=', 'mm', { zone: 'ends' }));
       out.push(mk('tie-size', 'tie-size', ACI + ' 25.7.2.2', tb.db, lb.db <= 32.3 + 1e-6 ? 9.5 : 12.7, '>=', 'mm', { bar: el.ties.bar }));
-      // 25.7.2.3: with one perimeter tie only the corner bars are held; a face's middle bar is fine within 150 mm clear of a corner bar
-      const span = (nf, half) => (nf > 3 ? Infinity : nf === 3 ? half - lb.db : 0);
-      const worst = Math.max(span(el.long.nw, el.w / 2 - el.cover - tb.db - lb.db / 2), span(el.long.nd, el.d / 2 - el.cover - tb.db - lb.db / 2));
-      if (worst > 150) out.push({ id: 'crossties', code: 'crossties', clause: ACI + ' 25.7.2.3', status: 'fail', severity: 'warning', req: { op: '<=', value: 150, unit: 'mm' }, found: { value: Number.isFinite(worst) ? r1(worst) : null, unit: 'mm' }, vars: {} });
     } else {
       out.push(mk('rho-min', 'as-min', EC2 + ' 9.5.2 (2)', Ast, 0.002 * Ag, '>=', 'mm²', { ned: 1 }));
       out.push(mk('rho-max', 'as-max', EC2 + ' 9.5.2 (3)', Ast, 0.04 * Ag, '<=', 'mm²', {}));
@@ -709,6 +709,7 @@ export function checkElement(el, res, ctx) {
       out.push(mk('tie-zone', 'tie-zone', EC2 + ' 9.5.3 (4)', el.ties.ends.len, Math.max(el.w, el.d), '>=', 'mm', {}));
       out.push(mk('tie-size', 'tie-size', EC2 + ' 9.5.3 (1)', tb.db, Math.max(6, lb.db / 4), '>=', 'mm', { bar: el.ties.bar }));
     }
+    out.push(...crossTieChecks(el, info.crossTies, lb.db, aci));
     // the bars from below: a footing's starters or the column under this one
     const below = startersBelow(el, ctx);
     if (below) {

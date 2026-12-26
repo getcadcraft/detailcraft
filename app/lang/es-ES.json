@@ -3944,7 +3944,7 @@
   "rc.chk.nbars": "{found} barras; se necesitan al menos {req}",
   "rc.chk.tie-s": "La separación de cercos de {found} mm ({zone}) es mayor que {req} mm",
   "rc.chk.tie-size": "Los cercos de {bar} miden {found} mm; se necesitan al menos {req} mm",
-  "rc.chk.crossties": "La barra central de una cara está a {found} mm libres de una barra de esquina; a partir de {req} mm necesita un cerco transversal (no dibujado)",
+  "rc.chk.crossties": "La barra central de una cara está a {found} mm libres de una barra de esquina; a partir de {req} mm necesita un cerco transversal",
   "rc.chk.bar-min": "Barras de {found} mm; al menos {req} mm",
   "rc.chk.tie-zone": "Los cercos más próximos llegan a {found} mm de cada extremo; deben llegar a {req} mm",
   "rc.chk.lap-base": "Las barras {bar} de debajo ({from}) solapan {found} mm; se necesitan {req} mm",

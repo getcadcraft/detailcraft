@@ -37,7 +37,7 @@ Select the element (in the view, or its name in the {{ui:Concrete}} tab). The {{
 | Element | What you set |
 |---|---|
 | Beam | Width, depth, clear cover; top and bottom bars (size, number, straight or 90° hook at the ends); side bars; stirrups (size, 135° or 90° hooks, the first one's distance from the support face, the end zone length and spacing, the spacing between); support lengths; lap lengths |
-| Column | Width, depth across, rotation, cover; longitudinal bars on each face; ties as for stirrups; what the bars do at the top (lap with the column above, hook into the floor, or stop) |
+| Column | Width, depth across, rotation, cover; longitudinal bars on each face; ties as for stirrups; cross-ties (none, where the code needs them, or chosen by hand); what the bars do at the top (lap with the column above, hook into the floor, or stop) |
 | Slab | Thickness, size, top, covers; bottom mat and top mat each way (size and spacing) or welded mesh sheets in either layer; U-bars round the edges; trimmer bars; openings |
 | Wall | Thickness, cover, one or two layers, horizontal and vertical bars (or welded mesh sheets on the near or far face), U-bars at the ends, vertical bars lapped above or not, trimmer bars, openings |
 
@@ -101,7 +101,7 @@ Every check that fails is in the shell's Problems panel (source {{ui:Reinforceme
 | Beam minimum steel | 9.6.1.2 | 9.2.1.1 (1) |
 | Beam side bars over 900 mm deep | 9.7.2.3 | not checked |
 | Column steel ratio, number of bars | 10.6.1.1, 10.7.3.1 | 9.5.2 |
-| Ties: spacing, size, cross-ties | 25.7.2.1, 25.7.2.2, 25.7.2.3 | 9.5.3 (1), (3), (4) |
+| Ties: spacing, size, cross-ties | 25.7.2.1, 25.7.2.2, 25.7.2.3 | 9.5.3 (1), (3), (4), (6) |
 | Slab spacing, minimum steel | 7.7.2.3, 24.4.3.2 | 9.3.1.1 |
 | Wall spacing, minimum steel, two layers | 11.7.2.1, 11.7.3.1, 11.6.1, 11.7.2.3 | 9.6.2, 9.6.3 |
 | Laps, anchorage | as above | as above |

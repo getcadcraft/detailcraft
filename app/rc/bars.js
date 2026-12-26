@@ -22,7 +22,9 @@
  * angle ranges are read from the figure and listed for the owner to confirm (docs/0.9-sessions/rc-09.md).
  *
  * Shapes (DetailCraft's codes): S straight · L one 90° bend · U two 90° bends the same way · T closed tie / stirrup with two 135°
- * hooks (A, B outside width and height, C the hook tail) · T90 the same with two 90° hooks, each tail along the next side · K a bar with any other bends (dims are the leg lengths).
+ * hooks (A, B outside width and height, C the hook tail) · T90 the same with two 90° hooks, each tail along the next side · CT a cross-tie: one
+ * straight leg with a 135° hook at one end and a 90° hook at the other (A out to out over the hooks, B the 135° tail, C the 90° tail) · K a
+ * bar with any other bends (dims are the leg lengths).
  */
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -100,6 +102,10 @@ export function outDims(shape, pts, bar, rc = 0) {
   if (shape === 'S') return { A: L[0] };
   if (shape === 'L') return { A: L[0] + h, B: L[1] + h };
   if (shape === 'U') return { A: L[1] + 2 * h, B: L[0] + h, C: L[2] + h };
+  if (shape === 'CT') {   // tail, leg, tail: how far each end vertex stands past the outside of its bend, and the tails past their bends
+    const t1 = rc * Math.tan(turnAt(pts, 1) / 2), t2 = rc * Math.tan(turnAt(pts, 2) / 2);
+    return { A: L[1] - (t1 - rc) - (t2 - rc) + 2 * h, B: L[0] - t1, C: L[2] - t2 };
+  }
   if (shape === 'T' || shape === 'T90') {   // tail, side, side, side, side, tail: outside width and height (of the sides without a hook), the tail
     return { A: L[2] + 2 * h, B: L[3] + 2 * h, C: L[0] - rc * Math.tan(turnAt(pts, 1) / 2) };
   }
@@ -149,4 +155,13 @@ export function closedTie(o, ex, ey, ez, w, h, tail, db, hook = 135, rc = 0) {
     P(y0, z1 + past, 0), P(y0, z0, off / 4), P(y1, z0, off / 2), P(y1, z1, off * 3 / 4), P(y0 - past, z1, off),
     P(y0 - past + s, z1 - s, off),   // second tail (on its other side)
   ];
+}
+
+/** A cross-tie as a polyline: a straight leg with a 135° hook at its first end and a 90° hook at the other, both turned the same way (ACI
+ *  318-19 25.3.5). P(u, v) = a point of its plane, u along the leg from the middle, v toward the side the hooks turn; the leg is at v = v0.
+ *  half = from the middle to the outside of each bend (centre line); end 1 | -1 = which way the 135° end points; tail135, tail90 = the
+ *  straight tails; rc = the bend radius. Vertices are where two centre lines meet (as closedTie). */
+export function crossTie(P, v0, half, end, tail135, tail90, rc) {
+  const e135 = tail135 + rc * Math.tan(67.5 * Math.PI / 180), e90 = tail90 + rc, x135 = end * (half + Math.SQRT2 * rc), s = Math.SQRT1_2;
+  return [P(x135 - end * e135 * s, v0 + e135 * s), P(x135, v0), P(-end * half, v0), P(-end * half, v0 + e90)];
 }
