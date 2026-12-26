@@ -1304,6 +1304,65 @@ section('Clip angles');
   ok(Cn.similarJoints({ ...q.m.state, connections: q.m.state.connections.slice(0, 1) }, q.m.state.connections[0]).length === 1 && Md.readModel(JSON.stringify(q.m.state)).state.connections[0].params.angle === 'L4x4x3/8', 'copied to similar joints, kept in the file');
 }
 
+section('Clip angles welded to the column on site');
+{
+  const CA = Cn.CLIPANGLE_DEFAULTS, Fd = await load('field-details.js'), An = await load('clash.js'), Ks = await load('kiss.js'), Wl = await load('weld-list.js'), Cs = await load('constructability.js');
+  const make = (o = {}) => {
+    const m = new Md.Model(Md.starterState('Site welds')), id = {};
+    m.change('set', (tx) => {
+      const col = o.col || 'W14x90', top = o.top || 6000;
+      id.c1 = tx.addMember({ type: 'column', profile: col, start: [0, 0, 0], end: [0, 0, top], rotation: o.rot || 0 }); id.c2 = tx.addMember({ type: 'column', profile: col, start: [5000, 0, 0], end: [5000, 0, top], rotation: o.rot || 0 });
+      id.b = tx.addMember({ type: 'beam', profile: 'W16x26', start: [0, 0, 4000], end: [5000, 0, 4000], position: o.position || 'top' });
+      id.j1 = tx.addConnection({ type: 'clipangle', beam: id.b, end: 'start', column: id.c1, params: { colWeld: 1, ...o.p } }); id.j2 = tx.addConnection({ type: 'clipangle', beam: id.b, end: 'end', column: id.c2, params: { colWeld: 1, ...o.p } });
+    });
+    const b = build(m.state); return { m, id, b, k: Mk.markParts(b), part: (s) => b.byId.get(s), ang: b.parts.filter((x) => x.type === 'angle') };
+  };
+  const W14 = Pr.getProfile('W14x90'), W16 = Pr.getProfile('W16x26'), L4 = Pr.getProfile('L4x4x3/8');
+  const L = (CA.rows - 1) * CA.pitch + 2 * CA.edge, site = (q) => q.b.welds.filter((w) => w.site);
+  const sheetText = (s) => s.items.filter((i) => i.k === 'text').map((i) => i.s).join('|');
+  const field = (q) => Dw.drawingSet(q.m.state, q.b, q.k, {}).sheets.filter((s) => s.kind === 'field');
+  for (const rot of [0, 90]) {
+    const q = make({ rot }), face = q.b.infos.get(q.id.j1).face, col = q.part(q.id.c1), beam = q.part(q.id.b);
+    const f = face === 'flange' ? W14.d / 2 : W14.tw / 2;
+    ok(col.holes.length === 0 && beam.holes.length === 6 && q.ang.length === 4 && q.ang.every((a) => a.holes.length === 3), face + ': no holes in the column, the angles drilled on the beam leg only', col.holes.length + ' ' + q.ang.map((a) => a.holes.length).join());
+    ok(q.b.bolts.length === 6 && q.b.bolts.every((x) => x.shop), face + ': only the shop bolts through the web', String(q.b.bolts.length));
+    ok(site(q).length === 4 && site(q).every((w) => w.size === CA.weld && near(w.length, L) && q.k.asmOf.get(w.between[0]) !== q.k.asmOf.get(w.between[1]) && q.k.asmOf.get(w.between[1]) === q.id.b), face + ': a site fillet at each angle, as long as the angle, between the two assemblies');
+    // the toe the symbol points at is on the column's face, the leg's length out from the web
+    ok(site(q).every((w) => near(Math.min(Math.abs(w.toe[0]), Math.abs(w.toe[0] - 5000)), f, 0.01) && near(Math.abs(w.toe[1]), W16.tw / 2 + L4.b, 0.01)), face + ': the weld is at the outer edge of the leg on the column', JSON.stringify(site(q)[0]?.toe));
+    ok(!q.b.problems.length && !An.clashCheck(q.m.state, q.b).clashes.length, face + ': no problem, no clash', JSON.stringify(q.b.problems.map((p) => p.text)));
+    const types = Fd.fieldTypes(q.m.state, q.b, q.k), sheets = field(q), text = sheets.map(sheetText).join('|');
+    ok(types.length === 2 && types.every((g) => g.type === 'clipangle' && g.count === 1 && g.fieldWelds.length === 2), face + ': a site detail at each end (handed, as when bolted), with its site welds', types.map((g) => g.type + ' ' + g.count + ' ' + g.fieldWelds.length).join());
+    ok(/Site weld: 6 mm fillet along the outer edge of each angle/.test(text) && !/both sides of the plate/.test(text) && !/x bolt/.test(text) && !/NaN|Infinity/.test(text + JSON.stringify(sheets.map((s) => s.items))), face + ': the sheet says the site weld and asks for no site bolts', text.slice(0, 300));
+  }
+  // welded at both: no bolts and no holes at all
+  const both = make({ p: { webWeld: 1 } });
+  ok(both.b.bolts.length === 0 && both.b.parts.every((x) => !x.holes.length) && both.b.welds.length === 8 && site(both).length === 4 && !both.b.problems.length, 'welded to the beam and to the column: no holes, no bolts, two welds an angle', both.b.problems.map((p) => p.text).join());
+  const bt = field(both).map(sheetText).join('|');
+  ok(/Clip angles/.test(bt) && /Site weld: 6 mm/.test(bt) && !/NaN|Infinity/.test(bt + JSON.stringify(field(both).map((s) => s.items))), 'and the site detail is still drawn');
+  ok(site(make({ p: { sides: 1 } })).length === 2 && make({ p: { colWeld: 0 } }).b.bolts.length === 18, 'one angle: one site weld an end; bolted stays as it was');
+  // no room for the fillet, or no column under it
+  const says = (o, re) => make(o).b.problems.some((x) => !x.hard && re.test(x.text));
+  ok(says({ col: 'W12x50' }, /more than the column flange's/) && !says({ col: 'W12x50', p: { colWeld: 0 } }, /more than the column flange's/), 'L4 angles hang over a W12x50 flange: no room for the fillet');
+  ok(says({ col: 'W8x31', rot: 90, p: { angle: 'L3x3x3/8' } }, /site welds take .* between the column's flanges/) && !says({ col: 'W8x31', rot: 90, p: { angle: 'L3x3x3/8', colWeld: 0 } }, /between the column's flanges/), 'at a column web the welds need their room too');
+  ok(says({ position: 'middle', top: 4000 }, /past the end of the column/) && !says({ position: 'middle' }, /past the end/), 'angles past the top of the column are said');
+  ok(says({ p: { webWeld: 1, rows: 1, edge: 0 } }, /needs at least 24 mm/) && says({ p: { webWeld: 1, rows: 1, edge: 5 } }, /only 10 mm long/) && !says({ p: { webWeld: 1 } }, /needs at least/), 'welded at both, angles shorter than four times the fillet are said (AISC 360-16 J2.2b)');
+  ok(!make({ p: { gCol: 500 } }).b.problems.length, 'the bolt line on the column says nothing for a weld');
+  // the site weld is in the weld list, under the beam's assembly, and in no assembly's shop labor in the KISS file
+  const q = make(), shop = make({ p: { webWeld: 1 } });
+  const rows = Wl.weldRows(q.m.state, q.b, q.k);
+  ok(rows.length === 4 && rows.every((r) => r.mark === 'B1' && r.kind === 'fillet' && near(r.length, L)), 'the weld list has the four site welds', JSON.stringify(rows.map((r) => r.mark + ' ' + r.length)));
+  const welded = (x) => Ks.kissFile(x.m.state, x.b, x.k, { metric: true }).lines.filter((l) => /^L,Weld,/.test(l));
+  ok(welded(q).length === 0 && welded(shop).length === 1 && /^L,Weld,4,/.test(welded(shop)[0]), 'KISS: the four shop welds to the beam web, and no site weld', welded(q).concat(welded(shop)).join(' / '));
+  // AISC 360-16 J2.2b and Table J2.4: the biggest by the edge of the angle's leg (3/8 in.: 7.9 mm), not by the thinner web of the column it is welded onto
+  const sizes = (o) => { const x = make(o); return Cs.constructability(x.m.state, x.b, { rules: ['weld'] }).map((pr) => pr.msg.vars.which + ' ' + pr.msg.vars.limit + ' ' + pr.msg.vars.t).join(); };
+  ok(sizes() === '' && sizes({ col: 'W8x31' }) === '', '6 mm on a 3/8 in. angle is inside the limits, also on a W8x31 whose web is 7.2 mm', sizes({ col: 'W8x31' }));
+  ok(sizes({ col: 'W8x31', p: { weld: 9 } }) === 'max 7.9 9.5', 'a 9 mm fillet is over the limit of the angle\'s edge', sizes({ col: 'W8x31', p: { weld: 9 } }));
+  ok(sizes({ p: { weld: 4 } }) === 'min 5 9.5' && sizes({ col: 'W8x31', p: { weld: 4, angle: 'L4x4x1/2' } }) === 'min 5 11', 'the smallest goes by the thinner of the leg and the flange', sizes({ p: { weld: 4 } }) + ' / ' + sizes({ col: 'W8x31', p: { weld: 4, angle: 'L4x4x1/2' } }));
+  ok(Md.readModel(JSON.stringify(q.m.state)).state.connections[0].params.colWeld === 1, 'kept in the file');
+  const old = JSON.parse(JSON.stringify(q.m.state)); delete old.connections[0].params.colWeld;
+  ok(Md.readModel(JSON.stringify(old)).state.connections[0].params.colWeld === 0, 'a file from before has them bolted');
+}
+
 section('Cut-list nesting into stock lengths with kerf (D24)');
 {
   const N = await load('nest.js');
