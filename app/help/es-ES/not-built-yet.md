@@ -48,7 +48,7 @@ DetailCraft construye siete conexiones: una cartela de diagonal (consulte [Carte
 
 | Aún no | Alternativa, hoy |
 |---|---|
-| Comprobaciones de diseño más allá de los perfiles de acero en I: tubos, cantoneras, perfiles en U, formas soldadas, piezas esbeltas o de clase 4, torsión, conexiones; hormigón: esbeltez frente a desplazamiento lateral, torsión, detallado sísmico, losas y muros | La pestaña {{ui:Análisis}} comprueba perfiles de acero en I según AISC 360 o EN 1993-1-1 ([Comprobar piezas de acero según una norma de diseño](topic:design-checks)); el resto lo deja marcado como «no comprobado»; un ingeniero revisa todo |
+| Comprobaciones de diseño más allá de los perfiles en I y los tubos de acero: cantoneras, perfiles en U, formas soldadas, piezas esbeltas o de clase 4, torsión, conexiones; hormigón: esbeltez frente a desplazamiento lateral, torsión, detallado sísmico, losas y muros | La pestaña {{ui:Análisis}} comprueba perfiles en I y tubos de acero según AISC 360 o EN 1993-1-1 ([Comprobar piezas de acero según una norma de diseño](topic:design-checks)); el resto lo deja marcado como «no comprobado»; un ingeniero revisa todo |
 | Análisis de pandeo y de vibración | El análisis de segundo orden es solo P-Delta (elástico); no hay análisis de pandeo (modal, espectro de respuesta, historia en el tiempo y pushover están en la pestaña Análisis) |
 | Comprobaciones de diseño revisadas por un ingeniero | Hasta entonces son solo una ayuda: compruebe dos o tres piezas a mano o en el software de su ingeniero antes de fiarse de ellas |
 | Cargas de forjado, de viento y de nieve generadas automáticamente a partir de áreas | Aplique las cargas a las piezas a mano, en kN/m o kN |

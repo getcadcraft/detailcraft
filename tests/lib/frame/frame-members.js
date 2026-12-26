@@ -26,15 +26,19 @@ const fin3 = (p) => Array.isArray(p) && p.length === 3 && p.every((v) => typeof 
 const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
 const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
 
+/** The shape record of a tube of the section table (t = its design wall), or null. */
+export function hollowRecord(p) {
+  if (p.kind === 'RHS') return { kind: 'RHS', h: p.h, b: p.b, t: p.t, ro: p.ro ?? 2 * p.t, hot: /^(SHS|RHS)\d/i.test(p.name) };     // UK hot finished (EN 10210) names carry no CF; AISC HSS are cold formed
+  return p.kind === 'CHS' ? { kind: 'CHS', D: p.D, t: p.t, hot: /^CHS\d/i.test(p.name) } : null;
+}
+
 /** The model's section record (A, Iy, Iz, J, shape) of a table section, or null. */
 export function sectionRecord(name, shapes) {
   const p = shapes.findSection(name);
   if (!p) return null;
   const s = sectionOf({ ...p, loops: shapes.outline(p, 16) });
   const shape = p.kind === 'I' ? { kind: 'I', d: p.d, bf: p.bf, tw: p.tw, tf: p.tf, r: p.r || 0 }
-    : p.kind === 'RHS' ? { kind: 'RHS', h: p.h, b: p.b, t: p.t, ro: p.ro ?? 2 * p.t, hot: /^(SHS|RHS)\d/i.test(p.name) }     // UK hot finished (EN 10210) names carry no CF; AISC HSS are cold formed
-    : p.kind === 'CHS' ? { kind: 'CHS', D: p.D, t: p.t, hot: /^CHS\d/i.test(p.name) }
-    : null;
+    : hollowRecord(p);
   return { name: p.name, A: s.A, Iy: s.Iy, Iz: s.Iz, J: s.J, roll: s.roll || 0, ...(shape ? { shape } : {}) };
 }
 
