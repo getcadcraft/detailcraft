@@ -3,10 +3,11 @@
  * sideblock.js — the title block down the right side of the sheet, as the U.S. National CAD Standard has it. No DOM. Paper mm.
  *
  *   sideBlock({ P, T }, sheet, o)   draws it in sheet's strip (withStrip)
- *     o = { title, sub, project: [lines], status, revs: [{ rev, date, note }] (latest last), sign, rows: [[label, value]], number: [label, value] }
- *         sign   who drew it ('' = left blank), beside boxes for who checked and approved it
+ *     o = { office, title, sub, project: [lines], status, revs: [{ rev, date, note }] (latest last), sign, rows: [[label, value]], number: [label, value] }
+ *         office { name, address: [lines], drawnBy } of the office that draws (office.js); left out or empty = none
+ *         sign   who drew it ('' = the office's drawnBy, or left blank), beside boxes for who checked and approved it
  *         revs   left out = no revision table
- * From the top: project, title, status, revisions; from the bottom: the drawing number, the rows two by two, the signatures.
+ * From the top: office, project, title, status, revisions; from the bottom: the drawing number, the rows two by two, the signatures.
  */
 import { t } from './i18n.js';
 import { textWidth } from './pdf.js';
@@ -20,18 +21,49 @@ export function withStrip(p, block) {
   return strip ? { ...p, w: p.w - strip, strip } : { ...p, strip: 0 };
 }
 
-/** Text cut into lines no wider than w; a word too long for a line is cut. */
-export function wrapText(s, h, w, bold = false) {
+/** Text cut into lines no wider than w; a word too long for a line is cut. width: how a line is measured. */
+export function wrapText(s, h, w, bold = false, width = textWidth) {
   const out = [];
   let line = '';
   for (let word of String(s || '').split(/\s+/).filter(Boolean)) {
-    if (line && textWidth(line + ' ' + word, h, bold) <= w) { line += ' ' + word; continue; }
+    if (line && width(line + ' ' + word, h, bold) <= w) { line += ' ' + word; continue; }
     if (line) out.push(line);
-    while (textWidth(word, h, bold) > w && word.length > 1) { let n = word.length - 1; while (n > 1 && textWidth(word.slice(0, n), h, bold) > w) n--; out.push(word.slice(0, n)); word = word.slice(n); }
+    while (width(word, h, bold) > w && word.length > 1) { let n = word.length - 1; while (n > 1 && width(word.slice(0, n), h, bold) > w) n--; out.push(word.slice(0, n)); word = word.slice(n); }
     line = word;
   }
   if (line) out.push(line);
   return out;
+}
+
+// textWidth counts every Greek or Cyrillic letter as a middling Latin one (556). In the face a PDF embeds for them
+// (Liberation Sans) the capitals and the broad letters are wider: [letters, 1/1000 em, rounded up]
+const BROAD = [
+  [/[ЖШЩЮЉЊҖҤҴҼҾӁӍӔӜӸԂԄԈԊԜ]/, 1060],
+  [/[МФЪЫЂЋΜΦΨΈΉΌΎΏфшщыюљњωώҧӕӹԃԅԉԋԝ]/, 940],
+  [/[жмπφψσъҗҥҵҽҿӂӎӝԏ]/, 730],
+  [/[Ҧ\u03d0-\u03ff\u0460-\u0489]/, 1340],   // and the symbol, Coptic and Old Cyrillic letters
+];
+
+/** textWidth for words people typed: not narrower than they print in modern Greek and in Cyrillic. */
+export function safeWidth(s, h, bold = false) {
+  let more = 0;
+  for (const ch of String(s)) {
+    if (!/[\u0370-\u052f]/.test(ch)) continue;
+    more += (BROAD.find(([letters]) => letters.test(ch))?.[1] ?? (ch === ch.toLowerCase() ? 610 : 780)) - 556;
+  }
+  return textWidth(s, h, bold) + more / 1000 * h * (bold ? 1.05 : 1);
+}
+
+/** [text, height] no wider than room: written smaller, down to 1.5 mm, then cut short. */
+export function fitText(s, h, room, bold = false) {
+  let str = String(s ?? ''), k = h;
+  while (k > 1.5 && safeWidth(str, k, bold) > room) k = Math.max(1.5, k - 0.1);
+  if (safeWidth(str, k, bold) > room) {
+    const chars = [...str];
+    while (chars.length > 1 && safeWidth(chars.join('') + '…', k, bold) > room) chars.pop();
+    str = chars.join('') + '…';
+  }
+  return [str, k];
 }
 
 export function sideBlock({ P, T }, sheet, o) {
@@ -54,12 +86,18 @@ export function sideBlock({ P, T }, sheet, o) {
   }
   for (const [k, who] of [['approved', ''], ['checked', ''], ['drawn', o.sign]]) {   // name and date, signed by people
     label(t('sheet.side.' + k), x0, y + 9); if (who) fitted(who, x0 + 1.5, y + 1.6, w * 0.65 - 3, 2.5);
+    else if (k === 'drawn' && o.office?.drawnBy) { const [name, h] = fitText(o.office.drawnBy, 2.5, w * 0.65 - 3); T(name, x0 + 1.5, y + 1.6, h); }   // the office's, never over the date
     label(t('sheet.tb.date'), x0 + w * 0.65, y + 9); P([[x0 + w * 0.65, y], [x0 + w * 0.65, y + 9]], thin);
     y += 9; line(y);
   }
   // from the top
   let top = y1 - 5;
   const put = (lines, h, bold) => { for (const s of lines) { if (top - h < y + 8) return; T(s, x0 + 2, top - h * 0.7, h, { bold }); top -= h * 1.5; } };
+  if (o.office?.name || o.office?.address.length) {
+    put(wrapText(o.office.name, 3.2, (w - 4) / 1.1, true, safeWidth), 3.2, true);
+    for (const s of o.office.address) put(wrapText(s, 2.2, w - 4, false, safeWidth), 2.2, false);
+    top -= 1; line(top); top -= 4;
+  }
   for (const [i, s] of (o.project || []).entries()) put(wrapText(s, i ? 2.2 : 3.2, w - 4, !i), i ? 2.2 : 3.2, !i);
   if (o.project?.length) { top -= 1; line(top); top -= 4; }
   put(wrapText(o.title, 3.6, w - 4, true), 3.6, true);

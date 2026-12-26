@@ -90,6 +90,26 @@
   <p class="shell-hint-text"><?= Lang::e('set.paper.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="output" class="shell-set">
+  <legend><?= Lang::e('set.office.legend') ?></legend>
+  <div class="shell-row">
+    <label for="dc-set-office"><?= Lang::e('set.office.name') ?></label>
+    <input type="text" id="dc-set-office" class="field-cc dc-set-text" name="dcOfficeFirm" maxlength="80" autocomplete="off">
+  </div>
+  <div class="shell-row">
+    <span id="dc-set-office-a"><?= Lang::e('set.office.address') ?></span>
+    <span class="dc-set-lines" role="group" aria-labelledby="dc-set-office-a">
+      <input type="text" class="field-cc dc-set-text" name="dcOfficeAddress1" maxlength="80" autocomplete="off" aria-label="<?= Lang::e('set.office.address-line', ['n' => 1]) ?>">
+      <input type="text" class="field-cc dc-set-text" name="dcOfficeAddress2" maxlength="80" autocomplete="off" aria-label="<?= Lang::e('set.office.address-line', ['n' => 2]) ?>">
+      <input type="text" class="field-cc dc-set-text" name="dcOfficeAddress3" maxlength="80" autocomplete="off" aria-label="<?= Lang::e('set.office.address-line', ['n' => 3]) ?>">
+    </span>
+  </div>
+  <div class="shell-row">
+    <label for="dc-set-drawn"><?= Lang::e('set.office.drawn') ?></label>
+    <input type="text" id="dc-set-drawn" class="field-cc dc-set-text" name="dcOfficeDrawn" maxlength="40" autocomplete="off">
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.office.hint') ?></p>
+</fieldset>
+<fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.rebar.legend') ?></legend>
   <div class="shell-seg" role="radiogroup" aria-label="<?= Lang::e('set.rebar.names') ?>">
     <label><input type="radio" name="dcBarNames" value="imperial"> <?= Lang::e('set.rebar.names.imperial') ?></label>
