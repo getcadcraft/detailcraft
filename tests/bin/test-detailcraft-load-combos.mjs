@@ -42,6 +42,34 @@ await part('combinations', async () => {
   ok(many.combos.length === 190 && many.warnings.some((w) => w.code === 'too-many') && many.combos.some((c) => c.limit === 'service'), 'more than 190'); ok(has('frame.des.too-many'), 'and it is said');
 });
 
+await part('Eurocode: what helps is left out', async () => {
+  const list = (...k) => k.map((kind, i) => ({ id: kind[0].toUpperCase() + i, name: kind + i, kind })), f = (c, id) => c.factors.find((x) => x.case === id)?.f ?? 0;
+  const strength = (cases, o) => FC.generateCombos('en', cases, o).combos.filter((c) => c.limit === 'strength');
+  // kN at one support, up positive: dead -20, live -8 and +10 (the next span), wind +30 or -30. The live load of -8 must stay out: 1.5 · 30 + 1.5 · 0.7 · 10 - 20 = 35.5
+  const at = { D0: -20, L1: -8, L2: 10, W3: 30, W4: -30 }, sum = (c) => c.factors.reduce((s, x) => s + x.f * at[x.case], 0);
+  const one = strength(list('dead', 'live', 'live', 'wind')), two = strength(list('dead', 'live', 'live', 'wind', 'wind'));
+  near(Math.max(...one.map(sum)), 35.5, 1e-9, 'the largest uplift'); near(Math.max(...two.map(sum)), 35.5, 1e-9, 'with the opposite wind too');
+  near(Math.min(...two.map(sum)), -1.35 * 20 - 1.5 * 30 - 1.05 * 8, 1e-9, 'and the largest push down, without the live load that lifts');
+  ok(two.every((c) => !(f(c, 'W3') && f(c, 'W4'))), 'opposite winds never together');
+  ok(two.some((c) => f(c, 'L1') === 1.05 && f(c, 'L2') === 1.05 && f(c, 'W3') === 1.5) && two.some((c) => c.factors.length === 2 && f(c, 'D0') === 1 && f(c, 'W3') === 1.5), 'all of them, and none, are still there');
+  // snow lifts, live holds: each kind on its own, not the two together
+  ok(strength(list('dead', 'live', 'snow', 'wind')).some((c) => !f(c, 'L1') && f(c, 'S2') === 0.75 && f(c, 'W3') === 1.5), 'the snow without the live load');
+  // more than are kept: each wind alone on the dead load, and with everything beside it, stay
+  const w = Array.from({ length: 12 }, (_, i) => 'W' + (i + 4)), many = strength(list('dead', 'live', 'live', 'snow', ...Array(12).fill('wind')));
+  ok(w.every((id) => many.some((c) => c.factors.length === 2 && f(c, 'D0') === 1 && f(c, id) === 1.5) && many.some((c) => c.factors.length === 5 && f(c, 'D0') === 1.35 && f(c, id) === 1.5)), 'the plain ones are kept');
+});
+
+await part('ASCE 7-16: the number of each combination', async () => {
+  const cs = ['dead', 'live', 'snow', 'wind', 'seismic'].map((kind) => ({ id: kind === 'seismic' ? 'E' : kind[0].toUpperCase(), name: kind, kind })), { asce7Combos } = await load('frame/combos-asce7.js');
+  const f = (c, id) => c.factors.find((x) => x.case === id)?.f ?? 0;
+  const is = (list, D, id, v, re, m) => { const got = list.filter((c) => Math.abs(f(c, 'D') - D) < 1e-9 && f(c, id) === v); ok(got.length && got.every((c) => re.test(c.clause)), m + ': ' + got.map((c) => c.clause)); };
+  for (const list of [FC.generateCombos('asce-aisc', cs, { service: false }).combos, asce7Combos(cs, { method: 'lrfd' }).combos]) {
+    is(list, 0.9, 'W', 1, /2\.3\.1 \(5\)/, '0.9 D + W'); is(list, 1.2, 'E', 1, /2\.3\.6 \(6\)/, '1.2 D + E + L + 0.2 S'); is(list, 0.9, 'E', 1, /2\.3\.6 \(7\)/, '0.9 D + E');
+  }
+  const asd = asce7Combos(cs, { method: 'asd' }).combos;
+  is(asd, 1, 'W', 0.45, /2\.4\.1 \(6\)/, 'D + 0.75 L + 0.45 W'); is(asd, 1, 'E', 0.7, /2\.4\.5 \(8\)/, 'D + 0.7 E'); is(asd, 1, 'E', 0.525, /2\.4\.5 \(9\)/, 'D + 0.525 E'); is(asd, 0.6, 'E', 0.7, /2\.4\.5 \(10\)/, '0.6 D + 0.7 E');
+});
+
 await part('cases made again', async () => {
   const { replaceCases } = await load('frame/frame-concrete.js');
   const x = { cases: [{ id: 'D' }, { id: 'WX1', gen: 'wind', v: 1 }, { id: 'WY1', gen: 'wind' }], combos: [{ id: 'a', name: 'a', factors: [{ case: 'D', f: 1.2 }, { case: 'WX1', f: 1 }] }, { id: 'b', name: 'b', limit: 'strength', factors: [{ case: 'D', f: 0.9 }, { case: 'WY1', f: 1 }] }] };

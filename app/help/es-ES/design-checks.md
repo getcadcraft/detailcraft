@@ -2,7 +2,7 @@
 title: Comprobar miembros de acero según una norma de cálculo
 summary: Genere combinaciones de carga a partir de ASCE 7 o EN 1990, compruebe cada perfil en I de acero según AISC 360 o EN 1993-1-1 y vea cuánta capacidad utiliza cada miembro. Es una ayuda hasta que un ingeniero la haya revisado.
 keywords: cálculo, comprobación de cálculo, cálculo de acero, aprovechamiento, utilización, capacidad, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocódigo, combinaciones de carga, LRFD, Anexo Nacional, pandeo, pandeo lateral por torsión, cortante, flexión, interacción, estructural, estudiantes, ingeniero
-from: bbff95fd
+from: f563e751
 ---
 
 Después de ejecutar el análisis, el bloque {{ui:Design checks}} de la pestaña {{ui:Analysis}} convierte sus esfuerzos en un veredicto para cada miembro de acero: qué parte de su capacidad utiliza la combinación más desfavorable.
@@ -15,7 +15,7 @@ Es una **ayuda hasta que un ingeniero la haya revisado**. Usa solo esfuerzos de 
 
 {{ui:Design code}} se guarda con el modelo; elija una de dos familias:
 
-- **ASCE 7 + AISC 360** (EE. UU., LRFD): las combinaciones de carga de ASCE 7-16 §2.3.1 y las comprobaciones de miembros de ANSI/AISC 360-16.
+- **ASCE 7 + AISC 360** (EE. UU., LRFD): las combinaciones de carga de ASCE 7-16 §2.3.1 y §2.3.6 y las comprobaciones de miembros de ANSI/AISC 360-16.
 - **EN 1990 + EN 1993-1-1** (Eurocódigo): las combinaciones de EN 1990 (ec. 6.10, o 6.10a y 6.10b) y las comprobaciones de miembros de EN 1993-1-1.
 
 Después elija la {{ui:Steel grade}} (A992, A36 y otras; o S235 a S450, con la resistencia de límite elástico inferior por encima de 40 mm). Es para los miembros cuyo material no nombra un acero: un miembro dibujado en A36 se comprueba como A36, y uno cuyo material no es un acero de la norma elegida aparece como *sin comprobar*.
@@ -24,7 +24,7 @@ Después elija la {{ui:Steel grade}} (A992, A36 y otras; o S235 a S450, con la r
 
 Asigne a cada hipótesis de carga su **tipo** (permanente, sobrecarga de uso, sobrecarga de cubierta, nieve, viento, sísmica) en la lista de hipótesis, y pulse {{ui:Make combinations}}. DetailCraft escribe las combinaciones de la norma como combinaciones de sus hipótesis: todas las combinaciones de resistencia que la norma indica para los tipos que tiene, y combinaciones de servicio para la flecha. Las que escribió usted mismo se mantienen; no se comprueban frente a la norma. Una hipótesis de tipo {{ui:Other}} no se combina.
 
-Para el Eurocódigo, los coeficientes son los **valores recomendados** del EN 1990 Anexo A1 (γG 1.35, γQ 1.5, los valores ψ de las cargas de uso, nieve y viento) y del EN 1993-1-1 (γM0 = γM1 = 1.0). Su país cambia algunos de ellos con su Anexo Nacional: abra {{ui:National Annex values}}, escriba los suyos y vuelva a generar las combinaciones. Se guardan en el modelo.
+Para el Eurocódigo, los coeficientes son los **valores recomendados** del EN 1990 Anexo A1 (γG 1.35, γQ 1.5, los valores ψ de las cargas de uso, nieve y viento) y del EN 1993-1-1 (γM0 = γM1 = 1.0). Su país cambia algunos de ellos con su Anexo Nacional: abra {{ui:National Annex values}}, escriba los suyos y vuelva a generar las combinaciones. Se guardan en el modelo. Una carga que acompaña a la principal también se deja fuera, para cuando ayuda: una sobrecarga que sujeta una cubierta contra el viento. De dos casos de sobrecarga, cada uno va también solo; tres o más van todos juntos o ninguno.
 
 ## Compruebe los miembros
 
