@@ -44,6 +44,7 @@ import { getProfile, outline } from './profiles.js';
 import { isBeamEnd } from './connections.js';
 import { cleanFrame, sectionOf, STEEL, RELEASES, FORMAT, VERSION, totalLines, totalsOf, totalNotes } from './frame/frame-model.js';
 import { solveFrame } from './frame/frame-solve.js';
+import { hollowRecord } from './frame/frame-members.js';
 import { defaultAnalysis, cleanAnalysis } from './frame/frame-panel.js';
 import { diaphragmsOf, cleanConcrete, concreteMaterial, stiffnessFactor } from './frame/frame-concrete.js';
 import { t } from './i18n.js';
@@ -52,8 +53,12 @@ export const SPLIT_TOL = 2;        // mm: a point this close to a member's line 
 export const MERGE_TOL = 1;        // mm: points this close are one node
 export const MEMBER_KINDS = ['beam', 'column', 'brace'];
 
-/** The I-shape a design check reads (0.7 SU.878): catalogue shapes as rolled; a custom one is marked welded (not checked). */
-const shapeOf = (p) => (p.kind === 'I' && p.d > 0 && p.bf > 0 && p.tw > 0 && p.tf > 0 ? { kind: 'I', d: p.d, bf: p.bf, tw: p.tw, tf: p.tf, r: p.r || 0, ...(p.source === 'custom' || p.family === 'custom' ? { welded: true } : {}) } : null);
+/** The shape a design check reads (0.7 SU.878): catalogue I-shapes and tubes as rolled (a tube's t is its design wall); a custom I is marked welded (not checked). */
+const shapeOf = (p) => {
+  const own = p.source === 'custom' || p.family === 'custom';
+  if (p.kind === 'I' && p.d > 0 && p.bf > 0 && p.tw > 0 && p.tf > 0) return { kind: 'I', d: p.d, bf: p.bf, tw: p.tw, tf: p.tf, r: p.r || 0, ...(own ? { welded: true } : {}) };
+  return own ? null : hollowRecord(p);
+};
 export const ANALYSIS_DEFAULTS = (tr = t) => defaultAnalysis(tr);
 export { cleanAnalysis };   // shared with BimCraft (frame/frame-panel.js)
 

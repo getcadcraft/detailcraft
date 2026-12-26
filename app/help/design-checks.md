@@ -1,6 +1,6 @@
 ---
 title: Check steel members to a design code
-summary: Make load combinations from ASCE 7 or EN 1990, check each steel I-shape against AISC 360 or EN 1993-1-1, and see how much of its capacity every member uses. An aid until an engineer has reviewed it.
+summary: Make load combinations from ASCE 7 or EN 1990, check each steel I-shape and tube against AISC 360 or EN 1993-1-1, and see how much of its capacity every member uses. An aid until an engineer has reviewed it.
 section: tasks
 order: 41
 keywords: design, design check, steel design, utilisation, utilization, capacity, AISC 360, ASCE 7, EN 1990, EN 1993-1-1, Eurocode, load combinations, LRFD, National Annex, buckling, lateral-torsional buckling, shear, bending, interaction, structural, students, engineer
@@ -19,7 +19,7 @@ It is an **aid until an engineer has reviewed it**. It uses first-order forces o
 - **ASCE 7 + AISC 360** (US, LRFD): the load combinations of ASCE 7-16 §2.3.1 and the member checks of ANSI/AISC 360-16.
 - **EN 1990 + EN 1993-1-1** (Eurocode): the combinations of EN 1990 (Eq. 6.10, or 6.10a and 6.10b) and the member checks of EN 1993-1-1.
 
-Then pick the {{ui:Steel grade}} (A992, A36 and others; or S235 to S450, with the lower yield strength above 40 mm). It is for the members whose material names no steel: a member drawn in A36 is checked as A36, and one whose material is not a steel of the code you picked reads *not checked*.
+Then pick the {{ui:Steel grade}} (A992, A36 and others; or S235 to S450, with the lower yield strength above 40 mm). It is for the members whose material names no steel: a member drawn in A36 is checked as A36, and one whose material is not a steel of the code you picked reads *not checked*. Tubes can be A500 Gr B (Fy 315 MPa) or Gr C (345 MPa); a **round** one is checked with the lower yield strength of the older A500, 290 or 315 MPa.
 
 ## Make the combinations
 
@@ -29,7 +29,7 @@ For the Eurocode the factors are the **recommended values** of EN 1990 Annex A1 
 
 ## Check the members
 
-Press {{ui:Check members}}. For each steel I-shape the table shows its **utilization** (demand over capacity: 100 % is the limit), whether it passes, which check governs, and which combination. Members are colored on the model: blue little used, green about half, ochre near the limit, red over it, gray not checked. Click a member's name to select it.
+Press {{ui:Check members}}. For each steel I-shape and tube the table shows its **utilization** (demand over capacity: 100 % is the limit), whether it passes, which check governs, and which combination. Members are colored on the model: blue little used, green about half, ochre near the limit, red over it, gray not checked. Click a member's name to select it.
 
 The checks, with the clause each one follows (they are listed in the report):
 
@@ -40,7 +40,7 @@ The checks, with the clause each one follows (they are listed in the report):
 
 ## What is not checked
 
-A member shows **not checked**, with the reason, instead of a number when its section is not a shape the checks know (angles, channels; rectangular and round tubes are checked when their walls are compact), when it is a custom (welded) shape, or when a part is slender (AISC) or class 4 (Eurocode) in bending. A slender part in compression leaves the compression checks out and the member reads *passes, partly checked*. The welds at the joints have [their own check](topic:weld-checks). Also not built: second-order effects, torsion, shear buckling together with bending, bolted connections, fatigue, fire and seismic detailing. Concrete members and seismic loads have [their own checks](topic:concrete-and-seismic). See [Not built yet](topic:not-built-yet).
+A member shows **not checked**, with the reason, instead of a number when its section is not a shape the checks know (angles, channels; rectangular and round tubes are checked when their walls are compact), when it is a custom (welded) shape, or when a part is slender (AISC) or class 4 (Eurocode) in bending. A slender part in compression leaves the compression checks out and the member reads *passes, partly checked*; a tube with a slender wall in compression reads *not checked*. The welds at the joints have [their own check](topic:weld-checks). Also not built: second-order effects, torsion, shear buckling together with bending, bolted connections, fatigue, fire and seismic detailing. Concrete members and seismic loads have [their own checks](topic:concrete-and-seismic). See [Not built yet](topic:not-built-yet).
 
 ## The report
 

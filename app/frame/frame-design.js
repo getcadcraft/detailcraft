@@ -17,7 +17,7 @@
  *
  *   design = { code: 'none' | 'asce-aisc' | 'en', grade, ky, kz, lbRatio, deflLimit, eq, torsionFree, na: { combos, steel },
  *              overrides: { <memberId>: { ky?, kz?, lb?, grade? } } }       cleanDesign(untrusted) → design
- *   GRADES[code] → { name: { fy, fu, fy40? } }            gradeProps(code, name, tmax) → { fy, fu } (EN: thickness > 40 mm lowers fy)
+ *   GRADES[code] → { name: { fy, fu, fy40?, fyRound? } }  gradeProps(code, name, tmax, round) → { fy, fu } (EN: thickness > 40 mm lowers fy; A500: a round tube has its own)
  *   memberSteel(model, member, design) → { grade, fy, fu } | { error }     jointsOf(model) → what meets at each node
  *   partDeflection(sol, key, list, joints, { n }) → { value, L, x } the worst deflection / length of one drawn member
  *   checkFrame(model, sol, design, { n }) → { ok, code, edition, members: [...], notes, clauses, max }
@@ -33,16 +33,17 @@ import * as EN from './frame-design-en.js';
 import * as HS from './frame-design-hollow.js';        // 0.10 SU.1811: rectangular and round hollow sections
 
 export const GRADES = Object.freeze({
-  'asce-aisc': Object.freeze({ A992: { fy: 345, fu: 450 }, A36: { fy: 250, fu: 400 }, 'A572 Gr 50': { fy: 345, fu: 450 }, 'A913 Gr 65': { fy: 450, fu: 550 } }),
+  'asce-aisc': Object.freeze({ A992: { fy: 345, fu: 450 }, A36: { fy: 250, fu: 400 }, 'A572 Gr 50': { fy: 345, fu: 450 }, 'A913 Gr 65': { fy: 450, fu: 550 },
+    'A500 Gr B': { fy: 315, fu: 400, fyRound: 290 }, 'A500 Gr C': { fy: 345, fu: 425, fyRound: 315 } }),      // tubes: 46 and 50 ksi, round ones 42 and 46 (the older A500; newer editions give more)
   en: Object.freeze({ S235: { fy: 235, fu: 360, fy40: 215, fu40: 360 }, S275: { fy: 275, fu: 430, fy40: 255, fu40: 410 }, S355: { fy: 355, fu: 490, fy40: 335, fu40: 470 }, S450: { fy: 440, fu: 550, fy40: 410, fu40: 550 } }),
 });
 export const DEFAULT_GRADE = Object.freeze({ 'asce-aisc': 'A992', en: 'S355' });
 // SI values as rounded in AISC 360 (A36 36 ksi → 250 MPa, 50 ksi grades → 345 MPa)
 
-export function gradeProps(code, name, tmax = 0) {
+export function gradeProps(code, name, tmax = 0, round = false) {
   const g = GRADES[code]?.[name];
   if (!g) return null;
-  return code === 'en' && tmax > 40 ? { fy: g.fy40, fu: g.fu40 } : { fy: g.fy, fu: g.fu };      // EN 10025-2 Table 7: 16–40 mm / 40–80 mm
+  return code === 'en' && tmax > 40 ? { fy: g.fy40, fu: g.fu40 } : { fy: (round && g.fyRound) || g.fy, fu: g.fu };      // EN 10025-2 Table 7: 16–40 mm / 40–80 mm
 }
 
 export function cleanDesign(x) {
@@ -94,7 +95,7 @@ export function memberSteel(model, m, design) {
   const grade = design.overrides?.[m.id]?.grade || gradeNamed(design.code, mat);
   if (grade === null) return { error: 'grade-other' };
   const t = !shape ? 0 : shape.kind === 'I' ? Math.max(shape.tf, shape.tw) : shape.t;
-  const g = gradeProps(design.code, grade || design.grade, t);
+  const g = gradeProps(design.code, grade || design.grade, t, shape?.kind === 'CHS');
   return g ? { grade: grade || design.grade, ...g } : { error: 'no-grade' };
 }
 
@@ -468,6 +469,8 @@ export function checkFrame(model, sol, design, { n = 48 } = {}) {
       S.dRun = S.run.list.length === 1 ? d : joined(S.run.list.map((q) => (q === k ? d : diagram(prep, R, q, n))));
       const hasPoint = S.run.list.length === 1 && (R.loads[k] || []).some((l) => l.kind === 'point');      // pieces joined: the line load's factors, the larger ones
       const r = S.hollow ? (D.code === 'en' ? checkENHollow(S, d, R, D, hasPoint) : checkAISCHollow(S, d)) : D.code === 'en' ? checkEN(S, d, R, D, hasPoint) : checkAISC(S, d, R, D);
+      const slender = S.hollow && r.partial?.find((w) => w === 'slender-compression' || w === 'class-4');      // a tube is mostly there to be pushed: with no compression check it has no figure
+      if (slender) { skipped = { skip: slender }; break; }
       if (r.skip) { skipped = r; break; }
       for (const w of r.partial) partial.add(w);
       const worst = r.checks.reduce((a, b) => (b.ratio > a.ratio ? b : a), { ratio: -1 });

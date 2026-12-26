@@ -50,7 +50,7 @@ DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:
 
 | Not yet | Instead, today |
 |---|---|
-| Design checks beyond steel I-shapes: tubes, angles, channels, welded shapes, slender or class 4 parts, torsion, connections; concrete: sway slenderness, torsion, seismic detailing, slabs and walls | The {{ui:Analysis}} tab checks steel I-shapes to AISC 360 or EN 1993-1-1 ([Check steel members to a design code](topic:design-checks)); the rest it leaves marked "not checked"; an engineer reviews it all |
+| Design checks beyond steel I-shapes and tubes: angles, channels, welded shapes, slender or class 4 parts, torsion, connections; concrete: sway slenderness, torsion, seismic detailing, slabs and walls | The {{ui:Analysis}} tab checks steel I-shapes and tubes to AISC 360 or EN 1993-1-1 ([Check steel members to a design code](topic:design-checks)); the rest it leaves marked "not checked"; an engineer reviews it all |
 | Buckling analysis, vibration | Second order is P-Delta only (elastic); no buckling analysis (modal, response spectrum, time history and pushover are in the Analysis tab) |
 | Design checks that an engineer has reviewed | They are an aid until then: check two or three members by hand or in your engineer's own software before you rely on them |
 | Floor, wind and snow loads made for you from areas | Put loads on members by hand, in kN/m or kN |
