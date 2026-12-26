@@ -41,6 +41,8 @@ const beam = (tx, y, plates) => {
   ok(shop({ b, k }, A.id) === words['shopdwg.weld.differ'], 'the beam\'s says that they differ', shop({ b, k }, A.id));
   const same = look(model((tx) => { A = beam(tx, 0, [[1000, 6]]); beam(tx, 2000, [[1000, 6]]); }));
   ok(same.k.assemblies.length === 1 && shop(same, A.plates[0]) === 'Weld: 6 mm' && shop(same, A.id) === 'Weld: 6 mm', 'one size: one mark, and the sheets as before', shop(same, A.id));
+  const two = look(model((tx) => { A = beam(tx, 0, [[1000, 6], [4000, 8]]); B = beam(tx, 2000, [[4000, 8], [1000, 6]]); }));
+  ok(two.k.assemblies.length === 1 && shop(two, A.id) === words['shopdwg.weld.differ'] && shop(two, A.plates[0]) === words['shopdwg.weld.differ'], 'two sizes in one assembly, drawn in another order: one mark, and no size said for all', shop(two, A.id) + ' | ' + shop(two, A.plates[0]));
   ok(markParts({ ...same.b, welds: same.b.welds.map((w, i) => ({ ...w, length: 100 + i })) }).assemblies.length === 1, 'a length alone does not split a mark');
 }
 

@@ -1342,7 +1342,7 @@
   "shopdwg.holes.bottom": "{n} x Ø{d} in the bottom flange",
   "shopdwg.weld": "Weld: {weld}",
   "shopdwg.weld.in": "Weld in {asm}: {weld}",
-  "shopdwg.weld.differ": "The weld is not the same in every assembly: see the assembly drawings",
+  "shopdwg.weld.differ": "The welds are not all alike: see the assembly drawings",
   "shopdwg.tb.part-mark": "Part mark",
   "shopdwg.tb.assembly": "Assembly",
   "shopdwg.tb.profile": "Profile",

@@ -421,14 +421,15 @@ const fmt1 = (v) => String(Math.round(v * 10) / 10 + 0);
 
 /**
  * Pieces with one mark can be welded differently, each in its own assembly: [] when the weld line (`say`) is the same for all of them; else a
- * plate's sheet has one for each kind of assembly, up to four, and a member's says that they differ.
+ * plate's sheet has one for each assembly mark, up to four, and a member's says that they differ; so does a plate's welded in two ways under one mark.
  */
 function weldLines(row, part, byId, marks, say) {
   const ways = new Map();
   for (const id of row.ids) { const w = say(byId.get(id)); if (w) (ways.get(w) || ways.set(w, []).get(w)).push(id); }
   if (ways.size < 2) return [];
-  if (part.type !== 'plate' || ways.size > 4) return [t('shopdwg.weld.differ')];
-  return [...ways].map(([weld, ids]) => t('shopdwg.weld.in', { asm: asmText(asmsOf(marks, { ids }), 40, 2.5), weld }));
+  const at = [...ways].map(([weld, ids]) => ({ weld, asm: asmsOf(marks, { ids }), in: new Set(ids.map((id) => marks.asmMark.get(marks.asmOf.get(id)))) }));
+  if (part.type !== 'plate' || at.length > 4 || new Set(at.flatMap((q) => [...q.in])).size < at.reduce((n, q) => n + q.in.size, 0)) return [t('shopdwg.weld.differ')];
+  return at.map((q) => t('shopdwg.weld.in', { asm: asmText(q.asm, 40, 2.5), weld: q.weld }));
 }
 
 /**
