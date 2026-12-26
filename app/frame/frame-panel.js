@@ -55,6 +55,7 @@ import { breakFrame } from './frame-breakit.js';
 import { checkWelds, weldTables, FEXX_E70 } from './frame-weld.js';      // 0.10 SU.1811: Weld checks block
 import { jointWelds } from './frame-members.js';
 import { dynamicsPanel, cleanDyn } from './frame-dynamics-panel.js';      // 0.9 SU.1056: Response spectrum, Time history and Pushover blocks
+import { looseEnds } from './frame-ends.js';
 
 export const MODES = ['deflected', 'My', 'Mz', 'N', 'Vz', 'Vy', 'T', 'off'];
 export const DIRS = ['down', 'X', 'Y', 'Z', 'x', 'y', 'z'];
@@ -290,10 +291,16 @@ export function framePanel(host) {
     result.shown = host.show(result.frame, result.sol, setKey, { mode, scale });
   }
   const pointOf = (nodeId) => { const n = result?.frame?.nodes?.find((x) => x.id === nodeId); return n ? ptText(n.p) : nodeId || ''; };
+  const distText = (mm) => lenText(mm) + ' ' + (L ? L.mark() : 'mm');   // i18n-ignore: unit symbol
+  /** The ends that touch nothing, when the frame can move (found once for a run). */
+  const looseOf = (r) => (r.error?.code === 'mechanism' ? r.loose ??= looseEnds(r.frame.model) : []);
+  const nameOf = (id) => host.member(id)?.label || id;
   function errorText(r) {
     const e = r.error;
     if (!e) return '';
     if (e.code === 'internal') return t('frame.err.internal', { message: e.message });
+    const loose = looseOf(r);
+    if (loose.length) return t('frame.loose.n', { n: loose.length }) + (loose[0].near ? ' ' + t('frame.loose.near', { member: nameOf(loose[0].near), d: distText(loose[0].gap) }) : '') + ' ' + t('frame.err.mechanism-loose', { at: pointOf(e.node), dof: e.dof !== undefined ? t('frame.dof.' + e.dof) : '' });
     return t('frame.err.' + e.code, { at: pointOf(e.node), dof: e.dof !== undefined ? t('frame.dof.' + e.dof) : '', member: e.member || '' });
   }
 
@@ -340,6 +347,10 @@ export function framePanel(host) {
   const head = (text, ...extra) => el('div', { className: C.head }, el('h3', {}, text), ...extra);
   const field = (label, control) => el('label', { className: 'fa-field' }, el('span', {}, label), control);
   const note = (text, attrs = {}) => el('p', { className: C.note, ...attrs }, text);
+  /** The ends that touch nothing, nearest first; the name goes to the member. */
+  const looseList = (list) => (!list.length ? [] : [el('ul', { className: C.note, 'data-fa-loose': String(list.length) },
+    ...list.slice(0, 8).map((q) => el('li', {}, link(nameOf(q.part), () => host.select(q.part)), ' ' + t(q.near ? 'frame.loose.row' : 'frame.loose.alone', { at: pointOf(q.node), d: distText(q.gap ?? 0), member: q.near ? nameOf(q.near) : '' }))),
+    list.length > 8 ? el('li', {}, t('frame.loose.more', { n: list.length - 8 })) : null)]);
   const table = (heads, numeric, rows, attrs = {}) => el('div', { className: 'fa-wrap' }, el('table', { className: C.table, ...attrs },
     el('thead', {}, el('tr', {}, ...heads.map((h, i) => el('th', { scope: 'col', className: numeric.includes(i) ? 'n' : '' }, h)))),
     el('tbody', {}, ...rows)));
@@ -854,7 +865,7 @@ export function framePanel(host) {
     if (host.live) out.push(el('label', { className: 'fa-live' }, el('input', { type: 'checkbox', checked: liveOn, 'data-fa-live': '', onchange: (e) => setLive(e.target.checked) }), ' ', t('frame.live.on'), liveOn && liveState ? ' · ' + t('frame.live.state-' + (liveState.replace(/-running$/, '') === liveState ? liveState : 'running')) : ''));
     if (!result) { out.push(note(t('frame.ui.results-none'))); return out; }
     if (stale()) { out.push(note(t('frame.ui.results-stale'), { 'data-fa-stale': '' })); return out; }
-    if (result.error) { out.push(el('p', { className: C.error, role: 'alert', 'data-fa-error': '' }, errorText(result))); return out; }
+    if (result.error) { out.push(el('p', { className: C.error, role: 'alert', 'data-fa-error': '' }, errorText(result)), ...looseList(looseOf(result))); return out; }
     const sol = result.sol, keys = Object.keys(sol.results);
     out.push(el('div', { className: 'fa-row' },
       field(t('frame.ui.f-show'), sel(setKey, keys.map((k) => [k, (k.startsWith('combo:') ? t('frame.ui.combo-prefix') : '') + sol.results[k].name]), (v) => { setKey = v; modeShown = 0; draw(); rerender(); }, { 'data-fa-set': '' })),

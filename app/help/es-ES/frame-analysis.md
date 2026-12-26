@@ -34,7 +34,7 @@ El análisis empieza con tres: **Permanente** (el peso propio de las barras, seg
 - Seleccione una barra para dar a sus extremos, o a la base de un pilar, una regla propia.
 - Acero en todos los elementos: E = 200 GPa, G = 77 GPa.
 
-Si el pórtico puede moverse sin flectar nada (un mecanismo, como bases articuladas sin arriostramiento en una dirección), el cálculo se detiene e indica dónde y en qué dirección; sujételo con un apoyo, un nudo rígido o una riostra.
+Si el pórtico puede moverse sin flectar nada (un mecanismo, como bases articuladas sin arriostramiento en una dirección), el cálculo se detiene e indica dónde y en qué dirección. Si hay extremos de miembros que no tocan ningún otro miembro ni tienen apoyo, dice cuántos y lista los más cercanos, cada uno con el miembro más próximo y a qué distancia está; elija un nombre para ir al miembro. Una correa que no llega a su viga es uno de esos extremos: únala primero, porque un apoyo puesto ahí escondería la separación. El extremo libre de un voladizo también sale en la lista, y no es un fallo. La parte alta libre de un pilar solo sale si hay un miembro a menos de 1 m. Si todos los extremos están como deben, sujete el pórtico en el punto que da el mensaje con un apoyo, un nudo rígido o una riostra.
 
 ## Signos
 
