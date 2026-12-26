@@ -18,6 +18,8 @@ Elija {{ui:Planos}} en el grupo {{ui:Salida}}. DetailCraft genera el conjunto co
 
 **Líneas ocultas.** Las plantas y alzados omiten las líneas de una pieza cuando otra pieza situada totalmente delante la tapa (una viga vista de frente detrás de un pilar). Los planos de conjunto dibujan una placa en discontinuo donde la tapa la pieza principal: detrás del alma en la vista de alzado (vista desde el lado −u de la pieza), bajo el ala superior en la vista de planta. Las piezas que están a la misma profundidad, o que se solapan en profundidad, se dibujan ambas completas.
 
+**Tornillos sueltos.** Las marcas de conjunto no tienen en cuenta los tornillos, así que piezas con una misma marca pueden llevar tornillos distintos: de otra calidad, o más largos en un ala más gruesa. La hoja entonces lo dice y da los tornillos de cada grupo de piezas, con los ejes y la cota donde están.
+
 **Una etiqueta para un par.** En un plano de conjunto, las chapas que están en el mismo sitio, como un rigidizador a cada lado del alma, comparten una etiqueta y un símbolo de soldadura; las notas cuentan los sitios.
 
 Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del modelo, la fecha, el número de hoja con el tamaño de hoja, y la referencia del modelo: un código generado a partir del modelo guardado, de modo que una copia impresa pueda relacionarse con el modelo del que procede.

@@ -1063,6 +1063,17 @@
   "sheet.loose.title": "Loose bolts and rods (sent with each assembly, fitted on site)",
   "sheet.loose.bolt": "{n} x bolt Ø{d} x {length} {grade}",
   "sheet.loose.rod": "{n} x anchor rod Ø{d} x {length} {grade}",
+  "sheet.loose.differ": "The pieces with this mark do not have the same bolts or rods:",
+  "sheet.loose.at": "{at} at elevation {z}",
+  "sheet.loose.none": "none",
+  "sheet.loose.pieces": {
+    "one": "{n} piece",
+    "other": "{n} pieces"
+  },
+  "sheet.loose.others": {
+    "one": "{n} more piece with other bolts or rods: see the model",
+    "other": "{n} more pieces with other bolts or rods: see the model"
+  },
   "sheet.notes": "Notes",
   "sheet.weld": "{size} mm fillet weld, {where} ({between})",
   "sheet.weld.to": "to",

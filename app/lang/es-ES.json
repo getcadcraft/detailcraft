@@ -933,6 +933,17 @@
   "sheet.loose.title": "Tornillos y barras sueltos (se envían con cada conjunto, se montan en obra)",
   "sheet.loose.bolt": "{n} x tornillo Ø{d} x {length} {grade}",
   "sheet.loose.rod": "{n} x barra de anclaje Ø{d} x {length} {grade}",
+  "sheet.loose.differ": "Las piezas con esta marca no llevan los mismos tornillos o barras:",
+  "sheet.loose.at": "{at} en la cota {z}",
+  "sheet.loose.none": "ninguno",
+  "sheet.loose.pieces": {
+    "one": "{n} pieza",
+    "other": "{n} piezas"
+  },
+  "sheet.loose.others": {
+    "one": "{n} pieza más con otros tornillos o barras: ver el modelo",
+    "other": "{n} piezas más con otros tornillos o barras: ver el modelo"
+  },
   "sheet.notes": "Notas",
   "sheet.weld": "Soldadura en ángulo de {size} mm, {where} ({between})",
   "sheet.weld.to": "a",
