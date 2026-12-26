@@ -121,4 +121,14 @@ ok(circles(crossed) === circles(plain), 'the section shows the same bars as dots
 ok(paths(crossed) >= paths(plain) + levels.length + 1, 'every cross-tie in the elevation and one in the section', [paths(plain), paths(crossed)]);
 ok(crossed.labels.includes('3C2') && !plain.labels.includes('3C2'), 'with its mark', crossed.labels);
 
+// ---- IFC: the cross-ties go out as ligatures, and the column's definition (which is what is read back) keeps the setting
+const Ifc = await load('ifc.js'), Mk = await load('marks.js'), { build: parts } = await load('build.js');
+const out = new M.Model(M.starterState('A'));
+out.change('a', (tx) => tx.addRc({ ...rest, crossTies: { mode: 'auto' } }));
+const b = Object.assign(parts(out.state), { rc: R.rcBuild(out.state) });
+const text = Ifc.writeIfc(out.state, b, Object.assign(Mk.markParts(b), { footingMark: new Map() }), b.rc.schedule, { now: new Date('2026-01-01T00:00:00Z') });
+const ligatures = text.split('\n').filter((l) => l.includes('IFCREINFORCINGBAR(') && l.includes('.LIGATURE.'));
+ok(ligatures.length === 2 * b.rc.items[0].res.info.stations.length, 'every tie and every cross-tie is a ligature', ligatures.length);
+ok(text.includes('"crossTies":{"mode":"auto"}'), 'the definition keeps the setting');
+
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
