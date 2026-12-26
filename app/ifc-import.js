@@ -497,13 +497,14 @@ function convert(W, api, mid, fallbackName) {
     if (c === 'IfcRectangleProfileDef') return { O, ext, depth, prof: { kind: 'rect', x: n(pd.XDim), y: n(pd.YDim), X: norm(applyDir(Ms, pos.X)), Y: norm(applyDir(Ms, pos.Y)) } };
     return { why: t('ifcimp.why.opening-shape', { cls: c }) };
   };
-  /** The bolts in a fastener of several bodies: its round extrusions, those that touch on one line taken as one bolt (the shank, the longest; its head, its nut). */
+  /** The bolts in a fastener of several bodies: its round extrusions longer than thick (a head, a nut or a washer is not), those that touch on one line taken as one. None when they do not all run the same way: a bent rod. */
   const rodsOf = (el, all) => {
-    const rods = [];
-    for (const e of all.filter((f) => f.solid && !f.tapered).map((f) => extrusionAt(el, f)).filter((x) => x.prof?.kind === 'circle').sort((a, b) => b.depth - a.depth)) {
+    const rods = [], round = all.filter((f) => f.solid && !f.tapered).map((f) => extrusionAt(el, f)).filter((x) => x.prof?.kind === 'circle' && x.depth > 2 * x.prof.r).sort((a, b) => b.depth - a.depth);
+    if (round.some((e) => Math.abs(dot(e.ext, round[0].ext)) < 0.9999)) return rods;
+    for (const e of round) {
       const same = (r) => {
         const v = sub(e.O, r.O), from = dot(v, r.ext), to = from + e.depth * dot(e.ext, r.ext);
-        return Math.abs(dot(r.ext, e.ext)) > 0.9999 && len(cross(v, r.ext)) < 1 && Math.min(from, to) < r.depth + 1 && Math.max(from, to) > -1;
+        return len(cross(v, r.ext)) < 1 && Math.min(from, to) < r.depth + 1 && Math.max(from, to) > -1;
       };
       if (!rods.some(same)) rods.push(e);
     }

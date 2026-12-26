@@ -58,6 +58,10 @@ await part('bolts', async () => {
   ok(heads(four) === '0,0,0|0,75,0|75,0,0|75,75,0' && said(four, 4) && four.state.bolts.every((b) => b.d === 20 && b.grade === '8.8') && !four.report.warnings.length, 'four rods in one fastener: four bolts', [heads(four), four.report.warnings]);
   const one = await back(more([[0, 0, -12, 12, 15], [0, 0, 40, 16, 15]]));
   ok(one.state.bolts.length === 1 && one.state.bolts[0].length === 50 && said(one, 1), 'a bolt drawn as head, shank and nut is one', one.state.bolts);
+  const loose = await back(more([[0, 0, -12, 9, 15], [0, 0, 60, 16, 15]]));
+  ok(loose.state.bolts.length === 1 && !loose.report.warnings.length, 'also with a head and a nut that do not touch the shank', loose.state.bolts.length);
+  const foot = await back(more([[0, 0, 50, 60]]).replace(/(IFCAXIS2PLACEMENT3D\(#\d+),\$,\$\)(?![^]*IFCAXIS2PLACEMENT3D)/, (s, a) => `${a},#99998,#99999)`).replace(/ENDSEC;\nEND-ISO/, '#99998=IFCDIRECTION((1.,0.,0.));\n#99999=IFCDIRECTION((0.,1.,0.));\nENDSEC;\nEND-ISO'));
+  ok(foot.state.bolts.length === 1 && foot.report.warnings.some((w) => /several bodies/.test(w)), 'an anchor rod with a foot is one, and it is said', [foot.state.bolts.length, foot.report.warnings]);
   const heads4 = await back(more([[75, 0, 0, 50], [75, 0, -12, 12, 15], [0, 0, -12, 12, 15]]));
   ok(heads(heads4) === '0,0,0|0,75,0', 'two bolts with their heads are two', heads(heads4));
   const line = await back(more([[0, 0, 300, 50]]));
