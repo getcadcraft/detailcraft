@@ -52,6 +52,11 @@ export function selectionItems(state, built, hiddenPhases = null) {
     const top = f.starters?.on ? f.top + (Number(f.starters.projection) || 0) : f.top;
     push({ kind: 'footing', id: f.id }, boxSegs([f.x, f.y, 0], x, u, [0, 0, 1], [-f.L / 2, f.L / 2], [-f.B / 2, f.B / 2], [f.top - f.H, top]));
   }
+  // MW.1513: bars placed by hand, by their centre lines
+  for (const g of built.rc?.hand || []) {
+    if (!shown(g.phase)) continue;
+    push({ kind: 'rchand', id: g.recId }, g.polys.flatMap((p) => p.slice(1).map((q, i) => [p[i], q])));
+  }
   return items;
 }
 

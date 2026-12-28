@@ -81,5 +81,5 @@ Choose {{ui:Shop drawing}} beside the column for a sheet with the column in elev
 
 - Round columns and spirals, and columns that are not rectangular: not built.
 - Diamond and other shaped ties inside the section, and seismic detailing (ACI 318-19 chapter 18): not built.
-- Splices at positions you choose, or staggered: all bars lap at one section.
+- Lap places bar by bar: all the bars of a column follow one pattern (equal steps, staggered, or the positions you type under {{ui:Laps of the bar groups}}). Places per bar are for beams only.
 - Whether the bars are enough for the load: that is the engineer's design.

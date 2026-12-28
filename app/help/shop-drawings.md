@@ -16,6 +16,14 @@ DetailCraft makes one sheet per part mark, for every beam, column, brace and pla
 4. Close the preview with the × or {{key:Esc}}.
 
 If {{ui:Shop drawing}} is grayed out, the model has no parts yet.
+## Issue a part drawing
+
+A part drawing is issued like a sheet of the drawing set ([Issue drawings and revisions](topic:drawings#issue-drawings-and-revisions)), from the bar over the preview: {{ui:Issue this sheet}}, or {{ui:Issue changed sheets}} for every part drawing changed since its last issue. The first issue is revision A, then B, C and so on.
+
+- The title block shows the mark with its revision, for example "p5  rev B". The list of part marks says which drawings are issued and which need re-issue.
+- A drawing counts as changed when what is drawn changes: a hole, a length, a cope, a dimension. The date and the sheet count do not.
+- Issuing it keeps its part mark ([Keep the marks of what you issued](topic:marks-and-bom#keep-the-marks-of-what-you-issued)).
+- Its issues are in the same log as the other sheets', so they show in Issues and revisions and in the KISS file's revision field.
 
 ## What is on the sheet
 

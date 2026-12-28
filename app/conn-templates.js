@@ -11,7 +11,7 @@
  * Fits are worked out for end plates (plate width against the column flange or the space between flanges, bolt gauge against the flange,
  * the column stiffeners); the other types take the numbers as they are.
  */
-import { DEFAULTS_OF, GUSSET_TUBE, FLANGE_JOINT, SIGNED_KEYS, maxStiffClip, stiffFull, findJoints } from './connections.js';
+import { DEFAULTS_OF, UNWRITTEN, slimParams, GUSSET_TUBE, FLANGE_JOINT, SIGNED_KEYS, maxStiffClip, stiffFull, findJoints } from './connections.js';
 import { getProfile } from './profiles.js';
 
 export const TEMPLATE_FORMAT = 'detailcraft-connection-templates';
@@ -29,12 +29,12 @@ export function cleanTemplate(x) {
   const base = DEFAULTS_OF[x.type], params = {};
   for (const k of Object.keys(base)) {
     const v = x.params?.[k];
-    if (typeof base[k] === 'number') { const n = Number(v); params[k] = v !== undefined && v !== null && v !== '' && Number.isFinite(n) && n >= (x.type === 'moment' && SIGNED_KEYS.has(k) ? -10000 : 0) && n <= 10000 ? r3(n) : base[k]; }
+    if (typeof base[k] === 'number') { const n = Number(v); params[k] = v !== undefined && v !== null && v !== '' && Number.isFinite(n) && n >= ((x.type === 'moment' || x.type === 'sheartab') && SIGNED_KEYS.has(k) ? -10000 : 0) && n <= 10000 ? r3(n) : base[k]; }
     else params[k] = text(v === undefined ? base[k] : v, 30) || base[k];
   }
   if (x.type === 'gusset') for (const k of Object.keys(GUSSET_TUBE)) { const v = x.params?.[k]; if (typeof v === 'number' && v >= 0 && v <= 10000) params[k] = r3(v); }   // only when it has them
   if ((x.type === 'endplate' || x.type === 'baseplate') && x.params?.fJoint > 0) for (const k of Object.keys(FLANGE_JOINT)) { const n = Number(x.params[k]); params[k] = n >= 0 && n <= 10000 ? r3(n) : 0; }   // the flanges' groove welds, when it has them
-  return { name, type: x.type, params };
+  return { name, type: x.type, params: slimParams(x.type, params) };
 }
 /** The template a connection makes: every parameter of its type. */
 export const templateFromConn = (conn, name) => cleanTemplate({ name, type: conn.type, params: conn.params });
@@ -127,6 +127,7 @@ export function planUse(state, tpl, connIds) {
     const base = { ...c.params };
     for (const k of Object.keys(DEFAULTS_OF[c.type])) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k];
     if (c.type === 'gusset') for (const [k, d] of Object.entries(GUSSET_TUBE)) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k]; else if (Object.hasOwn(base, k)) base[k] = d;   // a template without them is a gusset that does not use them
+    for (const k of UNWRITTEN[c.type] || []) if (!Object.hasOwn(tpl.params, k) && Object.hasOwn(base, k)) base[k] = DEFAULTS_OF[c.type][k];   // a template without them means their defaults
     for (const k of Object.keys(FLANGE_JOINT)) if (Object.hasOwn(tpl.params, k)) base[k] = tpl.params[k]; else if (Object.hasOwn(base, k)) base[k] = 0;
     const fit = FIT[c.type] ? FIT[c.type](state, c, base, ctx) : { params: base, changes: [], skip: null };
     if (fit.skip) skipped.push({ id, reason: fit.skip }); else set.push({ id, params: fit.params, changes: fit.changes });

@@ -2,7 +2,7 @@
 title: Comprobar miembros de hormigón y generar cargas sísmicas
 summary: Defina las armaduras de vigas y pilares de hormigón, compruébelos según ACI 318-19, genere las fuerzas horizontales equivalentes de ASCE 7-22 sobre forjados rígidos y vea la deriva por planta. Una ayuda para que la revise un ingeniero.
 keywords: hormigón, hormigón armado, ACI 318, ACI 318-19, armadura, viga, pilar, cortante, cercos, sísmico, terremoto, fuerza lateral equivalente, ELF, ASCE 7-22, deriva, deriva de planta, forjados, diafragma rígido, peso de planta, aprovechamiento, utilización, estructural, ingeniero
-from: 255e774d
+from: aeb042a9
 ---
 
 Los bloques {{ui:Miembros de hormigón}} y {{ui:Cargas sísmicas}} de la pestaña {{ui:Análisis}} comprueban vigas y pilares de hormigón armado, y generan las fuerzas horizontales de un terremoto sobre los forjados de un pórtico. Ambos siguen la ejecución de la pestaña {{ui:Análisis}} y se guardan con el modelo.
@@ -41,7 +41,7 @@ Rellene los valores de diseño: SDS, SD1, S1, R, Ie, Cd, TL, el sistema estructu
 
 **Pilares esbeltos (ACI 318-19 6.6.4.5).** Para un pórtico que llame no desplazable, un pilar cuyo k·ℓu/r supere 34 + 12·M1/M2 (como máximo 40) se calcula para el momento amplificado Mc = δns · M2: δns = Cm / (1 − Pu / 0.75 Pc), Pc = π² (EI)eff / (k ℓu)² con (EI)eff = 0.4 Ec Ig / (1 + βdns), y el momento mínimo Pu (15 + 0.03 h). βdns (0.6 para empezar) es la parte de la carga axial mayorada que es sostenida: escriba la suya. Un pilar cuyo Pu alcance 0.75 Pc falla con su propia comprobación. El informe enumera los números de cada pilar esbelto. En un pórtico **desplazable** un pilar esbelto sigue como "comprobado en parte": su amplificación necesita un análisis de segundo orden, que no está construido.
 
-**Losas.** Cuando el modelo tiene placas, un bloque {{ui:Armadura de losas}} toma los momentos de las placas de cada combinación de resistencia y, por la regla de Wood–Armer (flexión y torsión juntas), calcula el acero que necesita cada capa por metro: inferior y superior, en x y en y. Usted da el espesor, el recubrimiento y las barras; la tabla muestra lo necesario frente a lo dispuesto y el cortante unidireccional frente a φVc, y una capa que no llega es un problema con su cláusula. La flecha, el punzonamiento en pilares y las barras de refuerzo en huecos no están cubiertos, y un momento sobre un apoyo converge despacio con placas de cuatro nodos.
+**Losas.** Cuando el modelo tiene placas, un bloque {{ui:Armadura de losas}} toma los momentos de las placas de cada combinación de resistencia y, por la regla de Wood–Armer (flexión y torsión juntas), calcula el acero que necesita cada capa por metro: inferior y superior, en x y en y. Usted da el espesor, el recubrimiento y las barras; la tabla muestra lo necesario frente a lo dispuesto y el cortante unidireccional frente a φVc, y una capa que no llega es un problema con su cláusula. Si las barras son demasiadas para que la losa quede controlada por tracción (ACI 318-19 7.3.3.1), más barras ayudan poco: esa capa se juzga por su resistencia φMn, sin contar las barras de la otra cara, y la falta de control por tracción es un problema aparte. La flecha, el punzonamiento en pilares y las barras de refuerzo en huecos no están cubiertos, y un momento sobre un apoyo converge despacio con placas de cuatro nodos.
 
 Cada forjado que enumere se convierte en un diafragma rígido en el análisis: sus vigas no soportan fuerza axial por el movimiento del forjado. La exportación CraftScript no se hace para un modelo con forjados.
 

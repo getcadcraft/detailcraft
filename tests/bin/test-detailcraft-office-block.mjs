@@ -200,7 +200,7 @@ for (const block of ['corner', 'side']) {
 {
   const written = [];
   const canvas = new Proxy({ fillText: (s) => written.push(s) }, { get: (o, key) => o[key] || (() => {}), set: () => true });
-  const node = () => { const n = { on: {}, value: '0', textContent: '', lastChild: {}, selectedOptions: [], classList: { toggle() {} }, addEventListener: (type, f) => { n.on[type] = f; }, replaceChildren() {}, append() {}, setAttribute() {}, showModal() {}, close() {}, focus() {}, getBoundingClientRect: () => ({ width: 840, height: 594 }), getContext: () => canvas }; return n; };
+  const node = () => { const n = { on: {}, value: '0', textContent: '', lastChild: {}, selectedOptions: [], classList: { toggle() {} }, addEventListener: (type, f) => { n.on[type] = f; }, replaceChildren() {}, append() {}, setAttribute() {}, querySelector: () => node(), querySelectorAll: () => [],   /* the lab's windows look inside themselves (issue boxes, the dimension bar) */ showModal() {}, close() {}, focus() {}, getBoundingClientRect: () => ({ width: 840, height: 594 }), getContext: () => canvas }; return n; };
   globalThis.document = { createElement: node, activeElement: null };
   globalThis.window = { devicePixelRatio: 1 };
   globalThis.requestAnimationFrame = (f) => f();

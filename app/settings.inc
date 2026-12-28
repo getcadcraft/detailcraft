@@ -87,7 +87,50 @@
       <option value="side"><?= Lang::e('set.block.side') ?></option>
     </select>
   </div>
+  <div class="shell-row">
+    <label for="dc-set-asm-dims"><?= Lang::e('set.asm-dims.label') ?></label>
+    <select id="dc-set-asm-dims" class="select-cc" name="dcAsmDims">
+      <option value="all"><?= Lang::e('set.asm-dims.all') ?></option>
+      <option value="plates"><?= Lang::e('set.asm-dims.plates') ?></option>
+    </select>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.asm-dims.hint') ?></p>
   <p class="shell-hint-text"><?= Lang::e('set.paper.hint') ?></p>
+  <div class="shell-row">
+    <label for="dc-set-units"><?= Lang::e('set.sheet-units.label') ?></label>
+    <select id="dc-set-units" class="select-cc" name="dcSheetUnits">
+      <option value="mm"><?= Lang::e('set.sheet-units.mm') ?></option>
+      <option value="ftin"><?= Lang::e('set.sheet-units.ftin') ?></option>
+    </select>
+  </div>
+</fieldset>
+<fieldset data-sec-group="output" class="shell-set" data-dim-options>
+  <legend><?= Lang::e('set.dims.legend') ?></legend>
+  <div class="shell-row">
+    <label for="dc-set-dim-style"><?= Lang::e('set.dims.style') ?></label>
+    <select id="dc-set-dim-style" class="select-cc" name="dcDimStyle">
+      <option value="auto"><?= Lang::e('set.dims.style.auto') ?></option>
+      <option value="chain"><?= Lang::e('set.dims.style.chain') ?></option>
+      <option value="running"><?= Lang::e('set.dims.style.running') ?></option>
+      <option value="both"><?= Lang::e('set.dims.style.both') ?></option>
+    </select>
+  </div>
+  <div class="shell-row">
+    <label for="dc-set-dim-h"><?= Lang::e('set.dims.h') ?></label>
+    <select id="dc-set-dim-h" class="select-cc" name="dcDimH">
+      <option value="2.2">2.2 mm</option>
+      <option value="2.5">2.5 mm</option>
+      <option value="3">3 mm</option>
+      <option value="3.5">3.5 mm</option>
+    </select>
+  </div>
+  <label class="shell-check"><input type="checkbox" name="dcDimGroup"> <?= Lang::e('set.dims.group') ?></label>
+  <p class="shell-hint-text"><?= Lang::e('set.dims.show') ?></p>
+  <label class="shell-check"><input type="checkbox" name="dcDimHoles"> <?= Lang::e('set.dims.holes') ?></label>
+  <label class="shell-check"><input type="checkbox" name="dcDimEdges"> <?= Lang::e('set.dims.edges') ?></label>
+  <label class="shell-check"><input type="checkbox" name="dcDimHeights"> <?= Lang::e('set.dims.heights') ?></label>
+  <label class="shell-check"><input type="checkbox" name="dcDimOverall"> <?= Lang::e('set.dims.overall') ?></label>
+  <p class="shell-hint-text"><?= Lang::e('set.dims.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.office.legend') ?></legend>

@@ -27,16 +27,19 @@
  * (.DIFFERENCE.) with an IfcHalfSpaceSolid on an IfcPlane (normal out of the part, AgreementFlag .F.: the half space taken away
  * is on the side the normal points to); the body representation is then 'Clipping'.
  */
+import { copeDepthAt, copeSloped } from './cope.js';
 import { add, mul, sub, cross, norm, dot, toWorld } from './geom.js';
 import { centerline2d, BARS } from './rebar.js';
 import { barOf as rcBarOf } from './rc-detail.js';   // 0.9 RC.1
 import { segments as rcSegments } from './rc/bars.js';
 import { t } from './i18n.js';
 import { arcOf } from './plate.js';
+import { edgeWeldPath } from './edge-weld.js';   // FX.1358
 import { cutLength } from './curve.js';
 import { formed as formedAt, turnAt as foldAt, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { holeSpot } from './drawings.js';
 import { stepString as S } from './ifc/step.js';   // 0.11 PERF.73: one copy of the string token
+import { slotDir, slotLoop, wallOf } from './slot.js';
 
 const B64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
 
@@ -182,14 +185,14 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     // mitre ends: clip the extrusion by each cut plane (local X = u, Y = v + voff, Z = x; the face is x = x0 + ku·u + kv·v)
     for (const end of ['start', 'end']) {
       const c = part.endCuts && part.endCuts[end];
-      if (!c) continue;
+      if (!c || c.saddle) continue;   // a saddle cut is no plane: the file has the tube to its long point
       const sg = end === 'start' ? -1 : 1, nrm = norm([-sg * c.ku, -sg * c.kv, sg]);
       const pl = w.add('IFCPLANE(' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt([0, part.voff, c.x0]) + ',' + w.dir(nrm) + ',' + w.dir(anyPerp(nrm)) + ')') + ')');
       solid = w.add('IFCBOOLEANCLIPPINGRESULT(.DIFFERENCE.,' + solid + ',' + w.add('IFCHALFSPACESOLID(' + pl + ',.F.)') + ')');
     }
     const mark = marks.partMark.get(part.id) || '';
     const nm = part.name ? part.name : part.role;
-    const id = w.add(part.ifc.toUpperCase() + '(' + S(seed('part' + part.id)) + ',$,' + S(nm) + ',$,' + S(part.profileName) + ',' + lp + ',' + shape([solid], part.endCuts ? 'Clipping' : 'SweptSolid') + ',' + S(mark) + ',' + PRED[part.ifc] + ')');
+    const id = w.add(part.ifc.toUpperCase() + '(' + S(seed('part' + part.id)) + ',$,' + S(nm) + ',$,' + S(part.profileName) + ',' + lp + ',' + shape([solid], ['start', 'end'].some((e) => part.endCuts?.[e] && !part.endCuts[e].saddle) ? 'Clipping' : 'SweptSolid') + ',' + S(mark) + ',' + PRED[part.ifc] + ')');
     elementOf.set(part.id, { id, st, lp });
     if (!materials.has(part.material)) materials.set(part.material, []);
     materials.get(part.material).push(id);
@@ -210,14 +213,25 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       let c = [at.u, at.v + part.voff, h.x], axis = at.axis === 'u' ? [1, 0, 0] : [0, 1, 0];
       if (part.bends) { const [v, x] = formedAt(part.bends, 0, h.x), a = foldAt(part.bends, h.x); c = [h.y, part.voff + v, x]; axis = [0, Math.cos(a), -Math.sin(a)]; }   // a bent plate: where the bends put the hole
       const start = sub(c, mul(axis, depth / 2));
-      const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt(start) + ',' + w.dir(axis) + ',' + w.dir(anyPerp(axis)) + ')') + ')');
-      const circ = w.add('IFCCIRCLEPROFILEDEF(.AREA.,$,' + pos2(0, 0) + ',' + R(h.d / 2) + ')');
+      const along = h.slot ? (([c1, s1]) => (h.face === 'web' ? [0, s1, c1] : [s1, 0, c1]))(slotDir(h)) : anyPerp(axis);   // a slot's profile runs along its own x
+      const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt(start) + ',' + w.dir(axis) + ',' + w.dir(along) + ')') + ')');
+      const circ = h.slot ? w.add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,' + loopCurve(slotLoop({ x: 0, y: 0, d: h.d, slot: { run: h.slot.run, a: 0 } })) + ')') : w.add('IFCCIRCLEPROFILEDEF(.AREA.,$,' + pos2(0, 0) + ',' + R(h.d / 2) + ')');
       const op = w.add('IFCOPENINGELEMENT(' + S(seed('hole' + part.id + ':' + i)) + ",$,'Hole',$,$," + olp + ',' + shape([extrude(circ, depth)]) + ',$,.OPENING.)');
       voids.push([id, op, 'hole' + part.id + ':' + i]);
     });
     part.cuts.forEach((c, i) => {
       if (c.kind !== 'cope') return;
       const sg = c.side === 'top' ? 1 : -1;
+      if (copeSloped(c)) {   // a cut at an angle: the notch seen from the side (part x, v), extruded across the width
+        const h = p.depth / 2, x0 = c.end === 'start' ? -1 : part.length - c.length, x1 = c.end === 'start' ? c.length : part.length + 1;
+        const cutV = (x) => sg * (h - copeDepthAt(c, c.end === 'start' ? x : part.length - x)), out = sg * (h + 1);
+        const loop = [[x0, out], [x1, out], [x1, cutV(x1)], [x0, cutV(x0)]].map(([x, v]) => [x, -v]);   // the profile's y is -v (axis u x reference x)
+        const prof = w.add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,' + loopCurve(loop) + ')');
+        const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt([-(p.width + 2) / 2, part.voff, 0]) + ',' + DX + ',' + DZ + ')') + ')');
+        const op = w.add('IFCOPENINGELEMENT(' + S(seed('cope' + part.id + ':' + i)) + ",$,'Cope',$,$," + olp + ',' + shape([extrude(prof, p.width + 2)]) + ',$,.OPENING.)');
+        voids.push([id, op, 'cope' + part.id + ':' + i]);
+        return;
+      }
       const vC = part.voff + sg * (p.depth / 2 - c.depth / 2 + 0.5);
       const x0 = c.end === 'start' ? -1 : part.length - c.length;
       const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt([0, vC, x0]) + ',$,$)') + ')');
@@ -260,6 +274,19 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     const id = w.add('IFCMECHANICALFASTENER(' + S(seed('bolt' + from + ':' + i)) + ',$,' + S(label) + ',$,' + S(b.grade) + ',' + lp + ',' + shape([extrude(circ, b.length)]) + ',$,' + R(b.d) + ',' + R(b.length) + ',' + E(b.kind) + ')');
     st.contents.push(id);
   });
+
+  // FX.1358: fillet welds along plate edges: IfcFastener (.WELD.), a swept disk along the edge
+  for (const ew of state.edgeWelds || []) {
+    const part = built.byId.get(ew.on), path = part && edgeWeldPath(part, ew);
+    if (!path) continue;
+    const st = storeyFor(Math.min(...path.pts.map((p) => p[2])));
+    const list = w.add('IFCCARTESIANPOINTLIST3D((' + path.pts.map((p) => '(' + [p[0], p[1], p[2] - st.lv.z].map(R).join(',') + ')').join(',') + '))');
+    const disk = w.add('IFCSWEPTDISKSOLID(' + w.add('IFCINDEXEDPOLYCURVE(' + list + ',$,.F.)') + ',' + R(ew.size / 2) + ',$,$,$)');
+    const lp = w.add('IFCLOCALPLACEMENT(' + st.lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + O + ',$,$)') + ')');
+    const id = w.add('IFCFASTENER(' + S(seed('edgeweld' + ew.id)) + ',$,' + S('Fillet weld ' + ew.size + ' mm') + ",$,'fillet'," + lp + ',' + shape([disk], 'AdvancedSweptSolid') + ',$,.WELD.)');   // i18n-ignore (IFC element name, a data format)
+    st.contents.push(id);
+    psets.push([id, [['WeldKind', 'IFCLABEL', 'fillet'], ['WeldSize', 'IFCLENGTHMEASURE', ew.size], ['WeldLength', 'IFCLENGTHMEASURE', path.length], ['WeldSide', 'IFCLABEL', ew.side], ['WeldedTo', 'IFCLABEL', marks.partMark.get(ew.on) || '']]]);   // i18n-ignore (IFC property values, a data format)
+  }
 
   // footings and their bars
   for (const ft of built.footings) {
@@ -305,10 +332,12 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
   if (rcb) {
     const barCurve = (pts, rc, st) => {
       const rel = (p) => [p[0], p[1], p[2] - st.lv.z];
-      if (!(rc > 0.01)) return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + pts.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '))') + ',$,.F.)');
+      if (!Array.isArray(rc) && !(rc > 0.01)) return w.add('IFCINDEXEDPOLYCURVE(' + w.add('IFCCARTESIANPOINTLIST3D((' + pts.map((p) => '(' + rel(p).map(R).join(',') + ')').join(',') + '))') + ',$,.F.)');
       const segs = rcSegments(pts, rc), list = [segs[0].a], idx = [];
       for (const g of segs) {
         const i0 = list.length;
+        // MW.1645: a sharp corner has no arc and a piece that ends on an arc no straight after it
+        if (g.k === 'L' ? segs.length > 1 && Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1], g.b[2] - g.a[2]) < 0.001 : g.r < 0.01) continue;
         if (g.k === 'L') { list.push(g.b); idx.push('IFCLINEINDEX((' + i0 + ',' + (i0 + 1) + '))'); }
         else { list.push(g.m, g.b); idx.push('IFCARCINDEX((' + i0 + ',' + (i0 + 1) + ',' + (i0 + 2) + '))'); }
       }
@@ -322,13 +351,41 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       const len = g.length;
       return w.add('IFCREINFORCINGBAR(' + S(seed(key)) + ',$,' + S((mark ? mark + ' ' : '') + g.bar) + ',' + S(desc) + ',' + S(g.shape) + ',' + blp + ',' + shape([disk], 'AdvancedSweptSolid') + ',' + S(mark) + ',$,' + R(b.db) + ',' + R(b.area) + ',' + R(len) + ',' + (PRED_BAR[g.role.replace(/:.*$/, '')] || '.MAIN.') + ',.TEXTURED.)');
     };
+    // MW.1656: an end fitting is an element of its own (IfcDiscreteAccessory) tied to its bar by IfcRelConnectsElements, with the typed
+    // sizes as properties. Its body: a sleeve, a marked thread or a square plate, from the bar diameter where a size is not typed.
+    const FIT_NAME = { threaded: 'THREADED_END', coupler: 'COUPLER', headed: 'HEADED_END' };
+    const writeFit = (g, f, pts, st, barId, key) => {
+      const db = rcBarOf(g.bar).db, n = pts.length, p = f.end ? pts[n - 1] : pts[0], q = f.end ? pts[n - 2] : pts[1];
+      const l = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) || 1, d = [(p[0] - q[0]) / l, (p[1] - q[1]) / l, (p[2] - q[2]) / l];
+      const long = f.kind === 'headed' ? f.thick || db : f.length || 2 * db, back = f.kind === 'threaded' ? long : f.kind === 'coupler' ? long / 2 : 0;
+      const o = [p[0] - d[0] * back, p[1] - d[1] * back, p[2] - d[2] * back - st.lv.z];
+      const u = Math.abs(d[2]) < 0.9 ? [-d[1], d[0], 0] : [1, 0, 0], ul = Math.hypot(...u), pt = (v) => w.add('IFCCARTESIANPOINT((' + v.map(R).join(',') + '))'), dir = (v) => w.add('IFCDIRECTION((' + v.map(R).join(',') + '))');
+      const place = w.add('IFCAXIS2PLACEMENT3D(' + pt(o) + ',' + dir(d) + ',' + dir(u.map((v) => v / ul)) + ')');
+      const at2 = w.add('IFCAXIS2PLACEMENT2D(' + w.add('IFCCARTESIANPOINT((0.,0.))') + ',$)');
+      const side = f.side || 3 * db;
+      const prof = f.kind === 'headed' ? w.add('IFCRECTANGLEPROFILEDEF(.AREA.,$,' + at2 + ',' + R(side) + ',' + R(side) + ')')
+        : w.add('IFCCIRCLEPROFILEDEF(.AREA.,$,' + at2 + ',' + R(f.kind === 'coupler' ? (f.dia || 1.6 * db) / 2 : db * 0.62) + ')');
+      const solid = w.add('IFCEXTRUDEDAREASOLID(' + prof + ',' + place + ',' + dir([0, 0, 1]) + ',' + R(long) + ')');
+      const blp = w.add('IFCLOCALPLACEMENT(' + st.lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + O + ',$,$)') + ')');
+      const id = w.add('IFCDISCRETEACCESSORY(' + S(seed(key)) + ',$,' + S(FIT_NAME[f.kind] + ' ' + g.bar) + ',$,' + S(FIT_NAME[f.kind]) + ',' + blp + ',' + shape([solid], 'SweptSolid') + ',$,.USERDEFINED.)');
+      st.contents.push(id);
+      w.add('IFCRELCONNECTSELEMENTS(' + S(seed(key + 'rel')) + ',$,$,$,$,' + barId + ',' + id + ')');
+      const props = [['Fitting', 'IFCLABEL', f.kind], ['BarSize', 'IFCLABEL', g.bar], ...[['Length', f.length], ['OuterDiameter', f.dia], ['PlateSide', f.side], ['PlateThickness', f.thick], ['CutLengthAllowance', f.allow]].filter(([, v]) => v !== undefined).map(([k, v]) => [k, 'IFCREAL', v])];
+      psets.push([id, props]);
+    };
     const CLS = { beam: ['IFCBEAM', '.BEAM.'], column: ['IFCCOLUMN', '.COLUMN.'], slab: ['IFCSLAB', '.FLOOR.'], wall: ['IFCWALL', '.STANDARD.'] };
     for (const it of rcb.items) {
       const el = it.el, B = it.res.body, [a, bsz, c] = B.size;
       const zs = [0, 1].flatMap((i) => [0, 1].flatMap((j) => [0, 1].map((k) => B.o[2] + B.ex[2] * a * i + B.ey[2] * bsz * j + B.ez[2] * c * k)));
       const st = storeyFor(Math.min(...zs));
       let lp, solid;
-      if (el.kind === 'beam') {   // extruded along the beam (profile X across, Y up), as a beam is
+      if (el.kind === 'beam' && B.profile) {   // MW.1506: a dapped beam: the notched side profile extruded across the width
+        lp = place(st, el.a, B.ex, B.ey);
+        // in the beam's placement: X across, Y up, Z along. The solid's own axes: x along the beam, y up, extruded toward -X from the +w/2 face.
+        const pos = w.add('IFCAXIS2PLACEMENT3D(' + w.pt([el.w / 2, 0, 0]) + ',' + w.add('IFCDIRECTION((-1.,0.,0.))') + ',' + w.add('IFCDIRECTION((0.,0.,1.))') + ')');
+        const prof = w.add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,' + w.add('IFCPOLYLINE((' + [...B.profile, B.profile[0]].map(([x, z]) => w.add('IFCCARTESIANPOINT((' + R(x) + ',' + R(z) + '))')).join(',') + '))') + ')');
+        solid = w.add('IFCEXTRUDEDAREASOLID(' + prof + ',' + pos + ',' + DZ + ',' + R(el.w) + ')');
+      } else if (el.kind === 'beam') {   // extruded along the beam (profile X across, Y up), as a beam is
         lp = place(st, el.a, B.ex, B.ey);
         solid = extrude(w.add('IFCRECTANGLEPROFILEDEF(.AREA.,$,' + pos2(0, -el.h / 2) + ',' + R(el.w) + ',' + R(el.h) + ')'), a);
       } else if (el.kind === 'column') {
@@ -346,7 +403,10 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       if (!materials.has(mat)) materials.set(mat, []);
       materials.get(mat).push(hid);
       const { id: _id, ...def } = el;
-      psets.push([hid, [['Definition', 'IFCTEXT', JSON.stringify({ format: 'detailcraft-rc', version: 1, element: def, settings: rcb.settings })], ['Phase', 'IFCINTEGER', el.phase || 1]]]);
+      // MW.1506: the dapped ends and corbels placed on this member travel in its definition, so DetailCraft rebuilds them
+      const hostedRecs = { dap: (state.dappedEnds || []).filter((r) => r.host?.el === el.id), corbel: (state.corbels || []).filter((r) => r.host?.el === el.id) };
+      const withPlaced = hostedRecs.dap.length || hostedRecs.corbel.length ? { placed: hostedRecs } : {};
+      psets.push([hid, [['Definition', 'IFCTEXT', JSON.stringify({ format: 'detailcraft-rc', version: 1, element: def, settings: rcb.settings, ...withPlaced })], ['Phase', 'IFCINTEGER', el.phase || 1]]]);
       (B.openings || []).forEach(([u0, v0, u1, v1], i) => {
         const olp = w.add('IFCLOCALPLACEMENT(' + lp + ',' + w.add('IFCAXIS2PLACEMENT3D(' + w.pt([(u0 + u1) / 2, (v0 + v1) / 2, -1]) + ',$,$)') + ')');
         const rect = w.add('IFCRECTANGLEPROFILEDEF(.AREA.,$,' + pos2(0, 0) + ',' + R(u1 - u0) + ',' + R(v1 - v0) + ')');
@@ -356,6 +416,22 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       const markOf = new Map((schedule?.byElement?.get(el.id) || []).map((m) => [m.group, m.mark]));
       const barIds = [];
       it.res.groups.forEach((g, gi) => g.polys.forEach((pts, pi) => barIds.push(writeBar(g, pts, st, 'rcbar' + el.id + ':' + gi + ':' + pi, markOf.get(g) || '', g.role))));
+      // MW.1506: a corbel is its own element (IfcBuildingElementProxy, object type CORBEL) aggregated with its column, its pad a second solid
+      const corbels = new Map();
+      for (const q of el.kind === 'column' ? B.solids || [] : []) { if (!corbels.has(q.id)) corbels.set(q.id, []); corbels.get(q.id).push(q); }
+      for (const [cid, parts] of corbels) {
+        const n = parts[0].u, side = parts[0].w;
+        const clp = place(st, [parts[0].o[0], parts[0].o[1], 0], [-side[0], -side[1], 0], n);
+        const solids = parts.map((q) => {
+          const prof = w.add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,' + w.add('IFCPOLYLINE((' + [...q.pts, q.pts[0]].map(([x, z]) => w.add('IFCCARTESIANPOINT((' + R(x) + ',' + R(z - st.lv.z) + '))')).join(',') + '))') + ')');
+          return extrude(prof, q.width, -q.width / 2);
+        });
+        const name = (state.corbels || []).find((r) => r.id === cid)?.name || 'Corbel';
+        const pid = w.add('IFCBUILDINGELEMENTPROXY(' + S(seed('rccorbel' + el.id + ':' + cid)) + ',$,' + S(name) + ',$,' + S('CORBEL') + ',' + clp + ',' + shape(solids) + ',$,.USERDEFINED.)');
+        if (!materials.has(mat)) materials.set(mat, []);
+        materials.get(mat).push(pid);
+        barIds.push(pid);
+      }
       if (barIds.length) w.add('IFCRELAGGREGATES(' + S(seed('rel-rc' + el.id)) + ',$,$,$,' + hid + ',(' + barIds.join(',') + '))');
     }
     const looseMarks = new Map((schedule?.byElement?.get('loose') || []).map((m) => [m.group, m.mark]));
@@ -363,6 +439,29 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
       const st = storeyFor(Math.min(...pts.map((p) => p[2])));
       st.contents.push(writeBar(g, pts, st, 'loose' + g.ids[i], looseMarks.get(g) || g.mark || '', g.hostName || 'loose'));
     });
+    // MW.1513: bars placed by hand. Each carries the DetailCraft property set (the first one the whole record, so our own export reads back
+    // as placed bars); a set's bars are one IfcGroup.
+    const handMarks = new Map((schedule?.byElement?.get('placed') || []).map((m) => [m.group, m.mark]));
+    const handSets = new Map(), handSeen = new Map();   // MW.1514: a lapped record is several groups (its pieces): one record, one IfcGroup
+    for (const g of rcb.hand || []) {
+      const rec = state.rc.placed.find((x) => x.id === g.recId), barIds = handSets.get(g.recId)?.barIds || [];
+      g.polys.forEach((pts) => {
+        const i = handSeen.get(g.recId) || 0;
+        handSeen.set(g.recId, i + 1);
+        const st = storeyFor(Math.min(...pts.map((p) => p[2])));
+        const id = writeBar(g, pts, st, 'hand' + g.recId + ':' + i, handMarks.get(g) || g.mark || '', 'placed');
+        st.contents.push(id);
+        barIds.push(id);
+        for (const f of g.fits || []) writeFit(g, f, pts, st, id, 'fit' + g.recId + ':' + i + ':' + f.end);   // MW.1656
+        const { id: _i, ...def } = rec;
+        psets.push([id, [['Definition', 'IFCTEXT', JSON.stringify(i ? { format: 'detailcraft-hand', version: 1, of: g.recId } : { format: 'detailcraft-hand', version: 1, of: g.recId, record: def })]]]);
+      });
+      if (g.set && barIds.length) handSets.set(g.recId, { barIds, mark: (handMarks.get(g) || g.recId).replace(g.part ? /[a-z]+$/ : /$^/, '') });
+    }
+    for (const [recId, h] of handSets) {
+      const gid = w.add('IFCGROUP(' + S(seed('handset' + recId)) + ',$,' + S(h.mark + ' set') + ',$,$)');
+      w.add('IFCRELASSIGNSTOGROUP(' + S(seed('handsetrel' + recId)) + ',$,$,$,(' + h.barIds.join(',') + '),$,' + gid + ')');
+    }
     for (const [el, op, k] of voidsRc) w.add('IFCRELVOIDSELEMENT(' + S(seed('void' + k)) + ',$,$,$,' + el + ',' + op + ')');
   }
 

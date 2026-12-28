@@ -61,7 +61,7 @@ DetailCraft's IFC files are read back by an independent IFC reader in its test s
 - **Plates of any outline:** straight edges, arcs, circles and voids, in any placement; see [Plates of any shape](topic:shaped-plates).
 - **Assemblies:** the parts of an IfcElementAssembly stay together, led by the heaviest.
 - **Copes:** a rectangular opening that takes the full width of an I-shape or channel from one end, down from the top or up from the bottom.
-- **Bolts:** every IfcMechanicalFastener or IfcFastener, with its diameter, length, grade and kind (bolt or anchor rod), as a **loose bolt**. Loose bolts show in the view, the bill of materials and the IFC export, and stay where they are when you move members. The {{ui:Properties}} panel, with nothing selected, counts them and has {{ui:Remove loose bolts}} for when you add connections instead.
+- **Bolts:** every IfcMechanicalFastener or IfcFastener, with its diameter, length, grade and kind (bolt or anchor rod), as a **loose bolt**. One drawn with several round rods comes in as that many bolts. Loose bolts show in the view, the bill of materials and the IFC export, and stay where they are when you move members. The {{ui:Properties}} panel, with nothing selected, counts them and has {{ui:Remove loose bolts}} for when you add connections instead.
 
 The report lists everything else by class with the reason it was left out: walls and slabs, footings and bars, slotted holes, holes in round tubes, connections (an IFC file carries their plates and bolts, not the rule that made them).
 

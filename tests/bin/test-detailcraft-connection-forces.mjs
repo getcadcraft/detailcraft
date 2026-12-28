@@ -63,7 +63,27 @@ await part('base plates', () => {
   ok(!up.checked && up.notes.includes('notChecked.baseTensionMoment'), 'tension with moment is no pass: ' + up.notes); ok(go(-300e3, 0).checked, 'tension alone is checked as before');
   ok(!go(900e3, 5e6).checked && go(900e3, 5e6).notes.includes('notChecked.baseMoment'), 'a moment outside the method is no pass');
   ok(!go(0, 30e6, 30e6).checked && go(0, 30e6, 0).checked, 'nor is one about the weak axis');
-  for (const n of ['axial', 'baseMoment', 'baseTensionMoment', 'baseWeakMoment']) ok(has('frame.joint.note.notchecked.' + n.toLowerCase()), 'worded: ' + n);
+  for (const n of ['axial', 'baseMoment', 'baseTensionMoment', 'baseWeakMoment', 'baseUplift']) ok(has('frame.joint.note.notchecked.' + n.toLowerCase()), 'worded: ' + n);
+});
+
+await part('base plate in uplift', () => {
+  const d = (t, o = {}) => ({ type: 'baseplate', boltClass: '8.8', column: { hc: 200, bc: 200, tf: 15, tw: 9, A: 7808, Wpl: 642500, grade: 'S235' }, plate: { a: 450, b: 400, t, grade: 'S235' },
+    concrete: { class: 'C20/25', ar: 0, br: 0, h: 0 }, anchor: { d: 20, n: 4, ec: 75, ea: 50, eb: 50, p: 300 }, weldThroat: 8 / Math.SQRT2, ...o });
+  const go = (t, NEd, MEd = 0, o) => JE.checkConnection(d(t, o), { NEd, MEd }), row = (r, id) => r.rows.find((x) => x.id === id);
+  // m = 75 - 0.8 * 8 = 68.6 mm; leff = half the width = 200 mm (the others are 218 or more); one side 2 * 200 t² * 235 / (4 * 68.6) = 342.6 t² N:
+  // 12.3, 34.3 and 214.1 kN, twice that for the two. The four anchors: 4 * 0.9 * 245 * 800 / 1.25 = 564.5 kN whatever the plate
+  for (const [t, Rd] of [[6, 24.7], [10, 68.5], [25, 428.2]]) {
+    const r = go(t, -150e3), p = row(r, 'basePlateUplift');
+    near(p?.Rd ?? 0, Rd, 0.1, `a plate of ${t} in uplift`); near(row(r, 'anchorTension').Rd, 564.5, 0.1, 'and its anchors');
+    ok(r.checked && r.governing.id === 'basePlateUplift' && r.ok === (t === 25), `150 kN on a plate of ${t}: ${r.governing.ratio}`);
+  }
+  ok(go(25, -150e3).notes.includes('baseUpliftOpen') && has('frame.joint.note.baseupliftopen') && has('frame.joint.row.baseplateuplift'), 'what is left out is said');
+  const near0 = go(25, -150e3, 0, { weldThroat: 70 });      // the weld reaches the anchors: no lever arm
+  ok(!near0.checked && near0.notes.includes('notChecked.baseUplift'), 'anchors at the weld are no pass');
+  ok(!go(10, -150e3, 10e6).ok && !go(25, -150e3, 10e6).checked, 'with a moment too: a plate that fails is told, one that does not is still no pass');
+  // compression and moment as before
+  for (const [N, M, id] of [[300e3, 0, 'concreteBearing'], [0, 30e6, 'baseMoment'], [0, 0, 'concreteBearing']]) ok(!row(go(25, N, M), 'basePlateUplift') && row(go(25, N, M), id) && !go(25, N, M).notes.includes('baseUpliftOpen'), 'no uplift row: ' + id);
+  near(row(go(25, 300e3), 'concreteBearing').Rd, 1042.3, 1, 'the bearing'); near(row(go(25, 0, 30e6), 'baseMoment').Rd, 67.4, 0.1, 'the moment');
 });
 
 await part('shear connections with an axial force; gauge of a brace', () => {

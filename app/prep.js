@@ -19,6 +19,7 @@
  * Weights stay as they are: DetailCraft counts a part's weight gross (holes, copes and now bevels are not taken off).
  */
 import { t } from './i18n.js';
+import { ftin, tenthText, unitText } from './sheet-units.js';   // detailcraft#46
 import { outlineOf } from './plate.js';
 import { cell } from './csv.js';
 import { faceThickness } from './profiles.js';
@@ -95,11 +96,12 @@ export function partCones(part) {
 }
 
 const f = (v) => String(r3(v));
+const fl = (v) => (ftin() ? tenthText(v) : f(v));   // a length: the drawings' units
 export const sideText = (s) => t('prep.side.' + (s === 'far' ? 'far' : 'near'));
 export const typeText = (ty) => t('prep.type.' + ty);
 /** One preparation in words, as the panel, the drawing notes and the lists say it. */
-export const prepText = (g) => t(isDouble(g.type) ? 'prep.text.double' : 'prep.text', { type: typeText(g.type), angle: f(g.angle), land: f(g.land), gap: f(g.gap), side: sideText(g.side) });
-export const coneText = (d, c) => t('cone.text', { d: f(d), D: f(c.D), angle: f(c.angle), depth: f(coneDepth(d, c)), side: sideText(c.side) });
+export const prepText = (g) => unitText(t(isDouble(g.type) ? 'prep.text.double' : 'prep.text', { type: typeText(g.type), angle: f(g.angle), land: fl(g.land), gap: fl(g.gap), side: sideText(g.side) }));
+export const coneText = (d, c) => unitText(t('cone.text', { d: fl(d), D: fl(c.D), angle: f(c.angle), depth: fl(coneDepth(d, c)), side: sideText(c.side) }));
 
 /**
  * The same edge preparations on the same edges after a plate is mirrored across its middle line (y becomes -y). A plate with an outline has its

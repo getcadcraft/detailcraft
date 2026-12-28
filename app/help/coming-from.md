@@ -77,7 +77,7 @@ The steel weight does not deduct holes or copes, and the bolt weight is not incl
 
 ### Shown in millimeters
 
-Everything is shown in millimeters, even for AISC shapes. You can type a length in feet and inches, and it is turned into millimeters ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)). Profile names keep their published form (W12x50, HSS6x6x1/4).
+The app shows millimeters, even for AISC shapes; drawings and lists can be set to feet and inches ([Feet and inches](topic:drawings#feet-and-inches)). You can type a length in feet and inches, and it is turned into millimeters ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)). Profile names keep their published form (W12x50, HSS6x6x1/4).
 
 ### No drawings to manage
 

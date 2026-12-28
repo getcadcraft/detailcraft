@@ -9,6 +9,7 @@
  *         revs   left out = no revision table
  * From the top: office, project, title, status, revisions; from the bottom: the drawing number, the rows two by two, the signatures.
  */
+import { ftin } from './sheet-units.js';   // detailcraft#46
 import { t } from './i18n.js';
 import { textWidth } from './pdf.js';
 
@@ -72,7 +73,7 @@ export function sideBlock({ P, T }, sheet, o) {
   const fitted = (s, x, y, room, h, bold = false) => { let k = h; while (k > 1.5 && textWidth(s, k, bold) > room) k -= 0.1; T(s, x, y, k, { bold }); };   // a long value is written smaller, not over its neighbor
   P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { w: 0.5, closed: true });
   // from the bottom
-  const foot = wrapText(t('sheet.tb.footer'), 1.6, w - 3);   // as many lines as the language needs
+  const foot = wrapText(t(ftin() ? 'sheet.tb.footer.ft' : 'sheet.tb.footer'), 1.6, w - 3);   // as many lines as the language needs
   foot.forEach((l, i) => T(l, x0 + 1.5, y0 + 1.2 + 2.1 * (foot.length - 1 - i), 1.6));
   let y = y0 + 1.9 + 2.1 * foot.length;
   line(y);
