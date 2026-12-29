@@ -20,7 +20,7 @@ Type the {{ui:Allowable bearing pressure}} and the {{ui:Base friction coefficien
 
 Each footing has a list of column loads. Use {{ui:Add a column load}} and fill in the service row (for bearing, sliding and overturning) and the factored row (for the strength checks): the vertical load P down, the horizontal forces Vx and Vy on the footing's top, the moments Mx and My, the column's place on the footing and its size.
 
-Or run the {{ui:Analysis}} tab and press {{ui:Take column loads from the Analysis}}: every support that stands on a footing becomes a column load, from the service and the factored sets you choose. With no strength combination made, the factored list starts at **None: no strength checks**. When the factored loads pull a footing up, a warning says that the strength checks do not cover it. A footing whose column size is not known keeps the loads it had, and the status bar names it. The column's width and depth are taken the way it is turned on the footing; at an odd angle, as the largest square that fits inside it. A positive My loads the +x side of the footing more; a positive Mx loads the −y side more.
+Or run the {{ui:Analysis}} tab and press {{ui:Take column loads from the Analysis}}: every support that stands on a footing becomes a column load, from the service and the factored sets you choose. Both lists start at {{ui:The worst for each footing}}: each footing keeps the combination its checks go worst with, and the status bar names it, with any that pull the footing up. Take the loads again after you change a footing, the soil or the analysis. With no strength combination made, the factored list starts at **None: no strength checks**. When the factored loads pull a footing up, a warning says that the strength checks do not cover it. A footing whose column size is not known keeps the loads it had, and the status bar names it. The column's width and depth are taken the way it is turned on the footing; at an odd angle, as the largest square that fits inside it. A positive My loads the +x side of the footing more; a positive Mx loads the −y side more.
 
 A load can also be a wall. Change the {{ui:Load type}} of a row from {{ui:Column}} to {{ui:Wall, concrete}} or {{ui:Wall, masonry}}: the row then takes the wall's thickness, where its middle stands across the footing (0 = centered) and the loads per meter of wall (P in kN/m, Vy in kN/m, Mx in kN·m/m). The wall runs the whole length of the footing, and the column's place and size, Vx and My are dropped. Give the footing the wall alone.
 
@@ -33,12 +33,14 @@ From the service loads, with the footing's own weight and the fill added:
 - **Overturning:** the resultant's distance from the edge.
 - **Settlement:** the elastic settlement of the average pressure on a half-space with the modulus you gave, at the middle and at a corner (Timoshenko and Goodier's solution for a flexible rectangle), against the limit. It is an upper bound for a stiff footing and leaves out a soil layer of limited depth, relief by the excavated soil and consolidation. With no modulus it shows the pressure as a note.
 
+The strength of the concrete is read from the footing's concrete: `28 MPa`, `4000 psi`, `280 kg/cm2` or `C30/37`. When the text gives none that can be read, bending, shear, punching, development and the mat are not checked, and the table and {{ui:Problems}} say so. The other checks and the least steel are still made.
+
 From the factored column loads alone (ACI 318-19):
 
 - **Flexure** at the column face, with the minimum steel (0.0018 of the section, for bars of any grade) and the bars you drew.
 - **One-way shear** at d from the face.
 - **Punching shear** at d/2 around each column, with the column's moment. For a column near an edge the critical section is cut off by the footing's edge (three sides at an edge, two at a corner, ACI 318-19 22.6.4.1 and the smaller αs in Table 22.6.5.2), and the moment about the section's own center includes the shift of the load.
-- **Development** of the bars past the column face, straight or with their hooks.
+- **Development** of the bars past the column face, straight or with their hooks (ACI 318-19 25.4.2.3 and 25.4.3.1). The hook's length takes the spacing the mat's bars are set out at (ψr 1.0 from 6 bar diameters, else 1.6) and the cover (ψo 1.0 from 6 bar diameters of side cover, else 1.25), for bars up to #11. A bar too short either way fails, and the line gives both lengths.
 - **Depth** above the bottom bars (150 mm).
 
 A combined footing or a mat is taken as rigid, and shear and moment come from statics on cuts across the full width. Between the columns the top can be in tension: that moment is checked against the plain concrete, because a footing here has no top bars. A factored vertical load smaller than the service one is pointed out, unless it tilts the footing more.

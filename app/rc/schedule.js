@@ -14,10 +14,11 @@
  * already took it), else get X.
  */
 
-export const KIND_LETTER = { beam: 'B', column: 'C', slab: 'S', wall: 'W', loose: 'X' };
+export const KIND_LETTER = { beam: 'B', column: 'C', slab: 'S', wall: 'W', loose: 'X', placed: 'P' };
 
 export function rcSchedule(items, { bars, roleLabel = (el, g) => g.role, barOf = (name) => bars.get(name) } = {}) {
-  const byKey = new Map(), rows = [], byElement = new Map(), counters = new Map(), taken = new Map();
+  const byKey = new Map(), rows = [], byElement = new Map(), counters = new Map(), taken = new Map(), partMarks = new Map();
+  const fitKeys = new Map();   // MW.1656: end fittings, one row per kind, bar size and typed sizes
   for (const { el, groups } of items) {
     const list = [];
     for (const g of groups) {
@@ -25,11 +26,13 @@ export function rcSchedule(items, { bars, roleLabel = (el, g) => g.role, barOf =
       if (!b) continue;
       const dimKey = Object.keys(g.dims).sort().map((k) => k + Math.round(g.dims[k])).join(',');
       const K = KIND_LETTER[el.kind] || 'X';
-      const fileMark = el.kind === 'loose' && g.mark ? String(g.mark) : '';
-      const key = [fileMark || K, g.bar, g.shape, dimKey, Math.round(g.length), g.bends || ''].join('|');
+      const fileMark = (el.kind === 'loose' || el.kind === 'placed') && g.mark ? String(g.mark) : '';
+      const key = [fileMark || K, g.bar, g.shape, dimKey, Math.round(g.length), g.bends || '', ...(g.form ? [g.form] : []), ...(g.part ? [g.partSig, g.part] : [])].join('|');   // MW.1645: a radius or a turn out of plane tells pieces apart   // MW.1514: the pieces of a lapped bar
       let row = byKey.get(key);
       if (!row) {
-        let mark = fileMark && !taken.has(fileMark) ? fileMark : '';
+        const partKey = g.part ? [fileMark || K, g.partSig].join('|') : '';
+        let mark = partKey ? partMarks.get(partKey) || '' : '';
+        if (!mark && fileMark && !taken.has(fileMark)) mark = fileMark;
         if (!mark) {
           const pre = b.markPre + K;
           let n = (counters.get(pre) || 0) + 1;
@@ -38,7 +41,8 @@ export function rcSchedule(items, { bars, roleLabel = (el, g) => g.role, barOf =
           mark = pre + n;
         }
         taken.set(mark, key);
-        row = { mark, bar: g.bar, shape: g.shape, dims: { ...g.dims }, count: 0, length: g.length, mass: b.mass, roles: new Set(), elements: new Set() };
+        if (partKey) { partMarks.set(partKey, mark); mark += g.part; }
+        row = { mark, bar: g.bar, shape: g.shape, dims: { ...g.dims }, ...(g.form ? { radii: g.radii, space: g.space, curve: g.draw || { pts: g.centre?.pts || g.polys[0], rc: g.centre?.rc ?? g.rc } } : {}), ...(g.ends ? { ends: g.ends } : {}), ...(g.cranks ? { cranks: g.cranks } : {}), count: 0, length: g.length, mass: b.mass, roles: new Set(), elements: new Set() };
         byKey.set(key, row);
         rows.push(row);
       }
@@ -46,6 +50,14 @@ export function rcSchedule(items, { bars, roleLabel = (el, g) => g.role, barOf =
       row.roles.add(roleLabel(el, g));
       row.elements.add(el.id);
       list.push({ group: g, mark: row.mark });
+      for (const f of g.fits || []) {
+        const fk = [f.kind, g.bar, f.length, f.dia, f.side, f.thick].join('|');
+        let q = fitKeys.get(fk);
+        if (!q) { q = { kind: f.kind, bar: g.bar, length: f.length, dia: f.dia, side: f.side, thick: f.thick, count: 0, marks: [], elements: [] }; fitKeys.set(fk, q); }
+        q.count += g.count;
+        if (!q.marks.includes(row.mark)) q.marks.push(row.mark);
+        if (!q.elements.includes(el.id)) q.elements.push(el.id);
+      }
     }
     byElement.set(el.id, list);
   }
@@ -56,5 +68,5 @@ export function rcSchedule(items, { bars, roleLabel = (el, g) => g.role, barOf =
     r.roles = [...r.roles];
     r.elements = [...r.elements];
   }
-  return { rows, byElement };
+  return { rows, byElement, fittings: [...fitKeys.values()] };
 }

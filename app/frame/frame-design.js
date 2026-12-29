@@ -16,7 +16,9 @@
  * deflection is the whole drawn member's (partDeflection).
  *
  *   design = { code: 'none' | 'asce-aisc' | 'en', grade, ky, kz, lbRatio, deflLimit, eq, torsionFree, na: { combos, steel },
- *              overrides: { <memberId>: { ky?, kz?, lb?, grade? } } }       cleanDesign(untrusted) → design
+ *              overrides: { <memberId>: { ky?, kz?, lb?, grade?, deflLimit? } } }       cleanDesign(untrusted) → design
+ *   A member's own values (MW.1289) apply to it and, when it was split for the analysis, to its pieces `<memberId>.1`, `.2` …;
+ *   ownValues(design, memberId) → that entry or null.
  *   GRADES[code] → { name: { fy, fu, fy40?, fyRound? } }  gradeProps(code, name, tmax, round) → { fy, fu } (EN: thickness > 40 mm lowers fy; A500: a round tube has its own)
  *   memberSteel(model, member, design) → { grade, fy, fu } | { error }     jointsOf(model) → what meets at each node
  *   partDeflection(sol, key, list, joints, { n }) → { value, L, x } the worst deflection / length of one drawn member
@@ -34,7 +36,7 @@ import * as HS from './frame-design-hollow.js';        // 0.10 SU.1811: rectangu
 
 export const GRADES = Object.freeze({
   'asce-aisc': Object.freeze({ A992: { fy: 345, fu: 450 }, A36: { fy: 250, fu: 400 }, 'A572 Gr 50': { fy: 345, fu: 450 }, 'A913 Gr 65': { fy: 450, fu: 550 },
-    'A500 Gr B': { fy: 315, fu: 400, fyRound: 290 }, 'A500 Gr C': { fy: 345, fu: 425, fyRound: 315 } }),      // tubes: 46 and 50 ksi, round ones 42 and 46 (the older A500; newer editions give more)
+    'A500 Gr B': { fy: 315, fu: 400, fyRound: 290 }, 'A500 Gr C': { fy: 345, fu: 425, fyRound: 315 }, 'A53 Gr B': { fy: 240, fu: 415 } }),      // tubes: 46 and 50 ksi, round ones 42 and 46 (the older A500; newer editions give more)
   en: Object.freeze({ S235: { fy: 235, fu: 360, fy40: 215, fu40: 360 }, S275: { fy: 275, fu: 430, fy40: 255, fu40: 410 }, S355: { fy: 355, fu: 490, fy40: 335, fu40: 470 }, S450: { fy: 440, fu: 550, fy40: 410, fu40: 550 } }),
 });
 export const DEFAULT_GRADE = Object.freeze({ 'asce-aisc': 'A992', en: 'S355' });
@@ -60,6 +62,7 @@ export function cleanDesign(x) {
       if (n(v.kz, null, 0.1, 10) !== null) r.kz = v.kz;
       if (n(v.lb, null, 1, 1e7) !== null) r.lb = v.lb;
       if (code !== 'none' && GRADES[code][v.grade]) r.grade = v.grade;
+      if (n(v.deflLimit, null, 10, 5000) !== null) r.deflLimit = v.deflLimit;
       if (Object.keys(r).length) overrides[String(id).slice(0, 80)] = r;
     }
   }
@@ -68,6 +71,14 @@ export function cleanDesign(x) {
     eq: o.eq === '6.10ab' ? '6.10ab' : '6.10', torsionFree: o.torsionFree !== false,
     na: { combos: cleanNA(o.na?.combos), steel: EN.cleanSteelNA(o.na?.steel) }, overrides,
   };
+}
+
+/** The own design values of an analysed member: by its id, else by the id of the element it is a piece of (`X.2` → `X`). */
+export function ownValues(design, id) {
+  const o = design?.overrides;
+  if (!o) return null;
+  const has = (k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+  return has(id) || has(String(id).replace(/\.\d+$/, ''));
 }
 
 /** I-shape record of a section, or null (kind I only; a welded shape is refused later with its own reason). */
@@ -88,12 +99,24 @@ function gradeNamed(code, mat) {
   return en && GRADES.en[en] ? en : null;
 }
 
-/** The steel one member is checked with: its own override, else the grade its material names, else the project's grade. */
+/**
+ * The steel of a tube to AISC when what is named is not a tube steel (a column is drawn in A992 until somebody says otherwise): a Pipe is A53 Gr B and an
+ * HSS A500 Gr C, never with more strength than what is named. `own`: the member itself names it; the project's grade says nothing about a Pipe.
+ */
+function tubeSteel(sec, name, own) {
+  const pipe = /^pipe/i.test(sec.name || ''), round = sec.shape.kind === 'CHS', usual = pipe ? 'A53 Gr B' : 'A500 Gr C';
+  if (/^A(53|500)\b/.test(name) && (own || !pipe)) return name;
+  const u = gradeProps('asce-aisc', usual, 0, round), g = gradeProps('asce-aisc', name, 0, round);
+  return g && (g.fy < u.fy || (g.fy === u.fy && g.fu <= u.fu)) ? name : usual;
+}
+
+/** The steel one member is checked with: its own override, else the grade its material names, else the project's grade; for a tube, see tubeSteel. */
 export function memberSteel(model, m, design) {
-  const mat = (model.materials || []).find((q) => q.id === m.material), shape = (model.sections || []).find((s) => s.id === m.section)?.shape;
+  const mat = (model.materials || []).find((q) => q.id === m.material), sec = (model.sections || []).find((s) => s.id === m.section), shape = sec?.shape;
   if (mat && !(mat.E > 150000)) return { error: 'not-steel' };
-  const grade = design.overrides?.[m.id]?.grade || gradeNamed(design.code, mat);
-  if (grade === null) return { error: 'grade-other' };
+  const own = ownValues(design, m.id)?.grade || gradeNamed(design.code, mat), tube = shape?.kind === 'CHS' || shape?.kind === 'RHS';
+  if (own === null || (!own && design.code === 'en' && tube && /^pipe/i.test(sec.name || ''))) return { error: 'grade-other' };      // a Pipe is no EN steel unless its material says so
+  const grade = tube && design.code === 'asce-aisc' ? tubeSteel(sec, own || design.grade, !!own) : own;
   const t = !shape ? 0 : shape.kind === 'I' ? Math.max(shape.tf, shape.tw) : shape.t;
   const g = gradeProps(design.code, grade || design.grade, t, shape?.kind === 'CHS');
   return g ? { grade: grade || design.grade, ...g } : { error: 'no-grade' };
@@ -229,8 +252,9 @@ export function deflRows(res) {
 function memberSetup(model, prep, k, design, joints) {
   const m = model.members[k];
   const sec = model.sections.find((s) => s.id === m.section);
-  const ov = design.overrides[m.id] || {};
-  const base = { id: m.id, ref: m.from?.ref || '', section: sec?.name || m.section };
+  const own = ownValues(design, m.id);
+  const ov = own || {};
+  const base = { id: m.id, ref: m.from?.ref || '', section: sec?.name || m.section, ...(own ? { own: { ...own } } : {}) };
   const hollow = shapeOf(sec) ? null : HS.hollowShape(sec);
   const shape = shapeOf(sec) || hollow;
   if (!shape) return { ...base, skip: 'no-shape' };
@@ -246,7 +270,7 @@ function memberSetup(model, prep, k, design, joints) {
   const ky = ov.ky ?? design.ky, kz = ov.kz ?? design.kz;
   // the segment at a free end: its moment diagram gives no credit (AISC 360-16 §F1: Cb = 1.0 where the free end is unbraced)
   const cant = bounds.slice(1).map((_, s) => (s === 0 && run.freeI) || (s === nseg - 1 && run.freeJ));
-  return { ...base, shape, hollow: !!hollow, sec, L, run, Lpiece: prep.mem[k].ax.L, lb, bounds, cant, ky, kz, Emodel: mat.E, grade: g.grade, fy: g.fy, fu: g.fu, E, G, Lcy: ky * L, Lcz: kz * lb, Lt: lb };
+  return { ...base, shape, hollow: !!hollow, sec, L, run, Lpiece: prep.mem[k].ax.L, lb, bounds, cant, ky, kz, deflLimit: ov.deflLimit ?? design.deflLimit, Emodel: mat.E, grade: g.grade, fy: g.fy, fu: g.fu, E, G, Lcy: ky * L, Lcz: kz * lb, Lt: lb };
 }
 
 /** The braced lengths the piece d lies in: { s, sg = the piece's own part of it (what is checked), all = the diagram of the whole length (what Cb, C1 and Cm go by), Lb }. */
@@ -448,16 +472,17 @@ export function checkFrame(model, sol, design, { n = 48 } = {}) {
   let modulus = null;
   const joints = jointsOf(model), members = [];
   const deflOf = new Map([...joints.pieces].map(([part, list]) => {      // serviceability: the drawn member's deflection against the project's L/n limit
-    const defl = { part, set: '', ratio: 0, value: 0, limit: D.deflLimit, L: list.reduce((a, k) => a + prep.mem[k].ax.L, 0) };
+    const limit = list.map((k) => ownValues(D, model.members[k].id)?.deflLimit).find((v) => v !== undefined) ?? D.deflLimit;   // MW.1289: a member's own limit
+    const defl = { part, set: '', ratio: 0, value: 0, limit, L: list.reduce((a, k) => a + prep.mem[k].ax.L, 0) };
     for (const cb of service) {
-      const d = partDeflection(sol, 'combo:' + cb.id, list, joints), ratio = d.value / (d.L / D.deflLimit);
+      const d = partDeflection(sol, 'combo:' + cb.id, list, joints), ratio = d.value / (d.L / limit);
       if (ratio > defl.ratio) Object.assign(defl, { set: cb.id, ratio, value: d.value, L: d.L, name: cb.name });
     }
     return [part, defl];
   }));
   model.members.forEach((m, k) => {
     const S = memberSetup(model, prep, k, D, joints);
-    const row = { id: S.id, ref: S.ref, section: S.section, status: 'ok', util: 0, set: '', check: null, sets: [], info: null };
+    const row = { id: S.id, ref: S.ref, section: S.section, ...(S.own ? { own: S.own } : {}), status: 'ok', util: 0, set: '', check: null, sets: [], info: null };
     if (S.skip) { members.push({ ...row, status: 'not-checked', why: S.skip, util: null }); return; }
     if (Math.abs(S.Emodel - S.E) / S.E > 0.005) modulus ||= { model: S.Emodel, design: S.E };
     let skipped = null, maxT = 0;
@@ -525,6 +550,7 @@ export function designTables(res, t) {
     [t('frame.des.grade'), ([...new Set(res.members.map((m) => m.grade).filter(Boolean))].join(', ') || D.grade) + (D.code === 'en' ? ' (EN 10025-2)' : '')],
     [t('frame.des.first-order'), t(res.secondOrder ? 'frame.des.second-order-text' : 'frame.des.first-order-text')],
     [t('frame.des.lengths'), t('frame.des.lengths-text', { ky: D.ky, kz: D.kz, lb: D.lbRatio })],
+    ...ownRows(res, t),
     ...(res.modulus ? [[t('frame.des.modulus'), t('frame.des.modulus-text', res.modulus)]] : []),
     [t('frame.des.not-built'), t('frame.des.not-built-text')],
     ...(D.code === 'en' ? [[t('frame.des.na'), 'γM0 ' + D.na.steel.gammaM0 + ', γM1 ' + D.na.steel.gammaM1 + ', γM2 ' + D.na.steel.gammaM2 + ', η ' + D.na.steel.eta + (D.na.steel.ltbMethod === 'rolled' ? ', ' + t('frame.des.ltb-rolled') + ' (λ̄LT,0 ' + D.na.steel.lamLT0 + ', β ' + D.na.steel.beta + ')' : '') + ' · γG ' + D.na.combos.gammaG + ', γQ ' + D.na.combos.gammaQ]] : []),
@@ -547,6 +573,15 @@ export function designTables(res, t) {
     /* i18n-ignore-end */
   }
   return T;
+}
+/** The report names every member checked with its own values (MW.1289), one row each, after the model's lengths. */
+function ownRows(res, t) {
+  const seen = new Map();
+  for (const m of res.members) if (m.own) seen.set(m.ref || m.id, m.own);
+  return [...seen].map(([name, o]) => [t('frame.des.own') + ' · ' + name, [
+    o.grade, o.ky !== undefined ? t('frame.des.own-ky', { v: o.ky }) : null, o.kz !== undefined ? t('frame.des.own-kz', { v: o.kz }) : null,
+    o.lb !== undefined ? t('frame.des.own-lb', { v: Math.round(o.lb) }) : null, o.deflLimit !== undefined ? t('frame.des.own-defl', { v: o.deflLimit }) : null,
+  ].filter(Boolean).join(', ')]);
 }
 function fmtF(v, unit) {
   if (!Number.isFinite(v)) return '';

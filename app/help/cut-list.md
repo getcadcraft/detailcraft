@@ -13,6 +13,7 @@ The {{ui:Cut list}} tab, under the view, works out how to cut the model's linear
 At the top of the tab:
 
 - **Stock lengths (mm):** the lengths you can buy, separated by spaces, for example `6000 12000`, or 20 ft and 40 ft bars as `6096 12192`. Up to eight.
+- {{ui:Other lengths for some profiles}}: when your supplier sells some profiles in other lengths. Write the profiles, a colon and their lengths, with a semicolon between rules: `W*: 12000; HSS* L*: 6000 9000`. A name that ends in `*` takes all that start so; when two rules fit a profile, the longer name counts. All other profiles keep the lengths above.
 - **Saw kerf (mm):** what each cut takes (3 to start).
 - **End trim (mm):** cut off the end of every bar before the first piece (0 to start).
 - **Keep drops from (mm):** a drop at least this long goes back to stock; shorter is scrap (500 to start).

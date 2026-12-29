@@ -27,8 +27,18 @@ export function mountFreeUi(ctx) {
     const o = opts.free, n = ctx.plateUi.plane().n.map((v) => (o.flip ? -v : v));
     return { kind: o.kind, d: o.d, length: o.length, grade: o.grade, head: p.map(r3), axis: axis || n, phase: ST.curPhase };
   }
+  /** FX.1358: the plate member a bolt goes through (its head or shank within 1 mm of it): the bolt is tied to it. */
+  function plateUnder(b, shapes) {
+    for (const k of [0, 0.25, 0.5, 0.75, 1]) {
+      const hit = snapPoint(shapes, b.head.map((v, i) => v + b.axis[i] * b.length * k), 1);
+      if (hit && ST.model.member(hit.on)) return hit.on;
+    }
+    return null;
+  }
   function addBolts(list) {
     const ids = [];
+    const shapes = plateShapes(ST.built?.parts || []);
+    for (const b of list) { const on = plateUnder(b, shapes); if (on) b.on = on; }
     const ok = edit(tr('free.undo.bolt'), (tx) => { for (const b of list) ids.push(tx.addBolt(b)); });
     return ok === null || ok === false ? [] : ids;
   }

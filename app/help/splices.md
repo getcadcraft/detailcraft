@@ -10,9 +10,9 @@ A bolted splice joins two pieces of one I-shape end to end: a cover plate outsid
 
 ## Where it works
 
-- Two beams, or two column lifts, of the **same I-shape profile**, meeting **end to end in line**: the ends no more than 50 mm apart, the pieces parallel and on one line (within 1 mm). Either piece may be drawn in either direction.
+- Two beams, or two column lifts, of **I-shape profiles**, meeting **end to end in line**: the ends no more than 50 mm apart, the pieces parallel and on one line (within 1 mm). Either piece may be drawn in either direction.
 - Level, sloped or vertical pieces all work.
-- Two pieces of different depth or flange width are refused, as are channels, angles and tubes.
+- Two sizes of one depth series also work, for example a W14x90 column over a W14x132: their depths may differ by up to 50 mm. Channels, angles and tubes are refused.
 
 ## Add splices
 
@@ -48,5 +48,7 @@ Plate lengths follow from the bolts: flange plate = gap + 2 × (2 × end distanc
 - The plates belong to the **first piece drawn** of the two (its properties call it the first piece): they show on its assembly drawing and ship with it, bolted, not welded. The second piece's assembly drawing shows only its holes.
 - Flange bolts grip the flange and its plate; web bolts grip the web and both web plates. The bolt lengths are listed separately in the properties.
 - Warnings use the same EN 1993-1-8 minimums as the other connections (end and edge distance 1.2 × hole, pitch 2.2 × hole along and 2.4 × hole across), plus a web plate deeper than the clear web and flange bolts too close to the web for the fillet.
-- DetailCraft does not design the splice (no strength check), and does not make fill plates for pieces of different thickness.
+- Two sizes: the flange plates bear on the deeper piece and are as wide as the narrower flange; the shallower piece gets a **filler** under each flange plate, half the difference in depth thick (to 0.1 mm), from the joint to the plate's end. The web plates stand off the thicker web; the thinner one gets a filler on each side. A difference under 1 mm gets no filler. The fillers are in the lighter piece's assembly, with holes for the bolts, whose grip goes through them.
+- A filler over 6 mm (1/4 in.) is warned of: AISC 360 J5.2 lowers the bolts' shear strength unless the filler is developed, which the engineer decides.
+- DetailCraft does not design the splice (no strength check).
 - Copying both pieces copies their splice; deleting either piece deletes it.

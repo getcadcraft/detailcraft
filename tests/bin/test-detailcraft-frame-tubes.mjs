@@ -52,6 +52,19 @@ await part('a round tube', () => {
   ok(m.fy === 315 && brace('HSS6.625X0.280', 'A500 Gr B', 1).fy === 290, 'a round one has the lower yield strength: ' + m.fy); near(m.util, 0.394, 0.005, 'pulled');
 });
 
+await part('the steel of a tube whose material is not a tube steel', () => {
+  // Pipe4STD: A 2.96 in2 = 1910 mm2 (design wall). A column starts in A992, 345 MPa; pipe is A53 Gr B: 0.9 * 240 * 1910 = 412 kN: 375 / 412 = 0.91, not 0.63
+  const m = brace('Pipe4STD', 'A992', 1), asked = (mat, design, sec = 'Pipe4STD') => brace(sec, mat, 1, design || US);
+  ok(m.fy === 240 && m.grade === 'A53 Gr B', 'a Pipe in A992 is checked as A53 Gr B: ' + m.grade + ' ' + m.fy); near(m.util, 0.91, 0.01, 'pulled');
+  ok(asked('A53 Gr B').fy === 240, 'one that says A53 Gr B'); ok(asked('A36').fy === 240, 'A36 is stronger than A53 too');
+  ok(asked('A500 Gr C').fy === 315, 'a Pipe that names a tube steel keeps it');
+  ok(asked('Steel', { code: 'asce-aisc', grade: 'A500 Gr C' }).fy === 240, 'the grade of the project says nothing about a Pipe');
+  ok(asked('A992', { ...US, overrides: { d: { grade: 'A913 Gr 65' } } }).fy === 240, 'nor does a steel no pipe is made of, given to the member');
+  const hss = asked('A992', US, 'HSS6.625X0.280'); ok(hss.fy === 315 && hss.grade === 'A500 Gr C', 'a round HSS in A992: ' + hss.grade + ' ' + hss.fy);
+  ok(asked('A913 Gr 65', US, 'HSS6X6X1/4').fy === 345 && asked('A36', US, 'HSS6X6X1/4').fy === 250, 'a square one: never more than A500 Gr C, and no more than what is named');
+  const en = asked('Steel', { code: 'en', grade: 'S355' }); ok(en.status === 'not-checked' && en.why === 'grade-other', 'to EN 1993 a Pipe of no named steel has no figure: ' + en.status);
+});
+
 await part('what is still not checked', () => {
   // HSS12x12x3/16: b / t = 66, over 1.40 sqrt(E / Fy) = 33.7 (Table B4.1a)
   const m = brace('HSS12X12X3/16', 'A500 Gr C', -1);

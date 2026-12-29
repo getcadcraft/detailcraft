@@ -6,11 +6,20 @@
  * sharp notch. 0 or missing = a square corner, as before. The outline builders (shop drawings, assembly drawings, NC) list
  * each cope as three points with the inside corner in the middle; `filletLoop` rounds the corners asked for and gives the
  * loop with bulges, as plate outlines carry them (plate.js: [x, y, b], b = tan(included angle / 4), + counter-clockwise).
+ *
+ * A cope may also carry `depthIn`, its depth at the inside corner when that differs from `depth` (its depth at the part's end):
+ * the cope's long cut then runs at an angle, as on a sloped beam coped level to a girder. Missing = the same depth (a level cut).
  */
 export const COPE_R_MAX = 50;
 
 /** The largest radius a cope of this length and depth can take. */
-export const copeRMax = (c) => Math.min(COPE_R_MAX, c.length, c.depth);
+export const copeRMax = (c) => Math.min(COPE_R_MAX, c.length, c.depth, copeIn(c));
+/** A cope's depth at its inside corner. */
+export const copeIn = (c) => (c.depthIn > 0 ? c.depthIn : c.depth);
+/** A cope's depth s mm in from the part's end (0 = at the end, c.length = at the inside corner). */
+export const copeDepthAt = (c, s) => c.depth + (copeIn(c) - c.depth) * Math.max(0, Math.min(1, s / c.length));
+/** True when the cope's long cut runs at an angle. */
+export const copeSloped = (c) => Math.abs(copeIn(c) - c.depth) > 0.05;
 
 /**
  * pts: a closed loop [[x, y]], radii: the same length, radius to round each corner with (0 = keep it sharp).

@@ -23,8 +23,9 @@
  * to the outside of the other part. Two stations can stand on both sides of a thin web or flange, so where the points find nothing the lines through
  * them (along the part, and round its two ends) are followed through the other part too.
  */
+import { copeDepthAt, copeIn } from './cope.js';
 import { tessellate } from './plate.js';
-import { toLocal, toWorld, clipLoopV } from './geom.js';
+import { toLocal, toWorld, clipLoopV, endX } from './geom.js';
 import { membersOf } from './connections.js';
 import { add3 as add, cross3 as cross, dot3 as dot, scale3 as mul, sub3 as sub } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 import { pointInRing } from './geom2d.js';   // shared helpers (0.11 PERF.74)
@@ -46,7 +47,7 @@ export function solids(state, built, phases) {
       continue;
     }
     out.push({ ref: p.member ? { kind: 'member', id: p.member } : p.stair ? { kind: 'stair', id: p.stair } : { kind: 'conn', id: p.conn }, id: p.id, kind: 'steel', phase: p.phase || 1, conn: p.conn, member: p.member, stair: p.stair || null, plant: p.plant || null,
-      frame: p.frame, L: p.length, loops: p.profile.loops, voff: p.voff, cuts: p.cuts.filter((k) => k.kind === 'cope'), depth: d, lug: !!p.conn && p.id === p.conn + '.lug',
+      frame: p.frame, L: p.length, loops: p.profile.loops, voff: p.voff, cuts: p.cuts.filter((k) => k.kind === 'cope'), depth: d, lug: !!p.conn && p.id === p.conn + '.lug', ends: p.endCuts ? { endCuts: p.endCuts, length: p.length } : null,   // ends cut on a plane
       box: { c, ax: [p.frame.x, p.frame.u, p.frame.v], h: [p.length / 2, w / 2, d / 2] } });
   }
   for (const f of state.footings) {
@@ -138,7 +139,8 @@ function loopsAt(S, x) {
   for (const c of S.cuts) {
     const inCope = c.end === 'start' ? x < c.length : x > S.L - c.length;
     if (!inCope) continue;
-    loops = loops.map((l, k) => (k === 0 ? (c.side === 'top' ? clipLoopV(l, S.depth / 2 - c.depth, true) : clipLoopV(l, -S.depth / 2 + c.depth, false)) : l)).filter((l) => l && l.length);
+    const cd = copeDepthAt(c, c.end === 'start' ? x : S.L - x);   // a cut at an angle: its depth here
+    loops = loops.map((l, k) => (k === 0 ? (c.side === 'top' ? clipLoopV(l, S.depth / 2 - cd, true) : clipLoopV(l, -S.depth / 2 + cd, false)) : l)).filter((l) => l && l.length);
   }
   return loops;
 }
@@ -151,9 +153,11 @@ export function depthIn(S, w) {
   const loops = S.cuts.length ? loopsAt(S, x) : S.loops;
   if (!loops.length) return 0;
   const p = [d0 * f.u[0] + d1 * f.u[1] + d2 * f.u[2], d0 * f.v[0] + d1 * f.v[1] + d2 * f.v[2] - S.voff];
+  const x0 = S.ends ? endX(S.ends, 'start', p[0], p[1]) : 0, x1 = S.ends ? endX(S.ends, 'end', p[0], p[1]) : S.L;
+  if (x <= x0 || x >= x1) return 0;
   if (!inPoly(p, loops[0])) return 0;
   for (let k = 1; k < loops.length; k++) if (inPoly(p, loops[k])) return 0;
-  let best = Math.min(x, S.L - x);
+  let best = Math.min(x - x0, x1 - x);
   for (let k = 0; k < loops.length; k++) { const e = edgeDist(p, loops[k]); if (e < best) best = e; }
   return best;
 }
@@ -171,7 +175,9 @@ function rayExit(p, d, loops) {
   return best;
 }
 /** Is station x, height v of a solid taken away by one of its copes? */
-const coped = (S, x, v) => S.cuts.some((c) => (c.end === 'start' ? x < c.length : x > S.L - c.length) && (c.side === 'top' ? v : -v) > S.depth / 2 - c.depth);
+const coped = (S, x, v) => S.cuts.some((c) => (c.end === 'start' ? x < c.length : x > S.L - c.length) && (c.side === 'top' ? v : -v) > S.depth / 2 - copeDepthAt(c, c.end === 'start' ? x : S.L - x));
+/** Is the point at station x and section (u, v) of a solid beyond an end cut on a plane? */
+const pastCut = (S, x, u, v) => !!S.ends && (x < endX(S.ends, 'start', u, v) || x > endX(S.ends, 'end', u, v));
 /** Points across A's section (corners, edge midpoints, an inner grid) at stations over [t0, t1]: every 10 mm and 40 at most, or every `step` mm and 400 at most. */
 function samples(A, t0, t1, tol, step = 0) {
   const sec = sectionPoints(A, tol);
@@ -179,8 +185,9 @@ function samples(A, t0, t1, tol, step = 0) {
   const n = Math.max(2, Math.min(step ? 400 : 40, Math.ceil((t1 - t0) / (step || 10))));
   for (let k = 0; k <= n; k++) {
     const x = t0 + (t1 - t0) * k / n;
-    for (const [u, v] of sec) if (!coped(A, x, v)) pts.push(toWorld(A.frame, x, u, v, A.voff));
+    for (const [u, v] of sec) if (!coped(A, x, v) && !pastCut(A, x, u, v)) pts.push(toWorld(A.frame, x, u, v, A.voff));
   }
+  if (A.ends) for (const [u, v] of sec) for (const end of ['start', 'end']) { const x = endX(A.ends, end, u, v); if (A.ends.endCuts[end] && x >= t0 && x <= t1) pts.push(toWorld(A.frame, x, u, v, A.voff)); }   // the cut face itself
   return pts;
 }
 /** The points across A's section that samples() takes at each station; worked once per solid and tolerance (0.11 PERF.36: they were worked per pair). */
@@ -228,7 +235,7 @@ function reach(A, B) {
 /** The lines samples() puts its points on, over [t0, t1], and the edges of A's two ends: each two world points. */
 function linesOf(A, t0, t1, tol) {
   const W = (x, [u, v]) => toWorld(A.frame, x, u, v, A.voff), out = sectionPoints(A, tol).map((q) => [W(t0, q), W(t1, q)]);
-  for (const x of [0, A.L]) if (x >= t0 && x <= t1) for (const l of A.loops) l.forEach((q, i) => out.push([W(x, q), W(x, l[(i + 1) % l.length])]));
+  for (const x of [0, A.L]) if (x >= t0 && x <= t1) for (const l of A.loops) l.forEach((q, i) => { const at = (p) => W(A.ends ? endX(A.ends, x === 0 ? 'start' : 'end', p[0], p[1]) : x, p); out.push([at(q), at(l[(i + 1) % l.length])]); });
   return out;
 }
 /**
@@ -240,7 +247,9 @@ function deepestOn(P, Q, a, b, tol) {
   for (const S of P.cuts.length ? [Q, P] : [Q]) {
     const p = toLocal(S.frame, a, S.voff), dx = dot(d, S.frame.x), du = dot(d, S.frame.u), dv = dot(d, S.frame.v);
     put(-p.x / dx); put((S.L - p.x) / dx);
-    for (const c of S.cuts) { put(((c.end === 'start' ? c.length : S.L - c.length) - p.x) / dx); put(((c.side === 'top' ? 1 : -1) * (S.depth / 2 - c.depth) - p.v) / dv); }
+    if (S.ends) for (const end of ['start', 'end']) { const c = S.ends.endCuts[end]; if (c) put(((end === 'start' ? 0 : S.L - S.ends.length) + c.x0 + c.ku * p.u + c.kv * p.v - p.x) / (dx - c.ku * du - c.kv * dv)); }
+    for (const c of S.cuts) { put(((c.end === 'start' ? c.length : S.L - c.length) - p.x) / dx); const sg = c.side === 'top' ? 1 : -1, k = (copeIn(c) - c.depth) / c.length, s0 = c.end === 'start' ? p.x : S.L - p.x;   // where the line crosses the cut, level or at an angle
+      put((S.depth / 2 - c.depth - k * s0 - sg * p.v) / (sg * dv + k * (c.end === 'start' ? dx : -dx))); }
     if (S === Q) for (const l of Q.loops) for (let i = 0, j = l.length - 1; i < l.length; j = i++) {   // the edges of Q's section
       const eu = l[i][0] - l[j][0], ev = l[i][1] - l[j][1], wu = l[j][0] - p.u, wv = l[j][1] - p.v, den = du * ev - dv * eu, k = (wu * dv - wv * du) / den;
       if (k >= -1e-9 && k <= 1 + 1e-9) put((wu * ev - wv * eu) / den);
@@ -251,7 +260,7 @@ function deepestOn(P, Q, a, b, tol) {
   for (let i = 1; i < at.length; i++) {
     const w = add(a, mul(d, (at[i] + at[i - 1]) / 2)), depth = depthIn(Q, w);
     if (!(depth > (best ? best.depth : tol))) continue;
-    if (P.cuts.length) { const l = toLocal(P.frame, w, P.voff); if (coped(P, l.x, l.v)) continue; }
+    if (P.cuts.length || P.ends) { const l = toLocal(P.frame, w, P.voff); if (coped(P, l.x, l.v) || pastCut(P, l.x, l.u, l.v)) continue; }
     best = { depth, at: w };
   }
   return best;

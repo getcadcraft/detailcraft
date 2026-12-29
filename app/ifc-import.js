@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+import { cleanDapped } from './dapped.js';
+import { cleanCorbel } from './corbel.js';
 import { t } from './i18n.js';
 /**
  * ifc-import.js — opens an IFC2X3 or IFC4 file with cc-ifc (./ifc/api.js, passed in; it has web-ifc's call surface) and turns
@@ -42,20 +44,22 @@ import { t } from './i18n.js';
  *   anything else (a slot, a round tube's hole, a notch in the middle) is reported with its reason.
  * Bolts (0.4 D11): IfcMechanicalFastener / IfcFastener become loose bolts (model bolts): head = where the body's
  *   extrusion starts (else the placement), axis = the extrusion (else the placement's Z), diameter and length from
- *   NominalDiameter / NominalLength (else the body), grade from ObjectType (else the material), ANCHORBOLT kept.
+ *   NominalDiameter / NominalLength (else the body), one with several rods in it as so many bolts, grade from ObjectType (else the material), ANCHORBOLT kept.
  * Length units: IfcSIUnit (any prefix) or an IfcConversionBasedUnit (foot, inch) — all converted to mm.
  */
 import { CATALOG, getProfile, cleanCustom, plateName } from './profiles.js';
 import { emptyState, Model, cleanText } from './model.js';
 import { cleanSettingsRc } from './rc-detail.js';
 import { holeSpot } from './drawings.js';
-import { frame, cross, dot, norm, sub, add, mul, len, toLocal, voffFor } from './geom.js';
+import { faceCut, frame, cross, dot, norm, sub, add, mul, len, toLocal, voffFor } from './geom.js';
 import { readRebar } from './rc/loose.js';   // 0.9 RC.1: IfcReinforcingBar back to its bars
 import { BARS } from './rebar.js';
+import { slotOfLoop } from './slot.js';
 import { barFor } from './rc/loose.js';
 import { centerLength } from './rc/bars.js';
 import { plateFromWorld, tessellate, outlineArea, outlinePerimeter, rectOutline } from './plate.js';
 import { curveReader } from './ifc-outline.js';
+import { faceReader, prismOf } from './ifc-prism.js';   // FX.1358
 import { cleanBuiltup } from './builtup.js';
 
 const MAX_MEMBERS = 20000;
@@ -116,6 +120,7 @@ function convert(W, api, mid, fallbackName) {
     }
   }
   const readCurve = curveReader({ line, ref, val, clsName, angle });
+  const readFaces = faceReader({ line, ref, val, clsName });   // FX.1358
 
   // ---- placements ----
   const placeCache = new Map();
@@ -169,12 +174,19 @@ function convert(W, api, mid, fallbackName) {
     if (!rep) return { why: t('ifcimp.why.no-body') };
     const found = [];
     let clipped = false;
+    const planes = [];   // the half spaces taken away: { n (out of the part), p }, in the element's own axes, meters as the file has them
+    const half = (id, M) => {
+      const h = line(id), s = h && clsName(h) === 'IfcHalfSpaceSolid' ? line(ref(h.BaseSurface)) : null;
+      if (!s || clsName(s) !== 'IfcPlane') return;
+      const A = compose(M, axis3(ref(s.Position))), away = /^\.?t/i.test(String(val(h.AgreementFlag))) || val(h.AgreementFlag) === true;
+      planes.push({ n: away ? mul(A.Z, -1) : A.Z, p: A.O });
+    };
     const walk = (id, M, d = 0) => {
       const it = line(id);
       if (!it || d > 10) return;
       const c = clsName(it);
       if (c === 'IfcExtrudedAreaSolid' || c === 'IfcExtrudedAreaSolidTapered') found.push({ solid: it, M, tapered: c !== 'IfcExtrudedAreaSolid' });
-      else if (c === 'IfcBooleanClippingResult' || c === 'IfcBooleanResult') { clipped = true; walk(ref(it.FirstOperand), M, d + 1); }
+      else if (c === 'IfcBooleanClippingResult' || c === 'IfcBooleanResult') { clipped = true; half(ref(it.SecondOperand), M); walk(ref(it.FirstOperand), M, d + 1); }
       else if (c === 'IfcMappedItem') {
         const src = line(ref(it.MappingSource));
         const origin = src ? axis3(ref(src.MappingOrigin)) : I4();
@@ -182,13 +194,29 @@ function convert(W, api, mid, fallbackName) {
         if (target.scale !== undefined && Math.abs(target.scale - 1) > 1e-9) { found.push({ bad: SCALED }); return; }
         const rp = src ? line(ref(src.MappedRepresentation)) : null;
         for (const sub of rp?.Items || []) walk(ref(sub), compose(compose(M, target), origin), d + 1);
-      } else found.push({ bad: c });
+      } else found.push({ bad: c, item: it, M });
     };
     for (const it of rep.Items || []) walk(ref(it), I4());
-    if (found.some((f) => f.bad)) return { why: found.find((f) => f.bad).bad === SCALED ? t('ifcimp.why.scaled') : t('ifcimp.why.not-extrusion', { cls: found.find((f) => f.bad).bad }) };
-    if (found.length !== 1) return { why: found.length ? t('ifcimp.why.solids', { n: found.length }) : t('ifcimp.why.no-extrusion') };
+    // FX.1358: one faceted body may still be a flat plate
+    if (found.length === 1 && !clipped && (found[0].bad === 'IfcFacetedBrep' || found[0].bad === 'IfcPolygonalFaceSet')) return { faceted: found[0] };
+    if (found.some((f) => f.bad)) return { all: found, why: found.find((f) => f.bad).bad === SCALED ? t('ifcimp.why.scaled') : t('ifcimp.why.not-extrusion', { cls: found.find((f) => f.bad).bad }) };
+    if (found.length !== 1) return { all: found, why: found.length ? t('ifcimp.why.solids', { n: found.length }) : t('ifcimp.why.no-extrusion') };
     if (found[0].tapered) return { why: t('ifcimp.why.tapered') };
-    return { ...found[0], clipped };
+    return { ...found[0], clipped, planes };
+  }
+
+  /** The half spaces that cut a member's ends, as its cuts: { cuts, lost } (lost: one that is something else). */
+  function endCutsOf(b, Mel, name, start, end, rot, voff) {
+    const pr = b.planes.length && getProfile(name, [...customs.values()].map((c) => c.profile));
+    if (!pr) return { cuts: [], lost: b.clipped };
+    const f = frame(start, end, rot), cuts = []; let lost = false;
+    for (const q of b.planes) {
+      const n = norm(applyDir(Mel, q.n)), p = mul(apply(Mel, q.p), toMm), nx = dot(n, f.x), e = nx < 0 ? 'start' : 'end';
+      if (Math.abs(nx) < 0.1 || cuts.some((c) => c.end === e)) { lost = true; continue; }
+      const F = { c: (dot(n, sub(p, f.o)) - voff * dot(n, f.v)) / nx, ku: -dot(n, f.u) / nx, kv: -dot(n, f.v) / nx }, c = faceCut(F, e, f, pr.width, pr.depth, e === 'start' ? 0 : f.len);
+      if (c) cuts.push(c); else if (c === null) lost = true;
+    }
+    return { cuts, lost };
   }
 
   // ---- profiles ----
@@ -340,15 +368,25 @@ function convert(W, api, mid, fallbackName) {
   // (its swept disk back to legs and bends, lib/rc/loose.js). A beam, column, slab or wall that hosts bars, or whose material is
   // concrete, is not steel: it is reported, not drawn as a flat bar or a plate.
   const rcDefs = new Map();
+  const rcPlaced = new Map();   // MW.1506: the dapped ends and corbels of a member of ours
+  const handBars = new Set(), handRecs = [];   // MW.1513: our own bars placed by hand
+  const handFits = new Set();   // MW.1656: the fittings on them come back with the bar's record, not as loose bolts or parts
   let rcSettings = null;   // the settings its bars were worked out with (one set for the model)
   for (const rid of ids(W.IFCRELDEFINESBYPROPERTIES)) {
     const r = line(rid), ps = line(ref(r?.RelatingPropertyDefinition));
     if (!ps || !/^DetailCraft( RC)?$/.test(String(val(ps.Name) || ''))) continue;
-    const prop = (ps.HasProperties || []).map((x) => line(ref(x))).find((x) => x && val(x.Name) === 'Definition');
+    const own = (ps.HasProperties || []).map((x) => line(ref(x)));
+    if (own.some((x) => x && val(x.Name) === 'Fitting')) { for (const o of r.RelatedObjects || []) if (clsName(line(ref(o))) === 'IfcDiscreteAccessory') handFits.add(ref(o)); continue; }
+    const prop = own.find((x) => x && val(x.Name) === 'Definition');
     let def = null;
     try { def = JSON.parse(String(val(prop?.NominalValue) || '')); } catch { def = null; }
+    if (def?.format === 'detailcraft-hand') {   // MW.1513
+      for (const o of r.RelatedObjects || []) handBars.add(ref(o));
+      if (def.record && handRecs.length < 20000) handRecs.push(def.record);
+      continue;
+    }
     if (!def || def.format !== 'detailcraft-rc' || !def.element) continue;
-    for (const o of r.RelatedObjects || []) rcDefs.set(ref(o), def.element);
+    for (const o of r.RelatedObjects || []) { rcDefs.set(ref(o), def.element); if (def.placed) rcPlaced.set(ref(o), def.placed); }
     if (def.settings && typeof def.settings === 'object') rcSettings ??= cleanSettingsRc(def.settings);
   }
   const hostIds = new Set();
@@ -383,6 +421,22 @@ function convert(W, api, mid, fallbackName) {
     if (!getProfile(profileName)) return { why: t('ifcimp.why.plate-range') };
     return { member: { profile: profileName, start: p.start, end: p.end, rotation: p.rotation, position: 'middle', ...(p.outline ? { outline: p.outline } : {}), faceHoles: p.holes } };
   }
+  /** FX.1358: a faceted body that is a prism as a plate member, or { why }. */
+  function facetedPlate(M, item, type) {
+    const no = { why: t('ifcimp.why.not-extrusion', { cls: clsName(item) }) };
+    const faces = readFaces(item);
+    if (!faces) return no;
+    const world = faces.map((f) => f.map((l) => l.map((q) => mul(apply(M, q), toMm))));
+    const pr = prismOf(world);
+    if (!pr) return no;
+    if (pr.loops.flat(2).some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7)) return { why: t('ifcimp.why.far') };
+    const p = plateFromWorld({ loops3: pr.loops, normal: pr.normal, thickness: pr.thickness });
+    if (p.error) return { why: t('plate.err.' + p.error) };
+    if (p.t > p.w + 0.01 || (type !== 'plate' && p.t > 0.25 * p.w)) return { why: t('ifcimp.why.not-plate') };
+    const profileName = plateName(p.t, p.w);
+    if (!getProfile(profileName)) return { why: t('ifcimp.why.plate-range') };
+    return { member: { profile: profileName, start: p.start, end: p.end, rotation: p.rotation, position: 'middle', ...(p.outline ? { outline: p.outline } : {}), faceHoles: p.holes } };
+  }
   for (const [T, type] of STEEL) {
     for (const id of ids(W[T])) {
       steelIds.add(id);
@@ -393,6 +447,12 @@ function convert(W, api, mid, fallbackName) {
       if (members.length >= MAX_MEMBERS) { skip(cls, t('ifcimp.why.too-many', { max: MAX_MEMBERS })); continue; }
       const b = bodySolid(el);
       if (b.why) { skip(cls, b.why); continue; }
+      if (b.faceted) {
+        const got = facetedPlate(compose(el.ObjectPlacement ? placement(ref(el.ObjectPlacement)) : I4(), b.faceted.M), b.faceted.item, type);
+        if (got.why) { skip(cls, got.why); continue; }
+        members.push({ type: 'plate', material: cleanText(materialOf.get(id) || '', 30), name: cleanText(val(el.Name) || val(el.Tag) || '', 40), cls, clipped: false, src: id, ...got.member });
+        continue;
+      }
       const pd = line(ref(b.solid.SweptArea));
       const prof = pd ? readProfile(pd) : { why: t('ifcimp.why.no-profile') };
       if (prof.round && type !== 'plate') { skip(cls, t('ifcimp.why.profile-kind', { cls: 'IfcCircleProfileDef' })); continue; }   // a round bar is not a disc plate
@@ -464,7 +524,7 @@ function convert(W, api, mid, fallbackName) {
       const f1 = frame(start, end, rot);
       if (len(sub(f1.u, U)) > 1e-4 || len(sub(f1.v, V)) > 1e-4) { skip(cls, t('ifcimp.why.axes')); continue; }
       if ([...start, ...end].some((v) => !Number.isFinite(v) || Math.abs(v) > 1e7)) { skip(cls, t('ifcimp.why.far')); continue; }
-      members.push({ type, profile: profileName, material: cleanText(materialOf.get(id) || '', 30), start: start.map(round3), end: end.map(round3), rotation: round3(((rot % 360) + 360) % 360), position, name: cleanText(val(el.Name) || val(el.Tag) || '', 40), cls, clipped: b.clipped, src: id });
+      members.push({ type, profile: profileName, material: cleanText(materialOf.get(id) || '', 30), start: start.map(round3), end: end.map(round3), rotation: round3(((rot % 360) + 360) % 360), position, name: cleanText(val(el.Name) || val(el.Tag) || '', 40), cls, clipped: b.clipped, ...endCutsOf(b, Mel, profileName, start, end, rot, voff), src: id });
     }
   }
 
@@ -477,13 +537,17 @@ function convert(W, api, mid, fallbackName) {
   }
   const openingIds = [...ids(W.IFCOPENINGELEMENT), ...ids(W.IFCOPENINGSTANDARDCASE)];
   const fastenerIds = [...ids(W.IFCMECHANICALFASTENER), ...ids(W.IFCFASTENER)];
-  for (const x of [...openingIds, ...fastenerIds, ...handledRc, ...ids(W.IFCREINFORCINGBAR)]) handled.add(x);
+  for (const x of [...openingIds, ...fastenerIds, ...handledRc, ...ids(W.IFCREINFORCINGBAR), ...handFits]) handled.add(x);
   // openings voiding a concrete element of ours are part of its definition (made again from it)
   const rcOpenings = new Set([...voidsOf].filter(([, el]) => rcDefs.has(el)).map(([op]) => op));
   /** An opening's or fastener's extrusion in world mm: { O (base of the profile's center), ext, depth, prof } or { why }. */
   const extrusionOf = (el) => {
     const b = bodySolid(el);
-    if (b.why) return { why: b.why };
+    if (b.why) return { why: b.why, all: b.all };
+    if (b.faceted) return { why: t('ifcimp.why.no-extrusion') };
+    return extrusionAt(el, b);
+  };
+  const extrusionAt = (el, b) => {
     const pd = line(ref(b.solid.SweptArea));
     if (!pd) return { why: t('ifcimp.why.no-profile') };
     const Mel = el.ObjectPlacement ? placement(ref(el.ObjectPlacement)) : I4();
@@ -493,7 +557,27 @@ function convert(W, api, mid, fallbackName) {
     const O = mul(apply(Ms, pos.O), toMm), ext = norm(applyDir(Ms, dirOf(ref(b.solid.ExtrudedDirection)))), depth = Number(val(b.solid.Depth)) * toMm;
     if (c === 'IfcCircleProfileDef') return { O, ext, depth, prof: { kind: 'circle', r: n(pd.Radius) } };
     if (c === 'IfcRectangleProfileDef') return { O, ext, depth, prof: { kind: 'rect', x: n(pd.XDim), y: n(pd.YDim), X: norm(applyDir(Ms, pos.X)), Y: norm(applyDir(Ms, pos.Y)) } };
+    // a slot: a rounded rectangle with half circles for ends, or the same drawn as a curve
+    if (c === 'IfcRoundedRectangleProfileDef') {
+      const x = n(pd.XDim), y = n(pd.YDim);
+      if (Math.abs(n(pd.RoundingRadius) - Math.min(x, y) / 2) < 0.1 && Math.abs(x - y) > 0.1) return { O, ext, depth, prof: { kind: 'slot', r: Math.min(x, y) / 2, run: Math.abs(x - y), dir: norm(applyDir(Ms, x > y ? pos.X : pos.Y)) } };
+    }
+    const slot = c === 'IfcArbitraryClosedProfileDef' ? slotOfLoop(readCurve(ref(pd.OuterCurve))?.loop) : null;
+    if (slot) return { O: mul(apply(Ms, [...slot.c, 0]), toMm), ext, depth, prof: { kind: 'slot', r: slot.r * toMm, run: slot.run * toMm, dir: norm(applyDir(Ms, [...slot.dir, 0])) } };
     return { why: t('ifcimp.why.opening-shape', { cls: c }) };
+  };
+  /** The bolts in a fastener of several bodies: its round extrusions longer than thick (a head, a nut or a washer is not), those that touch on one line taken as one. None when they do not all run the same way: a bent rod. */
+  const rodsOf = (el, all) => {
+    const rods = [], round = all.filter((f) => f.solid && !f.tapered).map((f) => extrusionAt(el, f)).filter((x) => x.prof?.kind === 'circle' && x.depth > 2 * x.prof.r).sort((a, b) => b.depth - a.depth);
+    if (round.some((e) => Math.abs(dot(e.ext, round[0].ext)) < 0.9999)) return rods;
+    for (const e of round) {
+      const same = (r) => {
+        const v = sub(e.O, r.O), from = dot(v, r.ext), to = from + e.depth * dot(e.ext, r.ext);
+        return len(cross(v, r.ext)) < 1 && Math.min(from, to) < r.depth + 1 && Math.max(from, to) > -1;
+      };
+      if (!rods.some(same)) rods.push(e);
+    }
+    return rods;
   };
 
   // everything else that is a physical element, counted by class
@@ -521,7 +605,7 @@ function convert(W, api, mid, fallbackName) {
   };
   // loose bars: every IfcReinforcingBar not aggregated to one of our own concrete elements
   const rebar = readRebar({
-    ids: (k) => ids(k), line, ref, val, clsName, toMm, apply,
+    ids: (k) => (k === W.IFCREINFORCINGBAR ? ids(k).filter((x) => !handBars.has(x)) : ids(k)), line, ref, val, clsName, toMm, apply,
     placementOf: (el) => (el.ObjectPlacement ? placement(ref(el.ObjectPlacement)) : I4()),
     axisOf: (id, M) => compose(M, axis3(id)),
     mapped: (M, src, it) => compose(compose(M, cartOp(ref(it.MappingTarget))), src ? axis3(ref(src.MappingOrigin)) : I4()),
@@ -531,6 +615,12 @@ function convert(W, api, mid, fallbackName) {
   const looseIn = rebar.bars.filter((b) => !(b.host && ownGuids.has(b.host.guid)));
   const regenerated = rebar.bars.length - looseIn.length;
   for (const sk of rebar.skipped) for (let i = 0; i < sk.n; i++) skip('IfcReinforcingBar', t('ifcimp.why.bar-' + sk.code));
+  // MW.1506: the corbels of our own columns come back from the column's definition
+  for (const rid of ids(W.IFCRELAGGREGATES)) {
+    const r = line(rid);
+    if (!rcDefs.has(ref(r?.RelatingObject))) continue;
+    for (const o of r.RelatedObjects || []) { const p = line(ref(o)); if (clsName(p) === 'IfcBuildingElementProxy' && String(val(p.ObjectType) || '') === 'CORBEL') handled.add(ref(o)); }
+  }
   for (const ty of api.GetAllTypesOfModel(mid) || []) {
     if (!api.IsIfcElement(ty.typeID) || /^IFC(SITE|BUILDING|BUILDINGSTOREY|GRID|PROJECT)$/i.test(String(ty.typeName))) continue;
     const list = ids(ty.typeID).filter((x) => !steelIds.has(x) && !handled.has(x));
@@ -540,6 +630,7 @@ function convert(W, api, mid, fallbackName) {
     for (let i = 0; i < list.length; i++) skip(cls, why);
   }
 
+  let boltsN = 0, bundleN = 0;   // loose bolts made; fasteners of several bodies that could not be told apart
   let clippedN = 0, plateGroups = 0, builtUpN = 0, weldedN = 0;   // FX.1152: what the report says about plate groups
   const rcReport = { elements: 0, openings: 0, regenerated, loose: 0, sizes: {}, unknownSize: 0, lengthDiff: 0, hosts: new Map() };
   model.change(t('ifcimp.undo'), (tx) => {
@@ -547,7 +638,24 @@ function convert(W, api, mid, fallbackName) {
     if (rcSettings) tx.setRcSettings(rcSettings);
     for (const [id, def] of rcDefs) {
       const el = line(id), cls = clsName(el);
-      try { tx.addRc(def); converted[cls] = (converted[cls] || 0) + 1; rcReport.elements++; } catch (e) { skip(cls, e.message); }
+      try {
+        const nid = tx.addRc(def);
+        converted[cls] = (converted[cls] || 0) + 1; rcReport.elements++;
+        const placed = rcPlaced.get(id);   // MW.1506: untrusted, so cleaned record by record
+        if (placed) {
+          const take = (key, list, clean, prefix) => {
+            for (const raw of (Array.isArray(list) ? list : []).slice(0, 8)) {
+              const rec = clean({ ...raw, host: { ...raw?.host, el: nid } });
+              if (!rec?.host) continue;
+              const have = tx.s[key] || [];
+              let n = 1; while (have.some((x) => x.id === rec.id)) rec.id = prefix + ++n;
+              if (have.length < 50) tx.s[key] = [...have, rec];
+            }
+          };
+          take('dappedEnds', placed.dap, cleanDapped, 'de');
+          take('corbels', placed.corbel, cleanCorbel, 'cb');
+        }
+      } catch (e) { skip(cls, e.message); }
     }
     if (looseIn.length) {
       const list = [];
@@ -558,9 +666,9 @@ function convert(W, api, mid, fallbackName) {
         rcReport.sizes[bar] = (rcReport.sizes[bar] || 0) + 1;
         const hk = b.host ? (b.host.name || b.host.cls) : '';
         if (hk) rcReport.hosts.set(hk, (rcReport.hosts.get(hk) || 0) + 1);
-        const item = { bar, db: b.db, pts: b.pts, rc: b.rc, mark: cleanText(b.mark, 20) };
+        const item = { bar, db: b.db, pts: b.pts, rc: b.rc, ...(b.radii ? { radii: b.radii } : {}), mark: cleanText(b.mark, 20) };
         if (b.host) item.host = { guid: cleanText(b.host.guid, 22), cls: cleanText(b.host.cls, 40), name: cleanText(b.host.name, 60) };
-        if (b.fileLength) { item.fileLength = b.fileLength; if (Math.abs(centerLength(b.pts, b.rc) - b.fileLength) > 1) rcReport.lengthDiff++; }
+        if (b.fileLength) { item.fileLength = b.fileLength; if (Math.abs(centerLength(b.pts, b.radii || b.rc) - b.fileLength) > 1) rcReport.lengthDiff++; }
         list.push(item);
       }
       tx.addLoose(list);
@@ -568,12 +676,16 @@ function convert(W, api, mid, fallbackName) {
       converted.IfcReinforcingBar = (converted.IfcReinforcingBar || 0) + list.length;
     }
     if (regenerated) converted.IfcReinforcingBar = (converted.IfcReinforcingBar || 0) + regenerated;
+    let handBack = 0;
+    for (const rec of handRecs) { try { const { id: _i, host: _h, ...rest } = rec; tx.addPlaced(rest); handBack++; } catch (e) { skip('IfcReinforcingBar', e.message); } }   // MW.1513: untrusted, cleaned by addPlaced
+    if (handBack) converted.IfcReinforcingBar = (converted.IfcReinforcingBar || 0) + handBars.size;
+    if (handBack && handFits.size) converted.IfcDiscreteAccessory = handFits.size;   // MW.1656
     tx.setGrids({ x: tidy(gx), y: tidy(gy) });
     for (const c of customs.values()) tx.addProfile(c.profile);
     const memberOf = new Map();
     for (const m of members) {
       try {
-        const nid = tx.addMember({ ...m, material: m.material || undefined, phase: Number(ownProps.get(m.src)?.Phase) || undefined }); memberOf.set(m.src, nid); converted[m.cls] = (converted[m.cls] || 0) + 1; if (m.clipped) clippedN++;
+        const nid = tx.addMember({ ...m, cuts: undefined, material: m.material || undefined, phase: Number(ownProps.get(m.src)?.Phase) || undefined }); memberOf.set(m.src, nid); converted[m.cls] = (converted[m.cls] || 0) + 1; for (const c of m.cuts || []) tx.addCut(nid, c); if (m.clipped && m.lost !== false) clippedN++;
         for (const h of m.faceHoles || []) tx.addHole(nid, h);
       } catch (e) { skip(m.cls, e.message); }
     }
@@ -591,7 +703,7 @@ function convert(W, api, mid, fallbackName) {
       const pr = getProfile(m.profile, tx.s.profiles);
       const f = frame(m.start, m.end, m.rotation), voff = voffFor(m.position, pr.depth);
       const ax = dot(e.ext, f.x), au = dot(e.ext, f.u), av = dot(e.ext, f.v);
-      if (e.prof.kind === 'circle') {
+      if (e.prof.kind === 'circle' || e.prof.kind === 'slot') {
         const mid = add(e.O, mul(e.ext, e.depth / 2)), l = toLocal(f, mid, voff);
         const k = pr.kind;
         let faces = [], y = 0;
@@ -606,10 +718,12 @@ function convert(W, api, mid, fallbackName) {
         }
         if (!faces.length) { skip(cls, t('ifcimp.why.hole-face')); continue; }
         if (l.x < -0.5 || l.x > f.len + 0.5) { skip(cls, t('ifcimp.why.hole-off')); continue; }
+        const wall = k === 'RHS' && faces[0] === 'web' && e.depth < pr.b / 2 && Math.abs(l.u) > pr.b / 4 ? Math.sign(l.u) : 0;   // an opening in one wall of a tube
         const d = r2(2 * e.prof.r), x = round3(l.x), yy = round3(y);
         let failed = '';
-        for (const face of faces) if (!m.holes.some((h) => h.face === face && Math.abs(h.x - x) < 0.5 && Math.abs(h.y - yy) < 0.5 && Math.abs(h.d - d) < 0.05)) {
-          try { tx.addHole(mid2, { face, x, y: yy, d }); } catch (err) { failed = err.message; }
+        for (const face of faces) if (!m.holes.some((h) => h.face === face && Math.abs(h.x - x) < 0.5 && Math.abs(h.y - yy) < 0.5 && Math.abs(h.d - d) < 0.05 && (h.wall || 0) === wall)) {
+          const sd = e.prof.dir, slot = sd ? { run: Math.round(e.prof.run * 10) / 10, a: Math.atan2(dot(sd, face === 'web' ? f.v : f.u), dot(sd, f.x)) * 180 / Math.PI } : null;
+          try { tx.addHole(mid2, { face, x, y: yy, d, ...(slot ? { slot } : {}), ...(wall ? { wall } : {}) }); } catch (err) { failed = err.message; }
         }
         if (failed) skip(cls, failed); else got(cls);
         continue;
@@ -633,13 +747,17 @@ function convert(W, api, mid, fallbackName) {
       const fe = line(fid), cls = clsName(fe);
       const e = extrusionOf(fe);
       const Mel = fe.ObjectPlacement ? placement(ref(fe.ObjectPlacement)) : I4();
-      const head = e.why ? mul(Mel.O, toMm) : e.O, axis = e.why ? norm(Mel.Z) : e.ext;
-      const d = fe.NominalDiameter !== undefined && fe.NominalDiameter !== null ? n(fe.NominalDiameter) : e.prof?.kind === 'circle' ? 2 * e.prof.r : NaN;
-      const L = fe.NominalLength !== undefined && fe.NominalLength !== null ? n(fe.NominalLength) : e.why ? NaN : e.depth;
-      if (!(d > 0) || !(L > 0)) { skip(cls, t('ifcimp.why.bolt-size')); continue; }
+      const rods = e.all?.length > 1 ? rodsOf(fe, e.all) : [];
+      const list = (rods.length > 1 ? rods : [e]).map((b) => ({
+        head: b.why ? mul(Mel.O, toMm) : b.O, axis: b.why ? norm(Mel.Z) : b.ext,
+        d: fe.NominalDiameter !== undefined && fe.NominalDiameter !== null ? n(fe.NominalDiameter) : b.prof?.kind === 'circle' ? 2 * b.prof.r : NaN,
+        L: fe.NominalLength !== undefined && fe.NominalLength !== null ? n(fe.NominalLength) : b.why ? NaN : b.depth,
+      }));
+      if (list.some(({ d, L }) => !(d > 0) || !(L > 0))) { skip(cls, t('ifcimp.why.bolt-size')); continue; }
+      if (e.all?.length > 1 && !rods.length) bundleN++;
       const kind = /ANCHOR/i.test(String(val(fe.PredefinedType) || '')) ? 'ANCHORBOLT' : 'BOLT';
       const grade = cleanText(val(fe.ObjectType) || materialOf.get(fid) || '', 20);
-      try { tx.addBolt({ d: r2(d), length: r2(L), grade, kind, head: head.map(round3), axis }); got(cls); }
+      try { for (const { d, L, head, axis } of list) { tx.addBolt({ d: r2(d), length: r2(L), grade, kind, head: head.map(round3), axis }); boltsN++; } got(cls); }
       catch (err) { skip(cls, err.message); }
     }
   });
@@ -687,11 +805,12 @@ function convert(W, api, mid, fallbackName) {
     }
   }
   if (clippedN) warnings.push(t('ifcimp.warn.clipped', { n: clippedN }));
+  if (bundleN) warnings.push(t('ifcimp.warn.bolt-bodies', { n: bundleN }));
   if (plateGroups > builtUpN) warnings.push(t('ifcimp.warn.plate-groups', { n: plateGroups - builtUpN }));   // FX.1152
   const notList = [...notConverted].map(([k, nn]) => { const [cls, why] = k.split('|'); return { cls, n: nn, why }; }).sort((a, b) => b.n - a.n || a.cls.localeCompare(b.cls));
   return {
     state: model.state,
-    report: { schema, unit: unitName, toMm, converted, notConverted: notList, rc: { ...rcReport, hosts: [...rcReport.hosts].map(([name, n]) => ({ name, n })) }, grids: model.state.grids.x.length + model.state.grids.y.length, levels: levels.length, customProfiles: [...customs.values()].map((c) => c.profile.name), builtUp: builtUpN, welded: weldedN, warnings: [...new Set(warnings)] },
+    report: { schema, unit: unitName, toMm, converted, notConverted: notList, rc: { ...rcReport, hosts: [...rcReport.hosts].map(([name, n]) => ({ name, n })) }, grids: model.state.grids.x.length + model.state.grids.y.length, levels: levels.length, customProfiles: [...customs.values()].map((c) => c.profile.name), bolts: boltsN, builtUp: builtUpN, welded: weldedN, warnings: [...new Set(warnings)] },
   };
 }
 
@@ -699,12 +818,13 @@ function convert(W, api, mid, fallbackName) {
 function custom(customs, pname, p, fallback) {
   const key = JSON.stringify(Object.entries(p).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 100) / 100 : v]));
   if (customs.has(key)) return customs.get(key).profile.name;
-  let base = cleanText(pname || fallback, 34) || fallback;
+  let base = cleanText(pname || fallback, 34).trim() || fallback;
   if (/^PL\s*\d/i.test(base)) base = fallback;   // a plate's name is never free, whatever follows it
   let name = base, i = 2;
+  const ending = (end) => base.slice(0, 40 - end.length).trim() + end;   // a name has 40 characters at most (profiles.js cleanCustom)
   const taken = (nm) => CATALOG.has(nm.toUpperCase()) || /^PL\s*\d/i.test(nm) || [...customs.values()].some((c) => c.profile.name.toUpperCase() === nm.toUpperCase());
-  if (taken(name)) name = base + ' (file)';
-  while (taken(name)) name = base + ' (' + i++ + ')';
+  if (taken(name)) name = ending(' (file)');
+  while (taken(name)) name = ending(' (' + i++ + ')');
   const r = cleanCustom({ ...p, name });
   if (!r.ok) return null;
   customs.set(key, r);
@@ -783,7 +903,7 @@ export function reportLines(report) {
   lines.push(t('ifcimp.rep.schema', { schema: report.schema, unit: report.unit, factor: Number(report.toMm.toPrecision(6)) }));
   lines.push(t('ifcimp.rep.brought', { what: conv.length ? conv.map(([k, nn]) => nn + ' ' + k).join(', ') : t('ifcimp.rep.no-steel'), levels: report.levels, grids: report.grids }));
   if (report.customProfiles.length) lines.push(t('ifcimp.rep.custom', { list: report.customProfiles.join(', ') }));
-  const holes = (report.converted.IfcOpeningElement || 0) + (report.converted.IfcOpeningStandardCase || 0) - (report.rc?.openings || 0), bolts = (report.converted.IfcMechanicalFastener || 0) + (report.converted.IfcFastener || 0);
+  const holes = (report.converted.IfcOpeningElement || 0) + (report.converted.IfcOpeningStandardCase || 0) - (report.rc?.openings || 0), bolts = report.bolts || 0;
   if (holes || bolts) lines.push(t('ifcimp.rep.holes', { holes, bolts }));
   if (report.builtUp) lines.push(t('ifcimp.rep.builtup', { n: report.builtUp, welds: report.welded || 0 }));   // FX.1152
   const rc = report.rc;   // 0.9 RC.1: what was read of the reinforcement

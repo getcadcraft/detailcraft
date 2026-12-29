@@ -12,17 +12,15 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 
 | Not yet | Instead, today |
 |---|---|
-| Dragging one end of a member (stretching it) | Edit {{ui:Start}} or {{ui:End}} under {{ui:Ends (x, y, z mm)}} in the {{ui:Properties}} panel |
-| A select filter by any property, or by several at once | From a selected part, {{ui:Select similar}} (type and profile), {{ui:Select same material}}, {{ui:Select same phase}} or {{ui:Select same assembly}} ([Select everything like the selection](topic:copy-paste#select-everything-like-the-selection)); or drag a window, then {{key:Shift}}+click to take parts out |
 | Mirroring in a sloped plane; picking a rotation's line with the pointer; arrays along a path or in two directions at once | Mirror works in plan, rotate in plan or about a line you type; an array makes copies in a line or turning in plan ([Array a selection](topic:select-and-change#array-a-selection)): array the first row, then array the whole row ([Select by window, move, rotate, mirror, change many](topic:select-and-change)) |
 | Points off the grid while clicking | Place on the grid, then type the end coordinates |
 | Elevations along numbered grid lines; saved views; work planes | Use {{ui:3D}}, or {{ui:Add by grid}} |
 | Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real in every export |
 | Rounded or angled copes, other cuts and fittings | Square copes on I-shapes only |
-| Angled copes, copes on angles and round tubes, other cuts and fittings | Copes on I-shapes, channels and rectangular tubes, square or with a radius at the inside corner ([Add holes and copes](topic:holes-and-copes#add-a-cope)) |
+| Copes at an angle in plan, copes on angles and round tubes, other cuts and fittings | Copes on I-shapes, channels and rectangular tubes, level or cut at an angle in depth, square or with a radius at the inside corner ([Add holes and copes](topic:holes-and-copes#add-a-cope)) |
+| With a saddle cut: the hole in the supporting tube, a bevel, an NC file, the fish-mouth shape in the IFC file, a round tube on a rectangular one | The saddle cut and its full-size template ([Ends cut plumb, at an angle or to sit on a tube](topic:end-cuts#saddle-cut-on-a-round-tube)) |
 | Bent plates in the clash check; bending a plate with an outline of its own; folds along the length | Bend a rectangular plate across its width in {{ui:Properties}} ([Bend a plate](topic:plates-and-profiles#bend-a-plate)) |
-| Holes you add to angles and round tubes | Angle holes come from [brace gussets](topic:brace-gussets) only |
-| Drawings and lists in feet and inches; grids, levels and custom profiles typed in feet and inches | They are in millimeters (25.4 per inch). Most other lengths can be typed in feet and inches ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)) |
+| The phase report, the weld list, paint areas and the NC, IFC and KISS files in feet and inches; grids, levels and custom profiles typed in feet and inches | Drawings, the material list, the cut list and the plate list can be in feet and inches, with weights in pounds ([Feet and inches](topic:drawings#feet-and-inches)); the rest is in millimeters (25.4 per inch). Most other lengths can be typed in feet and inches ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)) |
 | Editing or removing a custom profile | Add a corrected profile under a new name |
 
 ## Stairs
@@ -39,12 +37,12 @@ DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:
 | Not yet | Instead, today |
 |---|---|
 | Skewed or sloped end plates | Use [shear tabs](topic:shear-tabs), which take skewed and sloped beams |
-| Clip angles on beams that frame into another beam, or at an angle; seat angles | [Shear tabs](topic:shear-tabs) for an angle or a slope; detail the rest by hand |
-| Splice fill plates and splices between different sizes; corner gussets welded to beam and column, chamfered gussets | Detail them in other software, or add plates and holes by hand as loose parts; see [Splices](topic:splices), [Brace gussets](topic:brace-gussets) |
+| Clip angles on a beam skewed to its support, or on a sloped beam that needs a cope; a seat on a sloped beam or on a girder's web | [Shear tabs](topic:shear-tabs) for a skew; detail the rest by hand |
+| Splices between sections of different depth series; corner gussets welded to beam and column, chamfered gussets | Detail them in other software, or add plates and holes by hand as loose parts; see [Splices](topic:splices), [Brace gussets](topic:brace-gussets) |
 | Chamfered or tapered base stiffeners; grout holes; the footing pocket for a shear lug | Rectangular stiffeners; see [Base plates](topic:base-plates) |
-| Haunches; welded miters with a butt weld; stiffeners at a miter in line with the other member's flanges | A [miter](topic:mitres) with end plates and web stiffeners, or a plain miter cut; add other plates by hand as loose parts |
+| Haunches other than under a [bolted end plate](topic:end-plates); welded miters with a butt weld; stiffeners at a miter in line with the other member's flanges | A [miter](topic:mitres) with end plates and web stiffeners, or a plain miter cut; add other plates by hand as loose parts |
 | Connection design checks (strength) | Check connections with your engineer's calculations; DetailCraft only warns about edge distance and spacing |
-| Slotted holes | Round holes only |
+| Slotted holes in end plates, base plates, splices and gussets | Round holes there. Shear tabs, [clip angles](topic:clip-angles), seats, [purlin cleats](topic:purlin-cleats) and a member's own holes can be slotted |
 
 ## Analysis
 
@@ -61,8 +59,8 @@ DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:
 | Not yet | Instead, today |
 |---|---|
 | Round columns, spirals, sloped or curved beams, slabs other than rectangles, walls that are not straight | Rectangular beams, columns, slabs and walls ([Detail reinforced concrete](topic:reinforced-concrete)) |
-| Bars placed by hand in 3D, or spread along a 3D path | Bars set out by a rule over a width or a zone: fixed number, largest spacing, number at a spacing, smallest clear gap; a beam's main bars by smallest clear gap ([Set out by a rule](topic:reinforced-concrete#set-out-by-a-rule)) |
-| Bars cranked into a lap | Laps staggered, at equal steps or at positions you type (or dragged along the bar of a beam), with zones kept free of laps ([Where the laps go](topic:reinforced-concrete#where-the-laps-go)) |
+| Cover and spacing checks for bars placed by hand | Check them yourself; [bars placed by hand](topic:reinforced-concrete#bars-placed-by-hand-and-sets-along-a-path) are scheduled, lapped and exported |
+| Cranked laps and couplers in the bars of concrete elements, couplers that place themselves at laps, laps in the curved bars of concrete elements (bars placed by hand take cranks and end fittings, and can be curved and lapped) | Laps staggered, at equal steps or at positions you type (or dragged along the bar of a beam, one bar or a whole layer; columns, slabs and walls keep one list per element), with zones kept free of laps ([Where the laps go](topic:reinforced-concrete#where-the-laps-go)) |
 | Corner bars at openings, punching shear reinforcement, seismic detailing (ACI 318-19 chapter 18) | Trimmers each side of an opening; check the rest yourself |
 | Reading a structural design program's own files | Export IFC from it: its IfcReinforcingBar come in as bars ([Bars from an IFC file](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Shape codes beyond straight, one bend and a U; ACI 315 types for straight and one-hook bars | The three shapes print as BS 8666 00, 11, 21 or ACI Type 2; see [Rebar reference](topic:rebar-reference) |
@@ -74,7 +72,7 @@ DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:
 |---|---|
 | General-arrangement views on skewed grids | Plans and elevations on the straight grids ([General-arrangement and assembly drawings](topic:drawings)) |
 | Weld symbols on single-part shop drawings; groove welds other than bevels | Assembly drawings carry fillet, CJP and PJP symbols (single or double bevel); the shop drawing gives the weld as text |
-| Editing a drawing in the app | Change the model and make the drawing again; mark up the PDF in a PDF app such as MarkupCraft |
+| Editing a drawing in the app beyond moving, hiding and adding dimensions ([Move or hide a dimension](topic:drawings#move-or-hide-a-dimension)) | Change the model and make the drawing again; mark up the PDF in a PDF app such as MarkupCraft |
 | The model at full scale in model space with the sheets as layouts | Each sheet is a full-size DWG or DXF of the paper, with dimension objects ([General-arrangement and assembly drawings](topic:drawings#download)) |
 | NC holes in round tubes, copes on angles and round tubes in NC files | Not written; see [NC file fields](topic:nc1-fields) |
 | Markings in NC files beyond the part mark and the plates welded to an I-shape | Those two are written when you turn them on; see [Markings for the machine](topic:nc-export#markings-for-the-machine). Weld edge preparations on plates are written as the standard's angle and distance and as header text, and countersunk holes as plain holes with header text; see [Weld edge preparation](topic:weld-preparation) |
