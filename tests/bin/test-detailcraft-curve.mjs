@@ -57,7 +57,7 @@ const one = (curve, each) => make((tx) => { const id = beam(tx, 0, curve ? { cur
   near(p.weight, Pr.getProfile('W16x26').mass * 6.43501, 0.001, 'weighed by it'); near(Rp.paintArea(p), Pr.getProfile('W16x26').perimeter * 6435.01 / 1e6, 1e-4, 'painted by it');
   const no = (patch) => { try { m.change('n', (tx) => tx.updateMember(ids, patch)); return ''; } catch (e) { return e.message; } };
   ok(/half its length/.test(no({ curve: { rise: 3000, axis: 'strong' } })), 'a half circle is refused'); ok(/half its length/.test(no({ end: [1900, 0, 3000] })), 'and so is a chord too short for the rise'); eq(m.member(ids).curve, up, 'the member is as it was');
-  const j = JSON.parse(m.toJSON()); eq([j.version, Md.VERSION_FORMED], [5, 5], 'written as version 5');
+  const j = JSON.parse(m.toJSON()); eq([j.version, Md.VERSION_FORMED], [8, 8], 'written as version 8');
   ok(j.version > Md.VERSION_RULES, 'over the 4 an older app reads: it refuses the file as a newer one');
   eq(Md.readModel(m.toJSON()).state.members[0].curve, up, 'read back');
   j.members[0].curve = { rise: 5000, axis: 'strong' }; ok(!Md.readModel(JSON.stringify(j)).state.members[0].curve, 'a damaged file: a rise that does not fit is let go');

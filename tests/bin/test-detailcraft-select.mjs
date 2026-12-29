@@ -155,5 +155,36 @@ await part('the buttons and their words', async () => {
   for (const l of ['en', 'es-MX', 'es-ES']) { const d = JSON.parse(read(`lang/${l}.json`)), miss = keys.filter((k) => !d[k]); ok(!miss.length, `${l}: ${miss.join(', ')}`); }
 });
 
+await part('select by properties', async () => {
+  const { filterMembers, combine } = await load('select-filter.js');
+  const beam = (a, b, o = {}) => ({ type: 'beam', profile: 'W16x26', start: a, end: b, ...o });
+  const m = new Md.Model(Md.starterState('Filter')), id = {};
+  m.change('make', (tx) => {
+    const add = (k, o) => { id[k] = tx.addMember(o); };
+    add('B1', beam([0, 0, 0], [3000, 0, 0])); add('B2', beam([0, 1000, 0], [6000, 1000, 0], { profile: 'W12x26' })); add('B3', beam([0, 2000, 0], [6000, 2000, 0], { material: 'S355', phase: 2 }));
+    add('C1', { type: 'column', profile: 'W12x50', start: [0, 0, 0], end: [0, 0, 4000] }); add('P1', { type: 'plate', profile: 'PL10x100', start: [1000, 0, 200], end: [1200, 0, 200] });
+    tx.addConnection({ type: 'baseplate', column: id.C1 }); tx.setAttach([id.P1], id.B1); tx.setLocked([id.B1], true);
+  });
+  const B = build(m.state), marks = markParts(B), name = new Map(Object.entries(id).map(([k, v]) => [v, k]));
+  const f = (crit, o = {}) => filterMembers(m.state, crit, { built: B, marks, ...o })?.map((x) => name.get(x.id)).join();
+  ok(f({}) === undefined && filterMembers(m.state, { profile: ' , ' }) === null, 'nothing asked: null');
+  ok(f({ types: ['beam'] }) === 'B1,B2,B3', 'by type');
+  ok(f({ profile: 'w12*' }) === 'B2,C1' && f({ profile: 'W16x26, PL*' }) === 'B1,B3,P1' && f({ profile: 'W1' }) === '', 'by profile: * and commas');
+  ok(f({ types: ['beam'], profile: 'W12*' }) === 'B2' && f({ types: ['column'], profile: 'W16*', match: 'any' }) === 'B1,B3,C1', 'all of them, or any');
+  ok(f({ material: 's355' }) === 'B3' && f({ phases: [2] }) === 'B3', 'by material and phase');
+  ok(f({ min: 3000, max: 5999 }) === 'B1,C1' && f({ max: 200 }) === 'P1', 'by length, ends counted');
+  ok(f({ locked: true }) === 'B1,P1' && f({ connected: true }) === 'C1' && f({ connected: false, types: ['beam'] }) === 'B1,B2,B3', 'locked with its assembly; with and without connections');
+  ok(f({ mark: marks.partMark.get(id.B2) }) === 'B2' && f({ mark: marks.asmMark.get(id.B1) + ',nothing' }).includes('P1'), 'by part mark, and by assembly mark');
+  ok(f({ types: ['beam'] }, { hidden: new Set([2]) }) === 'B1,B2' && f({ phases: [2] }, { hidden: new Set([2]) }) === 'B3', 'a hidden phase is left out unless it is asked for');
+  ok(f({ profile: '*'.repeat(200) + 'q' }) === '' && f({ profile: '*1*x*6' }) === 'B1,B2,B3' && f({ profile: 'W16x26*26' }) === '', 'many *s are no trouble, and two words do not share a letter');
+  const cur = [{ kind: 'member', id: id.B1 }, { kind: 'footing', id: 'f1' }], got = [m.member(id.B1), m.member(id.B2)], ids = (l) => l.map((r) => name.get(r.id) || r.id).join();
+  ok(ids(combine(cur, got, 'replace')) === 'B1,B2' && ids(combine(cur, got, 'add')) === 'B1,f1,B2' && ids(combine(cur, got, 'remove')) === 'f1' && ids(combine(cur, got, 'keep')) === 'B1', 'replace, add, remove, keep');
+  const used = new Set([...read('select-filter-ui.js').matchAll(/tr\('(filter\.[a-z.-]+[a-z])'/g)].map((x) => x[1]));
+  for (const k of ['replace', 'add', 'remove', 'keep']) used.add('filter.mode.' + k);
+  const miss = [...used, 'page.edit.select-filter', 'app.bar.select-filter', 'app.bar.select-filter.why', 'input.cmd.edit.select-filter'].filter((k) => !strings[k]);
+  ok(used.size > 20 && !miss.length, 'its words: ' + miss.join(', '));
+  ok(read('ui.inc').includes('data-act="select-filter"') && read('input-detailcraft.js').includes("M('data-edit-menu', 'select-filter')") && read('detailcraft.js').includes("case 'select-filter'"), 'the menu entry, the command and what it does');
+});
+
 console.log(`\ntest-detailcraft-select: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

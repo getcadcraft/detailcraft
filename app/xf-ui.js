@@ -161,11 +161,11 @@ export function mountXf(ctx) {
     }
     if (!r) return;
     setSelection(r.refs);
-    const what = whatText(r.members, r.footings);
+    const what = whatText(r.members, r.footings, r.hand);
     const fills = { what, x: mm(how.d?.[0] ?? 0), y: mm(how.d?.[1] ?? 0), z: mm(how.d?.[2] ?? 0), deg: String(how.deg ?? ''), about: how.about || '', line: how.line || '' };
     print(tr('xf.done.' + how.kind + (keep ? '.copy' : ''), fills) + r.notes.map((n) => ' ' + tr(n.key, { n: n.n })).join('') + ' ' + tr('xf.undo.hint'));
   }
-  const whatText = (members, footings) => [members ? tr('what.members', { n: members }) : '', footings ? tr('what.footings', { n: footings }) : ''].filter(Boolean).join(tr('what.and'));
+  const whatText = (members, footings, hand) => [hand ? tr('what.hand', { n: hand }) : '', members ? tr('what.members', { n: members }) : '', footings ? tr('what.footings', { n: footings }) : ''].filter(Boolean).join(tr('what.and'));
 
   return { xfBlock, runXf, whatText };
 }

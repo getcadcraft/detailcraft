@@ -87,7 +87,70 @@
       <option value="side"><?= Lang::e('set.block.side') ?></option>
     </select>
   </div>
+  <div class="shell-row">
+    <label for="dc-set-asm-dims"><?= Lang::e('set.asm-dims.label') ?></label>
+    <select id="dc-set-asm-dims" class="select-cc" name="dcAsmDims">
+      <option value="all"><?= Lang::e('set.asm-dims.all') ?></option>
+      <option value="plates"><?= Lang::e('set.asm-dims.plates') ?></option>
+    </select>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.asm-dims.hint') ?></p>
   <p class="shell-hint-text"><?= Lang::e('set.paper.hint') ?></p>
+  <div class="shell-row">
+    <label for="dc-set-units"><?= Lang::e('set.sheet-units.label') ?></label>
+    <select id="dc-set-units" class="select-cc" name="dcSheetUnits">
+      <option value="mm"><?= Lang::e('set.sheet-units.mm') ?></option>
+      <option value="ftin"><?= Lang::e('set.sheet-units.ftin') ?></option>
+    </select>
+  </div>
+</fieldset>
+<fieldset data-sec-group="output" class="shell-set" data-dim-options>
+  <legend><?= Lang::e('set.dims.legend') ?></legend>
+  <div class="shell-row">
+    <label for="dc-set-dim-style"><?= Lang::e('set.dims.style') ?></label>
+    <select id="dc-set-dim-style" class="select-cc" name="dcDimStyle">
+      <option value="auto"><?= Lang::e('set.dims.style.auto') ?></option>
+      <option value="chain"><?= Lang::e('set.dims.style.chain') ?></option>
+      <option value="running"><?= Lang::e('set.dims.style.running') ?></option>
+      <option value="both"><?= Lang::e('set.dims.style.both') ?></option>
+    </select>
+  </div>
+  <div class="shell-row">
+    <label for="dc-set-dim-h"><?= Lang::e('set.dims.h') ?></label>
+    <select id="dc-set-dim-h" class="select-cc" name="dcDimH">
+      <option value="2.2">2.2 mm</option>
+      <option value="2.5">2.5 mm</option>
+      <option value="3">3 mm</option>
+      <option value="3.5">3.5 mm</option>
+    </select>
+  </div>
+  <label class="shell-check"><input type="checkbox" name="dcDimGroup"> <?= Lang::e('set.dims.group') ?></label>
+  <p class="shell-hint-text"><?= Lang::e('set.dims.show') ?></p>
+  <label class="shell-check"><input type="checkbox" name="dcDimHoles"> <?= Lang::e('set.dims.holes') ?></label>
+  <label class="shell-check"><input type="checkbox" name="dcDimEdges"> <?= Lang::e('set.dims.edges') ?></label>
+  <label class="shell-check"><input type="checkbox" name="dcDimHeights"> <?= Lang::e('set.dims.heights') ?></label>
+  <label class="shell-check"><input type="checkbox" name="dcDimOverall"> <?= Lang::e('set.dims.overall') ?></label>
+  <p class="shell-hint-text"><?= Lang::e('set.dims.hint') ?></p>
+</fieldset>
+<fieldset data-sec-group="output" class="shell-set">
+  <legend><?= Lang::e('set.office.legend') ?></legend>
+  <div class="shell-row">
+    <label for="dc-set-office"><?= Lang::e('set.office.name') ?></label>
+    <input type="text" id="dc-set-office" class="field-cc dc-set-text" name="dcOfficeFirm" maxlength="80" autocomplete="off">
+  </div>
+  <div class="shell-row">
+    <span id="dc-set-office-a"><?= Lang::e('set.office.address') ?></span>
+    <span class="dc-set-lines" role="group" aria-labelledby="dc-set-office-a">
+      <input type="text" class="field-cc dc-set-text" name="dcOfficeAddress1" maxlength="80" autocomplete="off" aria-label="<?= Lang::e('set.office.address-line', ['n' => 1]) ?>">
+      <input type="text" class="field-cc dc-set-text" name="dcOfficeAddress2" maxlength="80" autocomplete="off" aria-label="<?= Lang::e('set.office.address-line', ['n' => 2]) ?>">
+      <input type="text" class="field-cc dc-set-text" name="dcOfficeAddress3" maxlength="80" autocomplete="off" aria-label="<?= Lang::e('set.office.address-line', ['n' => 3]) ?>">
+    </span>
+  </div>
+  <div class="shell-row">
+    <label for="dc-set-drawn"><?= Lang::e('set.office.drawn') ?></label>
+    <input type="text" id="dc-set-drawn" class="field-cc dc-set-text" name="dcOfficeDrawn" maxlength="40" autocomplete="off">
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.office.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.rebar.legend') ?></legend>

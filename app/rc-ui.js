@@ -14,7 +14,10 @@ import { BARS, BAR_SETS, BAR_SOURCE, BAR_SOURCE_BS } from './rebar.js';
 import { DEFAULTS, checkText, barOf, meshTable, roleText } from './rc-detail.js';
 import { SHEET_EXAMPLE, MESH_EXAMPLE, MESH_LAYERS } from './rc/mesh.js';
 import { toCsv } from './csv.js';
-import { elementSheet, bendingSheets } from './rc/sheets.js';
+import { checkDapped, dappedDrawing } from './dapped.js';
+import { checkCorbel, corbelDrawing } from './corbel.js';
+import { elementSheet, bendingSheets, bendingPages, placedSheet } from './rc/sheets.js';
+import { tw } from './curved-words.js';   // MW.1645
 import { textWidth } from './pdf.js';
 import { paperOf, paperName } from './paper.js';
 import { modelRef } from './drawings.js';
@@ -43,6 +46,8 @@ export function mountRc(app) {
       ...app.field(t(aci ? 'rc.set.fc' : 'rc.set.fck'), app.numIn(s.fc, (v) => set({ fc: v }), { id: 'dc-rc-fc' })),
       ...app.field(t(aci ? 'rc.set.fy' : 'rc.set.fyk'), app.numIn(s.fy, (v) => set({ fy: v }), { id: 'dc-rc-fy' })),
       ...app.field(t('rc.set.stock'), app.numIn(s.stock, (v) => set({ stock: v }), { id: 'dc-rc-stock' })),
+      ...app.field(t('rc.set.lapclear'), app.numIn(s.lapClear ?? 5, (v) => set({ lapClear: v }), { id: 'dc-rc-lapclear' })),   // MW.1514
+      ...app.field(tw('rc.set.laparc'), app.numIn(s.lapArc ?? 20, (v) => set({ lapArc: v }), { id: 'dc-rc-laparc' })),   // MW.1645
       ...app.field(t('rc.set.collap'), app.selectIn([['compression', t('rc.collap.compression')], ['tension', t('rc.collap.tension')]], s.colLap, (v) => set({ colLap: v }), { id: 'dc-rc-collap' })),
     ];
     if (aci) rows.push(
@@ -105,6 +110,7 @@ export function mountRc(app) {
     out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, t('rc.title')),
       el('button', { type: 'button', className: 'dc-linkbtn', dataset: { rcSheetsAll: '' }, onclick: () => openSheets(null) }, t('rc.sheets.open'))));
     out.push(el('p', { className: 'dc-note' }, t('rc.intro')));
+    out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcPlaceBar: '' }, title: t('rc.hand.tool.title'), onclick: () => app.placeBar() }, t('rc.hand.tool'))));   // MW.1513
     out.push(...addBlock());
     // the elements
     const rows = rb.items.map((it) => {
@@ -167,12 +173,16 @@ export function mountRc(app) {
       return which === 'ends' ? { n: inEnd, s: ts.ends } : { n: Math.max(0, xs.length - 2 * inEnd), s: ts.mid, skip: whole };
     };
     const zone = (sp, which, mk, id) => { const f = zoneOf(it.res?.info?.stations, sp.ends.len, 0, which); const spec = which === 'ends' ? { rule: sp.ends.rule, s: sp.ends.s } : { rule: sp.rule, s: sp.s }; return [...(hasS(spec.rule) ? N(t(which === 'ends' ? 'rc.f.stir.ends' : 'rc.f.stir.s'), spec.s, (v) => set(mk({ s: v })), id) : []), ...RU(spec, (rule) => mk({ rule }), id, f && !f.skip && f.s ? f : which === 'ends' ? f : null)]; };
-    // MW.631: beam main bars: the typed number, or the most bars that keep a smallest clear gap over the width inside cover and stirrups
+    // MW.631: beam main bars: the typed number, or a rule over the width inside cover and stirrups (largest spacing, number at a spacing, smallest clear gap)
     const BN = (role) => {
-      const sp = e[role], r = sp.rule, f = it.res?.info?.[role], out = [];
-      out.push(...app.field(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n') + ' · ' + t('rc.rule.by'), app.selectIn([['n', t('rc.rule.typed')], ['clear', t('rc.rule.clear')]], r ? 'clear' : 'n', (v) => set({ [role]: { rule: v === 'clear' ? { k: 'clear', g: 40 } : null } }), { id: 'dc-rc-' + role + '-rule' })));
-      if (r) out.push(...N(t('rc.rule.g'), r.g, (v) => set({ [role]: { rule: { k: 'clear', g: v } } }), role + '-rule-g'));
-      else out.push(...N(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n'), sp.n, (v) => set({ [role]: { n: v } }), role + '-n'));
+      const sp = e[role], r = sp.rule, k = r ? r.k : 'n', f = it.res?.info?.[role], out = [], id = role + '-rule';
+      const kinds = [['n', t('rc.rule.typed')], ['max', t('rc.rule.max')], ['nAt', t('rc.rule.nat')], ['clear', t('rc.rule.clear')]];
+      const pick = (v) => set({ [role]: { rule: v === 'clear' ? { k: 'clear', g: 40 } : v === 'max' ? { k: 'max' } : v === 'nAt' ? { k: 'nAt', n: sp.n } : null, ...(v === 'max' || v === 'nAt' ? { s: sp.s ?? 150 } : {}) } });
+      out.push(...app.field(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n') + ' · ' + t('rc.rule.by'), app.selectIn(kinds, k, pick, { id: 'dc-rc-' + id })));
+      if (k === 'max' || k === 'nAt') out.push(...N(t('rc.f.s'), sp.s, (v) => set({ [role]: { s: v } }), role + '-s'));
+      if (k === 'nAt') out.push(...N(t('rc.rule.n'), r.n, (v) => set({ [role]: { rule: { k: 'nAt', n: Math.round(v) } } }), id + '-n'));
+      if (k === 'clear') out.push(...N(t('rc.rule.g'), r.g, (v) => set({ [role]: { rule: { k: 'clear', g: v } } }), id + '-g'));
+      if (!r) out.push(...N(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n'), sp.n, (v) => set({ [role]: { n: v } }), role + '-n'));
       if (r && f && f.n) out.push(...app.field(t('rc.rule.result'), el('span', { className: 'dc-note', id: 'dc-rc-' + role + '-result', dataset: { rcRuleResult: role } }, t('rc.rule.line', { n: f.n, s: Math.round(f.spacing * 10) / 10 }))));
       return out;
     };
@@ -190,11 +200,23 @@ export function mountRc(app) {
         ...N(t('rc.f.sup0'), e.sup[0], (v) => set({ sup: [v, e.sup[1]] }), 'sup0'), ...N(t('rc.f.sup1'), e.sup[1], (v) => set({ sup: [e.sup[0], v] }), 'sup1'),
         ...N(t('rc.f.lap.top'), e.lap.top, (v) => set({ lap: { top: v } }), 'lap-top'), ...N(t('rc.f.lap.bot'), e.lap.bot, (v) => set({ lap: { bot: v } }), 'lap-bot'));
     } else if (e.kind === 'column') {
+      const ct = e.crossTies, mode = ct?.mode || 'none', at = it.res.info.crossTies || { w: [], d: [] };
+      const cross = E(t('rc.f.cross'), [['none', t('rc.cross.none')], ['auto', t('rc.cross.auto')], ['hand', t('rc.cross.hand')]], mode,
+        (v) => set({ crossTies: v === 'none' ? null : v === 'auto' ? { mode: v } : { mode: v, w: at.w, d: at.d } }), 'cross');   // by hand starts from what is there
+      if (mode === 'hand') for (const [face, n] of [['w', e.long.nw], ['d', e.long.nd]]) {
+        if (n < 3) continue;
+        const boxes = Array.from({ length: n - 2 }, (_, k) => {
+          const i = el('input', { type: 'checkbox', checked: ct[face].includes(k + 1), id: 'dc-rc-cross-' + face + (k + 1) });
+          i.addEventListener('change', () => set({ crossTies: { [face]: i.checked ? [...ct[face], k + 1] : ct[face].filter((x) => x !== k + 1) } }));
+          return el('label', {}, i, ' ' + (k + 1) + ' ');
+        });
+        cross.push(...app.field(t(face === 'w' ? 'rc.f.cross.w' : 'rc.f.cross.d'), el('span', { dataset: { rcCross: face } }, ...boxes)));
+      }
       rows.push(...N(t('rc.f.w'), e.w, (v) => set({ w: v }), 'w'), ...N(t('rc.f.d'), e.d, (v) => set({ d: v }), 'd'), ...N(t('rc.f.rot'), e.rot, (v) => set({ rot: v }), 'rot'), ...N(t('rc.f.cover'), e.cover, (v) => set({ cover: v }), 'cover'),
         ...B(t('rc.f.long.bar'), e.long.bar, (v) => set({ long: { bar: v } }), 'long-bar'), ...N(t('rc.f.long.nw'), e.long.nw, (v) => set({ long: { nw: v } }), 'long-nw'), ...N(t('rc.f.long.nd'), e.long.nd, (v) => set({ long: { nd: v } }), 'long-nd'),
         ...B(t('rc.f.tie.bar'), e.ties.bar, (v) => set({ ties: { bar: v } }), 'tie-bar'), ...E(t('rc.f.stir.hook'), [['135', '135°'], ['90', '90°']], String(e.ties.hook), (v) => set({ ties: { hook: Number(v) } }), 'tie-hook'),
         ...N(t('rc.f.stir.first'), e.ties.first, (v) => set({ ties: { first: v } }), 'tie-first'), ...N(t('rc.f.stir.endlen'), e.ties.ends.len, (v) => set({ ties: { ends: { len: v } } }), 'tie-endlen'),
-        ...zone(e.ties, 'ends', (o) => ({ ties: { ends: o } }), 'tie-ends'), ...zone(e.ties, 'mid', (o) => ({ ties: o }), 'tie-s'),
+        ...zone(e.ties, 'ends', (o) => ({ ties: { ends: o } }), 'tie-ends'), ...zone(e.ties, 'mid', (o) => ({ ties: o }), 'tie-s'), ...cross,
         ...E(t('rc.f.coltop'), [['splice', t('rc.coltop.splice')], ['hook', t('rc.coltop.hook')], ['straight', t('rc.coltop.straight')]], e.top, (v) => set({ top: v }), 'top'),
         ...N(t('rc.f.lap'), e.lap, (v) => set({ lap: v }), 'lap'));
     } else if (e.kind === 'slab') {
@@ -247,10 +269,29 @@ export function mountRc(app) {
       if (zset([...lp.free, z]) !== undefined) app.print(t('rc.lp.free.added'));
     };
     return [el('h4', { className: 'dc-sub' }, t('rc.lp.title')), el('div', { className: 'dc-props', dataset: { rcLapPlan: e.id } }, ...rows),
+      ...lapByBlock(e, lp, set),
       el('h4', { className: 'dc-sub' }, t('rc.lp.free.title', { n: lp.free.length })),
       lp.free.length ? el('table', { className: 'dc-table', dataset: { rcLapFree: e.id } }, el('thead', {}, el('tr', {}, ...['from', 'to', 'role'].map((k) => el('th', { scope: 'col' }, t('rc.lp.free.' + k))), el('th', {}, ''))), el('tbody', {}, ...zrows)) : null,
       el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcLapFreeAdd: '' }, onclick: addZone }, t('rc.lp.free.add'))),
       el('p', { className: 'dc-note' }, t('rc.lp.note'))];
+  }
+  /** MW.1410: a beam's lap places per layer, and the bars that have places of their own. */
+  function lapByBlock(e, lp, set) {
+    if (e.kind !== 'beam' || (lp.mode !== 'at' && !lp.by)) return [];
+    const nums = (v) => String(v).split(/[\s,;]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x));
+    const out = [el('h4', { className: 'dc-sub' }, t('rc.lp.by.title'))];
+    for (const [layer, role] of [['top', 'top'], ['bottom', 'bot']]) {
+      const b = lp.by?.[layer] || {}, word = t('rc.role.' + role);
+      const patch = (p) => set({ by: { [layer]: { ...p, gone: null } } });
+      out.push(el('div', { className: 'dc-props', dataset: { rcLapLayer: layer } }, ...app.field(t('rc.lp.by.layer', { layer: word }), app.textIn((b.at || []).join(', '), (v) => patch({ at: nums(v) }), { id: 'dc-rc-lp-at-' + layer }))));
+      const own = Object.entries(b.bars || {});
+      if (own.length) out.push(el('ul', { className: 'dc-msgs', dataset: { rcLapBars: layer } }, ...own.map(([i, at]) => el('li', { className: 'is-note', dataset: { rcLapBar: layer + ':' + i } },
+        t('rc.lp.by.bar', { layer: word, n: Number(i) + 1, at: at.join(', ') }) + ' ',
+        el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => patch({ bars: { [i]: null } }) }, t('rc.lp.free.remove'))))));
+      if (own.length || b.gone) out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcLapSame: layer }, onclick: () => patch({ bars: null }) }, t('rc.lp.by.same'))));
+    }
+    out.push(el('p', { className: 'dc-note' }, t('rc.lp.by.note')));
+    return out;
   }
   function openingsBlock(e) {
     const list = e.open || [];
@@ -379,7 +420,7 @@ export function mountRc(app) {
   /** Laps and anchorage: required (with the clause and its terms), what the detail has, and where the person typed their own. */
   function lapsBlock(it) {
     const rows = [];
-    for (const l of it.res.laps) rows.push(el('tr', { dataset: { rcLap: l.role } }, el('td', {}, t('rc.role.' + l.role.replace(/:.*$/, ''))), el('td', {}, t('rc.lapkind.' + l.kind)), el('td', { className: 'n' }, mm(l.at)), el('td', { className: 'n' }, String(l.n || 1)), el('td', { className: 'n' }, mm(l.req)), el('td', { className: 'n' }, mm(l.provided) + (l.auto ? '' : ' *')), el('td', {}, l.clause), el('td', { className: 'dc-terms' }, termsText(l.terms))));
+    for (const l of it.res.laps) rows.push(el('tr', { dataset: { rcLap: l.role } }, el('td', {}, t('rc.role.' + l.role.replace(/:.*$/, ''))), el('td', {}, t('rc.lapkind.' + l.kind)), el('td', { className: 'n' }, mm(l.at)), el('td', { className: 'n' }, it.el.kind === 'beam' && l.share < 100 ? t('rc.laps.share', { n: l.n || 1, share: Math.round(l.share) }) : String(l.n || 1)), el('td', { className: 'n' }, mm(l.req)), el('td', { className: 'n' }, mm(l.provided) + (l.auto ? '' : ' *')), el('td', {}, l.clause), el('td', { className: 'dc-terms' }, termsText(l.terms))));
     for (const a of it.res.anchors) rows.push(el('tr', { dataset: { rcAnchor: a.role + ':' + a.end } }, el('td', {}, t('rc.role.' + a.role) + ', ' + t(a.end ? 'rc.end.end' : 'rc.end.start')), el('td', {}, t(a.hooked ? 'rc.anchor.hook' : 'rc.anchor.straight')), el('td', { className: 'n' }, '—'), el('td', { className: 'n' }, '—'), el('td', { className: 'n' }, mm(a.req)), el('td', { className: 'n' }, a.provided === null ? '—' : mm(a.provided)), el('td', {}, a.clause), el('td', { className: 'dc-terms' }, termsText(a.terms))));
     if (!rows.length) return [];
     return [el('h4', { className: 'dc-sub' }, t('rc.laps.title')),
@@ -399,6 +440,19 @@ export function mountRc(app) {
       el('tbody', {}, ...list.map(({ group: g, mark }) => el('tr', {}, el('td', {}, mark), el('td', {}, app.barLabel(g.bar) + ' ' + t('rc.role.' + g.role.replace(/:.*$/, '')).toLowerCase()), el('td', {}, app.shapeCode(g.shape)), el('td', { className: 'n' }, String(g.count)), el('td', { className: 'n' }, mm(g.length))))))];
   }
 
+  /** MW.1506: the 2D drawing of each dapped end and corbel on the member, with its check summary (the records carry the member's sizes). */
+  function placedDetails(p) {
+    if (!p) return [];
+    const sum = (name, list) => { const bad = list.filter((c) => c.status === 'fail'); return [t(bad.length ? 'rc.place.sheet.fail' : 'rc.place.sheet.pass', { n: bad.length, of: list.filter((c) => c.status !== 'note' && !c.calc).length }), ...bad.slice(0, 4).map((c) => c.id.replace(/-/g, ' ') + ': ' + Math.round(c.ratio * 100) / 100 + ' (' + c.clause + ')')]; };
+    return [
+      ...p.daps.map((d) => { const r = checkDapped(d.rec); return { title: d.rec.name, drawing: dappedDrawing(d.rec, r, { hangers: t('dapped.dw.hangers'), hties: t('dapped.dw.hties'), vties: t('dapped.dw.vties'), wide: t('dapped.dw.wide'), crack: t('dapped.dw.crack') }), lines: sum(d.rec.name, [...r.checks, ...r.limits]) }; }),
+      ...p.corbels.map((c) => { const r = checkCorbel(c.rec); return { title: c.rec.name, drawing: corbelDrawing(c.rec, r), lines: sum(c.rec.name, r.checks) }; }),
+    ];
+  }
+
+  /** MW.1656: the end fittings of the whole model, or of one element. */
+  const fittingsOf = (sch, only) => (sch.fittings || []).filter((f) => !only || f.elements.includes(only));
+
   // ---------------------------------------------------------------- shop drawings (made again on every change)
   /** The schedule rows of one element: the marks of the whole structure, the count and the weight of this element alone. */
   function rowsOf(sch, it) {
@@ -412,18 +466,26 @@ export function mountRc(app) {
     const ref = modelRef(S());
     const date = new Date().toISOString().slice(0, 10);
     const s = rb.settings;
-    const base = { paper, textWidth, w: (k, v) => t(k, v), model: S().name, ref, date, bar: barOf, barLabel: app.barLabel, shapeCode: app.shapeCode, scheduleDims: app.scheduleDims, codeName: t('rc.code.' + s.code) };
+    const base = { paper, textWidth, w: (k, v) => tw(k, v), lapArc: s.lapArc ?? 20, model: S().name, ref, date, bar: barOf, barLabel: app.barLabel, shapeCode: app.shapeCode, scheduleDims: app.scheduleDims, codeName: t('rc.code.' + s.code) };
     const items = rb.items.filter((it) => !only || it.el.id === only);
     const out = [];
-    const rows = only ? rowsOf(sch, items[0]) : sch.rows;
-    const total = items.length + Math.max(1, Math.ceil(rows.length / Math.max(8, Math.floor((paper.h - 110) / 9))));
+    // MW.1514: one sheet for each lapped placed bar or set
+    const lapped = only ? [] : [...new Set((rb.hand || []).filter((g) => g.part).map((g) => g.recId))].map((id) => rb.hand.filter((g) => g.recId === id));
+    // one element alone: the bending schedule counts that element's bars only (rowsOf)
+    const rows = !only ? sch.rows : items[0] ? rowsOf(sch, items[0]) : sch.rcRows.filter((r) => r.elements.includes(only));
+    const total = items.length + lapped.length + bendingPages([...rows, ...fittingsOf(sch, only)], paper).length;
     items.forEach((it, i) => {
       const marks = sch.byElement.get(it.el.id) || [];
       const notes = [t('rc.sheet.note.cover', { cover: it.el.kind === 'slab' ? mm(it.el.cover.bot) + ' / ' + mm(it.el.cover.top) : mm(it.el.cover) }), t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }),
         t('rc.sheet.note.checks', { n: it.checks.filter((c) => c.status === 'fail').length })];
-      out.push(elementSheet({ el: { ...it.el, name: rb.labels.get(it.el.id) }, res: it.res, marks, notes, n: i + 1, total }, base));
+      out.push(elementSheet({ el: { ...it.el, name: rb.labels.get(it.el.id) }, res: it.res, marks, notes, details: placedDetails(rb.placed?.get(it.el.id)), n: i + 1, total }, base));
     });
-    out.push(...bendingSheets(rows, { ...base, first: items.length, total, codesName: '', ...(only && items[0] ? { sub: t('rc.sheet.bbs.sub.one', { name: rb.labels.get(only) }) } : {}) }));
+    lapped.forEach((groups, i) => {
+      const info = groups[0].lapInfo, a = info.bars[0];
+      out.push(placedSheet({ name: (sch.byElement.get('placed') || []).find((m) => m.group === groups[0])?.mark.replace(/[a-z]+$/, '') || groups[0].mark, info, groups, marks: sch.byElement.get('placed') || [], n: items.length + i + 1, total,
+        notes: [t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }), t('rc.hand.lap.sheet', { len: a.L, d: s.lapClear ?? 5, n: groups[0].info.n }), ...(info.bars[0].line.bends.some((b) => b.wide) ? [tw('rc.sheet.arc', { d: s.lapArc ?? 20 })] : [])] }, base));
+    });
+    out.push(...bendingSheets(rows, { ...base, first: items.length + lapped.length, total, codesName: '', fittings: fittingsOf(sch, only), ...(only && items[0] ? { sub: t('rc.sheet.bbs.sub.one', { name: rb.labels.get(only) }) } : {}) }));
     return out;
   }
   let dlg = null, list = [], off = null;

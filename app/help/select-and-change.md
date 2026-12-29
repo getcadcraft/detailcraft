@@ -3,7 +3,7 @@ title: Select by window, move, rotate, mirror, change many
 summary: Drag a window to select, drag selected parts to move them, move, rotate or mirror the selection (or a copy of it), or change the profile, material, position or rotation of many members at once.
 section: tasks
 order: 44
-keywords: lasso, fence, freehand selection, drag, drag and drop, move by dragging, snap, window, crossing, box select, drag select, select many, move, rotate, mirror, flip, copy, change many, several members, profile, material, position, rotation, varies, grid line
+keywords: select by properties, select filter, lasso, fence, freehand selection, drag, drag and drop, move by dragging, snap, window, crossing, box select, drag select, select many, move, rotate, mirror, flip, copy, change many, several members, profile, material, position, rotation, varies, grid line
 ---
 
 Each of these is one undo step: one {{key:Mod+Z}} takes it all back.
@@ -43,6 +43,10 @@ In {{ui:Plan}} and {{ui:Elevation}}, pan with the right or middle button while t
 - Pressing on a part that is not selected still turns or pans the view, so a drag never moves something by accident.
 - The drag is one undo step, like {{ui:Move}}. Connections follow their members.
 
+### Stretch a member by one end
+
+Select one member: a blue grip shows on each of its ends. Press on a grip and drag to move only that end; the other end stays put. The end moves in the same plane and snaps onto grid intersections the same way as a whole part, and the status bar gives the new length. Holes keep their distance x from the start end and copes stay on their own end, as when you type the ends in {{ui:Properties}}: after you drag the start, check the holes. A welded-on part has no grips: it goes with its main part.
+
 ## Change a property on many members
 
 Select two or more members. Under **Change on all of them** in the {{ui:Properties}} panel:
@@ -55,6 +59,16 @@ A field shows **Varies** when the members do not agree. Pick or type a value and
 
 Number fields in the {{ui:Properties}} panel also take a calculation: `2*450`, `4500/3`, `(1200-2*25)/2`, `6-1/2`. A
 calculation that cannot be read is refused, and the status bar says where it went wrong.
+
+### Select by properties
+
+Choose {{ui:Select by properties…}} in the {{ui:Edit}} › {{ui:More}} menu to select members by type, profile, material, phase, part or assembly mark, length, whether they are locked, and whether they have a connection.
+
+- Fill in only what counts. {{ui:Members that match}} says whether a member must have {{ui:everything filled in}} or {{ui:any one of them}}. The number that match shows as you type.
+- In a text box, separate several values with commas; `*` stands for anything. `W12*, HSS4x4*` finds every W12 and every HSS4x4.
+- Length is the length as cut; for a rolled member, along its curve. Both limits count.
+- {{ui:The members found}} can become the selection, be added to it, be taken out of it, or be the only ones kept of it.
+- Members in hidden phases are left out, unless you ask for their phase.
 
 ## Lengths in feet and inches
 

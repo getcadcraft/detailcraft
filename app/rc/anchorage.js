@@ -29,8 +29,9 @@
  *   25.4.2.5  ψt 1.3 / 1.0; ψe 1.5 (epoxy, cover < 3·db or clear spacing < 6·db), 1.2 (other epoxy), 1.0; ψt·ψe ≤ 1.7;
  *             ψg 1.0 (Grade 280, 420), 1.15 (Grade 550), 1.3 (Grade 690)
  *   25.4.3.1  ldh = max(fy·ψe·ψr·ψo·ψc / (23·λ·√f'c) · db^1.5, 8·db, 150 mm); ψe 1.2 epoxy / 1.0; ψr 1.0 confined / 1.6;
- *             ψo 1.0 inside a column core / 1.25; ψc = f'c/105 + 0.6 below 40 MPa, else 1.0 (25.4.3.2). Not known here →
- *             the conservative ψr = 1.6, ψo = 1.25 unless the caller says otherwise.
+ *             ψo 1.0 inside a column core / 1.25; ψc = f'c/105 + 0.6 below 40 MPa, else 1.0 (25.4.3.2). For db ≤ No. 36, also
+ *             ψr 1.0 when o.spacing (center to center of the hooked bars) is at least 6·db, and ψo 1.0 when o.sideCover (normal to the
+ *             hook's plane) is at least 6·db. What the caller does not give → the conservative ψr = 1.6, ψo = 1.25.
  *   25.4.9.2  ldc = max(0.24·fy·ψr/(λ·√f'c)·db, 0.043·fy·ψr·db) ≥ 200 mm (25.4.9.1), ψr 1.0 (0.75 with ties per 25.4.9.3: not taken)
  *   25.5.2.1  tension lap: Class A = max(1.0·ld, 300), Class B = max(1.3·ld, 300), ld from 25.4.2.1(a) (without its 300 mm floor)
  *   25.5.5.1  compression lap: fy ≤ 420: 0.071·fy·db; fy > 420: (0.13·fy − 24)·db; ≥ 300 mm; fy > 550: nor less than the tension lap
@@ -118,7 +119,8 @@ export function hookDevelop(bar, oIn = {}) {
   if (o.code === 'ec2') { const d = develop(bar, { ...o, hooked: true }); return { ...d, clause: EC2 + ' 8.4.4 (8.4), Table 8.2 α1' }; }
   const sq = sqrtFc(o.fc), lam = o.lambda || 1;
   const pe = o.coating === 'epoxy' ? 1.2 : 1.0;
-  const pr = o.confinedHook ? 1.0 : 1.6, po = o.inCore ? 1.0 : 1.25;
+  const small = bar.db <= 36, six = 6 * bar.db - 1e-6;
+  const pr = o.confinedHook || (small && o.spacing >= six) ? 1.0 : 1.6, po = o.inCore || (small && o.sideCover >= six) ? 1.0 : 1.25;
   const pc = o.fc < 40 ? o.fc / 105 + 0.6 : 1.0;
   const a = o.fy * pe * pr * po * pc / (23 * lam * sq) * Math.pow(bar.db, 1.5);
   return { value: Math.max(a, 8 * bar.db, 150), clause: ACI + ' 25.4.3.1', min: r1(Math.max(8 * bar.db, 150)), terms: { ψe: pe, ψr: pr, ψo: po, ψc: r3(pc), λ: lam, '√fc': r3(sq) } };

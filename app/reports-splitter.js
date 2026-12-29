@@ -13,6 +13,8 @@ export function mountReportsSplitter(root, { label }) {
   const page = root.closest('.dc') || root.parentElement, bar = root.querySelector('[data-reports-split]');
   if (!bar || !page) return;
   bar.setAttribute('aria-label', label);
+  bar.setAttribute('aria-valuemin', String(MIN));
+  const say = () => bar.setAttribute('aria-valuenow', String(Math.max(MIN, Math.round(root.getBoundingClientRect().height))));   // AX.1: a focusable separator must carry its value
   const set = (px, keep = true) => {
     const stage = page.querySelector('.dc-stage'), h = clampHeight(px, (stage ? stage.getBoundingClientRect().height : page.clientHeight) + root.getBoundingClientRect().height);
     page.style.setProperty('--dc-rep-h', h + 'px');
@@ -20,8 +22,9 @@ export function mountReportsSplitter(root, { label }) {
     if (keep) { try { localStorage.setItem(KEY, String(h)); } catch { /* none */ } }
     return h;
   };
-  const reset = () => { page.style.removeProperty('--dc-rep-h'); bar.removeAttribute('aria-valuenow'); try { localStorage.removeItem(KEY); } catch { /* none */ } };
+  const reset = () => { page.style.removeProperty('--dc-rep-h'); say(); try { localStorage.removeItem(KEY); } catch { /* none */ } };
   try { const v = Number(localStorage.getItem(KEY)); if (v > 0) set(v, false); } catch { /* none */ }
+  if (!bar.hasAttribute('aria-valuenow')) say();
   const now = () => root.getBoundingClientRect().height;
   let drag = null;
   bar.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { y: e.clientY, h: now() }; bar.setPointerCapture(e.pointerId); e.preventDefault(); });

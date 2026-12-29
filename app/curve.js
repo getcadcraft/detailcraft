@@ -19,7 +19,7 @@
  * Known limits, said in the help: clash checks, the frame analysis and the IFC and USD files see the chord, and connections are made on it.
  */
 
-import { toWorld, endX } from './geom.js';
+import { frame, toWorld, endX } from './geom.js';
 
 const CURVE_AXES = ['strong', 'weak'];
 
@@ -40,6 +40,32 @@ export function radiusOf(chord, rise) {
 /** Does the rise fit the chord (less than a half circle)? */
 export function riseFits(chord, rise) {
   return Math.abs(rise) < chord / 2 - 1e-6;
+}
+
+/** The rise of the arc of this radius over a chord (both mm), less than a half circle; null when the radius is under half the chord. */
+export function riseOfRadius(chord, R) {
+  const h = chord / 2;
+  return R > h + 1e-6 ? R - Math.sqrt(R * R - h * h) : null;
+}
+
+/**
+ * The arc through a member's two ends and a third point p (GH.12): { rise, axis, rotation }. The curve keeps its axis (strong or
+ * weak); the section is turned about the chord (`rotation`, degrees) only when p is not already in that axis' plane. p may be
+ * anywhere along the arc between the ends. { error: 'line' | 'between' | 'half' } when there is no such arc: p on the straight line,
+ * not between the ends, or the arc a half circle or more.
+ */
+export function arcThrough(start, end, rotation, axis, p) {
+  const f = frame(start, end, rotation), w = [0, 1, 2].map((i) => p[i] - start[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const px = dot(w, f.x), pu = dot(w, f.u), pv = dot(w, f.v), h = Math.hypot(pu, pv), c = f.len;
+  if (!(h >= 0.5)) return { error: 'line' };
+  if (!(px > 0 && px < c)) return { error: 'between' };
+  const k = ((px - c / 2) ** 2 + h * h - (c / 2) ** 2) / (2 * h);   // the center, from the chord toward p: under 0, on the other side
+  if (!(k < -1e-6)) return { error: 'half' };
+  const rise = Math.hypot(c / 2, k) + k, weak = axis === 'weak';
+  const inPlane = Math.abs(weak ? pv : pu) <= 1;
+  const turn = inPlane ? 0 : (weak ? Math.atan2(pv, pu) : Math.atan2(-pu, pv)) * 180 / Math.PI;
+  const r3 = (v) => Math.round(v * 1000) / 1000 + 0;
+  return { rise: r3((inPlane && (weak ? pu : pv) < 0 ? -1 : 1) * rise), axis: weak ? 'weak' : 'strong', rotation: r3((((rotation || 0) + turn) % 360 + 360) % 360) };
 }
 
 /** The length a part is cut to: a rolled one is cut along its center line, longer than the straight line between its ends. */

@@ -10,6 +10,7 @@
  */
 import { t } from './i18n.js';
 import { partPreps, partCones, prepText, coneText, prepMark, coneMark, isDouble, coneDepth } from './prep.js';
+import { ftin, sizeText, tenthText, unitText } from './sheet-units.js';
 
 const f1 = (v) => String(Math.round(v * 10) / 10 + 0);
 
@@ -40,7 +41,7 @@ export function coneMarks({ part, mark, ex, ey, rs, C, T }) {
 export function coneLines(part) {
   const groups = new Map();
   for (const h of partCones(part)) { const k = [h.d, h.cone.D, h.cone.angle, h.cone.side].join('|'); groups.set(k, (groups.get(k) || 0) + 1); }
-  return [...groups].map(([k, n]) => { const [d, D, angle, side] = k.split('|').map((v, i) => (i === 3 ? v : Number(v))); return t('shopdwg.cone.group', { n, d: f1(d), D: f1(D), angle: f1(angle), depth: f1(coneDepth(d, { D, angle })), side: t('prep.side.' + side) }); });
+  return [...groups].map(([k, n]) => { const [d, D, angle, side] = k.split('|').map((v, i) => (i === 3 ? v : Number(v))); return t('shopdwg.cone.group', { n, d: tenthText(d), D: tenthText(D), angle: f1(angle), depth: tenthText(coneDepth(d, { D, angle })), side: t('prep.side.' + side) }); });
 }
 
 /** The groove sketch of one preparation: the plate's edge in section, plate to the right, near face up. Origin (x, y) = the edge at the plate's middle. */
@@ -56,17 +57,17 @@ function sketch(g, x, y, { T, P }) {
   else if (near) pts = [[0, -h], [0, -h + geo.land], [run, h], [W, h], [W, -h]];
   else pts = [[0, h], [0, h - geo.land], [run, -h], [W, -h], [W, h]];
   P(pts.map(([u, v]) => [X(u), Y(v)]), { w: 0.4, closed: true });
-  if (g.gap > 0) { P([[X(-g.gap), Y(-h)], [X(-g.gap), Y(h)]], { w: 0.15, dash: [1.5, 1] }); T(t('shopdwg.prep.gap', { gap: f1(g.gap) }), X(-g.gap) - 0.8, Y(-h) - 3.2, 1.8, { align: 'right' }); }
+  if (g.gap > 0) { P([[X(-g.gap), Y(-h)], [X(-g.gap), Y(h)]], { w: 0.15, dash: [1.5, 1] }); T(t('shopdwg.prep.gap', { gap: tenthText(g.gap) }), X(-g.gap) - 0.8, Y(-h) - 3.2, 1.8, { align: 'right' }); }
   T(t('shopdwg.prep.angle', { angle: f1(g.angle) }), X(run) + 1, Y(near || two ? h : -h) + (near || two ? 1.2 : -3), 1.8);
-  T(t('shopdwg.prep.land', { land: f1(geo.land) }), X(W) + 1.2, Y(0) - 0.6, 1.8);
+  T(t('shopdwg.prep.land', { land: tenthText(geo.land) }), X(W) + 1.2, Y(0) - 0.6, 1.8);
   return Math.max(tk * sc, 12);
 }
 
 /** A member's ends whose flanges a connection's groove weld has beveled (build.js endBevels): a row each. */
 export function endBevelRows(part) {
   return ['start', 'end'].filter((e) => part.endBevels?.[e]).map((e) => {
-    const g = part.endBevels[e], depth = g.depth ? t('shopdwg.bevel.depth', { s: f1(g.depth) }) : '';
-    return t('shopdwg.bevel.row', { x: f1(e === 'start' ? 0 : part.length), text: g.angle ? t(g.double ? 'shopdwg.bevel.double' : 'shopdwg.bevel.single', { angle: f1(g.angle), depth }) : t('shopdwg.bevel.wps') });
+    const g = part.endBevels[e], depth = g.depth ? t('shopdwg.bevel.depth', { s: tenthText(g.depth) }) : '';
+    return t('shopdwg.bevel.row', { x: tenthText(e === 'start' ? 0 : part.length), text: g.angle ? t(g.double ? 'shopdwg.bevel.double' : 'shopdwg.bevel.single', { angle: f1(g.angle), depth }) : t('shopdwg.bevel.wps') });
   });
 }
 
@@ -88,7 +89,7 @@ export function prepBlock({ part, mark, T, P, x, y, minY = 14 }) {
     T(t('shopdwg.prep.sketch', { mark: prepMark(mark, preps[0].n) }), x + 24, ty - 9 - hh / 2 - 4.5, 1.8);
   }
   const rows = [
-    ...preps.map((g) => t('shopdwg.prep.row', { mark: prepMark(mark, g.n), edge: g.edge + 1, len: f1(g.len), text: prepText(g) })),
+    ...preps.map((g) => t('shopdwg.prep.row', { mark: prepMark(mark, g.n), edge: g.edge + 1, len: tenthText(g.len), text: prepText(g) })),
     ...cones.map((h) => t('shopdwg.cone.row', { mark: coneMark(mark, h.n), text: coneText(h.d, h.cone) })),
   ];
   let shown = 0;

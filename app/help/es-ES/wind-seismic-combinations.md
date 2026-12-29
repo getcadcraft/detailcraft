@@ -2,7 +2,7 @@
 title: Viento, emplazamiento sísmico y combinaciones ASCE 7
 summary: Crear casos de carga de viento para un edificio cerrado y rígido, calcular los valores de diseño sísmico de un emplazamiento y crear las combinaciones ASCE 7, en la pestaña Análisis.
 keywords: viento, carga de viento, asce 7, procedimiento direccional, exposición, cerramiento, sísmico, clase de emplazamiento, ss, s1, sds, sd1, usgs, espectro de diseño, combinaciones de carga, lrfd, asd, kzt, kd, ráfaga
-from: 676fcbf3
+from: 4002a8ef
 ---
 
 Tres bloques de la pestaña {{ui:Análisis}} preparan las entradas de viento y sísmicas de un pórtico y las combinan: {{ui:Cargas de viento (procedimiento direccional ASCE 7)}}, {{ui:Emplazamiento y sistema sísmico (ASCE 7)}} y {{ui:Combinaciones de carga ASCE 7}}. Son ayudas: **no son una comprobación según norma; su ingeniero revisa los resultados.**

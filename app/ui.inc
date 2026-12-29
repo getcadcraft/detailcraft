@@ -27,6 +27,7 @@ $__groupMore = [
     'connect' => [Lang::t('tool.conn.more.title'), [
         ['sheartabs', Lang::t('page.tool.sheartabs'), Lang::t('page.tool.sheartabs.title')],
         ['clipangles', Lang::t('page.tool.clipangles'), Lang::t('page.tool.clipangles.title')],
+        ['purlins', Lang::t('page.tool.purlins'), Lang::t('page.tool.purlins.title')],
         ['moments', Lang::t('page.tool.moments'), Lang::t('page.tool.moments.title')],
         ['splice', Lang::t('page.tool.splice'), Lang::t('page.tool.splice.title')],
         ['gusset', Lang::t('page.tool.gusset'), Lang::t('page.tool.gusset.title')],
@@ -118,6 +119,7 @@ $__tools = [
                 <button type="button" role="menuitem" data-act="select-material" title="<?= Lang::e('app.bar.select-material') ?>"><?= Lang::e('page.edit.select-material') ?></button>
                 <button type="button" role="menuitem" data-act="select-phase" title="<?= Lang::e('app.bar.select-phase') ?>"><?= Lang::e('page.edit.select-phase') ?></button>
                 <button type="button" role="menuitem" data-act="select-mark" title="<?= Lang::e('app.bar.select-mark') ?>"><?= Lang::e('page.edit.select-mark') ?></button>
+                <button type="button" role="menuitem" data-act="select-filter" title="<?= Lang::e('app.bar.select-filter') ?>"><?= Lang::e('page.edit.select-filter') ?></button>
                 <button type="button" role="menuitem" data-act="select-none"><?= Lang::e('page.edit.select-none') ?> <kbd>Esc</kbd></button>
                 <hr>
                 <button type="button" role="menuitem" data-act="lock" title="<?= Lang::e('app.bar.lock') ?>"><?= Lang::e('page.edit.lock') ?></button>
@@ -268,6 +270,7 @@ $__tools = [
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="congestion" tabindex="-1"><?= Lang::e('cong.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="foundation" tabindex="-1"><?= Lang::e('fnd.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="corbel" tabindex="-1"><?= Lang::e('corbel.tab') ?></button>
+      <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="dapped" tabindex="-1"><?= Lang::e('dapped.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="framing" tabindex="-1"><?= Lang::e('frm.tab') ?></button>
       <button type="button" role="tab" class="dc-tab" aria-selected="false" aria-controls="dc-rep" data-tab="supply" tabindex="-1"><?= Lang::e('supply.tab') ?></button>
     </div>
@@ -284,7 +287,24 @@ $__tools = [
         <select id="dc-shop-paper" class="dc-select dc-paper-sel" data-shop-paper title="<?= Lang::e('dwg.paper.title') ?>"></select>
         <button type="button" class="dc-x" data-shop-close aria-label="<?= Lang::e('page.dlg.close') ?>"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </div>
+      <?php /* a part drawing is issued like an assembly drawing (issues.js), with its own revision letter */ ?>
+      <div class="dc-issue" data-shop-issue>
+        <span class="dc-issue-st" data-shop-issue-status></span>
+        <label class="visually-hidden" for="dc-shop-issue-note"><?= Lang::e('issue.note.label') ?></label>
+        <input type="text" id="dc-shop-issue-note" class="dc-input" maxlength="60" data-shop-issue-note placeholder="<?= Lang::e('issue.note.placeholder') ?>" value="<?= Lang::e('issue.note.default') ?>">
+        <button type="button" class="btn-line btn-sm-dc" data-shop-issue-one><?= Lang::e('issue.one') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-shop-issue-all></button>
+      </div>
       <div class="dc-shop-body"><canvas data-shop-canvas aria-label="<?= Lang::e('page.dlg.shop.preview') ?>"></canvas></div>
+      <div class="dc-dimbar" data-dimbar role="group" aria-label="<?= Lang::e('dwg.adj.label') ?>">
+        <span class="dc-dimbar-st" data-dimbar-st aria-live="polite"></span>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-add aria-pressed="false"><?= Lang::e('dwg.adj.add') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-hide><?= Lang::e('dwg.adj.hide') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-reset><?= Lang::e('dwg.adj.reset') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-show hidden></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-lost hidden title="<?= Lang::e('dwg.adj.lost.title') ?>"></button>
+        <span class="dc-dimbar-conns" data-dimbar-conns hidden></span>
+      </div>
       <div class="dc-dlg-foot dlg-foot-cc">
         <span class="dc-note" data-shop-note></span>
         <button type="button" class="btn-plot btn-sm-dc" data-shop-pdf><i class="bi bi-download" aria-hidden="true"></i> <?= Lang::e('page.dlg.shop.pdf') ?></button>
@@ -311,6 +331,15 @@ $__tools = [
         <button type="button" class="btn-line btn-sm-dc" data-issue-all></button>
       </div>
       <div class="dc-shop-body"><canvas data-dwg-canvas aria-label="<?= Lang::e('page.dlg.drawings.preview') ?>"></canvas></div>
+      <div class="dc-dimbar" data-dimbar role="group" aria-label="<?= Lang::e('dwg.adj.label') ?>">
+        <span class="dc-dimbar-st" data-dimbar-st aria-live="polite"></span>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-add aria-pressed="false"><?= Lang::e('dwg.adj.add') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-hide><?= Lang::e('dwg.adj.hide') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-reset><?= Lang::e('dwg.adj.reset') ?></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-show hidden></button>
+        <button type="button" class="btn-line btn-sm-dc" data-dimbar-lost hidden title="<?= Lang::e('dwg.adj.lost.title') ?>"></button>
+        <span class="dc-dimbar-conns" data-dimbar-conns hidden></span>
+      </div>
       <div class="dc-dlg-foot dlg-foot-cc">
         <span class="dc-note" data-dwg-note></span>
         <label class="visually-hidden" for="dc-dwg-format"><?= Lang::e('dwg.format.label') ?></label>
