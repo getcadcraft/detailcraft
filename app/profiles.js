@@ -165,7 +165,8 @@ function withDerived(p) {
 export function holeFaces(p) {
   if (!p) return [];
   if (p.kind === 'I' || p.kind === 'C') return ['web', 'top', 'bottom'];
-  if (p.kind === 'RHS') return ['web', 'top', 'bottom'];
+  if (p.kind === 'RHS' || p.kind === 'CHS') return ['web', 'top', 'bottom'];   // a round tube as a square one: web = across u through both walls, top / bottom = one wall
+  if (p.kind === 'L') return ['web', 'bottom'];                                   // an angle's legs: web = the leg along v (the elevation's), bottom = the leg along u
   if (p.kind === 'PL') return ['plate'];
   return [];
 }

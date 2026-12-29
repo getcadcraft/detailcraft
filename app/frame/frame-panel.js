@@ -19,6 +19,8 @@
  *     member(id) → { label, type: beam|column|brace, profile, start, end } | null
  *     memberLength(id) → mm of the member as analysed, or null when it is not in the analysis (optional; else start → end)
  *     select(id), print(text), download(name, data, type), fileName()
+ *     check: { view(run) → { state, line, report, sentence, marked }, mark(run), clear(), labels: { mark(), clear() } }   (optional) a named person marks the run's
+ *               figures as checked; run = { model, sol } of a fresh result, else null. The app keeps the mark and gives every word; `report` is the report's first line
  *     show(frame, sol, key, { mode, scale }) → { max, scale }, hide()   results on the model
  *     settings: ['bases', 'beamEnds', 'braces']                    which assumption rules this app offers
  *     design: true                                                 (0.7 SU.878) the app gives its sections an I `shape`, so the Design block shows
@@ -301,7 +303,7 @@ export function framePanel(host) {
 
   // ---- downloads ----
   function tablesNow() {
-    const data = reportData(result.frame.model, result.sol);
+    const data = reportData(result.frame.model, result.sol, { check: host.check?.view(checkRun()).report });
     const notes = [...(result.frame.warnings || []).map(frameWarn), ...result.frame.notes.map((x) => t(x.key, { n: x.n }))];
     if (result.sol.secondOrder) notes.push(t('frame.so.note', { seg: result.sol.secondOrder.segments }));
     const tables = reportTables(data, t, { notes, model: result.frame.model, totals: result.frame.totals || [] });
@@ -331,6 +333,18 @@ export function framePanel(host) {
     const text = toCraftScript(fm, { title: t('frame.ui.craft-title', { name: fm.name || '' }), note: t('frame.ui.craft-note') });
     host.download(host.fileName() + '-frame.craft', text, 'text/plain');
     host.print(t('frame.ui.craft-done'));
+  }
+
+  // ---- marked as checked (only in an app that passes host.check) ----
+  const checkRun = () => (result && !result.error && !stale() ? { model: result.frame.model, sol: result.sol } : null);
+  function checkBlock() {
+    const ck = host.check;
+    if (!ck) return [];
+    const now = checkRun(), v = ck.view(now);
+    return [el('div', { className: C.block, 'data-fa-check': v.state },
+      el('p', { className: C.note, role: 'status', 'data-fa-check-line': '' }, v.line),
+      el('div', { className: 'fa-row' }, now ? btn(ck.labels.mark(), () => ck.mark(checkRun()), { 'data-fa-check-mark': '' }) : null, v.marked ? link(ck.labels.clear(), () => ck.clear(), { 'data-fa-check-clear': '' }) : null),
+      el('p', { className: C.note }, v.sentence))];
   }
 
   // ---- pieces of the panel ----
@@ -555,7 +569,8 @@ export function framePanel(host) {
         el('td', {}, link(t('frame.ui.remove'), () => change(t('frame.ui.undo-load-remove'), (x) => { x.cases.find((q) => q.id === c.id).loads.splice(i, 1); })))))) : null,
       nodeLoads(a),
       host.floorLoads ? floorBlock(a) : null,
-      endsBlock(ids));
+      endsBlock(ids),
+      memberDesignBlock(ids));
   }
   /** A pressure on every slab (0.9 SU.1056): kN/m² down, per case; listed with a way to take it off. */
   const floorForm = { value: '' };
@@ -609,6 +624,63 @@ export function framePanel(host) {
     return el('div', { className: 'fa-row' }, el('span', { className: 'fa-lead' }, many ? t('frame.ui.ends-of-many', { n: ms.length }) : t('frame.ui.ends-of', { name: ms[0].label })), ...out);
   }
 
+  // ---- the picked members' own design values (MW.1289): only for a host that keeps them (host.memberDesign) and with a design code chosen ----
+  const OWN_RANGE = { ky: [0.1, 10], kz: [0.1, 10], lb: [1, 1e7], deflLimit: [10, 5000] };
+  function memberDesignBlock(ids) {
+    if (!host.memberDesign || !ids.length) return null;
+    const D = cleanDesign(current().design), ms = ids.map((id) => host.member(id)).filter(Boolean);
+    if (D.code === 'none' || !ms.length) return null;
+    const own = ids.filter((id) => host.member(id));
+    const many = own.length > 1;
+    const shared = (key) => { const k = new Set(own.map((id) => D.overrides[id]?.[key])); return k.size === 1 ? { v: [...k][0] } : { mixed: true }; };
+    const put = (key, v) => change(t(many ? 'frame.own.undo-many' : 'frame.own.undo'), (x) => {
+      x.design = cleanDesign(x.design);
+      for (const id of own) {
+        const o = { ...(x.design.overrides[id] || {}) };
+        if (v === undefined) delete o[key]; else o[key] = v;
+        if (Object.keys(o).length) x.design.overrides[id] = o; else delete x.design.overrides[id];
+      }
+    });
+    const lbModel = () => { const k = new Set(own.map((id) => { const Lm = lengthOf(id); return Math.round(Math.min(Lm, D.lbRatio * Lm)); })); return k.size === 1 ? lbText([...k][0]) : t('frame.own.varies'); };
+    const lbText = (mm) => (L ? L.num(mm) : String(Math.round(mm * 1000) / 1000));
+    const box = (key, label, model) => {
+      const cur = shared(key);
+      const shown = cur.mixed || cur.v === undefined ? '' : key === 'lb' ? lbText(cur.v) : String(cur.v);
+      return field(label, el('input', { type: 'text', inputMode: 'decimal', className: C.input + ' fa-own-in', value: shown, placeholder: cur.mixed ? t('frame.own.varies') : model(), 'data-fa-own-field': key, onchange: (e) => {
+        const text = String(e.target.value).trim();
+        if (text === '') { put(key, undefined); return; }
+        const v = key === 'lb' && L ? L.parse(text) : Number(text.replace(',', '.'));
+        const [lo, hi] = OWN_RANGE[key];
+        if (!Number.isFinite(v) || v < lo || v > hi) { e.target.value = shown; host.print(t('frame.own.bad', { min: key === 'lb' ? lbText(lo) : lo, max: key === 'lb' ? lbText(hi) : hi })); rerender(); return; }
+        put(key, v);
+      } }));
+    };
+    const g = shared('grade');
+    const grade = field(t('frame.des.f-grade'), sel(g.mixed ? 'mixed' : g.v || '', [...(g.mixed ? [['mixed', t('frame.own.varies')]] : []), ['', t('frame.own.model', { v: D.grade })], ...Object.keys(GRADES[D.code]).map((n) => [n, n])], (v) => { if (v === 'mixed') return; put('grade', v || undefined); }, { 'data-fa-own-field': 'grade' }));
+    const any = own.some((id) => D.overrides[id]);
+    return el('div', { className: 'fa-own', 'data-fa-own': '' },
+      el('div', { className: 'fa-row' },
+        el('span', { className: 'fa-lead' }, many ? t('frame.own.h-many', { n: own.length }) : t('frame.own.h')),
+        grade,
+        box('ky', t('frame.own.f-ky'), () => String(D.ky)),
+        box('kz', t('frame.own.f-kz'), () => String(D.kz)),
+        box('lb', L ? t('frame.own.f-lb-u', { u: L.mark() }) : t('frame.own.f-lb'), lbModel),
+        box('deflLimit', t('frame.own.f-defl'), () => String(D.deflLimit)),
+        btn(t('frame.own.clear'), () => change(t(many ? 'frame.own.undo-clear-many' : 'frame.own.undo-clear'), (x) => { x.design = cleanDesign(x.design); for (const id of own) delete x.design.overrides[id]; }), { 'data-fa-own-clear': '', disabled: !any })),
+      note(t('frame.own.about')),
+      host.ownDropped?.() ? note(t('frame.own.dropped', { n: host.ownDropped() }), { className: C.note + ' fa-warn', 'data-fa-own-dropped': '' }) : null);
+  }
+  /** The design settings with each member's own values put on the ids of its analysed pieces (split members, or the members of analytical records). */
+  function designFor(D, frame) {
+    if (!Object.keys(D.overrides).length) return D;
+    const overrides = { ...D.overrides };
+    for (const [id, list] of frame.parts) if (D.overrides[id]) for (const q of list) overrides[frame.model.members[q.k].id] = D.overrides[id];
+    return { ...D, overrides };
+  }
+  /** The mark on a results line: which values are the member's own. */
+  const ownText = (o) => [o.grade, o.ky !== undefined ? t('frame.des.own-ky', { v: o.ky }) : null, o.kz !== undefined ? t('frame.des.own-kz', { v: o.kz }) : null,
+    o.lb !== undefined ? t('frame.des.own-lb', { v: Math.round(o.lb) }) : null, o.deflLimit !== undefined ? t('frame.des.own-defl', { v: o.deflLimit }) : null].filter(Boolean).join(', ');
+
   // ---- design checks (0.7 SU.878) ----
   const numIn = (value, onchange, attrs = {}) => el('input', { type: 'text', inputMode: 'decimal', className: C.input + ' fa-factor', value: String(value), onchange: (e) => { const v = Number(String(e.target.value).replace(',', '.')); if (Number.isFinite(v)) onchange(v); else rerender(); }, ...attrs });
   function makeCombos() {
@@ -627,7 +699,7 @@ export function framePanel(host) {
     if (D.code === 'none') { host.print(t('frame.des.err.no-code')); return; }
     if (!result || result.error || stale()) run();
     if (!result || result.error) return;
-    const res = checkFrame(result.frame.model, result.sol, D);
+    const res = checkFrame(result.frame.model, result.sol, designFor(D, result.frame));
     design = { version: host.version(), res };
     if (!res.ok) { host.print(t('frame.des.err.' + res.error)); host.showUtil?.(result.frame, null); rerender(); return; }
     host.print(t('frame.des.checked', { n: res.counts.checked, bad: res.counts.failed, skip: res.counts.notChecked }));
@@ -678,7 +750,7 @@ export function framePanel(host) {
     if (!result || result.error) return { ok: false, error: 'no-solution' };
     const v = host.version();
     let res;
-    try { res = await breakFrame(result.frame.model, D, { B: host.breakit.B, secondOrder: !!current().secondOrder, connections: host.breakit.connections ? host.breakit.connections(result.frame) : [], cancelled: () => v !== host.version() }); }
+    try { res = await breakFrame(result.frame.model, designFor(D, result.frame), { B: host.breakit.B, secondOrder: !!current().secondOrder, connections: host.breakit.connections ? host.breakit.connections(result.frame) : [], cancelled: () => v !== host.version() }); }
     catch (err) { host.print(t('frame.break.err.internal', { error: err?.message || String(err) })); return { ok: false, error: 'internal' }; }
     if (v !== host.version()) return { ok: false, error: 'stale' };      // the model changed while it ran: not wanted
     brk = { version: v, res };
@@ -784,7 +856,8 @@ export function framePanel(host) {
       const id = idOf(k), lab = id ? host.member(id)?.label || id : m.id;
       const rgb = m.util === null ? null : utilRamp(m.util).map((v) => Math.round(v * 255)).join(',');
       return el('tr', { 'data-fa-des-row': m.status },
-        el('td', {}, id ? el('button', { type: 'button', className: C.link, onclick: () => host.select(id) }, lab) : lab),
+        el('td', {}, id ? el('button', { type: 'button', className: C.link, onclick: () => host.select(id) }, lab) : lab,
+          m.own && host.memberDesign ? el('span', { className: 'fa-own-mark', 'data-fa-des-own': '', title: ownText(m.own) }, t('frame.own.mark')) : null),
         td(m.section),
         el('td', { className: 'n' }, rgb ? el('span', { className: 'fa-util', style: '--fa-util:rgb(' + rgb + ')' }, pct(m.util)) : ''),
         td(t('frame.des.st.' + m.status)),
@@ -849,7 +922,8 @@ export function framePanel(host) {
       el('button', { type: 'button', className: C.primary, onclick: run, 'data-fa-run': '' }, t('frame.ui.run')),
       link(t('frame.ui.pdf'), exportPdf, { disabled: !ok, 'data-fa-pdf': '' }),
       link(t('frame.ui.csv'), exportCsv, { disabled: !ok, 'data-fa-csv': '' }),
-      link(t('frame.ui.craft'), exportCraft, { 'data-fa-craft': '' })));
+      link(t('frame.ui.craft'), exportCraft, { 'data-fa-craft': '' }),
+      ...(host.exports || []).map((x) => link(x.label(), x.run, x.attrs))));   // further exports of one app (BimCraft: the Code_Aster case)
     out.push(el('label', { className: 'fa-live' }, el('input', { type: 'checkbox', checked: !!current().secondOrder, 'data-fa-second': '', onchange: (e) => change(t('frame.so.undo'), (a) => { if (e.target.checked) a.secondOrder = true; else delete a.secondOrder; }) }), ' ', t('frame.so.on')));
     if (host.live) out.push(el('label', { className: 'fa-live' }, el('input', { type: 'checkbox', checked: liveOn, 'data-fa-live': '', onchange: (e) => setLive(e.target.checked) }), ' ', t('frame.live.on'), liveOn && liveState ? ' · ' + t('frame.live.state-' + (liveState.replace(/-running$/, '') === liveState ? liveState : 'running')) : ''));
     if (!result) { out.push(note(t('frame.ui.results-none'))); return out; }
@@ -901,7 +975,7 @@ export function framePanel(host) {
   const am = host.analytical ? analyticalPanel({ el, t, C, host, sel, btn, link, head, field, note, table, td, current, change, rerender }) : null;      // 0.14 MW.388
 
   return {
-    panel() { return [el('p', { className: 'fa-aid', 'data-fa-aid': '' }, t('frame.ui.aid')), ...(am ? am.blocks() : []), ...resultsBlock(), femBlock(), ...(dp ? dp.blocks() : []), designBlock(), weldBlock(), breakBlock(), ...(conc ? conc.blocks() : []), ...(lp ? lp.blocks() : []), loadsBlock(), casesBlock(), settingsBlock()].filter(Boolean); },
+    panel() { return [el('p', { className: 'fa-aid', 'data-fa-aid': '' }, t('frame.ui.aid')), ...(am ? am.blocks() : []), ...resultsBlock(), ...checkBlock(), femBlock(), ...(dp ? dp.blocks() : []), designBlock(), weldBlock(), breakBlock(), ...(conc ? conc.blocks() : []), ...(lp ? lp.blocks() : []), loadsBlock(), casesBlock(), settingsBlock()].filter(Boolean); },
     modelChanged() { am?.modelChanged(); dp?.modelChanged(); conc?.modelChanged(); if (modalRes && modalRes.version !== host.version()) { modalRes = null; modeShown = 0; } if (result && stale()) { host.hide(); host.showUtil?.(null, null); conc?.publish(); host.breakit?.setProblems?.([]); } if (liveOn && liveCtl) liveCtl.change(host.version()); },
     clear() { result = null; modalRes = null; modeShown = 0; design = null; weld = null; brk = null; liveCtl?.stop(); liveOn = false; host.hide(); host.showUtil?.(null, null); conc?.clear(); lp?.clear(); dp?.clear(); am?.clear(); },
     get concrete() { return conc; },

@@ -21,6 +21,8 @@ const MEASURES = {
   'conn.warn.web-plate-wide': ['w', '<=', 'clear'], 'conn.warn.web-beam-wide': ['bf', '<=', 'clear'], 'conn.warn.st-tab-deep': ['l', '<=', 'clear'],
   'conn.warn.sp-edge': ['e', '>=', 'min'], 'conn.warn.sp-gauge': ['g', '>=', 'min'], 'conn.warn.sp-gauge-edge': ['e', '>=', 'min'],
   'conn.warn.sp-web-deep': ['h', '<=', 'clear'], 'conn.warn.gu-toe': ['e', '>=', 'min'], 'conn.warn.lug-grout': ['d', '>=', 'g'],
+  'conn.warn.aisc-space': ['s', '>=', 'min'], 'conn.warn.aisc-clear': ['s', '>=', 'min'], 'conn.warn.aisc-edge': ['e', '>=', 'min'],
+  'conn.warn.aisc-edge-max': ['e', '<=', 'max'], 'conn.warn.aisc-space-max': ['s', '<=', 'max'],
   'conn.warn.washer-projection': [null, '>=', 'min'], 'conn.warn.mi-out-row': [null, '>=', 'min'],
   'rebar.warn.clear': [null, '>=', 'min'], 'rebar.warn.hooks': ['need', '<=', 'room'],
   'stair.prob.riser': ['r', 'between', [102, 178]], 'stair.prob.going': ['g', '>=', 279], 'stair.prob.blondel': ['v', 'between', [600, 650]],
@@ -125,6 +127,7 @@ export function anchorOf(state, ref) {
     if (!c) return null;
     if (c.beam) return endOf(mem(c.beam), c.end) ? [...endOf(mem(c.beam), c.end)] : null;
     if (c.brace) return endOf(mem(c.brace), c.end) ? [...endOf(mem(c.brace), c.end)] : null;
+    if (c.purlin) { const m = mem(c.purlin); return m ? mid(m.start, m.end) : null; }
     if (c.a) return endOf(mem(c.a), c.aEnd) ? [...endOf(mem(c.a), c.aEnd)] : null;
     if (c.column) { const m = mem(c.column); return m ? [...(m.start[2] <= m.end[2] ? m.start : m.end)] : null; }
   }

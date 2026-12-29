@@ -13,6 +13,7 @@
  * `cadcraft:profile`, `cadcraft:grade`, `cadcraft:length` (m) and `cadcraft:weight` (kg, gross). Not in the meshes: bolt
  * holes, bolts, welds and footings (they are in the IFC, NC and BOM outputs) — the report says so.
  */
+import { copeDepthAt, copeSloped } from './cope.js';
 import { tessellate } from './plate.js';
 import { sideLoop } from './bend.js';   // a plate bent on a press brake
 import { UsdBuilder, V } from './usd/index.js';
@@ -68,7 +69,7 @@ function partMesh(p) {
     frame: { o: toWorld(p.frame, 0, -p.profile.b / 2, 0, p.voff || 0), x: p.frame.u, u: p.frame.v, v: p.frame.x } };
   const pr = p.profile, L = p.length, f = p.frame, voff = p.voff || 0;
   if (!pr || !pr.loops || !pr.loops.length || !(L > 0)) return null;
-  const copes = (p.cuts || []).filter((c) => c.type === undefined || c.type === 'cope' || c.length);
+  const copes = (p.cuts || []).filter((c) => c.kind === 'cope');
   const xs = [...new Set([0, L, ...copes.map((c) => (c.end === 'start' ? Math.min(c.length, L) : Math.max(L - c.length, 0)))])].sort((a, c) => a - c);
   const P = [], C = [], I = [];
   // a mitre's end (0.7.1 71.20): the end ring sits on its cut face
@@ -79,20 +80,24 @@ function partMesh(p) {
     if (z - a < 0.01) continue;
     const mid = (a + z) / 2;
     let loops = pr.loops;
+    const slides = [];   // copes cut at an angle (cope.js): slid to where the cut is at each end of the piece
     for (const c of copes) {
       const inCope = c.end === 'start' ? mid < c.length : mid > L - c.length;
       if (!inCope) continue;
-      if (c.side === 'top') loops = loops.map((l, k) => (k === 0 ? clipLoopV(l, pr.depth / 2 - c.depth, true) : null)).filter((l) => l && l.length);
-      else loops = loops.map((l, k) => (k === 0 ? clipLoopV(l, -pr.depth / 2 + c.depth, false) : null)).filter((l) => l && l.length);
+      const vAt = (x) => (c.side === 'top' ? 1 : -1) * (pr.depth / 2 - copeDepthAt(c, c.end === 'start' ? x : L - x));
+      if (copeSloped(c)) slides.push([vAt(mid), vAt]);
+      if (c.side === 'top') loops = loops.map((l, k) => (k === 0 ? clipLoopV(l, vAt(mid), true) : null)).filter((l) => l && l.length);
+      else loops = loops.map((l, k) => (k === 0 ? clipLoopV(l, vAt(mid), false) : null)).filter((l) => l && l.length);
     }
     if (!loops.length || loops[0].length < 3) continue;
+    const slide = (x, v) => slides.reduce((out, [v0, vAt]) => (Math.abs(v - v0) < 1e-6 ? vAt(x) : out), v);
     // outer loop counter-clockwise in (u, v), holes clockwise: then (u, v, x) right-handed puts every side face outward
     const area = (l) => { let s2 = 0; for (let i = 0; i < l.length; i++) { const [u1, v1] = l[i], [u2, v2] = l[(i + 1) % l.length]; s2 += u1 * v2 - u2 * v1; } return s2 / 2; };
     const ordered = loops.map((l, k) => ((k === 0) === (area(l) > 0) ? l : l.slice().reverse()));
     for (const l of ordered) {
       for (let i = 0; i < l.length; i++) {
         const [u1, v1] = l[i], [u2, v2] = l[(i + 1) % l.length];
-        const q = [vert(a, u1, v1), vert(a, u2, v2), vert(z, u2, v2), vert(z, u1, v1)];
+        const q = [vert(a, u1, slide(a, v1)), vert(a, u2, slide(a, v2)), vert(z, u2, slide(z, v2)), vert(z, u1, slide(z, v1))];
         C.push(4); I.push(...q);
       }
     }
@@ -101,7 +106,7 @@ function partMesh(p) {
     for (const [k, l] of ordered.entries()) { if (k) holes.push(flat.length / 2); for (const [u, v] of l) flat.push(u, v); }
     const tris = earcut(flat, holes);
     const n = flat.length / 2;
-    const at = (x) => { const base = P.length / 3; for (let i = 0; i < n; i++) vert(x, flat[i * 2], flat[i * 2 + 1]); return base; };
+    const at = (x) => { const base = P.length / 3; for (let i = 0; i < n; i++) vert(x, flat[i * 2], slide(x, flat[i * 2 + 1])); return base; };
     const b0 = at(a), b1 = at(z);
     for (let t = 0; t < tris.length; t += 3) {
       // counter-clockwise in (u, v) faces +x (the far end); the near end gets the other turn

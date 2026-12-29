@@ -199,6 +199,75 @@ section('NC1 read: a clean file keeps its old shape');
 }
 
 // ---------------------------------------------------------------------------
+// s-3087 (2026-12-17): 35 invented inputs, numbered as reported (13b and 13c included), and one long number.
+section('NC1 read: doubtful, broken and refused inputs');
+{
+  const BASE = ['ST', '  ORD', '  DRW', '  1', '  B1', '  S355', '  1', '  IPE300', '  I', '  4000.00', '  300.00', '  150.00', '  10.70', '  7.10', '  15.00', '  42.20', '  1.16',
+    '  0.00000', '  0.00000', '  0.00000', '  0.00000', '  -', '  -', '  -', '  -', 'BO', '  v 500.00 150.00 22.00 0.00', 'AK', '  v 0.00 0.00 0.00', '  v 4000.00 0.00 0.00',
+    '  v 4000.00 300.00 0.00', '  v 0.00 300.00 0.00', '  v 0.00 0.00 0.00', 'EN'];
+  const join = (l) => l.join('\r\n') + '\r\n';
+  const NO_AK = [...BASE.slice(0, 27), 'EN'];
+  const set = (changes, from = BASE) => { const l = [...from]; for (const [n, s] of Object.entries(changes)) l[n - 1] = s; return join(l); };
+  const row = (s) => set({ 27: s });
+  const unindented = (changes) => join(BASE.map((s, i) => ((i >= 1 && i <= 8) || (i >= 21 && i <= 24) ? s.slice(2) : s)).map((s, i) => changes[i + 1] ?? s));
+  const read = (s) => { try { return Nc.readNc1(s); } catch (e) { return { err: e.message }; } };
+  const base = read(join(BASE));
+  const J = JSON.stringify;
+  const same = (r) => J(r) === J(base);
+  const bo = (r) => r.blocks?.find((b) => b.type === 'BO')?.rows;
+  const notes = (r, n, re) => (r.notes?.length || 0) === n && (!re || r.notes.every((x) => re.test(x)));
+  const t = (no, text, test) => { const r = read(text); ok(test(r), 'input ' + no, J(r.err ?? { h: r.header, n: r.notes, bo: bo(r) }).slice(0, 400)); };
+  const refused = (re) => (r) => !!r.err && re.test(r.err);
+
+  t('01 (the base file)', join(BASE), (r) => !r.notes && r.header.length === 4000 && r.header.height === 300 && bo(r).length === 1 && r.blocks.find((b) => b.type === 'AK').rows.length === 5);
+  t('02 (byte-order mark)', '\ufeff' + join(BASE), same);
+  t('03 (CR line ends)', BASE.join('\r') + '\r', same);
+  ok(same(read(BASE.join('\r\r\n') + '\r\r\n')), 'CR CR LF line ends read as the base file');
+  t('04 (decimal comma length)', set({ 10: '  4000,50' }), (r) => r.header.length === 4000 && r.header.sawLength === 50 && notes(r, 1, /saw length/));
+  for (const [no, v] of [['05', ''], ['06', '1e999'], ['07', '0x10'], ['08', 'abc']]) t(no + ' (length ' + J(v) + ')', set({ 10: '  ' + v }), refused(/length/));
+  t('09 (unindented text, code RO)', unindented({ 9: 'RO' }), (r) => !r.err && !r.notes && r.header.code === 'RO' && r.header.order === 'ORD' && r.header.length === 4000);
+  t('10 (unindented text)', unindented({}), same);
+  for (const [no, s] of [['11', '  v 500,00 150,00 22,00 0,00'], ['12', '  v 500.00 150.00 abc 22.00 0.00'], ['16', '  v 1.5e3 150.00 22.00 0.00'], ['17', '  V 500.00 150.00 22.00 0.00'], ['19', '  v 50\x000.00 150.00 22.00 0.00']]) {
+    t(no + ' (a bad row)', row(s), (r) => bo(r).length === 0 && notes(r, 1, /skipped/));
+  }
+  t('13 (** in a free text line)', set({ 22: '** HDG' }), same);
+  t('13b (** as the order)', set({ 2: '  ** HDG job' }, NO_AK), (r) => r.header.order === 'DRW' && Number.isNaN(r.header.quantity) && r.header.length === 300 && notes(r, 1, /field 6 .*IPE300/));
+  t('13c (order with spaces)', set({ 2: '  HDG job' }, NO_AK), (r) => !r.notes && r.header.order === 'HDG job' && r.header.length === 4000 && r.header.height === 300);
+  t('14 (no EN)', join(BASE.slice(0, 33)), refused(/no EN/));
+  t('15 (text after EN)', join(BASE) + 'garbage after the end\r\n', (r) => notes(r, 1, /after EN/) && bo(r).length === 1);
+  t('18 (nan and inf rows)', join([...BASE.slice(0, 26), '  v nan 150.00 22.00 0.00', '  v inf 150.00 22.00 0.00', ...BASE.slice(27)]), (r) => bo(r).length === 0 && notes(r, 2, /skipped/));
+  t('20 (a slot)', row('  v 500.00 150.00 22.00 0.00l 60.00 0.00 0.00'), (r) => !r.notes && Nc.slotOf(bo(r)[0])?.dx === 60);
+  t('21 (slot flag with no run)', row('  v 500.00 150.00 22.00 0.00l'), (r) => notes(r, 1, /slot/) && bo(r)[0].flags[3] === 'l' && Nc.slotOf(bo(r)[0]) === null);
+  t('22 (face against a negative number)', row('  v-500.00 150.00 22.00 0.00'), (r) => !r.notes && bo(r)[0].face === 'v' && bo(r)[0].nums[0] === -500);
+  t('23 (tabs)', row('\tv\t500.00\t150.00\t22.00\t0.00'), same);
+  t('24 (G-code)', 'G90 G21\r\nG0 X0 Y0\r\n', refused(/start with ST/));
+  t('25 (short header)', join(['ST', '  A', '  B', '  1', '  M', '  S', '  1', '  PL', '  B', '  100.00', 'BO', '  v 10.00 10.00 5.00 0.00', 'EN']),
+    (r) => r.header.quantity === 1 && r.header.length === 100 && Number.isNaN(r.header.height) && Number.isNaN(r.header.paintPerM) && notes(r, 1, /9 fields/));
+  t('26 (header on one line)', join(['ST', "  ORD DRW 1 B1 S355 1 'PL 10*100' B 100.00 100.00 10.00 10.00 10.00 0.00 78.50 2.00", 'BO', '  v 10.00 10.00 5.00 0.00', 'EN']), refused(/1 fields/));
+  t('27 (no face letter)', row('  500.00 150.00 22.00 0.00'), (r) => bo(r)[0].face === null && notes(r, 1, /no face/));
+  t('28 (SC and TO blocks)', join([...BASE.slice(0, 25), 'SC', '  v 1.00 2.00', 'TO', '  v 3.00', ...BASE.slice(25)]), (r) => !r.notes && ['SC', 'TO'].every((c) => r.blocks.find((b) => b.type === c)?.rows.length === 1));
+  t('29 (words after BO)', set({ 26: 'BO extra words' }, NO_AK), (r) => !r.notes && bo(r).length === 1);
+  t('30 (blank drawing)', set({ 3: '' }, NO_AK), (r) => !r.notes && r.header.drawing === '' && r.header.phase === '1' && r.header.length === 4000);
+  t('31 (order PL, indented)', set({ 2: '  PL' }, NO_AK), (r) => !r.notes && r.header.order === 'PL');
+  t('32 (order PL, unindented)', set({ 2: 'PL' }, NO_AK), (r) => !r.err && !r.notes && r.header.order === 'PL' && r.header.length === 4000);
+  t('33 (drawing AB 12, unindented)', set({ 3: 'AB 12' }, NO_AK), (r) => !r.err && !r.notes && r.header.drawing === 'AB 12' && r.header.length === 4000);
+
+  // F5 and the trim loop: each of these took seconds with a quadratic regex; the bound is wide for a loaded machine
+  const quick = (s) => { const t0 = performance.now(); read(s); return performance.now() - t0; };
+  const long = quick(row('  v ' + '1'.repeat(200000) + '! 5.00 10.00 0.00'));
+  ok(long < 2000, 'a number of 200,000 digits and a ! reads in linear time', Math.round(long) + ' ms');
+  const gap = quick(row('  v 500.00' + ' '.repeat(200000) + '150.00 22.00 0.00'));
+  ok(gap < 2000, '200,000 spaces inside a line: linear time', Math.round(gap) + ' ms');
+
+  // F3, the writer: a name that starts with ** must not be written as a comment line
+  const part = files.find((f) => f.name.startsWith('PL')).part;
+  for (const name of ['** HDG job', '  ** HDG job']) {
+    const r = read(Nc.writeNc1(part, { order: name, mark: 'p', count: 1 }));
+    ok(!r.notes && r.header.order === '* * HDG job' && r.header.drawing === 'p' && r.header.quantity === 1, 'writer: order ' + J(name) + ' keeps every header field in place', J(r.header ?? r.err));
+  }
+}
+
+// ---------------------------------------------------------------------------
 section('NC1 import: what is not kept is named');
 {
   const got = {

@@ -22,7 +22,9 @@
  * angle ranges are read from the figure and listed for the owner to confirm (docs/0.9-sessions/rc-09.md).
  *
  * Shapes (DetailCraft's codes): S straight · L one 90° bend · U two 90° bends the same way · T closed tie / stirrup with two 135°
- * hooks (A, B outside width and height, C the hook tail) · T90 the same with two 90° hooks, each tail along the next side · K a bar with any other bends (dims are the leg lengths).
+ * hooks (A, B outside width and height, C the hook tail) · T90 the same with two 90° hooks, each tail along the next side · CT a cross-tie: one
+ * straight leg with a 135° hook at one end and a 90° hook at the other (A out to out over the hooks, B the 135° tail, C the 90° tail) · K a
+ * bar with any other bends (dims are the leg lengths).
  */
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -57,6 +59,28 @@ export function hookTail(bar, deg, code = 'aci', kind = 'tie') {
   return { value: d <= 16 + 1e-6 ? Math.max(6 * d, 75) : 12 * d, clause: 'ACI 318-19 Table 25.3.2' };
 }
 
+/** MW.1645: rc is one centre-line radius, or one radius per inner corner. */
+export const radiusAt = (rc, i) => (Array.isArray(rc) ? rc[i - 1] || 0 : rc);
+
+/** MW.1656: the length a hook adds to the centre line: its bend and its straight tail. */
+export const hookAdd = (def, h) => (h ? def * h.angle * Math.PI / 180 + h.tail : 0);
+/** MW.1656: the line with a hook at either end, the bend starting where the bar ended. hooks = [start, end], each null or
+ *  { angle 90 | 135 | 180, tail, u (the way it turns) }; def = the bend radius of the size. → { pts, rc } */
+export function attachHooks(pts, rc, def, hooks) {
+  if (!hooks?.[0] && !hooks?.[1]) return { pts, rc };
+  const verts = (e, p, h) => {
+    const d = norm(sub(e, p)), t = h.angle * Math.PI / 180;
+    if (h.angle === 180) { const a = add(e, mul(d, def)), b = add(a, mul(h.u, 2 * def)); return [a, b, sub(b, mul(d, def + h.tail))]; }
+    const tl = def * Math.tan(t / 2), v = add(e, mul(d, tl));
+    return [v, add(v, mul(add(mul(d, Math.cos(t)), mul(h.u, Math.sin(t))), tl + h.tail))];
+  };
+  const n = pts.length;
+  let out = pts.slice(), radii = pts.slice(1, -1).map((_, i) => radiusAt(rc, i + 1));
+  if (hooks[1]) { const v = verts(pts[n - 1], pts[n - 2], hooks[1]); out.splice(n - 1, 1, ...v); radii.push(...v.slice(0, -1).map(() => def)); }
+  if (hooks[0]) { const v = verts(pts[0], pts[1], hooks[0]).reverse(); out.splice(0, 1, ...v); radii.unshift(...v.slice(1).map(() => def)); }
+  return { pts: out, rc: Array.isArray(rc) ? radii : def };
+}
+
 /** Straight lines and arcs of a polyline bar (vertices = where the legs' centre lines meet). */
 export function segments(pts, rc) {
   const n = pts.length;
@@ -68,13 +92,14 @@ export function segments(pts, rc) {
     const cos = Math.max(-1, Math.min(1, dot(a, b)));
     const th = Math.acos(cos);                    // the bend angle (direction change)
     if (th < 1e-6) continue;
-    const tl = rc * Math.tan(th / 2);
+    const r = radiusAt(rc, i);
+    const tl = r * Math.tan(th / 2);
     const t1 = sub(pts[i], mul(a, tl)), t2 = add(pts[i], mul(b, tl));
     const bis = norm(sub(b, a));                  // toward the arc's centre
-    const c = add(pts[i], mul(bis, rc / Math.cos(th / 2)));
-    const m = add(c, mul(norm(sub(pts[i], c)), rc));
+    const c = add(pts[i], mul(bis, r / Math.cos(th / 2)));
+    const m = add(c, mul(norm(sub(pts[i], c)), r));
     out.push({ k: 'L', a: cur, b: t1 });
-    out.push({ k: 'A', a: t1, m, b: t2, c, r: rc, angle: th });
+    out.push({ k: 'A', a: t1, m, b: t2, c, r, angle: th, i });
     cur = t2;
   }
   out.push({ k: 'L', a: cur, b: pts[n - 1] });
@@ -100,6 +125,10 @@ export function outDims(shape, pts, bar, rc = 0) {
   if (shape === 'S') return { A: L[0] };
   if (shape === 'L') return { A: L[0] + h, B: L[1] + h };
   if (shape === 'U') return { A: L[1] + 2 * h, B: L[0] + h, C: L[2] + h };
+  if (shape === 'CT') {   // tail, leg, tail: how far each end vertex stands past the outside of its bend, and the tails past their bends
+    const t1 = rc * Math.tan(turnAt(pts, 1) / 2), t2 = rc * Math.tan(turnAt(pts, 2) / 2);
+    return { A: L[1] - (t1 - rc) - (t2 - rc) + 2 * h, B: L[0] - t1, C: L[2] - t2 };
+  }
   if (shape === 'T' || shape === 'T90') {   // tail, side, side, side, side, tail: outside width and height (of the sides without a hook), the tail
     return { A: L[2] + 2 * h, B: L[3] + 2 * h, C: L[0] - rc * Math.tan(turnAt(pts, 1) / 2) };
   }
@@ -121,12 +150,13 @@ export function cutLength(shape, pts, bar, rc) {
 export function tessellate(pts, rc, seg = 6) {
   const segs = segments(pts, rc);
   if (!segs.length) return pts.slice();
-  const out = [segs[0].a];
+  const out = [segs[0].a], put = (p) => { if (len(sub(p, out[out.length - 1])) > 1e-6) out.push(p); };
   for (const g of segs) {
-    if (g.k === 'L') { out.push(g.b); continue; }
+    if (g.k === 'L') { put(g.b); continue; }
     const u = norm(sub(g.a, g.c)), w0 = sub(g.b, g.c);
     const v = norm(sub(w0, mul(u, dot(w0, u))));
-    for (let i = 1; i <= seg; i++) { const t = g.angle * i / seg; out.push(add(g.c, add(mul(u, g.r * Math.cos(t)), mul(v, g.r * Math.sin(t))))); }
+    const n = Array.isArray(rc) ? Math.max(seg, Math.ceil(g.angle / (Math.PI / 36))) : seg;   // MW.1645: a wide arc in 5° steps
+    for (let i = 1; i <= n; i++) { const t = g.angle * i / n; put(add(g.c, add(mul(u, g.r * Math.cos(t)), mul(v, g.r * Math.sin(t))))); }
   }
   return out;
 }
@@ -149,4 +179,13 @@ export function closedTie(o, ex, ey, ez, w, h, tail, db, hook = 135, rc = 0) {
     P(y0, z1 + past, 0), P(y0, z0, off / 4), P(y1, z0, off / 2), P(y1, z1, off * 3 / 4), P(y0 - past, z1, off),
     P(y0 - past + s, z1 - s, off),   // second tail (on its other side)
   ];
+}
+
+/** A cross-tie as a polyline: a straight leg with a 135° hook at its first end and a 90° hook at the other, both turned the same way (ACI
+ *  318-19 25.3.5). P(u, v) = a point of its plane, u along the leg from the middle, v toward the side the hooks turn; the leg is at v = v0.
+ *  half = from the middle to the outside of each bend (centre line); end 1 | -1 = which way the 135° end points; tail135, tail90 = the
+ *  straight tails; rc = the bend radius. Vertices are where two centre lines meet (as closedTie). */
+export function crossTie(P, v0, half, end, tail135, tail90, rc) {
+  const e135 = tail135 + rc * Math.tan(67.5 * Math.PI / 180), e90 = tail90 + rc, x135 = end * (half + Math.SQRT2 * rc), s = Math.SQRT1_2;
+  return [P(x135 - end * e135 * s, v0 + e135 * s), P(x135, v0), P(-end * half, v0), P(-end * half, v0 + e90)];
 }

@@ -53,5 +53,32 @@ await part('slab layers', async () => {
   near(go(420).ty.d, 200 - 25 - 25 - 8, 1e-9, 'the top y bars lie inside the 25 mm top x bars'); near(go(550).bx.min, 0.0018 * 1000 * 200, 1e-9, 'least steel 0.0018 for fy 550 too');
 });
 
+await part('a slab with too much steel', async () => {
+  const PM = await load('frame/plate-mesh.js'), SD = await load('frame/slab-design.js'), { t } = await load('i18n.js'), b = (d, s) => ({ d, s });
+  // a cantilever strip of 4 m, 150 mm thick, f'c 21, fy 420: 25 mm bars at 100 across the top
+  const run = (p, topY, h = 150) => {
+    const json = { format: FM.FORMAT, version: FM.VERSION, nodes: [], materials: [{ id: 'c', E: 21500, G: 10750, rho: 0 }], sections: [], members: [], supports: [], cases: [], combos: [] };
+    PM.slabPlates(json, { id: 's', outline: [[0, 0], [2000, 0], [2000, 4000], [0, 4000]], z: 0, t: h, material: 'c', size: 250 });
+    json.supports = json.nodes.filter((q) => q.y < 1).map((q) => ({ node: q.id, fix: RIGID }));
+    json.cases = [{ id: 'q', kind: 'live', loads: json.plates.map((q) => ({ type: 'area', plate: q.id, dir: 'Z', p: -p / 1000 })) }]; json.combos = [{ id: 'U', factors: [{ case: 'q', f: 1 }], limit: 'strength' }];
+    const { model } = FM.cleanFrame(json), r = SD.slabDesign(model, FS.solveFrame(model), { h, cover: 25, fc: 21, fy: 420, bottomX: b(10, 150), bottomY: b(10, 150), topX: b(10, 150), topY });
+    return { r, ty: r.max.ty, list: SD.slabProblems(r, { t }).filter((x) => x.id.startsWith('concrete.slab:ty')) };
+  };
+  // d = 150 − 25 − 10 − 12.5 = 102.5, As = 4909. Were it yielding it would not balance: 0.85 · 21 · 1000 · 0.85 c = 4909 · 600 (102.5 − c) / c gives c = 74.2 mm,
+  // εt = 0.003 (102.5 − c) / c = 0.00114 < εty, so φ = 0.65; Mn = 15 172 · c · (102.5 − 0.425 c) = 79.9 kN·m and φMn = 51.9
+  const c = (-2945400 + Math.sqrt(2945400 ** 2 + 4 * 15172.5 * 2945400 * 102.5)) / (2 * 15172.5), phiMn = 0.65 * 15172.5 * c * (102.5 - 0.425 * c) / 1e6;
+  const bad = run(8.5, b(25, 100)), M = bad.ty.Mu;
+  near(bad.ty.phiMn, phiMn, 0.3, 'φMn by hand'); ok(M > phiMn && bad.ty.req / bad.ty.prov < 0.8, 'the areas alone would pass it: ' + bad.ty.req / bad.ty.prov);
+  near(bad.ty.ratio, M / phiMn, 0.01, 'its ratio is Mu / φMn'); ok(bad.r.util === bad.ty.ratio && bad.r.checks[0].ratio < 1, 'which governs, the shear passing');
+  ok(bad.list.map((x) => x.code).join() === 'concrete.slab-flexure,concrete.slab-tension' && bad.list[0].text.includes('φMn ' + Math.round(bad.ty.phiMn * 10) / 10), 'both faults are told: ' + bad.list.map((x) => x.text).join(' '));
+  // strong enough, but the bars do not stretch as 7.3.3.1 asks: the ratio stays that of the strength
+  const weak = run(4, b(25, 100));
+  near(weak.ty.ratio, weak.ty.Mu / phiMn, 0.01, 'half the load'); ok(weak.ty.ratio < 1 && weak.ty.over && weak.list.map((x) => x.code + x.clause).join() === 'concrete.slab-tensionACI 318-19 7.3.3.1', 'only the tension control is missing');
+  ok(!run(0.0001, b(25, 100)).ty.over, 'a layer with no moment to speak of is left alone');
+  // an ordinary slab: by the areas, as before
+  const good = run(4, b(16, 150)); ok(!good.ty.over && !good.list.length && good.ty.ratio === Math.max(good.ty.req, good.ty.min) / good.ty.prov, 'an ordinary slab is judged by its areas: ' + good.ty.ratio);
+  ok(run(8.5, b(12, 200)).list.map((x) => x.code).join() === 'concrete.slab-flexure', 'too little steel is one fault');
+});
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

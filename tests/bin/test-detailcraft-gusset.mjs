@@ -74,7 +74,7 @@ near(joint('HSS8x4x1/4', { tube: 1 }).b.parts.find((p) => p.role === 'Plate in t
 
 // told or refused
 {
-  const say = (params, o) => { const { b, id } = joint('HSS6x6x1/4', { tube: 1, ...params }, o); return text(b, id.j); };
+  const say = (params, o) => { const { b, id } = joint('HSS6x6x1/4', { tube: 1, grade: '8.8', ...params }, o); return text(b, id.j); };
   ok(/160 mm wide: it needs 164.4 mm/.test(say({ tubeW: 160 })), 'a plate too narrow for both walls: ' + say({ tubeW: 160 }));
   ok(/25 mm from the edge of a plate, less than 1.2 d0 = 26.4/.test(say({ tubeEnd: 25 })), 'the gusset\'s edge by the tube: ' + say({ tubeEnd: 25 }));
   ok(/25 mm from the edge/.test(say({ braceEdge: 25 })) && /45/.test(say({ bracePitch: 45 })) && /50/.test(say({ tubeGauge: 50 })), 'edges and pitches both ways');
@@ -114,7 +114,7 @@ const onPlate = (o = {}, params = {}) => {
   const [f] = Fd.fieldTypes(m.state, b, k);
   ok(f.places[0].a === k.asmMark.get(id.g) && f.places[0].b === k.asmMark.get(id.b) && f.plates.length === 2, 'the site detail joins the beam and the brace');
   ok(!Cn.gussetsFor(m.state, [id.p, id.b]).length, 'an end is taken once');
-  const told = (o, p) => { const q = onPlate(o, p); return text(q.b, q.id.j); };
+  const told = (o, p) => { const q = onPlate(o, { grade: '8.8', ...p }); return text(q.b, q.id.j); };
   ok(/5 mm past the tube's end/.test(told({ top: 2015 })), 'the tube 5 mm into the plate: ' + told({ top: 2015 }));
   ok(/20 mm from the edge/.test(told({}, { tubeGauge: 260, tubeW: 340 })), 'bolts 130 off, 20 from its edge: ' + told({}, { tubeGauge: 260, tubeW: 340 }));
   ok(/11 mm from the middle/.test(told({ y: 0 })) && /15 mm from the middle/.test(told({}, { tubeT: 20 })), 'not beside the plate: refused, with the distance it takes: ' + told({ y: 0 }));
@@ -159,6 +159,21 @@ const onPlate = (o = {}, params = {}) => {
   const { m, id } = joint('HSS6x6x1/4', {}), tool = Object.fromEntries(Ag.detailTools({ model: () => m, built: () => build(m.state), marks: () => Mk.markParts(build(m.state)), busy: () => null }).map((x) => [x.name, x]));
   const r = tool.connection_set.run({ ids: [id.j], params: { tube: 1, tubeCols: 3, bogus: 1 } });
   ok(r.params[id.j].tube === 1 && r.params[id.j].tubeCols === 3 && r.ignored.join() === 'bogus' && !r.problems.length && build(m.state).bolts.filter((x) => x.conn === id.j).length === 9, 'connection_set: 3 rows of 3, only the unknown name ignored: ' + r.ignored.join());
+}
+
+// a gusset away from the model's origin, across the gusset's plane: the bolts still go from the brace toward the gusset (the side was
+// read from the joint's place in the model, not from the joint: bolts hung outside the steel on one side of the origin)
+for (const y of [0, 5000, -5000]) {
+  const m = new Md.Model(Md.starterState('Example'));
+  let j;
+  m.change('make', (tx) => {
+    const c = tx.addMember({ type: 'column', profile: 'W14x68', start: [0, y, 0], end: [0, y, 5000] });
+    const br = tx.addMember({ type: 'brace', profile: 'L4x4x3/8', start: [0, y, 500], end: [4000, y, 3500] });
+    tx.addConnection({ type: 'baseplate', column: c });
+    j = tx.addConnection({ type: 'gusset', brace: br, end: 'start', support: c });
+  });
+  const b = build(m.state), bolts = b.bolts.filter((x) => x.conn === j);
+  ok(bolts.length > 1 && through(b, j), 'bolted angle brace at y = ' + y + ': every bolt goes through the angle and the gusset');
 }
 
 // a gusset that does not use it: nothing in the file, the same rectangle and weld

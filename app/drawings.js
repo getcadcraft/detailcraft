@@ -9,6 +9,7 @@
  *   rooms with the sheet (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
  *   block (beside paper): 'corner' (the default) or 'side', the title block down the right side (sideblock.js); SHEET.w is then what is left of it.
+ *   office (beside paper): the office's name, address lines and drawn by for the title blocks, as office.js keeps them.
  *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
  *
@@ -39,26 +40,34 @@
  * Not drawn: hidden-line removal (outlines overlap), bolts (listed, their holes drawn).
  */
 import { textWidth } from './pdf.js';
-import { frame, toWorld, toLocal, dot, add, sub, mul, len, endX } from './geom.js';
+import { frame, toWorld, toLocal, dot, add, sub, mul, len, endX, norm, cross } from './geom.js';
 import { faceThickness, getProfile } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
-import { cloudBase } from './issues.js';
+import { cloudBase, contentHash } from './issues.js';
 import { paperOf, paperName, DEFAULT_PAPER } from './paper.js';
 import { rowH, rowV, spacings } from './dimrows.js';
+import { dimStyle, withDims, offNotes, spread as far } from './dim-style.js';
+import { tracker, applyEdits, sigOf } from './dim-adjust.js';
 import { t } from './i18n.js';
-import { sideBlock, withStrip } from './sideblock.js';
+import { sideBlock, withStrip, fitText } from './sideblock.js';
 import { fieldTypes } from './field-details.js';
-import { viewOf } from './solidview.js';
+import { viewOf, partSolid } from './solidview.js';
+import { freeRoom } from './freeroom.js';
 import { dimRec } from './dwgout.js';
 import { worldCorners, worldLoops, tessellate } from './plate.js';   // FX.852
-import { filletLoop, pushNotch } from './cope.js';
+import { filletLoop, pushNotch, copeIn, copeSloped } from './cope.js';
 import { rolledPoint, stations, straight, alongPart, cutLength } from './curve.js';   // a member rolled to an arc
 import { formed, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { paintArea } from './report.js';
+import { endCutNotes } from './end-cut.js';
+import { edgeWeldPath } from './edge-weld.js';   // FX.1358
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
+import { lenText, sizeText, tenthText, plateText, unitText, weightText, headText, ftin } from './sheet-units.js';   // detailcraft#46
 import { cellKey } from './cells.js';
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
+import { holeSize, slotDir, slotForm, slotRing, wallOf } from './slot.js';
+import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
 export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
@@ -67,7 +76,8 @@ export const SCALES = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 
 export const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
 const ratio = (n) => '1:' + n;
 const fmt = (v) => String(Math.round(v));
-const fmt1 = (v) => String(Math.round(v * 10) / 10);
+const fmt1 = (v) => String(Math.round(v * 10) / 10);   // angles
+const wsz = (v) => (ftin() ? sizeText(v) : String(v));   // a weld's size as given in mm, or in inches
 const PLAN_BAND = 1000;   // an elevation's depth is a setting now (elevdepth.js, DC.132)
 let AREA = { x0: 15, x1: 405, y0: 58, y1: 270 };        // drawing area above the title block band
 function usePaper(key, block) {
@@ -86,8 +96,9 @@ const STYLE = {
 export function sheetBuilder() {
   const items = [], dims = [], labels = [], regions = [];
   let nDim = 0;   // the dimensions drawn: each one's pieces carry its number (o.dim), its line what it measures (o.dimRec), for dwgout.js
+  const track = tracker(items, dims);   // which items make each dimension (dim-adjust.js): it can be moved or hidden
   const S = {
-    items, dims, labels, regions,
+    items, dims, labels, regions, track,
     /** Where a part or footing is drawn (paper points), for revision clouds (0.4 D19). key 'part:<id>' / 'footing:<id>'. */
     region(key, pts) {
       if (!pts.length) return;
@@ -95,54 +106,62 @@ export function sheetBuilder() {
       regions.push({ key, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
     },
     P(pts, o = {}) { if (pts.length >= 2) items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) }); },
-    T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: String(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRow ? { dimRow: o.dimRow } : {}) }); },
+    T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: unitText(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRow ? { dimRow: o.dimRow } : {}) }); },
     C(c, r, o = {}) { items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null, fill: !!o.fill }); },
     rect(x0, y0, x1, y1, o = {}) { S.P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { ...o, closed: true }); },
     /** Horizontal dimension from paper x1 to x2, dimension line at paper y, extension lines from `from`. */
     dimH(x1, x2, y, from, value, view, out = 0, avoid = null) {
+      track.begin(view, 'h', from, 'd' + sigOf([value]));
       const sg = y < from ? -1 : 1, dim = ++nDim, thin = { ...STYLE.thin, dim };
       S.P([[x1, from], [x1, y + sg * 1.5]], thin); S.P([[x2, from], [x2, y + sg * 1.5]], thin);
       S.P([[x1, y], [x2, y]], { ...thin, dimRec: dimRec('h', from, value, x2 - x1) });
       for (const x of [x1, x2]) S.P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35, dim });
-      const label = fmt(value), tw = textWidth(label, 2.2), fits = Math.abs(x2 - x1) >= tw + 1;
+      const H = dimStyle().h, label = lenText(value), tw = textWidth(label, H), fits = Math.abs(x2 - x1) >= tw + 1;
       // too short for its figure: the figure goes outside the end nearer the chain's end
       const tx = fits || !out ? (x1 + x2) / 2 : out < 0 ? Math.min(x1, x2) - tw / 2 - 1.2 : Math.max(x1, x2) + tw / 2 + 1.2;
-      let ty = y + (fits || out ? 0.8 : -3.2);
+      let ty = y + (fits || out ? far(0.8) : -far(3.2));
       // in a chain, a figure that would sit on the one before steps away from the drawing (small sheets, close holes)
-      if (avoid) { for (let i = 0; i < 3 && avoid.some((b) => overlap(b, textBox(label, tx, ty, 2.2, { align: 'center' }))); i++) ty += sg * 2.8; avoid.push(textBox(label, tx, ty, 2.2, { align: 'center' })); }
-      S.T(label, tx, ty, 2.2, { align: 'center', dim });
+      if (avoid) { for (let i = 0; i < 3 && avoid.some((b) => overlap(b, textBox(label, tx, ty, H, { align: 'center' }))); i++) ty += sg * far(2.8); avoid.push(textBox(label, tx, ty, H, { align: 'center' })); }
+      S.T(label, tx, ty, H, { align: 'center', dim });
       dims.push({ dir: 'h', value: Math.round(value), view });
+      track.end();
     },
     dimV(y1, y2, x, from, value, view, out = 0, avoid = null) {
+      track.begin(view, 'v', from, 'd' + sigOf([value]));
       const sg = x < from ? -1 : 1, dim = ++nDim, thin = { ...STYLE.thin, dim };
       S.P([[from, y1], [x + sg * 1.5, y1]], thin); S.P([[from, y2], [x + sg * 1.5, y2]], thin);
       S.P([[x, y1], [x, y2]], { ...thin, dimRec: dimRec('v', from, value, y2 - y1) });
       for (const y of [y1, y2]) S.P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35, dim });
-      const label = fmt(value), tw = textWidth(label, 2.2), fits = Math.abs(y2 - y1) >= tw + 1;
+      const H = dimStyle().h, label = lenText(value), tw = textWidth(label, H), fits = Math.abs(y2 - y1) >= tw + 1;
       const ty = fits || !out ? (y1 + y2) / 2 : out < 0 ? Math.min(y1, y2) - tw / 2 - 1.2 : Math.max(y1, y2) + tw / 2 + 1.2;
-      let tx = x - 0.8;
+      let tx = x - far(0.8);
       const o = { align: 'center', rot: Math.PI / 2, dim };
-      if (avoid) { for (let i = 0; i < 3 && avoid.some((b) => overlap(b, textBox(label, tx, ty, 2.2, o))); i++) tx += sg * 2.8; avoid.push(textBox(label, tx, ty, 2.2, o)); }
-      S.T(label, tx, ty, 2.2, o);
+      if (avoid) { for (let i = 0; i < 3 && avoid.some((b) => overlap(b, textBox(label, tx, ty, H, o))); i++) tx += sg * far(2.8); avoid.push(textBox(label, tx, ty, H, o)); }
+      S.T(label, tx, ty, H, o);
       dims.push({ dir: 'v', value: Math.round(value), view });
+      track.end();
     },
     /** A chain of horizontal dimensions through model positions `vals` (sorted), mapped by `X`, plus the overall. */
     chainH(vals, X, y, from, step, view) {
       if (vals.length < 2) return;
+      track.begin(view, 'h', from, 'c' + sigOf(vals));
       const mid = (vals[0] + vals[vals.length - 1]) / 2;
       const avoid = [];
       if (vals.length > 2) for (let i = 1; i < vals.length; i++) S.dimH(X(vals[i - 1]), X(vals[i]), y, from, vals[i] - vals[i - 1], view, (vals[i - 1] + vals[i]) / 2 < mid ? -1 : 1, avoid);
       S.dimH(X(vals[0]), X(vals[vals.length - 1]), vals.length > 2 ? y + step : y, from, vals[vals.length - 1] - vals[0], view);
+      track.end();
     },
     chainV(vals, Y, x, from, step, view) {
       if (vals.length < 2) return;
+      track.begin(view, 'v', from, 'c' + sigOf(vals));
       const mid = (vals[0] + vals[vals.length - 1]) / 2;
       const avoid = [];
       if (vals.length > 2) for (let i = 1; i < vals.length; i++) S.dimV(Y(vals[i - 1]), Y(vals[i]), x, from, vals[i] - vals[i - 1], view, (vals[i - 1] + vals[i]) / 2 < mid ? -1 : 1, avoid);
       S.dimV(Y(vals[0]), Y(vals[vals.length - 1]), vals.length > 2 ? x + step : x, from, vals[vals.length - 1] - vals[0], view);
+      track.end();
     },
     /** What a row of dimrows.js draws with, its figures counted in `view`. */
-    row: (dir, view) => ({ P: S.P, T: S.T, rec: (value, extra) => dims.push({ dir, value, view, ...extra }), dim: (d, from, line, a, b, value) => ({ dim: ++nDim, dimRow: { ...dimRec(d, from, value, b - a), line, a, b } }) }),
+    row: (dir, view) => ({ P: S.P, T: S.T, rec: (value, extra) => dims.push({ dir, value, view, ...extra }), dim: (d, from, line, a, b, value) => ({ dim: ++nDim, dimRow: { ...dimRec(d, from, value, b - a), line, a, b } }), begin: (d, from, sig) => track.begin(view, d, from, sig), end: track.end }),
     label(s, x, y, h = 2.2, o = {}) { S.T(s, x, y, h, o); labels.push(s); S.taken.push(textBox(s, x, y, h, o)); },
     /**
      * Places a label at the first candidate [x, y, o] clear of the labels placed before and of the lines drawn. With none,
@@ -196,8 +215,8 @@ export function sheetBuilder() {
      * stands from the arrow, more than usual.
      */
     weldSymbol(tip, size, { allAround = false, both = false, pending = false, tail = '', cjp = null, pjp = null, reach = 5, lift = 0, dir: want = 1 } = {}) {
-      const g = [cjp, pjp].find((q) => q?.angle) || null, root = g && (cjp || g.root > 0) ? fmt1(g.root) : '', gw = g ? Math.max(4, (textWidth(root, 1.8) + 0.5) * 2.2) : 0;   // gw: how wide the bevel is drawn, its root opening inside it
-      const se = pjp?.depth ? fmt1(pjp.depth) + '(' + (pjp.throat ? fmt1(pjp.throat) : '?') + ')' : '', sw = se ? textWidth(se, 2) + 1 : 0;
+      const g = [cjp, pjp].find((q) => q?.angle) || null, root = g && (cjp || g.root > 0) ? tenthText(g.root) : '', gw = g ? Math.max(4, (textWidth(root, 1.8) + 0.5) * 2.2) : 0;   // gw: how wide the bevel is drawn, its root opening inside it
+      const se = pjp?.depth ? tenthText(pjp.depth) + '(' + (pjp.throat ? tenthText(pjp.throat) : '?') + ')' : '', sw = se ? textWidth(se, 2) + 1 : 0;
       const fillet = !cjp && !pjp && !(pending && !size), note = [cjp ? 'CJP' : '', pending ? t('sheet.weld.tbd') : '', tail].filter(Boolean).join(' ');
       const run = g ? 10 + gw + sw : fillet ? 14 : 6, far = reach + run + (note ? 3.2 + textWidth(note, 2) : 0), over = g?.double ? 7 : g || (both && fillet) ? 3.2 : note ? 2 : 0.5;
       const box = (d, up) => ({ x0: tip[0] + Math.min(d * reach, d * far) - 0.5, x1: tip[0] + Math.max(d * reach, d * far) + 0.5, y0: tip[1] + up - (g ? 7 : 3.2), y1: tip[1] + up + over });
@@ -227,7 +246,7 @@ export function sheetBuilder() {
         else if (cjp && !g.double) S.P([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [t0 + gw / 2 - Math.cos(i * Math.PI / 8) * 1.8, ky + Math.sin(i * Math.PI / 8) * 1.8]), { w: 0.18 });
       } else if (fillet) for (const sg of both ? [-1, 1] : [-1]) {
         S.P([[t0, ky], [t0, ky + sg * 2.6], [t0 + 2.6, ky]], { w: 0.18, closed: true });
-        S.T(String(size), t0 - 0.8, sg < 0 ? ky - 2.4 : ky + 0.8, 2, { align: 'right' });
+        S.T(wsz(size), t0 - 0.8, sg < 0 ? ky - 2.4 : ky + 0.8, 2, { align: 'right' });
       }
       if (note) weldTail(S, [rx, ky], dir, note);
       S.taken.push(box(dir, up), ...(g ? [0.4, 0.6, 0.8].map((f) => spot(f, dir, up)) : []));   // and a groove's broken leader
@@ -247,9 +266,9 @@ function weldTail(S, [x, y], dir, text) {
 const weldLook = (w) => ({ allAround: !!w.allRound, both: !!w.both, pending: !!w.pending, ...(w.kind === 'cjp' ? { cjp: w.groove || {} } : w.kind === 'pjp' ? { pjp: w.groove } : {}) });
 /** A weld in words for the notes. */
 function weldWords(w, marks) {
-  const g = w.groove, say = { size: w.size, where: w.where.toLowerCase(), between: w.between.map((id) => marks.partMark.get(id)).join(' ' + t('sheet.weld.to') + ' ') };
-  if (w.kind === 'cjp') return t('sheet.weld.cjp', { ...say, how: t('sheet.weld.cjp.' + (!g ? 'wps' : g.double ? 'double' : g.bar ? 'bar' : 'gouge'), g ? { angle: fmt(g.angle), root: fmt1(g.root) } : {}) });
-  if (w.kind === 'pjp') return t(w.pending ? 'sheet.weld.pjp.pending' : g.double ? 'sheet.weld.pjp.double' : 'sheet.weld.pjp', { ...say, s: fmt1(g.depth), e: fmt1(g.throat), angle: fmt(g.angle), root: g.root > 0 ? t('sheet.weld.pjp.root', { root: fmt1(g.root) }) : '' });
+  const g = w.groove, say = { size: wsz(w.size), where: w.where.toLowerCase(), between: w.between.map((id) => marks.partMark.get(id)).join(' ' + t('sheet.weld.to') + ' ') };
+  if (w.kind === 'cjp') return t('sheet.weld.cjp', { ...say, how: t('sheet.weld.cjp.' + (!g ? 'wps' : g.double ? 'double' : g.bar ? 'bar' : 'gouge'), g ? { angle: fmt(g.angle), root: tenthText(g.root) } : {}) });
+  if (w.kind === 'pjp') return t(w.pending ? 'sheet.weld.pjp.pending' : g.double ? 'sheet.weld.pjp.double' : 'sheet.weld.pjp', { ...say, s: tenthText(g.depth), e: tenthText(g.throat), angle: fmt(g.angle), root: g.root > 0 ? t('sheet.weld.pjp.root', { root: tenthText(g.root) }) : '' });
   return t(w.pending ? 'sheet.weld.pending' : 'sheet.weld', say);
 }
 /** A text in lines no wider than w mm at height h, broken between words; the lines after the first are set in. */
@@ -417,6 +436,8 @@ function edgeDist(p, poly) {
   }
   return best;
 }
+let ASM_DIMS = 'all';             // what assembly drawings dimension: 'all', or 'plates' = where the attached parts go, the holes being on each part's drawing
+let ASM_3D = true;                // a 3D view on assembly drawings with room for one
 let HIDDEN = true;                // hidden-line removal on (drawingSet's hiddenLines; off only to compare in tests)
 /** Draws a polyline with its runs behind occluders left out (hidden = null) or in the hidden style. */
 function drawHidden(S, pts, style, closed, occluders, hidden) {
@@ -442,6 +463,7 @@ function boxCorners(part, t0 = 0, t1 = part.length) {
 export function holeSpot(p, h) {
   if (h.face === 'plate') return { u: h.y, v: 0, axis: 'v', t: p.t, steel: p.t };
   if (h.face === 'web') {
+    const one = wallOf(p, h); if (one) return { u: one.u, v: h.y, axis: 'u', t: one.t, steel: one.t };   // a tube drilled through one wall
     const u = p.kind === 'C' ? -p.bf / 2 + p.tw / 2 : p.kind === 'L' ? -p.b / 2 + p.t / 2 : 0, t = p.kind === 'CHS' ? p.D : faceThickness(p, 'web');
     return { u, v: h.y, axis: 'u', t, steel: p.kind === 'RHS' || p.kind === 'CHS' ? 2 * p.t : t };
   }
@@ -451,13 +473,15 @@ export function holeSpot(p, h) {
 /** A hole's center (world), axis (world, unit) and the thickness it goes through. */
 export function holeGeom(part, h) {
   const s = holeSpot(part.profile, h);
-  return { c: toWorld(part.frame, h.x, s.u, s.v, part.voff), axis: part.frame[s.axis], t: s.t, d: h.d };
+  const f = part.frame;
+  return { c: toWorld(f, h.x, s.u, s.v, part.voff), axis: f[s.axis], t: s.t, d: h.d, ...(h.slot ? { run: h.slot.run, along: (([c, q]) => add(mul(f.x, c), mul(h.face === 'web' ? f.v : f.u, q)))(slotDir(h)) } : {}) };
 }
 
 function frameOfSheet(S) { S.rect(10, 10, SHEET.w - 10, SHEET.h - 10, STYLE.thick); }
 
-function titleBlock(S, tb) {
+function titleBlock(S, tb, office) {
   const x0 = SHEET.w - 170, y0 = 10, x1 = SHEET.w - 10, y1 = 52, mid = SHEET.w - 90;
+  const box = office.name || office.address.length ? x1 - OFFICE_BOX : x1;   // the office's name and address take the right end of the rows
   S.rect(x0, y0, x1, y1, STYLE.thick);
   S.T(tb.title, x0 + 2, y1 - 6, 3.6, { bold: true });
   if (tb.subtitle || tb.project) S.T([tb.subtitle, ...(tb.project || [])].filter(Boolean).join('   '), x0 + 2, y1 - 10.5, 2.2);   // tb.project: the project's name, client and drawn by (SC.7, SuperCad Studio's export set)
@@ -465,18 +489,27 @@ function titleBlock(S, tb) {
   S.P([[x0, y1 - 12.5], [x1, y1 - 12.5]], STYLE.thin);
   rows.forEach((r, i) => {
     const y = y1 - 12.5 - (i + 1) * 8.5;
-    S.P([[x0, y], [x1, y]], STYLE.thin);
-    S.T(r[0], x0 + 2, y + 5.6, 1.8); S.T(r[1] || '', x0 + 2, y + 1.6, 2.6, { bold: i === 0 });
-    S.T(r[2], mid + 2, y + 5.6, 1.8); S.T(r[3] || '', mid + 2, y + 1.6, 2.6);
+    S.P([[x0, y], [i < rows.length - 1 ? box : x1, y]], STYLE.thin);
+    // beside the office's box a long value (a model's name) is written smaller, never into the box
+    const [name, nh] = box < x1 ? fitText(r[1], 2.6, mid - x0 - 3, i === 0) : [r[1] || '', 2.6], [value, vh] = box < x1 ? fitText(r[3], 2.6, box - mid - 3) : [r[3] || '', 2.6];
+    S.T(r[0], x0 + 2, y + 5.6, 1.8); S.T(name, x0 + 2, y + 1.6, nh, { bold: i === 0 });
+    S.T(r[2], mid + 2, y + 5.6, 1.8); S.T(value, mid + 2, y + 1.6, vh);
   });
   S.P([[mid, y0 + 2.5], [mid, y1 - 12.5]], STYLE.thin);
-  S.T(t('sheet.tb.footer'), x0 + 2, y0 + 1, 1.7);
+  const dateRow = y1 - 12.5 - rows.length * 8.5;
+  if (box < x1) officeBox(S, [box, dateRow, x1, y1 - 12.5], office);
+  if (tb.drawnBy) {   // who drew it, beside the date
+    const [value, h] = fitText(tb.drawnBy, 2.6, mid - x0 - 43);
+    S.P([[x0 + 40, dateRow], [x0 + 40, dateRow + 8.5]], STYLE.thin);
+    S.T(t('sheet.side.drawn'), x0 + 42, dateRow + 5.6, 1.8); S.T(value, x0 + 42, dateRow + 1.6, h);
+  }
+  S.T(t(ftin() ? 'sheet.tb.footer.ft' : 'sheet.tb.footer'), x0 + 2, y0 + 1, 1.7);
 }
 
 /** The same down the right side, with the revisions, where the sheet stands in its approval, and boxes to sign. */
-function sideTitle(S, tb, log, hash, ptb) {
+function sideTitle(S, tb, log, hash, ptb, office) {
   const last = log[log.length - 1], status = !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
-  sideBlock(S, SHEET, { title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
+  sideBlock(S, SHEET, { office, title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
     rows: [[t('sheet.tb.scale'), tb.scale], [t('sheet.tb.date'), tb.date], [t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.sheet'), tb.sheet]], number: [t('sheet.tb.drawing'), tb.number] });
 }
 
@@ -643,7 +676,7 @@ function drawPrims(S, prims, M, s) {
     const key = pr.part ? pr.part.id : pr.footing.id;
     if (done.has(key)) continue;
     done.add(key);
-    const text = pr.part ? pr.tag + ' ' + pr.part.profileName : pr.tag;
+    const text = pr.part ? pr.tag + ' ' + plateText(pr.part.profileName) : pr.tag;
     if (pr.along) {
       const a = M(pr.along[0]), b = M(pr.along[1]);
       let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -717,9 +750,9 @@ export function planSheet(state, built, marks, level, i) {
   if (gx.length > 1) S.chainH(gx.map((g) => g.at), (v) => M([v, 0])[0], py1 + 19, py1 + 15, 7, 'grids');
   if (gy.length > 1) S.chainV(gy.map((g) => g.at), (v) => M([0, v])[1], px0 - 19, px0 - 15, -7, 'grids');
   drawPrims(S, prims, M, s);
-  S.T(t('sheet.plan.title', { level: level.name }) + ' (' + (level.z >= 0 ? '+' : '') + fmt(level.z) + ')  ' + ratio(s), AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });
-  S.T(t('sheet.plan.sub', { below: fmt(below), above: fmt(above) }), AREA.x0 + 2, AREA.y1 + 3.5, 2);
-  return { id: 'plan:' + level.name, kind: 'plan', title: t('sheet.plan.title', { level: level.name }), scale: ratio(s), S, sortKey: i };
+  S.T(t('sheet.plan.title', { level: level.name }) + ' (' + (level.z >= 0 ? '+' : '') + lenText(level.z) + ')  ' + ratio(s), AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });
+  S.T(t('sheet.plan.sub', { below: lenText(below), above: lenText(above) }), AREA.x0 + 2, AREA.y1 + 3.5, 2);
+  return { id: 'plan:' + level.name, kind: 'plan', title: t('sheet.plan.title', { level: level.name }), scale: ratio(s), S, sortKey: i, at: { M, lo: view.lo, hi: view.hi } };
 }
 
 export function elevationSheet(state, built, marks, grid, axis, i) {
@@ -757,7 +790,7 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
   drawPrims(S, prims, M, s);
   const from = isY ? t('sheet.elev.from-y') : t('sheet.elev.from-x');
   S.T(t('sheet.elev.title', { grid: grid.label }) + '  ' + ratio(s), AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });
-  S.T(t('sheet.elev.sub', { grid: grid.label, from, band: fmt(depth) }), AREA.x0 + 2, AREA.y1 + 3.5, 2);
+  S.T(t('sheet.elev.sub', { grid: grid.label, from, band: lenText(depth) }), AREA.x0 + 2, AREA.y1 + 3.5, 2);
   return { id: 'elevation:' + axis + ':' + grid.label, kind: 'elevation', title: t('sheet.elev.title', { grid: grid.label }), scale: ratio(s), S, sortKey: i };
 }
 
@@ -769,7 +802,7 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
  * Local coordinates [x, u, v]: x along the main part from its cut start, (u, v) from its section center. A rolled main part (curve.js) is taken
  * as cut, before rolling: x is measured along its center line, as on its own shop drawing, and what is welded on moves along with it, unstretched.
  */
-export function assemblyGeometry(built, marks, mainId) {
+export function assemblyGeometry(built, marks, mainId, edgeWelds = []) {
   const asBuilt = built.byId.get(mainId), main = straight(asBuilt);
   const subs = built.parts.filter((p) => p.id !== mainId && marks.asmOf.get(p.id) === mainId);
   const f = main.frame;
@@ -782,7 +815,7 @@ export function assemblyGeometry(built, marks, mainId) {
   const on = (p, q) => (shift.has(p) ? [q[0] + shift.get(p), q[1], q[2]] : q);
   const boxes = subs.map((p) => ({ part: p, pts: boxCorners(p).map((q) => on(p, loc(q))), mark: marks.partMark.get(p.id), center: on(p, middle(p)) }));
   const holes = [];
-  for (const p of [main, ...subs]) for (const h of p.holes) { const g = holeGeom(p, h); holes.push({ part: p, c: on(p, loc(g.c)), a: dir(g.axis), t: g.t, d: g.d }); }
+  for (const p of [main, ...subs]) for (const h of p.holes) { const g = holeGeom(p, h); holes.push({ part: p, conn: h.conn || p.conn || null, c: on(p, loc(g.c)), a: dir(g.axis), t: g.t, d: g.d, size: holeSize(h), ...(g.run ? { run: g.run, along: dir(g.along) } : {}) }); }
   const conns = new Set(subs.map((p) => p.conn).filter(Boolean));
   const bolts = built.bolts.filter((b) => conns.has(b.conn) || conns.has(b.also));
   const ids = new Set([mainId, ...subs.map((p) => p.id)]);
@@ -790,21 +823,55 @@ export function assemblyGeometry(built, marks, mainId) {
   const pd = face ? faceSection(main.profile.t, -main.profile.b / 2, main.profile.b / 2) : main.profile;
   const all = [[0, -pd.width / 2, -pd.depth / 2], [main.length, pd.width / 2, pd.depth / 2], ...boxes.flatMap((b) => b.pts)];
   const ext = [0, 1, 2].map((k) => [Math.min(...all.map((p) => p[k])), Math.max(...all.map((p) => p[k]))]);
-  return { main, subs, boxes, holes, bolts, welds, ext, face, section: pd };
+  const edge = edgeWelds.filter((w) => ids.has(w.on)).map((w) => { const p = built.byId.get(w.on), q = p && edgeWeldPath(p, w); return q && { size: w.size, length: q.length, side: w.side, tip: loc(q.mid), mark: marks.partMark.get(w.on) }; }).filter(Boolean);   // FX.1358
+  return { main, subs, boxes, holes, bolts, welds, edge, ext, face, section: pd };
 }
 /** A plate's cross-section seen along it, for the face-on assembly views: t wide, from v = lo to hi. */
 const faceSection = (t, lo, hi) => ({ kind: 'PL', width: t, depth: hi - lo, t, loops: [[[-t / 2, lo], [t / 2, lo], [t / 2, hi], [-t / 2, hi]]] });
 
 /** A row of heights beside a view and the overall height after it. */
-function sideRow(S, vals, at, line, from, view) {
+function sideRow(S, all, at, line, from, view) {
+  const D = dimStyle(), vals = D.heights ? all : all.length ? [all[0], all[all.length - 1]] : all;   // heights left out: the overall only
   if (vals.length < 2) return;
   const sg = line < from ? -1 : 1;
-  const end = vals.length > 2 ? rowV(S.row('v', view), { vals, at, line, from, ord: 'need' }) : line - sg * 5;
-  S.dimV(at(vals[0]), at(vals[vals.length - 1]), end + sg * 5, vals.length > 2 ? end + sg * 0.5 : from, vals[vals.length - 1] - vals[0], view);
+  const end = vals.length > 2 ? rowV(S.row('v', view), { vals, at, line, from, ord: 'need' }) : line - sg * far(5);
+  const by = S.track.conns;
+  S.track.using(null);   // the overall measures the steel, not a connection
+  if (D.overall) S.dimV(at(vals[0]), at(vals[vals.length - 1]), end + sg * far(5), vals.length > 2 ? end + sg * 0.5 : from, vals[vals.length - 1] - vals[0], view);
+  S.track.using(by);
 }
 
-export function assemblySheet(built, marks, row, i) {
-  const G = assemblyGeometry(built, marks, row.ids[0]);
+/**
+ * The whole assembly seen from its start, front and top, in the largest room left on the sheet; none when it would be too small to
+ * help. Put on last, so nothing else moves, and left out of the sheet's content hash (the other views show what changes).
+ */
+function view3d(S, G) {
+  const { main, subs, face } = G, f = main.frame, [x, front, up] = face ? [f.x, f.v, f.u] : [f.x, mul(f.u, -1), f.v];
+  const N = norm(add(add(mul(x, -0.55), front), mul(up, 0.6))), U = norm(sub(up, mul(N, dot(up, N)))), R = cross(U, N), o = f.o;
+  const solids = [main, ...subs].map(partSolid);   // as it leaves the shop: its bolts and rods are put in on site
+  const pts = solids.flatMap((s) => s.faces.flatMap((q) => q.loops[0])).map((p) => sub(p, o)), at = (d) => { const v = pts.map((p) => dot(p, d)); return [Math.min(...v), Math.max(...v)]; };
+  const [x0, x1] = at(R), [y0, y1] = at(U), w = x1 - x0, h = y1 - y0, scaleFor = (rw, rh) => SCALES.find((n) => w / n <= rw - 8 && h / n <= rh - 13);
+  const boxes = S.items.map((it) => {
+    if (it.k === 'text') return textBox(it.s, it.x, it.y, it.h, it);
+    if (it.k === 'circle') return { x0: it.c[0] - it.r, x1: it.c[0] + it.r, y0: it.c[1] - it.r, y1: it.c[1] + it.r };
+    const xs = it.pts.map((p) => p[0]), ys = it.pts.map((p) => p[1]);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  }).filter((b) => b.x1 - b.x0 < SHEET.w - 25 || b.y1 - b.y0 < SHEET.h - 25);   // not the sheet's own frame
+  if (!SHEET.strip) boxes.push({ x0: SHEET.w - 282, x1: SHEET.w, y0: 0, y1: 54 });   // the title block and the revision table
+  const room = freeRoom(boxes, { x0: 13, y0: 13, x1: SHEET.w - 13, y1: SHEET.h - 13 }, (rw, rh) => { const n = scaleFor(rw, rh); return n && Math.max(w, h) / n >= 45 ? 1e6 / n + Math.min(rw * rh, 9e4) / 1e5 : 0; });
+  if (!room) return;
+  const n = scaleFor(room.x1 - room.x0, room.y1 - room.y0), cx = (room.x0 + room.x1) / 2, cy = (room.y0 + room.y1) / 2 - 2.5, M = (p) => [cx + (p[0] - (x0 + x1) / 2) / n, cy + (p[1] - (y0 + y1) / 2) / n];
+  const first = S.items.length, { lines } = viewOf(solids, { o, R, U, N, win: [x0 - 50, x1 + 50, y0 - 50, y1 + 50], step: Math.max(5, n) });
+  for (const l of lines) S.P(l.map(M), STYLE.thin);
+  S.T(t('sheet.view.3d'), cx, cy + h / n / 2 + 3, 2.4, { bold: true, align: 'center' });
+  for (let k = first; k < S.items.length; k++) S.items[k].ref = true;
+}
+
+export function assemblySheet(built, marks, row, i, edgeWelds = []) {
+  const G = assemblyGeometry(built, marks, row.ids[0], edgeWelds);
+  // FX.1358: pieces of one mark may carry different edge welds (the mark does not tell them apart): the sheet says so
+  const sig = (id) => JSON.stringify(assemblyGeometry(built, marks, id, edgeWelds).edge.map((w) => [w.size, Math.round(w.length), w.side]).sort());
+  const edgeDiffers = edgeWelds.length > 0 && row.ids.length > 1 && new Set(row.ids.map(sig)).size > 1;
   const { main, boxes, holes, ext, face } = G;
   const p = G.section, L = main.length;
   // FX.852: a face-on main plate's own corners (x, height), and the heights it has at its two ends
@@ -829,16 +896,28 @@ export function assemblySheet(built, marks, row, i) {
   const yb = k > 1 ? Hs - 50 - (ev[1] - ev[0]) / nv : Hs - 105 * k, Yf = (v) => yb + (v - ev[0]) / nv;
   // dimensions along the length: the plates' edges and the holes in one row while every figure has room, else a row each
   const few = (list) => (list.length <= 12 ? list : []);   // a many-cornered outline is dimensioned on its own part drawing
-  const tol = face ? 2 : 0.5, across = holes.filter((h) => Math.abs(h.a[0]) < 0.5);
+  const DS = dimStyle(), noHoles = ASM_DIMS === 'plates' || !DS.holes;   // the set's dimension style (dim-style.js)
+  const tol = face ? 2 : 0.5, drilled = noHoles ? [] : holes, across = drilled.filter((h) => Math.abs(h.a[0]) < 0.5);
   const span = (b) => { const v = b.pts.map((q) => q[0]); return [Math.min(...v), Math.max(...v)]; };
   const edge = ([a, b]) => (b - a < 30 && a > 0.5 && b < L - 0.5 ? [a] : [a, b]);   // a thin plate between the ends: its near face only
-  const all = uniq([ex[0], ex[1], ...boxes.flatMap(span), ...across.map((h) => h.c[0]), ...few(corners.map((q) => q[0]))], tol);
-  const tight = spacings(all).slice(1, -1).some((s) => (s.b - s.a) / nx < textWidth(s.label, 2.2) + 1);
+  const edges = DS.edges ? boxes : [], outline = DS.edges ? few(corners.map((q) => q[0])) : [];
+  const all = uniq([ex[0], ex[1], ...edges.flatMap((b) => (ASM_DIMS === 'plates' ? edge(span(b)) : span(b))), ...across.map((h) => h.c[0]), ...outline], tol);
+  const tight = spacings(all).slice(1, -1).some((s) => (s.b - s.a) / nx < textWidth(s.label, DS.h) + 1);
   const rowsX = !tight ? [{ vals: all }] : [
-    { name: 'plates', vals: uniq([ex[0], ex[1], ...boxes.flatMap((b) => edge(span(b))), ...few(corners.map((q) => q[0]))], tol) },
+    { name: 'plates', vals: uniq([ex[0], ex[1], ...edges.flatMap((b) => edge(span(b))), ...outline], tol) },
     { name: 'holes', vals: uniq([ex[0], ex[1], ...across.filter((h) => h.part === main).map((h) => h.c[0])], tol) },
   ].filter((r) => r.vals.length > 2);
-  const yt = yb - (rowsX.some((r) => r.vals.length > 2) ? 14 + 16 * rowsX.length : 24), Yt = (u) => yt - (eu[1] - u) / nu;                 // top view: x across, u up (its top at yt)
+  // the connections a row of stations measures (dim-adjust.js using): the plates whose faces and the holes whose centres are on it
+  const connsAt = (vals, ax, hs = drilled, bs = edges, mir = 1) => {
+    const out = [];   // [station, connection]
+    for (const b of bs) if (b.part.conn) for (const q of b.pts) for (const s of vals) if (Math.abs(s - mir * q[ax]) <= tol) out.push([s, b.part.conn]);
+    for (const h of hs) if (h.conn) for (const s of vals) if (Math.abs(s - mir * h.c[ax]) <= tol) out.push([s, h.conn]);
+    const seen = new Set();
+    return out.filter((p) => { const k = Math.round(p[0] * 10) + '|' + p[1]; if (seen.has(k)) return false; seen.add(k); return true; });
+  };
+  const yt = yb - (rowsX.some((r) => r.vals.length > 2) ? far(14 + 16 * rowsX.length) : far(24)), Yt = (u) => yt - (eu[1] - u) / nu;                 // top view: x across, u up (its top at yt)
+  S.track.frame('front', (x) => X(x), (v) => Yf(v), [X(ex[0]), Yf(ev[0]), X(ex[1]), Yf(ev[1])]);   // for dimensions added on the sheet (dim-adjust.js)
+  S.track.frame('top', (x) => X(x), (u) => Yt(u), [X(ex[0]), Yt(eu[0]), X(ex[1]), Yt(eu[1])]);
   const band = Math.min(104, yt - roomU - 8);                             // part list and notes start here, going down
   const mainMark = row.main, asmMark = row.mark;
 
@@ -850,10 +929,10 @@ export function assemblySheet(built, marks, row, i) {
   // square ends at 0 and L; a mitre's (0.7.1 71.20) where its cut face crosses the web's plane
   const xs0 = (v) => endX(main, 'start', 0, v), xs1 = (v) => endX(main, 'end', 0, v);
   const one = (q) => { notch.push(q); rr.push(0); };
-  if (bs) pushNotch(notch, rr, bs, [0, -h2 + bs.depth], [bs.length, -h2 + bs.depth], [bs.length, -h2]); else one([xs0(-h2), -h2]);
-  if (be) pushNotch(notch, rr, be, [L - be.length, -h2], [L - be.length, -h2 + be.depth], [L, -h2 + be.depth]); else one([xs1(-h2), -h2]);
-  if (te) pushNotch(notch, rr, te, [L, h2 - te.depth], [L - te.length, h2 - te.depth], [L - te.length, h2]); else one([xs1(h2), h2]);
-  if (ts) pushNotch(notch, rr, ts, [ts.length, h2], [ts.length, h2 - ts.depth], [0, h2 - ts.depth]); else one([xs0(h2), h2]);
+  if (bs) pushNotch(notch, rr, bs, [0, -h2 + bs.depth], [bs.length, -h2 + copeIn(bs)], [bs.length, -h2]); else one([xs0(-h2), -h2]);
+  if (be) pushNotch(notch, rr, be, [L - be.length, -h2], [L - be.length, -h2 + copeIn(be)], [L, -h2 + be.depth]); else one([xs1(-h2), -h2]);
+  if (te) pushNotch(notch, rr, te, [L, h2 - te.depth], [L - te.length, h2 - copeIn(te)], [L - te.length, h2]); else one([xs1(h2), h2]);
+  if (ts) pushNotch(notch, rr, ts, [ts.length, h2], [ts.length, h2 - copeIn(ts)], [0, h2 - ts.depth]); else one([xs0(h2), h2]);
   const out = tessellate(filletLoop(notch, rr));   // a cope's inside corner with its radius (cope.js)
   if (face) for (const loop of faceLoops) S.P(loop.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
   else S.P(out.map(([x, v]) => [X(x), Yf(v)]), { ...STYLE.thick, closed: true });
@@ -862,7 +941,7 @@ export function assemblySheet(built, marks, row, i) {
   if (inner) for (const side of ['top', 'bottom']) {
     const v = side === 'top' ? h2 - inner : -h2 + inner;
     const a = cope('start', side), b = cope('end', side);
-    const x0 = a && a.depth > inner ? a.length : xs0(v), x1 = b && b.depth > inner ? L - b.length : xs1(v);
+    const x0 = a && Math.min(a.depth, copeIn(a)) > inner ? a.length : xs0(v), x1 = b && Math.min(b.depth, copeIn(b)) > inner ? L - b.length : xs1(v);
     if (x1 > x0) S.P([[X(x0), Yf(v)], [X(x1), Yf(v)]], p.kind === 'I' || p.kind === 'C' ? STYLE.outline : STYLE.hidden);
   }
   S.P([[X(ex[0]) - 3, Yf(0)], [X(ex[1]) + 3, Yf(0)]], STYLE.center);
@@ -915,30 +994,42 @@ export function assemblySheet(built, marks, row, i) {
     if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size && q.allAround === !!w.allRound)) continue;
     S.weldSymbol(tip, w.size, { ...weldLook(w), tail: w.zone ? t('sheet.weld.typ') : '', dir: right ? 1 : -1 });
   }
+  // FX.1358: a fillet along a plate edge: the symbol at the middle of the weld
+  for (const w of G.edge) {
+    const tip = [X(w.tip[0]), Yf(w.tip[2])];
+    if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size)) continue;
+    S.weldSymbol(tip, w.size, { dir: tip[0] <= xMidPaper ? 1 : -1 });
+  }
 
   // dimensions: stations along x (holes seen in this or the top view, plate edges), overall below
   let low = Yf(ev[0]);
   rowsX.forEach((r, i) => {
     if (r.vals.length < 3) return;
-    const line = low - (i ? 5 : 8);
-    low = rowH(S.row('h', 'front'), { vals: r.vals, at: X, line, from: i ? line + 1.5 : low - 1, ord: 'always', lo: X(ex[0]) - 6, hi: X(ex[1]) + 6 });
+    const line = low - far(i ? 5 : 8), from = i ? line + 1.5 : low - 1;
+    S.track.using(connsAt(r.vals, 0, r.name === 'plates' ? [] : across, r.name === 'holes' ? [] : edges));
+    S.track.begin('front', 'h', from, 'r' + sigOf(r.vals));   // the row's name moves with it
+    low = rowH(S.row('h', 'front'), { vals: r.vals, at: X, line, from, ord: 'always', lo: X(ex[0]) - 6, hi: X(ex[1]) + 6 });
     if (r.name) S.T(t('sheet.row.' + r.name), X(ex[0]) - 7, line - 5, 1.9, { align: 'right' });
+    S.track.end();
+    S.track.using(null);
   });
   // the main plate's own length too, when a flange's square end reaches past it
-  if (face && Math.round(ex[1] - ex[0]) !== Math.round(L)) { low = Math.min(low - 3.5, Yf(ev[0]) - 8); S.dimH(X(0), X(L), low, Yf(ev[0]) - 1, L, 'front'); }
-  S.dimH(X(ex[0]), X(ex[1]), Math.min(low - 3.5, Yf(ev[0]) - 8), low - (low < Yf(ev[0]) ? 0.5 : 1), ex[1] - ex[0], 'front');   // extension lines from under the rows, not through them
-  if (face) {   // the web's depth at each end, and the overall height
+  if (DS.overall && face && Math.round(ex[1] - ex[0]) !== Math.round(L)) { low = Math.min(low - far(3.5), Yf(ev[0]) - far(8)); S.dimH(X(0), X(L), low, Yf(ev[0]) - 1, L, 'front'); }
+  if (DS.overall) S.dimH(X(ex[0]), X(ex[1]), Math.min(low - far(3.5), Yf(ev[0]) - far(8)), low - (low < Yf(ev[0]) ? 0.5 : 1), ex[1] - ex[0], 'front');   // extension lines from under the rows, not through them
+  if (face && DS.overall) {   // the web's depth at each end, and the overall height
     const a = endSpan('start'), b = endSpan('end');
     S.dimV(Yf(a[0]), Yf(a[1]), X(ex[0]) - 7, X(0) - 1, a[1] - a[0], 'front');
     S.dimV(Yf(b[0]), Yf(b[1]), X(ex[1]) + 8, X(L) + 1, b[1] - b[0], 'front');
     S.dimV(Yf(ev[0]), Yf(ev[1]), X(ex[1]) + 15, X(ex[1]) + 1, ev[1] - ev[0], 'front');
-  } else {
+  } else if (!face) {
     const thick = (b) => { const v = b.pts.map((q) => q[2]), a = Math.min(...v), z = Math.max(...v); return z - a < 30 && a > ev[0] + 0.5 && z < ev[1] - 0.5 ? [a] : [a, z]; };
-    const heights = (hs) => uniq([ev[0], ev[1], ...hs.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...boxes.flatMap(thick)]);
+    const heights = (hs) => uniq([ev[0], ev[1], ...hs.filter((h) => Math.abs(h.a[1]) > 0.99).map((h) => h.c[2]), ...edges.flatMap(thick)]);
     // too many to read: the holes of the attached plates are left to each plate's own drawing
-    let vsFront = heights(holes);
-    if (vsFront.length * 2.7 > (ev[1] - ev[0]) / nv + 12) vsFront = heights(holes.filter((h) => h.part === main));
+    let vsFront = heights(drilled);
+    if (vsFront.length * (DS.h + 0.5) > (ev[1] - ev[0]) / nv + 12) vsFront = heights(drilled.filter((h) => h.part === main));
+    S.track.using(connsAt(vsFront, 2, drilled.filter((h) => Math.abs(h.a[1]) > 0.99)));
     sideRow(S, vsFront, Yf, X(ex[1]) + 8, X(ex[1]) + 1, 'front');
+    S.track.using(null);
   }
   const fTitle = t('sheet.view.front') + '  ' + (nx === nv ? ratio(nx) : t('sheet.view.two-scales', { length: ratio(nx), depth: ratio(nv) }));
   // over the marks and weld symbols that stand where it goes
@@ -955,8 +1046,10 @@ export function assemblySheet(built, marks, row, i) {
   const underFlange = (b) => flangeUnder !== null && Math.max(...b.pts.map((q) => q[2])) <= flangeUnder + 0.01;
   for (const b of boxes) { const q = projBox(b, 0, 1, X, Yt); drawHidden(S, q, STYLE.outline, true, underFlange(b) ? topOcc : [], STYLE.hidden); S.region('part:' + b.part.id, q); }
   drawHoles(S, holes, 0, 1, 2, X, Yt, 1 / nu);
-  const usTop = uniq([eu[0], eu[1], ...holes.filter((h) => Math.abs(h.a[2]) > 0.99 && h.part === main).map((h) => h.c[1])]);
+  const usTop = uniq([eu[0], eu[1], ...drilled.filter((h) => Math.abs(h.a[2]) > 0.99 && h.part === main).map((h) => h.c[1])]);
+  S.track.using(connsAt(usTop, 1, drilled.filter((h) => Math.abs(h.a[2]) > 0.99 && h.part === main), []));
   sideRow(S, usTop, Yt, X(ex[1]) + 8, X(ex[1]) + 1, 'top');
+  S.track.using(null);
   S.T(t('sheet.view.top') + (nu === nx ? '' : '  ' + t('sheet.view.width', { scale: ratio(nu) })), X0, Yt(eu[1]) + 2, 2.4, { bold: true });
 
   // ---- end views: one per end that carries plates (or one section view) ----
@@ -982,18 +1075,23 @@ export function assemblySheet(built, marks, row, i) {
     const ne = pickScale(Math.max((ux1 - ux0) / (62 * SHEET.k), (vy1 - vy0) / (56 * SHEET.k)), 1);
     const cx = W - 58 * SHEET.k, cy = slots[k];
     const U = (u) => cx + (u - (ux0 + ux1) / 2) / ne, V = (v) => cy + (v - (vy0 + vy1) / 2) / ne;
+    S.track.frame('end:' + end, U, V, [U(ux0), V(vy0), U(ux1), V(vy1)]);
     for (const loop of sec.loops) S.P(loop.map(([u, v]) => [U(mir * u), V(v)]), { ...STYLE.outline, closed: true });
     for (const b of bx) {
       const q = hull(atEnd(b).map((r) => [U(mir * r[1]), V(r[2])]));
       S.P(q, { ...STYLE.thick, closed: true });
     }
-    drawHoles(S, hs.map((h) => ({ ...h, c: [h.c[0], mir * h.c[1], h.c[2]], a: [h.a[0], mir * h.a[1], h.a[2]] })), 1, 2, 0, U, V, 1 / ne);
-    const seen = hs.filter((h) => Math.abs(h.a[0]) > 0.99);
+    drawHoles(S, hs.map((h) => ({ ...h, c: [h.c[0], mir * h.c[1], h.c[2]], a: [h.a[0], mir * h.a[1], h.a[2]], ...(h.run ? { along: [h.along[0], mir * h.along[1], h.along[2]] } : {}) })), 1, 2, 0, U, V, 1 / ne);
+    const seen = noHoles ? [] : hs.filter((h) => Math.abs(h.a[0]) > 0.99);
     const us = uniq([ux0, ux1, ...seen.map((h) => mir * h.c[1])]);
-    const under = us.length > 2 ? rowH(S.row('h', 'end'), { vals: us, at: U, line: V(vy0) - 7, from: V(vy0) - 1, ord: 'need', hi: W - 12 }) : V(vy0) - 3.5;
-    S.dimH(U(ux0), U(ux1), under - (us.length > 2 ? 5 : 3.5), us.length > 2 ? under - 0.5 : V(vy0) - 1, ux1 - ux0, 'end');
+    S.track.using(connsAt(us, 1, seen, [], mir));
+    const under = us.length > 2 ? rowH(S.row('h', 'end'), { vals: us, at: U, line: V(vy0) - far(7), from: V(vy0) - 1, ord: 'need', hi: W - 12 }) : V(vy0) - far(3.5);
+    S.track.using(null);
+    if (DS.overall) S.dimH(U(ux0), U(ux1), under - far(us.length > 2 ? 5 : 3.5), us.length > 2 ? under - 0.5 : V(vy0) - 1, ux1 - ux0, 'end');
+    S.track.using(connsAt(uniq([vy0, vy1, ...seen.map((h) => h.c[2])]), 2, seen, []));
     sideRow(S, uniq([vy0, vy1, ...seen.map((h) => h.c[2])]), V, U(ux0) - 7, U(ux0) - 1, 'end');
-    const name = end === 'section' ? t('sheet.view.section') : end === 'start' ? t('sheet.view.end-start') : t('sheet.view.end-end', { x: fmt(L) });
+    S.track.using(null);
+    const name = end === 'section' ? t('sheet.view.section') : end === 'start' ? t('sheet.view.end-start') : t('sheet.view.end-end', { x: lenText(L) });
     S.T(name + '  ' + ratio(ne), cx, V(vy1) + 4, 2.3, { bold: true, align: 'center' });
   });
 
@@ -1004,10 +1102,10 @@ export function assemblySheet(built, marks, row, i) {
     if (!groups.has(m)) groups.set(m, { mark: m, n: 0, part: q });
     groups.get(m).n++;
   }
-  const rowsT = [['part', 'qty', 'profile', 'length', 'material', 'kg-each', 'kg', 'paint'].map((k) => t('sheet.parts.col.' + k))];
+  const rowsT = [['part', 'qty', 'profile', 'length', 'material', 'kg-each', 'kg', 'paint'].map((k) => headText(t('sheet.parts.col.' + k)))];
   let total = 0, paint = 0;   // paint: gross surface, as in the phase report (m²)
-  for (const g of groups.values()) { const m2 = g.n * paintArea(g.part); total += g.n * g.part.weight; paint += m2; rowsT.push([g.mark, String(g.n), g.part.profileName, fmt(cutLength(g.part)), g.part.material, g.part.weight.toFixed(1), (g.n * g.part.weight).toFixed(1), m2.toFixed(2)]); }
-  rowsT.push([t('sheet.asm.title', { mark: asmMark }), '', '', '', '', '', total.toFixed(1), paint.toFixed(2)]);
+  for (const g of groups.values()) { const m2 = g.n * paintArea(g.part); total += g.n * g.part.weight; paint += m2; rowsT.push([g.mark, String(g.n), plateText(g.part.profileName), lenText(cutLength(g.part)), g.part.material, weightText(g.part.weight), weightText(g.n * g.part.weight), m2.toFixed(2)]); }
+  rowsT.push([t('sheet.asm.title', { mark: asmMark }), '', '', '', '', '', weightText(total), paint.toFixed(2)]);
   // columns as wide as their contents (2.2 mm text), 3 mm apart; numbers right-aligned
   const right = new Set([1, 3, 5, 6, 7]);
   const widths = rowsT[0].map((_, ci) => Math.max(...rowsT.map((r, ri) => textWidth(r[ci] || '', 2.2, ri === 0 || ri === rowsT.length - 1))));
@@ -1032,22 +1130,27 @@ export function assemblySheet(built, marks, row, i) {
   if (bl.size) {
     y -= 7;
     S.T(t('sheet.loose.title'), 22, y, 2.4, { bold: true });
-    for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade, shop] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d, length: len, grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : ''), 22, y, 2.2); }
+    for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade, shop] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d: sizeText(d), length: sizeText(len), grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : ''), 22, y, 2.2); }
   }
   const notes = [];
-  for (const q of new Map([main, ...G.subs].filter((x) => x.curve).map((x) => [marks.partMark.get(x.id), x])).values()) notes.push(t('sheet.rolled', { mark: marks.partMark.get(q.id), r: fmt(q.curve.R) }));   // curve.js: these views show it as cut
+  for (const q of new Map([main, ...G.subs].filter((x) => x.curve).map((x) => [marks.partMark.get(x.id), x])).values()) notes.push(t('sheet.rolled', { mark: marks.partMark.get(q.id), r: lenText(q.curve.R) }));   // curve.js: these views show it as cut
   const count = (list) => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return m; };
   for (const [weld, n] of count(G.welds.map((w) => weldWords(w, marks)))) notes.push(t('sheet.weld.note', { weld, n }));
-  for (const note of new Set(G.welds.filter((w) => w.slot).map((w) => t('sheet.tube-slot', { mark: marks.partMark.get(w.between[0]), plate: marks.partMark.get(w.between[1]), t: String(Math.round(w.slot.t * 10) / 10), lap: fmt(w.slot.lap) })))) notes.push(note);
+  for (const note of new Set(G.welds.filter((w) => w.slot).map((w) => t('sheet.tube-slot', { mark: marks.partMark.get(w.between[0]), plate: marks.partMark.get(w.between[1]), t: tenthText(w.slot.t), lap: lenText(w.slot.lap) })))) notes.push(note);
   // a sloped beam's flange plates are not square to the column
   const tilts = G.subs.filter((q) => G.welds.some((w) => w.moment && w.between.includes(q.id))).map((q) => [q, Math.acos(Math.min(1, Math.abs(dot(q.frame.v, main.frame.x)))) * 180 / Math.PI]).filter(([, a]) => a > 0.06 && a < 45);
   for (const note of new Set(tilts.map(([q, a]) => t('sheet.tilt', { mark: marks.partMark.get(q.id), angle: fmt1(a), rise: fmt(Math.tan(a * Math.PI / 180) * 1000) })))) notes.push(note);
+  for (const [k, n] of count(G.edge.map((w) => JSON.stringify([w.size, Math.round(w.length), w.mark])))) { const [size, length, mark] = JSON.parse(k); notes.push(t('sheet.edgeweld.note', { n, size: wsz(size), length: lenText(length), mark })); }
+  if (edgeDiffers) notes.push(t('sheet.edgeweld.differs'));
   // holes per part, said once per part mark
   const perPart = new Map();
-  for (const h of holes) { const k = h.part.id + '|' + h.d; perPart.set(k, (perPart.get(k) || 0) + 1); }
-  for (const note of new Set([...perPart].map(([k, n]) => { const [id, d] = k.split('|'); return t(id === main.id ? 'sheet.holes' : 'sheet.holes.each', { n, d, mark: marks.partMark.get(id) }); }))) notes.push(note);
-  for (const q of new Map([main, ...G.subs].map((x) => [marks.partMark.get(x.id), x])).values()) for (const c of q.cuts || []) if (c.r > 0) notes.push(t('sheet.cope-r', { mark: marks.partMark.get(q.id), length: fmt(c.length), depth: fmt(c.depth), r: fmt(c.r || 0), side: t('app.side.' + c.side).toLowerCase(), end: t('app.word.' + c.end) }));
-  if (tight && band - 4.4 * (notes.length + 2) > 55) notes.push(t('sheet.dims-plates'));   // a small sheet has no room for it
+  for (const h of holes) { const k = h.part.id + '|' + h.size; perPart.set(k, (perPart.get(k) || 0) + 1); }
+  for (const note of new Set([...perPart].map(([k, n]) => { const [id, d] = k.split('|'); return t(id === main.id ? 'sheet.holes' : 'sheet.holes.each', { n, d: sizeText(d), mark: marks.partMark.get(id) }); }))) notes.push(note);
+  for (const q of new Map([main, ...G.subs].map((x) => [marks.partMark.get(x.id), x])).values()) for (const c of q.cuts || []) if (c.kind === 'cope' && (c.r > 0 || copeSloped(c) || c.conn)) notes.push(t(c.r > 0 ? 'sheet.cope-r' : 'sheet.cope', { mark: marks.partMark.get(q.id), length: lenText(c.length), depth: copeSloped(c) ? t('cope.depths', { end: lenText(c.depth), corner: lenText(copeIn(c)) }) : lenText(c.depth), r: lenText(c.r || 0), side: t('app.side.' + c.side).toLowerCase(), end: t('app.word.' + c.end) }));
+  for (const k of offNotes(holes.length > 0)) notes.push(t(k));   // what the set's dimension style leaves out
+  for (const q of new Map([main, ...G.subs].map((x) => [marks.partMark.get(x.id), x])).values()) for (const n of endCutNotes(q)) notes.push(marks.partMark.get(q.id) + ': ' + n);   // ends cut plumb or at an angle (end-cut.js)
+  if (ASM_DIMS === 'plates') { if (holes.length) notes.push(t('sheet.dims-holes')); }
+  else if (tight && band - 4.4 * (notes.length + 2) > 55) notes.push(t('sheet.dims-plates'));   // a small sheet has no room for it
   // plates a connection has beveled: once per mark, as its own drawing shows it (a flange plate and the one under it are one piece turned over)
   const own = (q) => (q.conn && q.preps ? built.byId.get(marks.parts.find((g) => g.mark === marks.partMark.get(q.id)).ids[0]) : q), noted = new Set([main, ...G.subs].map(own));
   notes.push(...assemblyNotes([...noted].map((q) => ({ part: q, mark: marks.partMark.get(q.id) }))));   // FX.1153 / FX.1154
@@ -1064,7 +1167,8 @@ export function assemblySheet(built, marks, row, i) {
   notes.forEach((n, i) => S.T(n, x0 + Math.floor(i / each) * colW, band - pitch * (i % each + 1), 2.1));
 
   S.T(t('sheet.asm.title', { mark: asmMark }), 22, Hs - 18, 4.2, { bold: true });
-  S.T(t('sheet.asm.sub', { role: main.role, profile: main.profileName, length: fmt(L), n: G.subs.length, count: row.count }), 22, Hs - 24, 2.6);
+  S.T(t('sheet.asm.sub', { role: main.role, profile: plateText(main.profileName), length: lenText(L), n: G.subs.length, count: row.count }), 22, Hs - 24, 2.6);
+  if (ASM_3D && G.subs.length) view3d(S, G);
   return { id: 'assembly:' + asmMark, kind: 'assembly', title: t('sheet.asm.title', { mark: asmMark }), scale: nx !== nv ? ratio(nx) + ' / ' + ratio(nv) : ratio(nx), S, sortKey: i, asm: G };
 }
 
@@ -1080,7 +1184,7 @@ export function stairSheet(state, built, marks, st, i) {
   const k = SHEET.k, W = SHEET.w, Hs = SHEET.h, td = treadDetailOf(g);
   const asm = marks.asmMark.get(st.id + '.f1stringerL') || st.id;
   S.T(t('sheet.stair.title', { id: asm }), 22, Hs - 18, 4.2, { bold: true });
-  S.T(t('sheet.stair.sub', { rule: g.rule, n: g.n, r: fmt(g.riser), g: fmt(g.going), pitch: Math.round(g.pitch * 10) / 10, f: g.flights.length, l: g.landings.length }), 22, Hs - 24, 2.6);
+  S.T(t('sheet.stair.sub', { rule: g.rule, n: g.n, r: lenText(g.riser), g: lenText(g.going), pitch: Math.round(g.pitch * 10) / 10, f: g.flights.length, l: g.landings.length }), 22, Hs - 24, 2.6);
   // stringers: one bar per flight, the part's own length and the holes where its web has them
   const bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)).map((p) => ({ key: p.key, part: built.byId.get(st.id + '.' + p.key) })).filter((b) => b.part), room = W - 28 - 28;
   const nx = pickScale(Math.max(...bars.map((b) => b.part.length)), room);
@@ -1095,9 +1199,9 @@ export function stairSheet(state, built, marks, st, i) {
     for (const hole of part.holes) S.C([X(hole.x), top - h / 2 + up * hole.y / nx], Math.max(0.5, hole.d / 2 / nx), { w: 0.25 });
     S.dimH(28, X(L), top + 5, top, L, 'stringer');
     if (part.holes.length > 1) { const far = part.holes[Math.min(2, part.holes.length - 1)]; S.dimH(X(part.holes[0].x), X(far.x), top - h - 4, top - h, far.x - part.holes[0].x, 'stringer'); }
-    S.T(`${b.key}  ${part.profileName}  ${fmt(L)}`, 28, top - h - 10, 2.2);
-    const xs = part.holes.map((hole) => fmt(hole.x));
-    for (let r = 0; r * 14 < xs.length; r++) S.T((r === 0 ? t('sheet.stair.stations') + ': ' : '    ') + xs.slice(r * 14, r * 14 + 14).join('  '), 28, top - h - 14 - r * 3.4, 2);
+    S.T(`${b.key}  ${plateText(part.profileName)}  ${lenText(L)}`, 28, top - h - 10, 2.2);
+    const xs = part.holes.map((hole) => lenText(hole.x));
+    for (let r = 0; r * 14 < xs.length; r++) S.T((r === 0 ? t(ftin() ? 'sheet.stair.stations.ft' : 'sheet.stair.stations') + ': ' : '    ') + xs.slice(r * 14, r * 14 + 14).join('  '), 28, top - h - 14 - r * 3.4, 2);
     y = top - h - 22 - Math.ceil(xs.length / 14) * 3.4;
   }
   // tread detail, 1:ns: the section (side) and the end flange (the tread seen from the stringer)
@@ -1110,7 +1214,7 @@ export function stairSheet(state, built, marks, st, i) {
   S.dimH(X(0), X(td.depth), Y(td.fold ? -td.fold : 0) - 8, Y(0), td.depth, 'tread');
   S.dimV(Y(0), Y(tt), X(td.depth) + 8, X(td.depth), tt, 'tread', 1);
   if (td.fold) S.dimV(Y(-td.fold), Y(0), X(0) - 8, X(0), td.fold, 'tread', -1);
-  S.T(t('sheet.stair.tread.nosing', { n: td.nosing }), X(0), Y(tt) + 4, 2.1);
+  S.T(t('sheet.stair.tread.nosing', { n: sizeText(td.nosing) }), X(0), Y(tt) + 4, 2.1);
   const fx = ox + td.depth / ns + 40;   // the end flange, seen from the stringer: depth across, the return down
   const fh = td.fold || 40;
   S.rect(fx, Y(-fh), fx + td.depth / ns, Y(0), STYLE.outline);
@@ -1118,12 +1222,12 @@ export function stairSheet(state, built, marks, st, i) {
   S.dimH(fx, fx + td.depth / ns, Y(-fh) - 8, Y(-fh), td.depth, 'tread');
   if (td.bolted) S.dimH(fx, fx + td.holeAt[0] / ns, Y(0) + 6, Y(0), td.holeAt[0], 'tread');
   let ny = Y(-(td.fold || 40)) - 22;   // under the section's dimensions
-  const notes = [t('sheet.stair.tread.t', { type: t('app.stair.gen.tread.' + td.type), t: td.t, depth: fmt(td.depth), width: fmt(td.width), count: td.count })];
-  if (td.fold) notes.push(t('sheet.stair.tread.fold', { fold: td.fold }));
-  if (td.bolted) notes.push(t('sheet.stair.tread.holes', { d: td.holeD, a: td.holeAt[0], b: td.holeAt[1] }));
+  const notes = [t('sheet.stair.tread.t', { type: t('app.stair.gen.tread.' + td.type), t: sizeText(td.t), depth: lenText(td.depth), width: lenText(td.width), count: td.count })];
+  if (td.fold) notes.push(t('sheet.stair.tread.fold', { fold: sizeText(td.fold) }));
+  if (td.bolted) notes.push(t('sheet.stair.tread.holes', { d: sizeText(td.holeD), a: sizeText(td.holeAt[0]), b: sizeText(td.holeAt[1]) }));
   else notes.push(t('sheet.stair.tread.weld'));
-  if (td.bar) notes.push(t('sheet.stair.tread.bar', td.bar));
-  notes.push(t('sheet.stair.note'));
+  if (td.bar) notes.push(t('sheet.stair.tread.bar', { depth: sizeText(td.bar.depth), t: sizeText(td.bar.t), pitch: sizeText(td.bar.pitch) }));
+  notes.push(t(ftin() ? 'sheet.stair.note.ft' : 'sheet.stair.note'));
   for (const n of notes) { S.T(n, 28, ny, 2.1); ny -= 4.4; }
   return { id: 'stair:' + st.id, kind: 'stair', title: t('sheet.stair.title', { id: asm }), scale: ratio(nx) + ' / ' + ratio(ns), S, sortKey: i };
 }
@@ -1145,13 +1249,14 @@ function drawHoles(S, holes, i, j, k, Fi, Fj, r) {
     const c = [Fi(h.c[i]), Fj(h.c[j])];
     if (Math.abs(a[k]) > 0.99) {
       const rr = Math.max(0.5, h.d / 2 * r);
-      S.C(c, rr, { w: 0.3 });
-      S.P([[c[0] - rr - 1, c[1]], [c[0] + rr + 1, c[1]]], STYLE.center);
-      S.P([[c[0], c[1] - rr - 1], [c[0], c[1] + rr + 1]], STYLE.center);
+      const half = h.run ? h.run / 2 * r : 0, e = h.run ? [h.along[i], h.along[j]] : [0, 0], rx = rr + 1 + half * Math.abs(e[0]), ry = rr + 1 + half * Math.abs(e[1]);
+      if (h.run) S.P(slotRing(c, rr, half, e), { w: 0.3, closed: true }); else S.C(c, rr, { w: 0.3 });
+      S.P([[c[0] - rx, c[1]], [c[0] + rx, c[1]]], STYLE.center);
+      S.P([[c[0], c[1] - ry], [c[0], c[1] + ry]], STYLE.center);
     } else if (Math.abs(a[k]) < 0.01) {
       // axis direction on paper, and the hole's sides either side of it
       const ai = a[i], aj = a[j];
-      const half = h.t / 2, rad = h.d / 2;
+      const half = h.t / 2, rad = h.d / 2 + (h.run ? h.run / 2 * Math.abs(h.along[j] * ai - h.along[i] * aj) : 0);   // a slot seen edge on is as wide as it looks from here
       const P = (s, n) => [Fi(h.c[i] + ai * s - aj * n), Fj(h.c[j] + aj * s + ai * n)];
       for (const n of [-rad, rad]) S.P([P(-half, n), P(half, n)], STYLE.hidden);
       S.P([P(-half - 2 / r * 0.5, 0), P(half + 2 / r * 0.5, 0)], STYLE.center);
@@ -1163,12 +1268,12 @@ function drawHoles(S, holes, i, j, k, Fi, Fj, r) {
 // ---------------------------------------------------------------------------------------------
 // Field connections
 
-/** A field fillet weld (AWS A2.4): the flag at the knee stands for site work. Arrow at tip, reference line to the right (dir 1) or left. */
-function fieldWeld(S, tip, size, dir) {
+/** A field fillet weld (AWS A2.4): the flag at the knee stands for site work. Arrow at tip, reference line to the right (dir 1) or left; both sides of the joint, or the arrow side only. */
+function fieldWeld(S, tip, size, dir, both = true) {
   const k = [tip[0] + dir * 7, tip[1] + 9], x0 = Math.min(k[0], k[0] + dir * 14), a = Math.atan2(9, dir * 7), ca = Math.cos(a), sa = Math.sin(a);
   S.P([tip, k, [k[0] + dir * 14, k[1]]], { w: 0.18 });
   S.P([tip, [tip[0] + 1.6 * ca - 0.55 * sa, tip[1] + 1.6 * sa + 0.55 * ca], [tip[0] + 1.6 * ca + 0.55 * sa, tip[1] + 1.6 * sa - 0.55 * ca]], { w: 0.18, closed: true, fill: true });
-  for (const sg of [1, -1]) {   // both sides of the plate; the upright leg always on the left
+  for (const sg of both ? [1, -1] : [-1]) {   // both sides of the plate (under the line is the arrow side); the upright leg always on the left
     S.P([[x0 + 7, k[1]], [x0 + 7, k[1] + sg * 2.6], [x0 + 9.6, k[1]]], { w: 0.18 });
     S.T(String(size), x0 + 6.2, sg > 0 ? k[1] + 0.8 : k[1] - 2.6, 2, { align: 'right' });
   }
@@ -1199,17 +1304,21 @@ function detailView(S, g, v, cx, cy, n, marks, main) {
     const at = on.map((b) => loc(b.head)), near = faced.filter((p) => { const q = worldCorners(p).map(loc); return at.some(([x, y]) => x > Math.min(...q.map((c) => c[0])) && x < Math.max(...q.map((c) => c[0])) && y > Math.min(...q.map((c) => c[1])) && y < Math.max(...q.map((c) => c[1]))); });
     const edge = near.flatMap((p) => worldCorners(p).map(loc));
     const xs = uniq([...at.map((q) => q[0]), ...(edge.length ? [Math.min(...edge.map((q) => q[0])), Math.max(...edge.map((q) => q[0]))] : [])], 1), ys = uniq([...at.map((q) => q[1]), ...(edge.length ? [Math.min(...edge.map((q) => q[1])), Math.max(...edge.map((q) => q[1]))] : [])], 1);
-    const rows = g.type !== 'moment' || new Set(at.map((q) => Math.round(q[0]))).size * new Set(at.map((q) => Math.round(q[1]))).size <= 2 * at.length;   // not for bolts along a slope: their pitch is on the part drawings
+    const rows = (g.type !== 'moment' && g.type !== 'bolted') || new Set(at.map((q) => Math.round(q[0]))).size * new Set(at.map((q) => Math.round(q[1]))).size <= 2 * at.length;   // not for bolts along a slope: their pitch is on the part drawings
     if (rows && xs.length > 1) { S.chainH(xs, X, low - 4, low - 1, -5, 'field'); low -= xs.length > 2 ? 9 : 4; }
     if (rows && ys.length > 1) { S.chainV(ys, Y, left - 4, left - 1, -5, 'field'); left -= ys.length > 2 ? 9 : 4; }
   }
   if (main) for (const p of g.parts) {   // each member's mark and section where the window cuts it
     const a = loc(toWorld(p.frame, 0, 0, 0, p.voff)), b = loc(toWorld(p.frame, p.length, 0, 0, p.voff)), d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d);
-    if (L < 1) continue;
+    if (L < 1) {   // seen end on (a girder, a purlin): its name over its section, or under it
+      const up = Math.abs(dot(p.frame.u, v.U)) * p.profile.width / 2 + Math.abs(dot(p.frame.v, v.U)) * p.profile.depth / 2, c = a, name = (marks.partMark.get(p.id) || '') + ' ' + p.profileName;
+      if (c[0] > v.win[0] && c[0] < v.win[1]) S.labelFree(name, [[X(c[0]), Y(c[1] + up) + 2, { align: 'center' }], [X(c[0]), Y(c[1] - up) - 4, { align: 'center' }], [X(c[0]), Y(v.win[3]) + 2, { align: 'center' }]]);
+      continue;
+    }
     const ks = [0, 1].flatMap((i) => [v.win[2 * i], v.win[2 * i + 1]].map((w) => (Math.abs(d[i]) > 1e-6 ? (w - a[i]) / d[i] : null))).filter((k) => k !== null && k > 0 && k < 1).map((k) => [a[0] + d[0] * k, a[1] + d[1] * k]).filter((q) => q[0] > v.win[0] - 1 && q[0] < v.win[1] + 1 && q[1] > v.win[2] - 1 && q[1] < v.win[3] + 1);
     if (!ks.length) continue;
     // beyond the cut: over it at the top, beside it on the right; on the left, over the member, clear of the dimensions
-    const text = (marks.partMark.get(p.id) || '') + ' ' + p.profileName, [x1, y1] = [X(v.win[1]), Y(v.win[3])];
+    const text = (marks.partMark.get(p.id) || '') + ' ' + plateText(p.profileName), [x1, y1] = [X(v.win[1]), Y(v.win[3])];
     const ends = ks.map(M), top = ends.find((q) => q[1] > y1 - 1), right = ends.find((q) => q[0] > x1 - 1), q = right && Math.abs(d[0]) > Math.abs(d[1]) ? right : top || right || ends[0];
     S.labelFree(text, q === right ? [[q[0] + 2, q[1] - 0.8, {}], [q[0] + 2, q[1] + 3, {}], [q[0] + 2, q[1] - 4.6, {}]] : q === top ? [[q[0], q[1] + 2.2, { align: 'center' }]] : [[q[0], Math.min(y1 + 2, q[1] + p.profile.depth / 2 / n + 4.5 + 18 * Math.abs(d[1] / d[0])), {}], [q[0], Y(v.win[2]) - 4, {}]]);
   }
@@ -1230,8 +1339,7 @@ function momentWelds(S, g, v, r) {
 }
 
 /** The field connections, one detail of each kind, as many to a sheet as fit. */
-export function fieldSheets(state, built, marks) {
-  const types = fieldTypes(state, built, marks);
+export function fieldSheets(state, built, marks, types = fieldTypes(state, built, marks)) {
   if (!types.length) return [];
   const aw = AREA.x1 - AREA.x0, ah = AREA.y1 - AREA.y0, cols = Math.max(1, Math.floor(aw / 180)), rows = Math.max(1, Math.floor(ah / 100)), cw = aw / cols, ch = ah / rows, per = cols * rows;
   const pages = Math.ceil(types.length / per), out = [];
@@ -1239,19 +1347,19 @@ export function fieldSheets(state, built, marks) {
     const S = sheetBuilder(), scales = new Set(), title = t('sheet.field.title') + (pages > 1 ? ' ' + (k + 1) + ' / ' + pages : '');
     frameOfSheet(S);
     S.T(title, AREA.x0 + 2, AREA.y1 + 8, 3.5, { bold: true });
-    S.T(t(types.some((g) => g.shopWelds.length) ? 'sheet.field.sub.moment' : 'sheet.field.sub'), AREA.x0 + 2, AREA.y1 + 3.5, 2);
+    S.T(t(types.some((g) => g.shopWelds.length) ? 'sheet.field.sub.moment' : 'sheet.field.sub') + (types.some((g) => g.type === 'bolted') ? ' ' + t('sheet.field.alike') : ''), AREA.x0 + 2, AREA.y1 + 3.5, 2);
     types.slice(k * per, (k + 1) * per).forEach((g, i) => {
       const x0 = AREA.x0 + (i % cols) * cw, y1 = AREA.y1 - 2 - Math.floor(i / cols) * ch, views = [g.main, g.side].filter(Boolean);
       const notes = [];
       const bolts = new Map();
       for (const b of g.bolts) if (!b.shop) { const q = [b.d, b.length, b.grade].join('|'); bolts.set(q, (bolts.get(q) || 0) + 1); }
-      for (const [q, n] of bolts) { const [d, length, grade] = q.split('|'); notes.push(t('sheet.loose.bolt', { n, d, length, grade })); }
-      for (const size of new Set(g.fieldWelds.map((w) => w.size))) notes.push(t('sheet.field.weld', { size }));
+      for (const [q, n] of bolts) { const [d, length, grade] = q.split('|'); notes.push(t('sheet.loose.bolt', { n, d: sizeText(d), length: sizeText(length), grade })); }
+      for (const s of new Set(g.fieldWelds.map((w) => t(w.toe ? 'sheet.field.weld-angle' : 'sheet.field.weld', { size: wsz(w.size) })))) notes.push(s);
       for (const s of new Set(g.shopWelds.map((w) => t('sheet.field.shop', { weld: weldWords(w, marks) })))) notes.push(s);
       const slope = g.type === 'moment' ? built.infos.get(g.conn.id).slope : 0;
       if (slope > 0.06) notes.push(t('sheet.field.slope', { angle: fmt1(slope), rise: fmt(Math.tan(slope * Math.PI / 180) * 1000) }));
       const pl = new Map();
-      for (const p of g.plates) { const m = marks.partMark.get(p.id) + '  ' + p.profileName + ' x ' + fmt(p.length) + '  ' + p.material; pl.set(m, (pl.get(m) || 0) + 1); }
+      for (const p of g.plates) { const m = marks.partMark.get(p.id) + '  ' + plateText(p.profileName) + ' x ' + lenText(p.length) + '  ' + p.material; pl.set(m, (pl.get(m) || 0) + 1); }
       for (const [m, n] of pl) notes.push(n + ' × ' + m);
       const wide = views.reduce((w, v) => w + v.win[1] - v.win[0], 0), high = Math.max(...views.map((v) => v.win[3] - v.win[2]));
       const most = g.shopWelds.length ? 8 : 5, foot = 3.4 * Math.min(most, notes.length) + 5, n = SCALES.find((q) => wide / q <= cw - 10 - 18 * views.length && high / q <= ch - 26 - foot) || SCALES[SCALES.length - 1];
@@ -1271,7 +1379,10 @@ export function fieldSheets(state, built, marks) {
         const w = (v.win[1] - v.win[0]) / n, r = detailView(S, g, v, x + w / 2, cy, n, marks, j === 0);
         if (j && v.cut) S.T(t('sheet.field.section'), x + w / 2, cy + (v.win[3] - v.win[2]) / 2 / n + 2, 2.1, { align: 'center', bold: true });
         else if (j) S.T(t(g.type === 'moment' && v.N[2] < 0.9999 ? 'sheet.view.normal' : 'sheet.view.top'), x + w / 2, cy + (v.win[3] - v.win[2]) / 2 / n + 2, 2.1, { align: 'center', bold: true });
-        if (!j) for (const wd of g.fieldWelds) {   // the arrow on the plate's edge where the brace runs over it
+        // clip angles welded to the column: one symbol at the edge of the angle, for the far angle too (the note says each)
+        const toe = !j && g.fieldWelds.find((w) => w.toe);
+        if (toe) { const q = r.loc(toe.toe); fieldWeld(S, [r.X(q[0]), r.Y(q[1])], toe.size, -1, false); }
+        if (!j) for (const wd of g.fieldWelds.filter((w) => !w.toe)) {   // the arrow on the plate's edge where the brace runs over it
           const brace = g.parts.find((p) => wd.between.includes(p.id)), plate = g.plates.find((p) => wd.between.includes(p.id));
           if (!brace || !plate) continue;
           const e = [brace.start, brace.end].sort((a, b) => len(sub(a, g.o)) - len(sub(b, g.o)))[0], q = r.loc(e), side = brace.profile.depth / 2, dir = r.loc(add(brace.frame.o, mul(brace.frame.x, brace.length)));
@@ -1339,15 +1450,15 @@ export function anchorSheet(state, built, marks, i) {
   for (const g of groups) { if (!rodMark.has(rodKey(g))) rodMark.set(rodKey(g), 'R' + (rodMark.size + 1)); if (!patMark.has(patKey(g))) patMark.set(patKey(g), 'BP' + (patMark.size + 1)); }
   const gx = state.grids.x, gy = state.grids.y;
   const near = (list, v) => list.reduce((b, g) => (!b || Math.abs(g.at - v) < Math.abs(b.at - v) ? g : b), null);
-  const where = (g) => { const x = near(gx, g.col.start[0]), y = near(gy, g.col.start[1]); return x && y && Math.abs(x.at - g.col.start[0]) < 0.5 && Math.abs(y.at - g.col.start[1]) < 0.5 ? y.label + '/' + x.label : '(' + fmt(g.col.start[0]) + ', ' + fmt(g.col.start[1]) + ')'; };
+  const where = (g) => { const x = near(gx, g.col.start[0]), y = near(gy, g.col.start[1]); return x && y && Math.abs(x.at - g.col.start[0]) < 0.5 && Math.abs(y.at - g.col.start[1]) < 0.5 ? y.label + '/' + x.label : '(' + lenText(g.col.start[0]) + ', ' + lenText(g.col.start[1]) + ')'; };
 
   const S = sheetBuilder();
   frameOfSheet(S);
   // tables on the right, the plan in what is left of the drawing area
   const rodRows = [[t('dwg.anchor.col.mark'), t('dwg.anchor.col.qty'), t('dwg.anchor.col.dia'), t('dwg.anchor.col.length'), t('dwg.anchor.col.proj'), t('dwg.anchor.col.embed'), t('dwg.anchor.col.grade')]];
-  for (const [k, m] of rodMark) { const [d, len, pr, em, gr] = k.split('|'); rodRows.push([m, String(groups.filter((g) => rodKey(g) === k).reduce((t, g) => t + g.rods.length, 0)), d, len, pr, em, gr]); }
+  for (const [k, m] of rodMark) { const [d, len, pr, em, gr] = k.split('|'); rodRows.push([m, String(groups.filter((g) => rodKey(g) === k).reduce((t, g) => t + g.rods.length, 0)), sizeText(d), sizeText(len), sizeText(pr), sizeText(em), gr]); }
   const bpRows = [[t('dwg.anchor.col.grid'), t('dwg.anchor.col.column'), t('dwg.anchor.col.pattern'), t('dwg.anchor.col.plate'), t('dwg.anchor.col.rods'), t('dwg.anchor.col.top')]];
-  for (const g of [...groups].sort((a, b) => where(a).localeCompare(where(b), 'en', { numeric: true }))) bpRows.push([where(g), marks.asmMark.get(marks.asmOf.get(g.col.id)) || '', patMark.get(patKey(g)), g.plate.profileName + ' x ' + fmt(g.plate.length), g.rods.length + ' ' + rodMark.get(rodKey(g)), (g.top >= 0 ? '+' : '') + fmt(g.top)]);
+  for (const g of [...groups].sort((a, b) => where(a).localeCompare(where(b), 'en', { numeric: true }))) bpRows.push([where(g), marks.asmMark.get(marks.asmOf.get(g.col.id)) || '', patMark.get(patKey(g)), plateText(g.plate.profileName) + ' x ' + lenText(g.plate.length), g.rods.length + ' ' + rodMark.get(rodKey(g)), (g.top >= 0 ? '+' : '') + lenText(g.top)]);
   const colW = (rows) => rows[0].map((_, c) => Math.max(...rows.map((r) => textWidth(r[c], 2.2, true))) + 3);
   const wR = colW(rodRows), wB = colW(bpRows);
   const tableW = Math.max(wR.reduce((a, b) => a + b, 0), wB.reduce((a, b) => a + b, 0));
@@ -1388,7 +1499,7 @@ export function anchorSheet(state, built, marks, i) {
     S.chainH(uniq([Math.min(...px), ...xs, Math.max(...px)]), (v) => D([v, 0])[0], cy - half - 3, D([0, Math.min(...py)])[1] - 1, -5, 'anchor');
     S.chainV(uniq([Math.min(...py), ...ys, Math.max(...py)]), (v) => D([0, v])[1], cx - half - 3, D([Math.min(...px), 0])[0] - 1, -5, 'anchor');
     S.T(pm + '  ' + ratio(n), tx0, ty, 2.6, { bold: true });
-    S.T(t('dwg.anchor.typical', { n: g.rods.length, mark: rodMark.get(rodKey(g)), hole: fmt(g.p.hole) }), tx0 + 22, ty, 2.1);
+    S.T(t('dwg.anchor.typical', { n: g.rods.length, mark: rodMark.get(rodKey(g)), hole: lenText(g.p.hole) }), tx0 + 22, ty, 2.1);
     ty -= detH + 10;
   }
   ty = drawTable(rodRows, wR, t('dwg.anchor.rods'), ty);
@@ -1398,7 +1509,7 @@ export function anchorSheet(state, built, marks, i) {
   if (diags) {
     const { from, to, d } = diags.overall;
     S.T(t('dwg.anchor.note3'), tx0, ty - 6.4, 1.9);
-    S.T(t('dwg.anchor.note4', { from, to, d: fmt(d) }), tx0, ty - 9.6, 1.9);
+    S.T(t('dwg.anchor.note4', { from, to, d: lenText(d) }), tx0, ty - 9.6, 1.9);
   }
 
   // the plan: plates, column sections, rods, grids with chained dimensions
@@ -1422,7 +1533,7 @@ export function anchorSheet(state, built, marks, i) {
     for (const loop of g.col.profile.loops) S.P(loop.map(([u, v]) => { const w = toWorld(g.col.frame, 0, u, v, g.col.voff); return M([w[0], w[1]]); }), { ...STYLE.thin, closed: true });
     for (const r of g.rods) S.C(M([r.head[0], r.head[1]]), Math.max(0.4, g.p.rodD / 2 / s), { w: 0.25 });
     const cx = g.rods.reduce((t, r) => t + r.head[0], 0) / g.rods.length, cy = g.rods.reduce((t, r) => t + r.head[1], 0) / g.rods.length;
-    const off = Math.hypot(cx - g.col.start[0], cy - g.col.start[1]) > 0.5 ? ' ' + t('dwg.anchor.off', { x: fmt(cx - g.col.start[0]), y: fmt(cy - g.col.start[1]) }) : '';
+    const off = Math.hypot(cx - g.col.start[0], cy - g.col.start[1]) > 0.5 ? ' ' + t('dwg.anchor.off', { x: lenText(cx - g.col.start[0]), y: lenText(cy - g.col.start[1]) }) : '';
     const q = pl.map(M), x1 = Math.max(...q.map((v) => v[0])), y1 = Math.max(...q.map((v) => v[1])), x0 = Math.min(...q.map((v) => v[0])), y0 = Math.min(...q.map((v) => v[1]));
     S.labelFree(patMark.get(patKey(g)) + off, [[x1 + 1, y1 + 0.8, {}], [x0 - 1, y1 + 0.8, { align: 'right' }], [x1 + 1, y0 - 3, {}], [x0 - 1, y0 - 3, { align: 'right' }]]);
   }
@@ -1449,16 +1560,10 @@ export function modelRef(state) {
 }
 
 /** Every GA plan and elevation, then every assembly drawing, with title blocks. */
-export function drawingSet(state, built, marks, { date = '', paper = DEFAULT_PAPER, block = 'corner', hiddenLines = true, titleBlock: ptb = null } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7)
+export function drawingSet(state, built, marks, { dims = null, date = '', paper = DEFAULT_PAPER, block = 'corner', hiddenLines = true, asm3d = true, asmDims = 'all', titleBlock: ptb = null, office = [] } = {}) {   // ptb: the project's title block { use, project, client, drawnBy, revision, date, labels } (SC.7); office: the office's fields (office.js)
   usePaper(paper, block);
-  HIDDEN = hiddenLines;
-  try { return makeSet(state, built, marks, date, ptb); } finally { usePaper(DEFAULT_PAPER); HIDDEN = true; }
-}
-/** The sheet's content hash (issues.js): CRC-32 of what is drawn, before the title block and revision table. */
-function contentHash(items) {
-  const r = (v) => Math.round(v * 100) / 100;
-  const flat = items.map((it) => it.k === 'text' ? ['t', it.s, r(it.x), r(it.y), r(it.h), r(it.rot || 0), it.align] : it.k === 'circle' ? ['c', r(it.c[0]), r(it.c[1]), r(it.r)] : ['p', it.pts.map((p) => [r(p[0]), r(p[1])]), it.closed, it.dash]);
-  return crc32(new TextEncoder().encode(JSON.stringify(flat))).toString(16).toUpperCase().padStart(8, '0');
+  HIDDEN = hiddenLines; ASM_3D = asm3d; ASM_DIMS = asmDims;
+  try { return withDims(dims ?? dimStyle(), () => makeSet(state, built, marks, date, ptb, officeWords(office))); } finally { usePaper(DEFAULT_PAPER); HIDDEN = true; ASM_3D = true; ASM_DIMS = 'all'; }
 }
 
 /**
@@ -1477,10 +1582,10 @@ export function partPrints(built, marks) {
     if (p.curve) body.push({ curve: [p.curve.axis, r(p.curve.R), r(p.curve.dev), Math.sign(p.curve.rise)] });   // said only where a part is rolled: older prints stay good
     // said only where a part has them, so the prints of every other part stay as they were issued
     if (p.outline) body.push({ outline: [p.outline.pts, ...(p.outline.inner || [])].map((l) => l.map((q) => [r(q[0]), r(q[1]), Math.round((q[2] || 0) * 1e4)])) });
-    if (p.endCuts) body.push({ ends: ['start', 'end'].map((e) => { const c = p.endCuts[e]; return c ? [r(c.x0), Math.round(c.ku * 1e4), Math.round(c.kv * 1e4)] : 0; }) });
+    if (p.endCuts) body.push({ ends: ['start', 'end'].map((e) => { const c = p.endCuts[e]; return !c ? 0 : c.saddle ? ['s', r(c.x0), c.saddle.cut.d, c.saddle.cut.angle, c.saddle.cut.turn, c.saddle.cut.offset, c.saddle.cut.shift, c.saddle.cut.gap] : [r(c.x0), Math.round(c.ku * 1e4), Math.round(c.kv * 1e4)]; }) });
     const made = [...(p.preps?.length ? [{ preps: p.preps }] : []), ...(p.holes.some((h) => h.cone) ? [{ cones: p.holes.map((h) => h.cone || 0) }] : [])];
     const cut = [...(p.endBevels ? [{ ends: p.endBevels }] : []), ...(said.has(p.id) ? [{ welds: said.get(p.id) }] : [])];   // what a groove weld cuts, and what those welds say
-    detail.set('part:' + p.id, crc([...body, ...made, ...cut, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth), ...(c.r > 0 ? [r(c.r)] : [])])]));
+    detail.set('part:' + p.id, crc([...body, ...made, ...cut, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d), ...slotForm(h, r)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth), ...(c.r > 0 ? [r(c.r)] : []), ...(c.depthIn > 0 ? ['i', r(c.depthIn)] : [])])]));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));
   }
   for (const ft of built.footings || []) { const { id, ...f } = ft.f; const v = crc([f, marks.footingMark?.get(id) || '']); detail.set('footing:' + id, v); ga.set('footing:' + id, v); }
@@ -1550,7 +1655,23 @@ function revisionTable(S, log) {
   });
 }
 
-function makeSet(state, built, marks, date, ptb = null) {
+/**
+ * On a plan, beside each joint made on site at its level: the number of the field connection detail that shows it (D1, D2 …).
+ * Put on last, so nothing else moves, and left out of the sheet's content hash: an issued plan does not show as changed for it.
+ */
+function detailRefs(r, joints) {
+  const { M, lo, hi } = r.at, S = r.S, n0 = S.items.length;
+  joints.forEach((g, i) => {
+    for (const o of g.spots) {
+      if (o[2] < lo || o[2] > hi) continue;
+      const [x, y] = M([o[0], o[1]]), b = { bold: true };
+      S.labelFree('D' + (i + 1), [[x + 1.5, y + 1.5, b], [x - 1.5, y + 1.5, { ...b, align: 'right' }], [x + 1.5, y - 3.5, b], [x - 1.5, y - 3.5, { ...b, align: 'right' }]], 2, [[x, y]]);
+    }
+  });
+  for (let k = n0; k < S.items.length; k++) S.items[k].ref = true;
+}
+
+function makeSet(state, built, marks, date, ptb, office) {
   const ref = modelRef(state);
   const raw = [];
   [...state.levels].sort((a, b) => a.z - b.z).forEach((lv, i) => { const s = planSheet(state, built, marks, lv, i); if (s) raw.push(s); });
@@ -1558,14 +1679,20 @@ function makeSet(state, built, marks, date, ptb = null) {
   for (const g of state.grids.x) { const s = elevationSheet(state, built, marks, g, 'x'); if (s) raw.push(s); }
   const anchor = anchorSheet(state, built, marks, raw.length);
   if (anchor) raw.push(anchor);
-  raw.push(...fieldSheets(state, built, marks));
+  const joints = fieldTypes(state, built, marks);
+  raw.push(...fieldSheets(state, built, marks, joints));
+  for (const r of raw) if (r.kind === 'plan') detailRefs(r, joints);
   const nGa = raw.length;
-  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a));
+  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a, undefined, state.edgeWelds || []));
   for (const st of state.stairs || []) if (st.gen && built.byId.has(st.id + '.f1stringerL')) raw.push(stairSheet(state, built, marks, st, raw.length));   // 0.10 SU.1814c
   const printSets = partPrints(built, marks);
+  const edits = new Map();   // the dimensions moved or hidden on each sheet (dim-adjust.js)
+  for (const e of state.dimEdits || []) { if (!edits.has(e.sheet)) edits.set(e.sheet, []); edits.get(e.sheet).push(e); }
   const sheets = raw.map((r, k) => {
+    const ed = applyEdits(r.S, r.S.track.groups, edits.get(r.id) || [], r.S.track.frames);
+    if (ed.items !== r.S.items) { r.S.items.splice(0, r.S.items.length, ...ed.items); r.S.dims.splice(0, r.S.dims.length, ...ed.dims); }
     const number = r.kind === 'assembly' ? 'A-' + r.id.slice('assembly:'.length) : r.kind === 'stair' ? 'ST-' + (marks.asmMark.get(r.id.slice('stair:'.length) + '.f1stringerL') || r.id.slice('stair:'.length)) : 'GA-' + String(k + 1).padStart(2, '0');
-    const hash = contentHash(r.S.items);
+    const hash = contentHash(r.S.items.filter((q) => !q.ref));
     const log = (state.issues || []).filter((x) => x.sheet === r.id);
     const rev = log.length ? log[log.length - 1].rev : '';
     const allPrints = r.kind === 'plan' || r.kind === 'elevation' ? printSets.ga : printSets.detail;
@@ -1574,8 +1701,9 @@ function makeSet(state, built, marks, date, ptb = null) {
     const base = cloudBase(log, hash);
     const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
     const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
-    if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb); else { titleBlock(r.S, tb); revisionTable(r.S, log); }
-    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
+    tb.drawnBy = ptb?.drawnBy ? '' : office.drawnBy;   // a project's own drawn by is printed with its name and client: not two names
+    if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb, office); else { titleBlock(r.S, tb, office); revisionTable(r.S, log); }
+    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, adjust: ed.adjust, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });
   return { sheets, ref, gaCount: nGa, paper: SHEET.key };
 }

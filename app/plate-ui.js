@@ -8,9 +8,10 @@ import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { nodeName } from './model.js';
 import { getProfile, plateName } from './profiles.js';
-import { plateFromWorld, bulgeFromRadius, radiusOf, rectOutline, outlineArea, arcOf } from './plate.js';
+import { plateFromWorld, bulgeFromRadius, radiusOf, rectOutline, outlineArea, arcOf, tessellate } from './plate.js';
+import { edgeWeldPath, edgeLength } from './edge-weld.js';   // FX.1358
 import { BUILTUP_DEFAULTS, addBuiltup, updateBuiltup, builtupOf } from './builtup.js';
-import { toWorld, frame, voffFor, dist } from './geom.js';
+import { toWorld, toLocal, frame, voffFor, dist } from './geom.js';
 import { readNum } from './numtext.js';
 
 const r3 = (v) => Math.round(v * 1000) / 1000 + 0;
@@ -215,8 +216,80 @@ export function mountPlateUi(ctx) {
     });
     table.append(body);
     box.append(table, el('p', { className: 'dc-note' }, tr('plate.points.note')));
-    return [box];
+    return [box, edgeWeldBlock(m)];
   }
+
+  // ---- FX.1358: fillet welds along the selected plate's edges ----
+  const edgeAdd = { edge: 0, from: 0, length: 0, size: 6, side: 'near' };
+  function edgeWeldBlock(m) {
+    const part = ST.built.byId.get(m.id), mine = (ST.model.state.edgeWelds || []).filter((w) => w.on === m.id);
+    const box = el('details', { className: 'dc-block', dataset: { edgeWelds: '' }, open: ST.edgeWeldsOpen === m.id }, el('summary', { className: 'dc-sub' }, tr('edgeweld.title', { n: mine.length })));
+    box.addEventListener('toggle', () => { ST.edgeWeldsOpen = box.open ? m.id : null; });
+    if (!part) return box;
+    const count = (part.outline || rectOutline(part.length, part.profile.b)).pts.length;
+    if (edgeAdd.edge >= count) edgeAdd.edge = 0;
+    const edges = Array.from({ length: count }, (_, i) => [String(i), tr('edgeweld.edge', { n: i + 1, a: i + 1, b: (i + 1) % count + 1, len: show(edgeLength(part, i)) })]);
+    const num = (key, min) => numIn(edgeAdd[key], (v) => { edgeAdd[key] = v; }, { id: 'dc-ew-' + key, min });
+    const p = el('form', { className: 'dc-props', dataset: { edgeWeldForm: '' } },
+      ...field(tr('edgeweld.f.edge'), selectIn(edges, String(edgeAdd.edge), (v) => { edgeAdd.edge = Number(v); }, { id: 'dc-ew-edge' })),
+      ...field(tr('edgeweld.f.from'), num('from', 0)), ...field(tr('edgeweld.f.length'), num('length', 0)), ...field(tr('edgeweld.f.size'), num('size', 1)),
+      ...field(tr('edgeweld.f.side'), selectIn([['near', tr('prep.side.near')], ['far', tr('prep.side.far')]], edgeAdd.side, (v) => { edgeAdd.side = v; }, { id: 'dc-ew-side' })),
+      el('div', { className: 'dc-actions span' }, el('button', { type: 'submit', className: 'btn-line btn-sm-dc', dataset: { edgeWeldAdd: '' } }, tr('edgeweld.add'))));
+    p.addEventListener('submit', (e) => {
+      e.preventDefault();
+      for (const i of p.querySelectorAll('input')) i.dispatchEvent(new Event('change'));
+      const rec = { on: m.id, ...edgeAdd }, path = edgeWeldPath(part, rec);
+      const total = edgeLength(part, rec.edge);
+      if (!path || !(rec.size >= 1 && rec.size <= 50) || rec.from < 0 || rec.length < 0 || rec.from + rec.length > total + 0.5) { print(tr('edgeweld.err', { n: rec.edge + 1, len: show(total) })); return; }
+      ST.edgeWeldsOpen = m.id;
+      if (edit(tr('edgeweld.undo.add'), (tx) => tx.addEdgeWeld(rec))) print(tr('edgeweld.done', { len: show(path.length), n: rec.edge + 1 }));
+    });
+    const list = el('ul', { className: 'dc-list', dataset: { edgeWeldList: '' } }, ...mine.map((w, i) => {
+      const label = tr('edgeweld.item', { n: w.edge + 1, from: show(w.from), len: show(edgeWeldPath(part, w)?.length || 0), size: show(w.size), side: tr('prep.side.' + w.side) });
+      const gone = () => { ST.edgeWeldsOpen = m.id; if (edit(tr('edgeweld.undo.remove'), (tx) => tx.removeEdgeWelds([w.id])) !== null) renderProps(); };
+      return el('li', {}, el('span', { className: 'dc-ellip' }, label), el('button', { type: 'button', className: 'shell-x', title: tr('edgeweld.remove', { n: i + 1 }), 'aria-label': tr('edgeweld.remove', { n: i + 1 }), onclick: gone, dataset: { edgeWeldRemove: w.id } }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' })));
+    }));
+    box.append(p, list);
+    return box;
+  }
+
+  // ---- FX.1358: the selected plate's corners as grips in the view ----
+  function gripPlate() {
+    const m = ST.tool === 'select' && !ST.multi.length && ST.sel?.kind === 'member' ? ST.model.member(ST.sel.id) : null;
+    const prof = m && m.type === 'plate' ? getProfile(m.profile, ST.model.state.profiles) : null;
+    if (!prof || prof.kind !== 'PL' || !ST.built.byId.get(m.id)) return null;
+    const o = m.outline || rectOutline(dist(m.start, m.end), prof.b);
+    return { m, f: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, prof.depth), loops: [o.pts, ...(o.inner || [])] };
+  }
+  let dragged = null;
+  const cornerGrips = {
+    list() {
+      const g = gripPlate();
+      return g ? g.loops.flatMap((loop, li) => loop.map((q, i) => ({ id: g.m.id, li, i, p: toWorld(g.f, q[0], q[1], 0, g.voff), n: g.f.v }))).slice(0, 400) : [];
+    },
+    begin() { dragged = null; },
+    /** The pointer is at `p` on the plate's plane: the corner moves by whole pick steps. Returns the loop to draw. */
+    move(grip, p) {
+      const g = gripPlate();
+      if (!g || g.m.id !== grip.id) return null;
+      const step = opts.shape.step > 0 ? opts.shape.step : 1, at = toLocal(g.f, p, g.voff);
+      const loops = g.loops.map((l) => l.map((q) => q.slice()));
+      const q = loops[grip.li][grip.i];
+      q[0] = r3(q[0] + Math.round((at.x - q[0]) / step) * step);
+      q[1] = r3(q[1] + Math.round((at.u - q[1]) / step) * step);
+      const was = g.loops[grip.li][grip.i];
+      dragged = q[0] === was[0] && q[1] === was[1] ? null : { id: g.m.id, loops };
+      print(tr('plate.drag.at', { x: show(q[0] - was[0]), y: show(q[1] - was[1]) }));
+      return tessellate(loops[grip.li]).map(([x, y]) => toWorld(g.f, x, y, 0, g.voff));
+    },
+    end() {
+      const d = dragged; dragged = null;
+      if (!d) return;
+      if (edit(tr('plate.undo.points'), (tx) => tx.updateMember(d.id, { outline: { pts: d.loops[0], inner: d.loops.slice(1) } }))) print(tr('plate.drag.done'));
+      else renderProps();
+    },
+    cancel() { dragged = null; },
+  };
 
   /** The numbers of a selected shaped plate's corners, shown on it in the view. */
   function cornerMarks() {
@@ -277,5 +350,5 @@ export function mountPlateUi(ctx) {
       el('div', { className: 'dc-actions' }, ...(one ? [] : [button(tr('asm.make'), make, { data: { asmMake: '' } })]), ...(any ? [button(tr('asm.apart'), apart)] : [])))];
   }
 
-  return { toolStarted, planes, plane, follow, shapeOptions, shapeClick, finishShape, dropPoint, typePoints, taperOptions, placeTaper, outlineProps, assemblyProps, multiAssembly, cornerMarks, area: outlineArea, sketching: () => sketch.length };
+  return { toolStarted, planes, plane, follow, shapeOptions, shapeClick, finishShape, dropPoint, typePoints, taperOptions, placeTaper, outlineProps, assemblyProps, multiAssembly, cornerMarks, area: outlineArea, sketching: () => sketch.length, cornerGrips };
 }
