@@ -111,7 +111,7 @@ export function jointAllBlock(app) {
         el('td', {}, row.comboName || ''), el('td', {}, g ? word(('frame.joint.row.' + g.id).toLowerCase(), g.id) : ''));
     });
     out.append(el('table', { className: 'dc-table fa-table', 'data-joint-all-table': '' }, el('thead', {}, head), el('tbody', {}, ...body)));
-    for (const n of new Set(rows.flatMap((x) => x.notes).filter((x) => /^(notChecked|notBuilt|gusset)/.test(x)))) out.append(el('p', { className: 'dc-note' }, noteText(n)));
+    for (const n of new Set(rows.flatMap((x) => x.notes).filter((x) => /^(notChecked|notBuilt|gusset|baseUpliftOpen)/.test(x)))) out.append(el('p', { className: 'dc-note' }, noteText(n)));
     cached = { version: app.version(), nodes: [...out.childNodes].map((n) => n.cloneNode(true)) };
     // the Problems last: they can make the panel redraw, and the redraw reads `cached`
     for (const row of rows) {

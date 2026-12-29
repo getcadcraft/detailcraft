@@ -18,6 +18,7 @@ export function mountToolOptions(ctx) {
 
   function toolOptions() {
     const out = [];
+    if (ST.tool === 'bar') return ctx.barUi.options();   // MW.1513
     if (ST.tool === 'shape') return ctx.plateUi.shapeOptions();   // FX.852
     if (ST.tool === 'bolt' || ST.tool === 'weld') return ctx.freeUi.options();   // FX.852
     if (ST.tool === 'taper') return [...ctx.plateUi.taperOptions(), addByGridForm()];
@@ -134,6 +135,7 @@ export function mountToolOptions(ctx) {
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => act('copy'), disabled: !copyable }, tr('app.btn.copy')),
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => act('duplicate'), disabled: !copyable }, tr('app.btn.duplicate')),
       el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: deleteSelection }, tr('app.btn.delete')));
+    if (of('rcbar').length) acts.prepend(el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcMakePlaced: '' }, onclick: () => ctx.barUi.fromLoose(of('rcbar')) }, tr('rc.hand.lap.loose.make')));   // MW.1514
     const phs = new Set([...mem.map((m) => m.phase || 1), ...foots.map((id) => ST.model.footing(id)?.phase || 1)]);
     const phaseRow = mem.length + foots.length ? [el('div', { className: 'dc-props dc-block' }, ...phaseField(ST.multi, phs.size === 1 ? [...phs][0] : null))] : [];
     return [dl, ...phaseRow, ...ctx.plateUi.multiAssembly(mem.map((m) => m.id)), ...ctx.manyEditor(mem.map((m) => m.id)), ...(ST.welds?.manyBlock(ST.multi) || []), ...tplBlock, ...ctx.xfBlock(ST.multi), acts, el('p', { className: 'dc-note' }, tr('app.multi.note'))];

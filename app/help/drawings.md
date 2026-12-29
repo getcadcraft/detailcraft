@@ -3,7 +3,7 @@ title: General-arrangement and assembly drawings
 summary: Make plans, elevations and one assembly drawing per assembly mark from the model, on A4 to A0, ANSI B to E or custom sheets, issue them with revision letters, and download them as PDF, DWG or DXF.
 section: tasks
 order: 62
-keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, upright, portrait, custom size, tabloid, 11 x 17, 22 x 34, dimension object, pdf, print, scale, title block, side title block, model ref
+keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, upright, portrait, custom size, tabloid, 11 x 17, 22 x 34, dimension object, pdf, print, scale, title block, side title block, model ref, office name, address, drawn by
 ---
 
 Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole set from the model as it is now. Nothing is stored: change the model, open {{ui:Drawings}} again, and the set is made again.
@@ -15,7 +15,9 @@ Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole s
 - **The anchor bolt plan**, when the model has base plates: every base plate seen from above with its column and anchor rods, the grids with their dimensions, a typical detail of each rod pattern (BP1, BP2 …) with the rod spacing and edge distances, and two schedules: the anchor rods by mark (R1, R2 …: quantity, diameter, length, projection above the plate, embedment, grade) and the base plates by grid (column, pattern, plate, rods, top of plate). A column off the grid is located by its coordinates. With two grids or more each way, every bay shows its two diagonals and their length, where the sheet has room for them, and a note gives the diagonal from corner to corner: measure both ways on site, and equal figures mean the layout is square.
 - **Assembly drawings**, one per assembly mark: front, top and end views, chained dimensions to holes and plate edges, the part list, loose bolts and rods, and weld and hole notes. Each welded plate has a fillet weld symbol in the front view (AWS A2.4): the arrow points at the joint, the triangle below the reference line means the arrow side, the figure to its left is the weld size in mm, and a circle where the arrow meets the line means all around. A groove weld has a bevel in place of the triangle, with a break in its arrow toward the edge that is beveled and CJP, or PJP's S(E), as [End plates](topic:end-plates) and [Flange plates](topic:flange-plates) explain.
 
-**Field connections.** When the model has beam, splice, mitre or gusset connections, the set has one or more sheets with a detail of each kind (D1, D2 …): the joint seen from the side, and a section or a view from above where one view does not say it all. Beside its number each detail has how many joints it stands for and the marks they join; under it, the site bolts with diameter, length and grade, the site weld if there is one, and the plates. A flag on a weld symbol means it is made on site; shop welds are on the assembly drawings, and here too for flange plates. Like joints share a detail when their parts, bolts and plates are the same. Base plates are on the anchor bolt plan. Copes are not cut out in these views, and bolts placed one by one, not by a connection, are not on these sheets.
+**Field connections.** When the model has beam, splice, mitre or gusset connections, the set has one or more sheets with a detail of each kind (D1, D2 …): the joint seen from the side, and a section or a view from above where one view does not say it all. Beside its number each detail has how many joints it stands for and the marks they join; under it, the site bolts with diameter, length and grade, the site weld if there is one, and the plates. A flag on a weld symbol means it is made on site; shop welds are on the assembly drawings, and here too for flange plates. Like joints share a detail when their parts, bolts and plates are the same. Base plates are on the anchor bolt plan. Each plan writes the detail's number (D1, D2 …) beside the joints at its level. Copes are not cut out in these views.
+
+Bolts placed one by one, or read from an IFC file, get a detail too ({{ui:Bolted joint}}) when they hold two assemblies together; bolts that stay within one assembly are put in at the shop and get none. Such bolts are seldom in the same place to the millimeter, so joints that differ by up to 6 mm and 2°, and a joint and its opposite hand, share one detail: read each part's own drawing for its exact holes.
 
 **Hidden lines.** Plans and elevations leave out the lines of a part where a part wholly in front of it covers it (a beam seen end-on behind a column). Assembly drawings draw a plate dashed where the main part covers it: behind the web in the front view (seen from the part's −u side), under the top flange in the top view. Parts that sit at the same depth, or overlap in depth, are both drawn in full.
 
@@ -36,6 +38,35 @@ Assembly and part drawings give the length in rows under the view:
 
 The figures of a row add up to the overall length below it.
 
+If your shop drills every part from its own drawing, choose {{ui:Where the plates go}} under {{ui:Dimensions on assembly drawings}} in [DetailCraft settings](topic:settings#drawings). Assembly drawings then dimension the place of each welded part and the overall sizes; the holes stay drawn, and a note sends the reader to the part drawings. The choice changes every assembly sheet, so sheets already issued show as changed.
+
+## The 3D view
+
+An assembly with welded parts also gets a 3D view of it lying as in the front view, seen from its start, front and top. It goes in the largest room left on the sheet and is left out when that room is too small. It is a help to read the sheet, not to measure: the other views have the dimensions.
+
+## Choose how dimensions are made
+
+Under {{ui:How shop and assembly drawings are dimensioned}} in [DetailCraft settings](topic:settings#drawings) you choose, for every assembly and part drawing of the set:
+
+- {{ui:Dimensions}}: {{ui:As before}} (along the member a chain with the positions from its first station under it; across it, the positions only where a figure has no room), {{ui:Chained}} (the positions only where a figure has no room), {{ui:From one end (ordinates)}} (the positions from the first station, no chain) or {{ui:Chained and from one end}}.
+- {{ui:Figure height}}: 2.2 (the start), 2.5, 3 or 3.5 mm. Larger figures put the dimension lines farther apart.
+- {{ui:Equal spaces as one figure (3 @ 75 = 225)}}: turned off, every space has its own figure.
+- Which groups are dimensioned: holes; the edges of the welded parts and a plate's corners; heights across the member; the overall length and height. Holes left out are still drawn, and a sheet that leaves a group out says so in a note, so a missing figure is never taken for a forgotten one.
+
+The figures always come from the model: these settings only choose which are shown and how. Plans and elevations keep their own dimensions, in the figure height chosen here. A change redraws every sheet, so sheets already issued show as changed. The settings are kept in this browser, like the sheet size.
+
+## Move or hide a dimension
+
+In the {{ui:Drawings}} window and the shop drawing window, click a dimension on the sheet: a box shows what you picked, and the bar under the sheet names it. Then:
+
+- **Move it**: drag it across its line, or press the arrow keys (1 mm; with {{key:Shift}}, 5 mm). A chain or a row moves as one, its name with it; the extension lines still start at the steel.
+- **Hide it**: {{ui:Hide}}, or {{key:Delete}}. {{ui:Show the hidden ones}} brings back every one hidden on the sheet.
+- **Put it back**: {{ui:Back to its place}}.
+- **Add one**: {{ui:Add a dimension}}, then click two points of the steel in one view: the blue dots are the hole centres and the corners of the parts. It runs the way the two points are farther apart, horizontal or vertical, and goes outside the view on the nearer side; move it like any other, and {{ui:Remove}} takes it away. {{key:Esc}} stops adding.
+- **Go to its connection**: a dimension of a connection's holes or plates has a button for each connection it measures, under the sheet. It closes the window, selects that connection and marks in its properties the parameters whose value is one of the dimension's figures (the 75 of a row of holes: the pitch). Change it there and open the window again: the sheet is made from the model as it is now. When no parameter has that figure, the dimension comes from where the parts are, and the message says so.
+
+Each change can be undone, and it is saved in the model file, so it comes back every time the set is made, in the PDF, DWG and DXF. A dimension is known by what it measures, and an added one by its two points. When the model changes that (a hole added to a row, a length changed, a point no longer there), the dimension is drawn as made (an added one is not drawn) and the bar offers to remove the adjustments that no longer apply; an adjustment is never put on another dimension. The figure is always the model's: you cannot type another.
+
 ## Choose the sheet size
 
 Pick the size in the list at the top of the {{ui:Drawings}} window: {{ui:A4}}, {{ui:A3}}, {{ui:A2}}, {{ui:A1}}, {{ui:A0}}, {{ui:ANSI B}} (11 × 17 in), {{ui:ANSI C}} (17 × 22 in), {{ui:ANSI D}} (22 × 34 in) or {{ui:ANSI E}} (34 × 44 in). From A3 and ANSI C up, each is in the list upright too, and a size of your own can be typed in [DetailCraft settings](topic:settings#drawings). The set is made again on the new size at once, and the same size is used for shop drawings. The list is also in the settings, and this browser remembers your choice.
@@ -48,11 +79,21 @@ Pick the size in the list at the top of the {{ui:Drawings}} window: {{ui:A4}}, {
 
 The part list of an assembly drawing gives the weight and the surface to paint of each part, and their totals for one assembly. Both are gross, as in the phase report: holes, copes and the faces that touch in a joint are not taken off, and a tube counts its outside only.
 
+## Put your office on the title block
+
+Type your office's name, up to three address lines and who draws under {{ui:Your office}} in [DetailCraft settings](topic:settings#your-office). General-arrangement, assembly and shop drawings then carry them. With the title block in the corner, the name and address take a box at its right end, and who drew goes beside the date (on a shop drawing with that box, at its foot). With the block down the side, the name and address head the strip and who drew goes in its {{ui:Drawn}} box. The block stays the same size, so long text is wrapped, written smaller or, at the very longest, cut short. With the boxes empty the sheets are as before. Filling them in does not make an issued sheet show as changed. The reinforcement drawings of concrete elements and the framing panel sheets do not carry them yet.
+
 ## Put the title block down the side
 
 Under {{ui:Title block}} in [DetailCraft settings](topic:settings#drawings), choose {{ui:Down the right side}} for the layout of the U.S. National CAD Standard. The strip has, from the top: the project, the sheet's title, its status, its revisions, boxes to sign for who drew, checked and approved it, and the drawing number. The boxes for who checked and approved are always left blank for people to sign.
 
 The status is the description of the sheet's last issue, for example "For approval" or "Issued for fabrication". A sheet never issued says so, and so does one that has changed since. Part drawings have no issues, so their strip has no status or revisions. Sheets less than 400 mm wide (such as A4) have no room for the strip and keep the block in the corner, and so do the drawings of concrete elements. The drawing has less width, so a long assembly may get a smaller scale, and sheets already issued show as changed.
+
+## Feet and inches
+
+{{ui:Units on the drawings and lists}} in [DetailCraft settings](topic:settings#drawings) is {{ui:Millimeters}} to start. Choose {{ui:Feet and inches (to 1/16 in.)}} and every length on the part, assembly, plan, elevation, stair, anchor and field sheets is written to the nearest 1/16 in.: under a foot in inches (5 5/8"), from a foot in feet and inches (14'-9 3/16"). Weld sizes, hole diameters and plate sizes (PL3/8"x5 9/16") follow, and weights are in pounds. The material list, the cut list and the plate list, on screen and as CSV, follow the same choice.
+
+The model stays in millimeters, and a DWG or DXF dimension keeps the measured value and carries the figure as its text. The phase report, the weld list, paint areas (m²), beam slopes (mm per m) and the NC, IFC and KISS files stay metric.
 
 ## Issue drawings and revisions
 

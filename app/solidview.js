@@ -7,6 +7,7 @@
  *     o        the point of the model at (0, 0) of the view; R right, U up, N toward the eye (R × U = N)
  *     win      [x0, x1, y0, y1], what the view shows, mm from o
  *     near     cutting plane, mm from o along N: what stands in front is taken away, and what it cuts goes in `cut`
+ *     step     how far apart an edge is tried for something in front of it, mm (a whole member at 1:50 needs no 5 mm)
  *     lines    the edges that can be seen, [x, y] in the view; breaks: where the window cuts a member short
  *
  * A solid is an extrusion: a ring (and its holes) at one end, the same ring at the other, joined by plane faces. An edge is
@@ -16,6 +17,8 @@
 import { add, sub, mul, dot, cross, norm, toWorld, endX } from './geom.js';
 import { worldLoops } from './plate.js';
 import { rolledPoint, stations } from './curve.js';   // a member rolled to an arc
+import { slotDir, slotRing } from './slot.js';
+import { copeDepthAt, copeSloped } from './cope.js';
 
 const face = (loops) => {
   const l = loops[0];
@@ -38,7 +41,7 @@ export function extrude(a, b, { round = false, ...info } = {}) {
         { a: ring[i], b: to[i], f: [before, after], sharp: !round && Math.abs(dot(before.n, after.n)) < 0.9 });
     }
   });
-  return { faces, edges, ...info };
+  return { faces, edges, ends, ...info };
 }
 
 function prism(c, axis, h, r, n, info) {
@@ -47,14 +50,56 @@ function prism(c, axis, h, r, n, info) {
   return extrude([ring(c)], [ring(add(c, mul(z, h)))], { round: n > 8, ...info });
 }
 
-/** A part as a solid: a plate with its outline and holes, a member with its section and cut ends (copes are not cut out). */
+/** A ring cut by a level line: what is under v = at (keep -1) or over it (keep 1). */
+function keepSide(ring, at, keep) {
+  const out = [], inn = (p) => (p[1] - at) * keep >= 0;
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    if (inn(a)) out.push(a);
+    if (inn(a) !== inn(b)) out.push([a[0] + (b[0] - a[0]) * (at - a[1]) / (b[1] - a[1]), at]);
+  });
+  return out;
+}
+/** A member with copes: its whole section between them, and what each cope leaves of it out to the end. */
+function copedSolid(part, copes) {
+  const L = part.length, h = part.profile.depth / 2, ring = part.profile.loops[0], at = (x, r) => [r.map(([u, v]) => toWorld(part.frame, x, u, v, part.voff || 0))];
+  const faces = [], edges = [], ends = [];
+  const stops = (end) => [...new Set(copes.filter((c) => c.end === end).map((c) => Math.min(c.length, L / 2)))].sort((a, b) => a - b);
+  // pieces from the start to the end: [x0, x1, ring]; copes of two lengths at one end make two steps
+  const left = stops('start'), right = stops('end'), xs = [0, ...left, ...right.map((l) => L - l).reverse(), L];
+  const cutV = (c, x) => (c.side === 'top' ? h : -h) - (c.side === 'top' ? 1 : -1) * copeDepthAt(c, c.end === 'start' ? x : L - x);   // a cut at an angle: where it is at x
+  const inCope = (c, x) => (c.end === 'start' ? x < c.length : x > L - c.length);
+  const rings = xs.slice(1).map((x1, i) => {
+    const mid = (xs[i] + x1) / 2;
+    return copes.reduce((r, c) => (inCope(c, mid) ? keepSide(r, cutV(c, mid), c.side === 'top' ? -1 : 1) : r), ring);
+  });
+  // each piece's ring at its two ends: a sloped cut's points slid to where the cut is there
+  const slid = (r, i, x) => { const mid = (xs[i] + xs[i + 1]) / 2; let q = r; for (const c of copes) if (copeSloped(c) && inCope(c, mid)) { const v0 = cutV(c, mid), v1 = cutV(c, x); q = q.map((p) => (Math.abs(p[1] - v0) < 1e-6 ? [p[0], v1] : p)); } return q; };
+  const onRing = (p, r) => r.some((a, i) => { const b = r[(i + 1) % r.length], d = [b[0] - a[0], b[1] - a[1]], q = Math.hypot(...d) || 1, k = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / q; return k > -0.01 && k < q + 0.01 && Math.abs((p[0] - a[0]) * d[1] - (p[1] - a[1]) * d[0]) / q < 0.01; });
+  rings.forEach((r, i) => {
+    if (r.length < 3) return;
+    const s = extrude(at(xs[i], slid(r, i, xs[i])), at(xs[i + 1], slid(r, i, xs[i + 1]))), n = r.length;
+    faces.push(...s.faces);
+    ends.push(...s.ends);   // every step: its farthest points are among them
+    s.edges.forEach((e, k) => {   // three edges a side: at its start, at its end, along it; where two pieces meet, a side that goes on has no edge
+      const j = k % 3, side = Math.floor(k / 3), next = j === 0 ? rings[i - 1] : j === 1 ? rings[i + 1] : null, a = r[side], b = r[(side + 1) % n];
+      if (next && onRing([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], next)) return;
+      edges.push(e);
+    });
+  });
+  return { faces, edges, ends, part };
+}
+
+/** A part as a solid: a plate with its outline and holes, a member with its section and cut ends (copes of a one-ring section are cut out). */
 export function partSolid(part) {
   if (part.curve) return rolledSolid(part);
   if (part.profile.kind === 'PL') {
     const t = part.profile.t / 2;
-    const holes = part.holes.filter((h) => h.face === 'plate').map((h) => (v) => Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return toWorld(part.frame, h.x + h.d / 2 * Math.cos(a), h.y + h.d / 2 * Math.sin(a), v, part.voff || 0); }));
+    const holes = part.holes.filter((h) => h.face === 'plate').map((h) => (v) => (h.slot ? slotRing([h.x, h.y], h.d / 2, h.slot.run / 2, slotDir(h)) : Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return [h.x + h.d / 2 * Math.cos(a), h.y + h.d / 2 * Math.sin(a)]; })).map(([x, y]) => toWorld(part.frame, x, y, v, part.voff || 0)));
     return extrude([...worldLoops(part, -t), ...holes.map((h) => h(-t))], [...worldLoops(part, t), ...holes.map((h) => h(t))], { part, plate: true });
   }
+  const copes = (part.cuts || []).filter((c) => c.kind === 'cope' && c.length > 0);
+  if (copes.length && part.profile.loops.length === 1 && !part.endCuts) return copedSolid(part, copes);
   const end = (e) => part.profile.loops.map((l) => l.map(([u, v]) => toWorld(part.frame, endX(part, e, u, v), u, v, part.voff || 0)));
   return extrude(end('start'), end('end'), { part });
 }
@@ -121,7 +166,7 @@ function merge(lines) {
   return out;
 }
 
-export function viewOf(solids, { o, R, U, N, win, near = Infinity }) {
+export function viewOf(solids, { o, R, U, N, win, near = Infinity, step = 5 }) {
   const P = (p) => { const q = sub(p, o); return [dot(q, R), dot(q, U), dot(q, N)]; };
   const lines = [], cut = [], breaks = [];
   const list = solids.map((s) => {
@@ -147,7 +192,7 @@ export function viewOf(solids, { o, R, U, N, win, near = Infinity }) {
     if (long < 0.5) return;
     const nx = -(b[1] - a[1]) / L * 0.25, ny = (b[0] - a[0]) / L * 0.25;   // seen when either side of the line is
     const seen = (k) => { const q = at(a, b, k); return !covered(q[0] + nx, q[1] + ny, q[2]) || !covered(q[0] - nx, q[1] - ny, q[2]); };
-    const n = Math.max(2, Math.ceil(long / 5));
+    const n = Math.max(2, Math.ceil(long / step));
     let from = null, was = null, k0 = s0;
     for (let i = 0; i < n; i++) {
       const k = s0 + (s1 - s0) * (i + 0.5) / n, now = seen(k);

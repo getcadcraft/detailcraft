@@ -35,10 +35,14 @@ Select a tab (click it, or a bolt) to see and change its settings. {{ui:Apply to
 | Bolt line from the column face | 65 | Along the beam, from the column face to the bolts |
 | Bolt length allowance | 30 | Added to the grip (tab + beam web), rounded up to 5 mm |
 | Fillet weld size | 6 | Both sides of the tab to the column |
+| Slotted holes in the plate, length | 0 | Overall length of the plate's holes; the hole diameter is their width. 0 = round. The beam's holes stay round |
+| Slots run | Along the beam | The way those slots run: along the beam, or up and down. Choose a pitch longer than the slot when they run up and down |
 
 ## Good to know
 
+- {{ui:Plate on the beam web}} puts the tab on the other side, {{ui:Plate raised over its bolts by}} moves it up (or down) without moving the bolts, and {{ui:Bolt length}} takes a length your supplier has.
+
 - The tab is part of the column's assembly (welded in the shop); the beam's assembly has its holes only.
 - A skewed or sloped beam is cut further back than a square one so its nearest corner keeps the gap. DetailCraft cuts beams square: the fabricator cuts the end to suit. The tab's edge at the column is drawn square too.
-- DetailCraft does not check strength. Warnings use EN 1993-1-8 Table 3.3 minimums for edge distances and pitch, and say when the tab is deeper than the beam web between its fillets, or the bolts sit too close to the beam's cut end.
+- DetailCraft does not check strength. Edge distance and pitch warnings follow AISC 360-22 where AISC applies and EN 1993-1-8 Table 3.3 otherwise (see [Troubleshooting](topic:troubleshooting)); they also say when the tab is deeper than the beam web between its fillets, or the bolts sit too close to the beam's cut end.
 - The [clash check](topic:clash-check) leaves a tab and the members it joins out: they are meant to meet.

@@ -26,6 +26,8 @@
  * Cut length: ASTM bars = the bar's exact centerline (straight parts + arcs at radius D/2 + db/2); BS bars = the
  * BS 8666 formula above (what a bending schedule to that standard gives the bender).
  */
+import { tw } from './curved-words.js';   // MW.1656
+import { fitWords, rowVolume, sizeTotals } from './rc/sheets.js';
 import { t } from './i18n.js';
 
 // ASTM A615 Table 1: [designation, nominal diameter in, nominal weight lb/ft, nominal area in²]
@@ -293,13 +295,26 @@ export function bendingSchedule(footings) {
   return { rows, byFooting };
 }
 
-/** Bending schedule as CSV rows (header first). */
-export function scheduleTable(rows, { codes = 'dc', naming = 'imperial' } = {}) {
+/** The bending schedule's columns; `numeric` ones are set right in a table. */
+export const SCHEDULE_COLUMNS = Object.freeze([['mark'], ['size'], ['shape'], ['a', 1], ['b', 1], ['c', 1], ['count', 1], ['cut', 1], ['total-length', 1], ['volume', 1],
+  ['kg-m', 1], ['weight-each', 1], ['total-weight', 1], ['used-for']].map(([key, numeric]) => Object.freeze({ key, numeric: !!numeric })));
+export const SCHEDULE_NUMERIC = Object.freeze(SCHEDULE_COLUMNS.flatMap((c, i) => c.numeric ? [i] : []));
+
+/**
+ * Bending schedule as CSV rows (header first). Volumes are steel volumes in dm³ (MW.1795). After the bars come a total line for
+ * each bar size and the grand total; those lines carry `isTotal`. barOf(name) finds bars the table does not have (read from a file).
+ */
+export function scheduleTable(rows, { codes = 'dc', naming = 'imperial', fittings = [], barOf = null } = {}) {
   const mm = (v) => v === undefined ? '' : String(Math.round(v));
-  const head = ['mark', 'size', 'shape', 'a', 'b', 'c', 'count', 'cut', 'total-length', 'kg-m', 'weight-each', 'total-weight', 'used-for'].map((k) => t('rebar.col.' + k));
+  const look = (n) => BARS.get(n) || barOf?.(n);
+  const head = SCHEDULE_COLUMNS.map((c) => t('rebar.col.' + c.key));
   const body = rows.map((r) => { const d = scheduleDims(r.shape, r.dims, codes); return [r.mark, barLabel(r.bar, naming), shapeCode(r.shape, codes), mm(d.A), mm(d.B), mm(d.C), String(r.count), mm(r.length),
-    (r.totalLength / 1000).toFixed(2), r.mass.toFixed(3), r.unitWeight.toFixed(2), r.totalWeight.toFixed(1), r.roles.join('; ')]; });
-  const total = rows.reduce((s, r) => s + r.totalWeight, 0);
-  body.push([t('rebar.total'), '', '', '', '', '', String(rows.reduce((s, r) => s + r.count, 0)), '', (rows.reduce((s, r) => s + r.totalLength, 0) / 1000).toFixed(2), '', '', total.toFixed(1), '']);
+    (r.totalLength / 1000).toFixed(2), rowVolume(r, look).toFixed(3), r.mass.toFixed(3), r.unitWeight.toFixed(2), r.totalWeight.toFixed(1), r.roles.join('; ')]; });
+  // MW.1656: end fittings in rows of their own, one per kind and typed size
+  for (const f of fittings) body.push([f.marks.join(' '), barLabel(f.bar, naming), fitWords(f, { w: tw }), '', '', '', String(f.count), '', '', '', '', '', '', tw('rc.fit.used')]);
+  const { sizes, total } = sizeTotals(rows, look);
+  const line = (label, s) => Object.assign([label, '', '', '', '', '', String(s.count), '', s.m.toFixed(2), s.v.toFixed(3), '', '', s.kg.toFixed(1), ''], { isTotal: true });
+  for (const s of sizes) body.push(line(t('rebar.total.size', { size: barLabel(s.bar, naming) }), s));
+  body.push(line(t('rebar.total'), total));
   return [head, ...body];
 }

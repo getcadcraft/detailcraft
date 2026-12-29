@@ -21,6 +21,11 @@ const ri = (v) => (Number.isFinite(v) ? Math.round(v) : '∞'), r1 = (v) => Math
 const fin = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : d; };
 const idOf = (v, d) => (typeof v === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : d);
 
+export function cleanCorbelHost(h) {
+  if (!h || typeof h !== 'object' || typeof h.el !== 'string' || !/^[A-Za-z0-9_.-]{1,60}$/.test(h.el) || ![0, 1, 2, 3].includes(h.face)) return null;
+  const z = Number(h.z);
+  return Number.isFinite(z) && Math.abs(z) <= 1e6 ? { el: h.el, face: h.face, z } : null;
+}
 export function cleanCorbel(c) {
   if (!c || typeof c !== 'object') return null;
   const D = CORBEL_DEFAULTS, o = {
@@ -33,6 +38,9 @@ export function cleanCorbel(c) {
     mainN: Math.round(fin(c.mainN, 0, 50, D.mainN)), mainBar: BARS.has(c.mainBar) ? c.mainBar : D.mainBar,
     tieN: Math.round(fin(c.tieN, 0, 50, D.tieN)), tieBar: BARS.has(c.tieBar) ? c.tieBar : D.tieBar,
   };
+  const host = cleanCorbelHost(c.host);
+  if (host) o.host = host;   // MW.1506: placed on a column face of the model
+  if (c.bwOwn === true) o.bwOwn = true;
   return o;
 }
 export function cleanCorbels(list) {

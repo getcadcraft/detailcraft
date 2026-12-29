@@ -9,6 +9,7 @@
  *   placeOf(state, part) → where a piece stands: its name if it has one, the grids of its two ends (or their coordinates), its elevation
  */
 import { t } from './i18n.js';
+import { lenText, sizeText } from './sheet-units.js';
 
 export function boltsFor(built, marks) {
   const by = new Map(), conns = new Map(), put = (m, k, v) => (m.get(k) || m.set(k, []).get(k)).push(v);
@@ -22,7 +23,7 @@ export function looseLines(bolts) {
   for (const b of bolts) { const k = [b.kind, b.d, b.length, b.grade, b.shop ? 1 : 0].join('|'); n.set(k, (n.get(k) || 0) + 1); }
   return [...n].map(([k, count]) => {
     const [kind, d, length, grade, shop] = k.split('|');
-    return t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n: count, d, length, grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : '');
+    return t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n: count, d: sizeText(d), length: sizeText(length), grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : '');
   });
 }
 
@@ -37,7 +38,7 @@ export function looseKinds(of, ids) {
 }
 
 export function placeOf(state, part) {
-  const m = state?.members.find((x) => x.id === part.id) || part, on = (list, v) => list.find((g) => Math.abs(g.at - v) < 0.5)?.label, mm = (v) => Math.round(v) + 0;
+  const m = state?.members.find((x) => x.id === part.id) || part, on = (list, v) => list.find((g) => Math.abs(g.at - v) < 0.5)?.label, mm = lenText;
   const at = (p) => { const x = state && on(state.grids.x, p[0]), y = state && on(state.grids.y, p[1]); return x && y ? y + '/' + x : '(' + mm(p[0]) + ', ' + mm(p[1]) + ')'; };
   const join = (a, b) => (a === b ? String(a) : a + '–' + b);
   return (m === part ? '' : m.name ? m.name + ' ' : '') + t('sheet.loose.at', { at: join(at(m.start), at(m.end)), z: join(mm(m.start[2]), mm(m.end[2])) });

@@ -3,7 +3,13 @@
 /**
  * laps.js — where the laps of a bar group go (cc-rc, 0.14 MW.501). No DOM, no words. Millimetres, 64-bit numbers.
  *
- *   cleanLapPlan(x)      → { mode, at: [mm], free: [{ from, to, role }], draw }     (untrusted input; defaults = the old behaviour)
+ *   cleanLapPlan(x)      → { mode, at: [mm], free: [{ from, to, role }], draw, by? }   (untrusted input; defaults = the old behaviour)
+ *   by                   beams only (MW.1410): { top | bottom: { at: [mm], bars: { "<bar index>": [mm] }, gone: [bar index] } }
+ *                        `at` = the places of every bar of that layer, `bars[i]` = the places of bar i alone; either one wins over the mode.
+ *                        `gone` = bars whose own places were dropped because the layer no longer has them (said once in the checks).
+ *   barPlaces(plan, role, i)   → the places bar i of a layer was given, or null (then the mode places them)
+ *   lapShareAt(c, centres, L)  → % of the layer's bars with a lap centre within one lap length L of the section c
+ *   runPieces(x0, x1, centres, lens) → the pieces of a bar whose laps have their own lengths
  *   lapShare(plan, n)    → % of the n bars of a group that lap at one section (100 at equal steps and at positions)
  *   lapShift(lapL)       → the distance between the laps of neighbouring bars when staggered
  *   planRun(o)           → { pieces: [{ s, e, first, last }], centres: [mm], issues: [{ code, at, ... }] }  one bar's pieces
@@ -43,8 +49,44 @@ export function cleanLapPlan(x) {
       o.free.push({ from: a, to: b, role: z.role === 'top' || z.role === 'bot' ? z.role : 'all' });
     }
   }
+  const by = cleanBy(x.by);
+  if (by) o.by = by;
   return o;
 }
+
+const places = (v) => [...new Set((Array.isArray(v) ? v : []).map((q) => fin(q, 0, 1e6)).filter((q) => q !== null))].sort((p, q) => p - q).slice(0, MAX_AT);
+export const MAX_BARS_BY = 200;
+const barKey = (v) => { const n = Number(v); return Number.isInteger(n) && n >= 0 && n < MAX_BARS_BY ? n : null; };
+/** The per-layer and per-bar places of a plan (MW.1410), cleaned; null when there are none (then the plan reads as before). */
+function cleanBy(x) {
+  const out = {};
+  for (const layer of ['top', 'bottom']) {
+    const src = x?.[layer];
+    if (!src || typeof src !== 'object') continue;
+    const o = {}, at = places(src.at), bars = {};
+    if (at.length) o.at = at;
+    for (const [k, v] of Object.entries(src.bars && typeof src.bars === 'object' ? src.bars : {})) { const i = barKey(k), a = places(v); if (i !== null && a.length) bars[i] = a; }
+    if (Object.keys(bars).length) o.bars = bars;
+    const gone = [...new Set((Array.isArray(src.gone) ? src.gone : []).map(barKey).filter((i) => i !== null))].sort((p, q) => p - q);
+    if (gone.length) o.gone = gone;
+    if (Object.keys(o).length) out[layer] = o;
+  }
+  return Object.keys(out).length ? out : null;
+}
+export const layerKey = (role) => (role === 'bot' ? 'bottom' : role === 'top' ? 'top' : null);
+export function barPlaces(plan, role, index) { const b = plan.by?.[layerKey(role)]; return b?.bars?.[index] ?? b?.at ?? null; }
+/**
+ * The share (%) of a layer's bars lapped at the section c (MW.1410): the bars with a lap centre no further than one lap length L from c.
+ * EN 1992-1-1 8.7.3 (1) takes ρ1 as the share lapped near the section considered (Figure 8.8 counts centres within 0.65 l0); this counts a
+ * whole lap length, so it never gives a smaller share than the figure. ACI 318-19 Table 25.5.2.1.1 asks for the share spliced within the lap
+ * length. No factor of our own: the share goes into the same code formula as the staggered pattern's.
+ */
+export function lapShareAt(c, centres, L) {
+  const n = centres.length;
+  return n ? 100 * centres.filter((list) => list.some((q) => Math.abs(q - c) <= L + TOL)).length / n : 100;
+}
+/** The pieces of one bar lapped at `centres` (sorted), lap j being lens[j] long. */
+export function runPieces(x0, x1, centres, lens) { return build(x0, x1, centres, (j) => lens[j]); }
 
 /** The share (%) of a group's bars lapping at one section: staggered halves it (the larger half when n is odd). */
 export function lapShare(plan, n) { return plan.mode === 'stagger' && n > 1 ? 100 * Math.ceil(n / 2) / n : 100; }
@@ -55,8 +97,8 @@ const hit = (c, L, zones) => zones.find((z) => c - L / 2 < z.to - TOL && c + L /
 
 /** Pieces of one bar from lap centres (sorted): piece j runs from the previous lap's start to this lap's end. */
 function build(x0, x1, cs, L) {
-  const out = [];
-  for (let j = 0; j <= cs.length; j++) out.push({ s: j === 0 ? x0 : cs[j - 1] - L / 2, e: j === cs.length ? x1 : cs[j] + L / 2, first: j === 0, last: j === cs.length });
+  const out = [], len = typeof L === 'function' ? L : () => L;
+  for (let j = 0; j <= cs.length; j++) out.push({ s: j === 0 ? x0 : cs[j - 1] - len(j - 1) / 2, e: j === cs.length ? x1 : cs[j] + len(j) / 2, first: j === 0, last: j === cs.length });
   return out;
 }
 const pieceLen = (p, h0, h1) => p.e - p.s + (p.first ? h0 : 0) + (p.last ? h1 : 0);
@@ -71,9 +113,10 @@ export function planRun(o) {
   const total = x1 - x0 + h0 + h1, issues = [];
   if (total <= stock + 1e-6 || lapL >= stock - 1) return { pieces: [{ s: x0, e: x1, first: true, last: true }], centres: [], issues };
   let cs = [];
-  if (plan.mode === 'at') {
+  const own = barPlaces(plan, role, index);   // MW.1410: places given to this bar or its layer; no stagger shift for those
+  if (own || plan.mode === 'at') {
     const lo = x0 + lapL / 2, hi = x1 - lapL / 2;
-    for (const c of plan.at) { if (c < lo - TOL || c > hi + TOL) issues.push({ code: 'lap-out', at: r1(c) }); else cs.push(Math.min(hi, Math.max(lo, c))); }
+    for (const c of own || plan.at) { if (c < lo - TOL || c > hi + TOL) issues.push({ code: 'lap-out', at: r1(c) }); else cs.push(Math.min(hi, Math.max(lo, c))); }
     cs.sort((a, b) => a - b);
     const keep = [];
     for (const c of cs) if (!keep.length || c - keep[keep.length - 1] >= lapL - TOL) keep.push(c); else issues.push({ code: 'lap-out', at: r1(c) });
