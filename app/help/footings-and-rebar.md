@@ -69,7 +69,7 @@ Changes that can be built but need a look are listed under the footing and in th
 
 Identical bars (same size, shape and dimensions to the millimeter) share a bar mark across all footings. Marks are written `<bar number>F<n>`: 5F1, 5F2 for #5 bars, 6F1 for the first #6 bar, and so on. Footings with the same size, concrete, mat and starters share a footing mark: F1, F2 …
 
-1. Open the {{ui:Bending schedule}} tab at the bottom. Each row is one bar mark: size, shape, dimensions A, B and C, count, cut length, total length, mass per meter, weight each, total weight, and what the bar is used for.
+1. Open the {{ui:Bending schedule}} tab at the bottom. Each row is one bar mark: size, shape, dimensions A, B and C, count, cut length, total length, steel volume, mass per meter, weight each, total weight, and what the bar is used for. Below the bars are a total line for each bar size and the grand total. See [Bending schedule columns](topic:rebar-reference#bending-schedule-columns).
 2. Choose {{ui:Download CSV}} in the tab, or {{ui:Bending}} in the {{ui:Output}} group's {{ui:More}} menu, for `<name> bending schedule.csv`.
 
 Shapes are DetailCraft's own codes, not a standard's: S straight, L one bend, U two bends. Dimensions are out to out; the cut length is the exact centerline length through the bends. See [Rebar reference](topic:rebar-reference).

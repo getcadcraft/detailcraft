@@ -94,7 +94,7 @@ Select the existing connection to change it, or delete it first.
 
 ## Warnings in the Problems tab
 
-Warnings do not stop a connection or footing from building; they ask you to check it. The edge and spacing ones use the EN 1993-1-8 Table 3.3 minimums (edge 1.2 × hole, pitch 2.2 × hole, gauge 2.4 × hole). If your project uses other rules, the warning may not apply; DetailCraft does not design connections.
+Warnings do not stop a connection or footing from building; they ask you to check it. The edge and spacing ones use the EN 1993-1-8 Table 3.3 minimums (edge 1.2 × hole, pitch 2.2 × hole, gauge 2.4 × hole) where AISC does not apply. Where AISC applies (the project's design code is the AISC one, or none is chosen and the bolts are A325 or A490) the spacing and edge warnings are ANSI/AISC 360-22's instead, each named in the warning: bolt centers at least 2⅔ d apart and d clear between holes (J3.4); the minimum edge distance of Table J3.4M for M16 to M30 (J3.5; another bolt size keeps the EN edge warning); at most 12 t and 150 mm to the nearest edge of a plate or angle, and 24 t and 300 mm between bolts along a line, painted or not exposed to corrosion (J3.6). Not looked at: the additions for oversized and slotted holes, weathering steel, the edges of copes and end cuts, and anchor rods (they keep the warning above). These are detailing limits, not a design: the designer confirms the values. If your project uses other rules, the warning may not apply; DetailCraft does not design connections.
 
 "a hole is off the end of the part" means a hole's x is less than 0 or more than the cut length. Remember x is from the cut start, after connections cut the part back.
 

@@ -24,14 +24,18 @@
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
 import { getProfile, missesSteel } from './profiles.js';
-import { frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
+import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tube's end on another round tube
+import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMoment, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
+import { boltCode, underCode, boltLimits } from './bolt-limits.js';   // AISC 360 bolt spacing and edges, where AISC applies
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
 import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
 import { t } from './i18n.js';
 import { outlineArea } from './plate.js';   // FX.852: plates with any outline
+import { buildPurlinCleat } from './purlin.js';
 import { STEEL_DENSITY } from './profiles.js';
+import { cleanSlot } from './slot.js';
 import { partCurve, cutLength } from './curve.js';   // a member rolled to an arc
 import { layout as bendLayout } from './bend.js';   // a plate bent on a press brake
 
@@ -40,6 +44,7 @@ const ROLE = { beam: 'build.role.beam', column: 'build.role.column', brace: 'bui
 
 /** 0.11 PERF.78 (perf-finish-11 r2): the generator for each connection type (was a ?: chain in build()); the gusset also reads the other connections. */
 const CONN_BUILDERS = {
+  purlin: (c, parts) => buildPurlinCleat(c, { parts }),
   endplate: (c, parts) => buildEndPlate(c, { parts }),
   sheartab: (c, parts) => buildShearTab(c, { parts }),
   clipangle: (c, parts) => buildClipAngles(c, { parts }),
@@ -55,7 +60,8 @@ const SAME = 0.1;   // mm: two connections' holes or bolts in one place
  * Two connections back to back on one web (a beam each side of a column or a girder) share their bolts: one bolt goes through both plates. The first
  * is kept, its grip and length taken over both (`also`: the other connection); the other goes. Bolts of another size or grade are left as they are.
  */
-function shareBolts(bolts) {
+function shareBolts(bolts, problems = []) {
+  const told = new Set();
   const at = new Map(), gone = new Set(), cell = (p) => p.map((v) => Math.floor(v / 300));   // 300: more than two plates and the thickest web
   bolts.forEach((b, i) => { if (b.conn && b.kind === 'BOLT') { const k = cell(b.head).join(); if (at.has(k)) at.get(k).push(i); else at.set(k, [i]); } });
   for (let i = 0; at.size && i < bolts.length; i++) {
@@ -66,6 +72,8 @@ function shareBolts(bolts) {
       const q = bolts[j];
       if (j <= i || gone.has(j) || q.conn === b.conn || q.d !== b.d || q.grade !== b.grade || dot(b.axis, q.axis) > -0.999) continue;
       const d = sub(q.head, b.head), s = dot(d, b.axis);   // from one head to the other: both plates and the web between them
+      const off = Math.hypot(...sub(d, mul(b.axis, s)));   // bolts of two joints that miss each other by little cannot both go in
+      if (off > 0.5 && off < 2.4 * b.d && s >= 0 && s <= b.length + q.length && !told.has(b.conn + q.conn)) { told.add(b.conn + q.conn); problems.push({ ref: b.conn, text: t('build.warn.bolts-across', { e: Math.round(off * 10) / 10 }) }); }
       if (s <= Math.max(b.grip, q.grip) || s >= b.grip + q.grip || Math.hypot(...sub(d, mul(b.axis, s))) > SAME) continue;
       bolts[i] = { ...b, grip: s, length: Math.ceil((s + b.length - b.grip) / 5 - 1e-9) * 5, also: q.conn };
       gone.add(j);
@@ -118,7 +126,7 @@ export function build(state, opts = {}) {
       if (cache) cache.base.set(m.id, base);
     }
     if (!base.profile) { problems.push({ ref: m.id, text: t('build.err.profile', { name: m.profile }) }); continue; }
-    drafts.set(m.id, { m, profile: base.profile, frame: base.frame, voff: base.voff, setback: { start: 0, end: 0 }, plane: { start: null, end: null }, bevels: { start: null, end: null }, extraHoles: [] });
+    drafts.set(m.id, { m, profile: base.profile, frame: base.frame, voff: base.voff, setback: { start: 0, end: 0 }, plane: { start: null, end: null }, bevels: { start: null, end: null }, cuts: [], extraHoles: [] });
   }
   if (cache && !fast && (cache.mver.size > state.members.length || cache.cver.size > state.connections.length)) {   // a member or connection went: let its entries go
     const ids = new Set(state.members.map((m) => m.id));
@@ -132,20 +140,22 @@ export function build(state, opts = {}) {
   const holeSrc = cache ? new Map() : null;
   for (const c of state.connections) {
     let r, ck = null;
+    const code = boltCode(state, c.params?.fpGrade || c.params?.grade, c.params?.boltClass);
     if (cache && c.type !== 'gusset') {
       let cv;
       if (fast && !fast.conns.has(c.id) && cache.cver.has(c.id)) cv = cache.cver.get(c.id);
       else { const tx = JSON.stringify(c); if (cache.ctext.get(c.id) !== tx) { cache.ctext.set(c.id, tx); cache.cver.set(c.id, ++cache.n); } cv = cache.cver.get(c.id); }
-      ck = c.id + '#' + cv + '#' + membersOf(c).map((id) => cache.mver.get(id) ?? '-').join(',');
+      ck = c.id + '#' + code + cv + '#' + membersOf(c).map((id) => cache.mver.get(id) ?? '-').join(',');
       r = cache.conns.get(ck);
     }
-    if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? CONN_BUILDERS[c.type](c, drafts, state.connections) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
+    if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
     if (ck) { seen.set(ck, r); if (!cache.rsn.has(r)) cache.rsn.set(r, ++cache.n); }
     for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates });
     if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false });
     if (r.info) infos.set(c.id, r.info);
     if (!r.plates) continue;
     for (const s of r.setbacks) { const d = drafts.get(s.member); if (d) d.setback[s.end] = Math.max(d.setback[s.end], s.by); }
+    for (const c of r.cuts || []) { const d = drafts.get(c.member); if (d && !d.m.cuts.some((x) => x.kind === c.kind && x.end === c.end && x.side === c.side)) d.cuts.push({ kind: c.kind, end: c.end, side: c.side, length: c.length, depth: c.depth, conn: true }); }   // a cope typed at that corner stays as typed
     for (const pl of r.planes || []) { const d = drafts.get(pl.member); if (d) d.plane[pl.end] = pl; }
     for (const g of r.bevels || []) { const d = drafts.get(g.member); if (d) d.bevels[g.end] = g.groove; }   // an end whose flanges are beveled for a groove weld to a plate
     r.plates.forEach((p, i) => plates.push({ ...p, conn: c.id, r, i }));   // r, i: where a kept plate part is found again (0.11 PERF.36)
@@ -163,7 +173,8 @@ export function build(state, opts = {}) {
     welds.push(...r.welds);
   }
 
-  const bolts = shareBolts(connBolts);
+
+  const bolts = shareBolts(connBolts, problems);
   const parts = [];
   const byId = new Map();
   const fresh = new Set();   // parts made by this call (a part kept from the last call is finished already: holes sorted, weight set)
@@ -178,7 +189,7 @@ export function build(state, opts = {}) {
     // a member's part is a function of the member, its section, the cuts connections made on it and the holes they drilled (0.11 PERF.36)
     let pk = null;
     if (cache) {
-      pk = cache.mver.get(id) + '|' + (d.m.attach && drafts.has(d.m.attach) ? 'a' : '') + '|' + d.setback.start + '|' + d.setback.end + '|' + (d.plane.start ? JSON.stringify(d.plane.start) : '') + '|' + (d.plane.end ? JSON.stringify(d.plane.end) : '') + '|' + (holeSrc.has(id) ? holeSrc.get(id).join('|') : '') + (d.bevels.start || d.bevels.end ? '|' + JSON.stringify(d.bevels) : '');
+      pk = cache.mver.get(id) + '|' + (d.m.attach && drafts.has(d.m.attach) ? 'a' : '') + '|' + d.setback.start + '|' + d.setback.end + '|' + (d.plane.start ? JSON.stringify(d.plane.start) : '') + '|' + (d.plane.end ? JSON.stringify(d.plane.end) : '') + '|' + (d.cuts.length ? JSON.stringify(d.cuts) : '') + '|' + (holeSrc.has(id) ? holeSrc.get(id).join('|') : '') + (d.bevels.start || d.bevels.end ? '|' + JSON.stringify(d.bevels) : '');
       const had = cache.parts.get(id);
       if (had && had.pk === pk) { keep(had.part); seenParts.set(id, had); continue; }
     }
@@ -188,7 +199,17 @@ export function build(state, opts = {}) {
     let a = d.setback.start, b = L0 - d.setback.end;
     const w2 = d.profile.width / 2, h2 = d.profile.depth / 2, box = [[-w2, -h2], [w2, -h2], [w2, h2], [-w2, h2]];
     for (const end of ['start', 'end']) {
-      const pl = d.plane[end];
+      const pl = d.plane[end], cutHere = !pl && !d.m.curve && d.m.cuts.find((c) => c.kind !== 'cope' && c.end === end), sad = cutHere && cutHere.kind === 'saddle' ? cutHere : null, own = sad ? null : cutHere;   // plumb or at an angle (geom.js cutFace), or a saddle
+      if (sad && d.profile.kind !== 'CHS') problems.push({ ref: id, text: t('build.err.saddle-round') });
+      else if (sad) {   // a saddle cut (saddle.js): the part ends at the cut's longest point, on either wall; the face keeps the other tube's cylinder
+        const S = saddleFace(sad, end === 'start' ? a : b), xs = d.profile.loops.flatMap((l) => l.map(([u, v]) => saddleX(S, u, v)));
+        if (sad.d + 2 * sad.gap < d.profile.depth - 1e-6) problems.push({ ref: id, text: t('build.warn.saddle-wider', { d: String(Math.round(d.profile.depth)), on: String(Math.round(sad.d)) }) });
+        if (d.profile.loops[0].some(([u, v]) => saddleMisses(S, u, v))) problems.push({ ref: id, text: t('build.warn.saddle-miss') });
+        if (end === 'start') a = Math.min(...xs); else b = Math.max(...xs);
+        faces[end] = { c: end === 'start' ? a : b, ku: 0, kv: 0, saddle: { ...S, cut: { ...sad } } };
+      }
+      if (own && end === 'start') a += own.back || 0; else if (own) b -= own.back || 0;
+      if (own) faces[end] = cutFace({ ...own, back: 0 }, d.frame, d.profile.width, d.profile.depth, end === 'start' ? a : b);   // its longest point is where the part ends
       if (!pl) continue;
       const nx = dot(pl.n, d.frame.x);
       if (end === 'start' ? nx > -0.1 : nx < 0.1) { problems.push({ ref: id, text: t('build.err.cut-plane'), hard: true }); continue; }
@@ -200,13 +221,13 @@ export function build(state, opts = {}) {
     if (b - a < 1) { problems.push({ ref: id, text: t('build.err.cut-to-nothing'), hard: true }); continue; }
     const o = add(d.frame.o, mul(d.frame.x, a));
     const f = { ...d.frame, o, len: b - a };
-    const endCuts = faces.start || faces.end ? { start: faces.start ? { x0: faces.start.c - a, ku: faces.start.ku, kv: faces.start.kv } : null,
-      end: faces.end ? { x0: faces.end.c - a, ku: faces.end.ku, kv: faces.end.kv } : null } : null;
+    const face = (F) => (F ? { x0: F.c - a, ku: F.ku, kv: F.kv, ...(F.saddle ? { saddle: { ...F.saddle, P: [F.saddle.P[0] - a, F.saddle.P[1], F.saddle.P[2]] } } : {}) } : null);
+    const endCuts = faces.start || faces.end ? { start: face(faces.start), end: face(faces.end) } : null;
     const made = {
       id, member: id, conn: null, type: d.m.type, role: ROLE[d.m.type] && t(ROLE[d.m.type]), ifc: IFC_CLASS[d.m.type], name: d.m.name,
       profile: d.profile, profileName: d.profile.name, material: d.m.material, frame: f, voff: d.voff, length: f.len,
       start: o, end: add(o, mul(f.x, f.len)), position: d.m.position, rotation: d.m.rotation, phase: d.m.phase || 1,
-      holes: d.m.holes.map((h) => ({ face: h.face, x: h.x, y: h.y, d: h.d, id: h.id, ...(h.cone ? { cone: h.cone } : {}) })), cuts: d.m.cuts.map((c) => ({ ...c })),
+      holes: d.m.holes.map((h) => ({ face: h.face, x: h.x, y: h.y, d: h.d, id: h.id, ...(h.cone ? { cone: h.cone } : {}), ...(h.slot ? { slot: h.slot } : {}), ...(h.wall ? { wall: h.wall } : {}) })), cuts: [...d.m.cuts.filter((c) => c.kind === 'cope').map((c) => ({ ...c })), ...d.cuts],
       setback: { ...d.setback }, endCuts, attachTo: d.m.attach && drafts.has(d.m.attach) ? d.m.attach : null,
       ...(d.m.outline ? { outline: d.m.outline } : {}), ...(d.m.preps ? { preps: d.m.preps } : {}), ...(d.m.asmAs ? { asmAs: d.m.asmAs } : {}), ...(d.m.noLift ? { noLift: true } : {}), ...(d.m.role ? { builtRole: d.m.role } : {}),
       ...(d.bevels.start || d.bevels.end ? { endBevels: { ...d.bevels } } : {}),
@@ -307,8 +328,9 @@ export function build(state, opts = {}) {
     const l = toLocal(part.frame, h.world, part.voff);
     const y = h.face === 'web' ? l.v : l.u;
     // the connection on the other side of the web drilled it already: one hole
-    if (part.holes.some((q) => q.conn && q.conn !== holeConn[k] && q.face === h.face && q.d === h.d && Math.abs(q.x - l.x) < SAME && Math.abs(q.y - y) < SAME)) continue;
-    part.holes.push({ face: h.face, x: l.x, y, d: h.d, conn: holeConn[k] });
+    if (part.holes.some((q) => q.conn && q.conn !== holeConn[k] && q.face === h.face && q.d === h.d && !q.wall && !h.wall && Math.abs(q.x - l.x) < SAME && Math.abs(q.y - y) < SAME)) continue;
+    const slot = h.slot ? cleanSlot({ run: h.slot.run, a: Math.atan2(dot(h.slot.dir, h.face === 'web' ? part.frame.v : part.frame.u), dot(h.slot.dir, part.frame.x)) * 180 / Math.PI }) : null;   // a connection says the way it runs in the model
+    part.holes.push({ face: h.face, x: l.x, y, d: h.d, conn: holeConn[k], ...(slot ? { slot } : {}), ...(h.wall ? { wall: dot(h.wall, part.frame.u) < 0 ? -1 : 1 } : {}) });   // wall: a tube drilled on one side only
   }
   for (const p of parts) {
     if (fresh.has(p)) {
@@ -329,5 +351,6 @@ export function build(state, opts = {}) {
   });
   for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text });
   if (cache) { cache.conns = seen; cache.parts = seenParts; cache.foot = footSeen; cache.pl = plSeen; }
+  for (const p of boltLimits(state, { parts, bolts })) problems.push(p);
   return { parts, byId, bolts, welds, footings, problems, infos };
 }
