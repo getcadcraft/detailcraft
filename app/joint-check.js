@@ -62,6 +62,8 @@ export function jointDesc(state, conn, built = null) {
     if (!bp || bp.kind !== 'I') return geom('beamSection');
     if (!isEN(g.grade)) return need('memberGrade');
     if (g.from !== 'member') note.push('memberGradeFromProject');
+    if (byId(conn.column)?.type === 'beam') return geom('girder');   // the cope and the longer plate are not in the check
+    if (p.slot > p.hole) return geom('slots');   // the check is for round holes
     const n = Math.max(1, Math.round(p.rows)), h = (n - 1) * p.pitch + 2 * p.edge;
     const clearHalf = bp.d / 2 - bp.tf;
     const e1w = clearHalf - (Math.abs(p.ev) + (n - 1) * p.pitch / 2);
@@ -76,6 +78,7 @@ export function jointDesc(state, conn, built = null) {
     if (!bp || bp.kind !== 'I' || !cp || cp.kind !== 'I') return geom('beamSection');
     if (!isEN(g.grade) || !isEN(gc.grade)) return need('memberGrade');
     if (g.from !== 'member' || gc.from !== 'member') note.push('memberGradeFromProject');
+    if (p.mid > 0) return geom('rows');   // the check is for rows evenly spaced
     const rows = Math.max(1, Math.round(p.rows)), n = 2 * rows;
     const plate = built?.byId?.get?.(conn.id + '.plate');
     const h = plate?.length || bp.d + (p.extTop || 0) + (p.extBottom || 0);

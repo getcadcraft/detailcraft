@@ -13,7 +13,7 @@ const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? pro
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const Bd = await load('bend.js'), Md = await load('model.js'), { build } = await load('build.js'), { markParts } = await load('marks.js'), Dw = await load('drawings.js');
-const { shopDrawing } = await load('shop.js'), { writeNc1 } = await load('nc1.js'), { plateDxf } = await load('cutfile.js'), { writeIfc } = await load('ifc.js'), { importIfc } = await load('ifc-import.js');
+const { shopDrawing } = await load('shop.js'), { writeNc1, readNc1 } = await load('nc1.js'), { plateDxf } = await load('cutfile.js'), { writeIfc } = await load('ifc.js'), { importIfc } = await load('ifc-import.js');
 const { steelUsd } = await load('usd-detailcraft.js'), Xf = await load('transform.js'), Cb = await load('clipboard.js'), { bendingSchedule } = await load('rebar.js'), W = await load('ifc/api.js');
 let pass = 0, fail = 0;
 const ok = (c, m, extra = '') => { if (c) pass++; else { fail++; console.log('FAIL ' + m + (extra !== '' ? ' — ' + extra : '')); } };
@@ -113,8 +113,15 @@ console.log('Shop drawing, assembly drawing, NC, DXF');
   ok(h.some((v) => Math.abs(v - wx) <= 0.6) && sh.dims.some((d) => d.dir === 'v' && Math.abs(d.value - hy) <= 0.6), 'the side view has its outside sizes', [wx, hy, JSON.stringify(sh.dims)].join(' '));
   ok(sh.items.every((i) => (i.pts || [[i.x ?? i.c[0], i.y ?? i.c[1]]]).every(([x, y]) => x > 5 && x < sh.w - 5 && y > 5 && y < sh.h - 5)), 'all on the sheet');
   const nc = writeNc1(part, { mark: 'p1' }), flat = writeNc1({ ...part, bends: undefined }, { mark: 'p1' });
-  ok(nc.includes('BENDS 200 +90 R2.5; 350 -22.5 R10') && nc.replace(/BENDS.*/, '-') === flat, 'NC: the flat plate with its bends in a header line');
-  ok(plateDxf(part) === plateDxf({ ...part, bends: undefined }), 'the cutting file is the flat plate');
+  const ka = /KA\r\n(?: .*\r\n)+/;
+  ok(nc.includes('BENDS 200 +90 R2.5; 350 -22.5 R10') && nc.replace(/BENDS.*/, '-').replace(ka, '') === flat, 'NC: the flat plate with its bends in a header line and a KA block');
+  const read = readNc1(nc), rows = read.blocks.find((x) => x.type === 'KA')?.rows.map((x) => x.nums) || [];
+  ok(JSON.stringify(rows) === JSON.stringify([[200, 0, 200, part.profile.b, 90, 2.5], [350, 0, 350, part.profile.b, -22.5, 10]]) && !read.notes, 'NC: the app reads its own bend lines back (x1 y1 x2 y2 angle radius), with no note', JSON.stringify([rows, read.notes]));
+  const dxf = plateDxf(part), plain = plateDxf({ ...part, bends: undefined });
+  const pairs = (s) => { const l = s.split('\r\n'), out = []; for (let i = 0; i + 1 < l.length; i += 2) out.push([Number(l[i]), l[i + 1]]); return out; };
+  const segs = []; pairs(dxf).forEach(([c, v], i, all) => { if (c === 0 && v === 'LINE') { const q = Object.fromEntries(all.slice(i + 1, i + 8)); segs.push([q[8], +q[10], +q[20], +q[11], +q[21]]); } });
+  ok(JSON.stringify(segs) === JSON.stringify([['BEND', 200, 0, 200, part.profile.b], ['BEND', 350, 0, 350, part.profile.b]]) && /B1 UP 90 DEG R2\.5/.test(dxf) && /B2 DOWN 22\.5 DEG R10/.test(dxf), 'the cutting file is the flat plate with its bend lines on their own layer', JSON.stringify(segs));
+  ok(pairs(dxf).filter(([c, v]) => c === 0 && v === 'POLYLINE').length === pairs(plain).filter(([c, v]) => c === 0 && v === 'POLYLINE').length && !/BEND/.test(plain), 'and its outline is the flat plate\'s');
   const six = model((tx) => { id = tx.addMember({ type: 'plate', profile: 'PL6x200', position: 'middle', start: [0, 0, 0], end: [1350, 0, 0], bends: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ at: 150 * i, angle: i % 2 ? 90 : -90, r: 12 })) }); });
   const lines = writeNc1(look(six).b.byId.get(id), { mark: 'p1' }).split('\n').filter((l) => /BENDS/.test(l)).map((l) => l.trim());
   ok(lines.length > 1 && lines.length <= 4 && lines.every((l) => l.length <= 50) && [1, 2, 3, 4, 5, 6, 7, 8].every((i) => lines.some((l) => l.includes(150 * i + ' '))), 'eight bends in the four lines, none cut short', lines.join(' | '));
@@ -175,7 +182,7 @@ console.log('Moved, mirrored, copied, saved');
   const clip = Cb.readClip(JSON.stringify(Cb.copyClip(m.state, [{ kind: 'member', id }]).clip)); let r; m.change('paste', (tx) => { r = Cb.pasteInto(tx, clip, [0, 5000, 0]); });
   ok(m.member(r.refs[0].id).bends[0].angle === 90, 'a copy is bent too');
   const text = m.toJSON(), back = Md.readModel(text);
-  ok(JSON.parse(text).version === 5 && !back.warnings.length && back.state.members.every((q) => q.bends.length === 1), 'a file with a bent plate is version 5 and opens bent');   // an app that reads up to version 4 refuses it by that number
+  ok(JSON.parse(text).version === 8 && !back.warnings.length && back.state.members.every((q) => q.bends.length === 1), 'a file with a bent plate is version 8 and opens bent');   // an app that reads up to version 7 refuses it by that number
   const bad = JSON.parse(text); bad.members[0].bends = [{ at: 499, angle: 90 }]; const w = Md.readModel(JSON.stringify(bad));
   ok(w.state.members.length === 2 && !w.state.members[0].bends && w.warnings.some((s) => /bends that do not fit/.test(s)), 'bends that do not fit are let go, and said', w.warnings.join());
   const fl = model((tx) => { tx.addProfile({ name: 'FB12x150', kind: 'FLAT', b: 150, t: 12 }); id = plate(tx, { profile: 'FB12x150', bends: [{ at: 200, angle: 90 }] }); });

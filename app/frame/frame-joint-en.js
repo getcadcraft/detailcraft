@@ -13,7 +13,7 @@
  *
  * Not built (every result says so in `notes`): preloaded and slip-resistant bolts (§3.9), long joints (§3.8), packing, countersunk and oversized or
  * slotted holes, prying in bolted tension joints, the component method for moment joints (JRC chapter 3: a moment end plate is "not checked"),
- * axial force on a shear tab or an end plate, a base moment about the column's weak axis or with uplift, splices and mitres, the directional weld method (§4.5.3.2), the column web and flange at a beam joint, the base plate stiffness.
+ * axial force on a shear tab or an end plate, a base moment about the column's weak axis or with uplift, the hold of the anchors in the concrete and their tension with shear, splices and mitres, the directional weld method (§4.5.3.2), the column web and flange at a beam joint, the base plate stiffness.
  *
  *   cleanJointNA(x)                         → the steel National Annex (frame-design-en.js) plus gammaC (1.5) and betaJ (2/3)
  *   boltClass(name)                         → { name, fub, fyb, alphaV } (JRC Table 2.1 and 2.4)         boltStressArea(d)  As, mm²
@@ -325,16 +325,18 @@ function baseplate(d, F, na, cls, out) {
   const bends = M > Math.max(1e3, 1e-6 * Math.abs(N) * col.hc);      // more than the solver's rounding (1 N·m)
   const notChecked = (why) => { out.incomplete = true; out.notes.push('notChecked.' + why); };
   const nAnch = an.n || 4, nTension = Math.max(1, Math.floor(nAnch / 2));
-  if (N < 0) {                                                       // tension: the anchors carry it
+  const m = tStubM({ ec: an.ec, awf: d.weldThroat }), leff = tStubLeff1({ m, ea: an.ea, eb: an.eb, p: an.p, b: pl.b });
+  const T = tStubTension({ leff, t: pl.t, fy: pf.fy, m, nBolts: nTension, BtRd }, na);      // one side: the plate beside one flange, and its anchors
+  if (N < 0) {                                                       // tension: the anchors carry it, and the plate bends between them and the flanges
     out.rows.push(row('anchorTension', 'EN 1993-1-8 Table 3.4', 90, kN(-N), kN(nAnch * BtRd)));
+    if (m > 0) out.rows.push(row('basePlateUplift', 'EN 1993-1-8 §6.2.4', 128, kN(-N), kN(2 * T.FT12Rd), 'kN', { unverified: true }));      // a T-stub on each side; the report has it for a moment only
+    else notChecked('baseUplift');
+    out.notes.push('baseUpliftOpen');
     if (bends) notChecked('baseTensionMoment');                      // the anchors of one side take more than their share: no rule for it here
   } else if (N > 0 || !bends) {                                      // the whole of N on the plate, with a moment too: the moment only takes contact away
     out.rows.push(row('concreteBearing', 'EN 1993-1-8 §6.2.5', 127, kN(N), kN(NRd)));
   }
   if (M > 0 && N >= 0) {
-    const m = tStubM({ ec: an.ec, awf: d.weldThroat });
-    const leff = tStubLeff1({ m, ea: an.ea, eb: an.eb, p: an.p, b: pl.b });
-    const T = tStubTension({ leff, t: pl.t, fy: pf.fy, m, nBolts: nTension, BtRd }, na);
     const mm = baseMoment({ NEd: N, FT: T.FTRd, rt: col.hc / 2 + an.ec, hc: col.hc, bc: col.bc, tf: col.tf, fy: pf.fy, t: pl.t, fjd }, na);
     out.base = { ...out.base, m, leff, FT12: T.FT12Rd, FT3: T.FT3Rd, MRd: mm.MRd, beff: mm.beff, rc: mm.rc, momentValid: mm.ok };
     if (mm.ok) out.rows.push(row('baseMoment', 'EN 1993-1-8 §6.2.8', 129, M / 1e6, mm.MRd / 1e6, 'kNm'));

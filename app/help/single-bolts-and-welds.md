@@ -33,6 +33,9 @@ The list at the end of the panel shows every loose bolt or spot weld; the x besi
 
 ## What to know
 
-- A placed bolt or weld stays where it is when the model around it changes. It is not tied to a plate: if you move the plate, move the bolt.
+- A bolt placed through a plate, and a spot weld on a plate, move and turn with that plate. Placed away from a plate, they stay where they are.
 - Bolts count in the bolt list, show in 3D and go into the IFC file.
-- Placing a fillet weld along an edge, with a length, is not part of this tool yet.
+
+## A fillet weld along a plate edge
+
+Select a plate, open the edge welds section of {{ui:Properties}}, pick the edge, type where the weld starts, its length and its size, and add it. It is drawn in 3D, listed in the {{ui:Welds}} tab, drawn with its weld symbol and a note on the assembly drawing, and written to the IFC file as a welded fastener. Where pieces with one mark carry different edge welds, the drawing says so: check the weld list.

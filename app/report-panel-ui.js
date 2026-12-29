@@ -5,13 +5,15 @@
  * accessors for the variables start() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
 import { dcProblems } from './problems-detailcraft.js';
+import { weightText, headText } from './sheet-units.js';   // detailcraft#46
 import { lazyStrings as langStrings } from './i18n.js';
 let langStringsOnce = null;
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { bomTables } from './marks.js';
 import { reportTables, phaseReport } from './report.js';
-import { scheduleTable } from './rebar.js';
+import { scheduleTable, SCHEDULE_NUMERIC } from './rebar.js';
+import { barOf as rcBarOf } from './rc-detail.js';   // MW.1795
 
 export function mountReportPanel(ctx) {
   const { ST, ui, setTool, select, refForPart, nestPanel, root } = ctx;
@@ -33,7 +35,7 @@ export function mountReportPanel(ctx) {
       })));
     } else if (ST.reportTab === 'bom') {
       const t = bomTables(ST.marks, ST.built.bolts);
-      out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, tr('app.rep.parts', { kg: ctx.kg(t.totalWeight) })), el('button', { type: 'button', className: 'dc-linkbtn', onclick: ctx.exportBom }, tr('app.rep.csv'))));
+      out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, headText(tr('app.rep.parts', { kg: weightText(t.totalWeight) }))), el('button', { type: 'button', className: 'dc-linkbtn', onclick: ctx.exportBom }, tr('app.rep.csv'))));
       const kept = ST.model.state.keptMarks?.length || 0, all = ST.marks.parts.length + ST.marks.assemblies.length + new Set(ST.marks.footingMark.values()).size;
       const now = kept ? new Set([...ST.marks.parts.map((x) => 'part:' + x.mark), ...ST.marks.assemblies.map((x) => 'asm:' + x.mark), ...[...ST.marks.footingMark.values()].map((x) => 'foot:' + x)]) : null, free = kept ? all - ST.model.state.keptMarks.filter((k) => now.has(k.id)).length : all;
       const link = (key, n, label, title, onclick) => el('button', { type: 'button', className: 'dc-linkbtn', dataset: { [key]: '' }, title, onclick }, label);
@@ -55,6 +57,8 @@ export function mountReportPanel(ctx) {
       out.push(...ST.foundation.panel());
     } else if (ST.reportTab === 'corbel') {
       out.push(...ST.corbel.panel());   // MW.1055
+    } else if (ST.reportTab === 'dapped') {
+      out.push(...ST.dapped.panel());   // MW.1413
     } else if (ST.reportTab === 'rc') {
       out.push(...ST.rcUi.panel());
     } else if (ST.reportTab === 'congestion') {
@@ -77,9 +81,9 @@ export function mountReportPanel(ctx) {
       }
       out.push(el('p', { className: 'dc-note' }, tr('rep.note')));
     } else {
-      const rows = scheduleTable(ST.schedule.rows, { codes: ST.settings.shapeCodes, naming: ST.settings.barNames });
+      const rows = scheduleTable(ST.schedule.rows, { codes: ST.settings.shapeCodes, naming: ST.settings.barNames, fittings: ST.schedule.fittings, barOf: rcBarOf });
       out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, tr('app.rep.bending2', { codes: tr('app.codes.' + ST.settings.shapeCodes) })), el('button', { type: 'button', className: 'dc-linkbtn', onclick: ctx.exportBending }, tr('app.rep.csv'))));
-      if (ST.schedule.rows.length) out.push(table(rows, [3, 4, 5, 6, 7, 8, 9, 10, 11]));
+      if (ST.schedule.rows.length) out.push(table(rows, SCHEDULE_NUMERIC));
       else out.push(el('p', { className: 'dc-note' }, tr('app.rep.bending.none')));
     }
     ui.report.replaceChildren(...out);
@@ -91,8 +95,8 @@ export function mountReportPanel(ctx) {
     const n = new Set(numeric);
     return el('table', { className: 'dc-table' },
       el('thead', {}, el('tr', {}, ...head.map((h, i) => el('th', { className: n.has(i) ? 'n' : '', scope: 'col' }, h)))),
-      el('tbody', {}, ...body.map((r) => el('tr', { className: isTotal(r[0]) ? 'total' : '' }, ...r.map((c, i) => {
-        if (i === 0 && refOf && !isTotal(r[0])) { const ref = refOf(r); if (ref) return el('td', {}, el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => { setTool('select'); select(ref); } }, c)); }
+      el('tbody', {}, ...body.map((r) => el('tr', { className: r.isTotal || isTotal(r[0]) ? 'total' : '' }, ...r.map((c, i) => {
+        if (i === 0 && refOf && !r.isTotal && !isTotal(r[0])) { const ref = refOf(r); if (ref) return el('td', {}, el('button', { type: 'button', className: 'dc-linkbtn', onclick: () => { setTool('select'); select(ref); } }, c)); }
         return el('td', { className: n.has(i) ? 'n' : '' }, c);
       })))));
   }

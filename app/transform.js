@@ -33,6 +33,7 @@ import { membersOf } from './connections.js';
 import { build } from './build.js';
 import { mirrorOutline } from './plate.js';
 import { mirrorPreps } from './prep.js';   // FX.1153
+import { mirrorEdgeWeld } from './edge-weld.js';   // FX.1358
 import { clean as plantClean } from './plantsteel/plantsteel.js';
 import { solve as stairSolve } from './steelstair/steelstair.js';
 
@@ -106,7 +107,7 @@ export function transformMember(m, xf, kind, unequal = false, cutLength = Math.h
         if (h.face === 'web') h.y = -h.y;
         else { h.face = h.face === 'top' ? 'bottom' : 'top'; coneOver(h); }
       }
-      for (const c of cuts) c.side = c.side === 'top' ? 'bottom' : 'top';
+      for (const c of cuts) { if (c.side) c.side = c.side === 'top' ? 'bottom' : 'top'; if (c.web) c.web = -c.web; }
     } else if (kind === 'L' && unequal) {
       // unequal angle: its legs must stay on U and V, and U, V and the mirrored axis are left-handed, so the piece runs the other way
       // (the same piece of steel turned end for end, which is how a shop makes the opposite hand): holes and copes follow it
@@ -117,11 +118,13 @@ export function transformMember(m, xf, kind, unequal = false, cutLength = Math.h
     } else if (kind === 'L') {
       // equal angle: symmetric about its diagonal — u' = V, v' = U; the line keeps the section where it was
       wantV = U;
+      for (const c of cuts) if (c.kind === 'skew') [c.web, c.flange] = [c.flange, c.web];
       for (const h of holes) h.face = h.face === 'web' ? 'bottom' : 'web';   // the legs trade places
       if (m.position !== 'middle') note = 'angle-offset';
     } else {
       // I-shapes, tubes, round tubes, plates, flats: symmetric about v — v' = V, u' = −U: flange and plate holes change side
       for (const h of holes) if (h.face === 'web') coneOver(h); else h.y = -h.y;
+      for (const c of cuts) { if (c.flange) c.flange = -c.flange; if (c.kind === 'saddle') { c.turn = (180 - c.turn) % 180; c.offset = -c.offset || 0; } }   // a saddle cut's other tube is mirrored with it
     }
   }
   start = cleanPt(start); end = cleanPt(end);
@@ -170,6 +173,16 @@ function plantMoves(state, refs, xf) {
  * Moves / rotates / mirrors every member and footing in refs, inside a model.change (tx). Connections in refs are
  * ignored (they follow their members); connections joining a moved and a staying member are counted.
  */
+/** MW.1513: the frame (and set path) of a placed bar through a transform. */
+export function movedHand(b, xf) {
+  const p = (q) => cleanPt(applyPt(xf, q)), d = (v) => applyDir(xf, v);
+  // MW.1645: a bar's third coordinate is along x × y, which a mirror turns round
+  const mirrored = xf.det < 0 && !b.set && b.shape === 'K' && b.pts.some((q) => q.length === 3);
+  // MW.1656: a crank square to the bar's plane is along that third direction too
+  const cranks = xf.det < 0 && !b.set && b.cranks?.some((c) => Math.abs(c.side) === 2) ? { cranks: b.cranks.map((c) => (Math.abs(c.side) === 2 ? { ...c, side: -c.side } : c)) } : {};
+  return { ...cranks, ...(mirrored ? { pts: b.pts.map((q) => [q[0], q[1], -q[2] + 0]) } : {}), frame: { o: p(b.frame.o), x: d(b.frame.x), y: d(b.frame.y) }, ...(b.set ? { set: { ...b.set, path: b.set.path.map(p), side: xf.det < 0 ? -b.set.side : b.set.side } } : {}) };
+}
+
 export function transformRefs(tx, state, refs, xf) {
   const memberIds = new Set(refs.filter((r) => r.kind === 'member').map((r) => r.id));
   const footingIds = new Set(refs.filter((r) => r.kind === 'footing').map((r) => r.id));
@@ -192,13 +205,17 @@ export function transformRefs(tx, state, refs, xf) {
     const prof = getProfile(m.profile, state.profiles);
     const out = transformMember(m, xf, prof?.kind, isUnequal(prof), made?.get(m.id)?.length);
     if (out.note === 'angle-offset' && prof) angleShift(m, prof, out, xf);
-    tx.updateMember(m.id, { start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts, ...(out.curve ? { curve: out.curve } : {}),
+    // FX.1358: a mirrored plate's edge welds are renumbered from its shape before the mirror
+    if (xf.det < 0 && prof?.kind === 'PL') for (const w of (state.edgeWelds || []).filter((q) => q.on === m.id)) tx.updateEdgeWeld(w.id, mirrorEdgeWeld(w, { outline: m.outline, length: Math.hypot(m.end[0] - m.start[0], m.end[1] - m.start[1], m.end[2] - m.start[2]), profile: prof }));
+    tx.updateMember(m.id, { rigid: true, start: out.start, end: out.end, rotation: out.rotation, position: out.position, holes: out.holes, cuts: out.cuts, ...(out.curve ? { curve: out.curve } : {}),
       ...(xf.det < 0 && m.outline ? { outline: mirrorOutline(m.outline), rigid: true } : {}),
       ...(xf.det < 0 && m.preps?.length && !['C', 'L'].includes(prof?.kind) ? { preps: mirrorPreps(m.preps, m.outline?.pts?.length || 4, !!m.outline) } : {}) });   // FX.1153: the edges follow the mirrored outline   // FX.852: the outline turns over with its holes
     if (out.turned) for (const c of state.connections) if (c.type === 'gusset' && c.brace === m.id) tx.swapConnectionEnd(c.id);   // its gusset stays on the same physical end
     if (out.turned) turned.add(m.id);
     n++;
   }
+  // FX.1358: what is tied to a plate goes through the same transform as the plate
+  tx.moveTied?.(memberIds, (p) => cleanPt(applyPt(xf, p)), (d) => applyDir(xf, d));
   for (const [p, rec] of whole) {
     for (const h of tx.s.plant) if (h.kind === 'ladder' && h.rec.host.plant === p.id) h.rec = { ...h.rec, bottomZ: clean(h.rec.bottomZ + xf.t[2]) };
     p.rec = rec;
@@ -229,6 +246,14 @@ export function transformRefs(tx, state, refs, xf) {
     tx.updateStair(x.id, { x: p[0], y: p[1], z: p[2], dir, ...(rails ? { rails } : {}) });
     ns++;
   }
+  // MW.1513: a placed bar or set: its frame and its path go through the same transform
+  const handIds = new Set(refs.filter((r) => r.kind === 'rchand').map((r) => r.id));
+  let nb = 0;
+  for (const b of state.rc?.placed || []) {
+    if (!handIds.has(b.id)) continue;
+    tx.updatePlaced(b.id, movedHand(b, xf));
+    nb++;
+  }
   let split = 0;
   for (const c of state.connections) {
     const parts = membersOf(c);
@@ -236,7 +261,7 @@ export function transformRefs(tx, state, refs, xf) {
     if (moved && moved < parts.length) split++;
   }
   if (split) notes.push({ key: 'xf.note.split', n: split });
-  return { members: n, footings: nf, stairs: ns, connections: split, notes };
+  return { members: n, footings: nf, stairs: ns, hand: nb, connections: split, notes };
 }
 
 /** Lines of the selection (members as their axes, footings as their outline at the top) relative to a base point. */
@@ -252,8 +277,12 @@ export function ghostLines(state, refs, base) {
     for (let i = 0; i < 4; i++) out.push([rel(k[i]), rel(k[(i + 1) % 4])]);
   }
   for (const x of state.stairs || []) if (ids.has('stair:' + x.id)) out.push(...stairOutline(x).map(([a, b]) => [rel(a), rel(b)]));
+  for (const g of state.rc?.placed || []) if (ids.has('rchand:' + g.id)) { const q = handPoints(g); for (let i = 1; i < q.length; i++) out.push([rel(q[i - 1]), rel(q[i])]); }   // MW.1513
   return out;
 }
+/** MW.1513: the line a placed bar or set is drawn and moved by: a set's path, a single bar's first leg. */
+export const handPoints = (b) => (b.set ? b.set.path : [b.frame.o, b.frame.o.map((v, i) => v + b.frame.x[i] * (b.dims.A || 500))]);
+
 /** A stair as lines: its plan rectangle at the foot (width × run) and the climb up its middle. */
 export function stairOutline(x) {
   const a = (Number(x.dir) || 0) * R, c = Math.cos(a), s = Math.sin(a);
@@ -271,6 +300,7 @@ export function selectionCenter(state, refs) {
   for (const m of state.members) if (ids.has('member:' + m.id)) { take(m.start); take(m.end); }
   for (const f of state.footings) if (ids.has('footing:' + f.id)) take([f.x, f.y, f.top]);
   for (const x of state.stairs || []) if (ids.has('stair:' + x.id)) for (const [a, b] of stairOutline(x)) { take(a); take(b); }
+  for (const g of state.rc?.placed || []) if (ids.has('rchand:' + g.id)) handPoints(g).forEach(take);   // MW.1513
   if (!Number.isFinite(x0)) return null;
   return [clean((x0 + x1) / 2), clean((y0 + y1) / 2), clean(z0)];
 }

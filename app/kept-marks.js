@@ -53,6 +53,7 @@ export function keptFrom(marks, footings, sheets = null) {
         const id = key.slice(key.indexOf(':') + 1);
         if (key.startsWith('footing:')) feet.add(marks.footingMark?.get(id)); else asm.add(marks.asmMark.get(marks.asmOf.get(id)));
       }
+      for (const m of sh.partMarks || []) parts.add(m);   // a part drawing keeps its own part's mark (shop.js)
       for (const d of sh.field || []) for (const p of d.places) for (const m of [p.a, p.b]) if (byMark.has(m)) asm.add(m);   // a detail names the other places it stands for
     }
     for (const m of asm) if (byMark.has(m)) for (const q of byMark.get(m).members) parts.add(q);
