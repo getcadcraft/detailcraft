@@ -45,6 +45,11 @@ const M = (q, Fy, Lb, Cb = 1) => A.flexureMajor(q.p, Fy * KSI, E * KSI, Lb * IN,
   // Example E.3: flanges PL3/8x10 1/2, web PL1/4x7 1/4: the flange is slender with kc, and would not be with a rolled one's limit at its edge
   const s = sec(7.25, 0.25, 10.5, 0.375); ok(s.p.bt > 0.64 * Math.sqrt(0.743 * E / 50) && A.slender(s.p, 50 * KSI, E * KSI).compression.why === 'slender-compression', 'E.3 slender flange'); near(s.p.A / IN ** 2, 9.69, 0.001, 'E.3 area');
 }
+{ // a rolled section with a slender web, W30x90: E7 in the form Geschwindner and Troemner print it for a web (Engineering Journal 2016 Q3, Eq. 7)
+  const w = getProfile('W30x90'), a = sectionOf(w), q = A.props({ kind: 'I', d: w.d, bf: w.bf, tw: w.tw, tf: w.tf, r: w.r }, a), E2 = 199948;
+  for (const F of [345, 300, 200, 120]) { const r = Math.sqrt(E2 / F), be = Math.min(q.hw, 1.95 * q.tw * r * (1 - 0.351 / q.htw * r)); near(A.effectiveArea(q, 345, E2, F), q.htw > 1.49 * r ? q.A - (q.hw - be) * q.tw : q.A, 0.002, 'W30x90 at ' + F); }
+  ok(A.effectiveArea(q, 345, E2, 345) < 0.93 * q.A, 'and it is well under the whole one');
+}
 { // shear without stiffeners: the depth of the whole section, kv 5.34, and never the 1.00 of rolled webs
   const V = (q, Fy) => A.shearMajor(q.p, Fy * KSI, E * KSI), thick = sec(20, 0.5, 10, 1), thin = sec(40, 0.25, 12, 0.75); near(V(thick, 50).phiVn / KIP, 0.9 * 0.6 * 50 * 22 * 0.5, 1e-3, 'stocky web'); near(V(thin, 50).phiVn / KIP, 0.9 * 0.6 * 50 * 41.5 * 0.25 * 1.1 * Math.sqrt(5.34 * E / 50) / 160, 1e-3, 'thin web');
 }
