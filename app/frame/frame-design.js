@@ -10,7 +10,7 @@
  *
  * What the model must carry: each section's `shape` { kind: 'I', d, bf, tw, tf, r, welded? } (mm; the section's A, Iy, Iz, J
  * stay the analysis's own); the steel grade and unbraced lengths come from the design settings. A member whose section has no
- * I shape, a welded shape, a class-4 / slender part, or whose steel is not known is reported "not checked" with the reason —
+ * I shape, a welded shape to EN, a class-4 part, a slender part in bending, or whose steel is not known is reported "not checked" with the reason —
  * never a number. The steel is the one the member's own material names (memberSteel); the project's grade is for a material that names none.
  * `from.part` = the drawn member an analysed one is a piece of: a node that only a load made does not brace it (runOf), and the
  * deflection is the whole drawn member's (partDeflection).
@@ -80,7 +80,7 @@ export function ownValues(design, id) {
   return has(id) || has(String(id).replace(/\.\d+$/, ''));
 }
 
-/** I-shape record of a section, or null (kind I only; a welded shape is refused later with its own reason). */
+/** I-shape record of a section, or null (kind I only; a welded shape is checked to AISC only). */
 export function shapeOf(sec) {
   const s = sec?.shape;
   if (!s || s.kind !== 'I') return null;
@@ -245,7 +245,7 @@ function memberSetup(model, prep, k, design, joints) {
   const hollow = shapeOf(sec) ? null : HS.hollowShape(sec);
   const shape = shapeOf(sec) || hollow;
   if (!shape) return { ...base, skip: 'no-shape' };
-  if (shape.welded) return { ...base, skip: 'welded' };
+  if (shape.welded && design.code === 'en') return { ...base, skip: 'welded' };        // AISC has its rules for one of two equal flanges (frame-design-aisc.js)
   const g = memberSteel(model, m, design), mat = model.materials.find((q) => q.id === m.material) || { E: 200000, G: 77000 };
   if (g.error) return { ...base, skip: g.error };
   // the capacity formulas use the code's own moduli: EN 1993-1-1 §3.2.6 E = 210 000, G = 81 000 MPa; AISC 360 uses the member's steel
@@ -273,7 +273,6 @@ function segmentsOf(S, d) {
 function checkAISC(S, d, R, design) {
   const p = AISC.props(S.shape, S.sec);
   const sl = AISC.slender(p, S.fy, S.E);
-  const skipComp = sl.compression && Math.min(...d.N) < -1;       // E7 not built: the compression checks are left out and the member is "partly checked"
   if (sl.bending && Math.max(maxAbs(d.My), maxAbs(d.Mz)) > 1000) return { skip: sl.bending.why, clause: 'AISC 360-16 §' + sl.bending.clause };
   const out = [];
   const add = (id, clause, demand, capacity, unit, x = null) => out.push({ id, clause, demand, capacity, ratio: capacity > 0 ? demand / capacity : Infinity, unit, x });
@@ -281,7 +280,7 @@ function checkAISC(S, d, R, design) {
   const t = AISC.tension(p, S.fy, S.fu);
   if (Nmax > 0) add('tension', 'AISC 360-16 §' + t.clause, Nmax, t.phiPn, 'N');
   const c = AISC.compression(p, S.fy, S.E, S.G, S.Lcy, S.Lcz, S.Lt);
-  if (Nmin < 0 && !skipComp) add('compression', 'AISC 360-16 §E3' + (c.mode === 't' ? ', E4' : ''), -Nmin, c.phiPn, 'N');
+  if (Nmin < 0) add('compression', 'AISC 360-16 §' + (c.Ae < p.A - 1e-6 ? 'E7, ' : '') + 'E3' + (c.mode === 't' ? ', E4' : ''), -Nmin, c.phiPn, 'N');
   const minor = AISC.flexureMinor(p, S.fy, S.E);
   const Vmaj = AISC.shearMajor(p, S.fy, S.E), Vmin = AISC.shearMinor(p, S.fy, S.E);
   add('shear-z', 'AISC 360-16 §G2.1', maxAbs(d.Vz), Vmaj.phiVn, 'N');
@@ -292,18 +291,17 @@ function checkAISC(S, d, R, design) {
     const Cb = S.cant[s] ? 1 : AISC.cb(quart(all.x, all.My));
     const fl = AISC.flexureMajor(p, S.fy, S.E, Lb, Cb);
     const My = maxAbs(sg.My);
-    add('bending-y', 'AISC 360-16 §F2' + (fl.flb ? ', F3' : ''), My, fl.phiMn, 'N·mm', sg.x[0]);
+    add('bending-y', 'AISC 360-16 §' + fl.clause, My, fl.phiMn, 'N·mm', sg.x[0]);
     let worst = { ratio: -1 };
     sg.x.forEach((x, k) => {
       const N = sg.N[k], Pc = N < 0 ? c.phiPn : t.phiPn;
-      if (N < 0 && skipComp) return;
       const h = AISC.interaction(Math.abs(N), Pc, Math.abs(sg.My[k]), fl.phiMn, Math.abs(sg.Mz[k]), minor.phiMn);
       if (h.ratio > worst.ratio) worst = { ...h, x };
     });
     if (worst.ratio >= 0) add('interaction', 'AISC 360-16 §' + worst.eq, worst.ratio, 1, '', worst.x);
     segs.push({ Cb, Lb, Lp: fl.Lp, Lr: fl.Lr, zone: fl.zone, phiMn: fl.phiMn });
   }
-  return { checks: out, partial: skipComp ? [sl.compression.why] : [], info: { Zx: p.Zx, Zy: p.Zy, phiPnc: c.phiPn, mode: c.mode, KLry: c.KLry, KLrz: c.KLrz, segs, Fy: S.fy } };
+  return { checks: out, partial: S.shape.welded ? ['web-weld'] : [], info: { Zx: p.Zx, Zy: p.Zy, phiPnc: c.phiPn, mode: c.mode, KLry: c.KLry, KLrz: c.KLrz, segs, Fy: S.fy } };
 }
 
 function checkEN(S, d, R, design, hasPoint) {

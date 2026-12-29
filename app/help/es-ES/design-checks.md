@@ -8,7 +8,7 @@ from: f563e751
 Después de ejecutar el análisis, el bloque {{ui:Design checks}} de la pestaña {{ui:Analysis}} convierte sus esfuerzos en un veredicto para cada miembro de acero: qué parte de su capacidad utiliza la combinación más desfavorable.
 
 :::warning
-Es una **ayuda hasta que un ingeniero la haya revisado**. Usa solo esfuerzos de primer orden (sin efectos de segundo orden), no comprueba la torsión, las partes esbeltas (clase 4), los perfiles soldados ni las uniones, y deja fuera lo que no puede comprobar, indicándolo. No sustituye la comprobación de un ingeniero, y sus resultados no son un sello de conformidad.
+Es una **ayuda hasta que un ingeniero la haya revisado**. Usa solo esfuerzos de primer orden (sin efectos de segundo orden), no comprueba la torsión, las partes esbeltas a flexión, los tubos de pared esbelta, las partes de clase 4 ni las uniones, y deja fuera lo que no puede comprobar, indicándolo. No sustituye la comprobación de un ingeniero, y sus resultados no son un sello de conformidad.
 :::
 
 ## Elija una norma
@@ -39,7 +39,7 @@ Las comprobaciones, con la cláusula que siguen (figuran en el informe):
 
 ## Qué no se comprueba
 
-Un miembro muestra **no comprobado**, con el motivo, en lugar de un número, cuando su sección no es una forma que conocen las comprobaciones (ángulos, UPN; los tubos rectangulares y redondos se comprueban cuando sus paredes son compactas), cuando es un perfil personalizado (soldado), o cuando una parte es esbelta (AISC) o de clase 4 (Eurocódigo) en flexión. Una parte esbelta en compresión excluye las comprobaciones de compresión, y el miembro aparece como *cumple, comprobado en parte*. Las soldaduras de los nudos tienen [su propia comprobación](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante junto con flexión, uniones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de hormigón y las cargas sísmicas tienen [sus propias comprobaciones](topic:concrete-and-seismic). Véase [Aún no incluido](topic:not-built-yet).
+Un miembro muestra **no comprobado**, con el motivo, en lugar de un número, cuando su sección no es una forma que conocen las comprobaciones (ángulos, UPN; los tubos rectangulares y redondos se comprueban cuando sus paredes son compactas), cuando es un perfil personalizado (soldado) y la norma es el Eurocódigo, o cuando una parte es esbelta (AISC) o de clase 4 (Eurocódigo) en flexión. Los **perfiles en I soldados** (un perfil en I personalizado: tres chapas, dos alas iguales, sin rigidizadores) se comprueban con AISC 360: los límites del ala con kc, las almas no compactas (F4) o esbeltas (F5) y el cortante sin rigidizadores (G2.1). No se comprueba la soldadura entre el alma y las alas, así que como máximo dicen *cumple, comprobado en parte*; un alma más fina de lo que F13.2 permite sin rigidizadores aparece *no comprobado* a flexión. La pared esbelta de un tubo (AISC) o una parte de clase 4 (Eurocódigo) en compresión excluye las comprobaciones de compresión, y el miembro aparece como *cumple, comprobado en parte*. Las soldaduras de los nudos tienen [su propia comprobación](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante junto con flexión, uniones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de hormigón y las cargas sísmicas tienen [sus propias comprobaciones](topic:concrete-and-seismic). Véase [Aún no incluido](topic:not-built-yet).
 
 ## El informe
 

@@ -8,7 +8,7 @@ from: f563e751
 Después de ejecutar el análisis, el bloque {{ui:Revisiones de diseño}} de la pestaña {{ui:Análisis}} convierte sus fuerzas en un veredicto para cada miembro de acero: qué parte de su capacidad usa la combinación más desfavorable.
 
 :::warning
-Es una **ayuda hasta que un ingeniero lo haya revisado**. Usa solo fuerzas de primer orden (sin efectos de segundo orden), no revisa torsión, partes esbeltas (clase 4), perfiles soldados ni conexiones, y deja fuera lo que no puede revisar y lo indica. No sustituye la revisión de un ingeniero, y sus resultados no son un sello.
+Es una **ayuda hasta que un ingeniero lo haya revisado**. Usa solo fuerzas de primer orden (sin efectos de segundo orden), no revisa torsión, partes esbeltas a flexión, tubos de pared esbelta, partes de clase 4 ni conexiones, y deja fuera lo que no puede revisar y lo indica. No sustituye la revisión de un ingeniero, y sus resultados no son un sello.
 :::
 
 ## Elegir un código
@@ -39,7 +39,7 @@ Las revisiones, con la cláusula que sigue cada una (se listan en el informe):
 
 ## Lo que no se revisa
 
-Un miembro muestra **no revisado**, con la razón, en lugar de un número cuando su sección no es una forma que conocen las revisiones (ángulos, canales; los tubos rectangulares y circulares se revisan cuando sus paredes son compactas), cuando es una forma personalizada (soldada), o cuando una parte es esbelta (AISC) o de clase 4 (Eurocódigo) en flexión. Una parte esbelta en compresión deja fuera las revisiones de compresión, y el miembro aparece como *cumple, revisado parcialmente*. Las soldaduras en las uniones tienen [su propia revisión](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante combinado con flexión, conexiones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de concreto y las cargas sísmicas tienen [sus propias revisiones](topic:concrete-and-seismic). Vea [Aún no disponible](topic:not-built-yet).
+Un miembro muestra **no revisado**, con la razón, en lugar de un número cuando su sección no es una forma que conocen las revisiones (ángulos, canales; los tubos rectangulares y circulares se revisan cuando sus paredes son compactas), cuando es una forma personalizada (soldada) y el código es el Eurocódigo, o cuando una parte es esbelta (AISC) o de clase 4 (Eurocódigo) en flexión. Los **perfiles I soldados** (un perfil I personalizado: tres placas, dos patines iguales, sin atiesadores) se revisan con AISC 360: los límites del patín con kc, las almas no compactas (F4) o esbeltas (F5) y el cortante sin atiesadores (G2.1). No se revisa la soldadura entre el alma y los patines, así que como máximo dicen *cumple, revisado parcialmente*; un alma más delgada de lo que F13.2 permite sin atiesadores aparece *no revisado* a flexión. La pared esbelta de un tubo (AISC) o una parte de clase 4 (Eurocódigo) en compresión deja fuera las revisiones de compresión, y el miembro aparece como *cumple, revisado parcialmente*. Las soldaduras en las uniones tienen [su propia revisión](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante combinado con flexión, conexiones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de concreto y las cargas sísmicas tienen [sus propias revisiones](topic:concrete-and-seismic). Vea [Aún no disponible](topic:not-built-yet).
 
 ## El informe
 

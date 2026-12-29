@@ -9,7 +9,7 @@ keywords: design, design check, steel design, utilisation, utilization, capacity
 After you run the analysis, the {{ui:Design checks}} block in the {{ui:Analysis}} tab turns its forces into a verdict for every steel member: how much of its capacity the worst combination uses.
 
 :::warning
-It is an **aid until an engineer has reviewed it**. It uses first-order forces only (no second-order effects), checks no torsion, no slender (class 4) parts, no welded shapes and no connections, and it leaves out what it cannot check and says so. It does not replace an engineer's check, and its results are not a stamp.
+It is an **aid until an engineer has reviewed it**. It uses first-order forces only (no second-order effects), checks no torsion, no slender parts in bending, no slender tube walls, no class 4 parts and no connections, and it leaves out what it cannot check and says so. It does not replace an engineer's check, and its results are not a stamp.
 :::
 
 ## Choose a code
@@ -40,7 +40,7 @@ The checks, with the clause each one follows (they are listed in the report):
 
 ## What is not checked
 
-A member shows **not checked**, with the reason, instead of a number when its section is not a shape the checks know (angles, channels; rectangular and round tubes are checked when their walls are compact), when it is a custom (welded) shape, or when a part is slender (AISC) or class 4 (Eurocode) in bending. A slender part in compression leaves the compression checks out and the member reads *passes, partly checked*. The welds at the joints have [their own check](topic:weld-checks). Also not built: second-order effects, torsion, shear buckling together with bending, bolted connections, fatigue, fire and seismic detailing. Concrete members and seismic loads have [their own checks](topic:concrete-and-seismic). See [Not built yet](topic:not-built-yet).
+A member shows **not checked**, with the reason, instead of a number when its section is not a shape the checks know (angles, channels; rectangular and round tubes are checked when their walls are compact), when it is a custom (welded) shape and the code is the Eurocode, or when a part is slender (AISC) or class 4 (Eurocode) in bending. **Welded I-shapes** (a custom I-shape: three plates, two equal flanges, no stiffeners) are checked to AISC 360: the flange limits with kc, webs that are not compact (F4) or slender (F5), and shear without stiffeners (G2.1). The weld between the web and the flanges is not checked, so they read *passes, partly checked* at best; a web thinner than F13.2 allows without stiffeners reads *not checked* in bending. A slender wall of a tube (AISC) or a class 4 part (Eurocode) in compression leaves the compression checks out and the member reads *passes, partly checked*. The welds at the joints have [their own check](topic:weld-checks). Also not built: second-order effects, torsion, shear buckling together with bending, bolted connections, fatigue, fire and seismic detailing. Concrete members and seismic loads have [their own checks](topic:concrete-and-seismic). See [Not built yet](topic:not-built-yet).
 
 ## The report
 
