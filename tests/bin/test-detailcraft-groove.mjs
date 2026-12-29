@@ -91,7 +91,7 @@ tongue('en');
   const sum = (x) => crypto.createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x, (_, v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 + 0 : v instanceof Map ? [...v] : v))).digest('hex').slice(0, 12);
   const of = (m) => {
     const b = build(m.state), k = markParts(b);
-    return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items, s.dims, s.welds, s.prints])), shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
+    return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items.filter((i) => !i.ref), s.dims, s.welds, s.prints])) /* ref: what was added later beside the sheet's own drawing (detail numbers on plans, the 3D view) */, shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
       ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text), file: sum(m.state.connections) };
   };
   const sample = sampleModel(), BEFORE = {

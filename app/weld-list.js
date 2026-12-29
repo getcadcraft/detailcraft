@@ -19,6 +19,7 @@ import { rolledPoint } from './curve.js';
 import { centroid, tessellate, inPolygon } from './plate.js';
 import { formed } from './bend.js';   // a plate bent on a press brake
 import { cell } from './csv.js';
+import { edgeWeldPath } from './edge-weld.js';   // FX.1358
 import { t } from './i18n.js';
 
 export const CLASSES = ['EXC1', 'EXC2', 'EXC3', 'EXC4'];
@@ -131,6 +132,13 @@ export function weldRows(state, built, marks) {
     const q = effective(state, { conn: w.conn || null, asm: asmOf(on.id) });
     const [x, y, z] = partMiddle(on);
     welds.push({ mark: markOf(on.id), parts: w.between.map((id) => marks.partMark.get(id) || '').filter(Boolean).join(' + '), kind: w.kind, size: w.size || !(w.open || w.pending) ? w.size : '', length: w.length, class: q.cls, treatment: q.treatment, x, y, z, name: '' });
+  }
+  for (const w of state.edgeWelds || []) {   // FX.1358: fillet welds along plate edges
+    const on = built.byId.get(w.on), path = edgeWeldPath(on, w);
+    if (!path) continue;
+    const q = effective(state, { conn: on.conn || null, asm: asmOf(on.id) });
+    const [x, y, z] = path.mid;
+    welds.push({ mark: markOf(on.id), parts: marks.partMark.get(on.id) || '', kind: 'fillet', size: w.size, length: path.length, class: q.cls, treatment: q.treatment, x, y, z, name: '' });
   }
   const spots = [];
   for (const s of state.spotWelds || []) {

@@ -65,6 +65,12 @@ const beam = (tx, y, plates) => {
     tx.addConnection({ type: 'endplate', beam: at(4000), end: 'start', column: c, params: { weld: 6, fJoint: 1, fBevel: 45, fRoot: 3, fBack: 1 } }); tx.addConnection({ type: 'moment', beam: at(6000), end: 'start', column: c, params: {} });
   } }), old = [['C7', 'E529FCA0A461F253'], ['B8', '81D214ADA942E6D7'], ['B9', 'C45569A2AFC1F0E6']].map(([n, s]) => ({ id: 'asm:' + n, m: n, p: 1, s, ids: [] }));
   const got = markParts(build(g.state), { kept: old }).assemblies.map((a) => a.mark + ' ' + a.count).join(); ok(got === 'C7 2,B8 2,B9 2', 'also of grooved and moment connections', got);
+  // and so did those of haunches and stiffened seats in 0.17: prints taken from it
+  const h = model((tx) => { for (const y of [0, 9000]) {
+    const c = tx.addMember({ type: 'column', profile: 'W14x90', start: [0, y, 0], end: [0, y, 8000] }), at = (z) => tx.addMember({ type: 'beam', profile: 'W16x31', start: [0, y, z], end: [6000, y, z] });
+    tx.addConnection({ type: 'endplate', beam: at(4000), end: 'start', column: c, params: { haunchD: 250 } }); tx.addConnection({ type: 'clipangle', beam: at(6000), end: 'start', column: c, params: { seat: 1, seatStiff: 1 } });
+  } }), old17 = [['C7', '20035301F5117E6C'], ['B8', '81D214ADA942E6D7'], ['B9', 'D9F33966F6B24038']].map(([n, s]) => ({ id: 'asm:' + n, m: n, p: 1, s, ids: [] }));
+  const got17 = markParts(build(h.state), { kept: old17 }).assemblies.map((a) => a.mark + ' ' + a.count).join(); ok(got17 === 'C7 2,B8 2,B9 2', 'also of haunches and stiffened seats', got17);
 }
 
 // ---- 3. a weld changed after the issue has its cloud, on that plate alone
@@ -96,6 +102,8 @@ const beam = (tx, y, plates) => {
     tx.addConnection({ type: 'moment', beam: bm([6000, 0], [12000, 0]), end: 'start', column: c2, params: { fpWeld: 8, weld: 6 } });
     const br = tx.addMember({ type: 'brace', profile: 'HSS4x4x1/4', start: [0, 0, 500], end: [0, 4000, 3000] }); tx.addConnection({ type: 'gusset', brace: br, end: 'start', support: c1 });
     const r1 = tx.addMember({ type: 'beam', profile: 'W16x36', start: [0, 9000, 4500], end: [3000, 9000, 4500], position: 'middle' }), r2 = tx.addMember({ type: 'beam', profile: 'W16x36', start: [3000, 9000, 4500], end: [6000, 9000, 3500], position: 'middle' }); tx.addConnection({ type: 'mitre', a: r1, aEnd: 'end', b: r2, bEnd: 'start', params: { stiffs: 1 } });
+    const c3 = col(20000, 0); tx.addConnection({ type: 'endplate', beam: bm([20000, 0], [26000, 0]), end: 'start', column: c3, params: { haunchD: 250 } });
+    tx.addConnection({ type: 'clipangle', beam: bm([20000, 0], [14000, 0], 2500), end: 'start', column: c3, params: { seat: 1, seatStiff: 1 } });
     beam(tx, 14000, [[1000, 6]]); tx.addStair({ x: 0, y: 20000, z: 0, dir: 90, rise: 3000 }); tx.addStair({ ...STAIR_DEFAULTS, gen: 1, x: 5000, y: 20000, z: 0, rise: 3000, fix: 'weld' });
   }), { b } = look(m), said = b.welds.filter((w) => /both sides|^treads to/i.test(w.where)), keys = Object.keys(words).filter((x) => /^(conn|build|stair)\.weld\./.test(x) && /both sides/i.test(words[x]) && !/f-web|mo-web/.test(x));
   ok(keys.length >= 8 && keys.every((x) => said.some((w) => w.where === words[x])) && said.some((w) => /^treads/.test(w.where)), 'the model has each of them', keys.filter((x) => !said.some((w) => w.where === words[x])).join());

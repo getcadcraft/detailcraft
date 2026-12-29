@@ -104,7 +104,7 @@ for (const [rot, face] of [[0, 177.8], [90, 5.588]]) for (const rise of [800, -8
   const steep = make(0, DONE, { rise: 3600 }), skew = make(0, DONE, { skew: 0.4 }), tube = make(0, DONE, { column: 'HSS8x8x1/2' });
   ok([steep, skew].every((q) => !q.top && q.hard && /square to the column in plan/.test(q.said)) && !tube.top && /I-shape column/.test(tube.said), 'steeper than 30°, skewed in plan, or at a tube: refused with the reason', [steep, skew, tube].map((q) => q.said).join(' / '));
   ok(/gap under/.test(make(0, { ...DONE, fpT: 30, eh: 160, width: 205 }, { rise: 1200 }).said), 'a slope that opens a gap of 30 × 0.2 = 6 mm is said');
-  ok(/nut does not clear/.test(make(0, { ...DONE, fpGauge: 45 }).said) && /beam's end/.test(make(0, { ...DONE, fpFirst: 20 }).said) && /runs into the flange plates/.test(make(0, { ...DONE, rows: 5 }).said) === false && /runs into the flange plates/.test(make(90, { ...DONE, baseH: 403 }).said), 'warnings: gauge, first bolts, a web plate too tall');
+  ok(/nut does not clear/.test(make(0, { ...DONE, fpGauge: 45 }).said) && /beam's end/.test(make(0, { ...DONE, fpFirst: 20, fpGrade: '8.8' }).said) && /runs into the flange plates/.test(make(0, { ...DONE, rows: 5 }).said) === false && /runs into the flange plates/.test(make(90, { ...DONE, baseH: 403 }).said), 'warnings: gauge, first bolts, a web plate too tall');
 }
 
 // ---- 4. welds nobody has decided yet
@@ -206,7 +206,7 @@ for (const rot of [0, 90]) {
   const sum = (x) => crypto.createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x, (_, v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 + 0 : v instanceof Map ? [...v] : v))).digest('hex').slice(0, 12);
   const of = (m) => {
     const b = build(m.state), k = markParts(b);
-    return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items, s.dims, s.welds, s.prints])), shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
+    return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items.filter((i) => !i.ref), s.dims, s.welds, s.prints])) /* ref: what was added later beside the sheet's own drawing (detail numbers on plans, the 3D view) */, shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
       ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text), file: sum(m.state.connections) };
   };
   const sample = sampleModel(), BEFORE = {

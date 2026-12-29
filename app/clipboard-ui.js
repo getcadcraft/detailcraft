@@ -29,6 +29,8 @@ export function mountClipboard(ctx) {
     if (c.connections) out.push(tr('app.count.connections', { n: c.connections }));
     if (c.footings) out.push(tr('app.count.footings', { n: c.footings }));
     if (c.stairs) out.push(tr('app.count.stairs', { n: c.stairs }));
+    if (c.rc) out.push(tr('app.count.rc', { n: c.rc }));
+    if (c.hand) out.push(tr('app.count.hand', { n: c.hand }));
     return out.length ? out.join(tr('app.count.sep')) : tr('app.count.nothing');
   }
   /** Copies the selection into a clip (not yet the clipboard). Says why when it can't. */
@@ -150,7 +152,7 @@ export function mountClipboard(ctx) {
     if (!r) return;
     if (ctx.tool !== 'select') setTool('select');
     setSelection(r.refs);
-    const n = { members: c.members.length, connections: r.refs.filter((x) => x.kind === 'conn').length, footings: c.footings.length, stairs: (c.stairs || []).length };
+    const n = { members: c.members.length, connections: r.refs.filter((x) => x.kind === 'conn').length, footings: c.footings.length, stairs: (c.stairs || []).length, rc: (c.rc || []).length, hand: (c.hand || []).length };
     print(tr('app.paste.done.' + how, { ...fills, what: countText(n) })
       + (over ? ' ' + tr('app.paste.over', { n: over }) : '')
       + (r.profilesKept ? ' ' + tr('app.paste.profiles-kept') : '')
