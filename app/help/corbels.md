@@ -10,13 +10,25 @@ keywords: corbel, bracket, precast, shear friction, main tension steel, closed t
 These are first checks for an engineer to review, not a design sign-off. The checks work from the factored loads you type; anchorage of the main bars, the column itself and seismic detailing are not checked.
 :::
 
-The {{ui:Corbels}} tab checks a concrete corbel (a bracket) on a column. It places nothing in the 3D model.
+The {{ui:Corbels}} tab checks a concrete corbel (a bracket) on a column. A corbel can be typed on its own, or placed on a face of a concrete column of the model, where the bracket and its bars are drawn (see below).
 
 ## What to type
 
 Press {{ui:Add a corbel}}. Under {{ui:Geometry and loads}} give the width, the depth at the column face h, the depth at the outer edge h1, the projection, the cover, the distance av from the column face to the center of the bearing plate, the factored vertical load Vu and outward force Nuc in kN, and the plate. Under {{ui:Materials and bars}} give the concrete and bar strengths, whether the shear plane is cast with the column or against hardened, roughened concrete, and the main bars and closed ties you chose. The depth d is taken from h, the cover and half the main bar, to the bars at the top.
 
 Unless you tick {{ui:Tension is prevented by the bearing detail}}, Nuc is taken as at least 0.2 Vu, and the line says so when it raised your figure.
+
+## Place it on a column
+
+Add the column on the {{ui:Concrete}} tab first. Under {{ui:In the model}} choose the column, the face and the height of the bearing surface (the top of the pad), and press {{ui:Place on a column}}. When a placed dapped end is over that column, its face and level are filled in.
+
+- The column face gives the width; type a narrower width to use that. The other figures stay as you typed them.
+- The 3D view shows the bracket (h at the column, h1 at the front), its bearing pad as a thin plate, the main bars anchored into the column with a hook turned down, a framing bar across the front and the closed ties. They are in the bar schedule. Click the bracket to open this tab at its record.
+- When the nib of a placed dapped end lies on the pad (within the pad in plan, levels within 5 mm), the two are tied. {{ui:Take from the seated beam}} copies the shear Vu and the bearing length from the dapped end. A beam wider than the pad, or a nib plate reaching past it, is listed in {{ui:Problems}}.
+- A corbel outside the column's height, a failing check and bars that run into the column's bars are listed too. {{ui:Remove from the model}}, or deleting the column, leaves the record in this tab.
+- The IFC export writes the corbel as its own element (IfcBuildingElementProxy, object type CORBEL) under the column, with its bars.
+
+This tab is in SI units (mm, kN, MPa) whatever units the model shows.
 
 ## What is checked
 

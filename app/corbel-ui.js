@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * corbel-ui.js — DetailCraft's Corbels tab (MW.1055): the corbels you describe (a bracket on a column), corbel.js's checks to ACI 318-19 16.5 with their
- * clauses, and the section drawn to scale. An aid for an engineer to check; nothing is placed in the 3D model.
+ * clauses, and the section drawn to scale. An aid for an engineer to check. A corbel can be placed on a face of a concrete column of the model
+ * (MW.1506): the column then gives the width, and a dapped end lying on it gives the load.
  *
  *   mountCorbel(app) → { panel() → [nodes], problems() → [problem], check(id) }
  *   app = { getModel, edit(label, fn), print(text), rerender(), setProblems(list) }
@@ -10,6 +11,7 @@ import { el } from './ui-util.js';
 import { t, has } from './i18n.js';
 import { readNum } from './numtext.js';
 import { BAR_SETS } from './rebar.js';
+import { hosted, seatOf } from './rc/placed.js';
 import { CORBEL_DEFAULTS, cleanCorbel, checkCorbel, corbelDrawing } from './corbel.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -33,11 +35,15 @@ export function mountCorbel(app) {
     fn(cur);
     if (cur.length) tx.s.corbels = cur; else delete tx.s.corbels;
   });
-  const again = (label, fn) => { save(label, fn); app.rerender(); };
+  const again = (label, fn, raw) => { if (raw) app.edit(label, raw); else save(label, fn); app.rerender(); };
+  /** MW.1506: a placed corbel takes its width from the column face (or a narrower one typed). */
+  const hostOf = (c) => (c.host && model().state.rc?.elements.find((x) => x.id === c.host.el && x.kind === 'column')) || null;
+  const eff = (c) => { const h = hostOf(c); return h ? hosted(c, h, 'corbel') : c; };
   const cache = new Map();
   function check(id) {
-    const m = model(), c = list().find((x) => x.id === id);
-    if (!c) return null;
+    const m = model(), rec = list().find((x) => x.id === id);
+    if (!rec) return null;
+    const c = eff(rec);
     const key = id + ':' + m.version;
     if (!cache.has(key)) { if (cache.size > 60) cache.clear(); cache.set(key, checkCorbel(c)); }
     return cache.get(key);
@@ -65,8 +71,54 @@ export function mountCorbel(app) {
     return i;
   };
   const nextId = () => { let n = list().length + 1; while (list().some((x) => x.id === 'cb' + n)) n++; return 'cb' + n; };
-  function one(cb, ci) {
+  function placing(cb, out) {
+    const host = hostOf(cb), labels = app.labels?.() || new Map(), cols = (model().state.rc?.elements || []).filter((x) => x.kind === 'column');
+    const name = (x) => labels.get(x.id) || x.id;
+    const faces = [0, 1, 2, 3].map((f) => [String(f), t('rc.place.face.' + f)]);
+    const box = el('div', { className: 'dc-props', dataset: { corbelPlace: cb.id } });
+    out.push(el('h5', { className: 'dc-fnd-h' }, t('rc.place.title')));
+    if (host) {
+      out.push(el('p', { className: 'dc-note', dataset: { corbelOn: cb.id } }, t('rc.place.on.column', { name: name(host), face: t('rc.place.face.' + cb.host.face) })));
+      const z = num(cb.host.z, (v) => again(t('rc.place.undo.corbel'), null, (tx) => tx.placeDetail('corbel', cb.id, { ...cb.host, z: v })), -1e6, 1e6, 'z');
+      box.append(...field(t('rc.place.z'), z));
+      out.push(box);
+      const seat = (app.seats?.() || []).find((s) => s.corbel === cb.id);
+      const row = el('div', { className: 'dc-actions' });
+      if (seat) {
+        const de = (model().state.dappedEnds || []).find((x) => x.id === seat.dap);
+        out.push(el('p', { className: 'dc-note', dataset: { corbelSeat: cb.id } }, t('rc.place.seated', { name: de?.name || seat.dap })));
+        row.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { corbelTake: cb.id }, onclick: () => again(t('rc.place.undo.take'), (x) => { const q = x.find((r) => r.id === cb.id); q.Vu = Math.round(de.Vu * 1000) / 1000; q.bl = Math.round(de.bl * 1000) / 1000; }) }, t('rc.place.take')));
+      }
+      row.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { corbelUnplace: cb.id }, onclick: () => again(t('rc.place.undo.off'), null, (tx) => tx.placeDetail('corbel', cb.id, null)) }, t('rc.place.off')));
+      out.push(row);
+      return;
+    }
+    if (!cols.length) { out.push(el('p', { className: 'dc-note' }, t('rc.place.nocolumn'))); return; }
+    const picked = app.selection?.();
+    const col = el('select', { className: 'select-cc', dataset: { corbelPlaceAt: cb.id } }, ...cols.map((x) => el('option', { value: x.id, selected: picked?.kind === 'rc' && picked.id === x.id }, name(x))));
+    const face = el('select', { className: 'select-cc', dataset: { corbelPlaceFace: cb.id } }, ...faces.map(([v, label]) => el('option', { value: v }, label)));
+    const z = el('input', { type: 'text', className: 'dc-input dc-num', autocomplete: 'off', spellcheck: false, dataset: { corbelPlaceZ: cb.id } });
+    // a dapped end of the model whose nib is over a face of the chosen column: start at that face and height
+    const suggest = (keepFace) => {
+      const c = cols.find((x) => x.id === col.value);
+      let best = null;
+      for (const s of app.nibs?.(c, eff(cb)) || []) if (!keepFace || String(s.face) === face.value) { best = s; break; }
+      if (best && !keepFace) face.value = String(best.face);
+      z.value = String(Math.round(best ? best.z : (c.z0 + c.z1) / 2));
+    };
+    col.addEventListener('change', () => suggest(false));
+    face.addEventListener('change', () => suggest(true));
+    suggest(false);
+    box.append(...field(t('rc.place.column'), col), ...field(t('rc.place.faceword'), face), ...field(t('rc.place.z'), z));
+    out.push(box, el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { corbelPlaceGo: cb.id }, onclick: () => {
+      const r = readNum(z.value);
+      if (!r.ok) { z.setAttribute('aria-invalid', 'true'); app.print(t('app.num.bad')); return; }
+      again(t('rc.place.undo.corbel'), null, (tx) => tx.placeDetail('corbel', cb.id, { el: col.value, face: Number(face.value), z: r.value }));
+    } }, t('rc.place.col'))));
+  }
+  function one(rec, ci) {
     const out = [];
+    const cb = eff(rec), host = hostOf(rec);
     const upd = (fn) => again(t('corbel.undo.edit'), (x) => { fn(x[ci]); });
     const N = (key, lo, hi) => num(cb[key], (v) => upd((q) => { q[key] = v; }), lo, hi, key);
     const nameIn = el('input', { type: 'text', className: 'dc-input', value: cb.name, maxLength: 60, dataset: { corbelIn: 'name' } });
@@ -77,9 +129,13 @@ export function mountCorbel(app) {
     const prevented = el('input', { type: 'checkbox', checked: cb.prevented, dataset: { corbelIn: 'prevented' } });
     prevented.addEventListener('change', () => upd((q) => { q.prevented = prevented.checked; }));
     out.push(el('div', { className: 'dc-props', dataset: { corbel: cb.id } }, ...field(t('corbel.name'), nameIn)));
+    placing(cb, out);
     out.push(el('h5', { className: 'dc-fnd-h' }, t('corbel.geo')));
+    if (host) out.push(el('p', { className: 'dc-note', dataset: { corbelTaken: rec.id } }, t('rc.place.taken.column')));
+    const widthIn = num(cb.bw, (v) => upd((q) => { q.bw = v; if (host) q.bwOwn = true; }), 50, 5000, 'bw');
+    if (host && !(rec.bwOwn && rec.bw < cb.bw + 1e-9)) widthIn.classList.add('dc-from-member');
     out.push(el('div', { className: 'dc-props', dataset: { corbelGeo: cb.id } },
-      ...field(t('corbel.bw'), N('bw', 50, 5000)), ...field(t('corbel.h'), N('h', 100, 5000)), ...field(t('corbel.h1'), N('h1', 50, 5000)), ...field(t('corbel.proj'), N('proj', 50, 5000)), ...field(t('corbel.cover'), N('cover', 0, 200)),
+      ...field(t('corbel.bw'), widthIn), ...field(t('corbel.h'), N('h', 100, 5000)), ...field(t('corbel.h1'), N('h1', 50, 5000)), ...field(t('corbel.proj'), N('proj', 50, 5000)), ...field(t('corbel.cover'), N('cover', 0, 200)),
       ...field(t('corbel.av'), N('av', 0, 5000)), ...field(t('corbel.Vu'), N('Vu', 0, 1e6)), ...field(t('corbel.Nuc'), N('Nuc', 0, 1e6)),
       ...field(t('corbel.bl'), N('bl', 10, 5000)), ...field(t('corbel.bb'), N('bb', 10, 5000)), ...field(t('corbel.prevented'), prevented)));
     out.push(el('p', { className: 'dc-note' }, t('corbel.prevented.note')));

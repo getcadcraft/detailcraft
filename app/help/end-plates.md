@@ -9,7 +9,7 @@ keywords: end plate, endplate, moment connection, bolted connection, joint, bolt
 An end plate connection welds a plate to the beam end and bolts it to the column flange or web. DetailCraft places the plate, cuts the beam back, drills matching holes in the plate and the column flange, adds the bolts and the weld, and checks edge distances and spacing.
 
 :::warning
-DetailCraft does not design connections. The settings are starting values for you to change; nothing checks strength. The edge and spacing warnings use the minimums of EN 1993-1-8 Table 3.3, which may differ from the rules you work to.
+DetailCraft does not design connections. The settings are starting values for you to change; nothing checks strength. The edge and spacing warnings follow AISC 360-22 where AISC applies and EN 1993-1-8 Table 3.3 otherwise (see [Troubleshooting](topic:troubleshooting)).
 :::
 
 ## What it can connect
@@ -69,7 +69,8 @@ Below the settings you see what the connection makes:
 
 - The beam is cut back by half the column depth (on a web: half the web thickness) plus the plate thickness, so the plate sits on the face.
 - The plate height is the beam depth plus the two extensions.
-- Bolt length = grip (plate thickness + column flange or web thickness) + allowance, rounded up to the next 5 mm.
+- Bolt length = grip (plate thickness + column flange or web thickness) + allowance, rounded up to the next 5 mm, unless you type {{ui:Bolt length}}.
+- {{ui:Space between the two halves of the rows}}: typed, an even number of rows is set in two halves, for example round the two flanges; 0 spaces them all evenly. The EN check does not cover rows in two groups.
 - The weld length shown is the perimeter of the beam section.
 
 ### Warnings
@@ -94,6 +95,16 @@ By default the beam is welded to the plate with fillets all round. {{ui:Flanges:
 - The beam's shop drawing notes its beveled flanges at that end, for example "Flanges at x = 0: 45° bevel, S = 8 mm", and the beam gets its own part mark: it is not the piece a square-cut beam is.
 - The beam's assembly drawing has one symbol for the two flanges, with TYP. in its tail, and one for the web.
 - An older DetailCraft opens the file with the fillets all round again and does not say so.
+
+## A haunch under the beam
+
+{{ui:Haunch depth at the plate}} above 0 adds a haunch under the beam's end, as in a portal frame's knee:
+
+- A sloped **flange** ({{ui:Haunch flange thickness}}, {{ui:Haunch flange width}}: 0 = the beam's) from the plate's foot, {{ui:Haunch depth at the plate}} under the bottom flange, to the bottom flange {{ui:Haunch length}} out (0 = twice the depth). It is cut square to its slope, as short as it must be not to run into the plate or the flange; the welds fill the rest.
+- A triangular **web** ({{ui:Haunch web thickness}}) in the beam's web plane, between the beam's bottom flange, the plate and the haunch's flange.
+- The plate reaches down to the haunch's foot (or further, with {{ui:Extension below beam}}). The bolt rows are spread over the whole plate as before: give them the rows and pitch the haunched joint needs.
+- The haunch is in the beam's assembly, welded with fillets of the joint's {{ui:Fillet weld size}}: the web to the beam, the flange and the plate, both sides; the flange to the plate and to the beam's flange.
+- It is made on a level beam that meets the column square; elsewhere a warning says it was left out. A haunch deeper than it is long is warned of.
 
 ## Stiffeners in the column, in line with the beam flanges
 

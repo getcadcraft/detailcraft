@@ -28,7 +28,7 @@ import { add3 as add } from './geom-vec.js';   // shared helpers (0.11 PERF.74; 
 export const CLIP_FORMAT = 'detailcraft-clip';
 export const CLIP_VERSION = 1;
 export const CLIP_KEY = 'detailcraft.clipboard';
-const MAX = { members: 20000, connections: 20000, footings: 5000, stairs: 2000, profiles: 500 };
+const MAX = { hand: 20000, members: 20000, connections: 20000, footings: 5000, stairs: 2000, profiles: 500 };
 
 const copy = (o) => JSON.parse(JSON.stringify(o));
 
@@ -38,22 +38,42 @@ export function copyClip(state, refs, { connections = true } = {}) {
   const members = state.members.filter((m) => mIds.has(m.id));
   const footings = state.footings.filter((f) => fIds.has(f.id));
   const stairs = (state.stairs || []).filter((x) => sIds.has(x.id));
-  if (!members.length && !footings.length && !stairs.length) return null;
+  const rIds = want('rc'), rc = (state.rc?.elements || []).filter((x) => rIds.has(x.id));   // MW.1506: concrete members, with the details placed on them
+  const bIds = want('rchand'), hand = (state.rc?.placed || []).filter((x) => bIds.has(x.id));   // MW.1513
+  if (!members.length && !footings.length && !stairs.length && !rc.length && !hand.length) return null;
+  const onThem = (list) => (list || []).filter((r) => r.host && rIds.has(r.host.el));
+  const dappedEnds = onThem(state.dappedEnds), corbels = onThem(state.corbels);
   const inSet = (c) => membersOf(c).every((id) => mIds.has(id));
   const touches = (c) => membersOf(c).some((id) => mIds.has(id)) || cIds.has(c.id);
   const conns = connections ? state.connections.filter(inSet) : [];
   const leftOut = state.connections.filter((c) => touches(c) && !conns.includes(c)).length;
   const used = new Set([...members.map((m) => m.profile.toUpperCase()), ...stairs.flatMap((x) => ['stringer', 'railSection', 'postSection2', 'balusterBar', 'postSection', 'crossSection'].map((k) => String(x[k] || '').toUpperCase()))]);
   const profiles = state.profiles.filter((p) => used.has(p.name.toUpperCase()));
-  const pts = [...members.flatMap((m) => [m.start, m.end]), ...footings.map((f) => [f.x, f.y, f.top]), ...stairs.map((x) => [x.x, x.y, x.z])];
+  const pts = [...members.flatMap((m) => [m.start, m.end]), ...footings.map((f) => [f.x, f.y, f.top]), ...stairs.map((x) => [x.x, x.y, x.z]), ...rc.flatMap(rcPoints), ...hand.flatMap((b) => (b.set ? b.set.path : [b.frame.o]))];
   const base = [0, 1, 2].map((k) => Math.min(...pts.map((p) => p[k])));
   const clip = {
     format: CLIP_FORMAT, version: CLIP_VERSION,
     source: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
     from: state.name, base,
     members: copy(members), connections: copy(conns), footings: copy(footings), stairs: copy(stairs), profiles: copy(profiles),
+    ...(rc.length ? { rc: copy(rc), dappedEnds: copy(dappedEnds), corbels: copy(corbels) } : {}),
+    ...(hand.length ? { hand: copy(hand) } : {}),
   };
-  return { clip, counts: { members: members.length, connections: conns.length, footings: footings.length, stairs: stairs.length, leftOut } };
+  return { clip, counts: { members: members.length, connections: conns.length, footings: footings.length, stairs: stairs.length, rc: rc.length, hand: hand.length, leftOut } };
+}
+
+/** The corner points of a concrete member (for the clip's base and ghost). */
+function rcPoints(e) {
+  if (e.kind === 'beam') return [e.a, e.b];
+  if (e.kind === 'column') return [[e.x, e.y, e.z0], [e.x, e.y, e.z1]];
+  if (e.kind === 'wall') return [[...e.a, e.z0], [...e.b, e.z1]];
+  return [[e.x, e.y, e.z]];
+}
+function moveRc(e, [dx, dy, dz]) {
+  if (e.kind === 'beam') return { ...e, a: add(e.a, [dx, dy, dz]), b: add(e.b, [dx, dy, dz]) };
+  if (e.kind === 'column') return { ...e, x: e.x + dx, y: e.y + dy, z0: e.z0 + dz, z1: e.z1 + dz };
+  if (e.kind === 'wall') return { ...e, a: [e.a[0] + dx, e.a[1] + dy], b: [e.b[0] + dx, e.b[1] + dy], z0: e.z0 + dz, z1: e.z1 + dz };
+  return { ...e, x: e.x + dx, y: e.y + dy, z: e.z + dz };
 }
 
 export function readClip(obj) {
@@ -75,13 +95,17 @@ export function readClip(obj) {
   const { state, warnings } = readModel({
     format: 'detailcraft', version: 1, name: 'Clipboard', grids: { x: [], y: [] }, levels: [{ name: 'Clipboard', z: 0 }],
     members: list('members'), connections: list('connections'), footings: list('footings'), stairs: list('stairs'), profiles: list('profiles'), seq: 1,
+    ...(list('rc').length || list('hand').length ? { rc: { elements: list('rc'), placed: list('hand') }, dappedEnds: list('dappedEnds'), corbels: list('corbels') } : {}),
   });
-  if (!state.members.length && !state.footings.length && !state.stairs.length) throw new Error(t('clip.err.empty'));
+  const rc = state.rc?.elements || [], hand = state.rc?.placed || [];
+  if (!state.members.length && !state.footings.length && !state.stairs.length && !rc.length && !hand.length) throw new Error(t('clip.err.empty'));
   return {
     format: CLIP_FORMAT, version: CLIP_VERSION,
     source: String(j.source ?? '').replace(/[^\w-]/g, '').slice(0, 40),
     from: String(j.from ?? '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80),
     base, members: state.members, connections: state.connections, footings: state.footings, stairs: state.stairs, profiles: state.profiles, warnings,
+    ...(rc.length ? { rc, dappedEnds: state.dappedEnds || [], corbels: state.corbels || [] } : {}),
+    ...(hand.length ? { hand } : {}),
   };
 }
 
@@ -108,6 +132,7 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
     if (!membersOf(c).every((m) => ids.has(m))) continue;
     const id = c.type === 'splice' ? tx.addConnection({ type: 'splice', a: ids.get(c.a), aEnd: c.aEnd, b: ids.get(c.b), params: c.params })
       : c.type === 'gusset' ? tx.addConnection({ type: 'gusset', brace: ids.get(c.brace), end: c.end, support: ids.get(c.support), params: c.params })
+      : c.type === 'purlin' ? tx.addConnection({ type: 'purlin', purlin: ids.get(c.purlin), support: ids.get(c.support), params: c.params })
       : c.type === 'mitre' ? tx.addConnection({ type: 'mitre', a: ids.get(c.a), aEnd: c.aEnd, b: ids.get(c.b), bEnd: c.bEnd, params: c.params })
       : tx.addConnection({ type: c.type, beam: c.beam ? ids.get(c.beam) : undefined, end: c.end, column: ids.get(c.column), params: c.params });
     refs.push({ kind: 'conn', id });
@@ -121,6 +146,32 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
     const { id: _old, ...rest } = x;
     const id = tx.addStair({ ...rest, x: x.x + off[0], y: x.y + off[1], z: x.z + off[2] });
     refs.push({ kind: 'stair', id });
+  }
+  // MW.1506: concrete members and, with new ids, the dapped ends and corbels placed on them
+  const rcIds = new Map();
+  for (const e of clip.rc || []) {
+    const { id: old, ...rest } = e;
+    const id = tx.addRc(moveRc(rest, off));
+    rcIds.set(old, id);
+    refs.push({ kind: 'rc', id });
+  }
+  for (const [key, prefix] of [['dappedEnds', 'de'], ['corbels', 'cb']]) {
+    for (const r of clip[key] || []) {
+      if (!rcIds.has(r.host?.el)) continue;
+      const have = tx.s[key] || [];
+      if (have.length >= 50) continue;
+      let n = 1; while (have.some((x) => x.id === prefix + n)) n++;
+      const host = { ...r.host, el: rcIds.get(r.host.el) };
+      if (key === 'corbels') host.z += off[2];
+      tx.s[key] = [...have, { ...r, id: prefix + n, host }];
+    }
+  }
+  // MW.1513: placed bars and sets
+  for (const b of clip.hand || []) {
+    const { id: _old, host, ...rest } = b;
+    const at = (p) => add(p, off);
+    const id = tx.addPlaced({ ...rest, ...(host && rcIds.has(host) ? { host: rcIds.get(host) } : {}), frame: { ...b.frame, o: at(b.frame.o) }, ...(b.set ? { set: { ...b.set, path: b.set.path.map(at) } } : {}) });
+    refs.push({ kind: 'rchand', id });
   }
   return { refs, profilesKept };
 }
@@ -136,6 +187,8 @@ export function clipSegments(clip) {
     for (let i = 0; i < 4; i++) segs.push([q[i], q[(i + 1) % 4]]);
   }
   for (const x of clip.stairs || []) segs.push(...stairOutline(x).map(([a, c]) => [rel(a), rel(c)]));
+  for (const e of clip.rc || []) { const q = rcPoints(e); if (q.length > 1) segs.push([rel(q[0]), rel(q[1])]); }
+  for (const h of clip.hand || []) { const q = h.set ? h.set.path : [h.frame.o, add(h.frame.o, h.frame.x.map((v) => v * (h.dims.A || 500)))]; for (let i = 1; i < q.length; i++) segs.push([rel(q[i - 1]), rel(q[i])]); }
   return segs;
 }
 

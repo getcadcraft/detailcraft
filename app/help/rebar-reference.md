@@ -47,17 +47,21 @@ If a mat bar's hook does not fit in the footing depth inside the cover, DetailCr
 
 ## Shapes
 
-Footing bars have three shapes. The bending schedule prints them as DetailCraft's codes, as ACI 315 types or as BS 8666 shape codes: choose **Bending schedule shape codes** in [DetailCraft settings](topic:settings) ({{ui:Rebar}}).
+Footings use three of the shapes below, S, L and U. The bending schedule prints them as DetailCraft's codes, as ACI 315 types or as BS 8666 shape codes: choose **Bending schedule shape codes** in [DetailCraft settings](topic:settings) ({{ui:Rebar}}).
 
 | Code | Shape | Dimensions |
 |---|---|---|
 | S | Straight | A = length |
 | L | One 90° bend | A = main leg, B = hook leg, both out to out |
 | U | Two 90° bends on the same side | A = middle, B and C = the two legs, out to out |
+| T | Closed tie with two 135° hooks | A = width and B = height, outside; C = the hook's straight end |
+| K | Any other bends | A, B, C … = the legs, centre line to centre line, to where the legs would meet; a bar placed by hand may give each corner its own radius and may leave one plane |
+
+These five are the shapes of a [bar placed by hand](topic:reinforced-concrete#bars-placed-by-hand-and-sets-along-a-path). Its bends are those of the same bar in a concrete element, and its cut length is worked out the same way. A placed bar may also have [a hook or end fitting at each end, and cranks](topic:reinforced-concrete#ends-cranks-flip-and-split); hooks and cranks add to the cut length.
 
 Mat bars with {{ui:End hooks}} on are U; without, S. Starter bars with {{ui:Hook at the bottom}} on are L; without, S.
 
-The closed stirrups and ties of beams and columns are shape T, or T90 when their hooks are 90° instead of 135°: A and B are the outside width and height, C the hook's straight tail.
+The closed stirrups and ties of beams and columns are shape T, or T90 when their hooks are 90° instead of 135°: A and B are the outside width and height, C the hook's straight tail. A column's cross-ties are shape CT: A is the length out to out, B the tail of the 135° hook, C the tail of the 90° hook.
 
 | DetailCraft | BS 8666:2020 | ACI 315-99 (Fig. 10) |
 |---|---|---|
@@ -93,4 +97,8 @@ A bar longer than the stock length is cut into pieces that lap. The lap length i
 
 ## Bending schedule columns
 
-The {{ui:Bending schedule}} tab and its CSV have these columns: Bar mark, Size, Shape, A (mm), B (mm), C (mm), Count, Cut length (mm), Total length (m), kg/m, Weight each (kg), Total weight (kg), Used for. The last row totals the count, length and weight.
+The {{ui:Bending schedule}} tab and its CSV have these columns: Bar mark, Size, Shape, A (mm), B (mm), C (mm), Count, Cut length (mm), Total length (m), Volume (dm³), kg/m, Weight each (kg), Total weight (kg), Used for.
+
+The volume column and the totals per bar size are in the lab build. Volume is the steel volume of all the bars of a mark: the bar's area (from the bar table, or π d²/4 for a size read from a file that the table does not have) times the total length. 1 dm³ is one liter, or 0.001 m³. For BS 4449 bars, volume times 7850 kg/m³ is the weight; ASTM weights and areas are the published nominal figures, so the two differ slightly.
+
+After the bars comes one total line for each bar size, smallest first, with its count, total length, volume and weight, and then the grand total, which is the sum of those lines. Each line is rounded as it is written, so the grand total can differ by 0.1 kg from the rebar weight shown in Properties. The printed bar-bending sheet shows the same volume column and totals. End fittings are listed in their own rows and are not in the totals.

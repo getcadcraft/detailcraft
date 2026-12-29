@@ -69,6 +69,22 @@ const pdfOf = (r) => Rp.reportSheets(r.rep).flatMap((p) => p.items).filter((i) =
   ok(Rp.reportTables(r.rep).summary.at(-2).join('|') === 'Bars read from a file, in no phase|||||3.1', 'a line of their own'); ok(Rp.reportCsv(r.rep).includes('"Bars read from a file, in no phase",,,,,3.1'), 'in the CSV too');
 }
 
+// bars placed by hand, each in its own phase: a set of five 1 m bars, and a single one with a mark of its own
+{
+  const at = (x) => ({ o: [x, 0, 0], x: [1, 0, 0], y: [0, 1, 0] }), one = { bar: '#5', shape: 'S', dims: { A: 1000 }, mark: '' };
+  const r = made(fresh((tx) => {
+    tx.addPhase('Two'); tx.addFooting(foot(0)); tx.addRc(COL(0, 2));
+    tx.addPlaced({ ...one, frame: at(5000), phase: 2, set: { path: [[5000, 0, 0], [5000, 0, 800]], rule: { kind: 'fixed', n: 5 }, startOff: 0, endOff: 0, side: 1 } });
+    tx.addPlaced({ ...one, frame: at(9000), phase: 1, mark: 'H1' });
+  })), none = made(fresh((tx) => { tx.addPhase('Two'); tx.addFooting(foot(0)); tx.addRc(COL(0, 2)); }));
+  near(r.kg[1] - none.kg[1], 5 * 1.552, 0.01, 'the set weighs in phase 2'); near(r.kg[0] - none.kg[0], 1.552, 0.003, 'and the single bar in phase 1');
+  near(r.kg[0] + r.kg[1], r.total, 1e-6, 'the phases add up to the schedule'); near(r.rep.totals.rebar, r.total, 1e-6, 'as the total does'); ok(r.rep.loose === 0, 'none is without a phase');
+  ok(pdfOf(r).some((x) => x.startsWith("Rebar in this phase's footings and concrete") && x.includes(r.kg[0].toFixed(1))), 'the PDF of phase 1 no longer says footings only');
+  // a lapped bar: its pieces weigh more than the bar, all in its phase
+  const long = made(fresh((tx) => { tx.addPhase('Two'); tx.addPlaced({ ...one, dims: { A: 20000 }, frame: at(0), phase: 2, lapPlan: { mode: 'equal' } }); }));
+  near(long.kg[1], long.total, 1e-6, 'a lapped bar, in pieces'); ok(long.kg[0] === 0 && long.total > 20 * 1.552 && long.schedule.rows.length > 0, 'and nothing in phase 1: ' + long.total);
+}
+
 // a project whose first phase is not 1: what names a phase it lost goes in the first, as its steel does
 {
   const m = fresh((tx) => { tx.addPhase('Two'); tx.addRc(COL(0, 2)); }); m.change('x', (tx) => { tx.s.phases = [{ n: 2, name: '' }, { n: 3, name: '' }]; tx.s.rc.elements = tx.s.rc.elements.map((e) => ({ ...e, phase: 1 })); });

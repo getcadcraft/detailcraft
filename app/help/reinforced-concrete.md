@@ -37,7 +37,7 @@ Select the element (in the view, or its name in the {{ui:Concrete}} tab). The {{
 | Element | What you set |
 |---|---|
 | Beam | Width, depth, clear cover; top and bottom bars (size, number, straight or 90° hook at the ends); side bars; stirrups (size, 135° or 90° hooks, the first one's distance from the support face, the end zone length and spacing, the spacing between); support lengths; lap lengths |
-| Column | Width, depth across, rotation, cover; longitudinal bars on each face; ties as for stirrups; what the bars do at the top (lap with the column above, hook into the floor, or stop) |
+| Column | Width, depth across, rotation, cover; longitudinal bars on each face; ties as for stirrups; cross-ties (none, where the code needs them, or chosen by hand); what the bars do at the top (lap with the column above, hook into the floor, or stop) |
 | Slab | Thickness, size, top, covers; bottom mat and top mat each way (size and spacing) or welded mesh sheets in either layer; U-bars round the edges; trimmer bars; openings |
 | Wall | Thickness, cover, one or two layers, horizontal and vertical bars (or welded mesh sheets on the near or far face), U-bars at the ends, vertical bars lapped above or not, trimmer bars, openings |
 
@@ -54,9 +54,11 @@ Beside each spacing field, **Set out by** says how the bars are placed over the 
 - **Number at a spacing**: that many bars at the typed spacing from the start. If they do not fit, the form says how many do and the typed spacing is used meanwhile.
 - **Smallest clear gap**: the most bars that fit with at least that gap between them (the bar's diameter is taken into account). If not even two bars fit, the typed spacing is used and a message says so.
 
-The line **Result** shows the count and the true spacing, for example "7 bars at 183 mm". When the slab or beam changes size, the count follows the rule. The clear-spacing and maximum-spacing checks run on the true spacing, and the schedule shows the weight of each mark. The rule is saved in the file only when it is not the usual largest spacing. Placing bars by hand in 3D or along a 3D path is not built yet.
+The line **Result** shows the count and the true spacing, for example "7 bars at 183 mm". When the slab or beam changes size, the count follows the rule. The clear-spacing and maximum-spacing checks run on the true spacing, and the schedule shows the weight of each mark. The rule is saved in the file only when it is not the usual largest spacing.
 
-**Beam main bars.** A beam's top and bottom bars have {{ui:Set out by}} beside the number: **Number typed** (as before) or **Smallest clear gap**. With the gap, the count is the most bars that fit across the width inside the cover and stirrups, the bar diameter counted, and **Result** shows for example "5 bars at 61 mm". Make the beam wider and the count rises; the clear-spacing check, the lap length and the schedule weight all use that count and the true spacing. If not even two bars fit, the typed number is used and a message says so. The rule is saved only when you choose it; older files open as they were. Fixed number and number at a spacing are not offered for beam main bars (the number field is that already).
+**Beam main bars.** A beam's top and bottom bars have {{ui:Set out by}} beside the number: **Number typed** (as before), **Largest spacing**, **Number at a spacing** or **Smallest clear gap**. With the gap, the count is the most bars that fit across the width inside the cover and stirrups, the bar diameter counted, and **Result** shows for example "5 bars at 61 mm". Make the beam wider and the count rises; the clear-spacing check, the lap length and the schedule weight all use that count and the true spacing. If not even two bars fit, the typed number is used and a message says so. The rule is saved only when you choose it; older files open as they were. A fixed number is not listed here: that is **Number typed**.
+
+With **Largest spacing**, type the spacing between bar centers; the bars are the fewest that keep that spacing or less across the width inside the cover and stirrups, spread from side to side, and **Result** shows for example "4 bars at 103 mm". With **Number at a spacing**, type the number and the spacing: the bars stand that far apart, center to center, with the group centered in the width. If they do not fit (or only one is asked for), the typed number of bars is kept, spread across the width, and the checks list says why. Both work for top and bottom bars; the clear-spacing check, the lap length, the section drawing and the schedule weight use the bars as placed.
 
 ## Laps and anchorage
 
@@ -77,17 +79,100 @@ Bars longer than the {{ui:Stock bar length (mm)}} (12000 to start with) are cut 
 - {{ui:Staggered}}: every other bar laps further along, 1.3 lap lengths from its neighbor, so no more than half the bars lap at one section. The lap length is worked out for that share. In EN 1992-1-1 that is ρ1 and α6 of 8.7.3 (half the bars: α6 = 1.41 instead of 1.5). In ACI 318-19 the share does not change the length: the class set in Settings stays, and Class A is yours to choose only when at most half the bars lap and the steel provided is at least twice what is needed (DetailCraft does not know the steel needed). The schedule then lists the two cut lengths with a mark each, and the weight counts every lap.
 - {{ui:At positions}}: type the places of the lap centers, in millimeters along the member from its start (a beam from its start, a column from its base, a slab or wall along the bar from the edge). Every bar laps there. You can also drag a lap: see below. A place outside the bars or closer than one lap to another is not used and is listed under the checks; if the pieces are still longer than the stock length, that is listed too.
 
-**Drag a lap in the view.** Select a beam; each lap shows a grip (an orange ball on the bar). Press it and drag along the bar: the lap keeps its length and moves with the pointer, in 5 mm steps. It stops, and the status line says why, at a zone with no laps (for that layer), at the end of the bar, or one lap length from the next lap. On release the lap plan changes to {{ui:At positions}} with the new place typed in the list, in one undo step. The list holds the places of the laps of that layer and applies to every bar of the beam, so dragging one lap of a staggered group makes all the bars lap at those places. Beams only; columns, slabs and walls are changed by typing the places. The grip needs a view that is not looking straight along the bar.
+**Drag a lap in the view.** Select a beam; each lap shows a grip (an orange ball on the bar). Press it and drag along the bar: the lap keeps its length and moves with the pointer, in 5 mm steps. It stops, and the status line says why, at a zone with no laps (for that layer), at the end of the bar, or one lap length from the next lap. There is one grip for each lapped bar, on the bar's own line; zoom in to tell neighboring bars apart. A drag moves the lap of that bar only, in one undo step. Hold {{key:Shift}} to move every bar of that layer to the place you drag to; the other layer stays. Beams only: columns, slabs and walls keep one list of places for the element, changed by typing them. The grip needs a view that is not looking straight along the bar.
+
+### A lap for one bar
+
+A beam keeps its lap places for each layer (top, bottom) and for each bar. A bar with places of its own uses them; else it uses the places of its layer; else the pattern chosen above decides. So a bar you have dragged stays where you put it when you change the pattern, and the other bars of a staggered group stay where they were.
+
+Under {{ui:Places per layer and per bar}} (shown with {{ui:At positions}}, or once a bar or layer has places of its own) type a list for the top or the bottom bars, or leave it empty to use the list above. Below it each bar with places of its own is listed with {{ui:Remove}}, which puts it back with its layer; {{ui:Same for every bar}} clears them all for that layer. Bars are counted across the width of the beam, from 1.
+
+In a layer where bars have places of their own, or with {{ui:At positions}}, each lap's length follows the share of the layer's bars lapped within one lap length of it, and {{ui:Laps and anchorage}} shows the share when it is under 100 %. In EN 1992-1-1 (8.7.3) a smaller share gives a shorter lap: one bar of four lapped on its own counts as 25 %. In ACI 318-19 the share does not change the length: the class set in Settings stays. A lap length you type is used as typed.
+
+If you lower the number of bars, the places of bars that no longer exist are dropped, and {{ui:Problems}} says which. The note goes when you next change the places of that layer.
 
 {{ui:Mark a zone with no laps}} adds a zone (from, to, and the bars it covers: all, top or bottom), for the middle of a beam's bottom bars or the ends of a column. Laps keep out of it: a lap that touches a zone moves to the nearest place, in 25 mm steps, where every piece is still within the stock length. A lap that cannot is listed under the checks with its place, and stays where it was. A zone can bring the laps of two neighbors closer than the stagger distance.
 
 {{ui:Lapped bars are drawn}} chooses {{ui:Side by side}} (the lapped piece sits one bar diameter beside the other), {{ui:One line, a tick at each end of the lap}} or {{ui:One line, a lap mark}}. This also sets where the bars sit in the 3-D view and the IFC file, and the marks are drawn in the view and on the shop drawing; cut lengths and weights do not change.
 
-Not covered: bars cranked into a lap, mechanical couplers and welded splices, laps in bars that follow a curve or a free shape.
+Not covered: cranks and couplers in the bars of concrete elements, welded splices, laps in the curved bars of concrete elements. A bar placed by hand takes [hooks, end fittings and cranks](topic:reinforced-concrete#ends-cranks-flip-and-split). Bars placed by hand, straight, bent or curved, have their own laps: see [Laps on placed bars](topic:reinforced-concrete#laps-on-placed-bars).
 
 **ACI 318-19** (SI): straight bars in tension 25.4.2.3 (the table, with ψt, ψe, ψg, λ), standard hooks 25.4.3.1 (ψr 1.6 and ψo 1.25 taken unless known otherwise), bars in compression 25.4.9.2, tension laps 25.5.2.1 (Class B, or Class A in the settings), compression laps 25.5.5.1 (over fy 550 MPa, not less than the tension lap).
 
 **EN 1992-1-1**: anchorage 8.4.4 with fbd from 8.4.2 (good or poor bond), laps 8.7.3 with α6 for every bar lapped at one section. γc, γs and αct start at the recommended values; set your national annex's.
+
+## Bars placed by hand, and sets along a path
+
+Choose {{ui:Place bar}} in the {{ui:Concrete}} tab. In the panel on the right pick the bar size and the shape, type its legs (the drawing names them as the bar schedule's columns do; see [Rebar reference](topic:rebar-reference#shapes)) and the clear cover.
+
+1. **Place.** Click a face of a concrete element: the bar lies in that face's plane, moved inside by the cover plus half the bar. A click away from the concrete uses the level or grid plane chosen under {{ui:Draw on}}. Nodes, concrete corners and edges and bar ends snap.
+2. **Turn.** Move the pointer to turn the bar in steps of 15°, or type the angle. Click, press {{key:Enter}} or choose {{ui:Set bar}}.
+
+A bar of {{ui:Any other bends}} is drawn point by point on a face or plane; {{key:Enter}} makes it, {{key:Backspace}} takes the last point off. A node snapped above or below the first face keeps its place in space, so the bar may leave one plane.
+
+### Curved bars and bars out of one plane
+
+With {{ui:Any other bends}} chosen you can also type the bar, one point on each line as `x, y, z, radius` in the model's axes, and choose {{ui:Make bar}}. The points are where the straight legs would meet. `z` and the radius may be left out, and `@` counts from the point before. The radius is measured to the bar's centre line; without one the corner takes the least bend of the bar size. A large radius makes a long curve: a bar with 3000 mm straight, a 4000 mm radius turning 60° and 3000 mm straight is typed as `0, 0, 0`, then `5309.4, 0, 0, 4000`, then `7964.1, 4598.1, 0`. A bar that turns through a half circle or more at one point is refused: give the bend two corners instead.
+
+In {{ui:Properties}} the same points are listed in the bar's own axes, with the third coordinate and the radius where the bar has them. Drag the orange grip on a point to move that point; it moves in the plane that faces you most, so turn the view to move it another way. The first point's grip moves the whole bar. A radius under the least bend of the size is accepted and noted in Properties.
+
+### A set along a path
+
+Select a placed bar and choose {{ui:Along a path}}. Click the path's points, or type them as `x, y, z` (`@dx, dy, dz` counts from the point before), and choose the rule: largest spacing, fixed number, number at a spacing or smallest clear gap. Every bar and the count show before you choose {{ui:Make set}} or press {{key:Enter}}.
+
+Each bar stands square to the path and turns with it. At a corner no bar is closer to it than half a spacing, unless the rule puts one on the corner itself (it then takes the bisecting plane). With a largest spacing, a bar is added when needed so that no two neighbours are farther apart than you typed. {{ui:Left free at the start}} and {{ui:Left free at the end}} shorten the run; {{ui:Side of the path}} turns the bars to the other side.
+
+### Changing them
+
+Select a bar or a set. {{ui:Properties}} holds the mark, size, shape, legs, turn, place or path points and rule, and reads out the number of bars, cut length, total length and weight. Drag the orange grips to move a path point, or a single bar's place and turn. {{ui:Move}}, rotate, mirror, copy and {{ui:Delete}} work as for other parts, and each change is one undo step.
+
+Placed bars are listed in the bar schedule, its CSV, the bending sheets and the IFC export, where a set is one group; DetailCraft reads its own export back as placed bars. A model that holds them cannot be opened by an older DetailCraft, which says so; a model with a curved bar or a bar out of one plane needs a newer DetailCraft still. They are not checked for cover or spacing, and laps are put into them only when you ask.
+
+### Ends, cranks, Flip and Split
+
+Select a placed bar or set: these are in {{ui:Properties}}, under {{ui:Ends}}, {{ui:Cranks}} and {{ui:Split a set}}, with the {{ui:Flip}} and {{ui:Flip side}} buttons between. A closed tie already has its hooks and takes none of the ends or cranks.
+
+**Ends.** {{ui:Start}} and {{ui:End}} each take {{ui:Plain}}, {{ui:Hook}}, {{ui:Threaded}}, {{ui:Coupler}} or {{ui:Headed}}. A hook is 90, 135 or 180 degrees. Its bend starts where the bar ended, at the bend radius of the bar size, so the legs you typed stay as they are and the bend and tail are added to the cut length; the panel says how much. It turns toward the next leg of a bent bar, and to one side on a straight bar ({{ui:Flip side}} changes that). The tail comes from the size table where it has one: ACI 318-19 main bars at 90 and 180 degrees. For 135 degrees, and for EN 1992-1-1, the table has none: type the tail. Until you do, the bend is drawn without a tail and the cut length does not include one.
+
+**Fittings.** A threaded end (a marked length), a coupler (a sleeve) and a headed end (a square plate) take the sizes you type. No maker's sizes are built in: a size left blank is drawn from the bar diameter and shown as "?" in the schedule. A fitting does not change the cut length unless you type a {{ui:Cut length allowance (mm)}} (with a minus to take off). The schedule, its CSV and the bending sheets count fittings in rows of their own, one for each kind, bar size and set of sizes.
+
+**Cranks.** {{ui:Add a crank}} puts two opposite bends, at the bend radius of the bar, that shift the bar sideways by the {{ui:Offset (mm)}} over the {{ui:Length (mm)}}; the rest of the bar runs parallel. {{ui:At, from the start (mm)}} places it, and so does the grip on the bar. A crank must lie on a straight, clear of the other bends and of the ends. Its slope may not be steeper than 1 in 6 (a common detailing rule that DetailCraft applies) unless you tick {{ui:Allow steeper than 1 in 6}}. Cranks may shift in the bar's plane or square to it. A new crank starts with an offset of twice the bar diameter over ten times that length (a slope of 1 in 10), 1000 mm from the start where there is room; change its numbers to what you need. A bar takes at most 8 cranks.
+
+A crank's bends count as bends for laps: a lap stays clear of them by the same distance as of any bend. To crank one bar of a lap so that it lies beside the other, set the offset to about a bar diameter, put the crank just before the lap and tick {{ui:At a lap: only the piece before it joggles}}. The other piece then stays on the line, and the side by side drawing offset is not added to the pieces at that lap.
+
+**Flip and Flip side.** {{ui:Flip}} changes the start and the end round: hooks and fittings move to the other end, while the bar, its cranks and its laps stay where they are. {{ui:Flip side}} turns a bent bar to the other side of its line. Both work on a bar or a whole set and are one undo step.
+
+**Split a set.** Type the number of the bar in {{ui:Second set starts at bar}}, or a distance in {{ui:or at a place along the path (mm)}}, and choose {{ui:Split a set}}. The one set becomes two. No bar and no lap moves, and each set is then edited on its own. Where a half cannot be described by the rule it had, its rule reads {{ui:Places kept from the split}} until you choose another. Undo joins them again.
+
+**Drawings and IFC.** Hooks and cranks are part of the bar's line in every view, on the drawings and in the IFC file. A bar with ends or cranks has rows of its own in the schedule, with its shape sketched. In the IFC file each fitting is an element of its own, tied to its bar, with the typed sizes as properties; DetailCraft reads them back with the bar. A model that uses any of this needs a newer DetailCraft.
+
+### Laps on placed bars
+
+A placed bar or set longer than the {{ui:Stock bar length (mm)}} can be cut and lapped, whatever its shape. Select it and set {{ui:Laps}} to {{ui:Worked out}} or {{ui:By hand}}; {{ui:None}} leaves it in one piece, as a new bar is.
+
+**Where a lap may lie.** A lap lies on a straight, or on a curve whose radius is at least the number of bar diameters in {{ui:Laps on curves from radius (bar diameters)}} (20 to start with), partly or wholly. It stays clear of every tighter bend by the number of bar diameters in {{ui:No lap within (bar diameters) of a bend}} (5 to start with). No design code's rule for laps in curved bars is used: the lap length is that of a straight bar. These two settings and the stock length are in the {{ui:Concrete}} tab and apply to the whole model: changing either one moves the laps and changes the pieces of every lapped bar.
+
+**Worked out.** DetailCraft uses the fewest laps that keep every piece within the stock length, spread as evenly as the bends allow. If a straight is too short to hold a lap and the bar cannot be cut without it, the laps are refused: the message names the straight by its number and gives its length, and the bar stays in one piece.
+
+**Lap length.** From the design code, rounded up to 25 mm, using the cover, the clear spacing and {{ui:Top bar}}. The cover is the one typed when the bar was placed on a face, else that of a beam's bottom bar (50 mm). The clear spacing is that of the set. You can type either one. The note under the choices names what was used. In EN 1992-1-1 the length also depends on the share of bars lapped at one section; in ACI 318-19 it does not.
+
+**By hand.** Drag a lap's grip along the bar in the view. It stops at a bend's clear distance, at the end of the bar and at the next lap. A drag moves the lap of that bar only; hold {{key:Shift}} to move it on every bar of a set. Each drag is one undo step. You can also type the lap centers, measured along the bar from its first end: every bar of a set then takes them. A typed place too close to a bend moves to the nearest allowed place. A piece longer than the stock length is listed under the laps.
+
+**Sets.** {{ui:Lapped at one section}} set to {{ui:Half the bars}} puts the laps of neighboring bars 1.3 lap lengths apart, so they alternate between two sections.
+
+**The three drawings.** {{ui:Draw as}} chooses {{ui:Side by side}} (the second bar of each lap lies one bar diameter beside the first, in the bar's plane or square to it), {{ui:Ticks}} or {{ui:Lap mark}}. It applies in 3D, in the views, in the IFC file and on the drawing: {{ui:Reinforcement drawings}} has one sheet for each lapped bar or set.
+
+**Schedule and IFC.** Each piece is a line with its own shape and cut length, lettered after the bar's mark (a, b, c). Together the pieces are as long as the bar plus its laps. In the IFC file each piece is its own reinforcing bar.
+
+**Curved bars and bars out of one plane.** Each piece has the radius of the curve it lies on; the second bar of a lap on a curve is drawn on a radius one diameter larger or smaller, and on a bar out of one plane it is moved in the plane of the legs at the lap. Ticks and lap marks stand across the bar where it runs. The schedule gives the radius and says {{ui:not in one plane}} in the {{ui:Used for}} column, and keeps apart pieces that differ only in a radius or in the turn out of the plane. The bending sheets draw such a piece's true shape with its radii, with two views when it is not in one plane; a lapped bar out of one plane has its drawing sheet in two views too: the plane of its first legs and a view square to it.
+
+**A bar read from a file.** Select one or several bars that came in from an IFC file and choose {{ui:Make it a placed bar}}. Each becomes a bar with any bends, keeping its points, bend radii and mark, and can then be edited and lapped. A bar whose size is not in the bar table stays as it was read.
+
+**Limits.** A placed bar is straight legs joined by circular bends; splines and spirals cannot be placed. Cut lengths are along the centre line. Where a lap cannot be laid, {{ui:Properties}} says why; it is not listed under {{ui:Problems}}. A set shows lap grips for its first 200 laps only. The second bar of a side by side lap is not checked against the faces of the concrete.
+
+## Dapped ends and corbels on members
+
+A beam end can carry a [dapped end](topic:dapped-ends) and a column face a [corbel](topic:corbels), placed from their own tabs. The member is then drawn with the notch or the bracket, their bars join the bar schedule, the member's drawing sheet and the IFC export, and a beam whose nib lies on a corbel's pad is tied to it (the seat). Copy and paste takes a concrete member together with what is placed on it.
 
 ## The checks
 
@@ -101,7 +186,7 @@ Every check that fails is in the shell's Problems panel (source {{ui:Reinforceme
 | Beam minimum steel | 9.6.1.2 | 9.2.1.1 (1) |
 | Beam side bars over 900 mm deep | 9.7.2.3 | not checked |
 | Column steel ratio, number of bars | 10.6.1.1, 10.7.3.1 | 9.5.2 |
-| Ties: spacing, size, cross-ties | 25.7.2.1, 25.7.2.2, 25.7.2.3 | 9.5.3 (1), (3), (4) |
+| Ties: spacing, size, cross-ties | 25.7.2.1, 25.7.2.2, 25.7.2.3 | 9.5.3 (1), (3), (4), (6) |
 | Slab spacing, minimum steel | 7.7.2.3, 24.4.3.2 | 9.3.1.1 |
 | Wall spacing, minimum steel, two layers | 11.7.2.1, 11.7.3.1, 11.6.1, 11.7.2.3 | 9.6.2, 9.6.3 |
 | Laps, anchorage | as above | as above |

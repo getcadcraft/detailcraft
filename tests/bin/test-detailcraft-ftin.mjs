@@ -84,5 +84,27 @@ console.log('the model keeps millimeters: the same file, marks, drawings, NC and
   ok(!/['"]\s*-|\bft\b/.test(JSON.stringify(typed.state.members.map((x) => [x.start, x.end]))), 'no text of the typed length is stored');
 }
 
+console.log('a dimension figure in feet and inches is read back (dim-adjust.js: opening the connection it measures)');
+{
+  const Su = await load('sheet-units.js'), Da = await load('dim-adjust.js'), Dr = await load('dimrows.js');
+  Su.setSheetUnits('ftin');
+  for (const v of [19.05, 75, 100, 350, 304.8, 306, 3810, 4499.8]) ok(Math.abs(Su.lenValue(Su.lenText(v)) - v) <= 0.8, `${v} written ${Su.lenText(v)} reads back ${Su.lenValue(Su.lenText(v))}`);
+  ok(Number.isNaN(Su.lenValue('b12')) && Number.isNaN(Su.lenValue('"')), 'other text is no figure');
+  const figuresOf = (vals) => {
+    const items = [], t = Da.tracker(items, []);
+    const rows = Dr.spacings(vals).map((q) => q.label);
+    t.begin('front', 'h', 0, 'c' + vals.join(','));
+    for (const s of rows) items.push({ k: 'text', s, x: 0, y: 0, h: 2.2, align: 'center', rot: 0 });
+    t.end();
+    return { rows, figs: Da.applyEdits({ items, dims: [] }, t.groups).adjust.groups[0].figs };
+  };
+  const r = figuresOf([0, 75, 150, 225]);
+  ok(r.rows.length === 1 && r.rows[0].includes('@') && r.rows[0].includes('"'), 'equal spaces are one figure: ' + r.rows);
+  eq(Da.paramsFor({ pitch: 75, gauge: 100 }, r.figs), ['pitch'], 'a chain in feet and inches names the pitch');
+  eq(Da.paramsFor({ pitch: 75, gauge: 100 }, [Su.lenValue(Su.lenText(100))]), ['gauge'], 'one figure, 3 15/16", names the gauge');
+  Su.setSheetUnits('mm');
+  eq(Da.paramsFor({ pitch: 75 }, figuresOf([0, 75, 150, 225]).figs), ['pitch'], 'and in millimeters as before');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
