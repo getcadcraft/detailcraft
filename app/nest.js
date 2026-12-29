@@ -4,7 +4,8 @@
  *
  *   nestBars(pieces, { stock, kerf, trim, keep }) → { groups: [group], totals }
  *     pieces  [{ mark, profile, material, length, count }]   (the bill of materials' rows; plates are not nested here)
- *     stock   stock lengths to buy, e.g. [6000, 9000, 12000] (per profile you may pass { 'W16X26': [12000, 18000] })
+ *     stock   stock lengths to buy, e.g. [6000, 9000, 12000] (per profile you may pass { 'W16X26': [12000, 18000], 'HSS*': [6000], '*': [12000] };
+ *             the name that says most wins, see stockFor)
  *     kerf    saw blade width taken by each cut (default 3)
  *     trim    end trim on every bar before the first cut (default 0)
  *     keep    a drop at least this long is kept as usable stock (default 500); shorter = scrap
@@ -20,14 +21,40 @@
  */
 
 import { t } from './i18n.js';
+import { lenText, sizeText, weightText, metersText, headText } from './sheet-units.js';   // detailcraft#46
 import { outlineArea } from './plate.js';
 import { spliceBars, spliceZones } from './nest-splice.js';
+import { nestSheets } from './nest-sheet.js';   // FX.1358
 
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /** Material a set of cuts needs on one bar. */
 export function barNeed(cuts, kerf, trim) {
   return trim + sum(cuts) + kerf * cuts.length;
+}
+
+/** The stock lengths of a profile: its own name's, else those of the longest name ending in * that it starts with ('W16*' before 'W*' before '*'). */
+export function stockFor(stock, profile) {
+  if (Array.isArray(stock)) return stock;
+  const p = squeeze(profile), by = new Map(Object.entries(stock).map(([k, v]) => [squeeze(k), v]));
+  if (by.has(p)) return by.get(p);
+  const best = [...by.keys()].filter((k) => k.endsWith('*') && p.startsWith(k.slice(0, -1))).sort((a, b) => b.length - a.length)[0];
+  return best ? by.get(best) : [12000];
+}
+const squeeze = (s) => String(s).toUpperCase().replace(/\s+/g, '');
+
+/**
+ * 'W* C*: 12000; HSS6x6x1/4: 6000 9000' → { by: { 'W*': [12000], 'C*': [12000], 'HSS6X6X1/4': [6000, 9000] }, bad: [what could not be read] }.
+ * Lengths 100 to 30000 mm, up to eight a rule, as the stock lengths of every other profile.
+ */
+export function readStockBy(text) {
+  const by = {}, bad = [];
+  for (const rule of String(text || '').split(/[;\n]+/).map((r) => r.trim()).filter(Boolean)) {
+    const [names, lengths, more] = rule.split(':'), ns = (names || '').toUpperCase().split(/[\s,]+/).filter(Boolean), ls = (lengths || '').split(/[\s,]+/).filter(Boolean).map(Number);
+    if (more !== undefined || !ns.length || !ls.length || ls.length > 8 || !ls.every((v) => v >= 100 && v <= 30000)) { bad.push(rule); continue; }
+    for (const n of ns) by[n] = ls;
+  }
+  return { by, bad };
 }
 
 export function nestBars(pieces, { stock = [6000, 12000], kerf = 3, trim = 0, keep = 500, splice = null } = {}) {
@@ -40,7 +67,7 @@ export function nestBars(pieces, { stock = [6000, 12000], kerf = 3, trim = 0, ke
   }
   const groups = [];
   for (const g of byProfile.values()) {
-    const lengths = (Array.isArray(stock) ? stock : stock[g.profile.toUpperCase()] || stock['*'] || [12000]).filter((v) => v > 0).sort((a, b) => a - b);
+    const lengths = stockFor(stock, g.profile).filter((v) => v > 0).sort((a, b) => a - b);
     const max = lengths[lengths.length - 1];
     const items = g.items.sort((a, b) => b.length - a.length || a.mark.localeCompare(b.mark, 'en', { numeric: true }));
     const room = (cuts) => max + kerf - barNeed([...cuts.map((c) => c.length), 0], kerf, trim);
@@ -105,10 +132,26 @@ export function plateCutTable(built, marks) {
     const p = built.byId.get(r.ids[0]);
     const a = (p.outline ? outlineArea(p.outline) : p.length * p.profile.b) / 1e6;
     count += r.count; area += a * r.count; weight += p.weight * r.count;
-    return [r.mark, String(p.profile.t), p.material, String(Math.round(p.length)), String(Math.round(p.profile.b)), t(p.outline ? 'nest.plate.shaped' : 'nest.plate.rect'), String(r.count), a.toFixed(4), p.weight.toFixed(2), (p.weight * r.count).toFixed(2)];
+    return [r.mark, sizeText(p.profile.t), p.material, lenText(p.length), lenText(p.profile.b), t(p.outline ? 'nest.plate.shaped' : 'nest.plate.rect'), String(r.count), a.toFixed(4), weightText(p.weight, 2), weightText(p.weight * r.count, 2)];
   });
-  return [['mark', 'thickness', 'material', 'length', 'width', 'shape', 'count', 'area', 'each', 'total'].map((k) => t('nest.plate.' + k)), ...out,
-    [t('nest.total'), '', '', '', '', '', String(count), area.toFixed(4), '', weight.toFixed(2)]];
+  return [['mark', 'thickness', 'material', 'length', 'width', 'shape', 'count', 'area', 'each', 'total'].map((k) => headText(t('nest.plate.' + k))), ...out,
+    [t('nest.total'), '', '', '', '', '', String(count), area.toFixed(4), '', weightText(weight, 2)]];
+}
+
+/**
+ * FX.1358: the plate blanks on sheets: one row per sheet with each blank's mark and its corner from the sheet's lower left
+ * (header first). { table: [] when there are no plates, tooBig: [marks larger than the sheet], count }.
+ */
+export function plateSheetTable(built, marks, { sheet = [3000, 1500], kerf = 3, trim = 0 } = {}) {
+  const plates = marks.parts.filter((p) => p.type === 'plate' && built.byId.get(p.ids[0])?.profile.kind === 'PL').map((r) => {
+    const p = built.byId.get(r.ids[0]);
+    return { mark: r.mark, thickness: p.profile.t, material: p.material, w: p.length, h: p.profile.b, count: r.count };
+  });
+  const res = nestSheets(plates, { sheet, kerf, trim });
+  if (!res.sheets.length) return { table: [], tooBig: res.tooBig, count: 0 };
+  const rows = res.sheets.map((s, i) => [String(i + 1), sizeText(s.thickness), s.material, sizeText(s.w) + ' x ' + sizeText(s.h), String(s.items.length), (s.used * 100).toFixed(1),
+    s.items.map((p) => p.mark + ' @ ' + lenText(p.x) + ',' + lenText(p.y) + (p.turned ? ' ' + t('nest.sheet.turned') : '')).join('; ')]);
+  return { table: [['no', 'thickness', 'material', 'size', 'pieces', 'used', 'layout'].map((k) => headText(t('nest.sheet.' + k))), ...rows], tooBig: res.tooBig, count: res.sheets.length };
 }
 
 /**
@@ -117,17 +160,17 @@ export function plateCutTable(built, marks) {
  * bought / used in m. A cut of a spliced member says which piece it is: b12 (1/2) 4200.
  */
 export function cutListTables(res) {
-  const m = (v) => (v / 1000).toFixed(2), pc = (v) => (v * 100).toFixed(1);
-  const summary = [['profile', 'material', 'pieces', 'bars', 'bought', 'used', 'waste', 'too-long'].map((k) => t('nest.col.' + k))];
-  const bars = [['profile', 'bar', 'stock', 'cuts', 'drop', 'keep'].map((k) => t('nest.col.' + k))];
+  const m = (v) => metersText(v / 1000), pc = (v) => (v * 100).toFixed(1);
+  const summary = [['profile', 'material', 'pieces', 'bars', 'bought', 'used', 'waste', 'too-long'].map((k) => headText(t('nest.col.' + k)))];
+  const bars = [['profile', 'bar', 'stock', 'cuts', 'drop', 'keep'].map((k) => headText(t('nest.col.' + k)))];
   for (const g of res.groups) {
-    const buy = Object.entries(g.stock).filter(([, n]) => n).sort((a, b) => Number(b[0]) - Number(a[0])).map(([L, n]) => n + ' × ' + L).join(', ');
+    const buy = Object.entries(g.stock).filter(([, n]) => n).sort((a, b) => Number(b[0]) - Number(a[0])).map(([L, n]) => n + ' × ' + sizeText(Number(L))).join(', ');
     summary.push([g.profile, g.material, String(g.pieces), buy, m(g.bought), m(g.used), pc(g.waste), g.tooLong.join(' ')]);
-    g.bars.forEach((b, i) => bars.push([g.profile, String(i + 1), String(b.stock), b.cuts.map((c) => c.mark + (c.of ? ' (' + c.seg + '/' + c.segs + ')' : '') + ' ' + Math.round(c.length)).join(' + '), String(Math.round(b.drop)), b.scrap ? t('nest.scrap') : t('nest.kept')]));
+    g.bars.forEach((b, i) => bars.push([g.profile, String(i + 1), sizeText(b.stock), b.cuts.map((c) => c.mark + (c.of ? ' (' + c.seg + '/' + c.segs + ')' : '') + ' ' + lenText(c.length)).join(' + '), lenText(b.drop), b.scrap ? t('nest.scrap') : t('nest.kept')]));
   }
   summary.push([t('nest.total'), '', String(sum(res.groups.map((g) => g.pieces))), String(res.totals.bars), m(res.totals.bought), m(res.totals.used), pc(res.totals.waste), '']);
-  const list = spliceList(res), splices = !list.length ? [] : [['mark', 'length', 'at', 'count'].map((k) => t('nest.splice.' + k)),
-    ...list.map((r) => [r.mark, String(Math.round(r.length)), r.at.map((v) => String(Math.round(v))).join(', '), String(r.count)]),
+  const list = spliceList(res), splices = !list.length ? [] : [['mark', 'length', 'at', 'count'].map((k) => headText(t('nest.splice.' + k))),
+    ...list.map((r) => [r.mark, lenText(r.length), r.at.map((v) => lenText(v)).join(', '), String(r.count)]),
     [t('nest.total'), '', '', String(sum(list.map((r) => r.count * r.at.length)))]];
   return { summary, bars, splices };
 }

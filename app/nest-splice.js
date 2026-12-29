@@ -17,6 +17,7 @@
  * filled whole pieces first, then each bar, the emptiest first, is given up when its cuts fit in what the others leave over.
  * It is a good answer, not proved to be the best one.
  */
+import { slotReach } from './slot.js';
 import { toLocal, toWorld } from './geom.js';
 import { straight, alongPart } from './curve.js';
 
@@ -27,7 +28,7 @@ export function spliceZones(built, ids, clear = 150) {
   const set = new Set(ids);
   for (const id of ids) {
     const p = straight(built.byId.get(id));
-    for (const h of p.holes || []) shut.push([h.x - h.d / 2, h.x + h.d / 2]);
+    for (const h of p.holes || []) shut.push([h.x - h.d / 2 - slotReach(h), h.x + h.d / 2 + slotReach(h)]);
     for (const c of p.cuts || []) if (c.length > 0) shut.push(c.end === 'start' ? [0, c.length] : [p.length - c.length, p.length]);
   }
   for (const q of built.parts) {

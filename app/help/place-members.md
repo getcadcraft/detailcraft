@@ -84,6 +84,8 @@ Members cannot be dragged or arrayed yet. To make another member like it, copy a
 2. In the {{ui:Properties}} panel, type {{ui:Curve: rise (0 = straight)}}: how far the middle of the member stands off the straight line between its ends, in mm. A positive rise curves it toward the top of its section, a negative one toward the bottom.
 3. Choose {{ui:Rolled about}}: {{ui:Strong axis (in the plane of the web)}} or {{ui:Weak axis (in the plane of the flanges)}}.
 
+You can give the curve in two other ways: {{ui:Curve: radius (0 = straight)}}, or {{ui:Curve through a third point (x, y, z)}} and {{ui:Curve through this point}}, which makes the arc through the member's two ends and that point (a member turns about its own line when the point needs it). An arc of more than a half circle is refused.
+
 The member is drawn on its arc in 3D, in plans and in elevations. The radius and the developed length (measured along its center line) show under the field. The rise must be less than half the member's length.
 
 - **Shop drawing:** the bar straight, at its developed length, with its holes and copes measured the same way. Notes give the radius and the axis to roll it to, which side of the drawing is the outside of the bend, and the chord and rise to check it by.

@@ -12,13 +12,14 @@ import { cutFiles } from './cutfile.js';   // FX.852: DXF cutting files of the p
 import { zip } from './zip.js';
 import { bomTables } from './marks.js';
 import { sectionsCsv, toCsv } from './csv.js';
-import { cutListTables, plateCutTable } from './nest.js';
+import { cutListTables, plateCutTable, plateSheetTable } from './nest.js';
 import { phaseReport, reportCsv, reportSheets } from './report.js';
 import { toPdf } from './pdf.js';
 import { paperLabel } from './paper.js';
 import { kissMetric, kissFile } from './kiss.js';
 import { revsByNumber } from './issues.js';
 import { scheduleTable } from './rebar.js';
+import { barOf as rcBarOf } from './rc-detail.js';   // MW.1795
 
 export function mountExports(ctx) {
   const { print, safeName, download, nestResult, ask } = ctx;
@@ -34,7 +35,7 @@ export function mountExports(ctx) {
     return k;
   }
   async function exportIfc(o = {}) {
-    if (!ctx.built.parts.length && !ctx.model.state.footings.length && !ctx.rcb.items.length && !ctx.rcb.loose.length) { print(tr('app.export.nothing')); return; }
+    if (!ctx.built.parts.length && !ctx.model.state.footings.length && !ctx.rcb.items.length && !ctx.rcb.loose.length && !ctx.rcb.hand.length) { print(tr('app.export.nothing')); return; }
     const schema = await pickIfcSchema(o);
     if (!schema) return;
     let txt = writeIfc(ctx.model.state, ctx.built, ctx.marks, ctx.schedule, {});
@@ -48,7 +49,7 @@ export function mountExports(ctx) {
     }
     download(safeName() + '.ifc', txt, 'application/x-step');
     print(tr('app.export.ifc', { parts: ctx.built.parts.length, bolts: ctx.built.bolts.length, footings: ctx.model.state.footings.length, bars: ctx.built.footings.reduce((s, f) => s + f.bars.reduce((t, g) => t + g.count, 0), 0) }));
-    if (ctx.rcb.items.length || ctx.rcb.loose.length) print(tr('app.export.ifc', { parts: ctx.built.parts.length, bolts: ctx.built.bolts.length, footings: ctx.model.state.footings.length, bars: ctx.built.footings.reduce((s, f) => s + f.bars.reduce((t, g) => t + g.count, 0), 0) }) + ' ' + tr('rc.export.ifc', { n: ctx.rcb.items.length, bars: ctx.rcb.items.reduce((s, i) => s + i.res.groups.reduce((t2, g) => t2 + g.count, 0), 0) + ctx.rcb.loose.reduce((s, g) => s + g.count, 0) }));
+    if (ctx.rcb.items.length || ctx.rcb.loose.length || ctx.rcb.hand.length) print(tr('app.export.ifc', { parts: ctx.built.parts.length, bolts: ctx.built.bolts.length, footings: ctx.model.state.footings.length, bars: ctx.built.footings.reduce((s, f) => s + f.bars.reduce((t, g) => t + g.count, 0), 0) }) + ' ' + tr('rc.export.ifc', { n: ctx.rcb.items.length, bars: ctx.rcb.items.reduce((s, i) => s + i.res.groups.reduce((t2, g) => t2 + g.count, 0), 0) + ctx.rcb.loose.reduce((s, g) => s + g.count, 0) + ctx.rcb.hand.reduce((s, g) => s + g.count, 0) }));
   }
   // 0.7 XF.8 (session usd): the steel model as USD — usd-detailcraft.js on cc-usd (./usd/, lib/usd synced)
   async function exportUsd() {
@@ -159,7 +160,8 @@ export function mountExports(ctx) {
 
   function exportNest() {
     const T = cutListTables(nestResult()), plates = plateCutTable(ctx.built, ctx.marks);
-    download(safeName() + ' ' + tr('nest.file') + '.csv', '\ufeff' + sectionsCsv([[tr('nest.summary'), T.summary], [tr('nest.bars'), T.bars], ...(T.splices.length ? [[tr('nest.splices', { n: T.splices.at(-1)[3] }), T.splices]] : []), ...(plates.length ? [[tr('nest.plates'), plates]] : [])]), 'text/csv');
+    const sheets = plateSheetTable(ctx.built, ctx.marks, ctx.settings.nest).table;   // FX.1358
+    download(safeName() + ' ' + tr('nest.file') + '.csv', '\ufeff' + sectionsCsv([[tr('nest.summary'), T.summary], [tr('nest.bars'), T.bars], ...(T.splices.length ? [[tr('nest.splices', { n: T.splices.at(-1)[3] }), T.splices]] : []), ...(plates.length ? [[tr('nest.plates'), plates]] : []), ...(sheets.length ? [[tr('nest.sheet.title', { n: sheets.length - 1 }), sheets]] : [])]), 'text/csv');
     print(tr('nest.saved'));
   }
   function exportReport() {
@@ -183,7 +185,7 @@ export function mountExports(ctx) {
   }
   function exportBending() {
     if (!ctx.schedule.rows.length) { print(tr('app.export.bending.none')); return; }
-    download(safeName() + ' ' + tr('app.export.bending.file') + '.csv', '﻿' + toCsv(scheduleTable(ctx.schedule.rows, { codes: ctx.settings.shapeCodes, naming: ctx.settings.barNames })), 'text/csv');
+    download(safeName() + ' ' + tr('app.export.bending.file') + '.csv', '﻿' + toCsv(scheduleTable(ctx.schedule.rows, { codes: ctx.settings.shapeCodes, naming: ctx.settings.barNames, fittings: ctx.schedule.fittings, barOf: rcBarOf })), 'text/csv');
     print(tr('app.export.bending', { n: ctx.schedule.rows.length }));
   }
 

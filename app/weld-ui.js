@@ -6,6 +6,7 @@
  */
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
+import { edgeWeldPath } from './edge-weld.js';   // FX.1358
 import { CLASSES, SPOT_TOL, treatmentsOf, effective, weldRows, weldCsv, weldJson, planSpots, manyTargets, fmt, kindText, COLUMNS } from './weld-list.js';
 
 const SHOWN = 500;   // rows drawn in the tab; the files always hold them all
@@ -167,6 +168,8 @@ export function mountWelds(ctx) {
 
   /** The marks the 3D view draws, hidden phases left out. */
   const marksFor = (hidden) => (state().spotWelds || []).filter((w) => !hidden.has(ST.built.byId.get(w.on)?.phase)).map((w) => ({ p: w.p, label: w.name || '' }));
+  /** FX.1358: the edge welds as lines for the 3D view. */
+  const linesFor = (hidden) => (state().edgeWelds || []).map((w) => { const p = ST.built.byId.get(w.on); return p && !hidden.has(p.phase) ? edgeWeldPath(p, w)?.pts : null; }).filter(Boolean);
 
-  return { panel, connBlock, assemblyBlocks, manyBlock, exportList, readSpots, marksFor };
+  return { panel, connBlock, assemblyBlocks, manyBlock, exportList, readSpots, marksFor, linesFor };
 }

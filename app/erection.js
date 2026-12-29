@@ -152,6 +152,7 @@ function supports(state, ps) {
     if (!main) continue;
     if (isBeamEnd(c)) add(main, c.column);
     else if (c.type === 'gusset') add(memberPick(c.brace), c.support);
+    else if (c.type === 'purlin') add(memberPick(c.purlin), c.support);
     else if (c.type === 'splice' || c.type === 'mitre') {
       // the upper one waits for the lower one; level pieces: the second named waits for the first
       const A = state.members.find((m) => m.id === c.a), B = state.members.find((m) => m.id === c.b);

@@ -6,7 +6,7 @@ order: 40
 keywords: nc1, dstv, nc file, st block, ak, bo, si, ko, markings, header, faces, coordinates, cnc, format
 ---
 
-Each `.nc1` file describes one part mark. Lines end with CR LF. Text fields carry plain ASCII; other characters become "?". The second line is a comment, `** DetailCraft <mark>.nc1`.
+Each `.nc1` file describes one part mark. Lines end with CR LF. Text fields carry plain ASCII; other characters become "?". A text field that starts with two asterisks, such as a model name, is written as "* *", because a line starting with two asterisks is a comment. The second line is a comment, `** DetailCraft <mark>.nc1`.
 
 ## Header (ST)
 
