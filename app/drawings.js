@@ -63,6 +63,7 @@ import { paintArea } from './report.js';
 import { endCutNotes } from './end-cut.js';
 import { edgeWeldPath } from './edge-weld.js';   // FX.1358
 import { weldForm, countedBefore } from './marks.js';
+import { boltsFor, looseLines, looseKinds, placeOf } from './loose-bolts.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { lenText, sizeText, tenthText, plateText, unitText, weightText, headText, ftin } from './sheet-units.js';   // detailcraft#46
 import { cellKey } from './cells.js';
@@ -868,7 +869,7 @@ function view3d(S, G) {
   for (let k = first; k < S.items.length; k++) S.items[k].ref = true;
 }
 
-export function assemblySheet(built, marks, row, i, edgeWelds = []) {
+export function assemblySheet(built, marks, row, i, edgeWelds = [], { state = null, boltsOf = boltsFor(built, marks) } = {}) {
   const G = assemblyGeometry(built, marks, row.ids[0], edgeWelds);
   // FX.1358: pieces of one mark may carry different edge welds (the mark does not tell them apart): the sheet says so
   const sig = (id) => JSON.stringify(assemblyGeometry(built, marks, id, edgeWelds).edge.map((w) => [w.size, Math.round(w.length), w.side]).sort());
@@ -1114,7 +1115,7 @@ export function assemblySheet(built, marks, row, i, edgeWelds = []) {
   const colX = [];
   let cxx = 22;
   widths.forEach((wd, ci) => { colX.push(right.has(ci) ? cxx + wd : cxx); cxx += wd + 3; });
-  const listRight = cxx - 3;
+  let listRight = cxx - 3;
   let y = band;
   S.T(t('sheet.parts.title', { count: row.count }), 22, y + 2, 2.6, { bold: true });
   y -= 3;
@@ -1126,12 +1127,25 @@ export function assemblySheet(built, marks, row, i, edgeWelds = []) {
     });
     if (ri === 0 || ri === rowsT.length - 2) S.P([[20, y - 1.3], [listRight, y - 1.3]], STYLE.thin);
   });
-  const bl = new Map();
-  for (const b of G.bolts) { const k = [b.kind, b.d, b.length, b.grade, b.shop ? 1 : 0].join('|'); bl.set(k, (bl.get(k) || 0) + 1); }
-  if (bl.size) {
+  const kinds = looseKinds(boltsOf, row.ids), line = (text, x = 22) => { y -= 4.4; S.T(text, x, y, 2.2); };
+  if (kinds.length > 1 || G.bolts.length) {
     y -= 7;
     S.T(t('sheet.loose.title'), 22, y, 2.4, { bold: true });
-    for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade, shop] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d: sizeText(d), length: sizeText(len), grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : ''), 22, y, 2.2); }
+  }
+  if (kinds.length < 2) for (const q of looseLines(G.bolts)) line(q);
+  else {   // the pieces with this mark do not need the same bolts: which has which
+    const room = Math.max(70, W - 165 - 28);
+    let left = row.ids.length;
+    line(t('sheet.loose.differ'));
+    for (const [i, g] of kinds.entries()) {
+      if (i && y - 4.4 * (g.lines.length + 1) < (i + 1 < kinds.length ? 18.4 : 14)) { line(t('sheet.loose.others', { n: left })); break; }
+      const at = g.ids.map((id) => placeOf(state, built.byId.get(id))), say = (n) => t('sheet.loose.pieces', { n: g.ids.length }) + ': ' + at.slice(0, n).join('; ') + (n < at.length ? ' ' + t('sheet.field.more', { n: at.length - n }) : '');
+      let n = at.length;
+      while (n > 1 && textWidth(say(n), 2.2) > room) n--;
+      line(say(n)); listRight = Math.max(listRight, 22 + textWidth(say(n), 2.2));
+      for (const q of g.lines.length ? g.lines : [t('sheet.loose.none')]) line(q, 27);
+      left -= g.ids.length;
+    }
   }
   const notes = [];
   for (const q of new Map([main, ...G.subs].filter((x) => x.curve).map((x) => [marks.partMark.get(x.id), x])).values()) notes.push(t('sheet.rolled', { mark: marks.partMark.get(q.id), r: lenText(q.curve.R) }));   // curve.js: these views show it as cut
@@ -1693,8 +1707,8 @@ function makeSet(state, built, marks, date, ptb, office) {
   const joints = fieldTypes(state, built, marks);
   raw.push(...fieldSheets(state, built, marks, joints));
   for (const r of raw) if (r.kind === 'plan') detailRefs(r, joints);
-  const nGa = raw.length;
-  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a, undefined, state.edgeWelds || []));
+  const nGa = raw.length, boltsOf = boltsFor(built, marks);
+  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a, undefined, state.edgeWelds || [], { state, boltsOf }));
   for (const st of state.stairs || []) if (st.gen && built.byId.has(st.id + '.f1stringerL')) raw.push(stairSheet(state, built, marks, st, raw.length));   // 0.10 SU.1814c
   const printSets = partPrints(built, marks);
   const edits = new Map();   // the dimensions moved or hidden on each sheet (dim-adjust.js)

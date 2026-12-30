@@ -18,6 +18,8 @@ Elija {{ui:Planos}} en el grupo {{ui:Salida}}. DetailCraft genera el conjunto co
 
 **Líneas ocultas.** Las plantas y elevaciones omiten las líneas de una parte donde una parte completamente delante la cubre (una viga vista de frente detrás de una columna). Los planos de ensamble dibujan una placa con línea discontinua donde la pieza principal la cubre: detrás del alma en la vista frontal (vista desde el lado −u de la pieza), debajo del ala superior en la vista superior. Las partes que están a la misma profundidad, o que se traslapan en profundidad, se dibujan completas.
 
+**Pernos sueltos.** Las marcas de ensamble no toman en cuenta los pernos, así que piezas con una misma marca pueden llevar pernos distintos: de otro grado, o más largos en un patín más grueso. La hoja entonces lo dice y da los pernos de cada grupo de piezas, con los ejes y la elevación donde están.
+
 **Una etiqueta para un par.** En un plano de ensamble, las placas que están en el mismo lugar, como un rigidizador a cada lado del alma, comparten una etiqueta y un símbolo de soldadura; las notas cuentan los lugares.
 
 Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del modelo, la fecha, el número de hoja con el tamaño de hoja, y la referencia de modelo: un código generado a partir del modelo guardado, para que una impresión pueda relacionarse con el modelo del que proviene.
