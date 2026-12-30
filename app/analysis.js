@@ -42,6 +42,7 @@
  */
 import { getProfile, outline } from './profiles.js';
 import { isBeamEnd } from './connections.js';
+import { pointCells } from './cells.js';
 import { cleanFrame, sectionOf, STEEL, RELEASES, FORMAT, VERSION, totalLines, totalsOf, totalNotes } from './frame/frame-model.js';
 import { solveFrame } from './frame/frame-solve.js';
 import { defaultAnalysis, cleanAnalysis } from './frame/frame-panel.js';
@@ -78,15 +79,19 @@ export function frameOf(state, analysis) {
   }
   // nodes: one per point (merged within MERGE_TOL)
   const nodes = [];
+  const spots = pointCells(100), box = (a, b, tol) => [a.map((v, i) => Math.min(v, b[i]) - tol), a.map((v, i) => Math.max(v, b[i]) + tol)];
+  /** The first node at p. */
+  const nodeNear = (p) => { let had = null; for (const q of spots.at(...box(p, p, 2 * MERGE_TOL))) if ((!had || q.no < had.no) && dist(q.n.p, p) <= MERGE_TOL) had = q; return had?.n; };
   const nodeAt = (p) => {
-    for (const n of nodes) if (dist(n.p, p) <= MERGE_TOL) return n;
+    const had = nodeNear(p); if (had) return had;
     const n = { id: 'n' + (nodes.length + 1), p: [...p] };
-    nodes.push(n);
+    spots.add(n.p, { no: nodes.length, n }); nodes.push(n);
     return n;
   };
   const points = [];
   for (const { m } of drawn) points.push(m.start, m.end);
   for (const c of A.cases) for (const l of c.loads) if (l.type === 'node') points.push(l.at);
+  const pointsBy = pointCells(3000); for (const q of points) pointsBy.add(q, q);   // about a storey: a member goes through a few
   // sections: one per profile name
   const sections = new Map();
   const secOf = (p, f = 1) => {
@@ -122,7 +127,7 @@ export function frameOf(state, analysis) {
   for (const { m, p } of drawn) {
     const d = sub(m.end, m.start), L = Math.hypot(...d), ux = d.map((v) => v / L);
     const cuts = [0, L];
-    for (const q of points) {
+    for (const q of pointsBy.at(...box(m.start, m.end, 2 * SPLIT_TOL))) {
       const s = dot(sub(q, m.start), ux);
       if (s <= SPLIT_TOL || s >= L - SPLIT_TOL) continue;
       const foot = [m.start[0] + ux[0] * s, m.start[1] + ux[1] * s, m.start[2] + ux[2] * s];
@@ -169,7 +174,7 @@ export function frameOf(state, analysis) {
     if (Math.abs(a[2] - b[2]) > 0.1 * dist(a, b)) goesDown.add(a[2] > b[2] ? mb.i : mb.j);
     else if (beams.has(k)) for (const [p, q] of [[mb.i, mb.j], [mb.j, mb.i]]) { if (!level.has(p)) level.set(p, []); level.get(p).push(q); }
   });
-  const nodeOf = (p) => nodes.find((n) => dist(n.p, p) <= MERGE_TOL)?.id, footOf = (m) => (m.start[2] <= m.end[2] ? m.start : m.end);
+  const nodeOf = (p) => nodeNear(p)?.id, footOf = (m) => (m.start[2] <= m.end[2] ? m.start : m.end);
   const feet = new Set(drawn.filter((d) => d.m.type === 'column').map((d) => nodeOf(footOf(d.m))));
   for (const s of A.supports) if (s.fix.some(Boolean) || s.k) { const id = nodeOf(s.at); if (id && !feet.has(id)) goesDown.add(id); }      // or a support of its own
   const onBeam = (id) => {
@@ -185,14 +190,14 @@ export function frameOf(state, analysis) {
   for (const { m } of drawn) {
     if (m.type !== 'column') continue;
     const foot = footOf(m);
-    const n = nodes.find((x) => dist(x.p, foot) <= MERGE_TOL);
+    const n = nodeNear(foot);
     if (!n || supports.has(n.id)) continue;
     if (!basePlated.has(m.id) && lowest.get(n.id) < n.p[2] - MERGE_TOL) continue;
     if (!basePlated.has(m.id) && onBeam(n.id)) { if (!A.supports.some((s) => dist(s.at, n.p) <= MERGE_TOL)) lost.push({ code: 'column-on-beam', id: m.name || m.id }); continue; }
     supports.set(n.id, baseFix); nBases++;
   }
   for (const s of A.supports) {
-    const n = nodes.find((x) => dist(x.p, s.at) <= MERGE_TOL);
+    const n = nodeNear(s.at);
     if (!n) { lost.push({ code: 'support-lost', id: s.at.map((v) => Math.round(v)).join(', ') }); continue; }
     if (s.fix.some(Boolean) || s.k) supports.set(n.id, s.fix); else supports.delete(n.id);
     if (s.k) springs.set(n.id, s.k); else springs.delete(n.id);   // 0.15 MW.634: springs on the dofs not held
@@ -204,7 +209,7 @@ export function frameOf(state, analysis) {
     const loads = [], gone = (id) => lost.push({ code: 'load-lost', id: c.name + (id ? ' / ' + (state.members.find((m) => m.id === id)?.name || id) : '') });
     for (const l of totalLines(c.loads, lengthOf)) {
       if (l.type === 'node') {
-        const n = nodes.find((x) => dist(x.p, l.at) <= MERGE_TOL);
+        const n = nodeNear(l.at);
         if (n) loads.push({ type: 'node', node: n.id, F: l.F }); else gone();
         continue;
       }
