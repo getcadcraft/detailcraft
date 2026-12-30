@@ -134,5 +134,47 @@ for (const [name, k] of [['endplate', 'width'], ['endplate', 'tp'], ['baseplate'
   }
 }
 
+// ---- the boxes for several selected plates: a size of 0 or less is refused with the field's name and the range ----
+{
+  const Tf = await load('transform.js');
+  const m = new Md.Model(Md.starterState('Plate'));
+  let ids;
+  m.change('plates', (tx) => { ids = [0, 1000].map((y) => tx.addMember({ type: 'plate', profile: 'PL20x200', start: [0, y, 0], end: [500, y, 0] })); });
+  const was = JSON.stringify(m.state);
+  for (const [field, v, want] of [['plateW', 0, 'Plate width must be 1–5000 mm.'], ['plateT', 0, 'Plate thickness must be 1–500 mm.'], ['plateW', -3, 'Plate width must be 1–5000 mm.']]) {
+    const said = refusal(() => m.change('many', (tx) => Tf.applyToMany(tx, m.state, ids, field, v)));
+    ok(said === want && JSON.stringify(m.state) === was, `several plates, ${field} = ${v}`, String(said));
+  }
+}
+
+// ---- a template that holds a size that is no plate: the panel says why, and does not report it as used ----
+{
+  class Node {
+    constructor() { this.children = []; this.dataset = {}; this.on = {}; this.value = ''; }
+    append(...c) { this.children.push(...c); }
+    prepend(...c) { this.children.unshift(...c); }
+    setAttribute() {}
+    addEventListener(type, fn) { this.on[type] = fn; }
+  }
+  globalThis.document = { createElement: () => new Node() };
+  const { mountConnTemplates } = await load('conn-templates-ui.js');
+  const find = (n, key) => (n.dataset?.[key] !== undefined ? n : (n.children || []).map((c) => find(c, key)).find(Boolean));
+  for (const [width, refused] of [[0, true], [150, false]]) {
+    const { m, id } = scene('sheartab');
+    m.change('template', (tx) => tx.addTemplate({ name: 'T', type: 'sheartab', params: { width } }));
+    let status = '';
+    const print = (s) => { status = s; };
+    const input = (value) => Object.assign(new Node(), { value });
+    const ui = mountConnTemplates({ ST: { model: m, marks: { partMark: new Map() } }, print, renderProps: () => {}, field: (label, node) => [node], label: (k) => k, r1: (v) => v,
+      edit: (label, fn) => { try { const r = m.change(label, fn); return r === undefined ? true : r; } catch (e) { print(e.message); return null; } },
+      textIn: (value) => input(value), selectIn: (options, value) => input(value) });
+    find(ui.templateBlock([m.state.connections[0]]), 'tplApply').on.click();
+    const now = m.state.connections.find((c) => c.id === id).params.width;
+    if (refused) ok(status === 'Plate width must be 1–5000 mm.' && now === 115, 'a template with a plate width of 0: the reason stays on the status line', status + ' / ' + now);
+    else ok(now === 150 && /T/.test(status) && !/must be/.test(status), 'a good template is still applied and reported', status + ' / ' + now);
+  }
+  delete globalThis.document;
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
