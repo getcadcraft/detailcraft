@@ -362,6 +362,28 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
   return { partMark, asmMark, asmOf, parts: partRows, assemblies: asmRows, phased, forms };
 }
 
+/**
+ * What an assembly is like, with its pieces' own forms in place of their marks, so it reads the same after the marks are
+ * numbered again: a drawing's notes go by it (sheet-notes.js). id: a main part; marks: markParts' own. → 16 hex digits.
+ */
+export function asmLike(built, marks, id, tol = 1) {
+  let held = HELD.get(marks);   // each assembly's welded-on parts and their welds, sorted out once for a set of marks
+  if (!held) {
+    HELD.set(marks, (held = { subs: new Map(), joined: new Map() }));
+    const add = (m, k, v) => { if (m.has(k)) m.get(k).push(v); else m.set(k, [v]); };
+    for (const q of built.parts) if (marks.asmOf.get(q.id) !== q.id) add(held.subs, marks.asmOf.get(q.id), q);
+    for (const w of built.welds || []) { const f = weldForm(w), s = f && w.between.find((x) => marks.asmOf.get(x) !== x); if (s) add(held.joined, s, f); }
+  }
+  const p = built.byId.get(id), form = (x) => marks.forms.get('part:' + marks.partMark.get(x)), subs = held.subs.get(id) || [];
+  const turns = turnsOf(p, form(id), tol), lies = subs.map((s) => liesOf(s, form(s.id), p, turns, tol));
+  const seen = turns.map((turn, k) => JSON.stringify(subs.map((s, i) => {
+    const c = toLocal(poseOf(p), centerOf(s), p.voff), tp = turn({ ...c, x: alongPart(p, c.x) });
+    return [form(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k], (held.joined.get(s.id) || []).sort().join()];
+  }).sort(cmpArr)));
+  return printOf(form(id) + seen.sort()[0]);
+}
+const HELD = new WeakMap();
+
 /** Bolts grouped by kind, diameter, length and grade. */
 export function boltList(bolts) {
   const m = new Map();

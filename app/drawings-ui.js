@@ -17,6 +17,7 @@ import { zip } from './zip.js';
 import { shopSet } from './shop.js';
 import { keptFrom } from './kept-marks.js';
 import { MAX_SHIFT, sigOf, spaceAt } from './dim-adjust.js';
+import { noteTool } from './sheet-notes-ui.js';
 
 export function mountDrawings(ctx) {
   const { ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm } = ctx;
@@ -150,10 +151,11 @@ export function mountDrawings(ctx) {
   });
 
   // ---- shop drawing dialog ----
-  let shopSheets = null, shopList = null, shopMark = '';
+  let shopSheets = null, shopList = null, shopMark = '', shopOrphans = [];
   function openShop() {
     if (!ctx.built.parts.length) { print(tr('app.dwg.nothing')); return; }
     const part = selectedPart();
+    shopAdj.clear();
     if (!fillShop(part ? part.id : null, 0)) return;
     ctx.lastFocus = document.activeElement;
     ui.shop.showModal();
@@ -164,9 +166,9 @@ export function mountDrawings(ctx) {
   function fillShop(partId, at) {
     const date = new Date().toISOString().slice(0, 10);
     const weld = (part) => { const w = ctx.built.welds.find((x) => !x.site && x.between.includes(part.id)); return w ? tr('app.shop.weld' + weldKey(w), ftin() ? { ...weldSays(w), size: sizeText(w.size), s: tenthText(w.groove?.depth || 0), e: tenthText(w.groove?.throat || 0) } : weldSays(w)) : ''; };
-    const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, office: ctx.settings.office, issues: ctx.model.state.issues, dims: ctx.settings.dims, edits: ctx.model.state.dimEdits, weld });
+    const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, office: ctx.settings.office, issues: ctx.model.state.issues, dims: ctx.settings.dims, edits: ctx.model.state.dimEdits, notes: ctx.model.state.sheetNotes, weld });
     if (!set.sheets.length) { print(tr('app.dwg.empty')); return false; }
-    shopSheets = set.sheets;
+    shopSheets = set.sheets; shopOrphans = set.orphanNotes;
     const own = partId ? shopSheets.findIndex((s) => s.ids.includes(partId)) : -1;
     const st = sheetStatus(shopSheets, ctx.model.state.issues), tag = (s) => { const x = st.get(s.id); return !x.issued ? '' : x.changed ? ' ' + tr('issue.tag.changed', { rev: x.rev }) : ' ' + tr('issue.tag.rev', { rev: x.rev }); };
     ui.shopSheet.replaceChildren(...shopSheets.map((s, i) => el('option', { value: String(i) }, (s.template ? s.title + (s.template.pages > 1 ? ' ' + s.template.page + '/' + s.template.pages : '') : s.mark + ' — ' + plateText(s.profileName) + ' x ' + (ftin() ? lenText(s.length) : mm(s.length)) + (s.count > 1 ? ' (' + s.count + ')' : '')) + tag(s))));
@@ -255,9 +257,10 @@ export function mountDrawings(ctx) {
   /**
    * Moving and hiding dimensions on a sheet (dim-adjust.js, kept in the model as state.dimEdits): click one on the canvas,
    * drag it (or the arrow keys, Shift for 5 mm) across its line, Delete hides it; the bar under the sheet puts it back,
-   * shows the hidden ones again and drops the edits the model no longer matches. sheet() → the sheet shown; refill() makes the set again.
+   * shows the hidden ones again and drops the edits the model no longer matches. The same bar writes notes on the sheet
+   * (sheet-notes-ui.js). sheet() → the sheet shown; refill() makes the set again; orphans() → the set's notes with no sheet.
    */
-  function adjuster(canvas, bar, sheet, refill) {
+  function adjuster(canvas, bar, sheet, refill, orphans) {
     const q = (n) => bar.querySelector('[data-dimbar-' + n + ']');
     let pick = null, drag = null, adding = null;   // adding: null, or { first: snap | null } while a dimension is being added
     let space = null;   // the figure of the row's space clicked: a connection's parameters are matched to it
@@ -276,15 +279,19 @@ export function mountDrawings(ctx) {
       return best;
     };
     const current = () => (pick ? groups().find((g) => g.key === pick) : null);
+    const notes = noteTool({ canvas, bar, sheet, orphans, paint: () => paint(), sync: () => sync(), dimsOff: () => { pick = null; space = null; drag = null; adding = null; say = ''; },
+      record: (noteId) => (ctx.model.state.sheetNotes || []).find((n) => n.id === noteId), commit: (label, fn) => commit(label, fn) });
     function paint(dx = 0, dy = 0) {
+      const marked = notes.highlight();
+      if (marked) { drawList(canvas, sheet(), marked); return; }
       if (adding) { const sn = (sheet()?.adjust?.snaps || []).filter((s) => !adding.first || s.view === adding.first.view); drawList(canvas, sheet(), { dots: sn.map((s) => s.p), marks: adding.first ? [adding.first.p] : [] }); return; }
       const g = current(); drawList(canvas, sheet(), g && !g.hidden ? { box: g.box, dx, dy } : null);
     }
     const nearest = (p, view) => { let best = null, d = 3; for (const s of sheet()?.adjust?.snaps || []) { if (view && s.view !== view) continue; const e = Math.hypot(s.p[0] - p[0], s.p[1] - p[1]); if (e < d) { d = e; best = s; } } return best; };
     let say = '';   // a passing message in the bar while adding
     function sync() {
-      const s = sheet(), gs = groups(), g = current(), hidden = gs.filter((x) => x.hidden).length, lost = s?.adjust?.lost?.length || 0;
-      q('st').textContent = adding ? say || tr(adding.first ? 'dwg.adj.add.second' : 'dwg.adj.add.first') : g ? tr('dwg.adj.sel', { label: g.label || '—' }) + (space ? ' ' + tr('dwg.adj.space', { mm: String(space.len) }) : '') + (g.shift ? ' ' + tr('dwg.adj.moved', { mm: String(g.shift) }) : '') : tr('dwg.adj.hint');
+      const s = sheet(), gs = groups(), g = current(), hidden = gs.filter((x) => x.hidden).length, lost = s?.adjust?.lost?.length || 0, mine = notes.sync();
+      q('st').textContent = mine.busy ?? (adding ? say || tr(adding.first ? 'dwg.adj.add.second' : 'dwg.adj.add.first') : g ? tr('dwg.adj.sel', { label: g.label || '—' }) + (space ? ' ' + tr('dwg.adj.space', { mm: String(space.len) }) : '') + (g.shift ? ' ' + tr('dwg.adj.moved', { mm: String(g.shift) }) : '') : mine.idle ?? tr('dwg.adj.hint'));
       q('hide').disabled = !g || !!adding; q('reset').disabled = !g || !g.shift || !!adding;
       q('hide').textContent = tr(g?.add ? 'dwg.adj.remove' : 'dwg.adj.hide');
       q('add').textContent = tr(adding ? 'dwg.adj.add.cancel' : 'dwg.adj.add'); q('add').setAttribute('aria-pressed', adding ? 'true' : 'false');
@@ -325,10 +332,11 @@ export function mountDrawings(ctx) {
       adding = null; say = ''; pick = key;
       commit(tr('dwg.adj.undo.add'), (tx) => tx.setDimEdit({ sheet: id(), key, add: { view: a.view, dir, a: m1, b: m2, off } }));
     }
-    q('add').addEventListener('click', () => { adding = adding ? null : { first: null }; say = ''; pick = null; paint(); sync(); canvas.focus(); });
+    q('add').addEventListener('click', () => { notes.stop(); adding = adding ? null : { first: null }; say = ''; pick = null; paint(); sync(); canvas.focus(); });
     canvas.addEventListener('pointerdown', (e) => {
       const p = toPaper(e); if (!p) return;
       if (adding) { addAt(p); return; }
+      if (notes.down(p, e)) return;
       const g = hit(p);
       pick = g ? g.key : null;
       space = g ? spaceAt(g, g.dir === 'h' ? p[0] : p[1]) : null;   // { len, conns }
@@ -337,15 +345,18 @@ export function mountDrawings(ctx) {
       canvas.focus(); paint(); sync();
     });
     canvas.addEventListener('pointermove', (e) => {
+      const at = toPaper(e);
+      if (at && notes.move(at)) return;
       if (!drag) return;
       const p = toPaper(e), d = drag.g.dir === 'h' ? p[1] - drag.p[1] : p[0] - drag.p[0];
       drag.d = d;
       paint(drag.g.dir === 'v' ? d : 0, drag.g.dir === 'h' ? d : 0);
     });
-    const drop = () => { const d = drag; drag = null; if (d && Math.abs(d.d || 0) >= 0.5) move(d.g, d.d); };
+    const drop = () => { if (notes.up()) return; const d = drag; drag = null; if (d && Math.abs(d.d || 0) >= 0.5) move(d.g, d.d); };
     canvas.addEventListener('pointerup', drop);
-    canvas.addEventListener('pointercancel', () => { drag = null; paint(); });
+    canvas.addEventListener('pointercancel', () => { notes.stop(); drag = null; paint(); sync(); });
     canvas.addEventListener('keydown', (e) => {
+      if (notes.key(e)) return;
       const g = current(); if (!g || adding) return;
       const step = e.shiftKey ? 5 : 1, keys = g.dir === 'h' ? { ArrowUp: step, ArrowDown: -step } : { ArrowRight: step, ArrowLeft: -step };
       if (keys[e.key]) { e.preventDefault(); move(g, keys[e.key]); }
@@ -359,7 +370,7 @@ export function mountDrawings(ctx) {
     q('reset').addEventListener('click', () => { const g = current(); if (g) commit(tr('dwg.adj.undo.reset'), (tx) => tx.setDimEdit({ sheet: id(), key: g.key, ...(g.add ? { add: g.add } : {}) })); });
     q('show').addEventListener('click', () => { const keys = groups().filter((g) => g.hidden).map((g) => g.key); commit(tr('dwg.adj.undo.show'), (tx) => { for (const k of keys) { const g = groups().find((x) => x.key === k); tx.setDimEdit({ sheet: id(), key: k, shift: g?.shift }); } }); });
     q('lost').addEventListener('click', () => { const keys = sheet()?.adjust?.lost || []; commit(tr('dwg.adj.undo.lost'), (tx) => tx.clearDimEdits(id(), keys)); });
-    return { shown() { if (pick && !current()) pick = null; drag = null; paint(); sync(); }, clear() { pick = null; drag = null; adding = null; say = ''; } };
+    return { shown() { if (pick && !current()) pick = null; drag = null; paint(); sync(); }, clear() { notes.clear(); pick = null; drag = null; adding = null; say = ''; } };
   }
   ui.shopPdf.addEventListener('click', async () => {
     if (!shopList) return;
@@ -376,8 +387,8 @@ export function mountDrawings(ctx) {
   ui.shopClose.addEventListener('click', () => ui.shop.close());
   ui.shop.addEventListener('close', () => { shopSheets = null; shopList = null; restoreFocus(); });
 
-  const dwgAdj = adjuster(ui.dwgCanvas, ui.dwg.querySelector('[data-dimbar]'), () => ctx.dwgSet?.sheets[Number(ui.dwgSheet.value) || 0], () => { fillDrawings(Number(ui.dwgSheet.value) || 0); });
-  const shopAdj = adjuster(ui.shopCanvas, ui.shop.querySelector('[data-dimbar]'), () => shopList, () => { fillShop(null, Number(ui.shopSheet.value) || 0); });
+  const dwgAdj = adjuster(ui.dwgCanvas, ui.dwg.querySelector('[data-dimbar]'), () => ctx.dwgSet?.sheets[Number(ui.dwgSheet.value) || 0], () => { fillDrawings(Number(ui.dwgSheet.value) || 0); }, () => ctx.dwgSet?.orphanNotes || []);
+  const shopAdj = adjuster(ui.shopCanvas, ui.shop.querySelector('[data-dimbar]'), () => shopList, () => { fillShop(null, Number(ui.shopSheet.value) || 0); }, () => shopOrphans);
 
   return { makeDrawings, exportSet, openDrawings, openShop, drawList };
 }

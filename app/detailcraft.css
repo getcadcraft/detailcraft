@@ -248,6 +248,7 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-issue-st.is-changed { color: var(--layer-red); font-weight: 600; }
 .dc-dimbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .35rem .9rem; border-top: var(--pen-1) solid var(--line); font-size: .875rem; }
 .dc-dimbar-st { flex: 1 1 16rem; }
+.dc-dimbar .dc-note-text:not([hidden]) { flex: 1 1 14rem; max-width: 30rem; }
 .dc-shop-body canvas:focus-visible { outline: 2px solid var(--accent, #1a73e8); outline-offset: -2px; }
 .dc-issue .dc-input { width: 16rem; max-width: 100%; }
 .dc-hint [data-recent-files] { pointer-events: auto; margin-top: .5rem; }
