@@ -15,7 +15,7 @@
  *   clean(rec)                     → a checked record or null (untrusted: a saved model)
  *   solve(rec)                     → { n, flights: [{ risers, treads }], riser, going, run, pitch, blondel, landingDepth, problems }
  *   build(rec, { profileOf })      → { ...solve, parts, welds, stats, problems }
- *       part = { key, type ('stringer'|'column'|'plate'), group, role, profileName, material, start, end, rotation, position, attachTo, holes, mass? }
+ *       part = { key, type ('stringer'|'column'|'plate'), group, role, profileName, material, start, end, rotation, position, attachTo, holes, mass?, label? + bought? (grating: what it is called; bought to size, not cut from plate) }
  *       Linear steel (stringers, landing beams, rails, balusters) are type 'stringer', posts 'column', treads and covers 'plate' (the host's marks
  *       and IFC writer know those five types); `group` names the assembly a part belongs to ('flight1', 'landing1', 'rail1L' ...).
  *   cutList(layout, { profileOf }) → { rows: [{ item, group, role, section, length, qty, unitKg, totalKg, note }], totalKg, count }
@@ -202,6 +202,7 @@ export function build(rec0, { profileOf = () => null } = {}) {
   const depth = g + tr.nosing;
   // a grating tread is drawn as the solid plate of equal weight: bar depth x bar thickness over the pitch (the cross bars and the banding are not counted)
   const tEff = rec.treadType === 'grating' ? Math.round((tr.barDepth * tr.barT / tr.barPitch) * 100) / 100 : tr.t;
+  const bought = (w) => (rec.treadType === 'grating' ? { bought: true, label: `Grating ${tr.barDepth}x${tr.barT}/${tr.barPitch} x ${r1(w)}` } : {});   // i18n-ignore: section name written into marks, cut list and IFC
   const deckT = rec.treadType === 'grating' ? tr.barDepth : tEff;   // how far the walking surface is above the steel under it
   const parts = [], welds = [], steps = [];
   const add = (p) => { parts.push({ position: 'middle', rotation: 0, attachTo: null, holes: [], ...p }); return p.key; };
@@ -233,7 +234,7 @@ export function build(rec0, { profileOf = () => null } = {}) {
       const top = z + j * r, front = s + (j - 1) * g - tr.nosing, back = s + j * g, mid = front + depth / 2;
       steps.push({ flight: fi + 1, n: j, front, back, top });
       const key = fk + 'tread' + j; treadKeys.push(key);
-      add({ key, type: 'plate', group: asm, role: roleOf.tread, profileName: 'PL' + tEff + 'x' + r1(depth), material: rec.material, start: P(mid, rec.width / 2, top - tEff / 2), end: P(mid, -rec.width / 2, top - tEff / 2), attachTo: mainKey });
+      add({ key, type: 'plate', group: asm, role: roleOf.tread, profileName: 'PL' + tEff + 'x' + r1(depth), ...bought(depth), material: rec.material, start: P(mid, rec.width / 2, top - tEff / 2), end: P(mid, -rec.width / 2, top - tEff / 2), attachTo: mainKey });
       if (rec.treadType === 'folded') add({ key: key + 'n', type: 'plate', group: asm, role: roleOf.nosing, profileName: 'PL' + tEff + 'x' + tr.fold, material: rec.material,
         start: P(front + tEff / 2, rec.width / 2, top - tEff - tr.fold / 2), end: P(front + tEff / 2, -rec.width / 2, top - tEff - tr.fold / 2), rotation: 90, attachTo: key });
       // i18n-ignore: part role and weld note: written into marks, cut list, NC, IFC and matched by name
@@ -265,7 +266,7 @@ export function build(rec0, { profileOf = () => null } = {}) {
       for (const [ck, along, role] of [['crossA', s + ch / 2, 'Landing cross angle, near'], ['crossB', s + D - ch / 2, 'Landing cross angle, far']])
         add({ key: lk + ck, type: 'stringer', group: lasm, role, profileName: rec.crossSection, material: rec.material, start: P(along, rec.width / 2, top - deckT - ch / 2), end: P(along, -rec.width / 2, top - deckT - ch / 2), attachTo: lm });
       // i18n-ignore: part role and weld note: written into marks, cut list, NC, IFC and matched by name
-      add({ key: lk + 'cover', type: 'plate', group: lasm, role: rec.treadType === 'grating' ? 'Grating landing panel' : 'Landing plate', profileName: 'PL' + tEff + 'x' + r1(D), material: rec.material,
+      add({ key: lk + 'cover', type: 'plate', group: lasm, role: rec.treadType === 'grating' ? 'Grating landing panel' : 'Landing plate', profileName: 'PL' + tEff + 'x' + r1(D), ...bought(D), material: rec.material,
         start: P(s + D / 2, rec.width / 2, top - tEff / 2), end: P(s + D / 2, -rec.width / 2, top - tEff / 2), attachTo: lm });
       if (rec.landingPosts) {
         const ps = profileOf(rec.postSection), pw = ps ? (ps.width || 100) : 100;
@@ -369,13 +370,13 @@ const lenOf = (p) => p.length ?? Math.hypot(p.end[0] - p.start[0], p.end[1] - p.
 export function cutList(layout, { profileOf = () => null } = {}) {
   const rows = new Map();
   for (const p of layout.parts) {
-    const length = Math.round(lenOf(p) * 10) / 10, key = p.profileName + '|' + length + '|' + p.group.replace(/\d+[LR]?$/, '') + '|' + p.role;
-    if (!rows.has(key)) rows.set(key, { item: 0, group: p.group.replace(/\d+[LR]?$/, ''), role: p.role, section: p.profileName, length, qty: 0, unitKg: 0, totalKg: 0, note: '' });
+    const length = Math.round(lenOf(p) * 10) / 10, section = p.label || p.profileName, key = section + '|' + length + '|' + p.group.replace(/\d+[LR]?$/, '') + '|' + p.role;
+    if (!rows.has(key)) rows.set(key, { item: 0, group: p.group.replace(/\d+[LR]?$/, ''), role: p.role, section, length, qty: 0, unitKg: 0, totalKg: 0, note: '' });
     const row = rows.get(key);
     row.qty++;
     row.unitKg = Math.round(massOf(profileOf, p.profileName, length) * 100) / 100;
     // i18n-ignore: cut-list note written into the cut list file
-    if (/^Grating/.test(p.role)) row.note = 'equivalent solid plate of the bars (bearing bar depth x thickness / pitch); cross bars and banding not counted';
+    if (p.bought) row.note = 'bought to size; mass as the equivalent solid plate of the bars (bearing bar depth x thickness / pitch); cross bars and banding not counted';
   }
   const out = [...rows.values()].sort((a, b) => a.group.localeCompare(b.group) || a.role.localeCompare(b.role) || b.length - a.length);
   out.forEach((r, i) => { r.item = i + 1; r.totalKg = Math.round(r.unitKg * r.qty * 100) / 100; });

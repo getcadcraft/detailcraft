@@ -14,7 +14,7 @@ import { sheetStatus, planIssue } from './issues.js';
 import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
 import { zip } from './zip.js';
-import { shopSet } from './shop.js';
+import { shopSet, shopRefusal } from './shop.js';
 import { keptFrom } from './kept-marks.js';
 import { MAX_SHIFT, sigOf, spaceAt } from './dim-adjust.js';
 
@@ -154,7 +154,9 @@ export function mountDrawings(ctx) {
   function openShop() {
     if (!ctx.built.parts.length) { print(tr('app.dwg.nothing')); return; }
     const part = selectedPart();
-    if (!fillShop(part ? part.id : null, 0)) return;
+    const open = fillShop(part ? part.id : null, 0);
+    if (part && shopRefusal(part)) print(shopRefusal(part));
+    if (!open) return;
     ctx.lastFocus = document.activeElement;
     ui.shop.showModal();
     requestAnimationFrame(drawShop);

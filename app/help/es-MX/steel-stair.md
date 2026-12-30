@@ -2,7 +2,7 @@
 title: Generador de escaleras de acero
 summary: Una escalera de acero a partir de la altura de piso a piso, el recorrido y el ancho: desnivel y huella según un conjunto de reglas que usted elige, descansos, barandales y balaustres, planos de taller y una lista de corte con pesos.
 keywords: escalera de acero, generador de escaleras, zanca, peldaño, placa antiderrapante, rejilla de piso, charola doblada, descanso, pasamanos, balaustres, desnivel, huella, osha, ibc, approved document k, lista de corte, pesos, plano de taller
-from: a4f0a985
+from: 07efe77f
 ---
 
 El generador de escaleras crea una escalera de acero completa a partir de unos cuantos números: las zancas, los peldaños, los descansos cuando el tramo es demasiado alto, los pasamanos con postes y balaustres, los agujeros de fijación en las zancas, una lista de corte con pesos y los planos de taller. Parte de la herramienta {{ui:Escalera}}, como la escalera sencilla (ver Escaleras), con un interruptor adicional.
@@ -31,7 +31,7 @@ Un conjunto de reglas que no aparece aquí no se supone: la escalera sigue enton
 
 - **Contrahuellas y huella.** Las mínimas contrahuellas cuya 2 × contrahuella + huella quede en el centro del rango de la regla, sin que la huella baje del mínimo de la regla. Si se da un recorrido, la huella es el recorrido entre los peldaños y se indica cualquier valor fuera de la regla.
 - **Tramos y descansos.** Un tramo más alto de lo que permite la regla se divide con un descanso tan ancho como la escalera y no menor que el mínimo de la regla; también puede pedir descansos. Un descanso es un marco de dos vigas laterales y dos ángulos transversales bajo una cubierta, sobre dos postes.
-- **Peldaños.** La placa antiderrapante es una placa soldada (6 mm por defecto; el patrón en relieve no se suma al peso). Una charola de placa doblada tiene un retorno en la nariz y se atornilla a través del alma de la zanca: dos agujeros 2 mm mayores que el perno, a 0.3 y 0.7 de la altura. La rejilla de piso se dibuja como una placa del mismo peso (profundidad de la barra portante × espesor ÷ separación); las barras transversales y el fleje no se cuentan, y la lista de corte lo indica.
+- **Peldaños.** La placa antiderrapante es una placa soldada (6 mm por defecto; el patrón en relieve no se suma al peso). Una charola de placa doblada tiene un retorno en la nariz y se atornilla a través del alma de la zanca: dos agujeros 2 mm mayores que el perno, a 0.3 y 0.7 de la altura. La rejilla de piso se dibuja como una placa del mismo peso (profundidad de la barra portante × espesor ÷ separación); las barras transversales y el fleje no se cuentan, y la lista de corte lo indica. Se compra a la medida: no tiene archivo NC, archivo de corte ni plano de taller.
 - **Barandales.** Un pasamanos superior de tubo sobre postes a lo largo de cada tramo y cada descanso, con una separación de balaustres por la que no pase una esfera mayor que la abertura de la regla (100 mm como máximo por defecto).
 
 ## Planos, lista de corte y exportación
