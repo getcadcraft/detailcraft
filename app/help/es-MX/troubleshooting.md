@@ -84,6 +84,21 @@ Movió la viga o la columna después de agregar la conexión. Regrésela o borre
 
 Las conexiones de ambos extremos recortan el miembro más de lo que mide, por ejemplo una viga muy corta entre dos columnas profundas. Revise los extremos del miembro y el espesor de la placa.
 
+### "Este miembro es demasiado corto para sus conexiones: …"
+
+Es una advertencia. Las conexiones dejan algo del miembro, pero menos de lo que necesitan a lo largo de él. DetailCraft construye el miembro tal como está y no cambia nada. A lo largo del miembro, un extremo necesita:
+
+- la soldadura de filete a una placa de extremo, una placa base o una placa de inglete, o el bisel de una soldadura de ranura ahí;
+- el agujero de perno más alejado del miembro, con su distancia al borde;
+- lo que va soldado a lo largo del miembro: el ala de un ángulo de alma, una placa de nudo o una placa en la ranura de un tubo, un acartelamiento, los atiesadores de una placa base o los rigidizadores de un inglete;
+- entre dos placas de extremo (o placa base y placa de inglete), espacio para meter un perno desde el lado del miembro, tal como está dibujado: la longitud del perno y su cabeza. Metido desde el otro lado, puede necesitar menos.
+
+Lo que necesitan los dos extremos en la misma cara del miembro se suma. El mensaje habla del "lado más corto" cuando un extremo está cortado en ángulo, porque la soldadura lo rodea por completo.
+
+Revise primero los {{ui:Extremos (x, y, z mm)}} del miembro: un número equivocado ahí es la causa habitual. Si no, use una placa, una soldadura o un grupo de pernos más pequeño, u otra conexión.
+
+No se revisa: las placas de los dos extremos que chocan entre sí (las encuentra [Revisar interferencias](topic:clash-check)), el espacio para una llave o una antorcha ([Revisiones de constructibilidad](topic:constructability)), las anclas, un inglete sin placas, la placa que sujeta una correa, lo que las conexiones de otros miembros necesitan de este ni la resistencia. Que un miembro no tenga este mensaje no quiere decir que se haya revisado nada de esto.
+
 ### "No hay otras uniones como esta … sin conexión."
 
 {{ui:Similares}} solo copia a uniones con el mismo perfil de viga, el mismo perfil de columna y el mismo tipo de conexión (viga a un patín) que aún no tengan conexión.

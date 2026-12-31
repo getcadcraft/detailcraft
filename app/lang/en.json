@@ -1702,6 +1702,8 @@
   "build.err.connection": "Unknown connection.",
   "build.err.plate-size": "Not built: {name} is not a plate size. A plate takes a thickness up to {maxT} mm and a width up to {maxW} mm, both above 0.",
   "build.err.cut-to-nothing": "Connections cut this member to nothing.",
+  "build.err.member-short": "This member is too short for its connections: their welds and bolts need {min} mm of its length and it has {l} mm.",
+  "build.err.member-short-side": "This member is too short for its connections: their welds need {min} mm of its length and its shortest side, where the ends are cut at an angle, has {l} mm.",
   "build.err.hole-off": "{part}: a hole is off the end of the part.",
   "build.err.hole-face": "{part}: a hole is on a face that {profile} does not have. Remove the hole and add it again where it belongs.",
   "ifcout.err.profile": "No IFC profile for {kind}",

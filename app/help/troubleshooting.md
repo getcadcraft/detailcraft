@@ -85,6 +85,21 @@ You moved the beam or the column after adding the connection. Move it back, or d
 
 The connections at both ends cut the member back further than its length, for example a very short beam between two deep columns. Check the member's ends and the plate thickness.
 
+### "This member is too short for its connections: …"
+
+A warning. The connections leave some of the member, but less than they need along it. DetailCraft builds the member as it is and changes nothing. Along the member, an end needs:
+
+- the fillet weld to an end plate, a base plate or a miter plate, or the bevel of a groove weld there;
+- the farthest bolt hole in the member, with its edge distance;
+- what is welded along the member: the leg of a clip angle, a gusset or a plate in a tube's slot, a haunch, the stiffeners on a base plate or at a miter;
+- between two end plates (or base plate and miter plate), room to put a bolt in from the member's side, as it is drawn: the bolt's length and its head. Put in from the other side, it may need less.
+
+What the two ends need on the same face of the member is added together. The message speaks of the "shortest side" when an end is cut at an angle, because the weld runs all round it.
+
+Check the member's {{ui:Ends (x, y, z mm)}} first: one wrong number there is the usual cause. Otherwise use a smaller plate, weld or bolt group, or another connection.
+
+Not looked at: plates of the two ends that run into each other ([Check for clashes](topic:clash-check) finds them), room for a wrench or a torch ([Constructability checks](topic:constructability)), anchor rods, a miter without plates, a purlin's cleat, what the connections of other members need of this one, and strength. A member without this message has not been checked for any of these.
+
 ### "No other joints like this one … are without a connection."
 
 {{ui:Similar}} copies only to joints with the same beam profile, column profile and kind of connection, beam into a flange, that do not have a connection yet.

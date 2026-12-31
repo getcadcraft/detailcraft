@@ -84,6 +84,21 @@ Movió la viga o el pilar después de añadir la conexión. Devuélvalo a su pos
 
 Las conexiones de ambos extremos recortan la pieza más de lo que mide, por ejemplo una viga muy corta entre dos pilares de gran canto. Compruebe los extremos de la pieza y el espesor de la placa.
 
+### "Este elemento es demasiado corto para sus conexiones: …"
+
+Es un aviso. Las conexiones dejan algo de la pieza, pero menos de lo que necesitan a lo largo de ella. DetailCraft construye la pieza tal como está y no cambia nada. A lo largo de la pieza, un extremo necesita:
+
+- la soldadura en ángulo a una chapa de testa, una placa de base o una placa de inglete, o el bisel de una soldadura a tope allí;
+- el agujero de tornillo más alejado de la pieza, con su distancia al borde;
+- lo que va soldado a lo largo de la pieza: el ala de un casquillo de alma, una cartela o una chapa en la ranura de un tubo, un acartelamiento, los rigidizadores de una placa de base o de un inglete;
+- entre dos chapas de testa (o placa de base y placa de inglete), sitio para meter un tornillo desde el lado de la pieza, tal como está dibujado: la longitud del tornillo y su cabeza. Metido desde el otro lado, puede necesitar menos.
+
+Lo que necesitan los dos extremos en la misma cara de la pieza se suma. El mensaje habla del "lado más corto" cuando un extremo está cortado en ángulo, porque la soldadura lo rodea por completo.
+
+Compruebe primero los {{ui:Extremos (x, y, z mm)}} de la pieza: un número equivocado ahí es la causa habitual. Si no, use una placa, una soldadura o un grupo de tornillos más pequeño, u otra conexión.
+
+No se mira: las placas de los dos extremos que chocan entre sí (las encuentra [Comprobar interferencias](topic:clash-check)), el sitio para una llave o una antorcha ([Comprobaciones de constructibilidad](topic:constructability)), las barras de anclaje, un inglete sin placas, la chapa que sujeta una correa, lo que las conexiones de otras piezas necesitan de esta ni la resistencia. Que una pieza no tenga este mensaje no quiere decir que se haya comprobado nada de esto.
+
 ### "No hay otras uniones como esta … sin conexión."
 
 {{ui:Similar}} copia solo a las uniones con el mismo perfil de viga, el mismo perfil de pilar y el mismo tipo de conexión (viga contra un ala) que todavía no tienen conexión.

@@ -1282,6 +1282,8 @@
   "build.err.connection": "Conexión desconocida.",
   "build.err.plate-size": "No se genera: {name} no es un tamaño de placa. Una placa admite un espesor de hasta {maxT} mm y un ancho de hasta {maxW} mm, ambos mayores que 0.",
   "build.err.cut-to-nothing": "Las conexiones recortan este elemento hasta no dejar nada.",
+  "build.err.member-short": "Este elemento es demasiado corto para sus conexiones: las soldaduras y los tornillos necesitan {min} mm de su longitud y tiene {l} mm.",
+  "build.err.member-short-side": "Este elemento es demasiado corto para sus conexiones: las soldaduras necesitan {min} mm de su longitud y su lado más corto, con los extremos cortados en ángulo, tiene {l} mm.",
   "build.err.hole-off": "{part}: un taladro queda fuera del extremo de la pieza.",
   "ifcout.err.profile": "No hay perfil IFC para {kind}",
   "app.k.beam": "Viga",
