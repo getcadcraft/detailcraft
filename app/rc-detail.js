@@ -49,8 +49,8 @@ export function mergeInto(obj, patch) {
   return out;
 }
 
-/** The words of an element's refusal (rc.err.<code>). */
-export const errText = (r) => t('rc.err.' + r.code, r.vars || {});
+/** The words of an element's refusal (rc.err.<code>); `box`: the key of the box a number was typed in. */
+export const errText = (r) => t('rc.err.' + r.code, r.vars?.box ? { ...r.vars, name: t(r.vars.box) } : r.vars || {});
 
 /** One element, checked (throws the refusal in words). */
 export function cleanOne(e) { const r = cleanElement(e, barsMap); if (!r.ok) throw new Error(errText(r)); return r.element; }

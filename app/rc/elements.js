@@ -75,6 +75,16 @@ export const DEFAULTS = Object.freeze({
 
 const vec = (v, n) => (Array.isArray(v) && v.length === n && v.every((x) => Number.isFinite(Number(x)) && Math.abs(Number(x)) <= 1e7) ? v.map(Number) : null);
 const bad = (code, vars = {}) => ({ ok: false, code, vars });
+/** A number from a box of the page, refused: the box (its language key) and the range; `code` when it is not a number at all. */
+const outside = (code, box, v, lo, hi) => (Number.isFinite(Number(v)) ? bad('range', { box, lo, hi }) : bad(code));
+/** An opening's four numbers, [name, lowest, highest], as the columns of its table: from the middle of a slab, from the start and base of a wall. */
+const SLAB_OPENING = [['x', -1e5, 1e5], ['y', -1e5, 1e5], ['w', 50, 1e5], ['h', 50, 1e5]], WALL_OPENING = [['at', 0, 1e5], ['sill', 0, 1e5], ['w', 50, 1e5], ['h', 50, 1e5]];
+/** { ok, open } or the refusal of the first number that cannot be; `box`: the start of the columns' language keys. */
+function cleanOpening(o, ranges, box) {
+  const open = {};
+  for (const [k, lo, hi] of ranges) { const v = num(o?.[k], lo, hi); if (v === null) return outside('opening', box + k, o?.[k], lo, hi); open[k] = v; }
+  return { ok: true, open };
+}
 
 /** Center spacing of a beam rule that is missing its own (mm). */
 export const BEAM_SPACING = 150;
@@ -127,7 +137,7 @@ export function cleanElement(e, bars) {
     if ([x, y, z0, z1].some((v) => v === null)) return bad('position');
     if (z1 - z0 < 300) return bad('short', { min: 300 });
     const w = num(e.w ?? D.w, 150, 3000), d = num(e.d ?? D.d, 150, 3000), c = num(e.cover ?? D.cover, 10, 150), rot = num(e.rot ?? 0, -360, 360);
-    if (w === null || d === null) return bad('size'); if (c === null) return bad('cover'); if (rot === null) return bad('position');
+    if (w === null || d === null) return bad('size'); if (c === null) return bad('cover'); if (rot === null) return outside('position', 'rc.f.rot', e.rot, -360, 360);
     const long = barSpec(e.long, bars, [['nw', 2, 20], ['nd', 2, 20]], D.long), ties = zones(e.ties, D.ties);
     if (!long) return bad('bars'); if (!ties || !bars.has(ties.bar)) return bad('stirrups');
     const top = ['splice', 'hook', 'straight'].includes(e.top) ? e.top : D.top;
@@ -136,7 +146,7 @@ export function cleanElement(e, bars) {
     if (ct) out.crossTies = ct;
   } else if (e.kind === 'slab') {
     const x = num(e.x, -1e7, 1e7), y = num(e.y, -1e7, 1e7), z = num(e.z, -1e6, 1e6), L = num(e.L, 300, 1e5), B = num(e.B, 300, 1e5), t = num(e.t ?? D.t, 80, 3000), rot = num(e.rot ?? 0, -360, 360);
-    if ([x, y, z, rot].some((v) => v === null)) return bad('position'); if (L === null || B === null || t === null) return bad('size');
+    if ([x, y, rot].some((v) => v === null)) return bad('position'); if (z === null) return outside('position', 'rc.f.z', e.z, -1e6, 1e6); if (L === null || B === null || t === null) return bad('size');
     const cb = num(e.cover?.bot ?? D.cover.bot, 5, 150), ct = num(e.cover?.top ?? D.cover.top, 5, 150);
     if (cb === null || ct === null) return bad('cover');
     const S = [['s', 50, 1000]];
@@ -147,8 +157,8 @@ export function cleanElement(e, bars) {
     if (!bot.u || !bot.v || !top.u || !top.v || !edges.bar) return bad('bars');
     const open = [];
     for (const o of (Array.isArray(e.open) ? e.open : []).slice(0, 50)) {
-      const ox = num(o?.x, -1e5, 1e5), oy = num(o?.y, -1e5, 1e5), ow = num(o?.w, 50, 1e5), oh = num(o?.h, 50, 1e5);
-      if ([ox, oy, ow, oh].some((v) => v === null)) return bad('opening');
+      const r = cleanOpening(o, SLAB_OPENING, 'rc.open.'); if (!r.ok) return r;
+      const { x: ox, y: oy, w: ow, h: oh } = r.open;
       if (Math.abs(ox) + ow / 2 > L / 2 - cb || Math.abs(oy) + oh / 2 > B / 2 - cb) return bad('opening-fit');
       open.push({ x: ox, y: oy, w: ow, h: oh });
     }
@@ -166,8 +176,8 @@ export function cleanElement(e, bars) {
     const Lw = Math.hypot(b[0] - a[0], b[1] - a[1]), H = z1 - z0;
     const open = [];
     for (const o of (Array.isArray(e.open) ? e.open : []).slice(0, 50)) {
-      const at = num(o?.at, 0, 1e5), sill = num(o?.sill, 0, 1e5), ow = num(o?.w, 50, 1e5), oh = num(o?.h, 50, 1e5);
-      if ([at, sill, ow, oh].some((x) => x === null)) return bad('opening');
+      const r = cleanOpening(o, WALL_OPENING, 'rc.open.wall.'); if (!r.ok) return r;
+      const { at, sill, w: ow, h: oh } = r.open;
       if (at < c || at + ow > Lw - c || sill + oh > H - c) return bad('opening-fit');
       open.push({ at, sill, w: ow, h: oh });
     }

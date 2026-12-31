@@ -4177,6 +4177,7 @@
   "rc.bars.len": "Longitud de corte (mm)",
   "rc.err.kind": "No es un elemento de concreto.",
   "rc.err.position": "La posición no es un número.",
+  "rc.err.range": "{name}: escriba un número de {lo} a {hi}.",
   "rc.err.short": "Un elemento de concreto debe medir al menos {min} mm de longitud.",
   "rc.err.vertical-beam": "Una viga no puede ser vertical: coloque una columna.",
   "rc.err.size": "La dimensión está fuera de lo que admite DetailCraft (vigas 100–3000 × 100–5000 mm, columnas 150–3000 mm, losas de 80–3000 mm de espesor, muros de 100–3000 mm de espesor).",

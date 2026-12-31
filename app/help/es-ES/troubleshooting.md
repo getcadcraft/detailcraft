@@ -106,6 +106,7 @@ Los avisos no impiden construir una conexión ni una zapata; le piden que la com
 | Las barras de arranque no caben dentro de la zapata con 75 mm de recubrimiento. | Menos arranques, separación menor o una zapata más grande |
 | La separación de las barras debe estar entre 50–1000 mm. | Escriba una separación dentro de ese rango |
 | La longitud debe estar entre 300–50000 mm. | Las zapatas tienen límites de tamaño: longitud y anchura de 300 a 50000, profundidad de 150 a 10000 |
+| Giro (°): escriba un número de -360 a 360. | El mensaje empieza con el nombre de la casilla y da su intervalo. {{ui:Centro x}} y {{ui:Centro y}} admiten de -10000000 a 10000000 mm; {{ui:Cota superior z}}, de -1000000 a 1000000 mm |
 
 ## Las rejillas y los niveles se rechazan
 

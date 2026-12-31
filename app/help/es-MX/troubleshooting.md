@@ -106,6 +106,7 @@ Las advertencias no impiden construir una conexión o una zapata; piden que la r
 | Las varillas de arranque no caben dentro de la zapata con 75 mm de recubrimiento. | Menos arranques, separación más cerrada o una zapata más grande |
 | La separación de varillas debe estar entre 50–1000 mm. | Escriba una separación dentro de ese rango |
 | La longitud debe estar entre 300 y 50000 mm. | Las zapatas tienen límites de tamaño: longitud y ancho de 300 a 50000, profundidad de 150 a 10000 |
+| Rotación (°): escriba un número de -360 a 360. | El mensaje empieza con el nombre de la casilla y da su rango. {{ui:Centro x}} y {{ui:Centro y}} aceptan de -10000000 a 10000000 mm; {{ui:z superior}}, de -1000000 a 1000000 mm |
 
 ## Se rechazan ejes y niveles
 
