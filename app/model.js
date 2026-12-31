@@ -72,7 +72,7 @@ import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { cleanKept } from './kept-marks.js';
 import { copeRMax } from './cope.js';
 import { cleanSaddle } from './saddle.js';
-import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError } from './connections.js';
+import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError, COUNT_KEYS, PARAM_LABELS } from './connections.js';
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
@@ -92,7 +92,6 @@ import { cleanSheetType } from './rc/mesh.js';   // 0.9 RC.1: reinforced concret
 import { cleanSlot } from './slot.js';
 import { t } from './i18n.js';
 import { cleanTemplate, withTemplate, MAX_TEMPLATES } from './conn-templates.js';   // 0.14 MW.502: connection templates kept in the project
-import { COUNT_KEYS, PARAM_LABELS } from './connections.js';
 import { cleanOutline, fitOutline, isRectangle } from './plate.js';
 import { cleanEdgeWeld, MAX_EDGE_WELDS } from './edge-weld.js';   // FX.1358   // FX.852: plates with any outline
 import { cleanWeldQc, cleanSpot, cleanTreatments, CLASSES, MAX_SPOTS } from './weld-list.js';   // MW.659: execution class, treatment, spot welds
