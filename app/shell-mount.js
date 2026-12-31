@@ -45,6 +45,7 @@ function lessonsOf(dc) {
 export function detailHost(dc) {
   const model = () => dc.model();
   let inStep = false;
+  let newAt = null, startedOnly = false;   // the version of the model File › New made; whether its details hold only what the shell started them with (no person or tool wrote there)
   const ASSIST = () => assistantPrefs(getHost({ app: 'detailcraft' }));
   const host = {
     control: dc.control,
@@ -55,9 +56,15 @@ export function detailHost(dc) {
       set: (key, json) => {
         const m = model();
         if (json == null) { if (!(key in m.state)) return; delete m.state[key]; } else m.state[key] = json;
-        if (!inStep) { m.version++; m.emit('file'); }
+        if (inStep) return;
+        // the date and the author the shell starts a new model with are part of that model: not unsaved work, and not an undo step
+        if (key === 'docinfo' && startedOnly && m.version === newAt) m.h.sync(m.state);
+        else m.version++;
+        m.emit('file');
       },
     },
+    newModel: () => { newAt = model().version; },               // File › New made this model ('cc-doc-new'); any edit moves its version on
+    detailsWritten: (why) => { startedOnly = why === 'begin'; },   // docinfo.js on(why)
     selection: () => {
       const r = dc.selected()[0];
       return r ? { kind: r.kind, id: r.id, label: dc.describe(r).replace(/\.$/, '') } : null;
@@ -120,6 +127,9 @@ export function mountDetailShell(dc) {
   document.addEventListener('cc-calc-ready', reload, { once: true });
   document.addEventListener('cc-reasons-ready', reload, { once: true });
   document.addEventListener('cc-docinfo-ready', reload, { once: true });
+  window.addEventListener('cc-doc-new', host.newModel);
+  const details = () => ccDocInfo.info.on(host.detailsWritten);
+  if (window.ccDocInfo) details(); else document.addEventListener('cc-docinfo-ready', details, { once: true });
   return {
     host,
     /** The page calls this after setModel (a new or opened file). */

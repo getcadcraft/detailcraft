@@ -80,7 +80,7 @@ Con una pestaña enfocada, {{key:Left}} y {{key:Right}} se mueven entre pestaña
 
 La barra de la parte inferior tiene tres partes: la intersección de rejillas bajo el puntero mientras se coloca, el último mensaje (lo que acaba de ocurrir o por qué se rechazó algo) y los totales acumulados de piezas, tornillos, peso de acero y peso de armadura. Cuando una acción parece no hacer nada, lea primero el mensaje de esta barra.
 
-El título de la pestaña del navegador empieza con un punto (•) mientras el modelo tenga cambios sin guardar.
+El título de la pestaña del navegador empieza con un punto (•) mientras el modelo tenga cambios sin guardar. Un modelo nuevo no lleva punto hasta que usted cambie algo en él; hasta entonces, abrir otro modelo en su lugar no pregunta nada.
 
 ## En una pantalla estrecha
 
