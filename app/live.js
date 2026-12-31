@@ -109,8 +109,8 @@ export function createLive(getModel) {
     onLocalChange(cb) { live.report = cb; if (!client) bound = null; },   // a new session starts on the model open now, not on the last one's
     apply(ops) { const good = ops.filter(pathOk); applyTo(M().state, good); for (const op of good) if (op.o === 'g') keepTexts(op.texts); adopt(); changed(); },
     invert(ops) { return CORE.invert(M().state, unstamped(ops)); },
-    /** An edit always names something: one that only takes a save along, or its undo, reads the details. */
-    touched(ops) { const out = CORE.touched(unstamped(ops)); return out.length ? out : [{ k: 'meta:docinfo', m: 'r' }]; },
+    /** An edit always names something: one that only takes a save along, or its undo (`stamps` on the mark), reads the details. */
+    touched(ops) { const out = CORE.touched(unstamped(ops)); return out.length || !ops.some((op) => isStamp(op) || op.stamps) ? out : [{ k: 'meta:docinfo', m: 'r' }]; },
     /** EG.41 (studio_PART_2; the adapter line from detail_PART_3): where a step landed. A DetailCraft model is one place, so the sheet is always ''
      *  (the model); the area is the plan extent (x, y in mm) of every member, footing, stair, connection or bolt group an op adds, changes or removes
      *  (an item that is gone, or a connection whose members are, is looked up as it is now; one that cannot be found is unbounded). A step with
@@ -179,8 +179,8 @@ export function createLive(getModel) {
         if (client && top && top !== top0 && !top.live) {
           top.live = true;
           const a = JSON.parse(top.before), b = m.state;
-          const ops = diffOf(a, b);
-          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }, texts = textsOf(STEP_TEXT, ops); client.localChange({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...unstamped(diffOf(b, a))] }); }
+          const ops = diffOf(a, b), back = unstamped(diffOf(b, a));
+          if (ops.length) { const mark = { o: 'g', g: 's' + (++g), ...(back.length ? {} : { stamps: 1 }) }, texts = textsOf(STEP_TEXT, ops); client.localChange({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...back] }); }
         }
         return r;
       };

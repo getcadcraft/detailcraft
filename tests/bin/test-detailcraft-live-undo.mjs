@@ -52,7 +52,7 @@ const START = JSON.stringify(base.state), FIRST = base.state.members[0].profile;
 let blank = 0;   // edits that named nothing they touch: the server's cases have none, so none may go out
 /** A session: people's windows round one relay. Nothing moves until go(): what is done before it is done at the same moment. */
 function session(names, ownOk = false, start = START) {
-  const order = new Order(ownOk), jobs = [], at = new Map(), send = (c, m) => { const b = pack(m); jobs.push(() => at.get(c).h.message(b)); };
+  const order = new Order(ownOk), jobs = [], wire = [], at = new Map(), send = (c, m) => { const b = pack(m); jobs.push(() => at.get(c).h.message(b)); };
   const people = names.map((name, i) => {
     const c = i + 1, m = new Model(JSON.parse(start)), live = createLive(() => m), skipped = [];
     const transport = (h) => {
@@ -68,7 +68,7 @@ function session(names, ownOk = false, start = START) {
   function take(c, x) {
     if (x.t === 'hello') return send(c, { t: 'welcome', q: 0, b: { c, role: 'editor', prefix: 'p' + c, token: 't', session: 's', catchup: 'none', peers: names.map((name, i) => ({ c: i + 1, name, role: 'editor' })) } });
     if (x.t !== 'edit') return undefined;
-    if (!x.b.touched.length) blank++;
+    wire.push(x.b); if (!x.b.touched.length) blank++;
     const no = order.decide(c, x.b.touched);
     if (no) return send(c, { t: 'refuse', n: x.n, b: { n: x.n, reason: no.reason, by: no.by, by_name: names[no.by - 1] } });
     for (const k of at.keys()) send(k, { t: 'commit', q: order.q, b: { c, n: x.n, label: x.b.label, ops: x.b.ops, touched: x.b.touched } });
@@ -76,7 +76,7 @@ function session(names, ownOk = false, start = START) {
   }
   const go = () => { while (jobs.length) jobs.shift()(); };
   go();
-  return { people, go };
+  return { people, go, wire };
 }
 const set = (w, profile, i = 0) => w.m.change('to ' + profile, (tx) => { tx.updateMember(w.m.state.members[i].id, { profile }); });
 const prof = (w, i = 0) => w.m.state.members[i].profile, alike = (...ws) => ws.every((w) => w.live.hash() === ws[0].live.hash() && !w.client.pending.length);
@@ -213,6 +213,12 @@ for (const [when, together] of [['one after the other', false], ['at the same mo
   a.save(); rename(a); go(); b.save(); rename(b); go(); const kept = b.details();
   a.m.undo(); go();
   ok(!a.skipped.length && a.details() === kept && b.details() === kept && alike(a, b), 'an edit that took only a save along: its undo is not refused and leaves the save', [a.skipped, b.details()]);
+}
+{   // what goes out, also when the class room (live-classroom.js) asks op by op: an edit names the details only when it takes a save along
+  const { people: [a], go, wire } = desk(['Ana', 'Ben']), named = (x) => x.ops.flatMap((op) => a.live.touched([op])).concat(x.touched).some((t) => t.k.startsWith('meta:docinfo'));
+  const three = (edit) => { for (const f of [edit, () => a.m.undo(), () => a.m.redo()]) { f(); go(); } };
+  three(() => set(a, 'W18X35')); a.save(); three(() => a.m.change('Rename', (tx) => tx.setName(a.m.state.name))); const says = wire.map(named).map(Number).join('');
+  ok(says === '000111', 'an edit without a save, its undo and its redo do not name the drawing details', [says, wire.map((x) => x.touched)]);
 }
 {   // at random, the same session twice: with saves in it, every window goes through what it does without
   const P = ['W12X40', 'W14X90', 'W16X40', 'W18X35', 'W21X44'], script = (seed, saves) => {
