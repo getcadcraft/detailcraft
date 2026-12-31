@@ -23,6 +23,7 @@ const MEASURES = {
   'conn.warn.sp-web-deep': ['h', '<=', 'clear'], 'conn.warn.gu-toe': ['e', '>=', 'min'], 'conn.warn.lug-grout': ['d', '>=', 'g'],
   'conn.warn.aisc-space': ['s', '>=', 'min'], 'conn.warn.aisc-clear': ['s', '>=', 'min'], 'conn.warn.aisc-edge': ['e', '>=', 'min'],
   'conn.warn.aisc-edge-max': ['e', '<=', 'max'], 'conn.warn.aisc-space-max': ['s', '<=', 'max'],
+  'conn.warn.fit-hole': ['d0', '>=', 'd'], 'conn.warn.fit-rods': ['s', '>=', 'min'], 'conn.warn.fit-place': ['s', '>=', 'min'],
   'conn.warn.washer-projection': [null, '>=', 'min'], 'conn.warn.mi-out-row': [null, '>=', 'min'],
   'rebar.warn.clear': [null, '>=', 'min'], 'rebar.warn.hooks': ['need', '<=', 'room'],
   'stair.prob.riser': ['r', 'between', [102, 178]], 'stair.prob.going': ['g', '>=', 279], 'stair.prob.blondel': ['v', 'between', [600, 650]],

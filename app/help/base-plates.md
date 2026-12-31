@@ -63,7 +63,7 @@ All four are off on a new base plate, and on base plates from models made before
 
 Design Guide 1, Table 2.3, also recommends the rod hole in the plate: 1-5/16 in. for a ¾ in. rod, 1-9/16 in. for ⅞ in., 1-13/16 in. for 1 in. DetailCraft does not change your hole size.
 
-Warnings also appear when the rod holes are closer than 1.2 × the hole diameter to the plate edge, when the rods fall inside the column outline, or when the plate is smaller than the column.
+Warnings also appear when the rod holes are closer than 1.2 × the hole diameter to the plate edge, when the rods fall inside the column outline, or when the plate is smaller than the column. A rod diameter of 0, a hole smaller than its rod, rods closer together than the diameter of a rod or its hole, and a fillet weld of 0 are listed too.
 
 ## Copy it to similar columns
 
