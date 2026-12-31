@@ -158,7 +158,7 @@ export function mountRc(app) {
       const r = spec.rule, k = r ? r.k : 'max', cur = found && found.n ? found.n : 2;
       const kinds = [['max', t('rc.rule.max')], ['fixed', t('rc.rule.fixed')], ['nAt', t('rc.rule.nat')], ['clear', t('rc.rule.clear')]];
       const out = [...app.field(t('rc.rule.by'), app.selectIn(kinds, k, (v) => set(mk(v === 'max' ? null : v === 'clear' ? { k: 'clear', g: 25 } : { k: v, n: cur })), { id: 'dc-rc-' + id + '-rule' }))];
-      if (k === 'fixed' || k === 'nAt') out.push(...N(t('rc.rule.n'), r.n, (v) => set(mk({ k, n: Math.round(v) })), id + '-rule-n'));
+      if (k === 'fixed' || k === 'nAt') out.push(...N(t('rc.rule.n'), r.n, (v) => set(mk({ k, n: v })), id + '-rule-n'));
       if (k === 'clear') out.push(...N(t('rc.rule.g'), r.g, (v) => set(mk({ k, g: v })), id + '-rule-g'));
       if (found && found.n) out.push(...app.field(t('rc.rule.result'), el('span', { className: 'dc-note', id: 'dc-rc-' + id + '-result', dataset: { rcRuleResult: id } }, t('rc.rule.line', { n: found.n, s: Math.round(found.s * 10) / 10 }))));
       return out;
@@ -180,7 +180,7 @@ export function mountRc(app) {
       const pick = (v) => set({ [role]: { rule: v === 'clear' ? { k: 'clear', g: 40 } : v === 'max' ? { k: 'max' } : v === 'nAt' ? { k: 'nAt', n: sp.n } : null, ...(v === 'max' || v === 'nAt' ? { s: sp.s ?? 150 } : {}) } });
       out.push(...app.field(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n') + ' · ' + t('rc.rule.by'), app.selectIn(kinds, k, pick, { id: 'dc-rc-' + id })));
       if (k === 'max' || k === 'nAt') out.push(...N(t('rc.f.s'), sp.s, (v) => set({ [role]: { s: v } }), role + '-s'));
-      if (k === 'nAt') out.push(...N(t('rc.rule.n'), r.n, (v) => set({ [role]: { rule: { k: 'nAt', n: Math.round(v) } } }), id + '-n'));
+      if (k === 'nAt') out.push(...N(t('rc.rule.n'), r.n, (v) => set({ [role]: { rule: { k: 'nAt', n: v } } }), id + '-n'));
       if (k === 'clear') out.push(...N(t('rc.rule.g'), r.g, (v) => set({ [role]: { rule: { k: 'clear', g: v } } }), id + '-g'));
       if (!r) out.push(...N(t(role === 'top' ? 'rc.f.top.n' : 'rc.f.bot.n'), sp.n, (v) => set({ [role]: { n: v } }), role + '-n'));
       if (r && f && f.n) out.push(...app.field(t('rc.rule.result'), el('span', { className: 'dc-note', id: 'dc-rc-' + role + '-result', dataset: { rcRuleResult: role } }, t('rc.rule.line', { n: f.n, s: Math.round(f.spacing * 10) / 10 }))));

@@ -72,7 +72,7 @@ import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { cleanKept } from './kept-marks.js';
 import { copeRMax } from './cope.js';
 import { cleanSaddle } from './saddle.js';
-import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError } from './connections.js';
+import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError, COUNT_KEYS, PARAM_LABELS } from './connections.js';
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { settingError } from './connections.js';
@@ -401,6 +401,19 @@ export function recoverText(rec) {
   const tmp = new Model(recoverState(rec, HISTORY_SPEC));
   for (const [k, v] of recoverExtras(rec)) { if (k.startsWith('x:ids:')) tmp.idsTexts.put(v); else if (k.startsWith('x:pic:')) tmp.pictureSrcs.put(v); }
   return tmp.toJSON();
+}
+
+/** A count typed or sent with a fraction (starter bars, bars of a concrete element) is refused, never rounded to another count. */
+const wholeCount = (v, label) => { if (v !== undefined && !Number.isInteger(Number(v))) throw new Error(t('model.err.count', { name: t(label) })); };
+const wholeStarters = (s) => { wholeCount(s?.nx, 'app.foot.nx'); wholeCount(s?.ny, 'app.foot.ny'); };
+const BAR_COUNT_LABELS = { 'top.n': 'rc.f.top.n', 'bot.n': 'rc.f.bot.n', 'skin.n': 'rc.f.skin.n', 'long.nw': 'rc.f.long.nw', 'long.nd': 'rc.f.long.nd' };
+/** The counts anywhere in a concrete element's patch; the other n's are those of set-out rules. */
+function wholeBarCounts(patch, at = '') {
+  for (const [k, v] of Object.entries(patch)) {
+    const where = at ? at + '.' + k : k;
+    if (v && typeof v === 'object') wholeBarCounts(v, where);
+    else if (k === 'n' || k === 'nw' || k === 'nd') wholeCount(v, BAR_COUNT_LABELS[where] || 'rc.rule.n');
+  }
 }
 
 /** The edit vocabulary; each checks its input so a bad edit throws before anything is kept. */
@@ -831,6 +844,8 @@ class Tx {
       if (!(k in next) && UNWRITTEN[c.type]?.includes(k)) next[k] = DEFAULTS_OF[c.type][k];
       if (typeof next[k] === 'number') { const why = settingError(c.type, k, Number(v)); if (why) throw new Error(why); }
       if (!Object.hasOwn(next, k)) continue;   // own names only: 'constructor' or 'toString' from an assistant is not a parameter
+      // a count that is not whole and 1 or more is refused; the value the joint already holds (an older file, or a template of it) passes
+      if (COUNT_KEYS.has(k) && Number(v) !== c.params[k] && !(Number.isInteger(Number(v)) && Number(v) >= 1)) throw new Error(t('model.err.count-1', { name: PARAM_LABELS[k] || k }));
       if (typeof next[k] === 'number') { const n = Number(v), no = plateSizeError(k, n); if (no) throw new Error(no); if (!Number.isFinite(n) || n < ((c.type === 'moment' || c.type === 'sheartab') && SIGNED_KEYS.has(k) ? -10000 : 0) || n > 10000) throw new Error(t('model.err.param-mm', { name: k })); next[k] = n; }
       else next[k] = cleanText(v, 30);
     }
@@ -852,6 +867,7 @@ class Tx {
   removeConnections(ids) { const set = new Set(ids); this._s.connections = this._s.connections.filter((c) => !set.has(c.id)); }
 
   addFooting(f) {
+    wholeStarters(f.starters);
     const id = this.nextId('f');
     const r = cleanFooting({ ...FOOTING_DEFAULTS, ...f, mat: { ...FOOTING_DEFAULTS.mat, ...(f.mat || {}) }, starters: { ...FOOTING_DEFAULTS.starters, ...(f.starters || {}) } });
     if (!r.ok) throw new Error(r.error);
@@ -863,6 +879,7 @@ class Tx {
   updateFooting(id, patch) {
     const i = this._s.footings.findIndex((x) => x.id === id);
     if (i < 0) throw new Error(t('model.err.footing-gone'));
+    wholeStarters(patch.starters);
     const f = this._s.footings[i];
     const r = cleanFooting({ ...f, ...patch, mat: { ...f.mat, ...(patch.mat || {}) }, starters: { ...f.starters, ...(patch.starters || {}) } });
     if (!r.ok) throw new Error(r.error);
@@ -930,6 +947,7 @@ class Tx {
   updateRc(id, patch) {
     const rc = this.rcState(), i = rc.elements.findIndex((x) => x.id === id);
     if (i < 0) throw new Error(t('rc.err.gone'));
+    wholeBarCounts(patch);
     const cur = rc.elements[i];
     const el = cleanOne(mergeInto(cur, patch));
     const phase = patch.phase !== undefined ? cleanPhase(patch.phase) : cur.phase || 1;
