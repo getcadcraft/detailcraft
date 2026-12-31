@@ -47,7 +47,7 @@ A machine that cannot mark should skip these blocks; try one file on yours first
 - Angles and round tubes with a cope: no NC file. Their marks are listed in the status bar.
 - Holes in round tubes (DetailCraft does not make any).
 - A part with a hole on a face its section does not have, for example a top flange hole left on a beam whose profile was changed to an angle: no NC file, so the hole is never drilled in another face. The {{ui:Problems}} tab says which part; remove the hole and add it again.
-- A part with a typed hole that is not wholly on its steel, or a typed cope that leaves none: no NC file, shop drawing or DXF cutting file. One made by a connection or a stair is written as it is and listed in {{ui:Problems}}. See [Holes and copes that are not on the steel](topic:holes-and-copes).
+- A part with a hole that is not wholly on its steel, or a cope that leaves none, typed or read from an IFC file: no NC file, shop drawing or DXF cutting file. One made by a connection or a stair is written as it is and listed in {{ui:Problems}}. See [Holes and copes that are not on the steel](topic:holes-and-copes).
 - Marked outlines on anything but an I-shape, and saw angles other than square. A plate's weld edge preparation is written as the standard's angle and distance and as header text; a countersunk hole is a plain hole with a header text line ([Weld edge preparation](topic:weld-preparation)).
 - Grating decks, treads and landings: they are bought to size, not cut from plate. Their marks are listed in the status bar, here and with the DXF cutting files.
 - Slotted holes (DetailCraft has round holes only).

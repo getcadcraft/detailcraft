@@ -100,7 +100,7 @@ export function copeFault(part, c) {
   if (c.length > maxLong - TOL) return { why: 'long', max: Math.max(0, maxLong) };
   return null;
 }
-/** Did a person type this hole or cope, on a member? The rest are the app's own: its connections' and its stairs'. */
+/** Is this hole or cope the member's own: typed by a person, or read from a file? The rest are the app's: its connections' and its stairs'. */
 export const typed = (part, x) => !!part.member && !x.conn;
 
 /** The part's copes that do not fit it. */

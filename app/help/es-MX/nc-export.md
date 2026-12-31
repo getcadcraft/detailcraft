@@ -48,7 +48,7 @@ Una máquina que no puede marcar debería saltarse estos bloques; pruebe antes u
 - Contornos marcados en lo que no sea un perfil I, y ángulos de corte distintos de la escuadra. La preparación de bordes para soldar de una placa se escribe con el ángulo y la distancia de la norma y como texto de cabecera; un agujero avellanado es un agujero simple con una línea de texto en la cabecera ([Preparación de bordes para soldar](topic:weld-preparation)).
 - Rejillas de cubiertas, peldaños y descansos: se compran a la medida, no se cortan de placa. Sus marcas aparecen en la barra de estado, aquí y con los archivos DXF de corte.
 - Perforaciones alargadas (DetailCraft solo tiene perforaciones redondas).
-- Una pieza con un agujero que no queda completo sobre su acero, o un recorte que no deja nada: no hay archivo NC, plano de taller ni archivo de corte DXF. Vea [Agujeros y despatines que no están sobre el acero](topic:holes-and-copes).
+- Una pieza con un agujero que no queda completo sobre su acero, o un recorte que no deja nada, escrito por usted o leído de un archivo IFC: no hay archivo NC, plano de taller ni archivo de corte DXF. El que hace una conexión o una escalera se escribe tal como está y aparece en {{ui:Problemas}}. Vea [Agujeros y despatines que no están sobre el acero](topic:holes-and-copes).
 
 ## Revise antes de maquinar
 
