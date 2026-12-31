@@ -2,7 +2,7 @@
 title: Catálogo de perfiles
 summary: Todos los tamaños de acero incluidos, cómo se escriben los nombres de perfil, de dónde proceden las dimensiones y cómo se nombran las placas y las secciones a medida.
 keywords: perfiles, secciones, catálogo, tamaños, perfiles W, ala ancha, perfiles S, perfil en U, cantonera, hss, tubo, tubería, ipe, hea, heb, upn, uk, británico, ub, uc, pfc, ea, uea, cantonera de lados desiguales, shs, rhs, chs, conformado en frío, acabado en caliente, libro azul, placa, aisc, en 10365, nomenclatura
-from: cd9b2bc3
+from: bd20f28e
 ---
 
 DetailCraft tiene 2,311 tamaños incorporados, cada uno copiado de una tabla publicada y comprobado por las pruebas de la aplicación: el área calculada a partir de las dimensiones debe coincidir con el área publicada, y el peso publicado debe coincidir con esa área por la densidad del acero. Las placas y los perfiles a medida se generan a partir de sus dimensiones.
