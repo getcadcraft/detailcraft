@@ -13,38 +13,38 @@
  *   sheet = { w, h, paper, items: [{ k: 'path', pts, w, dash, closed } | { k: 'text', s, x, y, h, align, rot, bold } | { k: 'circle', c, r, w }],
  *             title, kind: 'rc-element' | 'rc-bending', scale, labels: [mark…], dims: [{ value, label }] }
  * Same item vocabulary as drawings.js / shop.js, so pdf.js, dwgout.js and the preview canvas draw them.
+ * Where something would stand on the title block, the frame or other words, sheet-clear.js moves it (st.as says what a text is) or has the
+ * view drawn again at the scale and place it finds: o.room = { scale, x0, y0, from: the scale it had }.
  */
 import { tessellate, attachHooks } from './bars.js';
 import { besidePiece, pointAt, acrossAt, planeNormal } from './barlaps.js';   // MW.1514
+import { SCALES, about, pens, drawDetail, clearSheet } from './sheet-clear.js';
+import { safeWidth, wrapText } from '../sideblock.js';
 import { lapMarks } from './laps.js';
 import { beamFrame, columnFrame, panelFrame } from './elements.js';
 
-const SCALES = [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 200, 250, 500];
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const fmt = (v) => String(Math.round(v));
 
 function sheetKit(o) {
-  const S = o.paper, items = [], dims = [];
-  const P = (pts, st = {}) => items.push({ k: 'path', pts, w: st.w ?? 0.35, dash: st.dash || null, closed: !!st.closed, fill: !!st.fill });
-  const T = (s, x, y, h = 2.5, st = {}) => items.push({ k: 'text', s: String(s), x, y, h, align: st.align || 'left', rot: st.rot || 0, bold: !!st.bold });
-  const C = (c, r, st = {}) => items.push({ k: 'circle', c, r, w: st.w ?? 0.3, fill: !!st.fill });
+  const S = o.paper, items = [], dims = [], { P, T, C } = pens(items);
   const thin = { w: 0.18 };
   const dimH = (x1, x2, y, from, value, label = fmt(value)) => {
     P([[x1, from], [x1, y - 1.5]], thin); P([[x2, from], [x2, y - 1.5]], thin); P([[x1, y], [x2, y]], thin);
     for (const x of [x1, x2]) P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35 });
     const tw = o.textWidth(label, 2.2);
-    T(label, (x1 + x2) / 2, y + (Math.abs(x2 - x1) >= tw + 1 ? 0.8 : -3.2), 2.2, { align: 'center' });
+    T(label, (x1 + x2) / 2, y + (Math.abs(x2 - x1) >= tw + 1 ? 0.8 : -3.2), 2.2, { align: 'center', as: { is: 'dim', dir: 'h', a: x1, b: x2, at: y } });
     dims.push({ dir: 'h', value: Math.round(value), label });
   };
   const dimV = (y1, y2, x, from, value, label = fmt(value)) => {
     P([[from, y1], [x + 1.5, y1]], thin); P([[from, y2], [x + 1.5, y2]], thin); P([[x, y1], [x, y2]], thin);
     for (const y of [y1, y2]) P([[x - 0.9, y - 0.9], [x + 0.9, y + 0.9]], { w: 0.35 });
-    T(label, x - 0.8, (y1 + y2) / 2, 2.2, { align: 'center', rot: Math.PI / 2 });
+    T(label, x - 0.8, (y1 + y2) / 2, 2.2, { align: 'center', rot: Math.PI / 2, as: { is: 'dim', dir: 'v', a: y1, b: y2, at: x } });
     dims.push({ dir: 'v', value: Math.round(value), label });
   };
   const frameAndTitle = (title, sub2, n, total) => {
-    P([[10, 10], [S.w - 10, 10], [S.w - 10, S.h - 10], [10, S.h - 10]], { w: 0.5, closed: true });
+    P([[10, 10], [S.w - 10, 10], [S.w - 10, S.h - 10], [10, S.h - 10]], { w: 0.5, closed: true, as: { is: 'frame' } });   // next in the list: the title block
     const tb = [S.w - 190, 10, S.w - 10, 46];
     P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
     P([[tb[0], tb[1] + 18], [tb[2], tb[1] + 18]], thin); P([[tb[0] + 90, tb[1] + 6], [tb[0] + 90, tb[3]]], thin); P([[tb[0], tb[1] + 6], [tb[2], tb[1] + 6]], thin);
@@ -54,8 +54,8 @@ function sheetKit(o) {
     T(o.w('rc.sheet.tb.date'), tb[0] + 92, tb[1] + 14, 1.9); T((o.date || '') + '   ' + o.w('rc.sheet.tb.sheet', { n, total }), tb[0] + 92, tb[1] + 9, 2.6);
     T(o.w('rc.sheet.tb.check'), tb[0] + 2, tb[1] + 2, 1.9);
     T(S.key, tb[2] - 2, tb[1] + 2, 1.9, { align: 'right' });
-    T(title, 30, S.h - 22, 5, { bold: true });
-    if (sub2) T(sub2, 30, S.h - 29, 3);
+    T(title, 30, S.h - 22, 5, { bold: true, as: { is: 'title' } });
+    if (sub2) T(sub2, 30, S.h - 29, 3, { as: { is: 'title' } });
   };
   return { S, items, dims, P, T, C, thin, dimH, dimV, frameAndTitle };
 }
@@ -75,7 +75,8 @@ function placer() {
 }
 
 /** One element's shop drawing. */
-export function elementSheet(item, o) {
+export const elementSheet = (item, o) => clearSheet(drawElement, item, o);
+function drawElement(item, o) {
   const K = sheetKit(o), { S, P, T, C, dimH, dimV } = K;
   const { el, res } = item, k = S.k || 1;
   const markOf = new Map((item.marks || []).map((m) => [m.group, m.mark]));
@@ -104,10 +105,10 @@ export function elementSheet(item, o) {
   // room: the elevation on the left two thirds, the section on the right
   const roomW = S.w - 60 - 110 * Math.max(k, 1), roomH = S.h - 110 * k;
   const det = item.details || [];   // MW.1506: the dapped end's or corbel's own drawing, with its check summary
-  const scaleE = SCALES.find((n) => U / n <= (det.length && long ? roomW * 0.35 : roomW) && V / n <= (det.length && !long ? roomH * 0.3 : roomH)) || SCALES[SCALES.length - 1];
-  const sE = 1 / scaleE, X0 = det.length && long ? 45 : 30, Y0 = 70 * k + (long || det.length ? 0 : Math.max(0, (roomH - V * sE) / 2));
+  const scaleE = o.room?.scale || SCALES.find((n) => U / n <= (det.length && long ? roomW * 0.35 : roomW) && V / n <= (det.length && !long ? roomH * 0.3 : roomH)) || SCALES[SCALES.length - 1];
+  const sE = 1 / scaleE, X0 = o.room?.x0 ?? (det.length && long ? 45 : 30), Y0 = o.room?.y0 ?? 70 * k + (long || det.length ? 0 : Math.max(0, (roomH - V * sE) / 2));
   const ex = (p) => X0 + dot(sub(p, O), A) * sE, ey = (p) => Y0 + dot(sub(p, O), Bx) * sE;
-  T(o.w(el.kind === 'slab' ? 'rc.sheet.view.plan' : 'rc.sheet.view.elevation', { scale: '1:' + scaleE }), X0, Y0 + V * sE + 8, 3, { bold: true });
+  T(o.w(el.kind === 'slab' ? 'rc.sheet.view.plan' : 'rc.sheet.view.elevation', { scale: '1:' + scaleE }), X0, Y0 + V * sE + 8, 3, { bold: true, as: { is: 'head' } });
   // outline (+ openings); MW.1506: a dapped beam's notched profile, and the corbels on a column as they stand in this view
   if (res.body.profile) P(res.body.profile.map(([x, z]) => [X0 + x * sE, Y0 + (el.h + z) * sE]), { w: 0.5, closed: true });
   else P([[X0, Y0], [X0 + U * sE, Y0], [X0 + U * sE, Y0 + V * sE], [X0, Y0 + V * sE]], { w: 0.5, closed: true });
@@ -121,7 +122,7 @@ export function elementSheet(item, o) {
   // bars: every bar projected; a slab's top mat dashed in the plan
   const place = placer();
   const labels = [];
-  const T_ = (s, x, y) => T(s, x, y, 2.4, { align: 'center', bold: true });
+  const T_ = (s, x, y, as) => T(s, x, y, 2.4, { align: 'center', bold: true, as: { is: 'mark', ...as } });
   for (const g of res.groups) {
     const dashed = el.kind === 'slab' && /^top-/.test(g.role);
     for (const pts of g.polys) P(tessellate(pts, g.rc, 3).map((p) => [ex(p), ey(p)]), { w: isTie(g.shape) ? 0.18 : 0.35, dash: dashed ? [2, 1] : null });
@@ -133,7 +134,7 @@ export function elementSheet(item, o) {
     const x = Math.min(Math.max(ex(mid), X0 + 2), X0 + U * sE - 2), y0 = ey(mid);
     const y = place(x, y0 + 1.2, o.textWidth(s, 2.2));
     if (Math.abs(y - y0) > 2) P([[x, y0], [x, y - 0.6]], { w: 0.13 });
-    T(s, x, y, 2.2, { align: 'center' });
+    T(s, x, y, 2.2, { align: 'center', as: { is: 'mark', bar: y0 } });
     labels.push(mark);
   }
   // welded mesh (MW.407): each sheet's outline, a diagonal and its mark, the lap dimensioned once each way, the cover in the notes
@@ -147,7 +148,8 @@ export function elementSheet(item, o) {
       for (const [a0, b0, a1, b1] of p.cuts || []) P([[rx(a0), ry(b0)], [rx(a1), ry(b0)], [rx(a1), ry(b1)], [rx(a0), ry(b1)]], { w: 0.3, closed: true, dash: L.face === 1 ? [2, 1] : null });
       P([[rx(u0), ry(v0)], [rx(u1), ry(v1)]], { w: 0.13, dash: L.face === 1 ? [2, 1] : null });
       const cx = rx((u0 + u1) / 2), cy = ry((v0 + v1) / 2), tw = o.textWidth(p.mark, 2.4);
-      if (tw < (u1 - u0) * sE && 2.4 < (v1 - v0) * sE) T_(p.mark, cx, cy - 0.8);
+      const holds = (f) => tw < (u1 - u0) * f && 2.4 < (v1 - v0) * f;   // drawn again smaller, a view keeps every mark it had
+      if (holds(1 / (o.room?.from || scaleE))) T_(p.mark, cx, cy - 0.8, { bar: cy, rect: holds(sE) ? [rx(u0), ry(v0), rx(u1), ry(v1)] : null });
       if (p.mark && !labels.includes(p.mark)) labels.push(p.mark);
     }
     const ov = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0);
@@ -155,7 +157,7 @@ export function elementSheet(item, o) {
     for (let i = 0; i < pcs.length && !(doneH && doneV); i++) for (let j = i + 1; j < pcs.length && !(doneH && doneV); j++) {
       const a = pcs[i].rect, b = pcs[j].rect, du = ov(a[0], a[2], b[0], b[2]), dv = ov(a[1], a[3], b[1], b[3]);
       if (!doneH && du > 1 && dv > Math.min(a[3] - a[1], b[3] - b[1]) * 0.9) { dimH(rx(Math.max(a[0], b[0])), rx(Math.min(a[2], b[2])), Y0 + V * sE + 14, Y0 + V * sE + 1, du, o.w('rc.sheet.mesh.lap', { len: fmt(du) })); doneH = true; }
-      else if (!doneV && dv > 1 && du > Math.min(a[2] - a[0], b[2] - b[0]) * 0.9) { dimV(ry(Math.max(a[1], b[1])), ry(Math.min(a[3], b[3])), X0 - 20, X0 - 1, dv, o.w('rc.sheet.mesh.lap', { len: fmt(dv) })); doneV = true; }
+      else if (!doneV && dv > 1 && du > Math.min(a[2] - a[0], b[2] - b[0]) * 0.9) { dimV(ry(Math.max(a[1], b[1])), ry(Math.min(a[3], b[3])), X0 - 5, X0 - 1, dv, o.w('rc.sheet.mesh.lap', { len: fmt(dv) })); doneV = true; }
     }
     meshNotes.push(o.w('rc.sheet.mesh.layer', { layer: o.w('rc.mesh.layer.' + L.key), dl: fmt(T.dL), pl: fmt(T.pL), dc: fmt(T.dC), pc: fmt(T.pC), len: fmt(T.length), wid: fmt(T.width), end: fmt(L.lapEnd), side: fmt(L.lapSide), cover: fmt(L.cover) }));
     meshNotes.push(o.w('rc.sheet.mesh.heights', { outer: fmt(L.heights.outer), inner: fmt(L.heights.inner) }));
@@ -185,15 +187,16 @@ export function elementSheet(item, o) {
   for (const m of res.marks || []) P([[ex(m.pts[0]), ey(m.pts[0])], [ex(m.pts[1]), ey(m.pts[1])]], { w: 0.3 });   // MW.501: a tick at each end of a lap, or a lap mark
   res.laps.forEach((l, i) => {
     const s = o.w('rc.sheet.lap', { len: fmt(l.provided), bar: o.barLabel(l.bar) });
-    if (!long) T(s, X0 + l.at * sE, Y0 + V * sE + 2 + (i % 3) * 2.8, 2, { align: 'center' });
-    else T(s, X0 + U * sE + 3, Y0 + Math.min(l.at, V) * sE + (i % 3) * 2.8, 2);
+    if (!long) T(s, X0 + l.at * sE, Y0 + V * sE + 2 + (i % 3) * 2.8, 2, { align: 'center', as: { is: 'lap' } });
+    else T(s, X0 + U * sE + 3, Y0 + Math.min(l.at, V) * sE + (i % 3) * 2.8, 2, { as: { is: 'lap' } });
   });
+  about.set(K.items, { view: [X0, Y0, X0 + U * sE, Y0 + V * sE], section: K.items.length });
   // section at the middle
   {
     const ns = SCALES.find((n) => secU / n <= 80 * k && secV / n <= 80 * k) || 500, ss = 1 / ns;
     const CX = S.w - 70 * Math.max(k, 1), CY = S.h / 2 + 10 * k;
     const sx = (p) => CX + (dot(sub(p, secO), secA) - secU / 2) * ss, sy = (p) => CY + (dot(sub(p, secO), secB) - secV / 2) * ss;
-    T(o.w('rc.sheet.view.section', { scale: '1:' + ns }), CX, CY + secV * ss / 2 + 8, 3, { bold: true, align: 'center' });
+    T(o.w('rc.sheet.view.section', { scale: '1:' + ns }), CX, CY + secV * ss / 2 + 8, 3, { bold: true, align: 'center', as: { is: 'head' } });
     P([[CX - secU * ss / 2, CY - secV * ss / 2], [CX + secU * ss / 2, CY - secV * ss / 2], [CX + secU * ss / 2, CY + secV * ss / 2], [CX - secU * ss / 2, CY + secV * ss / 2]], { w: 0.5, closed: true });
     const cutAt = dot(secO, secN) + 0;   // the plane through secO, normal secN
     let nearTie = null, nearD = Infinity;
@@ -233,18 +236,12 @@ export function elementSheet(item, o) {
       const f = Math.max(Math.min((bw - 6) / dr.w, (by1 - by0 - textH) / dr.h), 0.005);
       T(d.title, x0, by1 - 2, 3, { bold: true });
       lines.forEach((s, n) => T(s, x0, by1 - 7 - n * 3.4, 2.2));
-      const top = by1 - textH, X = (v) => x0 + v * f, Y = (v) => top - v * f;
-      for (const path of dr.paths) {
-        const pts = [...String(path.d).matchAll(/([ML])\s*(-?[\d.]+)[ ,](-?[\d.]+)/g)].map((m) => [X(Number(m[2])), Y(Number(m[3]))]);
-        if (pts.length > 1) P(pts, { w: path.k === 'outline' ? 0.45 : path.k === 'dim' ? 0.13 : 0.3, dash: path.k === 'crack' ? [2, 1] : null, closed: /Z\s*$/i.test(path.d) });
-      }
-      for (const c of dr.circles || []) C([X(c.cx), Y(c.cy)], Math.max(0.4, c.r * f), { fill: true });
-      for (const x of dr.texts) T(x.s, X(x.x), Y(x.y), Math.min(Math.max(22 * f, 1.5), 2.4), { align: x.a === 'middle' ? 'center' : x.a === 'end' ? 'right' : 'left' });
+      drawDetail(K, dr, x0, by1 - textH, f);
     });
   }
   // notes: cover, materials, the check list's state
   const notes = [...(item.notes || []), ...meshNotes];
-  notes.slice(0, 12).forEach((s, i) => T(s, 30, 58 * k - i * 3.6, 2.3));
+  notes.slice(0, 12).forEach((s, i) => T(s, 30, 58 * k - i * 3.6, 2.3, { as: { is: 'note' } }));
   K.frameAndTitle(title, o.w('rc.sheet.sub', { kind: kindWord, code: o.codeName }), item.n || 1, item.total || 1);
   return { w: S.w, h: S.h, paper: S.key, items: K.items, dims: K.dims, title, kind: 'rc-element', scale: scaleE, labels };
 }
@@ -336,13 +333,17 @@ export function sizeTotals(rows, barOf) {
   return { sizes, total: { count: sum('count'), m: round(sum('m'), 2), v: round(sum('v'), 3), kg: round(sum('kg'), 1) } };
 }
 
+/** What a row is used for, on as many lines as the last column needs: from 249 mm to the frame. */
+const usedLines = (r, paper, label) => wrapText(r.fit ? r.fit.marks.join(', ') : label ? label(r) : (r.roles || []).join('; '), 2.3, Math.max(20, paper.w - 11 - 249), false, safeWidth);
+/** The height of a row in steps of 9 mm: three lines of words stand in one. */
+const rowSteps = (r, used) => Math.max(r.curve ? 3 : 1, Math.ceil(used.length / 3));
 /** MW.1645: the schedule's rows over as many pages as they need; a curved or non-planar piece takes three lines. */
-export function bendingPages(rows, paper) {
+export function bendingPages(rows, paper, label) {
   const perPage = Math.max(8, Math.floor((paper.h - 110) / 9));
   const pages = [[]];
   let used = 0;
   for (const r of rows) {
-    const n = r.curve ? 3 : 1;
+    const n = rowSteps(r, usedLines(r, paper, label));
     if (used + n > perPage) { pages.push([]); used = 0; }
     pages[pages.length - 1].push(r);
     used += n;
@@ -356,7 +357,7 @@ export function bendingPages(rows, paper) {
 /** Bar-bending sheets: as many as the rows need. */
 export function bendingSheets(rows, o) {
   const k = o.paper.k || 1;
-  const pages = bendingPages([...rows, ...(o.fittings || []).map((f) => ({ fit: f }))], o.paper);
+  const pages = bendingPages([...rows, ...(o.fittings || []).map((f) => ({ fit: f }))], o.paper, o.label);
   return pages.map((page, pi) => {
     const K = sheetKit(o), { S, P, T } = K;
     const cols = [['mark', 20], ['size', 16], ['shape', 30], ['code', 12], ['a', 18], ['b', 18], ['c', 18], ['count', 14], ['cut', 20], ['total', 22], ['vol', 20], ['kg', 20], ['used', 0]];
@@ -370,22 +371,25 @@ export function bendingSheets(rows, o) {
     P([[x0, yTop - 6.5], [xEnd, yTop - 6.5]], { w: 0.25 });
     let low = yTop - 6.5;
     page.forEach((r) => {
+      const words = usedLines(r, o.paper, o.label), n = words.length, top = low, tall = 9 * rowSteps(r, words);
+      const mid = n < 2 ? top - 6 : top - (n > 3 ? tall : 9) / 2 - 0.9 + (n - 1) * 1.45;   // one line stands level with the other columns
+      const used = () => words.forEach((s, i) => T(s, xs[12] + 1, mid - i * 2.9, 2.3));
+      low = top - tall;
       if (r.fit) {   // MW.1656: fittings in rows of their own, under the bars
-        const top = low;
-        low = top - 9;
-        T(o.w('rc.sheet.fit'), xs[0] + 1, low + 3, 2.3, { bold: true });
-        T(o.barLabel(r.fit.bar), xs[1] + 1, low + 3, 2.3);
-        T(fitWords(r.fit, o), xs[2] + 1, low + 3, 2.3);
-        T(String(r.fit.count), xs[7] + 1, low + 3, 2.3);
-        T(r.fit.marks.join(', '), xs[12] + 1, low + 3, 2.3);
+        const y = top - 9;
+        T(o.w('rc.sheet.fit'), xs[0] + 1, y + 3, 2.3, { bold: true });
+        T(o.barLabel(r.fit.bar), xs[1] + 1, y + 3, 2.3);
+        T(fitWords(r.fit, o), xs[2] + 1, y + 3, 2.3);
+        T(String(r.fit.count), xs[7] + 1, y + 3, 2.3);
+        used();
         P([[x0, low], [xEnd, low]], { w: 0.13 });
         return;
       }
-      const tall = r.curve ? 27 : 9, top = low, y = top - 9;
-      low = top - tall;
+      const y = top - 9;
       const d = o.scheduleDims(r.shape, r.dims);
-      const cells = [r.mark, o.barLabel(r.bar), '', o.shapeCode(r.shape), d.A === undefined ? '' : fmt(d.A), d.B === undefined ? '' : fmt(d.B), d.C === undefined ? '' : fmt(d.C), String(r.count), fmt(r.length), (r.totalLength / 1000).toFixed(2), rowVolume(r, o.bar).toFixed(3), r.totalWeight.toFixed(1), o.label ? o.label(r) : (r.roles || []).join('; ')];
+      const cells = [r.mark, o.barLabel(r.bar), '', o.shapeCode(r.shape), d.A === undefined ? '' : fmt(d.A), d.B === undefined ? '' : fmt(d.B), d.C === undefined ? '' : fmt(d.C), String(r.count), fmt(r.length), (r.totalLength / 1000).toFixed(2), rowVolume(r, o.bar).toFixed(3), r.totalWeight.toFixed(1)];
       cells.forEach((c, i) => { if (i !== 2) T(c, xs[i] + 1, y + 3, 2.3, { bold: i === 0 }); });
+      used();
       if (r.curve) curveSketch(K, r, o, xs[2] + 1, low + 0.5, 28, tall - 1);
       else sketch(K, r.shape, xs[2] + 2, y + 0.8, 24, 7);
       P([[x0, low], [xEnd, low]], { w: 0.13 });
@@ -405,16 +409,18 @@ export function bendingSheets(rows, o) {
 
 /** MW.1514: one lapped placed bar (or the first bar of a set) drawn flat in its own plane: every piece, the laps dimensioned, its marks.
  *  item = { name, info (handbars lapInfo), groups, marks: [{ group, mark }], notes: [text] } */
-export function placedSheet(item, o) {
+export const placedSheet = (item, o) => clearSheet(drawPlaced, item, o);
+function drawPlaced(item, o) {
   const K = sheetKit(o), { S, P, T } = K, k = S.k || 1;
   const r = item.info.bars[0], line = r.line;
   const all = line.pts, V = barViews(all), outline = tessellate(all, line.rc, 6);
   const boxes = V.views.map((view) => extent(outline.map(view)));
   const roomW = S.w - 80, roomH = S.h - 150 * k - 24 * (boxes.length - 1);
   const U = Math.max(...boxes.map((b) => b.U)), H = boxes.reduce((t, b) => t + b.V, 0);
-  const scale = SCALES.find((n) => U / n <= roomW && H / n <= roomH) || SCALES[SCALES.length - 1], sc = 1 / scale;
+  const scale = o.room?.scale || SCALES.find((n) => U / n <= roomW && H / n <= roomH) || SCALES[SCALES.length - 1], sc = 1 / scale;
   // the views stacked, the first (the bar's plane, or the plane of its first legs) on top
-  const base = 70 * k + Math.max(0, (roomH - H * sc) / 2);
+  const base = o.room?.y0 ?? 70 * k + Math.max(0, (roomH - H * sc) / 2);
+  about.set(K.items, { view: [40, base, 40 + U * sc, base + H * sc + 24 * (boxes.length - 1)] });
   const places = boxes.map((b, i) => base + boxes.slice(i + 1).reduce((t, q) => t + q.V * sc + 24, 0));
   const onto = (i) => (p) => { const q = V.views[i](p); return [40 + (q[0] - boxes[i].u0) * sc, places[i] + (q[1] - boxes[i].v0) * sc]; };
   const title = item.name + ' — ' + o.w('rc.sheet.title');
@@ -422,7 +428,7 @@ export function placedSheet(item, o) {
   const labels = [], markOf = new Map((item.marks || []).map((m) => [m.group, m.mark]));
   V.views.forEach((_, i) => {
     const at = onto(i);
-    T(o.w(V.space ? (i ? 'rc.sheet.view.square' : 'rc.sheet.view.first') : 'rc.sheet.view.elevation', { scale: '1:' + scale }), 40, places[i] + boxes[i].V * sc + 14, 3, { bold: true });
+    T(o.w(V.space ? (i ? 'rc.sheet.view.square' : 'rc.sheet.view.first') : 'rc.sheet.view.elevation', { scale: '1:' + scale }), 40, places[i] + boxes[i].V * sc + 14, 3, { bold: true, as: { is: 'head' } });
     r.pieces.forEach((pc, j) => {
       // side by side: the second bar of each lap is drawn beside the first, at least 0.8 mm apart on paper
       const q = draw === 'side' && j % 2 && !pc.cranked ? besidePiece(pc, line, Math.max(db, 0.8 * scale), 'plane', r.laps[j - 1]?.at, (o.lapArc ?? 20) * db) : pc;
@@ -439,19 +445,19 @@ export function placedSheet(item, o) {
   const place = placer();
   r.laps.forEach((l) => {
     const [x, y] = at(pointAt(line, l.at).p), s = o.w('rc.sheet.lap', { len: fmt(l.len), bar: o.barLabel(item.groups[0].bar) }) + ' @ ' + fmt(l.at);
-    T(s, x, place(x, y + 4, o.textWidth(s, 2.2)), 2.2, { align: 'center' });
+    T(s, x, place(x, y + 4, o.textWidth(s, 2.2)), 2.2, { align: 'center', as: { is: 'mark' } });
   });
   r.pieces.forEach((pc) => {
     const g = item.groups.find((q) => Math.abs(q.length - pc.length) < 0.5 && q.shape === pc.shape && q.pieceAt === r.pieces.indexOf(pc));
     const mark = (g && markOf.get(g)) || '';
     const [x, y] = at(pointAt(line, (pc.s0 + pc.s1) / 2).p), s = (mark ? mark + '  ' : '') + fmt(pc.length);
-    T(s, x, place(x, y - 4, o.textWidth(s, 2.4)), 2.4, { align: 'center', bold: true });
+    T(s, x, place(x, y - 4, o.textWidth(s, 2.4)), 2.4, { align: 'center', bold: true, as: { is: 'mark' } });
     if (mark) labels.push(mark);
   });
   // MW.1645: the radius at each curved corner, when the bar has its own
   if (Array.isArray(line.rc)) for (const b of line.bends) {
     const [x, y] = at(pointAt(line, (b.s0 + b.s1) / 2).p), s = 'R ' + fmt(b.r);
-    T(s, x, place(x, y + 9, o.textWidth(s, 2.2)), 2.2, { align: 'center' });
+    T(s, x, place(x, y + 9, o.textWidth(s, 2.2)), 2.2, { align: 'center', as: { is: 'mark' } });
     K.dims.push({ dir: 'r', value: Math.round(b.r), label: s });
   }
   // MW.1656: the hooks and cranks in words, and the fittings' bodies
@@ -463,9 +469,9 @@ export function placedSheet(item, o) {
     const c = (s, t) => [x + u[0] * s - u[1] * t, y + u[1] * s + u[0] * t];
     const s0 = f.kind === 'threaded' ? -lg : f.kind === 'coupler' ? -lg / 2 : 0;
     P([c(s0, -half), c(s0 + lg, -half), c(s0 + lg, half), c(s0, half), c(s0, -half)], { w: 0.25 });
-    T(fitWords(f, o), x, y - half - 3, 2.2, { align: 'center' });
+    T(fitWords(f, o), x, y - half - 3, 2.2, { align: 'center', as: { is: 'mark' } });
   }
-  (item.notes || []).forEach((n, i) => T(n, 40, 60 - i * 4, 2.6));
+  (item.notes || []).forEach((n, i) => T(n, 40, 60 - i * 4, 2.6, { as: { is: 'note' } }));
   K.frameAndTitle(title, '', item.n, item.total);
   return { w: S.w, h: S.h, paper: S.key, items: K.items, dims: K.dims, title, kind: 'rc-element', scale, labels };
 }
