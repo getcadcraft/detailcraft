@@ -110,6 +110,41 @@
   "set.paper.custom-h": "Altura de la hoja personalizada (mm)",
   "set.paper.custom-pick": "Tamaño personalizado (los cuadros de abajo)",
   "set.paper.hint": "Los planos y los planos de taller se hacen en esta hoja: horizontal, vertical o de tamaño personalizado. Una hoja más grande dibuja a mayor escala; el texto conserva su tamaño. Las ventanas Planos y Plano de taller también pueden cambiarlo.",
+  "set.setup.legend": "Archivo de configuración de hojas",
+  "set.setup.save": "Guardar configuración de hojas",
+  "set.setup.load": "Cargar configuración de hojas…",
+  "set.setup.use": "Usar esta configuración",
+  "set.setup.cancel": "Cancelar",
+  "set.setup.back": "Volver a la configuración anterior",
+  "set.setup.hint": "Los ajustes de los planos en un archivo pequeño, para un compañero u otra computadora: tamaño de hoja, cuadro de datos, cotas, unidades, nombres de capas, nombres de varilla, y el nombre y la dirección de su oficina. «Drawn by» (quién dibuja) no va en él: cada persona escribe el suyo.",
+  "set.setup.file": "Configuración de hojas de DetailCraft",
+  "set.setup.saved": "Configuración de hojas guardada: {file}",
+  "set.setup.ask": {
+    "one": "«{file}» cambia {n} ajuste. Nada cambia hasta que elija Usar esta configuración.",
+    "other": "«{file}» cambia {n} ajustes. Nada cambia hasta que elija Usar esta configuración."
+  },
+  "set.setup.redraw": "Después todas las hojas se vuelven a hacer con ellos, así que las hojas ya emitidas pueden aparecer como cambiadas.",
+  "set.setup.change": "{what}: ahora «{from}», después «{to}».",
+  "set.setup.same": "«{file}» no tiene nada que cambiar aquí.",
+  "set.setup.bad": "Se quedan como están, porque esta versión no conoce el valor del archivo: {list}.",
+  "set.setup.unknown": {
+    "one": "{n} entrada del archivo no es un ajuste de hojas de esta versión y se omitió.",
+    "other": "{n} entradas del archivo no son ajustes de hojas de esta versión y se omitieron."
+  },
+  "set.setup.done": {
+    "one": "Configuración de hojas cargada: {n} ajuste cambiado.",
+    "other": "Configuración de hojas cargada: {n} ajustes cambiados."
+  },
+  "set.setup.back-done": {
+    "one": "{n} ajuste está de nuevo como antes del archivo.",
+    "other": "{n} ajustes están de nuevo como antes del archivo."
+  },
+  "set.setup.not": "«{file}» no es una configuración de hojas de DetailCraft. No se cambió nada.",
+  "set.setup.newer": "«{file}» es de un DetailCraft más reciente. No se cambió nada: actualice DetailCraft para cargarla.",
+  "set.setup.on": "activado",
+  "set.setup.off": "desactivado",
+  "set.setup.empty": "(vacío)",
+  "set.setup.office": "Nombre y dirección de la oficina",
   "dwg.paper.label": "Tamaño de hoja",
   "dwg.paper.title": "Tamaño de hoja: los planos se vuelven a hacer en ella",
   "dwg.paper.set": "Los planos y planos de taller ahora van en {paper}.",

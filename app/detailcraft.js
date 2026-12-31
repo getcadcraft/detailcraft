@@ -58,6 +58,7 @@ import { sampleModel } from './sample.js';
 import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey, customKey, paperOf } from './paper.js';
 import { membersOf, connKind } from './connections.js';
 import { DIM_DEFAULTS, cleanDims } from './dim-style.js';   // how the drawings are dimensioned
+import { mountSheetSetup } from './sheet-setup-ui.js';   // the settings about sheets as a file
 import { paramsFor } from './dim-adjust.js';
 import { phaseReport, reportTables } from './report.js';
 import { getHost } from "./host.js";
@@ -529,6 +530,7 @@ async function start(root) {
     const sz = paperOf(ST.settings.paper);   // the custom size boxes start from the sheet chosen
     for (const [n, v] of [['dcPaperW', sz.w], ['dcPaperH', sz.h]]) if (q(n)) q(n).value = String(Math.round(v));
     officeFill(ST.settings.office, q, document.activeElement);
+    ST.sheetSetup?.refresh();
   }
   /** A sheet-size list (Settings, the Drawings and Shop drawing dialogs): the standard sheets, a custom size when it is the one chosen,
    * and in Settings (pick) an entry that takes the size typed in its boxes. */
@@ -546,6 +548,13 @@ async function start(root) {
     if (k === 'sheetUnits') { setSheetUnits(v); renderReport(); }
     syncSettingsForm();
     if (say) print(say);
+  }
+  /** A whole set of settings at once (a sheet set-up file, sheet-setup-ui.js). Only its units and its rebar names and codes show outside the drawing windows. */
+  function takeSettings(next) {
+    ST.settings = next;
+    persistSettings();
+    setSheetUnits(next.sheetUnits);
+    renderProps(); renderReport(); syncSettingsForm();
   }
   /** Settings changed elsewhere (another tab, or before the dialog opened): take them, re-applying only what moved. */
   function reloadSettings() {
@@ -593,6 +602,7 @@ async function start(root) {
     settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); ST.titleForm?.render(); });
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
+    ST.sheetSetup = mountSheetSetup({ dlg: settingsDlg, settings: () => ST.settings, take: takeSettings, download: (...a) => download(...a), print: (s) => print(s) });
   }
   window.addEventListener('storage', (e) => {
     if (e.key === SET_KEY) reloadSettings();
