@@ -10,6 +10,7 @@ import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { readNum, readCount } from './numtext.js';
 import { sectionsCsv } from './csv.js';
+import { localDay } from './local-date.js';
 import { panelOf, cutList, nestPanels, panelSvg, panelProblems, cleanPanelSpec, newPanelId, placePanel, panelsPdf, TIMBER, STEEL, WALL_DEFAULTS, FLOOR_DEFAULTS, ROOF_DEFAULTS } from './framing.js';
 
 const FIELDS = {
@@ -77,7 +78,7 @@ export function mountFraming(app) {
   async function savePdf() {
     const list = panels();
     if (!list.length) return;
-    const r = await panelsPdf(list.map(built), { names: list.map(nameOf), project: model().state.name, words: pdfWords(), title: t('frm.title'), date: new Date().toISOString().slice(0, 10) });
+    const r = await panelsPdf(list.map(built), { names: list.map(nameOf), project: model().state.name, words: pdfWords(), title: t('frm.title'), date: localDay() });
     app.download(app.safeName() + ' ' + t('frm.file') + '.pdf', r.bytes, 'application/pdf');
     app.print(t('frm.saved.pdf', { n: list.length }));
   }

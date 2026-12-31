@@ -20,6 +20,7 @@ import { elementSheet, bendingSheets, bendingPages, placedSheet } from './rc/she
 import { tw } from './curved-words.js';   // MW.1645
 import { textWidth } from './pdf.js';
 import { paperOf, paperName } from './paper.js';
+import { localDay } from './local-date.js';
 import { modelRef } from './drawings.js';
 
 const mm = (v) => String(Math.round(v));
@@ -464,7 +465,7 @@ export function mountRc(app) {
     const rb = app.rb(), sch = app.schedule();
     const size = paperOf(app.paper()), paper = size.upright || size.family === 'custom' ? { ...size, key: paperName(size.key) } : size;
     const ref = modelRef(S());
-    const date = new Date().toISOString().slice(0, 10);
+    const date = localDay();
     const s = rb.settings;
     const base = { paper, textWidth, w: (k, v) => tw(k, v), lapArc: s.lapArc ?? 20, model: S().name, ref, date, bar: barOf, barLabel: app.barLabel, shapeCode: app.shapeCode, scheduleDims: app.scheduleDims, codeName: t('rc.code.' + s.code) };
     const items = rb.items.filter((it) => !only || it.el.id === only);

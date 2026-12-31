@@ -40,6 +40,7 @@ import { formed as formedAt, turnAt as foldAt, sideLoop } from './bend.js';   //
 import { holeSpot } from './drawings.js';
 import { stepString as S } from './ifc/step.js';   // 0.11 PERF.73: one copy of the string token
 import { slotDir, slotLoop, wallOf } from './slot.js';
+import { localStamp } from './local-date.js';
 
 const B64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
 
@@ -494,7 +495,7 @@ export function writeIfc(state, built, marks, schedule, { name = state.name || '
     w.add('IFCRELDEFINESBYPROPERTIES(' + S(seed('ardp' + key)) + ',$,$,$,(' + el + '),' + set + ')');
   }
 
-  const stamp = now.toISOString().slice(0, 19);
+  const stamp = localStamp(now);
   const header = [
     'ISO-10303-21;', 'HEADER;',
     "FILE_DESCRIPTION(('ViewDefinition [ReferenceView_V1.2]'),'2;1');",
