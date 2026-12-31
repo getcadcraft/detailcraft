@@ -160,7 +160,7 @@ for (const ownOk of [false, true]) {   // pressed three times before the server 
 const { createDocInfo } = await import(pathToFileURL(path.join(REPO, 'public_html/assets/scripts/docinfo.js')).href);
 let clock = 1e12, saver = null, desks = [];
 const read = (j) => desks.find((d) => j && d.m.state.docinfo === j)?.info.load(j);
-Object.assign(globalThis, { window: globalThis, document: { addEventListener() {} }, ccDocInfo: { attach() {}, registerTools() {}, load: read, info: { load: read }, save: () => (saver.info.empty() ? null : (saver.info.stamp(saver.name), saver.info.save())) } });
+Object.assign(globalThis, { window: globalThis, addEventListener() {}, document: { addEventListener() {} }, ccDocInfo: { attach() {}, registerTools() {}, load: read, info: { load: read, on() {} }, save: () => (saver.info.empty() ? null : (saver.info.stamp(saver.name), saver.info.save())) } });
 const { mountDetailShell } = await mod('shell-mount.js');
 const WRITTEN = (() => { const i = createDocInfo({ now: () => ++clock }); i.set({ title: 'Hall', author: 'Ana' }, { by: 'Ana' }); return i.save(); })();
 const NAMED = JSON.stringify({ ...JSON.parse(START), docinfo: WRITTEN });
