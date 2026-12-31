@@ -1217,11 +1217,11 @@ export function buildSplice(conn, ctx) {
   if (!A || !B) return { problems: [t('conn.err.part-missing')] };
   if (A.profile.kind !== 'I' || B.profile.kind !== 'I') return { problems: [t('conn.err.sp-i')] };
   const ap = A.profile, bpf = B.profile;
-  // two sizes of one depth series (a lighter column over a heavier one): the plates bear on the deeper piece and the bigger web,
-  // the other gets fillers (packs) as thick as half the difference, under its flange plates and on both sides of its web
+  // two sizes of one depth series (a lighter column over a heavier one): on each side the flange plate bears on the flange that stands out
+  // further and the other piece is packed up to it; the web plates bear on the bigger web, with fillers on both sides of the other
   if (Math.abs(ap.d - bpf.d) > SPLICE_DEPTH_MAX) return { problems: [t('conn.err.sp-depths', { max: num(SPLICE_DEPTH_MAX) })] };
-  const dMax = Math.max(ap.d, bpf.d), bfMin = Math.min(ap.bf, bpf.bf), twMax = Math.max(ap.tw, bpf.tw);
-  const fillF = (q) => Math.round((dMax - q.d) / 2 * 10) / 10, fillW = (q) => Math.round((twMax - q.tw) / 2 * 10) / 10;   // per side, to 0.1 mm as the plate's name gives it
+  const bfMin = Math.min(ap.bf, bpf.bf), twMax = Math.max(ap.tw, bpf.tw);
+  const tenth = (v) => Math.round(v * 10) / 10, fillW = (q) => tenth((twMax - q.tw) / 2);   // a filler to 0.1 mm, as its plate's name gives it
   const J = A.m[conn.aEnd];
   const ax = A.frame.x, out_ = conn.aEnd === 'end' ? ax : mul(ax, -1);          // from a, across the joint, into b
   const bAx = B.frame.x;
@@ -1230,12 +1230,15 @@ export function buildSplice(conn, ctx) {
   const dJ = sub(B.m[bNear], J);
   if (len(sub(dJ, mul(ax, dot(dJ, ax)))) > TOL || len(dJ) > 50) return { problems: [t('conn.err.sp-line')] };
   const problems = [];
-  // b turned against a? (a channel's web side, a beam's top) — the section axes must agree
-  if (dot(A.frame.v, B.frame.v) < 0.9999 || Math.abs(A.voff - B.voff) > 0.5) problems.push(t('conn.warn.sp-turned'));
+  // b turned against a? (a channel's web side, a beam's top) — the section axes and the reference line must agree
+  const alike = dot(A.frame.v, B.frame.v) >= 0.9999 && Math.sign(A.voff) === Math.sign(B.voff);
+  if (!alike) problems.push(t('conn.warn.sp-turned'));
   const U = A.frame.u, V = A.frame.v;
+  // b's middle above a's: two depths set out by top (or bottom) of steel are flush there, not on one middle. Not alike: all about a.
+  const rise = alike ? B.voff - A.voff : 0;
   const mid = add(J, mul(out_, dot(dJ, out_) / 2));                                 // the middle of the joint
   const W = (s, u, v) => add(mid, add(mul(out_, s), add(mul(U, u), mul(V, v + A.voff))));
-  const d2 = dMax / 2, gap = p.jointGap;
+  const gap = p.jointGap;
   const setbacks = [{ member: conn.a, end: conn.aEnd, by: Math.max(0, gap / 2 - dot(dJ, out_) / 2) }, { member: conn.b, end: bNear, by: Math.max(0, gap / 2 - dot(dJ, out_) / 2) }];
   const plates = [], holes = [], bolts = [];
   const plateAlong = (key, role, t_, width, length, u, v, Wdir, s0 = -length / 2, on = conn.a) => {
@@ -1251,36 +1254,41 @@ export function buildSplice(conn, ctx) {
   const nF = Math.max(1, Math.round(p.flangeRows));
   const LF = gap + 2 * (2 * p.flangeEdge + (nF - 1) * p.flangePitch);
   const gF = p.flangeGauge || bfMin - 80;
-  const sideOf = (side) => (side < 0 ? { id: conn.a, part: A, q: ap } : { id: conn.b, part: B, q: bpf });
+  const sideOf = (side) => (side < 0 ? { id: conn.a, part: A, q: ap, up: 0 } : { id: conn.b, part: B, q: bpf, up: rise });
+  let thick = Math.max(fillW(ap), fillW(bpf));   // the thickest filler
   for (const sg of [1, -1]) {
-    const pl = plateAlong(sg > 0 ? 'ft' : 'fb', t(sg > 0 ? 'conn.role.sp-flange-top' : 'conn.role.sp-flange-bottom'), p.flangeT, bfMin, LF, 0, sg * (d2 + p.flangeT / 2), U);
+    const reach = (side) => sideOf(side).q.d / 2 + sg * sideOf(side).up;   // from a's middle out to that piece's flange face
+    const seat = Math.max(reach(-1), reach(1));   // the plate bears on the flange that stands out further
+    const pl = plateAlong(sg > 0 ? 'ft' : 'fb', t(sg > 0 ? 'conn.role.sp-flange-top' : 'conn.role.sp-flange-bottom'), p.flangeT, bfMin, LF, 0, sg * (seat + p.flangeT / 2), U);
     for (const side of [-1, 1]) {
-      const { id, part, q } = sideOf(side), f = fillF(q);
-      // a filler under the plate on the shallower piece, from the joint's edge to the plate's end
-      const fl = f >= FILLER_MIN ? plateAlong((sg > 0 ? 'ft' : 'fb') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, bfMin, LF / 2 - gap / 2, 0, sg * (q.d / 2 + f / 2), U, side < 0 ? -LF / 2 : gap / 2, id) : null;
+      const { id, part, q } = sideOf(side), own = reach(side), f = tenth(seat - own);
+      // a filler under the plate on the piece whose flange stands back, from the joint's edge to the plate's end
+      const fl = f >= FILLER_MIN ? plateAlong((sg > 0 ? 'ft' : 'fb') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, bfMin, LF / 2 - gap / 2, 0, sg * (own + f / 2), U, side < 0 ? -LF / 2 : gap / 2, id) : null;
+      if (fl) thick = Math.max(thick, f);
       const grip = q.tf + p.flangeT + (fl ? f : 0), bl = ceil5(grip + p.allowance);
       for (let i = 0; i < nF; i++) for (const gu of [-gF / 2, gF / 2]) {
         const sx = side * (gap / 2 + p.flangeEdge + i * p.flangePitch);
-        holes.push({ target: id, world: W(sx, gu, sg * (q.d / 2 - q.tf / 2)), face: faceOf(part, mul(V, sg)), d: p.hole });
-        holes.push({ target: pl.key, world: W(sx, gu, sg * (d2 + p.flangeT / 2)), face: 'plate', d: p.hole });
-        if (fl) holes.push({ target: fl.key, world: W(sx, gu, sg * (q.d / 2 + f / 2)), face: 'plate', d: p.hole });
-        bolts.push({ conn: conn.id, d: p.boltD, length: bl, grip, grade: p.grade, head: W(sx, gu, sg * (d2 + p.flangeT)), axis: mul(V, -sg), kind: 'BOLT' });
+        holes.push({ target: id, world: W(sx, gu, sg * (own - q.tf / 2)), face: faceOf(part, mul(V, sg)), d: p.hole });
+        holes.push({ target: pl.key, world: W(sx, gu, sg * (seat + p.flangeT / 2)), face: 'plate', d: p.hole });
+        if (fl) holes.push({ target: fl.key, world: W(sx, gu, sg * (own + f / 2)), face: 'plate', d: p.hole });
+        bolts.push({ conn: conn.id, d: p.boltD, length: bl, grip, grade: p.grade, head: W(sx, gu, sg * (seat + p.flangeT)), axis: mul(V, -sg), kind: 'BOLT' });
       }
     }
   }
-  // web plates: both sides of the web, between the fillets
-  const clear = Math.min(ap.d - 2 * (ap.tf + (ap.r || 0)), bpf.d - 2 * (bpf.tf + (bpf.r || 0)));
+  // web plates: both sides of the web, between the fillets of both pieces (vw: the middle of that clear height, from a's middle)
+  const half = (q) => q.d / 2 - q.tf - (q.r || 0);
+  const lo = Math.max(-half(ap), rise - half(bpf)), hi = Math.min(half(ap), rise + half(bpf)), clear = hi - lo, vw = (lo + hi) / 2;
   const nW = Math.max(1, Math.round(p.webRows)), cW = Math.max(1, Math.round(p.webCols));
   const HW = p.webH || Math.floor((clear - 20) / 5) * 5;
   const LW = gap + 2 * (2 * p.webEdge + (cW - 1) * p.webPitchX);
   const wps = [];
-  for (const sg of [1, -1]) wps.push(plateAlong(sg > 0 ? 'w1' : 'w2', t('conn.role.sp-web'), p.webT, HW, LW, sg * (twMax / 2 + p.webT / 2), 0, V));
+  for (const sg of [1, -1]) wps.push(plateAlong(sg > 0 ? 'w1' : 'w2', t('conn.role.sp-web'), p.webT, HW, LW, sg * (twMax / 2 + p.webT / 2), vw, V));
   for (const side of [-1, 1]) {
     const { id, q } = sideOf(side), f = fillW(q);
-    const fls = f >= FILLER_MIN ? [1, -1].map((sg) => plateAlong('w' + (sg > 0 ? '1' : '2') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, HW, LW / 2 - gap / 2, sg * (q.tw / 2 + f / 2), 0, V, side < 0 ? -LW / 2 : gap / 2, id)) : [];
+    const fls = f >= FILLER_MIN ? [1, -1].map((sg) => plateAlong('w' + (sg > 0 ? '1' : '2') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, HW, LW / 2 - gap / 2, sg * (q.tw / 2 + f / 2), vw, V, side < 0 ? -LW / 2 : gap / 2, id)) : [];
     const gripW = q.tw + 2 * p.webT + (fls.length ? 2 * f : 0), blW = ceil5(gripW + p.allowance);
     for (let j = 0; j < cW; j++) for (let i = 0; i < nW; i++) {
-      const sx = side * (gap / 2 + p.webEdge + j * p.webPitchX), v = ((nW - 1) / 2 - i) * p.webPitch;
+      const sx = side * (gap / 2 + p.webEdge + j * p.webPitchX), v = vw + ((nW - 1) / 2 - i) * p.webPitch;
       holes.push({ target: id, world: W(sx, 0, v), face: 'web', d: p.hole });
       for (const [k, pl] of wps.entries()) holes.push({ target: pl.key, world: W(sx, (k === 0 ? 1 : -1) * (twMax / 2 + p.webT / 2), v), face: 'plate', d: p.hole });
       for (const [k, fl] of fls.entries()) holes.push({ target: fl.key, world: W(sx, (k === 0 ? 1 : -1) * (q.tw / 2 + f / 2), v), face: 'plate', d: p.hole });
@@ -1297,7 +1305,6 @@ export function buildSplice(conn, ctx) {
   if ((bfMin - gF) / 2 < enEdge(1.2, p.boltD, d0)) problems.push(t('conn.warn.sp-gauge-edge', { e: num((bfMin - gF) / 2), min: num(1.2 * d0) }));
   if (gF / 2 - d0 / 2 < Math.max(ap.tw / 2 + (ap.r || 0), bpf.tw / 2 + (bpf.r || 0))) problems.push(t('conn.warn.sp-gauge-web'));
   // AISC 360 J5.2: a filler over 6 mm (1/4 in.) under bolts lowers their shear strength unless it is developed; the engineer decides
-  const thick = Math.max(fillF(ap), fillF(bpf), fillW(ap), fillW(bpf));
   if (thick > FILLER_THICK) problems.push(t('conn.warn.sp-filler', { t: num(thick) }));
   if (HW > clear + 1e-6) problems.push(t('conn.warn.sp-web-deep', { h: num(HW), clear: num(clear) }));
   if ((nW - 1) * p.webPitch + 2 * 1.2 * d0 > HW + 1e-6) problems.push(t('conn.warn.sp-web-rows'));
