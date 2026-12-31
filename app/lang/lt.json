@@ -5,33 +5,33 @@
   "tool.select.how": "Spustelėkite detalę, kad ją pasirinktumėte; Shift+spustelėjimas prideda arba atima. Vilkite langą plane ar fasade (3D rodinyje – Shift+vilkimas): į dešinę paima tai, kas visiškai telpa, į kairę – tai, ką langas liečia.",
   "sel.window.none": "Lango viduje nėra nieko visiškai. Vilkite į kairę kirtimo langui: jis paims tai, ką paliečia.",
   "sel.window.got": {
-    "one": "Pasirinktas 1 daiktas, visiškai esantis lange.",
+    "one": "Pasirinktas {n} daiktas, visiškai esantis lange.",
     "few": "Pasirinkti {n} daiktai, visiškai esantys lange.",
     "many": "Pasirinkta {n} daiktų, visiškai esančių lange.",
     "other": "Pasirinkta {n} daiktų, visiškai esančių lange."
   },
   "sel.crossing.none": "Kirtimo langas nieko nepaliečia.",
   "sel.crossing.got": {
-    "one": "Pasirinktas 1 daiktas, kurį paliečia kirtimo langas.",
+    "one": "Pasirinktas {n} daiktas, kurį paliečia kirtimo langas.",
     "few": "Pasirinkti {n} daiktai, kuriuos paliečia kirtimo langas.",
     "many": "Pasirinkta {n} daiktų, kuriuos paliečia kirtimo langas.",
     "other": "Pasirinkta {n} daiktų, kuriuos paliečia kirtimo langas."
   },
   "sel.total": {
-    "one": "Iš viso pasirinktas 1.",
+    "one": "Iš viso pasirinktas {n}.",
     "few": "Iš viso pasirinkti {n}.",
     "many": "Iš viso pasirinkta {n}.",
     "other": "Iš viso pasirinkta {n}."
   },
   "sel.window.cancel": "Pasirinkimo langas atmestas.",
   "what.members": {
-    "one": "1 elementas",
+    "one": "{n} elementas",
     "few": "{n} elementai",
     "many": "{n} elemento",
     "other": "{n} elementų"
   },
   "what.footings": {
-    "one": "1 pamatas",
+    "one": "{n} pamatas",
     "few": "{n} pamatai",
     "many": "{n} pamato",
     "other": "{n} pamatų"
@@ -48,13 +48,13 @@
   "many.note": "Profilis ir padėtis taikomi sijoms, kolonoms ir įstrižainėms; storis ir plotis – plokštėms. Kiekvienas pakeitimas – vienas anuliavimo žingsnis.",
   "many.undo": "Pakeitimas: {field} keliems",
   "many.done": {
-    "one": "{field} nustatytas 1 elementui.",
+    "one": "{field} nustatytas {n} elementui.",
     "few": "{field} nustatytas {n} elementams.",
     "many": "{field} nustatytas {n} elementams.",
     "other": "{field} nustatytas {n} elementams."
   },
   "many.skipped": {
-    "one": "1 pasirinktas elementas nėra tokio tipo ir liko su savo reikšmėmis.",
+    "one": "{n} pasirinktas elementas nėra tokio tipo ir liko su savo reikšmėmis.",
     "few": "{n} pasirinkti elementai nėra tokio tipo ir liko su savo reikšmėmis.",
     "many": "{n} pasirinktų elementų nėra tokio tipo ir liko su savo reikšmėmis.",
     "other": "{n} pasirinktų elementų nėra tokio tipo ir liko su savo reikšmėmis."
@@ -99,7 +99,7 @@
   "xf.done.mirror": "Atspindėta: {what}. Tinklelio linija {line}.",
   "xf.done.mirror.copy": "Nukopijuota: {what}, atspindėta. Tinklelio linija {line}.",
   "xf.note.split": {
-    "one": "1 jungtis jungia perkeltą elementą su likusiu: patikrinkite ją skiltyje Problemos.",
+    "one": "{n} jungtis jungia perkeltą elementą su likusiu: patikrinkite ją skiltyje Problemos.",
     "few": "{n} jungtys jungia perkeltus elementus su likusiais: patikrinkite jas skiltyje Problemos.",
     "many": "{n} jungčių jungia perkeltus elementus su likusiais: patikrinkite jas skiltyje Problemos.",
     "other": "{n} jungčių jungia perkeltus elementus su likusiais: patikrinkite jas skiltyje Problemos."
@@ -115,13 +115,13 @@
   "dwg.paper.title": "Lapo dydis: brėžiniai bus sudaromi iš naujo jame",
   "dwg.paper.set": "Brėžiniai ir gamybiniai brėžiniai dabar išdėstomi lape: {paper}.",
   "dwg.note": {
-    "one": "1 lapas ({paper}) sudarytas iš modelio, kaip jis yra dabar (modelio nuoroda {ref}). Pakeitus modelį, jis bus sudarytas iš naujo.",
+    "one": "{n} lapas ({paper}) sudarytas iš modelio, kaip jis yra dabar (modelio nuoroda {ref}). Pakeitus modelį, jis bus sudarytas iš naujo.",
     "few": "{n} lapai ({paper}) sudaryti iš modelio, kaip jis yra dabar (modelio nuoroda {ref}). Pakeitus modelį, jie bus sudaryti iš naujo.",
     "many": "{n} lapų ({paper}) sudaryta iš modelio, kaip jis yra dabar (modelio nuoroda {ref}). Pakeitus modelį, jie bus sudaryti iš naujo.",
     "other": "{n} lapų ({paper}) sudaryta iš modelio, kaip jis yra dabar (modelio nuoroda {ref}). Pakeitus modelį, jie bus sudaryti iš naujo."
   },
   "shop.note": {
-    "one": "{part}, 1 vnt. {paper} gulsčiai, milimetrais.",
+    "one": "{part}, {n} vnt. {paper} gulsčiai, milimetrais.",
     "few": "{part}, {n} vnt. {paper} gulsčiai, milimetrais.",
     "many": "{part}, {n} vnt. {paper} gulsčiai, milimetrais.",
     "other": "{part}, {n} vnt. {paper} gulsčiai, milimetrais."
@@ -139,13 +139,13 @@
   "dwg.nowriter": "DWG rašytuvas šioje versijoje neįkeltas. Pasirinkite DXF arba PDF.",
   "dwg.saved.one": "Lapas atsisiųstas kaip {format}, natūraliu dydžiu {paper}: 1 vienetas = 1 mm popieriuje.",
   "dwg.saved.all": {
-    "one": "1 lapas atsisiųstas kaip {format}, viename zip faile, natūraliu dydžiu {paper}: 1 vienetas = 1 mm popieriuje.",
+    "one": "{n} lapas atsisiųstas kaip {format}, viename zip faile, natūraliu dydžiu {paper}: 1 vienetas = 1 mm popieriuje.",
     "few": "{n} lapai atsisiųsti kaip {format}, viename zip faile, natūraliu dydžiu {paper}: 1 vienetas = 1 mm popieriuje.",
     "many": "{n} lapų atsisiųsta kaip {format}, viename zip faile, natūraliu dydžiu {paper}: 1 vienetas = 1 mm popieriuje.",
     "other": "{n} lapų atsisiųsta kaip {format}, viename zip faile, natūraliu dydžiu {paper}: 1 vienetas = 1 mm popieriuje."
   },
   "dxf.note.fills": {
-    "one": "1 užpildyta forma neįtraukta į DXF (R12 neturi užpildų).",
+    "one": "{n} užpildyta forma neįtraukta į DXF (R12 neturi užpildų).",
     "few": "{n} užpildytos formos neįtrauktos į DXF (R12 neturi užpildų).",
     "many": "{n} užpildytų formų neįtraukta į DXF (R12 neturi užpildų).",
     "other": "{n} užpildytų formų neįtraukta į DXF (R12 neturi užpildų)."
@@ -155,7 +155,7 @@
   "phase.show": "Rodyti vaizde: {phase}",
   "phase.name": "Etapo {n} pavadinimas",
   "phase.count": {
-    "one": "1 detalė",
+    "one": "{n} detalė",
     "few": "{n} detalės",
     "many": "{n} detalės",
     "other": "{n} detalių"
@@ -184,7 +184,7 @@
   "phase.err.max": "Daugiausia {max} etapų.",
   "phase.err.gone": "To etapo nebėra.",
   "phase.err.used": {
-    "one": "Etapas {phase} dar turi 1 detalę: pirmiausia perkelkite ją į kitą etapą.",
+    "one": "Etapas {phase} dar turi {n} detalę: pirmiausia perkelkite ją į kitą etapą.",
     "few": "Etapas {phase} dar turi {n} detales: pirmiausia perkelkite jas į kitą etapą.",
     "many": "Etapas {phase} dar turi {n} detalių: pirmiausia perkelkite jas į kitą etapą.",
     "other": "Etapas {phase} dar turi {n} detalių: pirmiausia perkelkite jas į kitą etapą."
@@ -267,13 +267,13 @@
   "rep.file": "svorio ataskaita",
   "rep.opened": "Medžiagų ir svorio ataskaita yra žemiau esančioje skiltyje Pagal etapą: ten galite atsisiųsti CSV arba PDF.",
   "rep.saved.csv": {
-    "one": "Medžiagų ir svorio ataskaita atsisiųsta (CSV, 1 etapas).",
+    "one": "Medžiagų ir svorio ataskaita atsisiųsta (CSV, {n} etapas).",
     "few": "Medžiagų ir svorio ataskaita atsisiųsta (CSV, {n} etapai).",
     "many": "Medžiagų ir svorio ataskaita atsisiųsta (CSV, {n} etapų).",
     "other": "Medžiagų ir svorio ataskaita atsisiųsta (CSV, {n} etapų)."
   },
   "rep.saved.pdf": {
-    "one": "Medžiagų ir svorio ataskaita atsisiųsta (PDF, 1 puslapis, lapas: {paper}).",
+    "one": "Medžiagų ir svorio ataskaita atsisiųsta (PDF, {n} puslapis, lapas: {paper}).",
     "few": "Medžiagų ir svorio ataskaita atsisiųsta (PDF, {n} puslapiai, lapas: {paper}).",
     "many": "Medžiagų ir svorio ataskaita atsisiųsta (PDF, {n} puslapių, lapas: {paper}).",
     "other": "Medžiagų ir svorio ataskaita atsisiųsta (PDF, {n} puslapių, lapas: {paper})."
@@ -285,19 +285,19 @@
   "clash.intro": "Randa detales, kurios įsiterpia viena į kitą: plienas į plieną ir plienas į pamatą. Detalės, kurias jungia jungtis (galinė plokštė, jos sija ir kolonos flanšas, prie kurio ji prisukta; bazinė plokštė ir jos kolona), turi susiliesti, todėl į patikrą neįtraukiamos, kaip ir varžtai bei armatūra. Tikrinti dabar žiūri rodomus etapus.",
   "clash.stale": "Modelis pakeistas nuo šios patikros: spustelėkite Tikrinti dabar dar kartą.",
   "clash.clean": {
-    "one": "Susidūrimų nėra: patikrinta 1 detalė.",
+    "one": "Susidūrimų nėra: patikrinta {parts} detalė.",
     "few": "Susidūrimų nėra: patikrintos {parts} detalės ir pamatai.",
     "many": "Susidūrimų nėra: patikrinta {parts} detalių ir pamatų.",
     "other": "Susidūrimų nėra: patikrinta {parts} detalių ir pamatų."
   },
   "clash.found": {
-    "one": "Rastas 1 susidūrimas (skirtukas Susidūrimai).",
+    "one": "Rastas {n} susidūrimas (skirtukas Susidūrimai).",
     "few": "Rasti {n} susidūrimai (skirtukas Susidūrimai).",
     "many": "Rasta {n} susidūrimų (skirtukas Susidūrimai).",
     "other": "Rasta {n} susidūrimų (skirtukas Susidūrimai)."
   },
   "clash.none": {
-    "one": "Susidūrimų nėra: patikrinta 1 detalė per {ms} ms.",
+    "one": "Susidūrimų nėra: patikrinta {parts} detalė per {ms} ms.",
     "few": "Susidūrimų nėra: patikrintos {parts} detalės ir pamatai per {ms} ms.",
     "many": "Susidūrimų nėra: patikrinta {parts} detalių ir pamatų per {ms} ms.",
     "other": "Susidūrimų nėra: patikrinta {parts} detalių ir pamatų per {ms} ms."
@@ -329,7 +329,7 @@
   "issue.one.why": "Jau išleistas ir nepakeistas nuo",
   "issue.all": {
     "=0": "Išleisti pakeistus lapus",
-    "one": "Išleisti pakeistus lapus (1)",
+    "one": "Išleisti pakeistus lapus ({n})",
     "few": "Išleisti pakeistus lapus ({n})",
     "many": "Išleisti pakeistus lapus ({n})",
     "other": "Išleisti pakeistus lapus ({n})"
@@ -342,7 +342,7 @@
   "issue.undo": "Išleisti brėžinius",
   "issue.done.one": "{number} išleistas kaip rev. {rev}.",
   "issue.done.all": {
-    "one": "1 lapas išleistas.",
+    "one": "{n} lapas išleistas.",
     "few": "{n} lapai išleisti.",
     "many": "{n} lapų išleista.",
     "other": "{n} lapų išleista."
@@ -966,7 +966,8 @@
   "sheet.edgeweld.differs": "Šio žymens detalėse krašto siūlės skiriasi: patikrinkite suvirinimų sąrašą.",
   "sheet.weld.to": "prie",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} vieta.",
     "few": "{weld}, {n} vietos.",
     "many": "{weld}, {n} vietos.",
     "other": "{weld}, {n} vietų."
@@ -1442,7 +1443,7 @@
   "app.shop.weld": "{size} mm kampinė siūlė, {where}",
   "app.shop.saved": "Gamybinis brėžinys {mark} atsisiųstas.",
   "app.shop.saved.all": {
-    "one": "Atsisiųstas 1 dirbtuvinis brėžinys, po vieną lapą kiekvienam detalės žymeniui.",
+    "one": "Atsisiųstas {n} dirbtuvinis brėžinys, po vieną lapą kiekvienam detalės žymeniui.",
     "few": "Atsisiųsti {n} dirbtuviniai brėžiniai, po vieną lapą kiekvienam detalės žymeniui.",
     "many": "Atsisiųsta {n} dirbtuvinių brėžinių, po vieną lapą kiekvienam detalės žymeniui.",
     "other": "Atsisiųsta {n} dirbtuvinių brėžinių, po vieną lapą kiekvienam detalės žymeniui."
@@ -1450,7 +1451,7 @@
   "app.shop.set-title": "Dirbtuviniai brėžiniai: {name}",
   "app.shop.file": "Dirbtuviniai brėžiniai",
   "shop.all": {
-    "one": "Atsisiųsti visus (1 lapas)",
+    "one": "Atsisiųsti visus ({n} lapas)",
     "few": "Atsisiųsti visus ({n} lapai)",
     "many": "Atsisiųsti visus ({n} lapo)",
     "other": "Atsisiųsti visus ({n} lapų)"
@@ -1502,7 +1503,7 @@
   "app.endplate.skew": "Ši sija su kolona susiliečia kampu arba yra nuožulni: galinės plokštės įrengiamos statmenoms, horizontalioms jungtims. Naudokite Šlyties plokštes.",
   "app.undo.sheartabs": "Pridėti šlyties plokštes",
   "app.sheartab.added": {
-    "one": "Pridėta 1 šlyties plokštė. Pasirinkite ją, kad pakeistumėte plokštę, varžtus ir siūlę; Panašūs nukopijuoja ją į panašias jungtis.",
+    "one": "Pridėta {n} šlyties plokštė. Pasirinkite ją, kad pakeistumėte plokštę, varžtus ir siūlę; Panašūs nukopijuoja ją į panašias jungtis.",
     "few": "Pridėtos {n} šlyties plokštės. Pasirinkite vieną, kad pakeistumėte plokštę, varžtus ir siūlę; Panašūs nukopijuoja ją į panašias jungtis.",
     "many": "Pridėta {n} šlyties plokščių. Pasirinkite vieną, kad pakeistumėte plokštę, varžtus ir siūlę; Panašūs nukopijuoja ją į panašias jungtis.",
     "other": "Pridėta {n} šlyties plokščių. Pasirinkite vieną, kad pakeistumėte plokštę, varžtus ir siūlę; Panašūs nukopijuoja ją į panašias jungtis."
@@ -1582,7 +1583,8 @@
   "tpl.use": "Naudoti šabloną",
   "tpl.none": "Šio tipo jungtims šablonų nėra",
   "tpl.apply": {
-    "one": "Naudoti šioje jungtyje",
+    "=1": "Naudoti šioje jungtyje",
+    "one": "Naudoti {n} jungtyje",
     "few": "Naudoti šiose {n} jungtyse",
     "many": "Naudoti {n} jungčių",
     "other": "Naudoti {n} jungties"
@@ -1675,7 +1677,7 @@
   "app.k.piece-a": "Pirmas gabalas",
   "app.k.piece-b": "Antras gabalas",
   "app.splice.added2": {
-    "one": "Pridėtas 1 sujungimas. Pasirinkite jį, kad pakeistumėte plokštes ir varžtus; Panašūs nukopijuoja jį į panašias jungtis.",
+    "one": "Pridėtas {n} sujungimas. Pasirinkite jį, kad pakeistumėte plokštes ir varžtus; Panašūs nukopijuoja jį į panašias jungtis.",
     "few": "Pridėti {n} sujungimai. Pasirinkite vieną, kad pakeistumėte plokštes ir varžtus; Panašūs nukopijuoja jį į panašias jungtis.",
     "many": "Pridėta {n} sujungimų. Pasirinkite vieną, kad pakeistumėte plokštes ir varžtus; Panašūs nukopijuoja jį į panašias jungtis.",
     "other": "Pridėta {n} sujungimų. Pasirinkite vieną, kad pakeistumėte plokštes ir varžtus; Panašūs nukopijuoja jį į panašias jungtis."
@@ -1707,7 +1709,7 @@
   "page.tool.gusset.title": "Jungiamosios plokštės, kur pasirinktos įstrižainės atsiremia į kolonos ar sijos liniją: kampainiai ir plokščios juostos varžtuojami, vamzdžiai įpjaunami ir suvirinami",
   "app.gusset.none": "Čia nėra laisvo įstrižainės galo: pasirinkite įstrižainę, kurios galas atsiremia į kolonos ar sijos liniją.",
   "app.gusset.added": {
-    "one": "Pridėta 1 jungiamoji plokštė. Pasirinkite ją, kad pakeistumėte plokštę, varžtus ir tarpą; Panašūs nukopijuoja ją į panašius įstrižainių galus.",
+    "one": "Pridėta {n} jungiamoji plokštė. Pasirinkite ją, kad pakeistumėte plokštę, varžtus ir tarpą; Panašūs nukopijuoja ją į panašius įstrižainių galus.",
     "few": "Pridėtos {n} jungiamosios plokštės. Pasirinkite vieną, kad pakeistumėte plokštę, varžtus ir tarpą; Panašūs nukopijuoja ją į panašius įstrižainių galus.",
     "many": "Pridėta {n} jungiamųjų plokščių. Pasirinkite vieną, kad pakeistumėte plokštę, varžtus ir tarpą; Panašūs nukopijuoja ją į panašius įstrižainių galus.",
     "other": "Pridėta {n} jungiamųjų plokščių. Pasirinkite vieną, kad pakeistumėte plokštę, varžtus ir tarpą; Panašūs nukopijuoja ją į panašius įstrižainių galus."
@@ -1746,7 +1748,7 @@
   "app.stair.blondel": "2 × pakyla + įstūpis",
   "app.stair.props-note": "Laipteliai ir dešinė kosė suvirinti prie kairės kosės: laiptai – vienas surinkimas. Kosių galų pjūviai prie aukštų nemodeliuojami.",
   "app.count.stairs": {
-    "one": "1 laiptas",
+    "one": "{n} laiptas",
     "few": "{n} laiptai",
     "many": "{n} laiptų",
     "other": "{n} laiptų"
@@ -1925,7 +1927,7 @@
   "plant.prob.cage-alone": "Vien narvas šioms kopėčioms šiame aukštyje neatitinka taisyklių rinkinio.",
   "sel.fence.none": "Tvora nekerta nieko.",
   "sel.fence.got": {
-    "one": "Pasirinktas 1 objektas, kurį kerta tvora.",
+    "one": "Pasirinktas {n} objektas, kurį kerta tvora.",
     "few": "Pasirinkti {n} objektai, kuriuos kerta tvora.",
     "many": "Pasirinkta {n} objektų, kuriuos kerta tvora.",
     "other": "Pasirinkta {n} objektų, kuriuos kerta tvora."
@@ -1946,7 +1948,7 @@
   "model.err.bolt": "Varžto dydis arba vieta už ribų.",
   "ifcimp.rep.holes": "Skylės ir išpjovos iš angų: {holes}; laisvi varžtai iš tvirtiklių: {bolts}.",
   "app.bolts.loose": {
-    "one": "1 laisvas varžtas iš IFC importo. Jis lieka savo vietoje, kai elementai perkeliami; jūsų pridėti sujungimai kuria savus varžtus.",
+    "one": "{n} laisvas varžtas iš IFC importo. Jis lieka savo vietoje, kai elementai perkeliami; jūsų pridėti sujungimai kuria savus varžtus.",
     "few": "{n} laisvi varžtai iš IFC importo. Jie lieka savo vietose, kai elementai perkeliami; jūsų pridėti sujungimai kuria savus varžtus.",
     "many": "{n} laisvų varžtų iš IFC importo. Jie lieka savo vietose, kai elementai perkeliami; jūsų pridėti sujungimai kuria savus varžtus.",
     "other": "{n} laisvų varžtų iš IFC importo. Jie lieka savo vietose, kai elementai perkeliami; jūsų pridėti sujungimai kuria savus varžtus."
@@ -1954,7 +1956,7 @@
   "app.btn.bolts-remove": "Pašalinti laisvus varžtus",
   "app.undo.bolts-remove": "Pašalinti laisvus varžtus",
   "app.bolts.removed": {
-    "one": "Pašalintas 1 laisvas varžtas.",
+    "one": "Pašalintas {n} laisvas varžtas.",
     "few": "Pašalinti {n} laisvi varžtai.",
     "many": "Pašalinta {n} laisvų varžtų.",
     "other": "Pašalinta {n} laisvų varžtų."
@@ -2312,7 +2314,7 @@
   "page.tool.mitre.title": "Įstrižinis sujungimas, kai du pasirinkti I formos elementai susiliečia galais kampu: abu galai pjaunami plokštuma, dalijančia kampą pusiau, su galinėmis plokštėmis, varžtais ir standikliais, jei norite",
   "app.mitre.none": "Čia laisvo įstrižinio sujungimo nėra: pasirinkite du I formos elementus, kurių galai susiliečia tame pačiame mazge kampu (Shift+spustelėjimas prideda antrą).",
   "app.mitre.added": {
-    "one": "Pridėtas 1 įstrižinis sujungimas. Pasirinkite jį, kad pakeistumėte jo pjūvį, plokštes, varžtus ir standiklius; Panašūs nukopijuoja į panašius sąnarius.",
+    "one": "Pridėtas {n} įstrižinis sujungimas. Pasirinkite jį, kad pakeistumėte jo pjūvį, plokštes, varžtus ir standiklius; Panašūs nukopijuoja į panašius sąnarius.",
     "few": "Pridėti {n} įstrižiniai sujungimai. Pasirinkite vieną, kad pakeistumėte jo pjūvį, plokštes, varžtus ir standiklius; Panašūs nukopijuoja į panašius sąnarius.",
     "many": "Pridėta {n} įstrižinių sujungimų. Pasirinkite vieną, kad pakeistumėte jo pjūvį, plokštes, varžtus ir standiklius; Panašūs nukopijuoja į panašius sąnarius.",
     "other": "Pridėta {n} įstrižinių sujungimų. Pasirinkite vieną, kad pakeistumėte jo pjūvį, plokštes, varžtus ir standiklius; Panašūs nukopijuoja į panašius sąnarius."
@@ -2374,7 +2376,8 @@
   "mitre.dlg.close": "Uždaryti",
   "mitre.dlg.joint": "{a} ir {b} susikerta {angle}° kampu; kiekvienas galas nupjautas {cut}° nuo statmens.",
   "mitre.dlg.joints": {
-    "one": "Įstrižinis jungimas taikomas vienam jungimui, rastam pasirinkime.",
+    "=1": "Įstrižinis jungimas taikomas vienam jungimui, rastam pasirinkime.",
+    "one": "Tas pats įstrižinis jungimas taikomas {n} jungimui, rastam pasirinkime.",
     "few": "Tas pats įstrižinis jungimas taikomas visiems {n} jungimams, rastiems pasirinkime.",
     "many": "Tas pats įstrižinis jungimas taikomas visiems {n} jungimams, rastiems pasirinkime.",
     "other": "Tas pats įstrižinis jungimas taikomas visiems {n} jungimams, rastiems pasirinkime."
@@ -2612,7 +2615,7 @@
   "ws.opt.title": "Keisti",
   "ws.opt.tool": "Esc baigia įrankį.",
   "ws.opt.sel": {
-    "one": "Pasirinktas 1: keiskite jį Ypatybėse.",
+    "one": "Pasirinktas {n}: keiskite jį Ypatybėse.",
     "few": "Pasirinkti {n}: keiskite juos Ypatybėse.",
     "many": "Pasirinkta {n}: keiskite juos Ypatybėse.",
     "other": "Pasirinkta {n}: keiskite juos Ypatybėse."
@@ -2715,7 +2718,7 @@
   "frame.rc.setup": "Nustatyti kaip betoną…",
   "frame.rc.undo": "Betono nustatymai",
   "frame.rc.bars": {
-    "one": "1 strypas",
+    "one": "{n} strypas",
     "few": "{n} strypai",
     "many": "{n} strypo",
     "other": "{n} strypų"
@@ -2789,7 +2792,7 @@
   "frame.eq.dir-both": "X ir Y",
   "frame.eq.case": "Seisminis {dir} ({sign} sukimas)",
   "frame.eq.made": {
-    "one": "Sudarytas 1 seisminis atvejis; pagrindo jėga {V} kN.",
+    "one": "Sudarytas {n} seisminis atvejis; pagrindo jėga {V} kN.",
     "few": "Sudaryti {n} seisminiai atvejai; pagrindo jėga {V} kN.",
     "many": "Sudaryta {n} seisminio atvejo; pagrindo jėga {V} kN.",
     "other": "Sudaryta {n} seisminių atvejų; pagrindo jėga {V} kN."
@@ -2823,7 +2826,7 @@
   "frame.eq.weights-none": "Bent vienam atvejui nustatykite koeficientą, didesnį už nulį (nuolatinė apkrova yra 1, kol nepakeisite).",
   "frame.eq.weights-err": "Svorių nepavyko apskaičiuoti: analizė dar neturi galiojančio modelio.",
   "frame.eq.weights-done": {
-    "one": "1 perdangos svoris nustatytas {total} kN iš viso; {ground} kN keliauja tiesiai į žemę.",
+    "one": "{n} perdangos svoris nustatytas {total} kN iš viso; {ground} kN keliauja tiesiai į žemę.",
     "few": "{n} perdangos svoriai nustatyti {total} kN iš viso; {ground} kN keliauja tiesiai į žemę.",
     "many": "{n} perdangos svorio nustatyta {total} kN iš viso; {ground} kN keliauja tiesiai į žemę.",
     "other": "{n} perdangų svorių nustatyta {total} kN iš viso; {ground} kN keliauja tiesiai į žemę."
@@ -3301,98 +3304,98 @@
   "frame.warn.bad-combo": "Derinys be pavadinimo praleistas.",
   "frame.warn.duplicate": "Kažkas pavadinimu {id} nurodyta du kartus; antras įrašas praleistas.",
   "frame.note.bases-fixed": {
-    "one": "1 kolonos pamatas įtvirtintas (laikomas visomis kryptimis).",
+    "one": "{n} kolonos pamatas įtvirtintas (laikomas visomis kryptimis).",
     "few": "{n} kolonų pamatai įtvirtinti (laikomi visomis kryptimis).",
     "many": "{n} kolonų pamatų įtvirtinta (laikomi visomis kryptimis).",
     "other": "{n} kolonų pamatų įtvirtinta (laikomi visomis kryptimis)."
   },
   "frame.note.bases-pinned": {
-    "one": "1 kolonos pamatas sujungtas (laikomas vietoje ir nuo sukimo, laisvai pasisukantis).",
+    "one": "{n} kolonos pamatas sujungtas (laikomas vietoje ir nuo sukimo, laisvai pasisukantis).",
     "few": "{n} kolonų pamatai sujungti (laikomi vietoje ir nuo sukimo, laisvai pasisukantys).",
     "many": "{n} kolonų pamatų sujungta (laikomi vietoje ir nuo sukimo, laisvai pasisukantys).",
     "other": "{n} kolonų pamatų sujungta (laikomi vietoje ir nuo sukimo, laisvai pasisukantys)."
   },
   "frame.note.endplate": {
-    "one": "1 sijos galas su galine plokšte yra standus.",
+    "one": "{n} sijos galas su galine plokšte yra standus.",
     "few": "{n} sijų galai su galinėmis plokštėmis yra standūs.",
     "many": "{n} sijų galų su galinėmis plokštėmis yra standūs.",
     "other": "{n} sijų galų su galinėmis plokštėmis yra standūs."
   },
   "frame.note.sheartab": {
-    "one": "1 sijos galas su kirpimo plokštele yra sujungtas vyriu.",
+    "one": "{n} sijos galas su kirpimo plokštele yra sujungtas vyriu.",
     "few": "{n} sijų galai su kirpimo plokštelėmis yra sujungti vyriu.",
     "many": "{n} sijų galų su kirpimo plokštelėmis yra sujungta vyriu.",
     "other": "{n} sijų galų su kirpimo plokštelėmis yra sujungta vyriu."
   },
   "frame.note.free-rigid": {
-    "one": "1 sijos galas be nubraižytos jungties laikomas standžiu.",
+    "one": "{n} sijos galas be nubraižytos jungties laikomas standžiu.",
     "few": "{n} sijų galai be nubraižytų jungčių laikomi standžiais.",
     "many": "{n} sijų galų be nubraižytų jungčių laikoma standžiais.",
     "other": "{n} sijų galų be nubraižytų jungčių laikoma standžiais."
   },
   "frame.note.free-pinned": {
-    "one": "1 sijos galas be nubraižytos jungties laikomas sujungtu vyriu.",
+    "one": "{n} sijos galas be nubraižytos jungties laikomas sujungtu vyriu.",
     "few": "{n} sijų galai be nubraižytų jungčių laikomi sujungti vyriu.",
     "many": "{n} sijų galų be nubraižytų jungčių laikoma sujungta vyriu.",
     "other": "{n} sijų galų be nubraižytų jungčių laikoma sujungta vyriu."
   },
   "frame.note.braces-pinned": {
-    "one": "1 įstrižinė abiejuose galuose sujungta vyriu.",
+    "one": "{n} įstrižinė abiejuose galuose sujungta vyriu.",
     "few": "{n} įstrižinės abiejuose galuose sujungtos vyriu.",
     "many": "{n} įstrižinių abiejuose galuose sujungta vyriu.",
     "other": "{n} įstrižinių abiejuose galuose sujungta vyriu."
   },
   "frame.note.braces-rigid": {
-    "one": "1 įstrižinė abiejuose galuose yra standi.",
+    "one": "{n} įstrižinė abiejuose galuose yra standi.",
     "few": "{n} įstrižinės abiejuose galuose yra standžios.",
     "many": "{n} įstrižinių abiejuose galuose yra standžios.",
     "other": "{n} įstrižinių abiejuose galuose yra standžios."
   },
   "frame.note.own-ends": {
-    "one": "1 elemento galas yra su savu atlaisvinimu.",
+    "one": "{n} elemento galas yra su savu atlaisvinimu.",
     "few": "{n} elementų galai yra su savais atlaisvinimais.",
     "many": "{n} elementų galų yra su savais atlaisvinimais.",
     "other": "{n} elementų galų yra su savais atlaisvinimais."
   },
   "frame.note.own-supports": {
-    "one": "1 atrama nustatyta rankiniu būdu.",
+    "one": "{n} atrama nustatyta rankiniu būdu.",
     "few": "{n} atramos nustatytos rankiniu būdu.",
     "many": "{n} atramų nustatyta rankiniu būdu.",
     "other": "{n} atramų nustatyta rankiniu būdu."
   },
   "frame.note.worklines": {
-    "one": "1 elementas analizuojamas pagal savo darbo ašį (be nuokrypių); plokštės, laiptai, pamatai ir varžtai nėra rėmo dalis.",
+    "one": "{n} elementas analizuojamas pagal savo darbo ašį (be nuokrypių); plokštės, laiptai, pamatai ir varžtai nėra rėmo dalis.",
     "few": "{n} elementai analizuojami pagal savo darbo ašis (be nuokrypių); plokštės, laiptai, pamatai ir varžtai nėra rėmo dalis.",
     "many": "{n} elementų analizuojama pagal savo darbo ašis (be nuokrypių); plokštės, laiptai, pamatai ir varžtai nėra rėmo dalis.",
     "other": "{n} elementų analizuojama pagal savo darbo ašis (be nuokrypių); plokštės, laiptai, pamatai ir varžtai nėra rėmo dalis."
   },
   "frame.note.steel": "Plienas: E = 200 GPa, G = 77 GPa, 7850 kg/m³ visoms markėms.",
   "frame.note.skipped": {
-    "one": "1 elementas praleistas (jo pjūvis nežinomas arba jis neturi ilgio).",
+    "one": "{n} elementas praleistas (jo pjūvis nežinomas arba jis neturi ilgio).",
     "few": "{n} elementai praleisti (jų pjūvis nežinomas arba jie neturi ilgio).",
     "many": "{n} elementų praleista (jų pjūvis nežinomas arba jie neturi ilgio).",
     "other": "{n} elementų praleista (jų pjūvis nežinomas arba jie neturi ilgio)."
   },
   "frame.note.ifc-elements": {
-    "one": "1 sija, kolona ar įstrižinė nuskaityta iš modelio su savo pjūviu.",
+    "one": "{n} sija, kolona ar įstrižinė nuskaityta iš modelio su savo pjūviu.",
     "few": "{n} sijos, kolonos ir įstrižinės nuskaitytos iš modelio su savo pjūviais.",
     "many": "{n} sijų, kolonų ir įstrižinių nuskaityta iš modelio su savais pjūviais.",
     "other": "{n} sijų, kolonų ir įstrižinių nuskaityta iš modelio su savais pjūviais."
   },
   "frame.note.ifc-snapped": {
-    "one": "1 elemento galas buvo perkeltas išilgai savo linijos į elemento, į kurį jis rėmuojasi, ašį (elementai modelyje baigiasi paviršiais).",
+    "one": "{n} elemento galas buvo perkeltas išilgai savo linijos į elemento, į kurį jis rėmuojasi, ašį (elementai modelyje baigiasi paviršiais).",
     "few": "{n} elementų galai buvo perkelti išilgai savo linijų į elementų, į kuriuos jie rėmuojasi, ašis (elementai modelyje baigiasi paviršiais).",
     "many": "{n} elementų galų buvo perkelta išilgai savo linijų į elementų, į kuriuos jie rėmuojasi, ašis (elementai modelyje baigiasi paviršiais).",
     "other": "{n} elementų galų buvo perkelta išilgai savo linijų į elementų, į kuriuos jie rėmuojasi, ašis (elementai modelyje baigiasi paviršiais)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "1 elementas turi pjūvį pateiktą tik kontūru: jo sukimo konstanta yra apytikslė.",
+    "one": "{n} elementas turi pjūvį pateiktą tik kontūru: jo sukimo konstanta yra apytikslė.",
     "few": "{n} elementai turi pjūvius pateiktus tik kontūrais: jų sukimo konstantos yra apytikslės.",
     "many": "{n} elementų turi pjūvius pateiktus tik kontūrais: jų sukimo konstantos yra apytikslės.",
     "other": "{n} elementų turi pjūvius pateiktus tik kontūrais: jų sukimo konstantos yra apytikslės."
   },
   "frame.note.ifc-not-read": {
-    "one": "1 sija, kolona ar elementas nenuskaitytas kaip tiesi ekstruzija ir nėra rėme.",
+    "one": "{n} sija, kolona ar elementas nenuskaitytas kaip tiesi ekstruzija ir nėra rėme.",
     "few": "{n} sijos, kolonos ar elementai nenuskaityti kaip tiesios ekstruzijos ir nėra rėme.",
     "many": "{n} sijų, kolonų ar elementų nenuskaityta kaip tiesių ekstruzijų ir nėra rėme.",
     "other": "{n} sijų, kolonų ar elementų nenuskaityta kaip tiesių ekstruzijų ir nėra rėme."
@@ -3427,7 +3430,7 @@
   "frame.ui.scale-used": "Įlinkiai braižomi {s} kartų didesni.",
   "frame.ui.summary": "{nodes} taškų, {members} elementų, {dofs} nežinomųjų, {ms} ms. Apkrovos žemyn {fz} kN, reakcijos aukštyn {rz} kN.",
   "frame.ui.skipped": {
-    "one": "1 elementas praleistas: {ids}.",
+    "one": "{n} elementas praleistas: {ids}.",
     "few": "{n} elementai praleisti: {ids}.",
     "many": "{n} elementų praleista: {ids}.",
     "other": "{n} elementų praleista: {ids}."
@@ -3444,7 +3447,8 @@
   "frame.ui.type-brace": "Įstrižainė",
   "frame.ui.h-loads": "Apkrovos",
   "frame.ui.load-sel": {
-    "one": "Pridedama prie pasirinkto elemento.",
+    "=1": "Pridedama prie pasirinkto elemento.",
+    "one": "Pridedama prie {n} pasirinkto elemento.",
     "few": "Pridedama prie {n} pasirinktų elementų.",
     "many": "Pridedama prie {n} pasirinktų elementų.",
     "other": "Pridedama prie {n} pasirinktų elementų."
@@ -3475,7 +3479,7 @@
   "frame.ui.load-bad-value": "Įveskite apkrovos reikšmę (ne nulį).",
   "frame.ui.load-bad-range": "Nuo ir Iki turi būti atstumai išilgai elemento, o Nuo – mažesnis nei Iki.",
   "frame.ui.load-added": {
-    "one": "Apkrova pridėta 1 elementui.",
+    "one": "Apkrova pridėta {n} elementui.",
     "few": "Apkrova pridėta {n} elementams.",
     "many": "Apkrova pridėta {n} elementų.",
     "other": "Apkrova pridėta {n} elementų."
@@ -3528,7 +3532,8 @@
   "frame.ui.undo-combo-add": "Pridėti derinį",
   "frame.ui.undo-combo-remove": "Šalinti derinį",
   "frame.ui.undo-load-add": {
-    "one": "Pridėti apkrovą",
+    "=1": "Pridėti apkrovą",
+    "one": "Pridėti {n} apkrovą",
     "few": "Pridėti {n} apkrovas",
     "many": "Pridėti {n} apkrovų",
     "other": "Pridėti {n} apkrovų"
@@ -3541,7 +3546,7 @@
   "frame.ui.continued": "(tęsinys)",
   "frame.ui.pdf-done": "Analizės ataskaita atsisiunčiama.",
   "frame.ui.pdf-missing": {
-    "one": "Analizės ataskaita atsisiunčiama. 1 simbolis, kurio PDF šriftas nepalaiko, bus spausdinamas kaip \"?\".",
+    "one": "Analizės ataskaita atsisiunčiama. {n} simbolis, kurio PDF šriftas nepalaiko, bus spausdinamas kaip \"?\".",
     "few": "Analizės ataskaita atsisiunčiama. {n} simboliai, kurių PDF šriftas nepalaiko, bus spausdinami kaip \"?\".",
     "many": "Analizės ataskaita atsisiunčiama. {n} simbolių, kurių PDF šriftas nepalaiko, bus spausdinami kaip \"?\".",
     "other": "Analizės ataskaita atsisiunčiama. {n} simbolių, kurių PDF šriftas nepalaiko, bus spausdinami kaip \"?\"."
@@ -4169,7 +4174,7 @@
   "rc.place.sheet.pass": "Patikrinimai: nė vienas iš {of} neatitinka. Turi peržiūrėti inžinierius.",
   "rc.place.sheet.fail": "Patikrinimai: {n} iš {of} neatitinka. Turi peržiūrėti inžinierius.",
   "app.count.rc": {
-    "one": "1 betono elementas",
+    "one": "{n} betono elementas",
     "few": "{n} betono elementai",
     "many": "{n} betono elemento",
     "other": "{n} betono elementų"
@@ -5226,7 +5231,8 @@
   "frame.total.share-length": "Pagal ilgį",
   "frame.total.share-equal": "Po lygiai",
   "frame.total.sel": {
-    "one": "Viena bendra jėga pasirinktam elementui.",
+    "=1": "Viena bendra jėga pasirinktam elementui.",
+    "one": "Viena bendra jėga {n} pasirinktam elementui.",
     "few": "Viena bendra jėga {n} pasirinktiems elementams.",
     "many": "Viena bendra jėga {n} pasirinkto elemento.",
     "other": "Viena bendra jėga {n} pasirinktų elementų."
@@ -5249,32 +5255,32 @@
   "frame.total.dir-gy": "išilgai Y",
   "frame.total.dir-gz": "išilgai Z (aukštyn)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} per 1 elementą, pagal ilgį",
+    "one": "{p} kN {dir} per {n} elementą, pagal ilgį",
     "few": "{p} kN {dir} per {n} elementus, pagal ilgį",
     "many": "{p} kN {dir} per {n} elemento, pagal ilgį",
     "other": "{p} kN {dir} per {n} elementų, pagal ilgį"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} per 1 elementą, po lygiai",
+    "one": "{p} kN {dir} per {n} elementą, po lygiai",
     "few": "{p} kN {dir} per {n} elementus, po lygiai",
     "many": "{p} kN {dir} per {n} elemento, po lygiai",
     "other": "{p} kN {dir} per {n} elementų, po lygiai"
   },
   "frame.total.missing": {
-    "one": "1 elementas, kurį nurodo ši apkrova, šiuo metu nėra analizėje: bendra jėga pasidalijama tarp likusių.",
+    "one": "{n} elementas, kurį nurodo ši apkrova, šiuo metu nėra analizėje: bendra jėga pasidalijama tarp likusių.",
     "few": "{n} elementai, kuriuos nurodo ši apkrova, šiuo metu nėra analizėje: bendra jėga pasidalijama tarp likusių.",
     "many": "{n} elemento, kurį nurodo ši apkrova, šiuo metu nėra analizėje: bendra jėga pasidalijama tarp likusių.",
     "other": "{n} elementų, kuriuos nurodo ši apkrova, šiuo metu nėra analizėje: bendra jėga pasidalijama tarp likusių."
   },
   "frame.total.none": "Nė vienas elementas, kurį nurodo ši apkrova, šiuo metu nėra analizėje: apkrova netaikoma.",
   "frame.total.added": {
-    "one": "Bendra jėga pridėta per 1 elementą.",
+    "one": "Bendra jėga pridėta per {n} elementą.",
     "few": "Bendra jėga pridėta per {n} elementus.",
     "many": "Bendra jėga pridėta per {n} elemento.",
     "other": "Bendra jėga pridėta per {n} elementų."
   },
   "frame.total.saved": {
-    "one": "Bendra jėga įrašyta per 1 elementą.",
+    "one": "Bendra jėga įrašyta per {n} elementą.",
     "few": "Bendra jėga įrašyta per {n} elementus.",
     "many": "Bendra jėga įrašyta per {n} elemento.",
     "other": "Bendra jėga įrašyta per {n} elementų."
@@ -5282,13 +5288,13 @@
   "frame.total.undo-add": "Pridėti bendrą jėgą",
   "frame.total.undo-edit": "Keisti bendrą jėgą",
   "frame.note.total-missing": {
-    "one": "Viena bendra jėga nurodo 1 elementą, kurio nėra analizėje: ji pasidalijama tarp likusių.",
+    "one": "Viena bendra jėga nurodo {n} elementą, kurio nėra analizėje: ji pasidalijama tarp likusių.",
     "few": "Bendros jėgos nurodo {n} elementus, kurių nėra analizėje: kiekviena pasidalijama tarp likusių.",
     "many": "Bendros jėgos nurodo {n} elemento, kurio nėra analizėje: kiekviena pasidalijama tarp likusių.",
     "other": "Bendros jėgos nurodo {n} elementų, kurių nėra analizėje: kiekviena pasidalijama tarp likusių."
   },
   "frame.note.total-none": {
-    "one": "1 bendra jėga neturi elemento analizėje ir netaikoma.",
+    "one": "{n} bendra jėga neturi elemento analizėje ir netaikoma.",
     "few": "{n} bendros jėgos neturi elementų analizėje ir netaikomos.",
     "many": "{n} bendros jėgos neturi elemento analizėje ir netaikomos.",
     "other": "{n} bendrų jėgų neturi elementų analizėje ir netaikomos."
@@ -5442,13 +5448,13 @@
   "frame.ui.am-undo-free": "Atlaisvinti analitinius mazgus",
   "frame.ui.am-undo-leave": "Neįtraukti analitinius elementus",
   "frame.note.left-out": {
-    "one": "Pasirinktinai į analizę neįtrauktas 1 elementas.",
+    "one": "Pasirinktinai į analizę neįtrauktas {n} elementas.",
     "few": "Pasirinktinai į analizę neįtraukti {n} elementai.",
     "many": "Pasirinktinai į analizę neįtraukta {n} elemento.",
     "other": "Pasirinktinai į analizę neįtraukta {n} elementų."
   },
   "frame.note.locked": {
-    "one": "1 mazgas laikomas ten, kur buvo užfiksuotas.",
+    "one": "{n} mazgas laikomas ten, kur buvo užfiksuotas.",
     "few": "{n} mazgai laikomi ten, kur buvo užfiksuoti.",
     "many": "{n} mazgo laikoma ten, kur buvo užfiksuota.",
     "other": "{n} mazgų laikoma ten, kur buvo užfiksuota."
@@ -5463,7 +5469,7 @@
   "frame.ui.am-undo-ifc": "Įrašyti analitinį modelį į IFC",
   "frame.ui.am-undo-ifc-remove": "Pašalinti analitinį modelį iš IFC",
   "frame.note.from-file": {
-    "one": "Modelis – 1 elementas, kurį IFC failas laiko analitiniu įrašu.",
+    "one": "Modelis – {n} elementas, kurį IFC failas laiko analitiniu įrašu.",
     "few": "Modelis – {n} elementai, kuriuos IFC failas laiko analitiniais įrašais.",
     "many": "Modelis – {n} elemento, kurį IFC failas laiko analitiniu įrašu.",
     "other": "Modelis – {n} elementų, kuriuos IFC failas laiko analitiniais įrašais."
@@ -5648,7 +5654,8 @@
     "other": "Iš šios programos savybių atkurta surenkamų sijų: {n} (šonkaulių gyliai abiejuose galuose ir {welds} suvirinimo dydžiai)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Viena suvirintų plokščių grupė įkelta kaip atskiros plokštės. Faile nenurodoma, kaip plokštės suvirintos ar kokio gylio sija iš jų buvo, todėl suvirinimo dydžiai ir surenkamos sijos valdikliai neatkurti: nustatykite juos iš naujo ant šonkaulio plokštės.",
+    "=1": "Viena suvirintų plokščių grupė įkelta kaip atskiros plokštės. Faile nenurodoma, kaip plokštės suvirintos ar kokio gylio sija iš jų buvo, todėl suvirinimo dydžiai ir surenkamos sijos valdikliai neatkurti: nustatykite juos iš naujo ant šonkaulio plokštės.",
+    "one": "{n} suvirintų plokščių grupė įkelta kaip atskiros plokštės. Faile nenurodoma, kaip plokštės suvirintos ar kokio gylio sija iš jų buvo, todėl suvirinimo dydžiai ir surenkamos sijos valdikliai neatkurti: nustatykite juos iš naujo ant šonkaulio plokščių.",
     "few": "{n} suvirintų plokščių grupės įkeltos kaip atskiros plokštės. Faile nenurodoma, kaip plokštės suvirintos ar kokio gylio sija iš jų buvo, todėl suvirinimo dydžiai ir surenkamos sijos valdikliai neatkurti: nustatykite juos iš naujo ant šonkaulio plokščių.",
     "many": "{n} suvirintų plokščių grupės įkeltos kaip atskiros plokštės. Faile nenurodoma, kaip plokštės suvirintos ar kokio gylio sija iš jų buvo, todėl suvirinimo dydžiai ir surenkamos sijos valdikliai neatkurti: nustatykite juos iš naujo ant šonkaulio plokščių.",
     "other": "{n} suvirintų plokščių grupių įkelta kaip atskiros plokštės. Faile nenurodoma, kaip plokštės suvirintos ar kokio gylio sija iš jų buvo, todėl suvirinimo dydžiai ir surenkamos sijos valdikliai neatkurti: nustatykite juos iš naujo ant šonkaulio plokščių."
@@ -5705,7 +5712,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5897,7 +5904,8 @@
   "frame.own.mark": "savos projektinės reikšmės",
   "frame.own.bad": "Įveskite skaičių nuo {min} iki {max} arba palikite tuščią laukelį.",
   "frame.own.dropped": {
-    "one": "Vieno elemento, kurio nebėra modelyje, savos projektinės reikšmės neįtrauktos.",
+    "=1": "Vieno elemento, kurio nebėra modelyje, savos projektinės reikšmės neįtrauktos.",
+    "one": "{n} elemento, kurio nebėra modelyje, savos projektinės reikšmės neįtrauktos.",
     "few": "{n} elementų, kurių nebėra modelyje, savos projektinės reikšmės neįtrauktos.",
     "many": "{n} elementų, kurių nebėra modelyje, savos projektinės reikšmės neįtrauktos.",
     "other": "{n} elementų, kurių nebėra modelyje, savos projektinės reikšmės neįtrauktos."
@@ -5913,13 +5921,13 @@
   "frame.des.own-defl": "įlinkio riba L/{v}",
   "app.props.place.bar": "Dėti strypą",
   "app.count.hand": {
-    "one": "1 įdėtas strypas arba rinkinys",
+    "one": "{n} įdėtas strypas arba rinkinys",
     "few": "{n} įdėti strypai arba rinkiniai",
     "many": "{n} įdėto strypo arba rinkinio",
     "other": "{n} įdėtų strypų arba rinkinių"
   },
   "what.hand": {
-    "one": "1 įdėtas strypas arba rinkinys",
+    "one": "{n} įdėtas strypas arba rinkinys",
     "few": "{n} įdėti strypai arba rinkiniai",
     "many": "{n} įdėto strypo arba rinkinio",
     "other": "{n} įdėtų strypų arba rinkinių"
@@ -5965,7 +5973,7 @@
   "rc.hand.path.count": "{n} vnt. strypų, {s} mm atstumu išilgai kelio, ne daugiau kaip {max} mm tarp kaimynų; {rest0} mm likę pradžioje ir {rest1} mm pabaigoje.",
   "rc.hand.path.make": "Sudaryti rinkinį",
   "rc.hand.set.done": {
-    "one": "Sudarytas rinkinys: 1 vnt.",
+    "one": "Sudarytas rinkinys: {n} vnt.",
     "few": "Sudarytas rinkinys: {n} vnt.",
     "many": "Sudarytas rinkinys: {n} vnt.",
     "other": "Sudarytas rinkinys: {n} vnt."
@@ -5984,7 +5992,7 @@
   "rc.role.hand": "Išdėstytas rankiniu būdu",
   "rc.role.hand-set": "Rinkinys išilgai kelio",
   "rc.warn.hand-dropped": {
-    "one": "1 išdėstytas strypas faile nepavyko nuskaityti ir buvo praleistas.",
+    "one": "{n} išdėstytas strypas faile nepavyko nuskaityti ir buvo praleistas.",
     "few": "{n} išdėstyti strypai faile nepavyko nuskaityti ir buvo praleisti.",
     "many": "{n} išdėstytų strypų faile nepavyko nuskaityti ir buvo praleista.",
     "other": "{n} išdėstytų strypų faile nepavyko nuskaityti ir buvo praleista."

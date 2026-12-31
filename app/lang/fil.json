@@ -5,25 +5,25 @@
   "tool.select.how": "I-click ang part para piliin ito; Shift+click para magdagdag o mag-alis. I-drag ang window sa Plan o Elevation (Shift+drag sa 3D): pakanan ang kukuha ng nasa loob nang buo, pakaliwa ang kukuha ng anumang hinawakan nito.",
   "sel.window.none": "Walang nasa loob nang buo ng window. I-drag pakaliwa para sa crossing window: kukunin nito ang anumang nahawakan.",
   "sel.window.got": {
-    "one": "Napili ang 1 bagay na nasa loob nang buo ng window.",
+    "one": "Napili ang {n} bagay na nasa loob nang buo ng window.",
     "other": "Napili ang {n} bagay na nasa loob nang buo ng window."
   },
   "sel.crossing.none": "Walang nahawakan ang crossing window.",
   "sel.crossing.got": {
-    "one": "Napili ang 1 bagay na nahawakan ng crossing window.",
+    "one": "Napili ang {n} bagay na nahawakan ng crossing window.",
     "other": "Napili ang {n} bagay na nahawakan ng crossing window."
   },
   "sel.total": {
-    "one": "1 ang napili sa kabuuan.",
+    "one": "{n} ang napili sa kabuuan.",
     "other": "{n} ang napili sa kabuuan."
   },
   "sel.window.cancel": "Naalis ang selection window.",
   "what.members": {
-    "one": "1 member",
+    "one": "{n} member",
     "other": "{n} member"
   },
   "what.footings": {
-    "one": "1 footing",
+    "one": "{n} footing",
     "other": "{n} footing"
   },
   "what.and": " at ",
@@ -38,11 +38,11 @@
   "many.note": "Ang profile at posisyon ay para sa beam, column at brace; ang kapal at lapad ay para sa plato. Ang bawat pagbabago ay isang undo step.",
   "many.undo": "Baguhin ang {field} sa marami",
   "many.done": {
-    "one": "Naitakda ang {field} sa 1 member.",
+    "one": "Naitakda ang {field} sa {n} member.",
     "other": "Naitakda ang {field} sa {n} member."
   },
   "many.skipped": {
-    "one": "1 napiling member ang hindi ganoong uri at nanatili ang sarili nitong halaga.",
+    "one": "{n} napiling member ang hindi ganoong uri at nanatili ang sarili nitong halaga.",
     "other": "{n} napiling member ang hindi ganoong uri at nanatili ang sarili nilang halaga."
   },
   "xf.title": "Ilipat, i-rotate, i-mirror",
@@ -85,7 +85,7 @@
   "xf.done.mirror": "Na-mirror ang {what} sa grid line {line}.",
   "xf.done.mirror.copy": "Nakopya ang {what} at na-mirror sa grid line {line}.",
   "xf.note.split": {
-    "one": "1 koneksyon ang nagdudugtong sa inilipat na member at sa nanatili: tingnan ito sa Problems.",
+    "one": "{n} koneksyon ang nagdudugtong sa inilipat na member at sa nanatili: tingnan ito sa Problems.",
     "other": "{n} koneksyon ang nagdudugtong sa mga inilipat na member at sa mga nanatili: tingnan sila sa Problems."
   },
   "xf.undo.hint": "Binabawi ito ng Ctrl+Z.",
@@ -99,11 +99,11 @@
   "dwg.paper.title": "Laki ng sheet: muling gagawin dito ang mga drawing",
   "dwg.paper.set": "Mapupunta na sa {paper} ang mga drawing at shop drawing.",
   "dwg.note": {
-    "one": "1 sheet ({paper}) ang ginawa mula sa model sa kasalukuyang estado nito (model ref {ref}). Kapag binago ang model, muli itong gagawin.",
+    "one": "{n} sheet ({paper}) ang ginawa mula sa model sa kasalukuyang estado nito (model ref {ref}). Kapag binago ang model, muli itong gagawin.",
     "other": "{n} sheet ({paper}) ang ginawa mula sa model sa kasalukuyang estado nito (model ref {ref}). Kapag binago ang model, muling gagawin ang mga ito."
   },
   "shop.note": {
-    "one": "{part}, 1 piraso. {paper} landscape, milimetro.",
+    "one": "{part}, {n} piraso. {paper} landscape, milimetro.",
     "other": "{part}, {n} piraso. {paper} landscape, milimetro."
   },
   "dwg.format.label": "File format",
@@ -119,11 +119,11 @@
   "dwg.nowriter": "Hindi na-load ang DWG writer sa build na ito. Pumili ng DXF o PDF sa halip.",
   "dwg.saved.one": "Na-download ang sheet bilang {format}, full size sa {paper}: 1 unit = 1 mm sa papel.",
   "dwg.saved.all": {
-    "one": "Na-download ang 1 sheet bilang {format}, full size sa {paper}: 1 unit = 1 mm sa papel.",
+    "one": "Na-download ang {n} sheet bilang {format}, full size sa {paper}: 1 unit = 1 mm sa papel.",
     "other": "Na-download ang {n} sheet bilang {format} sa isang zip, full size sa {paper}: 1 unit = 1 mm sa papel."
   },
   "dxf.note.fills": {
-    "one": "1 punong hugis ang hindi kasama sa DXF (walang fill ang R12).",
+    "one": "{n} punong hugis ang hindi kasama sa DXF (walang fill ang R12).",
     "other": "{n} punong hugis ang hindi kasama sa DXF (walang fill ang R12)."
   },
   "phase.title": "Mga Phase",
@@ -131,7 +131,7 @@
   "phase.show": "Ipakita ang {phase} sa view",
   "phase.name": "Pangalan ng phase {n}",
   "phase.count": {
-    "one": "1 part",
+    "one": "{n} part",
     "other": "{n} part"
   },
   "phase.remove": "Alisin ang {phase}",
@@ -158,7 +158,7 @@
   "phase.err.max": "Hanggang {max} phase lang.",
   "phase.err.gone": "Wala na ang phase na iyon.",
   "phase.err.used": {
-    "one": "May 1 part pa ang phase {phase}: ilipat muna ito sa ibang phase.",
+    "one": "May {n} part pa ang phase {phase}: ilipat muna ito sa ibang phase.",
     "other": "May {n} part pa ang phase {phase}: ilipat muna sila sa ibang phase."
   },
   "phase.err.last": "Magtira ng kahit isang phase.",
@@ -239,11 +239,11 @@
   "rep.file": "ulat ng timbang",
   "rep.opened": "Nasa tab na Kada phase sa ibaba ang ulat ng materyal at timbang: i-download ang CSV o PDF doon.",
   "rep.saved.csv": {
-    "one": "Na-download ang ulat ng materyal at timbang (CSV, 1 phase).",
+    "one": "Na-download ang ulat ng materyal at timbang (CSV, {n} phase).",
     "other": "Na-download ang ulat ng materyal at timbang (CSV, {n} phase)."
   },
   "rep.saved.pdf": {
-    "one": "Na-download ang ulat ng materyal at timbang (PDF, 1 pahina sa {paper}).",
+    "one": "Na-download ang ulat ng materyal at timbang (PDF, {n} pahina sa {paper}).",
     "other": "Na-download ang ulat ng materyal at timbang (PDF, {n} pahina sa {paper})."
   },
   "clash.tab": "Clashes",
@@ -253,15 +253,15 @@
   "clash.intro": "Hinahanap ang mga part na nagpapasok sa isa't isa: bakal sa bakal, at bakal sa footing. Hindi isinasama ang mga part na dinudugtong ng koneksyon (end plate, ang beam nito at ang flange ng column na binoltan dito; base plate at ang column nito) dahil sadyang nagtatagpo ang mga ito, at gayundin ang bolt at rebar. Sinusuri ng Suriin ngayon ang mga phase na ipinapakita.",
   "clash.stale": "Nagbago ang model mula nang suriin ito: suriin ulit ngayon.",
   "clash.clean": {
-    "one": "Walang clash sa 1 part na sinuri.",
+    "one": "Walang clash sa {parts} part na sinuri.",
     "other": "Walang clash sa {parts} na part at footing na sinuri."
   },
   "clash.found": {
-    "one": "1 clash ang nakita (tab na Clashes).",
+    "one": "{n} clash ang nakita (tab na Clashes).",
     "other": "{n} clash ang nakita (tab na Clashes)."
   },
   "clash.none": {
-    "one": "Walang clash: 1 part ang nasuri sa {ms} ms.",
+    "one": "Walang clash: {parts} part ang nasuri sa {ms} ms.",
     "other": "Walang clash: {parts} na part at footing ang nasuri sa {ms} ms."
   },
   "clash.col.a": "Part",
@@ -291,7 +291,7 @@
   "issue.one.why": "Na-issue na at hindi nagbago mula noon",
   "issue.all": {
     "=0": "I-issue ang mga nagbagong sheet",
-    "one": "I-issue ang mga nagbagong sheet (1)",
+    "one": "I-issue ang mga nagbagong sheet ({n})",
     "other": "I-issue ang mga nagbagong sheet ({n})"
   },
   "issue.st.new": "Hindi pa na-issue.",
@@ -302,7 +302,7 @@
   "issue.undo": "I-issue ang mga drawing",
   "issue.done.one": "Na-issue ang {number} bilang rev {rev}.",
   "issue.done.all": {
-    "one": "Na-issue ang 1 sheet.",
+    "one": "Na-issue ang {n} sheet.",
     "other": "Na-issue ang {n} sheet."
   },
   "issue.err.bad": "Hindi wasto ang issue ng drawing na iyon.",
@@ -900,7 +900,8 @@
   "sheet.edgeweld.differs": "Magkakaiba ang edge weld ng mga piyesang may ganitong mark: tingnan ang weld list.",
   "sheet.weld.to": "hanggang",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} lugar.",
     "other": "{weld}, {n} lugar."
   },
   "sheet.holes": "{n} butas na Ø{d} sa {mark}.",
@@ -1348,13 +1349,13 @@
   "app.shop.weld": "{size} mm fillet, {where}",
   "app.shop.saved": "Na-download ang shop drawing {mark}.",
   "app.shop.saved.all": {
-    "one": "Na-download ang 1 shop drawing, isang sheet bawat part mark.",
+    "one": "Na-download ang {n} shop drawing, isang sheet bawat part mark.",
     "other": "Na-download ang {n} na shop drawing, isang sheet bawat part mark."
   },
   "app.shop.set-title": "Shop drawings: {name}",
   "app.shop.file": "Shop drawings",
   "shop.all": {
-    "one": "I-download lahat (1 sheet)",
+    "one": "I-download lahat ({n} sheet)",
     "other": "I-download lahat ({n} na sheet)"
   },
   "shopdwg.sheet-of": "Sheet {n} ng {of}",
@@ -1404,7 +1405,7 @@
   "app.endplate.skew": "Tumatama ang beam na ito sa column nang may anggulo o may slope: ang end plate ay para sa square at level na joint. Gamitin ang Shear tabs.",
   "app.undo.sheartabs": "Magdagdag ng shear tab",
   "app.sheartab.added": {
-    "one": "1 shear tab ang naidagdag. Piliin ito para baguhin ang plate, bolt, at weld nito; kinokopya ito ng Similar sa mga katulad na joint.",
+    "one": "{n} shear tab ang naidagdag. Piliin ito para baguhin ang plate, bolt, at weld nito; kinokopya ito ng Similar sa mga katulad na joint.",
     "other": "{n} shear tab ang naidagdag. Piliin ang isa para baguhin ang plate, bolt, at weld nito; kinokopya ito ng Similar sa mga katulad na joint."
   },
   "app.ref.sheartab": "Shear tab {id}.",
@@ -1482,7 +1483,8 @@
   "tpl.use": "Gumamit ng template",
   "tpl.none": "Walang template para sa ganitong uri ng joint",
   "tpl.apply": {
-    "one": "Gamitin sa joint na ito",
+    "=1": "Gamitin sa joint na ito",
+    "one": "Gamitin sa {n} na joint",
     "other": "Gamitin sa {n} na joint"
   },
   "tpl.delete": "Burahin ang template",
@@ -1571,7 +1573,7 @@
   "app.k.piece-a": "Unang piyesa",
   "app.k.piece-b": "Ikalawang piyesa",
   "app.splice.added2": {
-    "one": "1 splice ang naidagdag. Piliin ito para baguhin ang mga plate at bolt nito; kinokopya ito ng Similar sa mga katulad na joint.",
+    "one": "{n} splice ang naidagdag. Piliin ito para baguhin ang mga plate at bolt nito; kinokopya ito ng Similar sa mga katulad na joint.",
     "other": "{n} splice ang naidagdag. Piliin ang isa para baguhin ang mga plate at bolt nito; kinokopya ito ng Similar sa mga katulad na joint."
   },
   "app.ref.splice": "Splice {id}.",
@@ -1601,7 +1603,7 @@
   "page.tool.gusset.title": "Gusset plate kung saan dumadapo ang napiling brace sa column o beam: angle at flat bar na may bolt, tube na naka-slot at naka-weld",
   "app.gusset.none": "Walang libreng dulo ng brace dito: pumili ng brace na ang dulo ay nasa linya ng column o beam.",
   "app.gusset.added": {
-    "one": "1 gusset ang naidagdag. Piliin ito para baguhin ang plate, bolt, at clearance nito; kinokopya ito ng Similar sa mga dulo ng brace na katulad nito.",
+    "one": "{n} gusset ang naidagdag. Piliin ito para baguhin ang plate, bolt, at clearance nito; kinokopya ito ng Similar sa mga dulo ng brace na katulad nito.",
     "other": "{n} gusset ang naidagdag. Piliin ang isa para baguhin ang plate, bolt, at clearance nito; kinokopya ito ng Similar sa mga dulo ng brace na katulad nito."
   },
   "app.undo.gusset": "Magdagdag ng gusset",
@@ -1638,7 +1640,7 @@
   "app.stair.blondel": "2 × riser + going",
   "app.stair.props-note": "Ang mga tread at ang kanang stringer ay welded sa kaliwang stringer: iisang assembly ang hagdan. Hindi namomodelo ang end cut ng stringer sa mga floor.",
   "app.count.stairs": {
-    "one": "1 hagdan",
+    "one": "{n} hagdan",
     "other": "{n} hagdan"
   },
   "stair.err.field": "Hagdan: wala sa saklaw ang halaga ng {name}.",
@@ -1815,7 +1817,7 @@
   "plant.prob.cage-alone": "Ang cage lang ay hindi sumusunod sa set ng rule na ito sa ladder na ganito kataas.",
   "sel.fence.none": "Walang natatawid ang fence.",
   "sel.fence.got": {
-    "one": "Napili ang 1 bagay na natatawid ng fence.",
+    "one": "Napili ang {n} bagay na natatawid ng fence.",
     "other": "Napili ang {n} bagay na natatawid ng fence."
   },
   "set.drag.legend": "Pag-drag para pumili",
@@ -1834,13 +1836,13 @@
   "model.err.bolt": "Wala sa saklaw ang laki o lugar ng bolt na iyon.",
   "ifcimp.rep.holes": "Mga butas at cope mula sa opening: {holes}; maluwag na bolt mula sa fastener: {bolts}.",
   "app.bolts.loose": {
-    "one": "1 maluwag na bolt mula sa IFC import. Nananatili ito sa lugar nito kapag gumalaw ang mga member; ang mga connection na idaragdag mo ay may sariling bolt.",
+    "one": "{n} maluwag na bolt mula sa IFC import. Nananatili ito sa lugar nito kapag gumalaw ang mga member; ang mga connection na idaragdag mo ay may sariling bolt.",
     "other": "{n} maluwag na bolt mula sa IFC import. Nananatili ang mga ito sa lugar nila kapag gumalaw ang mga member; ang mga connection na idaragdag mo ay may sariling bolt."
   },
   "app.btn.bolts-remove": "Alisin ang maluwag na bolt",
   "app.undo.bolts-remove": "Alisin ang maluwag na bolt",
   "app.bolts.removed": {
-    "one": "1 maluwag na bolt ang naalis.",
+    "one": "{n} maluwag na bolt ang naalis.",
     "other": "{n} maluwag na bolt ang naalis."
   },
   "nest.sheet.title": "Plate sheets ({n})",
@@ -2196,7 +2198,7 @@
   "page.tool.mitre.title": "Mitre joint kung saan nagtatagpo sa anggulo ang dalawang napiling I-shaped member nang dulo sa dulo: pinuputol ang magkabilang dulo sa eroplanong naghahati sa anggulo, may end plate, bolt at stiffener kung gusto mo",
   "app.mitre.none": "Walang libreng mitre dito: pumili ng dalawang I-shaped member na nagtatagpo ang mga dulo sa iisang node sa anggulo (Shift+click para idagdag ang pangalawa).",
   "app.mitre.added": {
-    "one": "1 mitre ang naidagdag. Piliin ito para baguhin ang putol, plate, bolt at stiffener nito; kokopyahin ito ng Similar sa mga joint na katulad nito.",
+    "one": "{n} mitre ang naidagdag. Piliin ito para baguhin ang putol, plate, bolt at stiffener nito; kokopyahin ito ng Similar sa mga joint na katulad nito.",
     "other": "{n} mitre ang naidagdag. Piliin ang isa para baguhin ang putol, plate, bolt at stiffener nito; kokopyahin ito ng Similar sa mga joint na katulad nito."
   },
   "app.mitre.changed": "Nabago ang mitre.",
@@ -2256,7 +2258,8 @@
   "mitre.dlg.close": "Isara",
   "mitre.dlg.joint": "Nagtatagpo ang {a} at {b} sa {angle}°; bawat dulo ay pinutol ng {cut}° mula sa square.",
   "mitre.dlg.joints": {
-    "one": "Ilalagay ang mitre sa isang joint na nakita sa pinili.",
+    "=1": "Ilalagay ang mitre sa isang joint na nakita sa pinili.",
+    "one": "Ilalagay ang parehong mitre sa lahat ng {n} joint na nakita sa pinili.",
     "other": "Ilalagay ang parehong mitre sa lahat ng {n} joint na nakita sa pinili."
   },
   "mitre.dlg.preview": "Ang joint, tanaw nang square sa eroplanong pinagsasaluhan ng dalawang member. Tumutugma ang mga numero sa mga field.",
@@ -2488,7 +2491,7 @@
   "ws.opt.title": "I-modify",
   "ws.opt.tool": "Ang Esc ang nagtatapos sa tool.",
   "ws.opt.sel": {
-    "one": "1 ang napili: baguhin ito sa Properties.",
+    "one": "{n} ang napili: baguhin ito sa Properties.",
     "other": "{n} ang napili: baguhin sila sa Properties."
   },
   "problems.src.build": "Connections, parts, footings at stairs",
@@ -2589,7 +2592,7 @@
   "frame.rc.setup": "I-set up bilang kongkreto…",
   "frame.rc.undo": "Mga setting ng kongkreto",
   "frame.rc.bars": {
-    "one": "1 bar",
+    "one": "{n} bar",
     "other": "{n} na bar"
   },
   "frame.rc.f-cover": "Cover sa gitna ng bar (mm)",
@@ -2661,7 +2664,7 @@
   "frame.eq.dir-both": "X at Y",
   "frame.eq.case": "Seismic {dir} ({sign} torsion)",
   "frame.eq.made": {
-    "one": "Gumawa ng 1 seismic case; base shear {V} kN.",
+    "one": "Gumawa ng {n} seismic case; base shear {V} kN.",
     "other": "Gumawa ng {n} na seismic case; base shear {V} kN."
   },
   "frame.eq.skipped": "Mga palapag na wala sa frame: {ids}.",
@@ -2693,7 +2696,7 @@
   "frame.eq.weights-none": "Bigyan ng factor na higit sa zero ang kahit isang case (dead ay 1 hanggang baguhin mo ito).",
   "frame.eq.weights-err": "Hindi makalkula ang mga bigat: wala pang valid na model ang analysis.",
   "frame.eq.weights-done": {
-    "one": "Naitakda sa {total} kN sa kabuuan ang bigat ng 1 palapag; {ground} kN ang diretsong napupunta sa lupa.",
+    "one": "Naitakda sa {total} kN sa kabuuan ang bigat ng {n} palapag; {ground} kN ang diretsong napupunta sa lupa.",
     "other": "Naitakda sa {total} kN sa kabuuan ang bigat ng {n} na palapag; {ground} kN ang diretsong napupunta sa lupa."
   },
   "frame.ui.craft-plates": "Walang plate o palapag ang CraftScript file (hindi ito kilala ng frame3d), kaya walang ginawa para sa model na ito.",
@@ -3121,68 +3124,68 @@
   "frame.warn.bad-combo": "Inalis ang kombinasyon na walang pangalan.",
   "frame.warn.duplicate": "Dalawang beses binigyan ng pangalan na {id}; inalis ang pangalawa.",
   "frame.note.bases-fixed": {
-    "one": "May 1 column base na naka-fix (nakahawak sa lahat ng direksyon).",
+    "one": "May {n} column base na naka-fix (nakahawak sa lahat ng direksyon).",
     "other": "Naka-fix ang {n} column base (nakahawak sa lahat ng direksyon)."
   },
   "frame.note.bases-pinned": {
-    "one": "May 1 column base na naka-pin (nakahawak sa lugar at laban sa pag-ikot, malayang umikot).",
+    "one": "May {n} column base na naka-pin (nakahawak sa lugar at laban sa pag-ikot, malayang umikot).",
     "other": "Naka-pin ang {n} column base (nakahawak sa lugar at laban sa pag-ikot, malayang umikot)."
   },
   "frame.note.endplate": {
-    "one": "1 dulo ng beam na may end plate ang matibay.",
+    "one": "{n} dulo ng beam na may end plate ang matibay.",
     "other": "{n} dulo ng beam na may end plate ang matibay."
   },
   "frame.note.sheartab": {
-    "one": "1 dulo ng beam na may shear tab ang naka-pin.",
+    "one": "{n} dulo ng beam na may shear tab ang naka-pin.",
     "other": "{n} dulo ng beam na may shear tab ang naka-pin."
   },
   "frame.note.free-rigid": {
-    "one": "1 dulo ng beam na walang iginuhit na koneksyon ang itinuring na matibay.",
+    "one": "{n} dulo ng beam na walang iginuhit na koneksyon ang itinuring na matibay.",
     "other": "{n} dulo ng beam na walang iginuhit na koneksyon ang itinuring na matibay."
   },
   "frame.note.free-pinned": {
-    "one": "1 dulo ng beam na walang iginuhit na koneksyon ang itinuring na naka-pin.",
+    "one": "{n} dulo ng beam na walang iginuhit na koneksyon ang itinuring na naka-pin.",
     "other": "{n} dulo ng beam na walang iginuhit na koneksyon ang itinuring na naka-pin."
   },
   "frame.note.braces-pinned": {
-    "one": "1 brace ang naka-pin sa magkabilang dulo.",
+    "one": "{n} brace ang naka-pin sa magkabilang dulo.",
     "other": "{n} brace ang naka-pin sa magkabilang dulo."
   },
   "frame.note.braces-rigid": {
-    "one": "1 brace ang matibay sa magkabilang dulo.",
+    "one": "{n} brace ang matibay sa magkabilang dulo.",
     "other": "{n} brace ang matibay sa magkabilang dulo."
   },
   "frame.note.own-ends": {
-    "one": "1 dulo ng member ang may sariling release.",
+    "one": "{n} dulo ng member ang may sariling release.",
     "other": "{n} dulo ng member ang may kanya-kanyang release."
   },
   "frame.note.own-supports": {
-    "one": "1 suporta ang itinakda nang manwal.",
+    "one": "{n} suporta ang itinakda nang manwal.",
     "other": "{n} suporta ang itinakda nang manwal."
   },
   "frame.note.worklines": {
-    "one": "1 member ang sinusuri sa work line nito (walang offset); ang mga plate, hagdan, footing at bolt ay hindi bahagi ng frame.",
+    "one": "{n} member ang sinusuri sa work line nito (walang offset); ang mga plate, hagdan, footing at bolt ay hindi bahagi ng frame.",
     "other": "{n} member ang sinusuri sa kanilang work line (walang offset); ang mga plate, hagdan, footing at bolt ay hindi bahagi ng frame."
   },
   "frame.note.steel": "Steel: E = 200 GPa, G = 77 GPa, 7850 kg/m³ para sa bawat grade.",
   "frame.note.skipped": {
-    "one": "1 member ang inalis (hindi alam ang section nito o walang haba).",
+    "one": "{n} member ang inalis (hindi alam ang section nito o walang haba).",
     "other": "Inalis ang {n} member (hindi alam ang kanilang section o walang haba)."
   },
   "frame.note.ifc-elements": {
-    "one": "1 beam, column o brace ang nabasa mula sa model kasama ang section nito.",
+    "one": "{n} beam, column o brace ang nabasa mula sa model kasama ang section nito.",
     "other": "{n} beam, column at brace ang nabasa mula sa model kasama ang kanilang mga section."
   },
   "frame.note.ifc-snapped": {
-    "one": "1 dulo ng member ang inilipat sa sarili nitong linya papunta sa axis ng member na pinagdudugtungan nito (humihinto ang mga member sa mga mukha sa model).",
+    "one": "{n} dulo ng member ang inilipat sa sarili nitong linya papunta sa axis ng member na pinagdudugtungan nito (humihinto ang mga member sa mga mukha sa model).",
     "other": "{n} dulo ng member ang inilipat sa kanilang mga linya papunta sa axis ng mga member na pinagdudugtungan nila (humihinto ang mga member sa mga mukha sa model)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "1 member ang may section na outline lang ang ibinigay: tinatayang ang torsion constant nito.",
+    "one": "{n} member ang may section na outline lang ang ibinigay: tinatayang ang torsion constant nito.",
     "other": "{n} member ang may section na outline lang ang ibinigay: tinatayang ang kanilang torsion constant."
   },
   "frame.note.ifc-not-read": {
-    "one": "1 beam, column o member ang hindi mabasa bilang tuwid na extrusion at wala sa frame.",
+    "one": "{n} beam, column o member ang hindi mabasa bilang tuwid na extrusion at wala sa frame.",
     "other": "{n} beam, column o member ang hindi mabasa bilang tuwid na extrusion at wala sa frame."
   },
   "frame.note.ifc-material": "Hindi binabasa ang mga materyal mula sa model: bawat member ay steel maliban kung ang materyal nito ay nagsasabing concrete o timber.",
@@ -3215,7 +3218,7 @@
   "frame.ui.scale-used": "Iginuhit ang mga deflection na {s} beses na mas malaki.",
   "frame.ui.summary": "{nodes} punto, {members} member, {dofs} unknown, {ms} ms. Load pababa {fz} kN, reaksyon pataas {rz} kN.",
   "frame.ui.skipped": {
-    "one": "1 member ang hindi isinama: {ids}.",
+    "one": "{n} member ang hindi isinama: {ids}.",
     "other": "{n} member ang hindi isinama: {ids}."
   },
   "frame.ui.col-member": "Member",
@@ -3230,7 +3233,8 @@
   "frame.ui.type-brace": "Brace",
   "frame.ui.h-loads": "Loads",
   "frame.ui.load-sel": {
-    "one": "Idinadagdag sa napiling member.",
+    "=1": "Idinadagdag sa napiling member.",
+    "one": "Idinadagdag sa {n} napiling member.",
     "other": "Idinadagdag sa {n} napiling member."
   },
   "frame.ui.load-pick": "Pumili ng isa o higit pang member para lagyan ng load.",
@@ -3259,7 +3263,7 @@
   "frame.ui.load-bad-value": "I-type ang halaga ng load (hindi zero).",
   "frame.ui.load-bad-range": "Dapat distansya sa kahabaan ng member ang Mula sa at Hanggang sa, at mas maliit ang Mula sa kaysa Hanggang sa.",
   "frame.ui.load-added": {
-    "one": "Naidagdag ang load sa 1 member.",
+    "one": "Naidagdag ang load sa {n} member.",
     "other": "Naidagdag ang load sa {n} member."
   },
   "frame.ui.col-case": "Case",
@@ -3310,7 +3314,8 @@
   "frame.ui.undo-combo-add": "Magdagdag ng combination",
   "frame.ui.undo-combo-remove": "Alisin ang isang combination",
   "frame.ui.undo-load-add": {
-    "one": "Magdagdag ng load",
+    "=1": "Magdagdag ng load",
+    "one": "Magdagdag ng {n} load",
     "other": "Magdagdag ng {n} load"
   },
   "frame.ui.undo-load-remove": "Alisin ang isang load",
@@ -3321,7 +3326,7 @@
   "frame.ui.continued": "(tuloy)",
   "frame.ui.pdf-done": "Dina-download ang ulat ng analysis.",
   "frame.ui.pdf-missing": {
-    "one": "Dina-download ang ulat ng analysis. Ang 1 karakter na wala sa font ng PDF ay ipi-print bilang \"?\".",
+    "one": "Dina-download ang ulat ng analysis. Ang {n} karakter na wala sa font ng PDF ay ipi-print bilang \"?\".",
     "other": "Dina-download ang ulat ng analysis. Ang {n} karakter na wala sa font ng PDF ay ipi-print bilang \"?\"."
   },
   "frame.ui.csv-done": "Dina-download ang mga table ng analysis bilang CSV.",
@@ -3947,7 +3952,7 @@
   "rc.place.sheet.pass": "Checks: walang bigo sa {of}. Para suriin ng engineer.",
   "rc.place.sheet.fail": "Checks: {n} sa {of} ang bigo. Para suriin ng engineer.",
   "app.count.rc": {
-    "one": "1 concrete member",
+    "one": "{n} concrete member",
     "other": "{n} concrete member"
   },
   "rc.role.bot": "Bottom bar",
@@ -5002,7 +5007,8 @@
   "frame.total.share-length": "Ayon sa haba",
   "frame.total.share-equal": "Pantay",
   "frame.total.sel": {
-    "one": "Isang kabuuan sa napiling member.",
+    "=1": "Isang kabuuan sa napiling member.",
+    "one": "Isang kabuuan sa {n} napiling member.",
     "other": "Isang kabuuan sa {n} napiling member."
   },
   "frame.total.pick": "Pumili ng mga member na maghahati ng puwersa.",
@@ -5023,34 +5029,34 @@
   "frame.total.dir-gy": "along Y",
   "frame.total.dir-gz": "along Z (pataas)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} sa 1 member, ayon sa haba",
+    "one": "{p} kN {dir} sa {n} member, ayon sa haba",
     "other": "{p} kN {dir} sa {n} member, ayon sa haba"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} sa 1 member, pantay",
+    "one": "{p} kN {dir} sa {n} member, pantay",
     "other": "{p} kN {dir} sa {n} member, pantay"
   },
   "frame.total.missing": {
-    "one": "Ang 1 member na pinangalanan ng load na ito ay wala na sa analysis ngayon: hinahati ang kabuuan sa natitira.",
+    "one": "Ang {n} member na pinangalanan ng load na ito ay wala na sa analysis ngayon: hinahati ang kabuuan sa natitira.",
     "other": "Ang {n} member na pinangalanan ng load na ito ay wala na sa analysis ngayon: hinahati ang kabuuan sa natitira."
   },
   "frame.total.none": "Wala sa mga member na pinangalanan ng load na ito ang nasa analysis ngayon: hindi ito ina-apply.",
   "frame.total.added": {
-    "one": "Naidagdag ang kabuuang puwersa sa 1 member.",
+    "one": "Naidagdag ang kabuuang puwersa sa {n} member.",
     "other": "Naidagdag ang kabuuang puwersa sa {n} member."
   },
   "frame.total.saved": {
-    "one": "Na-save ang kabuuang puwersa sa 1 member.",
+    "one": "Na-save ang kabuuang puwersa sa {n} member.",
     "other": "Na-save ang kabuuang puwersa sa {n} member."
   },
   "frame.total.undo-add": "Idagdag ang kabuuang puwersa",
   "frame.total.undo-edit": "Baguhin ang kabuuang puwersa",
   "frame.note.total-missing": {
-    "one": "Ang isang kabuuang puwersa ay nagpapangalan ng 1 member na wala sa analysis: hinahati ito sa natitira.",
+    "one": "Ang isang kabuuang puwersa ay nagpapangalan ng {n} member na wala sa analysis: hinahati ito sa natitira.",
     "other": "Ang mga kabuuang puwersa ay nagpapangalan ng {n} member na wala sa analysis: hinahati ang bawat isa sa natitira."
   },
   "frame.note.total-none": {
-    "one": "1 kabuuang puwersa ang walang member sa analysis at hindi ina-apply.",
+    "one": "{n} kabuuang puwersa ang walang member sa analysis at hindi ina-apply.",
     "other": "{n} na kabuuang puwersa ang walang member sa analysis at hindi ina-apply."
   },
   "frame.rep.total": "Kabuuang puwersa sa mga member: {set}",
@@ -5202,11 +5208,11 @@
   "frame.ui.am-undo-free": "Palayain ang analytical node",
   "frame.ui.am-undo-leave": "Iwanan sa labas ang analytical member",
   "frame.note.left-out": {
-    "one": "1 member ang hiniwalay sa analysis ayon sa pinili.",
+    "one": "{n} member ang hiniwalay sa analysis ayon sa pinili.",
     "other": "{n} na member ang hiniwalay sa analysis ayon sa pinili."
   },
   "frame.note.locked": {
-    "one": "1 node ang nananatili sa posisyong na-lock nito.",
+    "one": "{n} node ang nananatili sa posisyong na-lock nito.",
     "other": "{n} na node ang nananatili sa mga posisyong na-lock ng mga ito."
   },
   "frame.ui.am-from-file": "Galing sa file ang model na ito: ang {members} member at {supports} suporta nito ay mga analytical record na hawak ng IFC, hindi gawa mula sa beam at column.",
@@ -5219,7 +5225,7 @@
   "frame.ui.am-undo-ifc": "Isulat ang analytical model sa IFC",
   "frame.ui.am-undo-ifc-remove": "Alisin ang analytical model sa IFC",
   "frame.note.from-file": {
-    "one": "Ang model ay ang 1 member na hawak ng IFC file bilang analytical record.",
+    "one": "Ang model ay ang {n} member na hawak ng IFC file bilang analytical record.",
     "other": "Ang model ay ang {n} na member na hawak ng IFC file bilang analytical record."
   },
   "ccdwg.open.r12_header": "sirang header ng R10 / R12 file (ang mga entity area ay nasa labas ng file)",
@@ -5386,7 +5392,8 @@
     "other": "Naibalik ang built-up beams mula sa sariling property ng app na ito: {n} (web depth sa magkabilang dulo at {welds} laki ng weld)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Isang grupo ng welded plates ang pumasok bilang hiwalay na plato. Hindi sinasabi ng file kung paano hinang ang mga plato o anong lalim ang beam na ginawa mula sa mga ito, kaya hindi naibalik ang laki ng weld at ang built-up beam controls: itakda ulit ang mga ito sa web plate.",
+    "=1": "Isang grupo ng welded plates ang pumasok bilang hiwalay na plato. Hindi sinasabi ng file kung paano hinang ang mga plato o anong lalim ang beam na ginawa mula sa mga ito, kaya hindi naibalik ang laki ng weld at ang built-up beam controls: itakda ulit ang mga ito sa web plate.",
+    "one": "{n} grupo ng welded plates ang pumasok bilang hiwalay na plato. Hindi sinasabi ng file kung paano hinang ang mga plato o anong lalim ang beam na ginawa mula sa mga ito, kaya hindi naibalik ang laki ng weld at ang built-up beam controls: itakda ulit ang mga ito sa web plates.",
     "other": "{n} grupo ng welded plates ang pumasok bilang hiwalay na plato. Hindi sinasabi ng file kung paano hinang ang mga plato o anong lalim ang beam na ginawa mula sa mga ito, kaya hindi naibalik ang laki ng weld at ang built-up beam controls: itakda ulit ang mga ito sa web plates."
   },
   "app.ifc.rep.note2": "Sinadyang iniwan: hindi muling binubuo ang mga koneksyon (ang IFC file ay may hawak ng plato at bolt ng koneksyon, hindi ng panuntunang gumawa sa mga ito), kaya pumapasok ang mga ito bilang simpleng plato at maluwag na bolt; hindi binabasa ang mga weld sa connection plates, footings, at pader o slab. Naipasok: member, plato, grid, level, bilog na butas, cope, maluwag na bolt at assembly, at para sa file mula sa app na ito, ang laki ng weld at web depth ng built-up beam. Help: Ano ang naiingatan at naiiwan ng IFC round trip.",
@@ -5439,7 +5446,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5631,7 +5638,7 @@
   "frame.own.mark": "sariling design values",
   "frame.own.bad": "I-type ang numero mula {min} hanggang {max}, o iwan na walang laman ang kahon.",
   "frame.own.dropped": {
-    "one": "Hindi isinama ang sariling design values ng 1 member na wala na sa model.",
+    "one": "Hindi isinama ang sariling design values ng {n} member na wala na sa model.",
     "other": "Hindi isinama ang sariling design values ng {n} na member na wala na sa model."
   },
   "frame.own.undo": "Baguhin ang design values ng isang member",
@@ -5645,11 +5652,11 @@
   "frame.des.own-defl": "limit ng deflection L/{v}",
   "app.props.place.bar": "Ilagay ang bar",
   "app.count.hand": {
-    "one": "1 nailagay na bar o set",
+    "one": "{n} nailagay na bar o set",
     "other": "{n} nailagay na bar o set"
   },
   "what.hand": {
-    "one": "1 nailagay na bar o set",
+    "one": "{n} nailagay na bar o set",
     "other": "{n} nailagay na bar o set"
   },
   "rc.hand.tool": "Ilagay ang bar",
@@ -5693,7 +5700,7 @@
   "rc.hand.path.count": "{n} na bar, {s} mm ang agwat sa path, pinakamalayo {max} mm sa pagitan ng magkatabi; {rest0} mm ang natitira sa simula at {rest1} mm sa dulo.",
   "rc.hand.path.make": "Gumawa ng set",
   "rc.hand.set.done": {
-    "one": "Gumawa ng set ng 1 bar.",
+    "one": "Gumawa ng set ng {n} bar.",
     "other": "Gumawa ng set ng {n} na bar."
   },
   "rc.hand.drag": "Ngayon nasa {at} mm: {n} na bar.",
@@ -5710,7 +5717,7 @@
   "rc.role.hand": "Inilagay nang manwal",
   "rc.role.hand-set": "Set sa path",
   "rc.warn.hand-dropped": {
-    "one": "1 nakalagay na bar sa file ang hindi mabasa at hindi isinama.",
+    "one": "{n} nakalagay na bar sa file ang hindi mabasa at hindi isinama.",
     "other": "{n} na nakalagay na bar sa file ang hindi mabasa at hindi isinama."
   },
   "rc.hand.err.record": "Hindi mabasa ang nakalagay na bar na ito.",

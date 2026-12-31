@@ -450,7 +450,7 @@
     "other": "{n} connections join moved members to ones that stayed: check them in Problems."
   },
   "xf.note.detached": {
-    "one": "1 member was detached from its rack or platform.",
+    "one": "{n} member was detached from its rack or platform.",
     "other": "{n} members were detached from their rack or platform."
   },
   "xf.undo.hint": "Ctrl+Z undoes it.",
@@ -521,7 +521,7 @@
     "other": "{part}, {n} off. {paper}, millimeters."
   },
   "shop.note.ft": {
-    "one": "{part}, 1 off. {paper}, feet and inches.",
+    "one": "{part}, {n} off. {paper}, feet and inches.",
     "other": "{part}, {n} off. {paper}, feet and inches."
   },
   "dwg.format.label": "File format",
@@ -1088,11 +1088,11 @@
   },
   "model.warn.footing": "A footing was not valid and was left out ({error}).",
   "model.warn.cut": {
-    "one": "This file holds 1 thing more than this app opens: it was left out. Save asks for a new file, so the original stays whole.",
+    "one": "This file holds {n} thing more than this app opens: it was left out. Save asks for a new file, so the original stays whole.",
     "other": "This file holds {n} things more than this app opens: they were left out. Save asks for a new file, so the original stays whole."
   },
   "model.warn.twice": {
-    "one": "1 thing in this file had the same number as another. It got a new number, and what was joined to it may now be joined to the other one: check the connections.",
+    "one": "{n} thing in this file had the same number as another. It got a new number, and what was joined to it may now be joined to the other one: check the connections.",
     "other": "{n} things in this file had the same number as another. They got new numbers, and what was joined to them may now be joined to the others: check the connections."
   },
   "rebar.err.not-footing": "Not a footing.",
@@ -1255,7 +1255,7 @@
   "app.undo.cut": "Cut",
   "app.cut.done": "Cut {what}. Ctrl+V pastes it; Ctrl+Z puts it back.",
   "app.cut.stayed": {
-    "one": "1 selected item that cannot be copied was left in place.",
+    "one": "{n} selected item that cannot be copied was left in place.",
     "other": "{n} selected items that cannot be copied were left in place."
   },
   "app.paste.empty": "Nothing to paste: copy something first (Ctrl+C).",
@@ -1942,7 +1942,7 @@
   "app.conn.choice.plumb.0": "Square to the beam",
   "app.conn.choice.plumb.1": "Plumb, following the slope",
   "app.moment.added": {
-    "one": "Flange plates added at 1 beam end. Select them to change the plates, bolts and welds; Similar copies them.",
+    "one": "Flange plates added at {n} beam end. Select them to change the plates, bolts and welds; Similar copies them.",
     "other": "Flange plates added at {n} beam ends. Select one to change its plates, bolts and welds; Similar copies it."
   },
   "app.moment.skew": "This beam meets a column at an angle in plan or slopes over 30°: flange plates are not built there.",
@@ -2006,7 +2006,7 @@
   "conn.weld.mo-web": "Both sides of the flange plate to the column's web and flanges",
   "conn.weld.mo-web-cjp": "The flange plate to the column's web and flanges",
   "frame.note.moment": {
-    "one": "1 beam end with flange plates is rigid.",
+    "one": "{n} beam end with flange plates is rigid.",
     "other": "{n} beam ends with flange plates are rigid."
   },
   "input.cmd.connect.moments": "Flange plates",
@@ -4611,7 +4611,7 @@
   "rc.place.sheet.pass": "Checks: none of {of} fails. For an engineer to review.",
   "rc.place.sheet.fail": "Checks: {n} of {of} fail. For an engineer to review.",
   "app.count.rc": {
-    "one": "1 concrete member",
+    "one": "{n} concrete member",
     "other": "{n} concrete members"
   },
   "rc.role.bot": "Bottom bars",
@@ -6364,11 +6364,12 @@
   "xf.done.axis": "Rotated {what} {deg}° about {about}.",
   "xf.done.axis.copy": "Copied {what} turned {deg}° about {about}.",
   "xf.note.upright": {
-    "one": "1 footing or stair stayed where it was: it cannot lean.",
+    "one": "{n} footing or stair stayed where it was: it cannot lean.",
     "other": "{n} footings and stairs stayed where they were: they cannot lean."
   },
   "model.err.locked": {
-    "one": "Not changed: it would change a locked part or connection. Unlock it first (Edit › More › Unlock).",
+    "=1": "Not changed: it would change a locked part or connection. Unlock it first (Edit › More › Unlock).",
+    "one": "Not changed: it would change {n} locked parts or connections. Unlock them first (Edit › More › Unlock).",
     "other": "Not changed: it would change {n} locked parts or connections. Unlock them first (Edit › More › Unlock)."
   },
   "page.edit.lock": "Lock",
@@ -6383,11 +6384,11 @@
   "app.undo.unlock": "Unlock",
   "app.lock.none": "Select the members to lock or unlock first.",
   "app.lock.done": {
-    "one": "Locked 1 member, with the parts welded to it.",
+    "one": "Locked {n} member, with the parts welded to it.",
     "other": "Locked {n} members, with the parts welded to them."
   },
   "app.unlock.done": {
-    "one": "Unlocked 1 member.",
+    "one": "Unlocked {n} member.",
     "other": "Unlocked {n} members."
   },
   "app.lock.is": "Locked: it cannot be moved, changed or deleted, nor can its connections, until it is unlocked.",
@@ -6410,11 +6411,11 @@
   "xf.array.bad.many": "That makes more than {n} parts in one go: make fewer copies, or array a smaller selection.",
   "xf.undo.array": "Array",
   "xf.done.array.line": {
-    "one": "Made 1 copy of {what}, a step of x {x}, y {y}, z {z} mm.",
+    "one": "Made {n} copy of {what}, a step of x {x}, y {y}, z {z} mm.",
     "other": "Made {n} copies of {what}, each a step of x {x}, y {y}, z {z} mm from the one before."
   },
   "xf.done.array.turn": {
-    "one": "Made 1 copy of {what}, turned {deg}° about {about}.",
+    "one": "Made {n} copy of {what}, turned {deg}° about {about}.",
     "other": "Made {n} copies of {what}, each turned {deg}° from the one before about {about}."
   },
   "sheet.row.plates": "Plates",
@@ -6490,13 +6491,13 @@
   "app.undo.purlin": "Add purlin cleats",
   "app.purlin.none": "No purlin without a cleat here. A purlin is a rectangular tube or a channel that rests on the top of a beam it crosses.",
   "app.purlin.added": {
-    "one": "1 purlin cleat added. Select it to change its plate, bolts and weld; Similar copies it.",
+    "one": "{n} purlin cleat added. Select it to change its plate, bolts and weld; Similar copies it.",
     "other": "{n} purlin cleats added. Select one to change its plate, bolts and weld; Similar copies it."
   },
   "app.undo.clipangles": "Add clip angles",
   "app.clipangle.skew": "This beam meets a column at an angle or slopes: clip angles are built for square, level joints. Use Shear tabs.",
   "app.clipangle.added": {
-    "one": "Clip angles added at 1 beam end. Select them to change the angle, bolts and weld; Similar copies them to joints like it.",
+    "one": "Clip angles added at {n} beam end. Select them to change the angle, bolts and weld; Similar copies them to joints like it.",
     "other": "Clip angles added at {n} beam ends. Select one to change its angle, bolts and weld; Similar copies it to joints like it."
   },
   "app.conn.choice.sides.1": "One side of the web",
@@ -6512,7 +6513,7 @@
   "input.cmd.connect.clipangles": "Clip angles",
   "input.cmd.connect.purlins": "Purlin cleats",
   "frame.note.clipangle": {
-    "one": "1 beam end with clip angles is pinned.",
+    "one": "{n} beam end with clip angles is pinned.",
     "other": "{n} beam ends with clip angles are pinned."
   },
   "model.err.curve-rise": "The rise of a curved member must be less than half its length (a half circle).",
@@ -6699,14 +6700,14 @@
   "filter.mode.remove": "are taken out of the selection",
   "filter.mode.keep": "are kept, the rest of the selection is dropped",
   "filter.count": {
-    "one": "1 member matches.",
+    "one": "{n} member matches.",
     "other": "{n} members match."
   },
   "filter.empty": "Fill in at least one property.",
   "filter.range": "The length to must not be less than the length from.",
   "filter.go": "Select",
   "filter.done": {
-    "one": "Matching members: 1. Selected now: {total}.",
+    "one": "Matching members: {n}. Selected now: {total}.",
     "other": "Matching members: {n}. Selected now: {total}."
   },
   "filter.none": "No member shown matches. The selection stays as it was.",
@@ -6753,11 +6754,11 @@
   "conn.warn.gu-edge": "A bolt is {e} mm from the edge of a plate, less than 1.2 d0 = {min} mm.",
   "conn.err.gu-tube-size": "The plate in the tube needs a thickness, a width and a lap of 1 mm or more (width 0 = worked out).",
   "frame.err.mechanism-loose": "The frame can move without bending anything (a mechanism) at {at}, {dof}. If one of those ends should rest on a member, join it first: a support put there would hide the gap. Otherwise hold that place with a support, a fixed joint or a brace. Then run again.",
-  "frame.loose.n": {"one": "1 member end touches no other member and has no support.", "other": "{n} member ends touch no other member and have no support."},
+  "frame.loose.n": {"one": "{n} member end touches no other member and has no support.", "other": "{n} member ends touch no other member and have no support."},
   "frame.loose.near": "The nearest member is {member}, {d} away.",
   "frame.loose.row": "at {at}: {d} from {member}",
   "frame.loose.alone": "at {at}: there is no other member",
-  "frame.loose.more": {"one": "and 1 more", "other": "and {n} more"},
+  "frame.loose.more": {"one": "and {n} more", "other": "and {n} more"},
   "frame.own.h": "This member",
   "frame.own.h-many": "These {n} members",
   "frame.own.f-ky": "Effective length factor (strong axis)",
@@ -6786,11 +6787,11 @@
   "frame.des.own-defl": "deflection limit L/{v}",
   "app.props.place.bar": "Place bar",
   "app.count.hand": {
-    "one": "1 placed bar or set",
+    "one": "{n} placed bar or set",
     "other": "{n} placed bars or sets"
   },
   "what.hand": {
-    "one": "1 placed bar or set",
+    "one": "{n} placed bar or set",
     "other": "{n} placed bars or sets"
   },
   "rc.hand.tool": "Place bar",
@@ -6834,7 +6835,7 @@
   "rc.hand.path.count": "{n} bars, {s} mm apart along the path, at most {max} mm between neighbours; {rest0} mm left at the start and {rest1} mm at the end.",
   "rc.hand.path.make": "Make set",
   "rc.hand.set.done": {
-    "one": "Made a set of 1 bar.",
+    "one": "Made a set of {n} bar.",
     "other": "Made a set of {n} bars."
   },
   "rc.hand.drag": "Now at {at} mm: {n} bars.",
@@ -6851,7 +6852,7 @@
   "rc.role.hand": "Placed by hand",
   "rc.role.hand-set": "Set along a path",
   "rc.warn.hand-dropped": {
-    "one": "1 placed bar in the file could not be read and was left out.",
+    "one": "{n} placed bar in the file could not be read and was left out.",
     "other": "{n} placed bars in the file could not be read and were left out."
   },
   "rc.hand.err.record": "This placed bar cannot be read.",
@@ -7069,11 +7070,11 @@
   "frame.joint.geo.slots": "its holes are slotted",
   "frame.joint.geo.rows": "its bolt rows are in two groups",
   "frame.note.wall-bases": {
-    "one": "1 wall stands on the lowest level and is supported along its foot, held as the column bases are.",
+    "one": "{n} wall stands on the lowest level and is supported along its foot, held as the column bases are.",
     "other": "{n} walls stand on the lowest level and are supported along their feet, held as the column bases are."
   },
   "frame.note.plates-unsupported": {
-    "one": "1 concrete wall or slab has nothing holding it up and is left out: its weight and loads are not in the results. It is named under the parts left out.",
+    "one": "{n} concrete wall or slab has nothing holding it up and is left out: its weight and loads are not in the results. It is named under the parts left out.",
     "other": "{n} concrete walls or slabs have nothing holding them up and are left out: their weight and loads are not in the results. They are named under the parts left out."
   },
   "fnd.set-worst": "The worst for each footing",

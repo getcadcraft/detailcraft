@@ -6,29 +6,29 @@
   "sel.window.none": "Logā nav nekā pilnībā. Velciet pa kreisi krustojošam logam: tas atlasa visu, ko skar.",
   "sel.window.got": {
     "zero": "Logā pilnībā atlasītas {n} lietas.",
-    "one": "Logā pilnībā atlasīta 1 lieta.",
+    "one": "Logā pilnībā atlasīta {n} lieta.",
     "other": "Logā pilnībā atlasītas {n} lietas."
   },
   "sel.crossing.none": "Krustojošais logs neskar neko.",
   "sel.crossing.got": {
     "zero": "Krustojošais logs atlasa {n} lietas.",
-    "one": "Krustojošais logs atlasa 1 lietu.",
+    "one": "Krustojošais logs atlasa {n} lietu.",
     "other": "Krustojošais logs atlasa {n} lietas."
   },
   "sel.total": {
     "zero": "Kopā atlasītas {n} lietas.",
-    "one": "Kopā atlasīta 1 lieta.",
+    "one": "Kopā atlasīta {n} lieta.",
     "other": "Kopā atlasītas {n} lietas."
   },
   "sel.window.cancel": "Atlases logs atcelts.",
   "what.members": {
     "zero": "{n} elementu",
-    "one": "1 elements",
+    "one": "{n} elements",
     "other": "{n} elementi"
   },
   "what.footings": {
     "zero": "{n} pamatu",
-    "one": "1 pamats",
+    "one": "{n} pamats",
     "other": "{n} pamati"
   },
   "what.and": " un ",
@@ -44,12 +44,12 @@
   "many.undo": "Mainīt daudziem: {field}",
   "many.done": {
     "zero": "{field}: iestatīts {n} elementiem.",
-    "one": "{field}: iestatīts 1 elementam.",
+    "one": "{field}: iestatīts {n} elementam.",
     "other": "{field}: iestatīts {n} elementiem."
   },
   "many.skipped": {
     "zero": "{n} atlasīto elementu nav šāda tipa, un tie saglabāja savas vērtības.",
-    "one": "1 atlasītais elements nav šāda tipa, un tas saglabāja savu vērtību.",
+    "one": "{n} atlasītais elements nav šāda tipa, un tas saglabāja savu vērtību.",
     "other": "{n} atlasītie elementi nav šāda tipa, un tie saglabāja savas vērtības."
   },
   "xf.title": "Pārvietot, pagriezt, spoguļot",
@@ -93,7 +93,7 @@
   "xf.done.mirror.copy": "Kopēts: {what}, nospoguļots režģa līnijā {line}.",
   "xf.note.split": {
     "zero": "{n} savienojumu savieno pārvietotus elementus ar paliekošiem: pārbaudiet tos sadaļā Problēmas.",
-    "one": "1 savienojums savieno pārvietotu elementu ar paliekošu: pārbaudiet to sadaļā Problēmas.",
+    "one": "{n} savienojums savieno pārvietotu elementu ar paliekošu: pārbaudiet to sadaļā Problēmas.",
     "other": "{n} savienojumi savieno pārvietotus elementus ar paliekošiem: pārbaudiet tos sadaļā Problēmas."
   },
   "xf.undo.hint": "Ctrl+Z to atsauc.",
@@ -108,12 +108,12 @@
   "dwg.paper.set": "Rasējumi un darbnīcas rasējumi tagad tiek novietoti uz {paper}.",
   "dwg.note": {
     "zero": "{n} lapu ({paper}) izveidots no modeļa tādā, kāds tas ir tagad (modeļa atsauce {ref}). Mainot modeli, tās tiek izveidotas no jauna.",
-    "one": "1 lapa ({paper}) izveidota no modeļa tādā, kāds tas ir tagad (modeļa atsauce {ref}). Mainot modeli, tā tiek izveidota no jauna.",
+    "one": "{n} lapa ({paper}) izveidota no modeļa tādā, kāds tas ir tagad (modeļa atsauce {ref}). Mainot modeli, tā tiek izveidota no jauna.",
     "other": "{n} lapas ({paper}) izveidotas no modeļa tādā, kāds tas ir tagad (modeļa atsauce {ref}). Mainot modeli, tās tiek izveidotas no jauna."
   },
   "shop.note": {
     "zero": "{part}, {n} gab. {paper} ainavā, milimetros.",
-    "one": "{part}, 1 gab. {paper} ainavā, milimetros.",
+    "one": "{part}, {n} gab. {paper} ainavā, milimetros.",
     "other": "{part}, {n} gab. {paper} ainavā, milimetros."
   },
   "dwg.format.label": "Faila formāts",
@@ -130,12 +130,12 @@
   "dwg.saved.one": "Lapa lejupielādēta kā {format}, pilnā izmērā uz {paper}: 1 vienība = 1 mm uz papīra.",
   "dwg.saved.all": {
     "zero": "{n} lapu lejupielādētas kā {format} vienā zip failā, pilnā izmērā uz {paper}: 1 vienība = 1 mm uz papīra.",
-    "one": "1 lapa lejupielādēta kā {format}, pilnā izmērā uz {paper}: 1 vienība = 1 mm uz papīra.",
+    "one": "{n} lapa lejupielādēta kā {format}, pilnā izmērā uz {paper}: 1 vienība = 1 mm uz papīra.",
     "other": "{n} lapas lejupielādētas kā {format} vienā zip failā, pilnā izmērā uz {paper}: 1 vienība = 1 mm uz papīra."
   },
   "dxf.note.fills": {
     "zero": "{n} aizpildītu formu nav iekļautas DXF failā (R12 neatbalsta aizpildījumus).",
-    "one": "1 aizpildīta forma nav iekļauta DXF failā (R12 neatbalsta aizpildījumus).",
+    "one": "{n} aizpildīta forma nav iekļauta DXF failā (R12 neatbalsta aizpildījumus).",
     "other": "{n} aizpildītas formas nav iekļautas DXF failā (R12 neatbalsta aizpildījumus)."
   },
   "phase.title": "Fāzes",
@@ -144,7 +144,7 @@
   "phase.name": "Fāzes {n} nosaukums",
   "phase.count": {
     "zero": "{n} detaļu",
-    "one": "1 detaļa",
+    "one": "{n} detaļa",
     "other": "{n} detaļas"
   },
   "phase.remove": "Noņemt {phase}",
@@ -172,7 +172,7 @@
   "phase.err.gone": "Šī fāze vairs nepastāv.",
   "phase.err.used": {
     "zero": "Fāze {phase} vēl satur {n} detaļu: vispirms ievietojiet tās citā fāzē.",
-    "one": "Fāze {phase} vēl satur 1 detaļu: vispirms ievietojiet to citā fāzē.",
+    "one": "Fāze {phase} vēl satur {n} detaļu: vispirms ievietojiet to citā fāzē.",
     "other": "Fāze {phase} vēl satur {n} detaļas: vispirms ievietojiet tās citā fāzē."
   },
   "phase.err.last": "Jāsaglabā vismaz viena fāze.",
@@ -254,12 +254,12 @@
   "rep.opened": "Materiālu un svara atskaite ir cilnē Pa fāzēm zemāk: tur var lejupielādēt CSV vai PDF.",
   "rep.saved.csv": {
     "zero": "Materiālu un svara atskaite lejupielādēta (CSV, {n} fāžu).",
-    "one": "Materiālu un svara atskaite lejupielādēta (CSV, 1 fāze).",
+    "one": "Materiālu un svara atskaite lejupielādēta (CSV, {n} fāze).",
     "other": "Materiālu un svara atskaite lejupielādēta (CSV, {n} fāzes)."
   },
   "rep.saved.pdf": {
     "zero": "Materiālu un svara atskaite lejupielādēta (PDF, {n} lapu uz {paper}).",
-    "one": "Materiālu un svara atskaite lejupielādēta (PDF, 1 lapa uz {paper}).",
+    "one": "Materiālu un svara atskaite lejupielādēta (PDF, {n} lapa uz {paper}).",
     "other": "Materiālu un svara atskaite lejupielādēta (PDF, {n} lapas uz {paper})."
   },
   "clash.tab": "Sadursmes",
@@ -270,17 +270,17 @@
   "clash.stale": "Modelis ir mainīts kopš šīs pārbaudes: nospiediet Pārbaudīt tagad vēlreiz.",
   "clash.clean": {
     "zero": "Sadursmju nav: pārbaudītas {parts} detaļas un pamati.",
-    "one": "Sadursmju nav: pārbaudīta 1 detaļa.",
+    "one": "Sadursmju nav: pārbaudīta {parts} detaļa.",
     "other": "Sadursmju nav: pārbaudītas {parts} detaļas un pamati."
   },
   "clash.found": {
     "zero": "Atrastas {n} sadursmju (cilne Sadursmes).",
-    "one": "Atrasta 1 sadursme (cilne Sadursmes).",
+    "one": "Atrasta {n} sadursme (cilne Sadursmes).",
     "other": "Atrastas {n} sadursmes (cilne Sadursmes)."
   },
   "clash.none": {
     "zero": "Sadursmju nav: pārbaudītas {parts} detaļas un pamati {ms} ms laikā.",
-    "one": "Sadursmju nav: pārbaudīta 1 detaļa {ms} ms laikā.",
+    "one": "Sadursmju nav: pārbaudīta {parts} detaļa {ms} ms laikā.",
     "other": "Sadursmju nav: pārbaudītas {parts} detaļas un pamati {ms} ms laikā."
   },
   "clash.col.a": "Detaļa",
@@ -311,7 +311,7 @@
   "issue.all": {
     "=0": "Izdot mainītās lapas",
     "zero": "Izdot mainītās lapas ({n})",
-    "one": "Izdot mainītās lapas (1)",
+    "one": "Izdot mainītās lapas ({n})",
     "other": "Izdot mainītās lapas ({n})"
   },
   "issue.st.new": "Vēl nav izdots.",
@@ -323,7 +323,7 @@
   "issue.done.one": "{number} izdots kā red. {rev}.",
   "issue.done.all": {
     "zero": "{n} lapu izdotas.",
-    "one": "1 lapa izdota.",
+    "one": "{n} lapa izdota.",
     "other": "{n} lapas izdotas."
   },
   "issue.err.bad": "Šī rasējuma izdošana nav derīga.",
@@ -934,7 +934,8 @@
   "sheet.weld.to": "līdz",
   "sheet.weld.note": {
     "zero": "{weld}, {n} vietās.",
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} vietā.",
     "other": "{weld}, {n} vietās."
   },
   "sheet.holes": "{n} caurumi Ø{d} elementā {mark}.",
@@ -1402,7 +1403,7 @@
   "app.shop.file": "Darbarasējumi",
   "shop.all": {
     "zero": "Lejupielādēt visu ({n} lapu)",
-    "one": "Lejupielādēt visu (1 lapa)",
+    "one": "Lejupielādēt visu ({n} lapa)",
     "other": "Lejupielādēt visu ({n} lapas)"
   },
   "shopdwg.sheet-of": "Lapa {n} no {of}",
@@ -1532,7 +1533,8 @@
   "tpl.none": "Šāda veida savienojumiem veidņu nav",
   "tpl.apply": {
     "zero": "Izmantot {n} savienojumos",
-    "one": "Izmantot šajā savienojumā",
+    "=1": "Izmantot šajā savienojumā",
+    "one": "Izmantot {n} savienojumā",
     "other": "Izmantot {n} savienojumos"
   },
   "tpl.delete": "Dzēst veidni",
@@ -1692,7 +1694,7 @@
   "app.stair.props-note": "Pakāpieni un labais sānbalsts ir metināti pie kreisā sānbalsta: kāpnes ir viens mezgls. Sānbalstu galu griezumi pret stāviem nav modelēti.",
   "app.count.stairs": {
     "zero": "{n} kāpņu",
-    "one": "1 kāpnes",
+    "one": "{n} kāpnes",
     "other": "{n} kāpnes"
   },
   "stair.err.field": "Kāpnes: {name} vērtība ir ārpus diapazona.",
@@ -1870,7 +1872,7 @@
   "sel.fence.none": "Atlases līnija nešķērso neko.",
   "sel.fence.got": {
     "zero": "Atlasīti {n} objektu, ko šķērso atlases līnija.",
-    "one": "Atlasīts 1 objekts, ko šķērso atlases līnija.",
+    "one": "Atlasīts {n} objekts, ko šķērso atlases līnija.",
     "other": "Atlasīti {n} objekti, ko šķērso atlases līnija."
   },
   "set.drag.legend": "Atlasīšana velkot",
@@ -1890,14 +1892,14 @@
   "ifcimp.rep.holes": "Caurumi un izgriezumi no atverēm: {holes}; brīvās skrūves no stiprinājumiem: {bolts}.",
   "app.bolts.loose": {
     "zero": "{n} brīvo skrūvju no IFC importa. Tās paliek savās vietās, kad elementi tiek pārvietoti; pievienotie savienojumi veido savas skrūves.",
-    "one": "1 brīva skrūve no IFC importa. Tā paliek savā vietā, kad elementi tiek pārvietoti; pievienotie savienojumi veido savas skrūves.",
+    "one": "{n} brīva skrūve no IFC importa. Tā paliek savā vietā, kad elementi tiek pārvietoti; pievienotie savienojumi veido savas skrūves.",
     "other": "{n} brīvas skrūves no IFC importa. Tās paliek savās vietās, kad elementi tiek pārvietoti; pievienotie savienojumi veido savas skrūves."
   },
   "app.btn.bolts-remove": "Noņemt brīvās skrūves",
   "app.undo.bolts-remove": "Noņemt brīvās skrūves",
   "app.bolts.removed": {
     "zero": "Noņemtas {n} brīvo skrūvju.",
-    "one": "Noņemta 1 brīva skrūve.",
+    "one": "Noņemta {n} brīva skrūve.",
     "other": "Noņemtas {n} brīvas skrūves."
   },
   "nest.sheet.title": "Plākšņu loksnes ({n})",
@@ -2254,7 +2256,7 @@
   "app.mitre.none": "Šeit nav brīvas šķautnes: atlasiet divus I-profila elementus, kuru gali saskaras vienā mezglā leņķī (Shift+klikšķis pievieno otru).",
   "app.mitre.added": {
     "zero": "Pievienotas {n} šķautņu. Atlasiet vienu, lai mainītu tās griezumu, plāksnes, skrūves un stingrinājumus; Similar kopē to līdzīgām vietām.",
-    "one": "Pievienota 1 šķautne. Atlasiet to, lai mainītu tās griezumu, plāksnes, skrūves un stingrinājumus; Similar kopē to līdzīgām vietām.",
+    "one": "Pievienota {n} šķautne. Atlasiet to, lai mainītu tās griezumu, plāksnes, skrūves un stingrinājumus; Similar kopē to līdzīgām vietām.",
     "other": "Pievienotas {n} šķautnes. Atlasiet vienu, lai mainītu tās griezumu, plāksnes, skrūves un stingrinājumus; Similar kopē to līdzīgām vietām."
   },
   "app.mitre.changed": "Šķautne ir mainīta.",
@@ -2315,7 +2317,8 @@
   "mitre.dlg.joint": "{a} un {b} saskaras leņķī {angle}°; katrs gals nogriezts par {cut}° no taisnā leņķa.",
   "mitre.dlg.joints": {
     "zero": "Šķautne tiks likta uz visiem {n} atrastajiem savienojumiem atlasē.",
-    "one": "Šķautne tiks likta uz vienu savienojumu, kas atrasts atlasē.",
+    "=1": "Šķautne tiks likta uz vienu savienojumu, kas atrasts atlasē.",
+    "one": "Tā pati šķautne tiks likta uz {n} savienojumu, kas atrasts atlasē.",
     "other": "Tā pati šķautne tiks likta uz visiem {n} savienojumiem, kas atrasti atlasē."
   },
   "mitre.dlg.preview": "Savienojums, skatīts taisni pret plakni, ko abi elementi kopīgi lieto. Skaitļi atbilst laukiem.",
@@ -2550,7 +2553,7 @@
   "ws.opt.tool": "Esc beidz rīku.",
   "ws.opt.sel": {
     "zero": "{n} atlasīti: mainiet tos Rekvizītos.",
-    "one": "1 atlasīts: mainiet to Rekvizītos.",
+    "one": "{n} atlasīts: mainiet to Rekvizītos.",
     "other": "{n} atlasīti: mainiet tos Rekvizītos."
   },
   "problems.src.build": "Savienojumi, detaļas, pamati un kāpnes",
@@ -2652,7 +2655,7 @@
   "frame.rc.undo": "Betona iestatījumi",
   "frame.rc.bars": {
     "zero": "{n} stieņu",
-    "one": "1 stienis",
+    "one": "{n} stienis",
     "other": "{n} stieņi"
   },
   "frame.rc.f-cover": "Segums līdz stieņu centriem (mm)",
@@ -2725,7 +2728,7 @@
   "frame.eq.case": "Seismiskais {dir} ({sign} vērpe)",
   "frame.eq.made": {
     "zero": "Izveidoti {n} seismiskie gadījumi; pamatnes bīdes spēks {V} kN.",
-    "one": "Izveidots 1 seismiskais gadījums; pamatnes bīdes spēks {V} kN.",
+    "one": "Izveidots {n} seismiskais gadījums; pamatnes bīdes spēks {V} kN.",
     "other": "Izveidoti {n} seismiskie gadījumi; pamatnes bīdes spēks {V} kN."
   },
   "frame.eq.skipped": "Stāvi, kādu rāmim nav: {ids}.",
@@ -2758,7 +2761,7 @@
   "frame.eq.weights-err": "Svarus nevarēja aprēķināt: analīzei vēl nav derīga modeļa.",
   "frame.eq.weights-done": {
     "zero": "Svari {n} stāviem iestatīti uz {total} kN kopā; {ground} kN tiek novadīti tieši uz zemi.",
-    "one": "1 stāva svars iestatīts uz {total} kN kopā; {ground} kN tiek novadīti tieši uz zemi.",
+    "one": "{n} stāva svars iestatīts uz {total} kN kopā; {ground} kN tiek novadīti tieši uz zemi.",
     "other": "{n} stāvu svari iestatīti uz {total} kN kopā; {ground} kN tiek novadīti tieši uz zemi."
   },
   "frame.ui.craft-plates": "CraftScript failā nav plākšņu vai stāvu (frame3d tos nepazīst), tāpēc šim modelim nekas netiek izveidots.",
@@ -3211,83 +3214,83 @@
   "frame.warn.duplicate": "Kaut kas ar nosaukumu {id} ir norādīts divreiz; otrais ir izlaists.",
   "frame.note.bases-fixed": {
     "zero": "{n} kolonnu pamatņu ir fiksētas (turētas visos virzienos).",
-    "one": "1 kolonnas pamatne ir fiksēta (turēta visos virzienos).",
+    "one": "{n} kolonnas pamatne ir fiksēta (turēta visos virzienos).",
     "other": "{n} kolonnu pamatnes ir fiksētas (turētas visos virzienos)."
   },
   "frame.note.bases-pinned": {
     "zero": "{n} kolonnu pamatņu ir šarnīrveida (turētas vietā un pret vērpšanos, brīvas pagriezties).",
-    "one": "1 kolonnas pamatne ir šarnīrveida (turēta vietā un pret vērpšanos, brīva pagriezties).",
+    "one": "{n} kolonnas pamatne ir šarnīrveida (turēta vietā un pret vērpšanos, brīva pagriezties).",
     "other": "{n} kolonnu pamatnes ir šarnīrveida (turētas vietā un pret vērpšanos, brīvas pagriezties)."
   },
   "frame.note.endplate": {
     "zero": "{n} sijas galu ar gala plāksni ir stingri.",
-    "one": "1 sijas gals ar gala plāksni ir stingrs.",
+    "one": "{n} sijas gals ar gala plāksni ir stingrs.",
     "other": "{n} sijas gali ar gala plāksni ir stingri."
   },
   "frame.note.sheartab": {
     "zero": "{n} sijas galu ar bīdes ausi ir šarnīrveida.",
-    "one": "1 sijas gals ar bīdes ausi ir šarnīrveida.",
+    "one": "{n} sijas gals ar bīdes ausi ir šarnīrveida.",
     "other": "{n} sijas gali ar bīdes ausi ir šarnīrveida."
   },
   "frame.note.free-rigid": {
     "zero": "{n} sijas galu bez zīmēta savienojuma tiek ņemti kā stingri.",
-    "one": "1 sijas gals bez zīmēta savienojuma tiek ņemts kā stingrs.",
+    "one": "{n} sijas gals bez zīmēta savienojuma tiek ņemts kā stingrs.",
     "other": "{n} sijas gali bez zīmēta savienojuma tiek ņemti kā stingri."
   },
   "frame.note.free-pinned": {
     "zero": "{n} sijas galu bez zīmēta savienojuma tiek ņemti kā šarnīrveida.",
-    "one": "1 sijas gals bez zīmēta savienojuma tiek ņemts kā šarnīrveida.",
+    "one": "{n} sijas gals bez zīmēta savienojuma tiek ņemts kā šarnīrveida.",
     "other": "{n} sijas gali bez zīmēta savienojuma tiek ņemti kā šarnīrveida."
   },
   "frame.note.braces-pinned": {
     "zero": "{n} saišu ir šarnīrveida abos galos.",
-    "one": "1 saite ir šarnīrveida abos galos.",
+    "one": "{n} saite ir šarnīrveida abos galos.",
     "other": "{n} saites ir šarnīrveida abos galos."
   },
   "frame.note.braces-rigid": {
     "zero": "{n} saišu ir stingras abos galos.",
-    "one": "1 saite ir stingra abos galos.",
+    "one": "{n} saite ir stingra abos galos.",
     "other": "{n} saites ir stingras abos galos."
   },
   "frame.note.own-ends": {
     "zero": "{n} elementu galu ir savi atbrīvojumi.",
-    "one": "1 elementa galam ir savs atbrīvojums.",
+    "one": "{n} elementa galam ir savs atbrīvojums.",
     "other": "{n} elementu galiem ir savi atbrīvojumi."
   },
   "frame.note.own-supports": {
     "zero": "{n} balstu ir iestatīti ar roku.",
-    "one": "1 balsts ir iestatīts ar roku.",
+    "one": "{n} balsts ir iestatīts ar roku.",
     "other": "{n} balsti ir iestatīti ar roku."
   },
   "frame.note.worklines": {
     "zero": "{n} elementu tiek aprēķināti pēc to darba līnijām (bez nobīdēm); plāksnes, kāpnes, pamati un skrūves nav daļa no rāmja.",
-    "one": "1 elements tiek aprēķināts pēc tā darba līnijas (bez nobīdēm); plāksnes, kāpnes, pamati un skrūves nav daļa no rāmja.",
+    "one": "{n} elements tiek aprēķināts pēc tā darba līnijas (bez nobīdēm); plāksnes, kāpnes, pamati un skrūves nav daļa no rāmja.",
     "other": "{n} elementi tiek aprēķināti pēc to darba līnijām (bez nobīdēm); plāksnes, kāpnes, pamati un skrūves nav daļa no rāmja."
   },
   "frame.note.steel": "Tērauds: E = 200 GPa, G = 77 GPa, 7850 kg/m³ katrai markai.",
   "frame.note.skipped": {
     "zero": "{n} elementu tika izlaisti (to šķērsgriezums nav zināms vai tiem nav garuma).",
-    "one": "1 elements tika izlaists (tā šķērsgriezums nav zināms vai tam nav garuma).",
+    "one": "{n} elements tika izlaists (tā šķērsgriezums nav zināms vai tam nav garuma).",
     "other": "{n} elementi tika izlaisti (to šķērsgriezums nav zināms vai tiem nav garuma)."
   },
   "frame.note.ifc-elements": {
     "zero": "{n} siju, kolonnu un saišu tika nolasītas no modeļa kopā ar to šķērsgriezumiem.",
-    "one": "1 sija, kolonna vai saite tika nolasīta no modeļa kopā ar savu šķērsgriezumu.",
+    "one": "{n} sija, kolonna vai saite tika nolasīta no modeļa kopā ar savu šķērsgriezumu.",
     "other": "{n} sijas, kolonnas un saites tika nolasītas no modeļa kopā ar to šķērsgriezumiem."
   },
   "frame.note.ifc-snapped": {
     "zero": "{n} elementu galu tika pārvietoti pa savām līnijām uz to elementu asīm, kuros tie ietilpst (elementi modelī beidzas pie virsmām).",
-    "one": "1 elementa gals tika pārvietots pa savu līniju uz elementa ass, kurā tas ietilpst (elementi modelī beidzas pie virsmām).",
+    "one": "{n} elementa gals tika pārvietots pa savu līniju uz elementa ass, kurā tas ietilpst (elementi modelī beidzas pie virsmām).",
     "other": "{n} elementu gali tika pārvietoti pa savām līnijām uz to elementu asīm, kuros tie ietilpst (elementi modelī beidzas pie virsmām)."
   },
   "frame.note.ifc-approx-j": {
     "zero": "{n} elementu šķērsgriezumi ir doti tikai ar kontūru: to vērpes konstantes ir aptuvenas.",
-    "one": "1 elementa šķērsgriezums ir dots tikai ar kontūru: tā vērpes konstante ir aptuvena.",
+    "one": "{n} elementa šķērsgriezums ir dots tikai ar kontūru: tā vērpes konstante ir aptuvena.",
     "other": "{n} elementu šķērsgriezumi ir doti tikai ar kontūru: to vērpes konstantes ir aptuvenas."
   },
   "frame.note.ifc-not-read": {
     "zero": "{n} siju, kolonnu vai elementu nevarēja tikt nolasīti kā taisni ekstrudējumi un nav rāmī.",
-    "one": "1 sija, kolonna vai elements nevarēja tikt nolasīts kā taisns ekstrudējums un nav rāmī.",
+    "one": "{n} sija, kolonna vai elements nevarēja tikt nolasīts kā taisns ekstrudējums un nav rāmī.",
     "other": "{n} sijas, kolonnas vai elementi nevarēja tikt nolasīti kā taisni ekstrudējumi un nav rāmī."
   },
   "frame.note.ifc-material": "Materiāli no modeļa netiek nolasīti: katrs elements ir tērauds, ja vien tā materiāls nenosauc betonu vai koku.",
@@ -3321,7 +3324,7 @@
   "frame.ui.summary": "{nodes} punkti, {members} elementi, {dofs} nezināmie, {ms} ms. Slodzes uz leju {fz} kN, reakcijas uz augšu {rz} kN.",
   "frame.ui.skipped": {
     "zero": "{n} elementi izlaisti: {ids}.",
-    "one": "1 elements izlaists: {ids}.",
+    "one": "{n} elements izlaists: {ids}.",
     "other": "{n} elementi izlaisti: {ids}."
   },
   "frame.ui.col-member": "Elements",
@@ -3337,7 +3340,8 @@
   "frame.ui.h-loads": "Slodzes",
   "frame.ui.load-sel": {
     "zero": "Pievieno {n} atlasītajiem elementiem.",
-    "one": "Pievieno atlasītajam elementam.",
+    "=1": "Pievieno atlasītajam elementam.",
+    "one": "Pievieno {n} atlasītajam elementam.",
     "other": "Pievieno {n} atlasītajiem elementiem."
   },
   "frame.ui.load-pick": "Atlasiet vienu vai vairākus elementus, lai tiem pievienotu slodzes.",
@@ -3367,7 +3371,7 @@
   "frame.ui.load-bad-range": "No un Līdz jābūt attālumiem pa elementu, un No jābūt mazākam par Līdz.",
   "frame.ui.load-added": {
     "zero": "Slodze pievienota {n} elementiem.",
-    "one": "Slodze pievienota 1 elementam.",
+    "one": "Slodze pievienota {n} elementam.",
     "other": "Slodze pievienota {n} elementiem."
   },
   "frame.ui.col-case": "Gadījums",
@@ -3419,7 +3423,8 @@
   "frame.ui.undo-combo-remove": "Noņemt kombināciju",
   "frame.ui.undo-load-add": {
     "zero": "Pievienot {n} slodzes",
-    "one": "Pievienot slodzi",
+    "=1": "Pievienot slodzi",
+    "one": "Pievienot {n} slodzi",
     "other": "Pievienot {n} slodzes"
   },
   "frame.ui.undo-load-remove": "Noņemt slodzi",
@@ -3431,7 +3436,7 @@
   "frame.ui.pdf-done": "Analīzes atskaite tiek lejupielādēta.",
   "frame.ui.pdf-missing": {
     "zero": "Analīzes atskaite tiek lejupielādēta. {n} rakstzīmju, ko PDF fonts neatbalsta, tiks drukātas kā \"?\".",
-    "one": "Analīzes atskaite tiek lejupielādēta. 1 rakstzīme, ko PDF fonts neatbalsta, tiks drukāta kā \"?\".",
+    "one": "Analīzes atskaite tiek lejupielādēta. {n} rakstzīme, ko PDF fonts neatbalsta, tiks drukāta kā \"?\".",
     "other": "Analīzes atskaite tiek lejupielādēta. {n} rakstzīmes, ko PDF fonts neatbalsta, tiks drukātas kā \"?\"."
   },
   "frame.ui.csv-done": "Analīzes tabulas tiek lejupielādētas kā CSV.",
@@ -4058,7 +4063,7 @@
   "rc.place.sheet.fail": "Pārbaudes: {n} no {of} neizpildās. Pārbauda inženieris.",
   "app.count.rc": {
     "zero": "{n} betona elementu",
-    "one": "1 betona elements",
+    "one": "{n} betona elements",
     "other": "{n} betona elementi"
   },
   "rc.role.bot": "Apakšējie stieņi",
@@ -5118,7 +5123,8 @@
   "frame.total.share-equal": "Vienādi",
   "frame.total.sel": {
     "zero": "Viens kopējais lielums pār {n} atlasītajiem elementiem.",
-    "one": "Viens kopējais lielums pār atlasīto elementu.",
+    "=1": "Viens kopējais lielums pār atlasīto elementu.",
+    "one": "Viens kopējais lielums pār {n} atlasīto elementu.",
     "other": "Viens kopējais lielums pār {n} atlasītajiem elementiem."
   },
   "frame.total.pick": "Atlasiet elementus, kuri dalās ar spēku.",
@@ -5140,40 +5146,40 @@
   "frame.total.dir-gz": "pa Z (uz augšu)",
   "frame.total.line-length": {
     "zero": "{p} kN {dir} pār {n} elementiem, pēc garuma",
-    "one": "{p} kN {dir} pār 1 elementu, pēc garuma",
+    "one": "{p} kN {dir} pār {n} elementu, pēc garuma",
     "other": "{p} kN {dir} pār {n} elementiem, pēc garuma"
   },
   "frame.total.line-equal": {
     "zero": "{p} kN {dir} pār {n} elementiem, vienādi",
-    "one": "{p} kN {dir} pār 1 elementu, vienādi",
+    "one": "{p} kN {dir} pār {n} elementu, vienādi",
     "other": "{p} kN {dir} pār {n} elementiem, vienādi"
   },
   "frame.total.missing": {
     "zero": "{n} elementu, ko šī slodze min, pašlaik nav analīzē: kopējais lielums tiek sadalīts pārējiem.",
-    "one": "1 elements, ko šī slodze min, pašlaik nav analīzē: kopējais lielums tiek sadalīts pārējiem.",
+    "one": "{n} elements, ko šī slodze min, pašlaik nav analīzē: kopējais lielums tiek sadalīts pārējiem.",
     "other": "{n} elementi, ko šī slodze min, pašlaik nav analīzē: kopējais lielums tiek sadalīts pārējiem."
   },
   "frame.total.none": "Neviens no elementiem, ko šī slodze min, pašlaik nav analīzē: slodze netiek piemērota.",
   "frame.total.added": {
     "zero": "Kopējais spēks pievienots pār {n} elementiem.",
-    "one": "Kopējais spēks pievienots pār 1 elementu.",
+    "one": "Kopējais spēks pievienots pār {n} elementu.",
     "other": "Kopējais spēks pievienots pār {n} elementiem."
   },
   "frame.total.saved": {
     "zero": "Kopējais spēks saglabāts pār {n} elementiem.",
-    "one": "Kopējais spēks saglabāts pār 1 elementu.",
+    "one": "Kopējais spēks saglabāts pār {n} elementu.",
     "other": "Kopējais spēks saglabāts pār {n} elementiem."
   },
   "frame.total.undo-add": "Pievienot kopējo spēku",
   "frame.total.undo-edit": "Mainīt kopējo spēku",
   "frame.note.total-missing": {
     "zero": "Kopējie spēki min {n} elementu, kas nav analīzē: katrs tiek sadalīts pārējiem.",
-    "one": "Kopējais spēks min 1 elementu, kas nav analīzē: tas tiek sadalīts pārējiem.",
+    "one": "Kopējais spēks min {n} elementu, kas nav analīzē: tas tiek sadalīts pārējiem.",
     "other": "Kopējie spēki min {n} elementus, kas nav analīzē: katrs tiek sadalīts pārējiem."
   },
   "frame.note.total-none": {
     "zero": "{n} kopējiem spēkiem nav neviena elementa analīzē, tāpēc tie netiek piemēroti.",
-    "one": "1 kopējam spēkam nav neviena elementa analīzē, tāpēc tas netiek piemērots.",
+    "one": "{n} kopējam spēkam nav neviena elementa analīzē, tāpēc tas netiek piemērots.",
     "other": "{n} kopējiem spēkiem nav neviena elementa analīzē, tāpēc tie netiek piemēroti."
   },
   "frame.rep.total": "Kopējais spēks pār elementiem: {set}",
@@ -5325,13 +5331,15 @@
   "frame.ui.am-undo-free": "Atbloķēt analītiskos mezglus",
   "frame.ui.am-undo-leave": "Izslēgt analītiskos elementus",
   "frame.note.left-out": {
-    "zero": "Analīzē pēc izvēles neiekļauts neviens elements.",
-    "one": "Analīzē pēc izvēles neiekļauts 1 elements.",
+    "=0": "Analīzē pēc izvēles neiekļauts neviens elements.",
+    "zero": "Analīzē pēc izvēles neiekļauti {n} elementi.",
+    "one": "Analīzē pēc izvēles neiekļauts {n} elements.",
     "other": "Analīzē pēc izvēles neiekļauti {n} elementi."
   },
   "frame.note.locked": {
-    "zero": "Neviens mezgls nav bloķēts.",
-    "one": "1 mezgls tiek turēts tur, kur tas bija bloķēts.",
+    "=0": "Neviens mezgls nav bloķēts.",
+    "zero": "{n} mezgli tiek turēti tur, kur tie bija bloķēti.",
+    "one": "{n} mezgls tiek turēts tur, kur tas bija bloķēts.",
     "other": "{n} mezgli tiek turēti tur, kur tie bija bloķēti."
   },
   "frame.ui.am-from-file": "Šis modelis ir no faila: tā {members} elementi un {supports} balsti ir analītiskie ieraksti, ko satur IFC, nevis veidoti no sijām un kolonnām.",
@@ -5344,8 +5352,9 @@
   "frame.ui.am-undo-ifc": "Rakstīt analītisko modeli IFC",
   "frame.ui.am-undo-ifc-remove": "Noņemt analītisko modeli no IFC",
   "frame.note.from-file": {
-    "zero": "Modelis nesatur nevienu elementu, ko IFC fails glabā kā analītiskus ierakstus.",
-    "one": "Modelis ir 1 elements, ko IFC fails glabā kā analītisku ierakstu.",
+    "=0": "Modelis nesatur nevienu elementu, ko IFC fails glabā kā analītiskus ierakstus.",
+    "zero": "Modelis ir {n} elementi, ko IFC fails glabā kā analītiskus ierakstus.",
+    "one": "Modelis ir {n} elements, ko IFC fails glabā kā analītisku ierakstu.",
     "other": "Modelis ir {n} elementi, ko IFC fails glabā kā analītiskus ierakstus."
   },
   "ccdwg.open.r12_header": "bojāta R10 / R12 faila galvene (vienību apgabali norāda ārpus faila)",
@@ -5521,7 +5530,8 @@
   },
   "ifcimp.warn.plate-groups": {
     "zero": "{n} metinātu plākšņu grupu ienāca kā atsevišķas plāksnes. Failā nav norādīts, kā plāksnes ir metinātas vai kāds augstums bija no tām veidotai sijai, tāpēc metinājumu izmēri un saliktās sijas iestatījumi netiek atjaunoti: iestatiet tos vēlreiz uz balsta plāksnēm.",
-    "one": "Viena metinātu plākšņu grupa ienāca kā atsevišķas plāksnes. Failā nav norādīts, kā plāksnes ir metinātas vai kāds augstums bija no tās veidotai sijai, tāpēc metinājumu izmēri un saliktās sijas iestatījumi netiek atjaunoti: iestatiet tos vēlreiz uz balsta plāksnes.",
+    "=1": "Viena metinātu plākšņu grupa ienāca kā atsevišķas plāksnes. Failā nav norādīts, kā plāksnes ir metinātas vai kāds augstums bija no tās veidotai sijai, tāpēc metinājumu izmēri un saliktās sijas iestatījumi netiek atjaunoti: iestatiet tos vēlreiz uz balsta plāksnes.",
+    "one": "{n} metinātu plākšņu grupa ienāca kā atsevišķas plāksnes. Failā nav norādīts, kā plāksnes ir metinātas vai kāds augstums bija no tām veidotai sijai, tāpēc metinājumu izmēri un saliktās sijas iestatījumi netiek atjaunoti: iestatiet tos vēlreiz uz balsta plāksnēm.",
     "other": "{n} metinātu plākšņu grupas ienāca kā atsevišķas plāksnes. Failā nav norādīts, kā plāksnes ir metinātas vai kāds augstums bija no tām veidotai sijai, tāpēc metinājumu izmēri un saliktās sijas iestatījumi netiek atjaunoti: iestatiet tos vēlreiz uz balsta plāksnēm."
   },
   "app.ifc.rep.note2": "Tīšām izlaists: savienojumi netiek atjaunoti (IFC fails satur savienojuma plāksnes un skrūves, nevis noteikumu, pēc kura tās veidotas), tāpēc tie ienāk kā parastas plāksnes un brīvas skrūves; metinājumi uz savienojumu plāksnēm, pamatiem un sienām vai pārsegumiem netiek nolasīti. Ienāk: elementi, plāksnes, režģi, līmeņi, apaļi caurumi, izgriezumi, brīvas skrūves un mezgli, bet failam no šīs lietotnes — arī saliktās sijas metinājumu izmēri un balstu augstumi. Palīdzība: Ko IFC apmaiņas cikls saglabā un ko atstāj ārpusē.",
@@ -5575,7 +5585,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5768,7 +5778,7 @@
   "frame.own.bad": "Ievadiet skaitli no {min} līdz {max} vai atstājiet lauku tukšu.",
   "frame.own.dropped": {
     "zero": "Pašu projektēšanas vērtības {n} elementiem, kuru vairs nav modelī, netika saglabātas.",
-    "one": "Pašu projektēšanas vērtības 1 elementam, kura vairs nav modelī, netika saglabātas.",
+    "one": "Pašu projektēšanas vērtības {n} elementam, kura vairs nav modelī, netika saglabātas.",
     "other": "Pašu projektēšanas vērtības {n} elementiem, kuru vairs nav modelī, netika saglabātas."
   },
   "frame.own.undo": "Mainīt elementa projektēšanas vērtības",
@@ -5783,12 +5793,12 @@
   "app.props.place.bar": "Novietot stieni",
   "app.count.hand": {
     "zero": "{n} novietotu stieņu vai komplektu",
-    "one": "1 novietots stienis vai komplekts",
+    "one": "{n} novietots stienis vai komplekts",
     "other": "{n} novietoti stieņi vai komplekti"
   },
   "what.hand": {
     "zero": "{n} novietotu stieņu vai komplektu",
-    "one": "1 novietots stienis vai komplekts",
+    "one": "{n} novietots stienis vai komplekts",
     "other": "{n} novietoti stieņi vai komplekti"
   },
   "rc.hand.tool": "Novietot stieni",
@@ -5833,7 +5843,7 @@
   "rc.hand.path.make": "Izveidot kopu",
   "rc.hand.set.done": {
     "zero": "Izveidota kopa no {n} stieņu.",
-    "one": "Izveidota kopa no 1 stieņa.",
+    "one": "Izveidota kopa no {n} stieņa.",
     "other": "Izveidota kopa no {n} stieņu."
   },
   "rc.hand.drag": "Tagad pie {at} mm: {n} stieņi.",
@@ -5851,7 +5861,7 @@
   "rc.role.hand-set": "Kopa gar ceļu",
   "rc.warn.hand-dropped": {
     "zero": "Failā {n} novietoto stieņu nevarēja nolasīt, tāpēc tie tika izlaisti.",
-    "one": "Failā 1 novietotais stienis nevarēja nolasīt, tāpēc tas tika izlaists.",
+    "one": "Failā {n} novietotais stienis nevarēja nolasīt, tāpēc tas tika izlaists.",
     "other": "Failā {n} novietoto stieņu nevarēja nolasīt, tāpēc tie tika izlaisti."
   },
   "rc.hand.err.record": "Šo novietoto stieni nevar nolasīt.",
