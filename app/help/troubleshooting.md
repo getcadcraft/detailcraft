@@ -97,7 +97,7 @@ What the two ends need on the same face of the member is added together. The mes
 
 Check the member's {{ui:Ends (x, y, z mm)}} first: one wrong number there is the usual cause. Otherwise use a smaller plate, weld or bolt group, or another connection.
 
-Not looked at: plates of the two ends that run into each other ([Check for clashes](topic:clash-check) finds them), room for a wrench or a torch ([Constructability checks](topic:constructability)), anchor rods, a miter without plates, and strength. A member without this message has not been checked for any of these.
+Not looked at: plates of the two ends that run into each other ([Check for clashes](topic:clash-check) finds them), room for a wrench or a torch ([Constructability checks](topic:constructability)), anchor rods, a miter without plates, a purlin's cleat, what the connections of other members need of this one, and strength. A member without this message has not been checked for any of these.
 
 ### "No other joints like this one … are without a connection."
 

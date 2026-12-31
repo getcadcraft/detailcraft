@@ -96,7 +96,7 @@ Lo que necesitan los dos extremos en la misma cara del miembro se suma. El mensa
 
 Revise primero los {{ui:Extremos (x, y, z mm)}} del miembro: un número equivocado ahí es la causa habitual. Si no, use una placa, una soldadura o un grupo de pernos más pequeño, u otra conexión.
 
-No se revisa: las placas de los dos extremos que chocan entre sí (las encuentra [Revisar interferencias](topic:clash-check)), el espacio para una llave o una antorcha ([Revisiones de constructibilidad](topic:constructability)), las anclas, un inglete sin placas ni la resistencia. Que un miembro no tenga este mensaje no quiere decir que se haya revisado nada de esto.
+No se revisa: las placas de los dos extremos que chocan entre sí (las encuentra [Revisar interferencias](topic:clash-check)), el espacio para una llave o una antorcha ([Revisiones de constructibilidad](topic:constructability)), las anclas, un inglete sin placas, la placa que sujeta una correa, lo que las conexiones de otros miembros necesitan de este ni la resistencia. Que un miembro no tenga este mensaje no quiere decir que se haya revisado nada de esto.
 
 ### "No hay otras uniones como esta … sin conexión."
 

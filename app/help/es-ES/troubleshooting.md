@@ -96,7 +96,7 @@ Lo que necesitan los dos extremos en la misma cara de la pieza se suma. El mensa
 
 Compruebe primero los {{ui:Extremos (x, y, z mm)}} de la pieza: un número equivocado ahí es la causa habitual. Si no, use una placa, una soldadura o un grupo de tornillos más pequeño, u otra conexión.
 
-No se mira: las placas de los dos extremos que chocan entre sí (las encuentra [Comprobar interferencias](topic:clash-check)), el sitio para una llave o una antorcha ([Comprobaciones de constructibilidad](topic:constructability)), las barras de anclaje, un inglete sin placas ni la resistencia. Que una pieza no tenga este mensaje no quiere decir que se haya comprobado nada de esto.
+No se mira: las placas de los dos extremos que chocan entre sí (las encuentra [Comprobar interferencias](topic:clash-check)), el sitio para una llave o una antorcha ([Comprobaciones de constructibilidad](topic:constructability)), las barras de anclaje, un inglete sin placas, la chapa que sujeta una correa, lo que las conexiones de otras piezas necesitan de esta ni la resistencia. Que una pieza no tenga este mensaje no quiere decir que se haya comprobado nada de esto.
 
 ### "No hay otras uniones como esta … sin conexión."
 
