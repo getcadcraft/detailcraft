@@ -5,29 +5,29 @@
   "tool.select.how": "Klikni deo da ga izabereš; Shift+klik dodaje ili oduzima. Prevuci prozor u Osnovi ili Izgledu (Shift+prevlačenje u 3D): udesno uzima ono što je potpuno unutra, ulevo ono čega se dotiče.",
   "sel.window.none": "Ništa nije potpuno unutar prozora. Prevuci ulevo za ukrštajući prozor: uzima ono čega se dotiče.",
   "sel.window.got": {
-    "one": "Izabran je 1 objekat potpuno unutar prozora.",
+    "one": "Izabran je {n} objekat potpuno unutar prozora.",
     "few": "Izabrana su {n} objekta potpuno unutar prozora.",
     "other": "Izabrano je {n} objekata potpuno unutar prozora."
   },
   "sel.crossing.none": "Ukrštajući prozor ne dodiruje ništa.",
   "sel.crossing.got": {
-    "one": "Izabran je 1 objekat koji ukrštajući prozor dodiruje.",
+    "one": "Izabran je {n} objekat koji ukrštajući prozor dodiruje.",
     "few": "Izabrana su {n} objekta koja ukrštajući prozor dodiruje.",
     "other": "Izabrano je {n} objekata koja ukrštajući prozor dodiruje."
   },
   "sel.total": {
-    "one": "Ukupno izabran: 1 objekat.",
+    "one": "Ukupno izabran: {n} objekat.",
     "few": "Ukupno izabrana: {n} objekta.",
     "other": "Ukupno izabrano: {n} objekata."
   },
   "sel.window.cancel": "Prozor za izbor je odbačen.",
   "what.members": {
-    "one": "1 štap",
+    "one": "{n} štap",
     "few": "{n} štapa",
     "other": "{n} štapova"
   },
   "what.footings": {
-    "one": "1 temelj",
+    "one": "{n} temelj",
     "few": "{n} temelja",
     "other": "{n} temelja"
   },
@@ -43,12 +43,12 @@
   "many.note": "Profil i položaj važe za grede, stubove i dijagonale; debljina i širina za limove. Svaka promena je jedan korak opozivanja.",
   "many.undo": "Promeni {field} na više",
   "many.done": {
-    "one": "{field} postavljen na 1 štap.",
+    "one": "{field} postavljen na {n} štap.",
     "few": "{field} postavljen na {n} štapa.",
     "other": "{field} postavljen na {n} štapova."
   },
   "many.skipped": {
-    "one": "1 izabran štap nije te vrste i zadržao je svoju vrednost.",
+    "one": "{n} izabran štap nije te vrste i zadržao je svoju vrednost.",
     "few": "{n} izabrana štapa nisu te vrste i zadržala su svoje vrednosti.",
     "other": "{n} izabranih štapova nisu te vrste i zadržali su svoje vrednosti."
   },
@@ -92,7 +92,7 @@
   "xf.done.mirror": "Ogledan {what} u liniji mreže {line}.",
   "xf.done.mirror.copy": "Kopiran {what} ogledan u liniji mreže {line}.",
   "xf.note.split": {
-    "one": "1 veza spaja pomeren štap sa onim koji je ostao: proveri je u Problemima.",
+    "one": "{n} veza spaja pomeren štap sa onim koji je ostao: proveri je u Problemima.",
     "few": "{n} veze spajaju pomerene štapove sa onima koji su ostali: proveri ih u Problemima.",
     "other": "{n} veza spajaju pomerene štapove sa onima koji su ostali: proveri ih u Problemima."
   },
@@ -107,12 +107,12 @@
   "dwg.paper.title": "Veličina lista: crteži se ponovo prave na njemu",
   "dwg.paper.set": "Crteži i radionički crteži sada idu na {paper}.",
   "dwg.note": {
-    "one": "1 list ({paper}) napravljen od modela kakav je sada (referenca modela {ref}). Promeni model i pravi se ponovo.",
+    "one": "{n} list ({paper}) napravljen od modela kakav je sada (referenca modela {ref}). Promeni model i pravi se ponovo.",
     "few": "{n} lista ({paper}) napravljena od modela kakav je sada (referenca modela {ref}). Promeni model i prave se ponovo.",
     "other": "{n} listova ({paper}) napravljeno od modela kakav je sada (referenca modela {ref}). Promeni model i prave se ponovo."
   },
   "shop.note": {
-    "one": "{part}, 1 kom. {paper} položeno, milimetri.",
+    "one": "{part}, {n} kom. {paper} položeno, milimetri.",
     "few": "{part}, {n} kom. {paper} položeno, milimetri.",
     "other": "{part}, {n} kom. {paper} položeno, milimetri."
   },
@@ -129,12 +129,12 @@
   "dwg.nowriter": "Modul za DWG nije učitan u ovoj verziji. Izaberi DXF ili PDF.",
   "dwg.saved.one": "List preuzet kao {format}, pune veličine na {paper}: 1 jedinica = 1 mm na papiru.",
   "dwg.saved.all": {
-    "one": "1 list preuzet kao {format}, pune veličine na {paper}: 1 jedinica = 1 mm na papiru.",
+    "one": "{n} list preuzet kao {format}, pune veličine na {paper}: 1 jedinica = 1 mm na papiru.",
     "few": "{n} lista preuzeta kao {format} u jednom zip-u, pune veličine na {paper}: 1 jedinica = 1 mm na papiru.",
     "other": "{n} listova preuzeto kao {format} u jednom zip-u, pune veličine na {paper}: 1 jedinica = 1 mm na papiru."
   },
   "dxf.note.fills": {
-    "one": "1 popunjen oblik je izostavljen iz DXF-a (R12 nema popune).",
+    "one": "{n} popunjen oblik je izostavljen iz DXF-a (R12 nema popune).",
     "few": "{n} popunjena oblika su izostavljena iz DXF-a (R12 nema popune).",
     "other": "{n} popunjenih oblika izostavljeno je iz DXF-a (R12 nema popune)."
   },
@@ -143,7 +143,7 @@
   "phase.show": "Prikaži {phase} u pogledu",
   "phase.name": "Naziv faze {n}",
   "phase.count": {
-    "one": "1 deo",
+    "one": "{n} deo",
     "few": "{n} dela",
     "other": "{n} delova"
   },
@@ -171,7 +171,7 @@
   "phase.err.max": "Najviše {max} faza.",
   "phase.err.gone": "Te faze više nema.",
   "phase.err.used": {
-    "one": "Faza {phase} još ima 1 deo: prvo ga stavi u drugu fazu.",
+    "one": "Faza {phase} još ima {n} deo: prvo ga stavi u drugu fazu.",
     "few": "Faza {phase} još ima {n} dela: prvo ih stavi u drugu fazu.",
     "other": "Faza {phase} još ima {n} delova: prvo ih stavi u drugu fazu."
   },
@@ -253,12 +253,12 @@
   "rep.file": "izveštaj o težini",
   "rep.opened": "Izveštaj o materijalu i težini je na kartici Po fazama ispod: tamo izaberi Preuzmi CSV ili PDF.",
   "rep.saved.csv": {
-    "one": "Izveštaj o materijalu i težini preuzet (CSV, 1 faza).",
+    "one": "Izveštaj o materijalu i težini preuzet (CSV, {n} faza).",
     "few": "Izveštaj o materijalu i težini preuzet (CSV, {n} faze).",
     "other": "Izveštaj o materijalu i težini preuzet (CSV, {n} faza)."
   },
   "rep.saved.pdf": {
-    "one": "Izveštaj o materijalu i težini preuzet (PDF, 1 strana na {paper}).",
+    "one": "Izveštaj o materijalu i težini preuzet (PDF, {n} strana na {paper}).",
     "few": "Izveštaj o materijalu i težini preuzet (PDF, {n} strane na {paper}).",
     "other": "Izveštaj o materijalu i težini preuzet (PDF, {n} strana na {paper})."
   },
@@ -269,17 +269,17 @@
   "clash.intro": "Nalazi delove koji zalaze jedni u druge: čelik u čelik i čelik u temelj. Delovi koje spaja veza (čeona ploča, njena greda i pojasnica stuba za koju je vezana zavrtnjima; podložna ploča i njen stub) treba da se dodiruju pa su izostavljeni, kao i zavrtnji i armatura. Proveri sada gleda prikazane faze.",
   "clash.stale": "Model se promenio od ove provere: ponovo izaberi Proveri sada.",
   "clash.clean": {
-    "one": "Nema sudara među 1 proverenim delom.",
+    "one": "Nema sudara među {parts} proverenim delom.",
     "few": "Nema sudara među {parts} proverena dela i temelja.",
     "other": "Nema sudara među {parts} proverenih delova i temelja."
   },
   "clash.found": {
-    "one": "1 sudar nađen (kartica Sudari).",
+    "one": "{n} sudar nađen (kartica Sudari).",
     "few": "{n} sudara nađena (kartica Sudari).",
     "other": "{n} sudara nađeno (kartica Sudari)."
   },
   "clash.none": {
-    "one": "Nema sudara: proveren 1 deo za {ms} ms.",
+    "one": "Nema sudara: proveren {parts} deo za {ms} ms.",
     "few": "Nema sudara: provereno {parts} dela i temelja za {ms} ms.",
     "other": "Nema sudara: provereno {parts} delova i temelja za {ms} ms."
   },
@@ -310,7 +310,7 @@
   "issue.one.why": "Već izdato i nepromenjeno od",
   "issue.all": {
     "=0": "Izdaj promenjene listove",
-    "one": "Izdaj promenjene listove (1)",
+    "one": "Izdaj promenjene listove ({n})",
     "few": "Izdaj promenjene listove ({n})",
     "other": "Izdaj promenjene listove ({n})"
   },
@@ -322,7 +322,7 @@
   "issue.undo": "Izdaj crteže",
   "issue.done.one": "{number} izdat kao rev {rev}.",
   "issue.done.all": {
-    "one": "1 list izdat.",
+    "one": "{n} list izdat.",
     "few": "{n} lista izdata.",
     "other": "{n} listova izdato."
   },
@@ -933,7 +933,8 @@
   "sheet.edgeweld.differs": "Ivični varovi se razlikuju među delovima sa ovom oznakom: proverite listu varova.",
   "sheet.weld.to": "na",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} mesto.",
     "few": "{weld}, {n} mesta.",
     "other": "{weld}, {n} mesta."
   },
@@ -1395,14 +1396,14 @@
   "app.shop.weld": "Ugaoni var {size} mm, {where}",
   "app.shop.saved": "Radionički crtež {mark} je preuzet.",
   "app.shop.saved.all": {
-    "one": "Preuzet je 1 radionički crtež, po jedan list za svaku oznaku dela.",
+    "one": "Preuzet je {n} radionički crtež, po jedan list za svaku oznaku dela.",
     "few": "Preuzeta su {n} radionička crteža, po jedan list za svaku oznaku dela.",
     "other": "Preuzeto je {n} radioničkih crteža, po jedan list za svaku oznaku dela."
   },
   "app.shop.set-title": "Radionički crteži {name}",
   "app.shop.file": "Radionički crteži",
   "shop.all": {
-    "one": "Preuzmi sve (1 list)",
+    "one": "Preuzmi sve ({n} list)",
     "few": "Preuzmi sve ({n} lista)",
     "other": "Preuzmi sve ({n} listova)"
   },
@@ -1453,7 +1454,7 @@
   "app.endplate.skew": "Ova greda se spaja sa stubom pod uglom ili je nagnuta: krajnje ploče su napravljene za prave, horizontalne spojeve. Koristite Smičući limovi.",
   "app.undo.sheartabs": "Dodaj smičuće limove",
   "app.sheartab.added": {
-    "one": "Dodat je 1 smičući lim. Izaberite ga da izmenite lim, zavrtnje i var; Slično ga kopira na slične spojeve.",
+    "one": "Dodat je {n} smičući lim. Izaberite ga da izmenite lim, zavrtnje i var; Slično ga kopira na slične spojeve.",
     "few": "Dodata su {n} smičuća lima. Izaberite jedan da izmenite lim, zavrtnje i var; Slično kopira na slične spojeve.",
     "other": "Dodato je {n} smičućih limova. Izaberite jedan da izmenite lim, zavrtnje i var; Slično kopira na slične spojeve."
   },
@@ -1532,7 +1533,8 @@
   "tpl.use": "Primeni šablon",
   "tpl.none": "Nema šablona za ovu vrstu spoja",
   "tpl.apply": {
-    "one": "Primeni na ovaj spoj",
+    "=1": "Primeni na ovaj spoj",
+    "one": "Primeni na {n} spoj",
     "few": "Primeni na {n} spoja",
     "other": "Primeni na {n} spojeva"
   },
@@ -1623,7 +1625,7 @@
   "app.k.piece-a": "Prvi deo",
   "app.k.piece-b": "Drugi deo",
   "app.splice.added2": {
-    "one": "Dodat je 1 nastavak. Izaberite ga da izmenite limove i zavrtnje; Slično ga kopira na slične spojeve.",
+    "one": "Dodat je {n} nastavak. Izaberite ga da izmenite limove i zavrtnje; Slično ga kopira na slične spojeve.",
     "few": "Dodata su {n} nastavka. Izaberite jedan da izmenite limove i zavrtnje; Slično kopira na slične spojeve.",
     "other": "Dodato je {n} nastavaka. Izaberite jedan da izmenite limove i zavrtnje; Slično kopira na slične spojeve."
   },
@@ -1654,7 +1656,7 @@
   "page.tool.gusset.title": "Čvorni limovi tamo gde izabrani spregovi naleću na stub ili gredu: uglovnici i ravne trake zavrtnjeni, cevi sa prorezom i zavarene",
   "app.gusset.none": "Ovde nema slobodnog kraja sprega: izaberi sprega čiji kraj naleće na liniju stuba ili grede.",
   "app.gusset.added": {
-    "one": "Dodat je 1 čvorni lim. Izaberi ga za promenu lima, zavrtnja i zazora; „Slično“ ga kopira na krajeve sličnih spregova.",
+    "one": "Dodat je {n} čvorni lim. Izaberi ga za promenu lima, zavrtnja i zazora; „Slično“ ga kopira na krajeve sličnih spregova.",
     "few": "Dodata su {n} čvorna lima. Izaberi jedan za promenu lima, zavrtnja i zazora; „Slično“ ga kopira na krajeve sličnih spregova.",
     "other": "Dodato je {n} čvornih lima. Izaberi jedan za promenu lima, zavrtnja i zazora; „Slično“ ga kopira na krajeve sličnih spregova."
   },
@@ -1692,7 +1694,7 @@
   "app.stair.blondel": "2 × stepenik + gaz",
   "app.stair.props-note": "Gazišta i desni kosnik su zavareni za levi kosnik: stepenište je jedan sklop. Presečenja krajeva kosnika prema podovima nisu modelovana.",
   "app.count.stairs": {
-    "one": "1 stepenište",
+    "one": "{n} stepenište",
     "few": "{n} stepeništa",
     "other": "{n} stepeništa"
   },
@@ -1870,7 +1872,7 @@
   "plant.prob.cage-alone": "Sam kavez ne ispunjava ovaj skup pravila na merdevinama ove visine.",
   "sel.fence.none": "Pregrada ne preseca ništa.",
   "sel.fence.got": {
-    "one": "Izabrana je 1 stavka koju preseca pregrada.",
+    "one": "Izabrana je {n} stavka koju preseca pregrada.",
     "few": "Izabrane su {n} stavke koje preseca pregrada.",
     "other": "Izabrano je {n} stavki koje preseca pregrada."
   },
@@ -1890,14 +1892,14 @@
   "model.err.bolt": "Veličina ili mesto tog zavrtnja je van opsega.",
   "ifcimp.rep.holes": "Otvori i izrezi iz otvora: {holes}; slobodni zavrtnji iz pričvršćivača: {bolts}.",
   "app.bolts.loose": {
-    "one": "1 slobodan zavrtanj iz uvoza IFC-a. Ostaje na mestu kad se elementi pomeraju; veze koje dodaš prave sopstvene zavrtnje.",
+    "one": "{n} slobodan zavrtanj iz uvoza IFC-a. Ostaje na mestu kad se elementi pomeraju; veze koje dodaš prave sopstvene zavrtnje.",
     "few": "{n} slobodna zavrtnja iz uvoza IFC-a. Ostaju na mestu kad se elementi pomeraju; veze koje dodaš prave sopstvene zavrtnje.",
     "other": "{n} slobodnih zavrtnja iz uvoza IFC-a. Ostaju na mestu kad se elementi pomeraju; veze koje dodaš prave sopstvene zavrtnje."
   },
   "app.btn.bolts-remove": "Ukloni slobodne zavrtnje",
   "app.undo.bolts-remove": "Ukloni slobodne zavrtnje",
   "app.bolts.removed": {
-    "one": "Uklonjen je 1 slobodan zavrtanj.",
+    "one": "Uklonjen je {n} slobodan zavrtanj.",
     "few": "Uklonjena su {n} slobodna zavrtnja.",
     "other": "Uklonjeno je {n} slobodnih zavrtnja."
   },
@@ -2254,7 +2256,7 @@
   "page.tool.mitre.title": "Kosi spoj gde se dva izabrana I-profila susreću kraj na kraj pod uglom: oba kraja se seku u ravni koja deli ugao na pola, sa krajnjim pločama, zavrtnjima i ukrutama ako želite",
   "app.mitre.none": "Ovde nema slobodnog kosog spoja: izaberi dva I-profila čiji se krajevi susreću u istom čvoru pod uglom (Shift+klik dodaje drugi).",
   "app.mitre.added": {
-    "one": "Dodat je 1 kosi spoj. Izaberi ga da promeniš rez, ploče, zavrtnjeve i ukrute; Slično kopira na slične spojeve.",
+    "one": "Dodat je {n} kosi spoj. Izaberi ga da promeniš rez, ploče, zavrtnjeve i ukrute; Slično kopira na slične spojeve.",
     "few": "Dodata su {n} kosa spoja. Izaberi jedan da promeniš rez, ploče, zavrtnjeve i ukrute; Slično kopira na slične spojeve.",
     "other": "Dodato je {n} kosih spojeva. Izaberi jedan da promeniš rez, ploče, zavrtnjeve i ukrute; Slično kopira na slične spojeve."
   },
@@ -2315,7 +2317,8 @@
   "mitre.dlg.close": "Zatvori",
   "mitre.dlg.joint": "{a} i {b} se susreću pod {angle}°; svaki kraj je presečen {cut}° u odnosu na upravan.",
   "mitre.dlg.joints": {
-    "one": "Kosi spoj ide na jedan spoj pronađen u izboru.",
+    "=1": "Kosi spoj ide na jedan spoj pronađen u izboru.",
+    "one": "Isti kosi spoj ide na {n} spoj pronađen u izboru.",
     "few": "Isti kosi spoj ide na svih {n} spoja pronađena u izboru.",
     "other": "Isti kosi spoj ide na svih {n} spojeva pronađenih u izboru."
   },
@@ -2550,7 +2553,7 @@
   "ws.opt.title": "Izmeni",
   "ws.opt.tool": "Esc završava alat.",
   "ws.opt.sel": {
-    "one": "1 izabran: promeni ga u Svojstvima.",
+    "one": "{n} izabran: promeni ga u Svojstvima.",
     "few": "{n} izabrana: promeni ih u Svojstvima.",
     "other": "{n} izabranih: promeni ih u Svojstvima."
   },
@@ -2652,7 +2655,7 @@
   "frame.rc.setup": "Podesi kao beton…",
   "frame.rc.undo": "Podešavanja betona",
   "frame.rc.bars": {
-    "one": "1 šipka",
+    "one": "{n} šipka",
     "few": "{n} šipke",
     "other": "{n} šipki"
   },
@@ -2725,7 +2728,7 @@
   "frame.eq.dir-both": "X i Y",
   "frame.eq.case": "Seizmički {dir} ({sign} uvijanje)",
   "frame.eq.made": {
-    "one": "Napravljen 1 seizmički slučaj; osnovna smičuća sila {V} kN.",
+    "one": "Napravljen {n} seizmički slučaj; osnovna smičuća sila {V} kN.",
     "few": "Napravljena {n} seizmička slučaja; osnovna smičuća sila {V} kN.",
     "other": "Napravljeno {n} seizmičkih slučajeva; osnovna smičuća sila {V} kN."
   },
@@ -2758,7 +2761,7 @@
   "frame.eq.weights-none": "Daj bar jednom slučaju faktor veći od nule (stalno je 1 dok ga ne promeniš).",
   "frame.eq.weights-err": "Težine nije moguće izračunati: analiza još nema ispravan model.",
   "frame.eq.weights-done": {
-    "one": "Težina 1 sprata postavljena na ukupno {total} kN; {ground} kN ide direktno u zemlju.",
+    "one": "Težina {n} sprata postavljena na ukupno {total} kN; {ground} kN ide direktno u zemlju.",
     "few": "Težine {n} spratova postavljene na ukupno {total} kN; {ground} kN ide direktno u zemlju.",
     "other": "Težine {n} spratova postavljene na ukupno {total} kN; {ground} kN ide direktno u zemlju."
   },
@@ -3211,83 +3214,83 @@
   "frame.warn.bad-combo": "Kombinacija bez imena je izostavljena.",
   "frame.warn.duplicate": "Nešto pod imenom {id} zadato je dvaput; drugo je izostavljeno.",
   "frame.note.bases-fixed": {
-    "one": "1 baza stuba je učvršćena (zadržana u svim pravcima).",
+    "one": "{n} baza stuba je učvršćena (zadržana u svim pravcima).",
     "few": "{n} baze stuba su učvršćene (zadržane u svim pravcima).",
     "other": "{n} baza stubova je učvršćeno (zadržano u svim pravcima)."
   },
   "frame.note.bases-pinned": {
-    "one": "1 baza stuba je zglobna (zadržana na mestu i protiv uvrtanja, slobodna da se obrće).",
+    "one": "{n} baza stuba je zglobna (zadržana na mestu i protiv uvrtanja, slobodna da se obrće).",
     "few": "{n} baze stuba su zglobne (zadržane na mestu i protiv uvrtanja, slobodne da se obrću).",
     "other": "{n} baza stubova je zglobno (zadržano na mestu i protiv uvrtanja, slobodno da se obrće)."
   },
   "frame.note.endplate": {
-    "one": "1 kraj grede s krajnjom pločom je krut.",
+    "one": "{n} kraj grede s krajnjom pločom je krut.",
     "few": "{n} kraja greda s krajnjom pločom su kruti.",
     "other": "{n} krajeva greda s krajnjom pločom su kruti."
   },
   "frame.note.sheartab": {
-    "one": "1 kraj grede sa smičućom pločicom je zglobni.",
+    "one": "{n} kraj grede sa smičućom pločicom je zglobni.",
     "few": "{n} kraja greda sa smičućom pločicom su zglobni.",
     "other": "{n} krajeva greda sa smičućom pločicom su zglobni."
   },
   "frame.note.free-rigid": {
-    "one": "1 kraj grede bez nacrtanog spoja uzima se kao krut.",
+    "one": "{n} kraj grede bez nacrtanog spoja uzima se kao krut.",
     "few": "{n} kraja greda bez nacrtanog spoja uzimaju se kao kruti.",
     "other": "{n} krajeva greda bez nacrtanog spoja uzimaju se kao kruti."
   },
   "frame.note.free-pinned": {
-    "one": "1 kraj grede bez nacrtanog spoja uzima se kao zglobni.",
+    "one": "{n} kraj grede bez nacrtanog spoja uzima se kao zglobni.",
     "few": "{n} kraja greda bez nacrtanog spoja uzimaju se kao zglobni.",
     "other": "{n} krajeva greda bez nacrtanog spoja uzimaju se kao zglobni."
   },
   "frame.note.braces-pinned": {
-    "one": "1 dijagonala je zglobna na oba kraja.",
+    "one": "{n} dijagonala je zglobna na oba kraja.",
     "few": "{n} dijagonale su zglobne na oba kraja.",
     "other": "{n} dijagonala su zglobne na oba kraja."
   },
   "frame.note.braces-rigid": {
-    "one": "1 dijagonala je kruta na oba kraja.",
+    "one": "{n} dijagonala je kruta na oba kraja.",
     "few": "{n} dijagonale su krute na oba kraja.",
     "other": "{n} dijagonala su krute na oba kraja."
   },
   "frame.note.own-ends": {
-    "one": "1 kraj elementa ima sopstveno oslobađanje.",
+    "one": "{n} kraj elementa ima sopstveno oslobađanje.",
     "few": "{n} kraja elementa imaju sopstveno oslobađanje.",
     "other": "{n} krajeva elemenata imaju sopstveno oslobađanje."
   },
   "frame.note.own-supports": {
-    "one": "1 oslonac je zadat ručno.",
+    "one": "{n} oslonac je zadat ručno.",
     "few": "{n} oslonca su zadata ručno.",
     "other": "{n} oslonaca je zadato ručno."
   },
   "frame.note.worklines": {
-    "one": "1 element se analizira po svojoj radnoj liniji (bez ofseta); ploče, stepeništa, temelji i zavrtnji nisu deo rama.",
+    "one": "{n} element se analizira po svojoj radnoj liniji (bez ofseta); ploče, stepeništa, temelji i zavrtnji nisu deo rama.",
     "few": "{n} elementa se analiziraju po svojim radnim linijama (bez ofseta); ploče, stepeništa, temelji i zavrtnji nisu deo rama.",
     "other": "{n} elemenata se analizira po svojim radnim linijama (bez ofseta); ploče, stepeništa, temelji i zavrtnji nisu deo rama."
   },
   "frame.note.steel": "Čelik: E = 200 GPa, G = 77 GPa, 7850 kg/m³ za svaki kvalitet.",
   "frame.note.skipped": {
-    "one": "1 element je izostavljen (njegov presek je nepoznat ili nema dužinu).",
+    "one": "{n} element je izostavljen (njegov presek je nepoznat ili nema dužinu).",
     "few": "{n} elementa su izostavljena (njihov presek je nepoznat ili nemaju dužinu).",
     "other": "{n} elemenata je izostavljeno (njihov presek je nepoznat ili nemaju dužinu)."
   },
   "frame.note.ifc-elements": {
-    "one": "1 greda, stub ili dijagonala pročitana je iz modela sa svojim presekom.",
+    "one": "{n} greda, stub ili dijagonala pročitana je iz modela sa svojim presekom.",
     "few": "{n} grede, stuba ili dijagonale pročitane su iz modela sa svojim presecima.",
     "other": "{n} greda, stubova i dijagonala pročitano je iz modela sa svojim presecima."
   },
   "frame.note.ifc-snapped": {
-    "one": "1 kraj elementa je pomeren duž svoje linije na osu elementa u koji se uklapa (elementi u modelu staju na površinama).",
+    "one": "{n} kraj elementa je pomeren duž svoje linije na osu elementa u koji se uklapa (elementi u modelu staju na površinama).",
     "few": "{n} kraja elementa su pomerena duž svojih linija na ose elemenata u koje se uklapaju (elementi u modelu staju na površinama).",
     "other": "{n} krajeva elemenata je pomereno duž svojih linija na ose elemenata u koje se uklapaju (elementi u modelu staju na površinama)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "1 element ima presek zadat samo konturom: njegova konstanta uvijanja je procena.",
+    "one": "{n} element ima presek zadat samo konturom: njegova konstanta uvijanja je procena.",
     "few": "{n} elementa imaju preseke zadate samo konturom: njihove konstante uvijanja su procene.",
     "other": "{n} elemenata ima preseke zadate samo konturom: njihove konstante uvijanja su procene."
   },
   "frame.note.ifc-not-read": {
-    "one": "1 greda, stub ili element nije mogao da se pročita kao prava ekstruzija i nije u ramu.",
+    "one": "{n} greda, stub ili element nije mogao da se pročita kao prava ekstruzija i nije u ramu.",
     "few": "{n} grede, stuba ili elementa nisu mogli da se pročitaju kao prave ekstruzije i nisu u ramu.",
     "other": "{n} greda, stubova ili elemenata nije moglo da se pročita kao prava ekstruzija i nije u ramu."
   },
@@ -3321,7 +3324,7 @@
   "frame.ui.scale-used": "Progibi su nacrtani {s} puta veći.",
   "frame.ui.summary": "{nodes} tačaka, {members} elemenata, {dofs} nepoznatih, {ms} ms. Opterećenja nadole {fz} kN, reakcije nagore {rz} kN.",
   "frame.ui.skipped": {
-    "one": "1 element izostavljen: {ids}.",
+    "one": "{n} element izostavljen: {ids}.",
     "few": "{n} elementa izostavljena: {ids}.",
     "other": "{n} elemenata izostavljeno: {ids}."
   },
@@ -3337,7 +3340,8 @@
   "frame.ui.type-brace": "Dijagonala",
   "frame.ui.h-loads": "Opterećenja",
   "frame.ui.load-sel": {
-    "one": "Dodaje se na izabrani element.",
+    "=1": "Dodaje se na izabrani element.",
+    "one": "Dodaje se na {n} izabrani element.",
     "few": "Dodaje se na {n} izabrana elementa.",
     "other": "Dodaje se na {n} izabranih elemenata."
   },
@@ -3367,7 +3371,7 @@
   "frame.ui.load-bad-value": "Upiši vrednost opterećenja (ne nula).",
   "frame.ui.load-bad-range": "Od i Do moraju biti rastojanja duž elementa, s Od pre Do.",
   "frame.ui.load-added": {
-    "one": "Opterećenje dodato na 1 element.",
+    "one": "Opterećenje dodato na {n} element.",
     "few": "Opterećenje dodato na {n} elementa.",
     "other": "Opterećenje dodato na {n} elemenata."
   },
@@ -3419,7 +3423,8 @@
   "frame.ui.undo-combo-add": "Dodaj kombinaciju",
   "frame.ui.undo-combo-remove": "Ukloni kombinaciju",
   "frame.ui.undo-load-add": {
-    "one": "Dodaj opterećenje",
+    "=1": "Dodaj opterećenje",
+    "one": "Dodaj {n} opterećenje",
     "few": "Dodaj {n} opterećenja",
     "other": "Dodaj {n} opterećenja"
   },
@@ -3431,7 +3436,7 @@
   "frame.ui.continued": "(nastavak)",
   "frame.ui.pdf-done": "Izveštaj o analizi se preuzima.",
   "frame.ui.pdf-missing": {
-    "one": "Izveštaj o analizi se preuzima. 1 znak koji PDF font nema štampa se kao „?“.",
+    "one": "Izveštaj o analizi se preuzima. {n} znak koji PDF font nema štampa se kao „?“.",
     "few": "Izveštaj o analizi se preuzima. {n} znaka koja PDF font nema štampaju se kao „?“.",
     "other": "Izveštaj o analizi se preuzima. {n} znakova koje PDF font nema štampaju se kao „?“."
   },
@@ -5062,7 +5067,8 @@
   "frame.total.share-length": "Po dužini",
   "frame.total.share-equal": "Podjednako",
   "frame.total.sel": {
-    "one": "Jedan zbir preko izabranog štapa.",
+    "=1": "Jedan zbir preko izabranog štapa.",
+    "one": "Jedan zbir preko {n} izabranog štapa.",
     "few": "Jedan zbir preko {n} izabrana štapa.",
     "other": "Jedan zbir preko {n} izabranih štapova."
   },
@@ -5084,40 +5090,40 @@
   "frame.total.dir-gy": "duž Y",
   "frame.total.dir-gz": "duž Z (naviše)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} preko 1 štapa, po dužini",
+    "one": "{p} kN {dir} preko {n} štapa, po dužini",
     "few": "{p} kN {dir} preko {n} štapa, po dužini",
     "other": "{p} kN {dir} preko {n} štapova, po dužini"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} preko 1 štapa, podjednako",
+    "one": "{p} kN {dir} preko {n} štapa, podjednako",
     "few": "{p} kN {dir} preko {n} štapa, podjednako",
     "other": "{p} kN {dir} preko {n} štapova, podjednako"
   },
   "frame.total.missing": {
-    "one": "1 štap koji ovo opterećenje imenuje nije sada u analizi: ukupna sila se deli na ostale.",
+    "one": "{n} štap koji ovo opterećenje imenuje nije sada u analizi: ukupna sila se deli na ostale.",
     "few": "{n} štapa koja ovo opterećenje imenuje nisu sada u analizi: ukupna sila se deli na ostale.",
     "other": "{n} štapova koja ovo opterećenje imenuje nisu sada u analizi: ukupna sila se deli na ostale."
   },
   "frame.total.none": "Nijedan štap koji ovo opterećenje imenuje nije sada u analizi: opterećenje nije primenjeno.",
   "frame.total.added": {
-    "one": "Ukupna sila dodata preko 1 štapa.",
+    "one": "Ukupna sila dodata preko {n} štapa.",
     "few": "Ukupna sila dodata preko {n} štapa.",
     "other": "Ukupna sila dodata preko {n} štapova."
   },
   "frame.total.saved": {
-    "one": "Ukupna sila sačuvana preko 1 štapa.",
+    "one": "Ukupna sila sačuvana preko {n} štapa.",
     "few": "Ukupna sila sačuvana preko {n} štapa.",
     "other": "Ukupna sila sačuvana preko {n} štapova."
   },
   "frame.total.undo-add": "Dodaj ukupnu silu",
   "frame.total.undo-edit": "Izmeni ukupnu silu",
   "frame.note.total-missing": {
-    "one": "Ukupna sila imenuje 1 štap koji nije u analizi: deli se na ostale.",
+    "one": "Ukupna sila imenuje {n} štap koji nije u analizi: deli se na ostale.",
     "few": "Ukupne sile imenuju {n} štapa koja nisu u analizi: svaka se deli na ostale.",
     "other": "Ukupne sile imenuju {n} štapova koja nisu u analizi: svaka se deli na ostale."
   },
   "frame.note.total-none": {
-    "one": "1 ukupna sila nema štap u analizi i nije primenjena.",
+    "one": "{n} ukupna sila nema štap u analizi i nije primenjena.",
     "few": "{n} ukupne sile nemaju štap u analizi i nisu primenjene.",
     "other": "{n} ukupnih sila nema štap u analizi i nisu primenjene."
   },
@@ -5270,12 +5276,12 @@
   "frame.ui.am-undo-free": "Oslobodi analitičke čvorove",
   "frame.ui.am-undo-leave": "Isključi analitičke štapove",
   "frame.note.left-out": {
-    "one": "1 štap je isključen iz analize po izboru.",
+    "one": "{n} štap je isključen iz analize po izboru.",
     "few": "{n} štapa je isključeno iz analize po izboru.",
     "other": "{n} štapova je isključeno iz analize po izboru."
   },
   "frame.note.locked": {
-    "one": "1 čvor je zadržan na mestu gde je zaključan.",
+    "one": "{n} čvor je zadržan na mestu gde je zaključan.",
     "few": "{n} čvora je zadržano na mestu gde su zaključani.",
     "other": "{n} čvorova je zadržano na mestu gde su zaključani."
   },
@@ -5289,7 +5295,7 @@
   "frame.ui.am-undo-ifc": "Upiši analitički model u IFC",
   "frame.ui.am-undo-ifc-remove": "Ukloni analitički model iz IFC-a",
   "frame.note.from-file": {
-    "one": "Model je 1 štap koji IFC datoteka čuva kao analitički zapis.",
+    "one": "Model je {n} štap koji IFC datoteka čuva kao analitički zapis.",
     "few": "Model je {n} štapa koje IFC datoteka čuva kao analitičke zapise.",
     "other": "Model je {n} štapova koje IFC datoteka čuva kao analitičke zapise."
   },
@@ -5465,7 +5471,8 @@
     "other": "Složenih nosača vraćeno iz sopstvenih svojstava ove aplikacije: {n} (visine rebra na oba kraja i {welds} veličina varova)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Jedna grupa zavarenih limova je uvezena kao odvojeni limovi. Datoteka ne kaže kako su limovi zavareni ni kakve su visine nosača od njih bile, pa veličine varova i kontrole složenog nosača nisu vraćene: podesi ih ponovo na limu rebra.",
+    "=1": "Jedna grupa zavarenih limova je uvezena kao odvojeni limovi. Datoteka ne kaže kako su limovi zavareni ni kakve su visine nosača od njih bile, pa veličine varova i kontrole složenog nosača nisu vraćene: podesi ih ponovo na limu rebra.",
+    "one": "{n} grupa zavarenih limova je uvezena kao odvojeni limovi. Datoteka ne kaže kako su limovi zavareni ni kakve su visine nosača od njih bile, pa veličine varova i kontrole složenog nosača nisu vraćene: podesi ih ponovo na limovima rebara.",
     "few": "{n} grupe zavarenih limova su uvezene kao odvojeni limovi. Datoteka ne kaže kako su limovi zavareni ni kakve su visine nosača od njih bile, pa veličine varova i kontrole složenog nosača nisu vraćene: podesi ih ponovo na limovima rebara.",
     "other": "{n} grupa zavarenih limova je uvezeno kao odvojeni limovi. Datoteka ne kaže kako su limovi zavareni ni kakve su visine nosača od njih bile, pa veličine varova i kontrole složenog nosača nisu vraćene: podesi ih ponovo na limovima rebara."
   },
@@ -5520,7 +5527,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5712,7 +5719,7 @@
   "frame.own.mark": "sopstvene projektne vrednosti",
   "frame.own.bad": "Upišite broj od {min} do {max}, ili ostavite polje prazno.",
   "frame.own.dropped": {
-    "one": "Izostavljene su sopstvene projektne vrednosti za 1 element koji više nije u modelu.",
+    "one": "Izostavljene su sopstvene projektne vrednosti za {n} element koji više nije u modelu.",
     "few": "Izostavljene su sopstvene projektne vrednosti za {n} elementa koji više nisu u modelu.",
     "other": "Izostavljene su sopstvene projektne vrednosti za {n} elemenata koji više nisu u modelu."
   },

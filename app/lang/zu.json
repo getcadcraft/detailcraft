@@ -5,25 +5,26 @@
   "tool.select.how": "Chofoza ingxenye ukuze uyikhethe; Shift+chofoza yengeza noma isuse. Hudula iwindi kwi-Ipulani noma kwi-Ukubukeka kohlangothi (Shift+hudula kwi-3D): ngakwesokudla uthatha okusemkhatsini ngokuphelele, ngakwesobunxele okuthintayo.",
   "sel.window.none": "Akukho okusemkhatsini wewindi ngokuphelele. Hudula ngakwesobunxele ukuze uthinte iwindi: lizothatha okuthintayo.",
   "sel.window.got": {
-    "one": "Ikhethwe into engu-1 esemkhatsini wewindi ngokuphelele.",
+    "one": "Ikhethwe into engu-{n} esemkhatsini wewindi ngokuphelele.",
     "other": "Kukhethwe izinto ezingu-{n} ezisemkhatsini wewindi ngokuphelele."
   },
   "sel.crossing.none": "Iwindi elithintayo alithinti lutho.",
   "sel.crossing.got": {
-    "one": "Ikhethwe into eyodwa ethintwa yiwindi elithintayo.",
+    "=1": "Ikhethwe into eyodwa ethintwa yiwindi elithintayo.",
+    "one": "Kukhethwe izinto ezingu-{n} ezithintwa yiwindi elithintayo.",
     "other": "Kukhethwe izinto ezingu-{n} ezithintwa yiwindi elithintayo."
   },
   "sel.total": {
-    "one": "Okukhethiwe konke kungu-1.",
+    "one": "Okukhethiwe konke kungu-{n}.",
     "other": "Okukhethiwe konke kungu-{n}."
   },
   "sel.window.cancel": "Iwindi lokukhetha lilahliwe.",
   "what.members": {
-    "one": "ingxenye engu-1",
+    "one": "ingxenye engu-{n}",
     "other": "izingxenye ezingu-{n}"
   },
   "what.footings": {
-    "one": "isisekelo esingu-1",
+    "one": "isisekelo esingu-{n}",
     "other": "izisekelo ezingu-{n}"
   },
   "what.and": " futhi ",
@@ -38,11 +39,11 @@
   "many.note": "Iphrofayili nesikhundla kwizingxenye zebhimu, zensika namabhulaketi; ukuqina nobubanzi kumaphuleti. Ushintsho ngalunye luyisinyathelo sokuhlehlisa esisodwa.",
   "many.undo": "Shintsha {field} kwezinningi",
   "many.done": {
-    "one": "{field} isethwe kwingxenye engu-1.",
+    "one": "{field} isethwe kwingxenye engu-{n}.",
     "other": "{field} isethwe kwezingxenye ezingu-{n}."
   },
   "many.skipped": {
-    "one": "Ingxenye engu-1 ekhethiwe ayifani nalolu hlobo futhi yagcina okwayo.",
+    "one": "Ingxenye engu-{n} ekhethiwe ayifani nalolu hlobo futhi yagcina okwayo.",
     "other": "Izingxenye ezingu-{n} ezikhethiwe azifani nalolu hlobo futhi zagcina okwazo."
   },
   "xf.title": "Hambisa, jikeleza, bonisa ngokuphambene",
@@ -85,7 +86,8 @@
   "xf.done.mirror": "Kubonisiwe ngokuphambene {what} kumugqa wegridi {line}.",
   "xf.done.mirror.copy": "Kukopishwe {what} kubonisiwe ngokuphambene kumugqa wegridi {line}.",
   "xf.note.split": {
-    "one": "Ixhumanisi eyodwa ixhuma ingxenye ehanjisiwe nengxenye ehlale indawo: yihlole kwizinkinga.",
+    "=1": "Ixhumanisi eyodwa ixhuma ingxenye ehanjisiwe nengxenye ehlale indawo: yihlole kwizinkinga.",
+    "one": "Izixhumanisi ezingu-{n} zixhuma izingxenye ezihanjisiwe nezihlale zindawo: zihlole kwizinkinga.",
     "other": "Izixhumanisi ezingu-{n} zixhuma izingxenye ezihanjisiwe nezihlale zindawo: zihlole kwizinkinga."
   },
   "xf.undo.hint": "Ctrl+Z iyayihlehlisa.",
@@ -99,11 +101,11 @@
   "dwg.paper.title": "Usayizi weshidi: imidwebo izenziwa kabusha kulo",
   "dwg.paper.set": "Imidwebo nemidwebo yokukhiqiza manje ilandela ishidi: {paper}.",
   "dwg.note": {
-    "one": "Ishidi elingu-1 ({paper}) lenziwe kusukela kumodeli njengoba ikunjalo manje (isethulo semodeli {ref}). Shintsha imodeli bese lenziwa kabusha.",
+    "one": "Ishidi elingu-{n} ({paper}) lenziwe kusukela kumodeli njengoba ikunjalo manje (isethulo semodeli {ref}). Shintsha imodeli bese lenziwa kabusha.",
     "other": "Amashidi angu-{n} ({paper}) enziwe kusukela kumodeli njengoba ikunjalo manje (isethulo semodeli {ref}). Shintsha imodeli bese enziwa kabusha."
   },
   "shop.note": {
-    "one": "{part}, ucezu olu-1. {paper} ngokubanzi, amamilimitha.",
+    "one": "{part}, ucezu olu-{n}. {paper} ngokubanzi, amamilimitha.",
     "other": "{part}, izingcezu ezingu-{n}. {paper} ngokubanzi, amamilimitha."
   },
   "dwg.format.label": "Ifomethi yefayela",
@@ -119,11 +121,11 @@
   "dwg.nowriter": "Umbhali we-DWG awulayishwanga kule bhildi. Khetha i-DXF noma i-PDF esikhundleni salo.",
   "dwg.saved.one": "Ishidi likhishwe ngefomethi: {format}. Usayizi ogcwele, ishidi: {paper}; iyunithi = 1 mm ephepheni.",
   "dwg.saved.all": {
-    "one": "Ishidi elingu-1 likhishwe ngefomethi: {format}. Usayizi ogcwele, ishidi: {paper}; iyunithi = 1 mm ephepheni.",
+    "one": "Ishidi elingu-{n} likhishwe ngefomethi: {format}. Usayizi ogcwele, ishidi: {paper}; iyunithi = 1 mm ephepheni.",
     "other": "Amashidi angu-{n} akhishwe ngefomethi: {format} kufayela elilodwa le-zip. Usayizi ogcwele, ishidi: {paper}; iyunithi = 1 mm ephepheni."
   },
   "dxf.note.fills": {
-    "one": "Isimo esigcwele esingu-1 sishiywe ngaphandle kwe-DXF (i-R12 ayinazo izigcwalisi).",
+    "one": "Isimo esigcwele esingu-{n} sishiywe ngaphandle kwe-DXF (i-R12 ayinazo izigcwalisi).",
     "other": "Izimo ezigcwele ezingu-{n} zishiywe ngaphandle kwe-DXF (i-R12 ayinazo izigcwalisi)."
   },
   "phase.title": "Izigaba",
@@ -131,7 +133,7 @@
   "phase.show": "Bonisa {phase} kulokubuka",
   "phase.name": "Igama lesigaba {n}",
   "phase.count": {
-    "one": "ingxenye engu-1",
+    "one": "ingxenye engu-{n}",
     "other": "izingxenye ezingu-{n}"
   },
   "phase.remove": "Susa {phase}",
@@ -158,7 +160,7 @@
   "phase.err.max": "Izigaba ezingu-{max} kuphela.",
   "phase.err.gone": "Leso sigaba sesinyamalele.",
   "phase.err.used": {
-    "one": "Isigaba {phase} sisenengxenye engu-1: qala ubeke kwesinye isigaba.",
+    "one": "Isigaba {phase} sisenengxenye engu-{n}: qala ubeke kwesinye isigaba.",
     "other": "Isigaba {phase} sisenezingxenye ezingu-{n}: qala uzibeke kwesinye isigaba."
   },
   "phase.err.last": "Gcina okungenani isigaba esisodwa.",
@@ -239,11 +241,12 @@
   "rep.file": "umbiko wesisindo",
   "rep.opened": "Umbiko wempahla nesisindo usethebhu ethi Ngesigaba ngezansi: landa i-CSV noma i-PDF khona.",
   "rep.saved.csv": {
-    "one": "Umbiko wempahla nesisindo ulandiwe (CSV, isigaba esisodwa).",
+    "=1": "Umbiko wempahla nesisindo ulandiwe (CSV, isigaba esisodwa).",
+    "one": "Umbiko wempahla nesisindo ulandiwe (CSV, izigaba ezingu-{n}).",
     "other": "Umbiko wempahla nesisindo ulandiwe (CSV, izigaba ezingu-{n})."
   },
   "rep.saved.pdf": {
-    "one": "Umbiko wempahla nesisindo ulandiwe (PDF, ikhasi elingu-1 ngosayizi: {paper}).",
+    "one": "Umbiko wempahla nesisindo ulandiwe (PDF, ikhasi elingu-{n} ngosayizi: {paper}).",
     "other": "Umbiko wempahla nesisindo ulandiwe (PDF, amakhasi angu-{n} ngosayizi: {paper})."
   },
   "clash.tab": "Ukungqubuzana",
@@ -253,15 +256,15 @@
   "clash.intro": "Ithola izingxenye ezingenelana: insimbi ingene ensimbini, nensimbi ingene kwisisekelo. Izingxenye ezihlanganiswa yixhumanisi (ipuleti lokuphela nebhimu layo neflenji yensika lapho ibhawodiwe khona; ipuleti lesisekelo nensika yalo) kumele zihlangane futhi azifakiwe, kanjalo namabhawodi nensimbi yokuqinisa. Hlola manje ibheka izigaba ezibonisiwe.",
   "clash.stale": "Imodeli ishintshile kusukela kulokuhlola: Hlola manje futhi.",
   "clash.clean": {
-    "one": "Akukho ukungqubuzana phakathi kwengxenye engu-1 ehloliwe.",
+    "one": "Akukho ukungqubuzana phakathi kwengxenye engu-{parts} ehloliwe.",
     "other": "Akukho ukungqubuzana phakathi kwezingxenye nezisekelo ezingu-{parts} ezihloliwe."
   },
   "clash.found": {
-    "one": "Ukungqubuzana okungu-1 kutholakele (ithebhu Ukungqubuzana).",
+    "one": "Ukungqubuzana okungu-{n} kutholakele (ithebhu Ukungqubuzana).",
     "other": "Ukungqubuzana okungu-{n} kutholakele (ithebhu Ukungqubuzana)."
   },
   "clash.none": {
-    "one": "Akukho ukungqubuzana: ingxenye engu-1 ihloliwe, isikhathi: {ms} ms.",
+    "one": "Akukho ukungqubuzana: ingxenye engu-{parts} ihloliwe, isikhathi: {ms} ms.",
     "other": "Akukho ukungqubuzana: izingxenye nezisekelo ezingu-{parts} zihloliwe, isikhathi: {ms} ms."
   },
   "clash.col.a": "Ingxenye",
@@ -302,7 +305,7 @@
   "issue.undo": "Khipha imidwebo",
   "issue.done.one": "{number} ikhishiwe njengokubuyekezwa {rev}.",
   "issue.done.all": {
-    "one": "Ishidi elingu-1 likhishiwe.",
+    "one": "Ishidi elingu-{n} likhishiwe.",
     "other": "Amashidi angu-{n} akhishiwe."
   },
   "issue.err.bad": "Ukukhishwa komdwebo akuvumelekile.",
@@ -900,7 +903,8 @@
   "sheet.edgeweld.differs": "Izikhala zomphetho ziyahluka phakathi kwezingxenye ezinalolu phawu: hlola uhlu lokushisela.",
   "sheet.weld.to": "kuya ku",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, izindawo {n}.",
     "other": "{weld}, izindawo {n}."
   },
   "sheet.holes": "Izimbobo {n} Ø{d}: {mark}.",
@@ -1326,7 +1330,8 @@
   "app.ifc.too-big": "Leli fayela le-IFC liphezu kwe-200 MB; i-DetailCraft ayivuli amafayela amakhulu kangaka.",
   "app.ifc.reading": "Iyafunda {file}…",
   "app.ifc.imported": {
-    "one": "Ifayela {file} lingeniswe: isakhi esisodwa, amazinga: {levels}, imigqa yegridi: {grids}. Ezinye izinto: {other} azingeniswanga — bheka umbiko.",
+    "=1": "Ifayela {file} lingeniswe: isakhi esisodwa, amazinga: {levels}, imigqa yegridi: {grids}. Ezinye izinto: {other} azingeniswanga — bheka umbiko.",
+    "one": "Ifayela {file} lingeniswe: izakhi {n}, amazinga: {levels}, imigqa yegridi: {grids}. Ezinye izinto: {other} azingeniswanga — bheka umbiko.",
     "other": "Ifayela {file} lingeniswe: izakhi {n}, amazinga: {levels}, imigqa yegridi: {grids}. Ezinye izinto: {other} azingeniswanga — bheka umbiko."
   },
   "app.ifc.error": "Akukwazanga ukungenisa: {file} ({error})",
@@ -1348,13 +1353,14 @@
   "app.shop.weld": "Ukuvinjwa {size} mm, {where}",
   "app.shop.saved": "Umdwebo wesitolo {mark} ulandiwe.",
   "app.shop.saved.all": {
-    "one": "Umdwebo wokukhiqiza owodwa ulandiwe, ishidi elilodwa ngophawu lwengxenye ngalinye.",
+    "=1": "Umdwebo wokukhiqiza owodwa ulandiwe, ishidi elilodwa ngophawu lwengxenye ngalinye.",
+    "one": "Imidwebo yokukhiqiza ilandiwe ({n}), ishidi elilodwa ngophawu lwengxenye ngalinye.",
     "other": "Imidwebo yokukhiqiza ilandiwe ({n}), ishidi elilodwa ngophawu lwengxenye ngalinye."
   },
   "app.shop.set-title": "Imidwebo yokukhiqiza {name}",
   "app.shop.file": "Imidwebo yokukhiqiza",
   "shop.all": {
-    "one": "Landa konke (ishidi elingu-1)",
+    "one": "Landa konke (ishidi elingu-{n})",
     "other": "Landa konke (amashidi {n})"
   },
   "shopdwg.sheet-of": "Ishidi {n} kwamashidi {of}",
@@ -1404,7 +1410,8 @@
   "app.endplate.skew": "Leli bhimu lihlangana nensika nge-engeli noma lithambekile: amapuleti okuphela akhelwe izixhumanisi ezisikwele nezilingene. Sebenzisa Amathebhu okusika.",
   "app.undo.sheartabs": "Engeza amathebhu okusika",
   "app.sheartab.added": {
-    "one": "Ithebhu lokusika elilodwa lingezwe. Khetha lona ukuze ushintshe ipuleti, amabhawodi nokuvinjwa; Okufanayo kukopisha kuzixhumanisi ezifana nalo.",
+    "=1": "Ithebhu lokusika elilodwa lingezwe. Khetha lona ukuze ushintshe ipuleti, amabhawodi nokuvinjwa; Okufanayo kukopisha kuzixhumanisi ezifana nalo.",
+    "one": "Amathebhu okusika: {n} angezwe. Khetha elilodwa ukuze ushintshe ipuleti, amabhawodi nokuvinjwa; Okufanayo kukopisha kuzixhumanisi ezifana nawo.",
     "other": "Amathebhu okusika: {n} angezwe. Khetha elilodwa ukuze ushintshe ipuleti, amabhawodi nokuvinjwa; Okufanayo kukopisha kuzixhumanisi ezifana nawo."
   },
   "app.ref.sheartab": "Ithebhu lokusika {id}.",
@@ -1482,7 +1489,8 @@
   "tpl.use": "Sebenzisa ithempulethi",
   "tpl.none": "Akukho mathempulethi alolu hlobo lokuhlanganisa",
   "tpl.apply": {
-    "one": "Sebenzisa kulokhu kuhlangana",
+    "=1": "Sebenzisa kulokhu kuhlangana",
+    "one": "Sebenzisa kuzo {n} izixhumanisi",
     "other": "Sebenzisa kuzo {n} izixhumanisi"
   },
   "tpl.delete": "Susa ithempulethi",
@@ -1516,7 +1524,8 @@
   "tpl.file-save": "Gcina amathempulethi kwifayela",
   "tpl.file-load": "Layisha amathempulethi kusuka kwifayela",
   "tpl.file-saved": {
-    "one": "Igcine ithempulethi eyodwa kwifayela.",
+    "=1": "Igcine ithempulethi eyodwa kwifayela.",
+    "one": "Igcine amathempulethi: {n} kwifayela.",
     "other": "Igcine amathempulethi: {n} kwifayela."
   },
   "tpl.file-loaded": "Ilayishe amathempulethi: {n} kuprojekthi; izingenise {dropped} azikwazanga ukufundwa.",
@@ -1571,7 +1580,8 @@
   "app.k.piece-a": "Ingcezu yokuqala",
   "app.k.piece-b": "Ingcezu yesibili",
   "app.splice.added2": {
-    "one": "Ukuhlanganisa okukodwa kungezwe. Khetha kona ukuze ushintshe amapuleti namabhawodi; Okufanayo kukopisha kuzixhumanisi ezifana nalo.",
+    "=1": "Ukuhlanganisa okukodwa kungezwe. Khetha kona ukuze ushintshe amapuleti namabhawodi; Okufanayo kukopisha kuzixhumanisi ezifana nalo.",
+    "one": "Ukuhlanganisa: {n} kungezwe. Khetha okukodwa ukuze ushintshe amapuleti namabhawodi; Okufanayo kukopisha kuzixhumanisi ezifana nakho.",
     "other": "Ukuhlanganisa: {n} kungezwe. Khetha okukodwa ukuze ushintshe amapuleti namabhawodi; Okufanayo kukopisha kuzixhumanisi ezifana nakho."
   },
   "app.ref.splice": "Ukuhlanganisa {id}.",
@@ -1601,7 +1611,8 @@
   "page.tool.gusset.title": "Amapuleti esixhasi lapho iziqinisi ezikhethiwe zifika esikhundleni noma ebhimini: ama-engeli namafulethi abotshiwe, amathubhu agomiwe futhi avinjiwe",
   "app.gusset.none": "Akukho siphetho sesiqinisi esikhululekile lapha: khetha isiqinisi esiphela emgqeni wensika noma webhimu.",
   "app.gusset.added": {
-    "one": "Ipuleti lesixhasi elilodwa lingezwe. Khetha lona ukuze ushintshe ipuleti, amabhawodi nesikhala; Okufanayo kukopisha kuziphetho zesiqinisi ezifana nalo.",
+    "=1": "Ipuleti lesixhasi elilodwa lingezwe. Khetha lona ukuze ushintshe ipuleti, amabhawodi nesikhala; Okufanayo kukopisha kuziphetho zesiqinisi ezifana nalo.",
+    "one": "Amapuleti esixhasi: {n} angezwe. Khetha elilodwa ukuze ushintshe ipuleti, amabhawodi nesikhala; Okufanayo kukopisha kuziphetho zesiqinisi ezifana nawo.",
     "other": "Amapuleti esixhasi: {n} angezwe. Khetha elilodwa ukuze ushintshe ipuleti, amabhawodi nesikhala; Okufanayo kukopisha kuziphetho zesiqinisi ezifana nawo."
   },
   "app.undo.gusset": "Engeza amapuleti esixhasi",
@@ -1638,7 +1649,7 @@
   "app.stair.blondel": "2 × ukuphakama + ukuhamba",
   "app.stair.props-note": "Izinyathelo nebhimu lesokunxele zishiselwe ebhimini lesobunxele: isitebe siyinhlanganisela eyodwa. Ukusikwa kwamabhimu ohlangothi ngokumelene nesitezi akumelwe.",
   "app.count.stairs": {
-    "one": "Isitebe esi-1",
+    "one": "Isitebe esi-{n}",
     "other": "Izitebe: {n}"
   },
   "stair.err.field": "Isitebe: inani elithi {name} liphandle imikhawulo.",
@@ -1815,7 +1826,8 @@
   "plant.prob.cage-alone": "Ikheji yodwa ayihlangabezani nesethi yemithetho kusitebhisi esiphakeme kangaka.",
   "sel.fence.none": "Ucingo ulinywa lutho.",
   "sel.fence.got": {
-    "one": "Khethwe into eyodwa ucingo olunqamula.",
+    "=1": "Khethwe into eyodwa ucingo olunqamula.",
+    "one": "Khethwe izinto {n} ucingo olunqamula.",
     "other": "Khethwe izinto {n} ucingo olunqamula."
   },
   "set.drag.legend": "Ukudonsa ukuze ukhethe",
@@ -1834,13 +1846,15 @@
   "model.err.bolt": "Usayizi noma indawo yalebholthi iphandle imikhawulo.",
   "ifcimp.rep.holes": "Izimbobo nezinqumo kusukela ezivulweni: {holes}; amabholthi angaqinile kusukela ezibambisini: {bolts}.",
   "app.bolts.loose": {
-    "one": "Ibholthi eyodwa engaqinile evela ku-IFC import. Ihlala lapho ilapho uma izingxenye zinyakaza; ukuxhumana okungeza kwenza amabholthi awo.",
+    "=1": "Ibholthi eyodwa engaqinile evela ku-IFC import. Ihlala lapho ilapho uma izingxenye zinyakaza; ukuxhumana okungeza kwenza amabholthi awo.",
+    "one": "Amabholthi angaqinile avela ku-IFC import: {n}. Ahlala lapho uma izingxenye zinyakaza; ukuxhumana okungeza kwenza amabholthi awo.",
     "other": "Amabholthi angaqinile avela ku-IFC import: {n}. Ahlala lapho uma izingxenye zinyakaza; ukuxhumana okungeza kwenza amabholthi awo."
   },
   "app.btn.bolts-remove": "Susa amabholthi angaqinile",
   "app.undo.bolts-remove": "Susa amabholthi angaqinile",
   "app.bolts.removed": {
-    "one": "Ibholthi eyodwa engaqinile isusiwe.",
+    "=1": "Ibholthi eyodwa engaqinile isusiwe.",
+    "one": "Amabholthi angaqinile asusiwe: {n}.",
     "other": "Amabholthi angaqinile asusiwe: {n}."
   },
   "nest.sheet.title": "Amashidi epuleti ({n})",
@@ -2196,7 +2210,8 @@
   "page.tool.mitre.title": "Ixhumanisi le-mitre lapho izingxenye ezimbili zephrofayili ezi-I zihlangana ekugcineni ngengeni: amaphethelo womabili asikwa endizeni ehlukanisa le ngeni ngesigamu, namaphleyiti okuphela, amabholthi namasekela uma uwafuna",
   "app.mitre.none": "Akukho mitre elikhululekile lapha: khetha izingxenye ezimbili zephrofayili ezi-I, lapho amaphethelo azo ehlangana ku-node efanayo ngengeni (Shift+click yengeza eyesibili).",
   "app.mitre.added": {
-    "one": "I-mitre eyodwa yengeziwe. Yikhethe ukushintsha ukusika kwayo, amaphleyiti, amabholthi namasekela; Okufanayo kukopisha kumaxhumanisi afana nayo.",
+    "=1": "I-mitre eyodwa yengeziwe. Yikhethe ukushintsha ukusika kwayo, amaphleyiti, amabholthi namasekela; Okufanayo kukopisha kumaxhumanisi afana nayo.",
+    "one": "Imitre engeziwe: {n}. Khetha eyodwa ukushintsha ukusika kwayo, amaphleyiti, amabholthi namasekela; Okufanayo kukopisha kumaxhumanisi afana nayo.",
     "other": "Imitre engeziwe: {n}. Khetha eyodwa ukushintsha ukusika kwayo, amaphleyiti, amabholthi namasekela; Okufanayo kukopisha kumaxhumanisi afana nayo."
   },
   "app.mitre.changed": "Imitre ishintshiwe.",
@@ -2256,7 +2271,8 @@
   "mitre.dlg.close": "Vala",
   "mitre.dlg.joint": "{a} no-{b} bahlangana ngo-{angle}°; isiphetho ngasinye sinqunywe {cut}° ngaphandle kwesikwele.",
   "mitre.dlg.joints": {
-    "one": "I-mitre iyohamba kuhlanganiso oluyodwa olutholakele okukhethiwe.",
+    "=1": "I-mitre iyohamba kuhlanganiso oluyodwa olutholakele okukhethiwe.",
+    "one": "I-mitre efanayo iyohamba kuzo zonke izihlanganiso ezingu-{n} ezitholakele okukhethiwe.",
     "other": "I-mitre efanayo iyohamba kuzo zonke izihlanganiso ezingu-{n} ezitholakele okukhethiwe."
   },
   "mitre.dlg.preview": "Ihlanganiso, libonwe ngokuqonde endizeni ezabelwana ngayo izingxenye ezimbili. Izinombolo ziyahambisana nezinkundla.",
@@ -2488,7 +2504,7 @@
   "ws.opt.title": "Shintsha",
   "ws.opt.tool": "Esc iphetha ithuluzi.",
   "ws.opt.sel": {
-    "one": "1 okukhethiwe: shintsha kuZakhiwo.",
+    "one": "{n} okukhethiwe: shintsha kuZakhiwo.",
     "other": "{n} okukhethiwe: shintshela kuZakhiwo."
   },
   "problems.src.build": "Uxhumo, izakhi, izisekelo nezitebhisi",
@@ -2589,7 +2605,7 @@
   "frame.rc.setup": "Setha njengekhonkrithi…",
   "frame.rc.undo": "Izilungiselelo zekhonkrithi",
   "frame.rc.bars": {
-    "one": "Induku 1",
+    "one": "Induku {n}",
     "other": "Izinduku: {n}"
   },
   "frame.rc.f-cover": "Ukumbozwa kumaphakathi ezinduku (mm)",
@@ -2661,7 +2677,7 @@
   "frame.eq.dir-both": "X kanye no-Y",
   "frame.eq.case": "Ukuzamazama {dir} ({sign} ukujikeleza)",
   "frame.eq.made": {
-    "one": "Kwenziwe icala 1 lokuzamazama; i-base shear {V} kN.",
+    "one": "Kwenziwe icala {n} lokuzamazama; i-base shear {V} kN.",
     "other": "Kwenziwe amacala okuzamazama: {n}; i-base shear {V} kN."
   },
   "frame.eq.skipped": "Amaphansi lolu hlaka alinawo: {ids}.",
@@ -2693,7 +2709,7 @@
   "frame.eq.weights-none": "Nika okungenani icala elilodwa isici esingaphezu kuzero (okuthi ngu-1 kuze kushintshwe).",
   "frame.eq.weights-err": "Izisindo azikwazanga ukubalwa: ukuhlaziywa akukamodeli esebenzayo.",
   "frame.eq.weights-done": {
-    "one": "Isisindo sephansi 1 sisethwe: isamba {total} kN; {ground} kN aya emhlabathini ngqo.",
+    "one": "Isisindo sephansi {n} sisethwe: isamba {total} kN; {ground} kN aya emhlabathini ngqo.",
     "other": "Izisindo zamaphansi: {n} zisethwe: isamba {total} kN; {ground} kN aya emhlabathini ngqo."
   },
   "frame.ui.craft-plates": "Ifayela le-CraftScript alinamapuleti noma amaphansi (frame3d ayawazi), ngakho alukho olwenziwe kule modeli.",
@@ -2821,7 +2837,8 @@
   "ccdwg.read.file_header_crc32": "I-CRC-32 yekhanda lefayela ayihambisani.",
   "ccdwg.read.r2007_header_bad": "Ikhanda lefayela le-R2007 linamaphutha angalungiseleki.",
   "ccdwg.read.r2007_corrected": {
-    "one": "Kulungiswe ibhayithi elilodwa elonakele ekhanda lefayela.",
+    "=1": "Kulungiswe ibhayithi elilodwa elonakele ekhanda lefayela.",
+    "one": "Kulungiswe amabhayithi {n} anakele ekhanda lefayela.",
     "other": "Kulungiswe amabhayithi {n} anakele ekhanda lefayela."
   },
   "ccdwg.read.uncorrectable": "{what} inamaphutha angalungiseleki.",
@@ -2831,11 +2848,13 @@
   "ccdwg.read.system_checksum": "{what}: i-checksum ayihambisani.",
   "ccdwg.read.page_checksum": "Checksum yekhasi lesigaba {name} ayihambisani.",
   "ccdwg.read.pages_bad": {
-    "one": "Ikhasi elilodwa lesigaba {name} alitholakalanga noma alikwazanga ukuhunyushwa.",
+    "=1": "Ikhasi elilodwa lesigaba {name} alitholakalanga noma alikwazanga ukuhunyushwa.",
+    "one": "Amakhasi {n} esigabeni {name} awatholakalanga noma awakwazanga ukuhunyushwa.",
     "other": "Amakhasi {n} esigabeni {name} awatholakalanga noma awakwazanga ukuhunyushwa."
   },
   "ccdwg.read.pages_missing": {
-    "one": "Ikhasi elilodwa lesigaba {name} alitholakalanga.",
+    "=1": "Ikhasi elilodwa lesigaba {name} alitholakalanga.",
+    "one": "Amakhasi {n} esigabeni {name} awatholakalanga.",
     "other": "Amakhasi {n} esigabeni {name} awatholakalanga."
   },
   "ccdwg.read.header_failed": "Izinto zekhanda azikwazanga ukufundwa: {reason}",
@@ -2849,31 +2868,37 @@
   "ccdwg.read.map_failed": "Imephu yezinto ayikwazanga ukufundwa: {reason}",
   "ccdwg.read.map_short": "Imephu yezinto ifushane kakhulu.",
   "ccdwg.read.map_crc": {
-    "one": "Ikhasi elilodwa lemephu yezinto lehlulekile ukuhlolwa kwe-CRC.",
+    "=1": "Ikhasi elilodwa lemephu yezinto lehlulekile ukuhlolwa kwe-CRC.",
+    "one": "Amakhasi {n} emephu yezinto ehlulekile ukuhlolwa kwe-CRC.",
     "other": "Amakhasi {n} emephu yezinto ehlulekile ukuhlolwa kwe-CRC."
   },
   "ccdwg.read.map_entry": "Okungenayo kumephu yezinto {handle} kukhomba into {other}.",
   "ccdwg.read.object_failed": "Into {handle} ayikwazanga ukufundwa: {reason}",
   "ccdwg.read.no_objects": "Ifayela alinasigaba sezinto.",
   "ccdwg.read.more_failed": {
-    "one": "… into eyodwa eyengeziwe ayikwazanga ukufundwa.",
+    "=1": "… into eyodwa eyengeziwe ayikwazanga ukufundwa.",
+    "one": "… ezinye izinto {n} azikwazanga ukufundwa.",
     "other": "… ezinye izinto {n} azikwazanga ukufundwa."
   },
   "ccdwg.read.crc_failed": {
-    "one": "Into eyodwa ehlulekile ukuhlolwa kwe-CRC (ifundwe nokho).",
+    "=1": "Into eyodwa ehlulekile ukuhlolwa kwe-CRC (ifundwe nokho).",
+    "one": "Izinto {n} zehlulekile ukuhlolwa kwe-CRC (zifundwe nokho).",
     "other": "Izinto {n} zehlulekile ukuhlolwa kwe-CRC (zifundwe nokho)."
   },
   "ccdwg.read.partial_type": {
-    "one": "Into eyodwa {type} ifundeka ngengxenye kuphela.",
+    "=1": "Into eyodwa {type} ifundeka ngengxenye kuphela.",
+    "one": "Izinto {n} {type} zifundeka ngengxenye kuphela.",
     "other": "Izinto {n} {type} zifundeka ngengxenye kuphela."
   },
   "ccdwg.read.assembled_part": "Idrowing ihlanganiswe ngengxenye kuphela: {reason}",
   "ccdwg.read.kept_common": {
-    "one": "Into eyodwa elimele igcinwe nedatha yayo evamile kuphela.",
+    "=1": "Into eyodwa elimele igcinwe nedatha yayo evamile kuphela.",
+    "one": "Izinto {n} ezilimele zigcinwe nedatha yazo evamile kuphela.",
     "other": "Izinto {n} ezilimele zigcinwe nedatha yazo evamile kuphela."
   },
   "ccdwg.read.orphans": {
-    "one": "Into eyodwa ayixhunyiwe kwibhulokhi yayo yafakwa ekugcineni kwayo.",
+    "=1": "Into eyodwa ayixhunyiwe kwibhulokhi yayo yafakwa ekugcineni kwayo.",
+    "one": "Izinto {n} azixhunyiwe kwibhulokhi zazo zafakwa ekugcineni kwazo.",
     "other": "Izinto {n} azixhunyiwe kwibhulokhi zazo zafakwa ekugcineni kwazo."
   },
   "ccdwg.read.acds_empty": "Isigaba sokugcina idatha siyize.",
@@ -2882,11 +2907,13 @@
   "ccdwg.read.acds_record_large": "Irekhodi lokugcina idatha lento {handle} likhulu kunesegimenti yalo.",
   "ccdwg.read.acds_partial": "Isigaba sokugcina idatha sifundeka ngengxenye kuphela: {reason}",
   "ccdwg.read.acis_no_storage": {
-    "one": "I-ACIS entity eyodwa ithi idatha yayo isesigabeni sokugcina idatha, ifayela elingenaso.",
+    "=1": "I-ACIS entity eyodwa ithi idatha yayo isesigabeni sokugcina idatha, ifayela elingenaso.",
+    "one": "Izinto {n} ze-ACIS zithi idatha yazo isesigabeni sokugcina idatha, ifayela elingenaso.",
     "other": "Izinto {n} ze-ACIS zithi idatha yazo isesigabeni sokugcina idatha, ifayela elingenaso."
   },
   "ccdwg.read.acis_no_record": {
-    "one": "I-ACIS entity eyodwa alinarekhodi esigabeni sokugcina idatha (ligcinwe lingenalutho).",
+    "=1": "I-ACIS entity eyodwa alinarekhodi esigabeni sokugcina idatha (ligcinwe lingenalutho).",
+    "one": "Izinto {n} ze-ACIS azinarekhodi esigabeni sokugcina idatha (zigcinwe zingenalutho).",
     "other": "Izinto {n} ze-ACIS azinarekhodi esigabeni sokugcina idatha (zigcinwe zingenalutho)."
   },
   "ccdwg.err.no_header": "alikho isigaba se-AcDb:Header",
@@ -2920,54 +2947,66 @@
   "ccdwg.err.wires_large": "izintambo {n} zingaphezu kwedatha",
   "ccdwg.err.silhouettes_large": "izithombe {n} zingaphezu kwedatha",
   "ccdwg.write.eed_dropped": {
-    "one": "Ibhulokhi eyodwa yedatha eyengeziwe ebhekisela ezintweni lo mbhali ongakopishi (izinto, amaqembu, …) ishiywe.",
+    "=1": "Ibhulokhi eyodwa yedatha eyengeziwe ebhekisela ezintweni lo mbhali ongakopishi (izinto, amaqembu, …) ishiywe.",
+    "one": "Amabhulokhi edatha eyengeziwe ayi-{n} ebhekisela ezintweni lo mbhali ongakopishi (izinto, amaqembu, …) ashiywe.",
     "other": "Amabhulokhi edatha eyengeziwe ayi-{n} ebhekisela ezintweni lo mbhali ongakopishi (izinto, amaqembu, …) ashiywe."
   },
   "ccdwg.write.true_colours": {
-    "one": "Umbala owodwa wangempela waba yinombolo yombala ye-AutoCAD esondele kakhulu (i-R2000 igcina izinombolo zombala kuphela).",
+    "=1": "Umbala owodwa wangempela waba yinombolo yombala ye-AutoCAD esondele kakhulu (i-R2000 igcina izinombolo zombala kuphela).",
+    "one": "Imibala {n} yangempela yaba yizinombolo zombala ze-AutoCAD ezisondele kakhulu (i-R2000 igcina izinombolo zombala kuphela).",
     "other": "Imibala {n} yangempela yaba yizinombolo zombala ze-AutoCAD ezisondele kakhulu (i-R2000 igcina izinombolo zombala kuphela)."
   },
   "ccdwg.write.chars_lost": {
-    "one": "Uhlamvu olulodwa ngaphandle kwe-Basic Multilingual Plane (i-emoji nezinye) lwaba \"?\".",
+    "=1": "Uhlamvu olulodwa ngaphandle kwe-Basic Multilingual Plane (i-emoji nezinye) lwaba \"?\".",
+    "one": "Izinhlamvu {n} ezingaphandle kwe-Basic Multilingual Plane (ama-emoji nezinye) zaba \"?\".",
     "other": "Izinhlamvu {n} ezingaphandle kwe-Basic Multilingual Plane (ama-emoji nezinye) zaba \"?\"."
   },
   "ccdwg.write.nongraphic": {
-    "one": "Into eyodwa engeyokubonakala yakopishwa emthonjeni ({raw} ngokuphelele kuguqulo lwedrowing, {fields} kusuka ezinkundleni zayo).",
+    "=1": "Into eyodwa engeyokubonakala yakopishwa emthonjeni ({raw} ngokuphelele kuguqulo lwedrowing, {fields} kusuka ezinkundleni zayo).",
+    "one": "Izinto {n} ezingezokubonakala zakopishwa emthonjeni ({raw} ngokuphelele kuguqulo lwedrowing, {fields} kusuka ezinkundleni zazo).",
     "other": "Izinto {n} ezingezokubonakala zakopishwa emthonjeni ({raw} ngokuphelele kuguqulo lwedrowing, {fields} kusuka ezinkundleni zazo)."
   },
   "ccdwg.write.not_copied": "Akukopishiwe (i-cc-dwg ayikwazi ukuzibhala kule nguqulo, noma zincike kuzo): {list}.",
   "ccdwg.write.entities_dropped": {
-    "one": "Into eyodwa {type} ishiywe: idatha engahunyushwanga ingabhalwa kuphela kuguqulo lwedrowing lwayo.",
+    "=1": "Into eyodwa {type} ishiywe: idatha engahunyushwanga ingabhalwa kuphela kuguqulo lwedrowing lwayo.",
+    "one": "Izinto {n} {type} zishiywe: idatha engahunyushwanga ingabhalwa kuphela kuguqulo lwedrowing lwazo.",
     "other": "Izinto {n} {type} zishiywe: idatha engahunyushwanga ingabhalwa kuphela kuguqulo lwedrowing lwazo."
   },
   "ccdwg.write.proxied": "Zibhalwe njengama-proxy ezigabeni zazo (idatha engahunyushwanga kwenye inguqulo, njengoba i-AutoCAD ayigcina ngaleyo ndlela): {list}.",
   "ccdwg.write.raw": "Zikopishwe ngokuphelele (izinto ezenziwe ngokwezifiso noma ama-proxy): {list}.",
   "ccdwg.write.acis_empty": {
-    "one": "I-ACIS entity eyodwa ayinayo idatha ye-ACIS (ibhalwe ingenalutho).",
+    "=1": "I-ACIS entity eyodwa ayinayo idatha ye-ACIS (ibhalwe ingenalutho).",
+    "one": "Izinto {n} ze-ACIS azinayo idatha ye-ACIS (zibhalwe zingenalutho).",
     "other": "Izinto {n} ze-ACIS azinayo idatha ye-ACIS (zibhalwe zingenalutho)."
   },
   "ccdwg.write.acis_sat": {
-    "one": "I-ACIS entity eyodwa igcina umbhalo wayo we-SAT (njengerekhodi lesigaba sokugcina idatha; amafayela e-R2013+ ajwayele ukugcina i-SAB lapho — i-SAT ayiguqulwa).",
+    "=1": "I-ACIS entity eyodwa igcina umbhalo wayo we-SAT (njengerekhodi lesigaba sokugcina idatha; amafayela e-R2013+ ajwayele ukugcina i-SAB lapho — i-SAT ayiguqulwa).",
+    "one": "Izinto {n} ze-ACIS zigcina umbhalo wazo we-SAT (njengamarekhodi esigaba sokugcina idatha; amafayela e-R2013+ ajwayele ukugcina i-SAB lapho — i-SAT ayiguqulwa).",
     "other": "Izinto {n} ze-ACIS zigcina umbhalo wazo we-SAT (njengamarekhodi esigaba sokugcina idatha; amafayela e-R2013+ ajwayele ukugcina i-SAB lapho — i-SAT ayiguqulwa)."
   },
   "ccdwg.write.acis_sab": {
-    "one": "I-ACIS entity eyodwa igcina idatha yayo ye-SAB njenge-ACIS inguqulo 2 kufayela le-R2000 (i-AutoCAD 2000 ngokwayo ibhala i-SAT).",
+    "=1": "I-ACIS entity eyodwa igcina idatha yayo ye-SAB njenge-ACIS inguqulo 2 kufayela le-R2000 (i-AutoCAD 2000 ngokwayo ibhala i-SAT).",
+    "one": "Izinto {n} ze-ACIS zigcina idatha yazo ye-SAB njenge-ACIS inguqulo 2 kumafayela e-R2000 (i-AutoCAD 2000 ngokwayo ibhala i-SAT).",
     "other": "Izinto {n} ze-ACIS zigcina idatha yazo ye-SAB njenge-ACIS inguqulo 2 kumafayela e-R2000 (i-AutoCAD 2000 ngokwayo ibhala i-SAT)."
   },
   "ccdwg.write.nurbs_down": {
-    "one": "I-NURBS surface eyodwa ibhalwe njenge-SURFACE evamile ({version} alinayo i-NURBSURFACE; njengoba i-AutoCAD nomshini wokuguqula we-ODA wayigcina, ngophawu lwe-ACAD_XREC_ROUNDTRIP oluyibuyisela ibe ngumphezulu we-NURBS ku-R2013+).",
+    "=1": "I-NURBS surface eyodwa ibhalwe njenge-SURFACE evamile ({version} alinayo i-NURBSURFACE; njengoba i-AutoCAD nomshini wokuguqula we-ODA wayigcina, ngophawu lwe-ACAD_XREC_ROUNDTRIP oluyibuyisela ibe ngumphezulu we-NURBS ku-R2013+).",
+    "one": "Izindawo ze-NURBS {n} zibhalwe njenge-SURFACE evamile ({version} alinayo i-NURBSURFACE; njengoba i-AutoCAD nomshini wokuguqula we-ODA wazigcina, ngophawu lwe-ACAD_XREC_ROUNDTRIP oluzibuyisela zibe ngumphezulu we-NURBS ku-R2013+).",
     "other": "Izindawo ze-NURBS {n} zibhalwe njenge-SURFACE evamile ({version} alinayo i-NURBSURFACE; njengoba i-AutoCAD nomshini wokuguqula we-ODA wazigcina, ngophawu lwe-ACAD_XREC_ROUNDTRIP oluzibuyisela zibe ngumphezulu we-NURBS ku-R2013+)."
   },
   "ccdwg.write.nurbs_up": {
-    "one": "Indawo eyodwa egcinwe ngokwehliswa kusuka ku-NURBSURFACE ibhalwe njenge-NURBSURFACE futhi (izinkundla zayo ze-NURBS azigcinwanga ngokwehliswa).",
+    "=1": "Indawo eyodwa egcinwe ngokwehliswa kusuka ku-NURBSURFACE ibhalwe njenge-NURBSURFACE futhi (izinkundla zayo ze-NURBS azigcinwanga ngokwehliswa).",
+    "one": "Izindawo {n} ezigcinwe ngokwehliswa kusuka ku-NURBSURFACE zibhalwe njenge-NURBSURFACE futhi (izinkundla zazo ze-NURBS azigcinwanga ngokwehliswa).",
     "other": "Izindawo {n} ezigcinwe ngokwehliswa kusuka ku-NURBSURFACE zibhalwe njenge-NURBSURFACE futhi (izinkundla zazo ze-NURBS azigcinwanga ngokwehliswa)."
   },
   "ccdwg.write.embedded": {
-    "one": "Into eyodwa ye-profile/path engeziwe yomphezulu (indlela yokufaka ecc-dwg ingayazi) ishiywe: igcinwa kuguqulo lwedrowing lwayo kuphela.",
+    "=1": "Into eyodwa ye-profile/path engeziwe yomphezulu (indlela yokufaka ecc-dwg ingayazi) ishiywe: igcinwa kuguqulo lwedrowing lwayo kuphela.",
+    "one": "Izinto {n} ze-profile/path ezingeziwe zomphezulu (indlela yokufaka ecc-dwg ingayazi) zishiywe: zigcinwa kuguqulo lwedrowing lwazo kuphela.",
     "other": "Izinto {n} ze-profile/path ezingeziwe zomphezulu (indlela yokufaka ecc-dwg ingayazi) zishiywe: zigcinwa kuguqulo lwedrowing lwazo kuphela."
   },
   "ccdwg.write.table_fields": {
-    "one": "Inkundla yeseli yetafula eyodwa ayikwazanga ukubhalwa yagcina umbhalo wayo.",
+    "=1": "Inkundla yeseli yetafula eyodwa ayikwazanga ukubhalwa yagcina umbhalo wayo.",
+    "one": "Izinkundla zeseli zetafula {n} azikwazanga ukubhalwa zagcina umbhalo wazo.",
     "other": "Izinkundla zeseli zetafula {n} azikwazanga ukubhalwa zagcina umbhalo wazo."
   },
   "live.someone": "omunye umuntu",
@@ -3121,68 +3160,84 @@
   "frame.warn.bad-combo": "Ukuhlanganiswa okungenagama kushiywe ngaphandle.",
   "frame.warn.duplicate": "Okubizwa ngokuthi {id} kunikezwe kabili; lesi sesibili sishiywe ngaphandle.",
   "frame.note.bases-fixed": {
-    "one": "Isisekelo sensika esisodwa siqinile (sibanjiwe kuyo yonke imiyalelo).",
+    "=1": "Isisekelo sensika esisodwa siqinile (sibanjiwe kuyo yonke imiyalelo).",
+    "one": "Izisekelo zensika {n} ziqinile (zibanjiwe kuyo yonke imiyalelo).",
     "other": "Izisekelo zensika {n} ziqinile (zibanjiwe kuyo yonke imiyalelo)."
   },
   "frame.note.bases-pinned": {
-    "one": "Isisekelo sensika esisodwa sibotshiwe (sibanjiwe endaweni nasekujikelezeni, sikhululekile ukuzungeza).",
+    "=1": "Isisekelo sensika esisodwa sibotshiwe (sibanjiwe endaweni nasekujikelezeni, sikhululekile ukuzungeza).",
+    "one": "Izisekelo zensika {n} zibotshiwe (zibanjiwe endaweni nasekujikelezeni, zikhululekile ukuzungeza).",
     "other": "Izisekelo zensika {n} zibotshiwe (zibanjiwe endaweni nasekujikelezeni, zikhululekile ukuzungeza)."
   },
   "frame.note.endplate": {
-    "one": "Iphethelo lebhimu elilodwa elinepuleti lokuphela liqinile.",
+    "=1": "Iphethelo lebhimu elilodwa elinepuleti lokuphela liqinile.",
+    "one": "Imiphetho yamabhimu {n} enamapuleti okuphela iqinile.",
     "other": "Imiphetho yamabhimu {n} enamapuleti okuphela iqinile."
   },
   "frame.note.sheartab": {
-    "one": "Iphethelo lebhimu elilodwa elinethebhu lokusika libotshiwe.",
+    "=1": "Iphethelo lebhimu elilodwa elinethebhu lokusika libotshiwe.",
+    "one": "Imiphetho yamabhimu {n} enamathebhu okusika ibotshiwe.",
     "other": "Imiphetho yamabhimu {n} enamathebhu okusika ibotshiwe."
   },
   "frame.note.free-rigid": {
-    "one": "Iphethelo lebhimu elilodwa elingenaxhumanisi elidwetshiwe lithathwa njengokuqinile.",
+    "=1": "Iphethelo lebhimu elilodwa elingenaxhumanisi elidwetshiwe lithathwa njengokuqinile.",
+    "one": "Imiphetho yamabhimu {n} engenaxhumanisi edwetshiwe ithathwa njengokuqinile.",
     "other": "Imiphetho yamabhimu {n} engenaxhumanisi edwetshiwe ithathwa njengokuqinile."
   },
   "frame.note.free-pinned": {
-    "one": "Iphethelo lebhimu elilodwa elingenaxhumanisi elidwetshiwe lithathwa njengokubotshiwe.",
+    "=1": "Iphethelo lebhimu elilodwa elingenaxhumanisi elidwetshiwe lithathwa njengokubotshiwe.",
+    "one": "Imiphetho yamabhimu {n} engenaxhumanisi edwetshiwe ithathwa njengokubotshiwe.",
     "other": "Imiphetho yamabhimu {n} engenaxhumanisi edwetshiwe ithathwa njengokubotshiwe."
   },
   "frame.note.braces-pinned": {
-    "one": "Isiqinisi esisodwa sibotshiwe emaphethelweni womabili.",
+    "=1": "Isiqinisi esisodwa sibotshiwe emaphethelweni womabili.",
+    "one": "Izinqinisi {n} zibotshiwe emaphethelweni womabili.",
     "other": "Izinqinisi {n} zibotshiwe emaphethelweni womabili."
   },
   "frame.note.braces-rigid": {
-    "one": "Isiqinisi esisodwa siqinile emaphethelweni womabili.",
+    "=1": "Isiqinisi esisodwa siqinile emaphethelweni womabili.",
+    "one": "Izinqinisi {n} ziqinile emaphethelweni womabili.",
     "other": "Izinqinisi {n} ziqinile emaphethelweni womabili."
   },
   "frame.note.own-ends": {
-    "one": "Iphethelo elilodwa lelungu linokukhululwa lalo.",
+    "=1": "Iphethelo elilodwa lelungu linokukhululwa lalo.",
+    "one": "Imiphetho yezilungu {n} inokukhululwa kwayo.",
     "other": "Imiphetho yezilungu {n} inokukhululwa kwayo."
   },
   "frame.note.own-supports": {
-    "one": "Isekelo elilodwa besibekwe ngesandla.",
+    "=1": "Isekelo elilodwa besibekwe ngesandla.",
+    "one": "Amasekelo {n} abekwe ngesandla.",
     "other": "Amasekelo {n} abekwe ngesandla."
   },
   "frame.note.worklines": {
-    "one": "Ilunga elilodwa lihlaziywa emgqeni walo wokusebenza (akukho ukushintshwa kwendawo); amapuleti, izitebhisi, izisekelo namabhawodi awasona ingxenye yohlaka.",
+    "=1": "Ilunga elilodwa lihlaziywa emgqeni walo wokusebenza (akukho ukushintshwa kwendawo); amapuleti, izitebhisi, izisekelo namabhawodi awasona ingxenye yohlaka.",
+    "one": "Amalunga {n} ahlaziywa emigqeni yawo yokusebenza (akukho ukushintshwa kwendawo); amapuleti, izitebhisi, izisekelo namabhawodi awasona ingxenye yohlaka.",
     "other": "Amalunga {n} ahlaziywa emigqeni yawo yokusebenza (akukho ukushintshwa kwendawo); amapuleti, izitebhisi, izisekelo namabhawodi awasona ingxenye yohlaka."
   },
   "frame.note.steel": "Insimbi: E = 200 GPa, G = 77 GPa, 7850 kg/m³ kuwo wonke amamaki.",
   "frame.note.skipped": {
-    "one": "Ilunga elilodwa lishiywe ngaphandle (isigaba salo asaziwa noma linganabude).",
+    "=1": "Ilunga elilodwa lishiywe ngaphandle (isigaba salo asaziwa noma linganabude).",
+    "one": "Amalunga {n} ashiywe ngaphandle (izigaba zawo azaziwa noma azinabude).",
     "other": "Amalunga {n} ashiywe ngaphandle (izigaba zawo azaziwa noma azinabude)."
   },
   "frame.note.ifc-elements": {
-    "one": "Ibhimu, insika noma ibhulesi elilodwa lifundwe kumodeli ngesigaba salo.",
+    "=1": "Ibhimu, insika noma ibhulesi elilodwa lifundwe kumodeli ngesigaba salo.",
+    "one": "Amabhimu, izinsika nezinqinisi {n} zifundwe kumodeli ngezigaba zazo.",
     "other": "Amabhimu, izinsika nezinqinisi {n} zifundwe kumodeli ngezigaba zazo."
   },
   "frame.note.ifc-snapped": {
-    "one": "Iphethelo lelungu elilodwa lahanjiswa emgqeni walo lafika ku-axis yelungu okuxhunyaniswa nalo (amalunga ayama ezindaweni zamaphethelo kumodeli).",
+    "=1": "Iphethelo lelungu elilodwa lahanjiswa emgqeni walo lafika ku-axis yelungu okuxhunyaniswa nalo (amalunga ayama ezindaweni zamaphethelo kumodeli).",
+    "one": "Amaphethelo amalunga {n} ahanjiswa emigqeni yawo afika ku-axis yamalunga okuxhunyaniswa nawo (amalunga ayama ezindaweni zamaphethelo kumodeli).",
     "other": "Amaphethelo amalunga {n} ahanjiswa emigqeni yawo afika ku-axis yamalunga okuxhunyaniswa nawo (amalunga ayama ezindaweni zamaphethelo kumodeli)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "Ilunga elilodwa linesigaba esinikezwe ngomphetho kuphela: inkomba yalo yokugoqa iyisilinganiso.",
+    "=1": "Ilunga elilodwa linesigaba esinikezwe ngomphetho kuphela: inkomba yalo yokugoqa iyisilinganiso.",
+    "one": "Amalunga {n} anezigaba ezinikezwe ngemiphetho kuphela: izinkomba zawo zokugoqa ziyizilinganiso.",
     "other": "Amalunga {n} anezigaba ezinikezwe ngemiphetho kuphela: izinkomba zawo zokugoqa ziyizilinganiso."
   },
   "frame.note.ifc-not-read": {
-    "one": "Ibhimu, insika noma ilunga elilodwa alifundeki njengokukhishwa okuqondile futhi alikho ohlakeni.",
+    "=1": "Ibhimu, insika noma ilunga elilodwa alifundeki njengokukhishwa okuqondile futhi alikho ohlakeni.",
+    "one": "Amabhimu, izinsika noma amalunga {n} awafundeki njengokukhishwa okuqondile futhi awekho ohlakeni.",
     "other": "Amabhimu, izinsika noma amalunga {n} awafundeki njengokukhishwa okuqondile futhi awekho ohlakeni."
   },
   "frame.note.ifc-material": "Izinto zemodeli azifundwa: wonke ilunga liyinsimbi ngaphandle uma igama layo lezinto liqamba ukhonkolo noma izinkuni.",
@@ -3215,7 +3270,8 @@
   "frame.ui.scale-used": "Ukuthambeka kudwetshwe ngamaphindwe {s} amakhulu.",
   "frame.ui.summary": "Amaphoyinti {nodes}, amalunga {members}, okungaziwa {dofs}, {ms} ms. Imithwalo phansi {fz} kN, okusekela phezulu {rz} kN.",
   "frame.ui.skipped": {
-    "one": "Ilunga elilodwa lishiywe ngaphandle: {ids}.",
+    "=1": "Ilunga elilodwa lishiywe ngaphandle: {ids}.",
+    "one": "Amalunga {n} ashiywe ngaphandle: {ids}.",
     "other": "Amalunga {n} ashiywe ngaphandle: {ids}."
   },
   "frame.ui.col-member": "Ilunga",
@@ -3230,7 +3286,8 @@
   "frame.ui.type-brace": "Isiqinisi",
   "frame.ui.h-loads": "Imithwalo",
   "frame.ui.load-sel": {
-    "one": "Kwengezelelwa kwelungu elikhethiwe.",
+    "=1": "Kwengezelelwa kwelungu elikhethiwe.",
+    "one": "Kwengezelelwa kumalunga {n} akhethiwe.",
     "other": "Kwengezelelwa kumalunga {n} akhethiwe."
   },
   "frame.ui.load-pick": "Khetha ilungu noma amalungu amaningi ukuze uwalayishe.",
@@ -3259,7 +3316,8 @@
   "frame.ui.load-bad-value": "Bhala inani lomthwalo (hhayi zero).",
   "frame.ui.load-bad-range": "Kusukela kanye noKuya kufanele kube ibanga elihamba ngelungu, nokusukela kube ngaphambi kokuya.",
   "frame.ui.load-added": {
-    "one": "Umthwalo wengezwe kwelilodwa ilungu.",
+    "=1": "Umthwalo wengezwe kwelilodwa ilungu.",
+    "one": "Umthwalo wengezwe kumalungu angu-{n}.",
     "other": "Umthwalo wengezwe kumalungu angu-{n}."
   },
   "frame.ui.col-case": "Ikeyisi",
@@ -3310,7 +3368,8 @@
   "frame.ui.undo-combo-add": "Engeza ukuhlanganiswa",
   "frame.ui.undo-combo-remove": "Susa ukuhlanganiswa",
   "frame.ui.undo-load-add": {
-    "one": "Engeza umthwalo",
+    "=1": "Engeza umthwalo",
+    "one": "Engeza imithwalo engu-{n}",
     "other": "Engeza imithwalo engu-{n}"
   },
   "frame.ui.undo-load-remove": "Susa umthwalo",
@@ -3321,7 +3380,7 @@
   "frame.ui.continued": "(kuyaqhubeka)",
   "frame.ui.pdf-done": "Umbiko wokuhlaziya uyalandwa.",
   "frame.ui.pdf-missing": {
-    "one": "Umbiko wokuhlaziya uyalandwa. Uhlamvu olu-1 umfonti ye-PDF ingawunaki luprintwa njenge-“?”.",
+    "one": "Umbiko wokuhlaziya uyalandwa. Uhlamvu olu-{n} umfonti ye-PDF ingawunaki luprintwa njenge-“?”.",
     "other": "Umbiko wokuhlaziya uyalandwa. Izinhlamvu ezingu-{n} umfonti ye-PDF ingazinaki ziprintwa njenge-“?”."
   },
   "frame.ui.csv-done": "Amathebhulu wokuhlaziya ayalandwa njenge-CSV.",
@@ -3947,7 +4006,7 @@
   "rc.place.sheet.pass": "Izihlolo: akukho ehlulekile phakathi kwezi {of}. Ziyohlolwa yinjiniyela.",
   "rc.place.sheet.fail": "Izihlolo: {n} kwezi {of} ziyehluleka. Ziyohlolwa yinjiniyela.",
   "app.count.rc": {
-    "one": "1 isakhiwo sekhonkolo",
+    "one": "{n} isakhiwo sekhonkolo",
     "other": "{n} izakhiwo zekhonkolo"
   },
   "rc.role.bot": "Izinti zangaphansi",
@@ -5002,7 +5061,8 @@
   "frame.total.share-length": "Ngobude",
   "frame.total.share-equal": "Ngokulinganayo",
   "frame.total.sel": {
-    "one": "Isamba esisodwa selunga elikhethiwe.",
+    "=1": "Isamba esisodwa selunga elikhethiwe.",
+    "one": "Isamba esisodwa samalunga akhethiwe: {n}.",
     "other": "Isamba esisodwa samalunga akhethiwe: {n}."
   },
   "frame.total.pick": "Khetha amalunga ahlanganyela amandla.",
@@ -5023,34 +5083,41 @@
   "frame.total.dir-gy": "ngokuya ku-Y",
   "frame.total.dir-gz": "ngokuya ku-Z (phezulu)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} phezu kwelunga elilodwa, ngobude",
+    "=1": "{p} kN {dir} phezu kwelunga elilodwa, ngobude",
+    "one": "{p} kN {dir} phezu kwamalunga {n}, ngobude",
     "other": "{p} kN {dir} phezu kwamalunga {n}, ngobude"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} phezu kwelunga elilodwa, ngokulinganayo",
+    "=1": "{p} kN {dir} phezu kwelunga elilodwa, ngokulinganayo",
+    "one": "{p} kN {dir} phezu kwamalunga {n}, ngokulinganayo",
     "other": "{p} kN {dir} phezu kwamalunga {n}, ngokulinganayo"
   },
   "frame.total.missing": {
-    "one": "Ilunga elilodwa lalo mthwalo elibizwayo akusekho ekuhlaziyweni manje: amandla aphelele ahlukaniswa phakathi kwabanye.",
+    "=1": "Ilunga elilodwa lalo mthwalo elibizwayo akusekho ekuhlaziyweni manje: amandla aphelele ahlukaniswa phakathi kwabanye.",
+    "one": "Amalunga {n} alo mthwalo abizwayo akusekho ekuhlaziyweni manje: amandla aphelele ahlukaniswa phakathi kwabanye.",
     "other": "Amalunga {n} alo mthwalo abizwayo akusekho ekuhlaziyweni manje: amandla aphelele ahlukaniswa phakathi kwabanye."
   },
   "frame.total.none": "Akukho lamalunga alo mthwalo ebizwayo okusekho ekuhlaziyweni manje: umthwalo awusetshenziswa.",
   "frame.total.added": {
-    "one": "Amandla aphelele engezwe phezu kwelunga elilodwa.",
+    "=1": "Amandla aphelele engezwe phezu kwelunga elilodwa.",
+    "one": "Amandla aphelele engezwe phezu kwamalunga {n}.",
     "other": "Amandla aphelele engezwe phezu kwamalunga {n}."
   },
   "frame.total.saved": {
-    "one": "Amandla aphelele agciniwe phezu kwelunga elilodwa.",
+    "=1": "Amandla aphelele agciniwe phezu kwelunga elilodwa.",
+    "one": "Amandla aphelele agciniwe phezu kwamalunga {n}.",
     "other": "Amandla aphelele agciniwe phezu kwamalunga {n}."
   },
   "frame.total.undo-add": "Engeza amandla aphelele",
   "frame.total.undo-edit": "Shintsha amandla aphelele",
   "frame.note.total-missing": {
-    "one": "Amandla aphelele elilodwa libiza ilunga elilodwa elingekho ekuhlaziyweni: lahlukaniswa phakathi kwabanye.",
+    "=1": "Amandla aphelele elilodwa libiza ilunga elilodwa elingekho ekuhlaziyweni: lahlukaniswa phakathi kwabanye.",
+    "one": "Amandla aphelele abiza amalunga {n} angekho ekuhlaziyweni: ngalinye liyahlukaniswa phakathi kwabanye.",
     "other": "Amandla aphelele abiza amalunga {n} angekho ekuhlaziyweni: ngalinye liyahlukaniswa phakathi kwabanye."
   },
   "frame.note.total-none": {
-    "one": "Amandla aphelele elilodwa alalinalo ilunga ekuhlaziyweni, ngakho awasetshenziswa.",
+    "=1": "Amandla aphelele elilodwa alalinalo ilunga ekuhlaziyweni, ngakho awasetshenziswa.",
+    "one": "Amandla aphelele {n} alalawo malunga ekuhlaziyweni, ngakho awasetshenziswa.",
     "other": "Amandla aphelele {n} alalawo malunga ekuhlaziyweni, ngakho awasetshenziswa."
   },
   "frame.rep.total": "Amandla aphelele phezu kwamalunga: {set}",
@@ -5202,11 +5269,11 @@
   "frame.ui.am-undo-free": "Khulula izinodi zokuhlaziya",
   "frame.ui.am-undo-leave": "Shiya izakhi zokuhlaziya ngaphandle",
   "frame.note.left-out": {
-    "one": "Isakhi esi-1 sishiywe ngaphandle kohlaziyo ngokukhetha.",
+    "one": "Isakhi esi-{n} sishiywe ngaphandle kohlaziyo ngokukhetha.",
     "other": "Izakhi ezi-{n} zishiywe ngaphandle kohlaziyo ngokukhetha."
   },
   "frame.note.locked": {
-    "one": "Inodi esi-1 ibanjwe lapho yayikhiyelwe.",
+    "one": "Inodi esi-{n} ibanjwe lapho yayikhiyelwe.",
     "other": "Izinodi ezi-{n} zibanjwe lapho zazikhiyelwe."
   },
   "frame.ui.am-from-file": "Le modeli ivela efayeleni: izakhi: {members}; izimpheqo: {supports}. Lezi ngamarekhodi okuhlaziya e-IFC ayibambayo, hhayi ezenziwe ngamabhimu nezinsika.",
@@ -5219,7 +5286,7 @@
   "frame.ui.am-undo-ifc": "Bhala imodeli yokuhlaziya ku-IFC",
   "frame.ui.am-undo-ifc-remove": "Susa imodeli yokuhlaziya ku-IFC",
   "frame.note.from-file": {
-    "one": "Imodeli iyisakhi esi-1 ifayela le-IFC liyibamba njengamarekhodi okuhlaziya.",
+    "one": "Imodeli iyisakhi esi-{n} ifayela le-IFC liyibamba njengamarekhodi okuhlaziya.",
     "other": "Imodeli iyizakhi ezi-{n} ifayela le-IFC liyibamba njengamarekhodi okuhlaziya."
   },
   "ccdwg.open.r12_header": "ihloko yefayela ye-R10 / R12 elimonakele (izindawo zezinhlobo zifaka ngaphandle kwefayela)",
@@ -5386,7 +5453,8 @@
     "other": "Amabhimu akhiwe abuyiselwe kusuka ezintweni zalolu hlelo: {n} (ubujulile bodonga emagumbini omabili kanye nosayizi bokushisela: {welds})."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Eyodwa iqembu lamapuleti ashiselwe yafika njengamapuleti ahlukene. Ifayela alitsho ukuthi amapuleti ashiselwa kanjani noma ubujulile ibhimu eyenziwe kuwo ayenabo, ngakho usayizi wokushisela nezilawuli zebhimu akabuyiselwe: zisethe kabusha epuleteni lodonga.",
+    "=1": "Eyodwa iqembu lamapuleti ashiselwe yafika njengamapuleti ahlukene. Ifayela alitsho ukuthi amapuleti ashiselwa kanjani noma ubujulile ibhimu eyenziwe kuwo ayenabo, ngakho usayizi wokushisela nezilawuli zebhimu akabuyiselwe: zisethe kabusha epuleteni lodonga.",
+    "one": "{n} amaqembu amapuleti ashiselwe afike njengamapuleti ahlukene. Ifayela alitsho ukuthi amapuleti ashiselwa kanjani noma ubujulile ibhimu eyenziwe kuwo ayenabo, ngakho usayizi wokushisela nezilawuli zebhimu akabuyiselwe: zisethe kabusha emapuleteni odonga.",
     "other": "{n} amaqembu amapuleti ashiselwe afike njengamapuleti ahlukene. Ifayela alitsho ukuthi amapuleti ashiselwa kanjani noma ubujulile ibhimu eyenziwe kuwo ayenabo, ngakho usayizi wokushisela nezilawuli zebhimu akabuyiselwe: zisethe kabusha emapuleteni odonga."
   },
   "app.ifc.rep.note2": "Ngabomu kushiywe: izixhumanisi azakhiwe kabusha (ifayela le-IFC libamba amapuleti namabhawodi axhumanisayo, hhayi umthetho owazakha), ngakho zifika njengamapuleti ajwayelekile namabhawodi ahlukile; ukushisela kumapuleti axhumanisayo, izisekelo nodonga noma izendlalelo akufundwa. Kulethwe: izingxenye, amapuleti, grids, amazinga, izimbobo ezigudlwe, ama-copes, amabhawodi ahlukile nezinhlanganisela, kanye nosayizi bokushisela nobujulile bodonga bebhimu elakhiwe kwifayela elivela kule app. Usizo: Okugcinwa yiphindo le-IFC nokushiywayo.",
@@ -5439,7 +5507,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5631,7 +5699,8 @@
   "frame.own.mark": "izinani lokuklama lakho",
   "frame.own.bad": "Thayipha inombolo phakathi kwe-{min} ne-{max}, noma shiya ibhokisi lingenalutho.",
   "frame.own.dropped": {
-    "one": "Izinani lokuklama lesakhiwo esisodwa esingasasekho kwimodeli lishiywe.",
+    "=1": "Izinani lokuklama lesakhiwo esisodwa esingasasekho kwimodeli lishiywe.",
+    "one": "Izinani lokuklama zezakhiwo {n} ezingasasekho kwimodeli zishiywe.",
     "other": "Izinani lokuklama zezakhiwo {n} ezingasasekho kwimodeli zishiywe."
   },
   "frame.own.undo": "Shintsha izinani lokuklama lesakhiwo",
@@ -5645,11 +5714,11 @@
   "frame.des.own-defl": "umkhawulo wokugoba L/{v}",
   "app.props.place.bar": "Beka ibha",
   "app.count.hand": {
-    "one": "1 ibha noma isethi ebekiwe",
+    "one": "{n} ibha noma isethi ebekiwe",
     "other": "{n} amabha noma amasethi abekiwe"
   },
   "what.hand": {
-    "one": "1 ibha noma isethi ebekiwe",
+    "one": "{n} ibha noma isethi ebekiwe",
     "other": "{n} amabha noma amasethi abekiwe"
   },
   "rc.hand.tool": "Beka ibha",
@@ -5693,7 +5762,8 @@
   "rc.hand.path.count": "Amabha {n}, {s} mm ngaphakathi komzila, ngokuphezulu {max} mm phakathi kwamakhelwane; {rest0} mm asele ekuqaleni nama {rest1} mm ekugcineni.",
   "rc.hand.path.make": "Yenza isethi",
   "rc.hand.set.done": {
-    "one": "Yenze isethi yebha elilodwa.",
+    "=1": "Yenze isethi yebha elilodwa.",
+    "one": "Yenze isethi yamabha {n}.",
     "other": "Yenze isethi yamabha {n}."
   },
   "rc.hand.drag": "Okwamanje: {at} mm; amabha {n}.",
@@ -5710,7 +5780,8 @@
   "rc.role.hand": "Efakwe ngesandla",
   "rc.role.hand-set": "Isethi ehamba nomzila",
   "rc.warn.hand-dropped": {
-    "one": "Ibha efakiwe eyodwa kulo fayela alifundeki futhi ishiywe ngaphandle.",
+    "=1": "Ibha efakiwe eyodwa kulo fayela alifundeki futhi ishiywe ngaphandle.",
+    "one": "Amabha afakiwe {n} kulo fayela awafundeki futhi ashiywe ngaphandle.",
     "other": "Amabha afakiwe {n} kulo fayela awafundeki futhi ashiywe ngaphandle."
   },
   "rc.hand.err.record": "Le bha efakiwe ayikwazi ukufundeka.",
