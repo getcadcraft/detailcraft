@@ -72,6 +72,13 @@ export const PL_MAX_T = 500, PL_MAX_W = 5000;
 /** "PL20x200" = 20 mm thick, 200 mm wide. */
 export function plateName(t, w) { return 'PL' + num(t) + 'x' + num(w); }
 const num = (v) => String(Number(Number(v).toFixed(2)));
+/** The sizes in a plate's name that no plate has, by a connection's names for them: { tp, width }; empty when both are fine or the name is no plate's. */
+export function badPlateSizes(name) {
+  const m = typeof name === 'string' && name.trim().match(/^PL\s*(-?\d+(?:\.\d+)?)\s*[xX*]\s*(-?\d+(?:\.\d+)?)$/), out = {};   // a typed size can be under 0
+  if (m && !(m[1] > 0 && m[1] <= PL_MAX_T)) out.tp = Number(m[1]);
+  if (m && !(m[2] > 0 && m[2] <= PL_MAX_W)) out.width = Number(m[2]);
+  return out;
+}
 
 export const CUSTOM_KINDS = {
   I: ['d', 'bf', 'tw', 'tf', 'r'],

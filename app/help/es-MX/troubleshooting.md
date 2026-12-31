@@ -49,6 +49,7 @@ Más en [Navegadores y equipos](common:browsers).
 | Los dos extremos son el mismo punto. | En {{ui:Agregar por ejes}}, los puntos "Desde" y "Hasta" son iguales |
 | Agregue líneas de eje a la izquierda para colocar miembros. | El modelo no tiene líneas de eje en una dirección |
 | Perfil desconocido "…" | El perfil no está en el catálogo ni en los perfiles personalizados del modelo. Elija uno de la lista |
+| Ancho de placa debe ser de 1–5000 mm. / Espesor de placa debe ser de 1–500 mm. | Ninguna placa puede tener la medida escrita, así que no se colocó ni cambió nada. Escriba una medida dentro de ese rango |
 | Escriba un número. | Un campo numérico quedó vacío o tiene texto |
 
 ## Las conexiones no se construyen

@@ -50,6 +50,7 @@ More in [Browsers and computers](common:browsers).
 | The two ends are the same point. | In {{ui:Add by grid}}, the "From" and "To" picks are the same |
 | Add grid lines on the left to place members. | The model has no grid lines in one direction |
 | Unknown profile "…" | The profile is not in the catalog or the model's custom profiles. Pick one from the list |
+| Plate width must be 1–5000 mm. / Plate thickness must be 1–500 mm. | No plate can have the size that was typed, so nothing was placed or changed. Type a size in that range |
 | Type a number. | A number field was left empty or has text in it |
 
 ## Connections will not build

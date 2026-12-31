@@ -2,7 +2,7 @@
 title: Catálogo de perfiles
 summary: Cada tamaño de acero integrado, cómo se escriben los nombres de perfil, de dónde vienen las dimensiones, y cómo se nombran las placas y las secciones personalizadas.
 keywords: perfiles, secciones, catálogo, tamaños, perfiles w, ala ancha, perfiles s, canal, ángulo, hss, tubo, tubería, ipe, hea, heb, upn, uk, británico, ub, uc, pfc, ea, uea, ángulo de lados desiguales, shs, rhs, chs, formado en frío, acabado en caliente, blue book, placa, aisc, en 10365, nomenclatura
-from: cd9b2bc3
+from: bd20f28e
 ---
 
 DetailCraft tiene 2,311 tamaños integrados, cada uno copiado de una tabla publicada y verificado por las pruebas de la aplicación: el área calculada a partir de las dimensiones debe coincidir con el área publicada, y el peso publicado debe coincidir con esa área por la densidad del acero. Las placas y los perfiles personalizados se construyen a partir de sus dimensiones.
@@ -13,7 +13,7 @@ DetailCraft tiene 2,311 tamaños integrados, cada uno copiado de una tabla publi
 - **Tubería** se escribe como en la base de datos AISC: Pipe4STD, Pipe4XS, Pipe4XXS (estándar, extrafuerte, doble extrafuerte).
 - **Perfiles europeos** se escriben como en EN 10365: IPE200, HEA240, HEB300, UPN200 (sin espacio).
 - **Perfiles británicos** se escriben con la familia primero y luego el tamaño del Blue Book: UB305x165x40, UC203x203x46, PFC200x90x30, EA100x100x10.0, UEA150x90x10.0, SHS100x100x5.0, RHS200x100x8.0, CHS88.9x5.0. Las secciones huecas formadas en frío empiezan con CF: CFSHS100x100x5.0. También funciona escribirlo como suelen decirlo los planos: 305x165x40 UB, L100x100x10, SHS100x5.
-- **Placas** son `PL<espesor>x<ancho>` en milímetros: PL20x200 tiene 20 mm de espesor y 200 mm de ancho. Funciona cualquier tamaño de la herramienta {{ui:Placa}}.
+- **Placas** son `PL<espesor>x<ancho>` en milímetros: PL20x200 tiene 20 mm de espesor y 200 mm de ancho. Funciona cualquier tamaño de hasta 500 mm de espesor y 5000 mm de ancho.
 - **Perfiles personalizados** tienen el nombre que usted les dé, siempre que no sea un nombre del catálogo y no parezca un nombre de placa.
 
 En las listas de {{ui:Perfil}}, el encabezado de cada grupo indica su fuente, por ejemplo "Perfiles W — AISC Shapes Database v16.0".

@@ -49,6 +49,7 @@ Más información en [Navegadores y ordenadores](common:browsers).
 | Los dos extremos son el mismo punto. | En {{ui:Add by grid}}, los puntos "Desde" y "Hasta" son iguales |
 | Añada líneas de rejilla en la parte izquierda para colocar piezas. | El modelo no tiene líneas de rejilla en una dirección |
 | Perfil desconocido "…" | El perfil no está en el catálogo ni en los perfiles propios del modelo. Elija uno de la lista |
+| Ancho de la placa debe estar entre 1 y 5000 mm. / Espesor de la placa debe estar entre 1 y 500 mm. | Ninguna placa puede tener la medida escrita, así que no se colocó ni cambió nada. Escriba una medida dentro de ese intervalo |
 | Escriba un número. | Un campo numérico quedó vacío o tiene texto |
 
 ## Las conexiones no se construyen
