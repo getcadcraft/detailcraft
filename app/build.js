@@ -157,7 +157,7 @@ export function build(state, opts = {}) {
     }
     if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? buildable(underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)), state.profiles) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
     if (ck) { seen.set(ck, r); if (!cache.rsn.has(r)) cache.rsn.set(r, ++cache.n); }
-    for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates });
+    for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates, ...(r.plates ? {} : { misfit: 'notBuilt' }) });
     if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false, misfit: 'weldSize' });
     for (const q of (r.misfits ||= misfits(c, r))) problems.push({ ref: c.id, text: t(q.key, q.fills), hard: false, misfit: q.why });   // kept with the result; misfit: what joint-check.js leaves open
     if (r.info) infos.set(c.id, r.info);

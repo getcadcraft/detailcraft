@@ -2,8 +2,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
  * test-detailcraft-bolt-fit.mjs — bolts, holes and welds no shop can make (bolt-fit.js): a bolt or rod with no size or bigger than its hole, bolts or
- * rods in one place, a fillet weld with no size. Listed under Problems for every kind of connection, nothing refused or changed; and the EN strength
- * check does not pass such a joint, it says what it did not check.
+ * rods whose holes meet, a fillet weld with no size. Listed under Problems for every kind of connection, nothing refused or changed; and the EN strength
+ * check does not pass such a joint, nor one that could not be made at all: it says what it did not check.
  *   node bin/test-detailcraft-bolt-fit.mjs [--build dev]
  */
 import path from 'node:path';
@@ -58,9 +58,10 @@ const said = (name, params) => { const s = scene(name, params); return fits(buil
 const GOES = 'the bolt or rod does not go through.';
 const HANDS = [
   ['endplate', { boltD: 0 }, ['"Bolt diameter" is 0 mm, which is not the size of a bolt or rod.']],
-  ['endplate', { boltD: 500 }, ['"Hole diameter" is 22 mm, smaller than "Bolt diameter" (500 mm): ' + GOES]],
+  ['endplate', { boltD: 500 }, ['"Hole diameter" is 22 mm, smaller than "Bolt diameter" (500 mm): ' + GOES, 'Two bolts are 75 mm apart, less than the 500 mm of a bolt or its hole. Check the bolt spacings.']],
   ['endplate', { hole: 10 }, ['"Hole diameter" is 10 mm, smaller than "Bolt diameter" (20 mm): ' + GOES]],
-  ['endplate', { pitch: 0 }, ['Two or more bolts are in one place. Check the bolt spacings.']],
+  ['endplate', { pitch: 0 }, ['Two bolts are 0 mm apart, less than the 22 mm of a bolt or its hole. Check the bolt spacings.']],
+  ['endplate', { pitch: 3 }, ['Two bolts are 3 mm apart, less than the 22 mm of a bolt or its hole. Check the bolt spacings.']],   // 3 in. typed as millimeters
   ['sheartab', { weld: 0 }, ['A fillet weld of 0 mm is no weld: both sides of the tab to the column. Give its size.']],
   ['baseplate', { rodD: 0 }, ['"Rod diameter" is 0 mm, which is not the size of a bolt or rod.']],
   ['baseplate', { rodD: 500 }, ['"Hole diameter" is 33 mm, smaller than "Rod diameter" (500 mm): ' + GOES, 'Two anchor rods are 300 mm apart, less than the 500 mm of a rod or its hole. Check the rod spacing.']],
@@ -108,6 +109,8 @@ for (const [name, params, why] of [
   ['endplate', { boltD: 19.05, hole: 20.6375 }, 'a 3/4 in. bolt in a 13/16 in. hole'],
   ['endplate', { boltD: 1, hole: 2, weld: 1 }, 'the least sizes'],
   ['baseplate', { sx: 33, sy: 33 }, 'rods whose holes just do not meet'],
+  ['sheartab', { pitch: 22 }, 'bolts whose holes just do not meet'],
+  ['moment', { fpHole: 30 }, 'flange bolts and web bolts with holes of their own'],
   ['splice', { flangeGauge: 0 }, 'a gauge of 0 that is worked out'],
   ['mitre', { mPitch: 0, mGauge: 0 }, 'a miter\'s pitch and gauge of 0 that are worked out'],
   ['mitre', { plates: 0, stiffs: 0, boltD: 0, hole: 0, weld: 0 }, 'a miter with no plates has no bolts and no such weld'],
@@ -116,6 +119,7 @@ for (const [name, params, why] of [
   ['clipangle', { weld: 0 }, 'angles bolted on both sides have no weld'],
 ]) { const got = said(name, params); ok(got.length === 0, why, got.join(' | ')); }
 ok(said('baseplate', { sx: 32 }).length === 1 && said('baseplate', { sx: 30, hole: 21 }).length === 0, 'rods: their holes meet at 32 mm, and not at 30 mm with 21 mm holes');
+ok(said('sheartab', { pitch: 21 }).length === 1 && said('sheartab', { pitch: 21, hole: 21 }).length === 0, 'bolts: their holes meet at 21 mm, and not with 21 mm holes');
 ok(said('endplate', { boltD: 0.75 }).length === 1 && said('sheartab', { weld: 0.25 }).length === 1, 'inches typed as millimeters are no sizes');
 {
   // a weld that is not decided has its own warning, and is not said twice
@@ -163,8 +167,21 @@ for (const [name, F] of Object.entries(LIGHT)) {
     ok(bad.checked && !bad.ok, `${name} ${k} = ${v}: a part over 1 still fails`, JSON.stringify([bad.checked, bad.ok]));
   }
 }
+for (const [name, params] of [['gusset', { bracePitch: 3 }], ['gusset', { bracePitch: 21 }], ['sheartab', { pitch: 21 }]]) {
+  const s = scene(name, { ...enSet, ...params }), r = J.checkOne(s.m.state, s.conn(), build(s.m.state), { VEd: 5, NEd: 5 }), k = Object.values(params)[0];
+  ok(!(r.checked && r.ok) && r.notes.includes('notChecked.onePlace'), `${name}: bolts ${k} mm apart in 22 mm holes do not pass`, JSON.stringify([r.checked, r.ok]));
+}
+{
+  // a joint that could not be made (a shear tab on a tube column) has no plate and no bolts to check
+  const m = new Md.Model(Md.starterState('Tube'));
+  let id;
+  m.change('set', (tx) => { const c = tx.addMember({ type: 'column', profile: 'HSS8x8x1/2', material: 'S355', start: [0, 0, 0], end: [0, 0, 8000] }); id = tx.addConnection({ type: 'sheartab', beam: beam(tx, [0, 0, 4000], [6000, 0, 4000]), end: 'start', column: c, params: { ...enSet, hole: 10 } }); });
+  const b = build(m.state), r = J.checkOne(m.state, m.state.connections[0], b, { VEd: 5 });
+  ok(b.problems.some((q) => q.ref === id && q.hard) && !b.parts.some((q) => q.conn === id), 'a shear tab on a tube column is not made, and Problems says so');
+  ok(!(r.checked && r.ok) && r.notes.includes('notChecked.notBuilt'), 'and it does not pass', JSON.stringify([r.checked, r.ok, r.notes]));
+}
 ok((() => { const s = scene('endplate', { ...enSet, ...BIG.endplate, fJoint: 1, weld: 0 }), r = J.checkOne(s.m.state, s.conn(), build(s.m.state), { VEd: 40 }); return !r.checked && r.notes.includes('notChecked.weldSize'); })(), 'an end plate whose web weld is PENDING does not pass');
-for (const l of ['en', 'es-ES', 'es-MX']) { const w = words(l); ok(Object.values(NOTE).every((n) => w['frame.joint.note.' + n.toLowerCase()]) && Object.keys(NOTE).every((k) => w[k]), l + ': the words are there'); }
+for (const l of ['en', 'es-ES', 'es-MX']) { const w = words(l); ok([...Object.values(NOTE), 'notChecked.notBuilt'].every((n) => w['frame.joint.note.' + n.toLowerCase()]) && Object.keys(NOTE).every((k) => w[k]), l + ': the words are there'); }
 
 // ---- Check connections, with the forces of a solved frame ----
 {

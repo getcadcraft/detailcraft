@@ -36,7 +36,7 @@ For a shear tab the table starts with the bolt group resistance VRd: the number 
 - In uplift, the weld of the column to the base plate, how the anchor rods hold in the concrete, and the rods in tension and shear at once.
 - A single angle bolted through one leg loses strength by its eccentricity; that reduction is not built.
 - A tube slotted over a gusset, or bolted to it through a plate in its end.
-- A joint with a bolt or rod diameter of 0, a hole smaller than its bolt or rod, two of them in one place, or a weld with no size (0 or PENDING). It says "not checked" and names what was not checked; a row over 1 still fails.
+- A joint with a bolt or rod diameter of 0, a hole smaller than its bolt or rod, two of them closer together than the diameter of one or its hole, or a weld with no size (0 or PENDING); and a joint that could not be made at all. It says "not checked" and names what was not checked; a row over 1 still fails.
 
 ## EN values
 

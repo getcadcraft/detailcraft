@@ -35,7 +35,7 @@ En una placa de cortante, la tabla empieza por la resistencia del grupo de perno
 - Al levantarse, la soldadura de la columna a la placa base, el agarre de las anclas en el concreto, y las anclas a tensión y cortante a la vez.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
 - Un tubo ranurado sobre una placa de nudo, o atornillado a ella con una placa en su extremo.
-- Una conexión con un diámetro de perno o de ancla de 0, un agujero más pequeño que su perno o su ancla, dos de ellos en el mismo lugar, o una soldadura sin tamaño (0 o PENDIENTE). Dice "no revisado" y nombra lo que no se revisó; una fila por encima de 1 sigue sin pasar.
+- Una conexión con un diámetro de perno o de ancla de 0, un agujero más pequeño que su perno o su ancla, dos de ellos más juntos que el diámetro de uno o de su agujero, o una soldadura sin tamaño (0 o PENDIENTE); y una conexión que no se pudo formar. Dice "no revisado" y nombra lo que no se revisó; una fila por encima de 1 sigue sin pasar.
 
 ## Valores EN
 

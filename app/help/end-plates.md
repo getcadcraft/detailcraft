@@ -82,7 +82,7 @@ The connection still builds, but these appear under it and in the {{ui:Problems}
 - Holes that run into the column web or its fillet, or off the column flange.
 - A plate wider than the column flange, or (on a web) wider than the space between the flanges; beam flanges that do not fit between them.
 - A bolt row too close to a beam flange, or a gauge too tight for the beam web and its weld.
-- A bolt diameter of 0, a hole smaller than its bolt, bolts in one place, or a fillet weld of 0 (see [Troubleshooting](topic:troubleshooting)).
+- A bolt diameter of 0, a hole smaller than its bolt, bolts closer together than the diameter of a bolt or its hole, or a fillet weld of 0 (see [Troubleshooting](topic:troubleshooting)).
 
 ## Groove welds at the beam flanges
 
