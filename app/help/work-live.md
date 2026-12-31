@@ -31,6 +31,8 @@ Pointers, cameras, names and selections are only for the session: they are never
 
 {{key:Mod+Z}} undoes your own last edit and leaves everyone else's alone. When someone changed the same thing since, nothing is undone and the status bar says who.
 
+Saving the file is not such a change. When several of you have saved, each can still undo their own steel, and **Last saved**, **Last saved by** and **Saves** in **Drawing details** stay as they are.
+
 ## Join from a browser
 
 A teammate without Studio can scan the picture under the host's code with a phone, tablet or computer on the same network. DetailCraft opens in the browser and fills with the host's model once the host lets you in. An invite link lets someone join from another network: the host needs a Team Cloud Plan seat for the app, everyone else joins free, and the link works only while the host's session is open.
