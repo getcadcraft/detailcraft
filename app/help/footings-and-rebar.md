@@ -62,6 +62,7 @@ Changes that can be built but need a look are listed under the footing and in th
 
 - "#11 bars at 59.6 mm leave less than 35.8 mm clear (ACI 318-19 25.2.1)." The clear gap between bars must be at least the bar diameter and at least 25.4 mm.
 - "#5 hooks need 254 mm of depth; only 150 mm fits inside the cover." The short bars lie on the long bars, so they have one bar diameter less. The hook legs are then cut short to fit, so they are no longer standard hooks.
+- "This footing stands in the same place as another one." Two footings, of any size, have the same center and share some of their depth, for example after two clicks on one intersection. The status bar says so when you place or paste the second one. Concrete and bars are counted for both until you move one or delete it. Footings with different centers that run into each other are not found.
 - "The starter hooks reach into the cover.", or by how much they reach past the side of the footing. Each hook is checked against the side it points at.
 - "Starter bars are closer than the minimum clear spacing."
 

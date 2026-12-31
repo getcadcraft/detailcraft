@@ -71,7 +71,7 @@ While pasting, the {{ui:Properties}} panel shows what is on the clipboard and tw
 
 ## Paste in place
 
-{{ui:Paste in place}} ({{key:Mod+Shift+V}}) puts the copy at exactly the coordinates it was copied from. Use it after {{ui:Cut}}, or to bring parts from another model at the same place. If the originals are still there, the copy sits on top of them and the status bar warns you: move the copies by their {{ui:Start}} and {{ui:End}} in {{ui:Properties}}, or undo.
+{{ui:Paste in place}} ({{key:Mod+Shift+V}}) puts the copy at exactly the coordinates it was copied from. Use it after {{ui:Cut}}, or to bring parts from another model at the same place. If the originals are still there, the copy sits on top of them, and the status bar warns you of members and footings that are now there twice: move the copies in {{ui:Properties}} (members by their {{ui:Start}} and {{ui:End}}), or undo. Until then {{ui:Problems}} lists them, because weights and lists count both.
 
 ## Duplicate
 

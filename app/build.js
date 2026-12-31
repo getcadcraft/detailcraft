@@ -3,7 +3,8 @@
  * build.js — turns the stored model into the parts a fabricator gets. No DOM. Millimeters.
  *
  *   build(state) → { parts, bolts, welds, footings, problems, byId, infos (connection id → what its generator reports: a shear
- *                  tab's face/skew/slope, a gusset's mode, a mitre's angle and joint frame) }
+ *                  tab's face/skew/slope, a gusset's mode, a mitre's angle and joint frame),
+ *                  sameSpot (ids of the members and footings put where the same one already is, samespot.js) }
  *
  * part = { id, member (stored member id or null), conn (connection id or null), type, role, ifc,
  *          name, profile (resolved), profileName, material, frame (o = the cut start; x, u, v; len = cut
@@ -36,6 +37,7 @@ import { outlineArea } from './plate.js';   // FX.852: plates with any outline
 import { buildPurlinCleat } from './purlin.js';
 import { STEEL_DENSITY } from './profiles.js';
 import { cleanSlot } from './slot.js';
+import { spotOf, sameSpot } from './samespot.js';   // a piece put twice in one place
 import { partCurve, cutLength } from './curve.js';   // a member rolled to an arc
 import { layout as bendLayout } from './bend.js';   // a plate bent on a press brake
 
@@ -128,11 +130,11 @@ export function build(state, opts = {}) {
     let base = cache && cache.base.get(m.id);
     if (!base || base.ver !== ver) {
       const profile = getProfile(m.profile, state.profiles);
-      base = profile ? { ver, profile, frame: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, profile.depth) } : { ver, profile: null };
+      base = profile ? { ver, profile, frame: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, profile.depth), spot: spotOf(m, profile) } : { ver, profile: null };
       if (cache) cache.base.set(m.id, base);
     }
     if (!base.profile) { problems.push({ ref: m.id, text: t('build.err.profile', { name: m.profile }) }); continue; }
-    drafts.set(m.id, { m, profile: base.profile, frame: base.frame, voff: base.voff, setback: { start: 0, end: 0 }, plane: { start: null, end: null }, bevels: { start: null, end: null }, cuts: [], extraHoles: [] });
+    drafts.set(m.id, { m, profile: base.profile, frame: base.frame, voff: base.voff, spot: base.spot, setback: { start: 0, end: 0 }, plane: { start: null, end: null }, bevels: { start: null, end: null }, cuts: [], extraHoles: [] });
   }
   if (cache && !fast && (cache.mver.size > state.members.length || cache.cver.size > state.connections.length)) {   // a member or connection went: let its entries go
     const ids = new Set(state.members.map((m) => m.id));
@@ -355,8 +357,11 @@ export function build(state, opts = {}) {
     footSeen.set(fk, r);
     return { f, bars: r.bars, problems: r.problems };   // the bars of a footing are a function of the footing (kept under its text)
   });
+  const twins = sameSpot(drafts, state.footings);
+  for (const id of twins) if (drafts.has(id)) problems.push({ ref: id, text: t('build.err.same-spot') });
+  for (const ft of footings) if (twins.has(ft.f.id)) ft.problems = [...ft.problems, { text: t('build.err.same-spot-footing') }];
   for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text });
   if (cache) { cache.conns = seen; cache.parts = seenParts; cache.foot = footSeen; cache.pl = plSeen; }
   for (const p of boltLimits(state, { parts, bolts })) problems.push(p);
-  return { parts, byId, bolts, welds, footings, problems, infos };
+  return { parts, byId, bolts, welds, footings, problems, infos, sameSpot: twins };
 }

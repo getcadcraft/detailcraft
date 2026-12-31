@@ -984,6 +984,7 @@ async function start(root) {
     get clipRaw() { return ST.clipRaw; }, set clipRaw(v) { ST.clipRaw = v; },
     get clip() { return ST.clip; }, set clip(v) { ST.clip = v; },
     get model() { return ST.model; },
+    get built() { return ST.built; },
     get settings() { return ST.settings; },
     get tool() { return ST.tool; },
     get viewMode() { return ST.viewMode; },
