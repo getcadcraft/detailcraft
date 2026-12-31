@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "model boş",
   "app.bar.select-none": "Seçimi kaldır (Esc)",
   "app.bar.select-none.why": "hiçbir şey seçili değil",
-  "app.bar.counts": "{parts} parça · {bolts} cıvata · çelik {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · çelik {steel} kg",
+  "app.count.parts": {
+    "other": "{n} parça"
+  },
+  "app.count.bolts": {
+    "other": "{n} cıvata"
+  },
   "app.bar.counts.rebar": "· donatı {rebar} kg",
   "app.tool.how.beam": "Kiriş için iki ızgara kesişimine tıklayın.",
   "app.tool.how.brace": "Çaprazın iki ucuna tıklayın (Görünüş bunu kolaylaştırır).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} yerde."
   },
-  "sheet.holes": "{mark} içinde {n} delik Ø{d}.",
+  "sheet.holes": {
+    "other": "{mark} içinde {n} delik Ø{d}."
+  },
   "sheet.holes.each": "Her {mark} içinde {n} delik Ø{d}.",
   "sheet.dims-from": "Ölçüler montajın başlangıcından (ön görünüşün sol ucu) alınır.",
   "prof.source.param": "Parametrik (boyutlarından)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Donatılar ve kesimleri",
   "nest.summary": "Özet",
   "nest.note": "Kirişler, kolonlar, çaprazlar ve merdiven kirişleri parça işaretine göre; her profil ve malzemenin çubuklarından kesilir: en uzun parçalar, sığdıkları ilk çubuğa, sonra her çubuk, kesimlerini karşılayan en kısa stok uzunluğu olarak alınır. Her kesim testere payını alır; her çubuk uç kırpmayı kaybeder. Saklama uzunluğu kadar veya daha uzun bir artık stoğa geri döner; daha kısa olan hurdadır. Levhalar sactan kesilir ve aşağıda yerleştirilir.",
-  "cons.prob.access": "Bağlantı {conn}: {n} cıvata {side} tarafından sıkılamıyor: {part}, cıvatadan {free} mm uzakta ve bir lokma için {need} mm gerekir.",
+  "cons.prob.access": {
+    "other": "Bağlantı {conn}: {n} cıvata {side} tarafından sıkılamıyor: {part}, cıvatadan {free} mm uzakta ve bir lokma için {need} mm gerekir."
+  },
   "cons.prob.bolts": "Bağlantı {conn}: {spacing} mm arayla duran cıvatalar çok yakın; birinin üzerindeki lokma diğerine değmeden geçemez ({d} mm cıvatalar için {need} mm gerekir).",
-  "cons.prob.weld": "{n} bağlantı ({conns}): {t} mm malzeme üzerindeki {size} mm köşe kaynağı {limit} mm sınırının dışında (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} bağlantı ({conns}): {t} mm malzeme üzerindeki {size} mm köşe kaynağı {limit} mm sınırının dışında (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Eleman {member}: içi boş bir kesitin açık üst ucu yağmurun içeri girmesine izin verir. Kapatın veya bir drenaj verin ya da boruyu kapatın.",
   "problems.src.constructability": "Yapılabilirlik",
   "cons.prob.water-closed": "Eleman {member}: her iki ucu kapalı içi boş bir kesit, sıcak daldırma galvanizleme ve ısınmadan doğan basınç nedeniyle bir havalandırma ve bir drenaj deliği ister.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Döşeme",
   "rc.kind.wall": "Duvar",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} donatı, {fails} sorun.",
+  "rc.ref": {
+    "other": "{name}: {bars} donatı, {n} sorun."
+  },
   "rc.ref.loose": "Donatı {bar}, işaret {mark}, bir dosyadan okundu ({host} içinde).",
   "rc.props.loose": "Bir dosyadan okunan donatı",
   "rc.add.title": "Izgaraya göre ekle",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Tüm sayfaları PDF olarak",
   "rc.sheets.pdf-title": "{name}: donatı",
   "rc.sheets.file": "donatı",
-  "rc.sheets.saved": "{n} donatı sayfası PDF olarak kaydedildi.",
+  "rc.sheets.saved": {
+    "other": "{n} donatı sayfası PDF olarak kaydedildi."
+  },
   "rc.sheet.title": "donatı",
   "rc.sheet.sub": "{kind}, {code} standardına göre detaylandırıldı. Bir mühendis tarafından kontrol edilmek içindir.",
   "rc.sheet.view.elevation": "Görünüş {scale}",

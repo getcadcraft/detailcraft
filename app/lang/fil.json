@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "walang laman ang model",
   "app.bar.select-none": "Huwag pumili (Esc)",
   "app.bar.select-none.why": "walang napili",
-  "app.bar.counts": "{parts} parts · {bolts} bolts · steel {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · steel {steel} kg",
+  "app.count.parts": {
+    "other": "{n} parts"
+  },
+  "app.count.bolts": {
+    "other": "{n} bolts"
+  },
   "app.bar.counts.rebar": "· rebar {rebar} kg",
   "app.tool.how.beam": "I-click ang dalawang grid intersection para sa beam.",
   "app.tool.how.brace": "I-click ang dalawang dulo ng brace (mas madali ito sa Elevation).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} lugar."
   },
-  "sheet.holes": "{n} butas na Ø{d} sa {mark}.",
+  "sheet.holes": {
+    "other": "{n} butas na Ø{d} sa {mark}."
+  },
   "sheet.holes.each": "{n} butas na Ø{d} sa bawat {mark}.",
   "sheet.dims-from": "Mga dimensyon mula sa simula ng assembly (ang kaliwang dulo ng front view).",
   "prof.source.param": "Parametric (mula sa mga dimensyon nito)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Mga bar at ang kanilang putol",
   "nest.summary": "Buod",
   "nest.note": "Mga beam, column, brace at stringer ayon sa part mark, pinuputol mula sa bar ng bawat profile at materyal: ang pinakamahabang piyesa muna sa unang bar na kasya, saka binibili ang bawat bar bilang pinakamaikling stock length na kasya sa mga putol nito. Bawat putol ay may kerf; bawat bar ay nawawalan ng end trim. Ang drop na katumbas o mas mahaba sa keep length ay ibinabalik sa stock; ang mas maikli ay scrap. Ang plates ay pinuputol mula sa sheet at nakalatag sa ibaba.",
-  "cons.prob.access": "Connection {conn}: {n} bolt ang hindi mahigpitan mula sa gilid ng {side}: {part} ay {free} mm mula sa bolt, at kailangan ng socket ng {need} mm.",
+  "cons.prob.access": {
+    "other": "Connection {conn}: {n} bolt ang hindi mahigpitan mula sa gilid ng {side}: {part} ay {free} mm mula sa bolt, at kailangan ng socket ng {need} mm."
+  },
   "cons.prob.bolts": "Connection {conn}: ang mga bolt, {spacing} mm ang layo, ay masyadong magkakalapit para makapasok ang socket sa ibabaw ng isa nang hindi dumidikit sa susunod ({need} mm ang kailangan para sa mga bolt na {d} mm).",
-  "cons.prob.weld": "{n} connection ({conns}): ang fillet weld na {size} mm sa materyal na {t} mm ay nasa labas ng {limit} mm (AISC 360-16, {which}).",
+  "cons.prob.weld": {
+    "other": "{n} connection ({conns}): ang fillet weld na {size} mm sa materyal na {t} mm ay nasa labas ng {limit} mm (AISC 360-16, {which})."
+  },
   "cons.prob.water": "Member {member}: ang bukas na itaas na dulo ng hollow section ay nagpapasok ng tubig-ulan. Takpan ito o bigyan ng drain, o isara ang tubo.",
   "problems.src.constructability": "Constructability",
   "cons.prob.water-closed": "Member {member}: ang hollow section na sarado sa magkabilang dulo ay kailangan ng vent at drain hole, gaya ng hinihingi ng hot-dip galvanising at ng presyon mula sa pag-init.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Slab",
   "rc.kind.wall": "Pader",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} bar, {fails} problema.",
+  "rc.ref": {
+    "other": "{name}: {bars} bar, {n} problema."
+  },
   "rc.ref.loose": "Bar {bar}, mark {mark}, binasa mula sa file (sa {host}).",
   "rc.props.loose": "Bar na binasa mula sa file",
   "rc.add.title": "Idagdag ayon sa grid",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Lahat ng sheet bilang PDF",
   "rc.sheets.pdf-title": "{name}: reinforcement",
   "rc.sheets.file": "reinforcement",
-  "rc.sheets.saved": "{n} na reinforcement sheet ang na-save bilang PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} na reinforcement sheet ang na-save bilang PDF."
+  },
   "rc.sheet.title": "reinforcement",
   "rc.sheet.sub": "{kind}, dinetalye ayon sa {code}. Para sa pagsusuri ng isang engineer.",
   "rc.sheet.view.elevation": "Elevation {scale}",

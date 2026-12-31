@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "ماډل خالي دی",
   "app.bar.select-none": "هېڅ مه ټاکئ (Esc)",
   "app.bar.select-none.why": "هېڅ نه دی ټاکل شوی",
-  "app.bar.counts": "{parts} برخې · {bolts} بولټونه · فولاد {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · فولاد {steel} kg",
+  "app.count.parts": {
+    "other": "{n} برخې"
+  },
+  "app.count.bolts": {
+    "other": "{n} بولټونه"
+  },
   "app.bar.counts.rebar": "· میلګې {rebar} kg",
   "app.tool.how.beam": "د ګاډر لپاره د شبکې دوه تقاطعونه کلیک کړئ.",
   "app.tool.how.brace": "د بریس دواړه پایونه کلیک کړئ (Elevation دا اسانه کوي).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}، {n} ځایونه."
   },
-  "sheet.holes": "{n} سوري Ø{d} په {mark} کې.",
+  "sheet.holes": {
+    "other": "{n} سوري Ø{d} په {mark} کې."
+  },
   "sheet.holes.each": "{n} سوري Ø{d} په هر {mark} کې.",
   "sheet.dims-from": "اندازې د اسمبلۍ له پیل څخه دي (د مخ لید کیڼ پای).",
   "prof.source.param": "پارامتریک (د هغې له اندازو)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "بارونه او د هغوی پرې کېدل",
   "nest.summary": "لنډیز",
   "nest.note": "د ګاډرونو، ستونونو، بند تړونکو او سټرینجرونو لپاره د غړي نښې له هر ډول او موادو میلو څخه پرې کیږي: اوږدې ټوټې لومړی هغې میلې ته چې ځای کیږي، بیا هر میله د لنډ ترین پلورل شوي اندازې په توګه اخیستل کیږي چې پرې یې ځای کیږي. هر پرې کامه اخلي؛ هر میله د پای ټوکه له لاسه ورکوي. هغه ټوټه چې کم تر کم د ساتلو اوږدوالي وي بیرته سټاک ته ځي، لنډه پاتې کیږي ضایع ده. پلېټونه له پاڼې پرې کیږي او لاندې ترتیب شوي دي.",
-  "cons.prob.access": "اړیکه {conn}: {n} بولټونه د {side} لوري څخه نشي کلک کېدای: {part} د بولټ څخه {free} mm لیرې دی، او یوه ساکټ {need} mm ته اړتیا لري.",
+  "cons.prob.access": {
+    "other": "اړیکه {conn}: {n} بولټونه د {side} لوري څخه نشي کلک کېدای: {part} د بولټ څخه {free} mm لیرې دی، او یوه ساکټ {need} mm ته اړتیا لري."
+  },
   "cons.prob.bolts": "اړیکه {conn}: بولټونه چې {spacing} mm ځای یې سره لري، د ساکټ لپاره ډېر نږدې دي چې یو په بل نه لګي ({d} mm بولټونو لپاره {need} mm ته اړتیا ده).",
-  "cons.prob.weld": "{n} اړیکې ({conns}): د {size} mm فیلټ ویلډ په {t} mm موادو کې د {limit} mm له حده بهر دی (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} اړیکې ({conns}): د {size} mm فیلټ ویلډ په {t} mm موادو کې د {limit} mm له حده بهر دی (AISC 360-16 {which})."
+  },
   "cons.prob.water": "تیره {member}: د تومي برخې پورته پای خلاص دی او باران ننوځي. هغه وټړئ یا ډرین ورکړئ، یا نل تړلی کړئ.",
   "problems.src.constructability": "د جوړولو وړتیا",
   "cons.prob.water-closed": "تیره {member}: په دواړو پایونو تړلې تومي برخې ته وینټ او ډرین سوري ته اړتیا ده، لکه څنګه چې ګرم ډوب ګالوانیزینګ او تودوخې فشار غواړي.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "سلب",
   "rc.kind.wall": "دېوال",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} میلې، {fails} ستونزې.",
+  "rc.ref": {
+    "other": "{name}: {bars} میلې، {n} ستونزې."
+  },
   "rc.ref.loose": "میله {bar}، نښه {mark}، له فایل څخه لوستل شوې (په {host} کې).",
   "rc.props.loose": "له فایل څخه لوستل شوې میله",
   "rc.add.title": "د ګریډ له مخې اضافه کول",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "ټولې پاڼې د PDF په توګه",
   "rc.sheets.pdf-title": "{name}: میلې",
   "rc.sheets.file": "میلې",
-  "rc.sheets.saved": "{n} د میلو پاڼې د PDF په توګه خوندي شوې.",
+  "rc.sheets.saved": {
+    "other": "{n} د میلو پاڼې د PDF په توګه خوندي شوې."
+  },
   "rc.sheet.title": "میلې",
   "rc.sheet.sub": "{kind}، د {code} سره تفصیل شوی. د انجینر د کتنې لپاره.",
   "rc.sheet.view.elevation": "نما {scale}",

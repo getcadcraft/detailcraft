@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "モデルが空です",
   "app.bar.select-none": "選択解除 (Esc)",
   "app.bar.select-none.why": "何も選択されていません",
-  "app.bar.counts": "部材{parts}個 · ボルト{bolts}本 · 鋼材 {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · 鋼材 {steel} kg",
+  "app.count.parts": {
+    "other": "部材{n}個"
+  },
+  "app.count.bolts": {
+    "other": "ボルト{n}本"
+  },
   "app.bar.counts.rebar": "· 鉄筋 {rebar} kg",
   "app.tool.how.beam": "梁は通り芯の交点を2つクリックします。",
   "app.tool.how.brace": "ブレースの両端を2回クリックします (立面ではクリックしやすくなります)。",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}、{n}箇所。"
   },
-  "sheet.holes": "{mark} に孔 {n}個 (Ø{d})。",
+  "sheet.holes": {
+    "other": "{mark} に孔 {n}個 (Ø{d})。"
+  },
   "sheet.holes.each": "{mark} のそれぞれに孔 {n}個 (Ø{d})。",
   "sheet.dims-from": "寸法は、アセンブリの始端 (正面図の左端) から測ったものです。",
   "prof.source.param": "パラメトリック (寸法から作成)",
@@ -1807,9 +1815,13 @@
   "nest.bars": "材料と切断",
   "nest.summary": "概要",
   "nest.note": "部材符号ごとの梁、柱、ブレース、側桁を、各断面・材質の棒材から切り出します。最も長い部材から、収まる最初の棒材に割り付け、各棒材は切断品の合計を満たす最短の定尺で購入します。各切断には切りしろ、各棒材には端部の切り落としを取ります。残材が保持長さ以上なら在庫に戻し、それより短いものは廃材です。プレートは原板から切り出し、下に配置を示します。",
-  "cons.prob.access": "接合部 {conn}: ボルト{n}本は{side}側から締め付けられません。{part}がボルトから{free} mm の位置にあり、ソケットには{need} mm 必要です。",
+  "cons.prob.access": {
+    "other": "接合部 {conn}: ボルト{n}本は{side}側から締め付けられません。{part}がボルトから{free} mm の位置にあり、ソケットには{need} mm 必要です。"
+  },
   "cons.prob.bolts": "接合部 {conn}: ボルトの間隔 {spacing} mm では、1本にかぶせたソケットが隣のボルトに触れないようにするには狭すぎます（{d} mm のボルトでは{need} mm 必要です）。",
-  "cons.prob.weld": "{n}件の接合部（{conns}）: 厚さ {t} mm の材料に対する {size} mm の隅肉溶接は、{limit} mm の範囲外です（AISC 360-16 {which}）。",
+  "cons.prob.weld": {
+    "other": "{n}件の接合部（{conns}）: 厚さ {t} mm の材料に対する {size} mm の隅肉溶接は、{limit} mm の範囲外です（AISC 360-16 {which}）。"
+  },
   "cons.prob.water": "部材 {member}: 中空断面の上端が開いていると雨水が入り込みます。キャップを付けるか水抜きを設けるか、管を閉じてください。",
   "problems.src.constructability": "施工性",
   "cons.prob.water-closed": "部材 {member}: 両端が閉じた中空断面には、溶融亜鉛めっきや加熱時の圧力に備えて、通気孔と水抜き穴が必要です。",
@@ -3573,7 +3585,9 @@
   "rc.kind.slab": "スラブ",
   "rc.kind.wall": "壁",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: 鉄筋{n}本、問題{fails}件。",
+  "rc.ref": {
+    "other": "{name}: 鉄筋{bars}本、問題{n}件。"
+  },
   "rc.ref.loose": "鉄筋{bar}、符号{mark}、ファイルから読み込み({host}内)。",
   "rc.props.loose": "ファイルから読み込んだ鉄筋",
   "rc.add.title": "通り芯で追加",
@@ -3898,7 +3912,9 @@
   "rc.sheets.pdf-all": "すべてのシートをPDFで書き出す",
   "rc.sheets.pdf-title": "{name}: 配筋",
   "rc.sheets.file": "配筋",
-  "rc.sheets.saved": "{n}枚の配筋シートをPDFで保存しました。",
+  "rc.sheets.saved": {
+    "other": "{n}枚の配筋シートをPDFで保存しました。"
+  },
   "rc.sheet.title": "配筋",
   "rc.sheet.sub": "{kind}、{code}に基づく詳細。技術者による確認用です。",
   "rc.sheet.view.elevation": "立面 {scale}",

@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "modellen er tom",
   "app.bar.select-none": "Fjern utvalg (Esc)",
   "app.bar.select-none.why": "ingenting er valgt",
-  "app.bar.counts": "{parts} deler · {bolts} bolter · stål {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · stål {steel} kg",
+  "app.count.parts": {
+    "one": "{n} del",
+    "other": "{n} deler"
+  },
+  "app.count.bolts": {
+    "one": "{n} bolt",
+    "other": "{n} bolter"
+  },
   "app.bar.counts.rebar": "· armering {rebar} kg",
   "app.tool.how.beam": "Klikk to rutenettkryss for bjelken.",
   "app.tool.how.brace": "Klikk de to endene av avstivningen (Fasade gjør dette lett).",
@@ -903,7 +911,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} steder."
   },
-  "sheet.holes": "{n} hull Ø{d} i {mark}.",
+  "sheet.holes": {
+    "other": "{n} hull Ø{d} i {mark}."
+  },
   "sheet.holes.each": "{n} hull Ø{d} i hver {mark}.",
   "sheet.dims-from": "Mål fra starten av sammenstillingen (venstre ende av frontvisningen).",
   "prof.source.param": "Parametrisk (fra målene)",
@@ -1865,9 +1875,15 @@
   "nest.bars": "Lengder og kappene deres",
   "nest.summary": "Sammendrag",
   "nest.note": "Bjelker, søyler, avstivninger og stringere etter delenummer, kappet fra stenger av hver profil og materiale: lengste stykke først inn i den første stangen det får plass i, deretter hver stang kjøpt som nærmeste lagerlengde som tar kappingene. Hvert kutt tar sagsnitt; hver stang taper endetrimmen. En rest som er minst restlengden, går tilbake til lager; kortere er skrot. Plater kappes fra ark og legges ut nedenfor.",
-  "cons.prob.access": "Forbindelse {conn}: {n} bolter kan ikke strammes fra {side}-siden: {part} er {free} mm fra bolten og en pipenøkkel trenger {need} mm.",
+  "cons.prob.access": {
+    "one": "Forbindelse {conn}: {n} bolt kan ikke strammes fra {side}-siden: {part} er {free} mm fra bolten og en pipenøkkel trenger {need} mm.",
+    "other": "Forbindelse {conn}: {n} bolter kan ikke strammes fra {side}-siden: {part} er {free} mm fra bolten og en pipenøkkel trenger {need} mm."
+  },
   "cons.prob.bolts": "Forbindelse {conn}: bolter {spacing} mm fra hverandre er for tett til at en pipenøkkel over én ikke berører den neste ({need} mm trengs for {d} mm bolter).",
-  "cons.prob.weld": "{n} forbindelser ({conns}): en {size} mm kilesveis på {t} mm materiale er utenfor {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} forbindelse ({conns}): en {size} mm kilesveis på {t} mm materiale er utenfor {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} forbindelser ({conns}): en {size} mm kilesveis på {t} mm materiale er utenfor {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Stav {member}: en åpen øvre ende på et hulprofil lar regn renne inn. Dekk den til eller gi den et avløp, eller lukk røret.",
   "problems.src.constructability": "Utførbarhet",
   "cons.prob.water-closed": "Stav {member}: et hulprofil lukket i begge ender trenger et lufte- og avløpshull, slik varmforsinking og trykk fra oppvarming krever.",
@@ -3680,7 +3696,10 @@
   "rc.kind.slab": "Dekke",
   "rc.kind.wall": "Vegg",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} armeringsjern, {fails} problemer.",
+  "rc.ref": {
+    "one": "{name}: {bars} armeringsjern, {n} problem.",
+    "other": "{name}: {bars} armeringsjern, {n} problemer."
+  },
   "rc.ref.loose": "Armeringsjern {bar}, posisjon {mark}, lest fra en fil (i {host}).",
   "rc.props.loose": "Armeringsjern lest fra en fil",
   "rc.add.title": "Legg til etter rutenett",
@@ -4006,7 +4025,9 @@
   "rc.sheets.pdf-all": "Alle ark som PDF",
   "rc.sheets.pdf-title": "{name}: armering",
   "rc.sheets.file": "armering",
-  "rc.sheets.saved": "{n} armeringsark lagret som PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} armeringsark lagret som PDF."
+  },
   "rc.sheet.title": "armering",
   "rc.sheet.sub": "{kind}, detaljert etter {code}. For kontroll av ingeniør.",
   "rc.sheet.view.elevation": "Fasade {scale}",

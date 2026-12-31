@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "a modell üres",
   "app.bar.select-none": "Kijelölés megszüntetése (Esc)",
   "app.bar.select-none.why": "nincs kijelölve semmi",
-  "app.bar.counts": "{parts} alkatrész · {bolts} csavar · acél {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · acél {steel} kg",
+  "app.count.parts": {
+    "other": "{n} alkatrész"
+  },
+  "app.count.bolts": {
+    "other": "{n} csavar"
+  },
   "app.bar.counts.rebar": "· vasalás {rebar} kg",
   "app.tool.how.beam": "Kattintson két rácsmetszéspontra a gerendához.",
   "app.tool.how.brace": "Kattintson a merevítő két végére (a Homlokzat megkönnyíti).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} helyen."
   },
-  "sheet.holes": "{n} furat Ø{d} itt: {mark}.",
+  "sheet.holes": {
+    "other": "{n} furat Ø{d} itt: {mark}."
+  },
   "sheet.holes.each": "{n} furat Ø{d} minden {mark} alkatrészben.",
   "sheet.dims-from": "A méretek az összeállítás elejétől mérve (az elölnézet bal vége).",
   "prof.source.param": "Paraméteres (a méreteiből)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Rudak és vágásaik",
   "nest.summary": "Összesítés",
   "nest.note": "Gerendák, oszlopok, merevítések és lépcsőhúrok jelölés szerint, minden profil és anyag rúdjaiból vágva: a leghosszabb darabok az első illeszkedő rúdba kerülnek, majd minden rúd a vágásaihoz szükséges legrövidebb készlethossznak megfelelően kerül megvásárlásra. Minden vágás fűrészrést vesz igénybe; minden rúd elveszíti a végvágást. A maradék, amely legalább a megtartási hosszt eléri, visszakerül a készletbe; a rövidebb hulladék. A lemezek lapból vannak vágva, alább elrendezve.",
-  "cons.prob.access": "{conn} kapcsolat: {n} csavar nem húzható meg a(z) {side} oldalról: a(z) {part} {free} mm-re van a csavartól, a dugókulcshoz {need} mm kell.",
+  "cons.prob.access": {
+    "other": "{conn} kapcsolat: {n} csavar nem húzható meg a(z) {side} oldalról: a(z) {part} {free} mm-re van a csavartól, a dugókulcshoz {need} mm kell."
+  },
   "cons.prob.bolts": "{conn} kapcsolat: az egymástól {spacing} mm-re lévő csavarok túl közel vannak ahhoz, hogy az egyikre ráhelyezett dugókulcs ne érjen a következőhöz ({need} mm kell a {d} mm-es csavarokhoz).",
-  "cons.prob.weld": "{n} kapcsolat ({conns}): a(z) {t} mm vastag anyagon lévő {size} mm sarokvarrat a(z) {limit} mm határon kívül van (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} kapcsolat ({conns}): a(z) {t} mm vastag anyagon lévő {size} mm sarokvarrat a(z) {limit} mm határon kívül van (AISC 360-16 {which})."
+  },
   "cons.prob.water": "{member} rúdelem: a zártszelvény nyitott felső vége beengedi az esővizet. Zárja le vagy lássa el vízelvezetéssel, vagy zárja le a csövet.",
   "problems.src.constructability": "Kivitelezhetőség",
   "cons.prob.water-closed": "{member} rúdelem: a mindkét végén lezárt zártszelvényhez szellőző- és vízelvezető furat kell, ahogy a tűzihorganyzás és a melegítésből adódó nyomás megkívánja.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Födém",
   "rc.kind.wall": "Fal",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} rúd, {fails} probléma.",
+  "rc.ref": {
+    "other": "{name}: {bars} rúd, {n} probléma."
+  },
   "rc.ref.loose": "{bar} rúd, {mark} jel, fájlból olvasva (helye: {host}).",
   "rc.props.loose": "Fájlból olvasott rúd",
   "rc.add.title": "Hozzáadás rács szerint",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Összes lap PDF-ként",
   "rc.sheets.pdf-title": "{name}: vasalás",
   "rc.sheets.file": "vasalás",
-  "rc.sheets.saved": "{n} vasalási lap mentve PDF-ként.",
+  "rc.sheets.saved": {
+    "other": "{n} vasalási lap mentve PDF-ként."
+  },
   "rc.sheet.title": "vasalás",
   "rc.sheet.sub": "{kind}, részletezve a(z) {code} szerint. Mérnöki ellenőrzésre.",
   "rc.sheet.view.elevation": "Homlokzat {scale}",

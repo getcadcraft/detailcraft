@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "मॉडल खाली है",
   "app.bar.select-none": "कुछ न चुनें (Esc)",
   "app.bar.select-none.why": "कुछ चुना नहीं गया है",
-  "app.bar.counts": "{parts} भाग · {bolts} बोल्ट · स्टील {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · स्टील {steel} kg",
+  "app.count.parts": {
+    "other": "{n} भाग"
+  },
+  "app.count.bolts": {
+    "other": "{n} बोल्ट"
+  },
   "app.bar.counts.rebar": "· सरिया {rebar} kg",
   "app.tool.how.beam": "बीम के लिए दो ग्रिड प्रतिच्छेदन क्लिक करें.",
   "app.tool.how.brace": "ब्रेस के दोनों सिरे क्लिक करें (एलिवेशन में यह आसान है).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} स्थानों पर."
   },
-  "sheet.holes": "{mark} में {n} छेद Ø{d}.",
+  "sheet.holes": {
+    "other": "{mark} में {n} छेद Ø{d}."
+  },
   "sheet.holes.each": "हर {mark} में {n} छेद Ø{d}.",
   "sheet.dims-from": "आयाम असेंबली के आरंभ से हैं (सामने के व्यू का बायाँ सिरा).",
   "prof.source.param": "पैरामीट्रिक (उसके आयामों से)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "सरिया और उनके कट",
   "nest.summary": "सारांश",
   "nest.note": "पार्ट मार्क के अनुसार बीम, कॉलम, ब्रेस और स्ट्रिंगर, हर प्रोफ़ाइल और मटीरियल की छड़ों से काटे गए: सबसे लंबे टुकड़े पहली छड़ में जो फ़िट हों, फिर हर छड़ सबसे छोटी स्टॉक लंबाई में खरीदी जाती है जो उसकी कटाई ले सके। हर कट में कर्फ़ जाता है; हर छड़ में सिरों की कटाई। रखने की लंबाई या उससे लंबा बचा टुकड़ा स्टॉक में लौटता है; छोटा स्क्रैप है। प्लेटें शीट से काटी जाती हैं और नीचे लेआउट की गई हैं।",
-  "cons.prob.access": "कनेक्शन {conn}: {n} बोल्ट {side} की ओर से कसे नहीं जा सकते: {part} बोल्ट से {free} mm दूर है और सॉकेट को {need} mm चाहिए.",
+  "cons.prob.access": {
+    "other": "कनेक्शन {conn}: {n} बोल्ट {side} की ओर से कसे नहीं जा सकते: {part} बोल्ट से {free} mm दूर है और सॉकेट को {need} mm चाहिए."
+  },
   "cons.prob.bolts": "कनेक्शन {conn}: {spacing} mm दूरी पर बोल्ट इतने पास हैं कि एक पर सॉकेट अगले को न छुए, यह संभव नहीं ({d} mm बोल्ट के लिए {need} mm चाहिए).",
-  "cons.prob.weld": "{n} कनेक्शन ({conns}): {t} mm सामग्री पर {size} mm फ़िलेट वेल्ड {limit} mm की सीमा से बाहर है (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} कनेक्शन ({conns}): {t} mm सामग्री पर {size} mm फ़िलेट वेल्ड {limit} mm की सीमा से बाहर है (AISC 360-16 {which})."
+  },
   "cons.prob.water": "सदस्य {member}: खोखले सेक्शन का खुला ऊपरी सिरा बारिश को अंदर आने देता है. उसे ढकें या निकासी दें, या ट्यूब बंद करें.",
   "problems.src.constructability": "निर्माण-व्यवहार्यता",
   "cons.prob.water-closed": "सदस्य {member}: दोनों सिरों पर बंद खोखले सेक्शन को वेंट और निकासी छेद चाहिए, जैसा हॉट-डिप गैल्वनाइज़िंग और गर्म होने से दबाव माँगते हैं.",
@@ -3680,7 +3692,10 @@
   "rc.kind.slab": "स्लैब",
   "rc.kind.wall": "दीवार",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} सरिये, {fails} समस्याएँ।",
+  "rc.ref": {
+    "one": "{name}: {bars} सरिये, {n} समस्या।",
+    "other": "{name}: {bars} सरिये, {n} समस्याएँ।"
+  },
   "rc.ref.loose": "सरिया {bar}, मार्क {mark}, एक फ़ाइल से पढ़ा गया ({host} में)।",
   "rc.props.loose": "फ़ाइल से पढ़ा गया सरिया",
   "rc.add.title": "ग्रिड के अनुसार जोड़ें",
@@ -4006,7 +4021,9 @@
   "rc.sheets.pdf-all": "सभी शीट PDF के रूप में",
   "rc.sheets.pdf-title": "{name}: सरिया",
   "rc.sheets.file": "सरिया",
-  "rc.sheets.saved": "{n} सरिया शीट PDF के रूप में सहेजी गईं.",
+  "rc.sheets.saved": {
+    "other": "{n} सरिया शीट PDF के रूप में सहेजी गईं."
+  },
   "rc.sheet.title": "सरिया",
   "rc.sheet.sub": "{kind}, {code} के अनुसार विस्तृत. इंजीनियर द्वारा जाँच के लिए.",
   "rc.sheet.view.elevation": "एलिवेशन {scale}",

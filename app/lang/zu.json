@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "imodeli ayinalutho",
   "app.bar.select-none": "Khansela ukukhetha (Esc)",
   "app.bar.select-none.why": "akukho okukhethiwe",
-  "app.bar.counts": "{parts} izingxenye · {bolts} izikulufo · insimbi {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · insimbi {steel} kg",
+  "app.count.parts": {
+    "other": "{n} izingxenye"
+  },
+  "app.count.bolts": {
+    "other": "{n} izikulufo"
+  },
   "app.bar.counts.rebar": "· izinti zensimbi {rebar} kg",
   "app.tool.how.beam": "Chofoza ukuhlangana kwegridi ezimbili zebhimu.",
   "app.tool.how.brace": "Chofoza izinhlangothi ezimbili zesiqinisi (Ukubukeka kohlangothi kulenza kube lula).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, izindawo {n}."
   },
-  "sheet.holes": "Izimbobo {n} Ø{d}: {mark}.",
+  "sheet.holes": {
+    "other": "Izimbobo {n} Ø{d}: {mark}."
+  },
   "sheet.holes.each": "Izimbobo {n} Ø{d} kuyo ngayinye: {mark}.",
   "sheet.dims-from": "Izilinganiso zisuka ekuqaleni kwenhlanganisela (isiphetho sangakwesobunxele sokubuka phambili).",
   "prof.source.param": "Parametric (kusuka ezilinganisweni zayo)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Izinti nokusikwa kwazo",
   "nest.summary": "Isifinyezo",
   "nest.note": "Amabhimu, izinsika, izinsimbi zokubamba kanye nezitebhisi ngophawu lwengxenye, zisikwa kumabha wephrofayili ngayinye nempahla ngayinye: izingxenye ezinde kakhulu kuqala zingena embhalweni wokuqala ezikwanele, bese ibha ngayinye ithengwa njengobude obufushane kakhulu bempahla obuthatha okusikiwe kwayo. Ukusika ngakunye kuthatha isikhala sokusika; ibha ngayinye ilahlekelwa yisikhala sokuqeda. Okuseleyo okungenani ubude wokugcina kubuyela empahleni; okufushane kakhulu kuba yimfucuza. Amapuleti asikwa eshidini futhi ahlelwe ngezansi.",
-  "cons.prob.access": "Ukuxhumana {conn}: amabholthi {n} awakwazi ukuqiniswa ngaseceleni {side}: {part} isendleleni, ikude nebholthi {free} mm, kanti isokisi idinga {need} mm.",
+  "cons.prob.access": {
+    "other": "Ukuxhumana {conn}: amabholthi {n} awakwazi ukuqiniswa ngaseceleni {side}: {part} isendleleni, ikude nebholthi {free} mm, kanti isokisi idinga {need} mm."
+  },
   "cons.prob.bolts": "Ukuxhumana {conn}: amabholthi ahlukaniswe {spacing} mm aseduze kakhulu ukuze isokisi ingathinti elilandelayo (kudingeka {need} mm wamabholthi obubanzi {d} mm).",
-  "cons.prob.weld": "Ukuxhumana {n} ({conns}): {size} mm wokushisela kwe-fillet ezintweni ezinobukhulu {t} mm ungaphandle komkhawulo {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Ukuxhumana {n} ({conns}): {size} mm wokushisela kwe-fillet ezintweni ezinobukhulu {t} mm ungaphandle komkhawulo {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Ingxenye {member}: ukuvulwa okungaphezulu kwesakhiwo esingenalutho kuvumela amanzi ukuthi angene. Yimboze noma uyinike umsele, noma uvale ithubhu.",
   "problems.src.constructability": "Ukwakhiwa",
   "cons.prob.water-closed": "Ingxenye {member}: isakhiwo esingenalutho esivalwe ezinhlangothini zombili sidinga imbobo yokuphefumula nemsele, njengoba kubizwa ukugalvanizwa ngokushisa kanye nengcindezi evela ekushiseni.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Islebhu",
   "rc.kind.wall": "Udonga",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: izinti {n}, izinkinga {fails}.",
+  "rc.ref": {
+    "other": "{name}: izinti {bars}, izinkinga {n}."
+  },
   "rc.ref.loose": "Ibha {bar}, uphawu {mark}, lifundwe kufayela. Ibe kukhona: {host}.",
   "rc.props.loose": "Ibha efundwe kufayela",
   "rc.add.title": "Engeza ngegridi",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Onke amashidi njenge-PDF",
   "rc.sheets.pdf-title": "{name}: ukuqinisa",
   "rc.sheets.file": "ukuqinisa",
-  "rc.sheets.saved": "{n} amashidi okuqinisa alondolozwe njenge-PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} amashidi okuqinisa alondolozwe njenge-PDF."
+  },
   "rc.sheet.title": "ukuqinisa",
   "rc.sheet.sub": "{kind}, iklanywe ngokwekhodi {code}. Ihlolwa yinjiniyela.",
   "rc.sheet.view.elevation": "Ukubukeka kohlangothi {scale}",

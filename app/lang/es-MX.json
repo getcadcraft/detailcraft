@@ -776,7 +776,15 @@
   "app.bar.select-all.why": "el modelo está vacío",
   "app.bar.select-none": "No seleccionar nada (Esc)",
   "app.bar.select-none.why": "no hay nada seleccionado",
-  "app.bar.counts": "{parts} piezas · {bolts} pernos · acero {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · acero {steel} kg",
+  "app.count.parts": {
+    "one": "{n} pieza",
+    "other": "{n} piezas"
+  },
+  "app.count.bolts": {
+    "one": "{n} perno",
+    "other": "{n} pernos"
+  },
   "app.bar.counts.rebar": "· varilla {rebar} kg",
   "app.tool.how.beam": "Haga clic en dos intersecciones de ejes para la viga.",
   "app.tool.how.brace": "Haga clic en los dos extremos del contraviento (en Elevación es más fácil).",
@@ -977,7 +985,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} lugares."
   },
-  "sheet.holes": "{n} agujeros Ø{d} en {mark}.",
+  "sheet.holes": {
+    "one": "{n} agujero Ø{d} en {mark}.",
+    "other": "{n} agujeros Ø{d} en {mark}."
+  },
   "sheet.holes.each": "{n} agujeros Ø{d} en cada {mark}.",
   "sheet.dims-from": "Cotas desde el inicio del ensamble (el extremo izquierdo de la vista frontal).",
   "prof.source.param": "Paramétrico (a partir de sus dimensiones)",
@@ -2038,9 +2049,15 @@
   "nest.bars": "Barras y sus cortes",
   "nest.summary": "Resumen",
   "nest.note": "Vigas, columnas, contravientos y zancas por marca de pieza, cortadas de barras de cada perfil y material: primero las piezas más largas en la primera barra donde quepan, luego cada barra se compra con la longitud comercial más corta que alcance para sus cortes. Cada corte consume el ancho de sierra; cada barra pierde el recorte de extremo. Un sobrante de al menos la longitud de conservación regresa al inventario; uno más corto es desperdicio. Las placas se cortan de hoja y se acomodan abajo.",
-  "cons.prob.access": "Conexión {conn}: {n} pernos no se pueden apretar desde el lado de {side}: {part} está a {free} mm del perno y un dado necesita {need} mm.",
+  "cons.prob.access": {
+    "one": "Conexión {conn}: {n} perno no se puede apretar desde el lado de {side}: {part} está a {free} mm del perno y un dado necesita {need} mm.",
+    "other": "Conexión {conn}: {n} pernos no se pueden apretar desde el lado de {side}: {part} está a {free} mm del perno y un dado necesita {need} mm."
+  },
   "cons.prob.bolts": "Conexión {conn}: pernos separados {spacing} mm están demasiado juntos para que un dado sobre uno no toque al siguiente (se necesitan {need} mm para pernos de {d} mm).",
-  "cons.prob.weld": "{n} conexiones ({conns}): una soldadura de filete de {size} mm sobre material de {t} mm queda fuera de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} conexión ({conns}): una soldadura de filete de {size} mm sobre material de {t} mm queda fuera de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} conexiones ({conns}): una soldadura de filete de {size} mm sobre material de {t} mm queda fuera de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Miembro {member}: el extremo superior abierto de una sección hueca deja entrar la lluvia. Tápelo o póngale un drenaje, o cierre el tubo.",
   "problems.src.constructability": "Constructabilidad",
   "cons.prob.water-closed": "Miembro {member}: una sección hueca cerrada en ambos extremos necesita un respiradero y un orificio de drenaje, como lo exigen el galvanizado en caliente y la presión por calentamiento.",
@@ -3879,7 +3896,10 @@
   "rc.kind.slab": "Losa",
   "rc.kind.wall": "Muro",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} varillas, {fails} problemas.",
+  "rc.ref": {
+    "one": "{name}: {bars} varillas, {n} problema.",
+    "other": "{name}: {bars} varillas, {n} problemas."
+  },
   "rc.ref.loose": "Varilla {bar}, marca {mark}, leída de un archivo (en {host}).",
   "rc.props.loose": "Varilla leída de un archivo",
   "rc.add.title": "Agregar por ejes",
@@ -4206,7 +4226,10 @@
   "rc.sheets.pdf-all": "Todas las hojas en PDF",
   "rc.sheets.pdf-title": "{name}: armado",
   "rc.sheets.file": "armado",
-  "rc.sheets.saved": "{n} hojas de armado guardadas en PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} hoja de armado guardada en PDF.",
+    "other": "{n} hojas de armado guardadas en PDF."
+  },
   "rc.sheet.title": "armado",
   "rc.sheet.sub": "{kind}, detallado según {code}. Para revisión por un ingeniero.",
   "rc.sheet.view.elevation": "Elevación {scale}",

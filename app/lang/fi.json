@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "malli on tyhjä",
   "app.bar.select-none": "Poista valinta (Esc)",
   "app.bar.select-none.why": "mitään ei ole valittuna",
-  "app.bar.counts": "{parts} osaa · {bolts} pulttia · teräs {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · teräs {steel} kg",
+  "app.count.parts": {
+    "one": "{n} osa",
+    "other": "{n} osaa"
+  },
+  "app.count.bolts": {
+    "one": "{n} pultti",
+    "other": "{n} pulttia"
+  },
   "app.bar.counts.rebar": "· raudoitus {rebar} kg",
   "app.tool.how.beam": "Napsauta kahta ruudukon leikkauspistettä palkille.",
   "app.tool.how.brace": "Napsauta tukisauvan kahta päätä (Julkisivu helpottaa tätä).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} kohtaa."
   },
-  "sheet.holes": "{n} reikää Ø{d} osassa {mark}.",
+  "sheet.holes": {
+    "one": "{n} reikä Ø{d} osassa {mark}.",
+    "other": "{n} reikää Ø{d} osassa {mark}."
+  },
   "sheet.holes.each": "{n} reikää Ø{d} jokaisessa osassa {mark}.",
   "sheet.dims-from": "Mitat kokoonpanon alusta (etukuvan vasemmasta päästä).",
   "prof.source.param": "Parametrinen (mitoistaan)",
@@ -1865,9 +1876,14 @@
   "nest.bars": "Tangot ja niiden sahaukset",
   "nest.summary": "Yhteenveto",
   "nest.note": "Palkit, pilarit, jäykisteet ja portaiden reunapalkit merkinnän mukaan, leikattuna kunkin profiilin ja materiaalin tangoista: pisimmät kappaleet ensin ensimmäiseen tankoon, johon ne mahtuvat. Sitten kukin tanko ostetaan lyhimmällä varastopituudella, joka riittää sen leikkauksiin. Jokainen leikkaus vie sahausraon, ja jokainen tanko menettää reunaleikkuun. Pudote, joka on vähintään säilytyspituus, palautuu varastoon; lyhyempi on romua. Levyt leikataan arkista ja asetellaan alla.",
-  "cons.prob.access": "Liitos {conn}: {n} pulttia ei voi kiristää {side}-puolelta: {part} on {free} mm:n päässä pultista ja hylsy tarvitsee {need} mm.",
+  "cons.prob.access": {
+    "other": "Liitos {conn}: {n} pulttia ei voi kiristää {side}-puolelta: {part} on {free} mm:n päässä pultista ja hylsy tarvitsee {need} mm."
+  },
   "cons.prob.bolts": "Liitos {conn}: {spacing} mm:n välein olevat pultit ovat liian lähellä toisiaan, jotta yhden päälle asetettu hylsy ei koskettaisi seuraavaa ({need} mm tarvitaan {d} mm:n pulteille).",
-  "cons.prob.weld": "{n} liitosta ({conns}): {size} mm:n pienahitsi {t} mm:n materiaalilla on rajan {limit} mm ulkopuolella (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} liitos ({conns}): {size} mm:n pienahitsi {t} mm:n materiaalilla on rajan {limit} mm ulkopuolella (AISC 360-16 {which}).",
+    "other": "{n} liitosta ({conns}): {size} mm:n pienahitsi {t} mm:n materiaalilla on rajan {limit} mm ulkopuolella (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Sauva {member}: ontelo-osan avoin yläpää päästää sadeveden sisään. Peitä se tai anna sille tyhjennys, tai sulje putki.",
   "problems.src.constructability": "Rakennettavuus",
   "cons.prob.water-closed": "Sauva {member}: molemmista päistä suljettu ontelo-osa tarvitsee ilma- ja tyhjennysreiän, kuten kuumasinkitys ja lämmityksen aiheuttama paine vaativat.",
@@ -3680,7 +3696,10 @@
   "rc.kind.slab": "Laatta",
   "rc.kind.wall": "Seinä",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} tankoa, {fails} ongelmaa.",
+  "rc.ref": {
+    "one": "{name}: {bars} tankoa, {n} ongelma.",
+    "other": "{name}: {bars} tankoa, {n} ongelmaa."
+  },
   "rc.ref.loose": "Tanko {bar}, tankonumero {mark}, luettu tiedostosta (kohteessa {host}).",
   "rc.props.loose": "Tanko luettu tiedostosta",
   "rc.add.title": "Lisää ruudukon mukaan",
@@ -4006,7 +4025,10 @@
   "rc.sheets.pdf-all": "Kaikki arkit PDF-tiedostona",
   "rc.sheets.pdf-title": "{name}: raudoitus",
   "rc.sheets.file": "raudoitus",
-  "rc.sheets.saved": "{n} raudoitusarkkia tallennettu PDF-tiedostoksi.",
+  "rc.sheets.saved": {
+    "one": "{n} raudoitusarkki tallennettu PDF-tiedostoksi.",
+    "other": "{n} raudoitusarkkia tallennettu PDF-tiedostoksi."
+  },
   "rc.sheet.title": "raudoitus",
   "rc.sheet.sub": "{kind}, detaljoitu normin {code} mukaan. Insinöörin tarkistettavaksi.",
   "rc.sheet.view.elevation": "Julkisivu {scale}",

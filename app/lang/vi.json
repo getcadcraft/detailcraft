@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "mô hình đang trống",
   "app.bar.select-none": "Bỏ chọn (Esc)",
   "app.bar.select-none.why": "chưa chọn gì",
-  "app.bar.counts": "{parts} cấu kiện · {bolts} bulông · thép {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · thép {steel} kg",
+  "app.count.parts": {
+    "other": "{n} cấu kiện"
+  },
+  "app.count.bolts": {
+    "other": "{n} bulông"
+  },
   "app.bar.counts.rebar": "· thép thanh {rebar} kg",
   "app.tool.how.beam": "Nhấp vào hai giao điểm lưới để đặt dầm.",
   "app.tool.how.brace": "Nhấp vào hai đầu của thanh giằng (Mặt đứng giúp việc này dễ hơn).",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}, {n} vị trí."
   },
-  "sheet.holes": "{n} lỗ Ø{d} trong {mark}.",
+  "sheet.holes": {
+    "other": "{n} lỗ Ø{d} trong {mark}."
+  },
   "sheet.holes.each": "{n} lỗ Ø{d} trong mỗi {mark}.",
   "sheet.dims-from": "Kích thước tính từ điểm đầu của cụm (đầu trái của hình chiếu đứng).",
   "prof.source.param": "Tham số (theo kích thước của nó)",
@@ -1809,9 +1817,13 @@
   "nest.bars": "Các thanh và đoạn cắt",
   "nest.summary": "Tổng hợp",
   "nest.note": "Dầm, cột, thanh giằng và dầm thang theo ký hiệu chi tiết, được cắt từ thanh của từng loại thép và vật liệu: các chi tiết dài nhất trước, vào thanh đầu tiên mà chúng vừa, rồi mỗi thanh được mua với chiều dài tiêu chuẩn ngắn nhất đủ chứa các đoạn cắt. Mỗi đoạn cắt chịu bề rộng cưa; mỗi thanh mất phần cắt mép. Đoạn thừa không nhỏ hơn chiều dài giữ lại sẽ trả về kho; đoạn ngắn hơn là phế liệu. Tấm được cắt từ tờ và bố trí bên dưới.",
-  "cons.prob.access": "Mối nối {conn}: {n} bulông không thể siết từ phía {side}: {part} cách bulông {free} mm trong khi cần {need} mm để lắp tuýp.",
+  "cons.prob.access": {
+    "other": "Mối nối {conn}: {n} bulông không thể siết từ phía {side}: {part} cách bulông {free} mm trong khi cần {need} mm để lắp tuýp."
+  },
   "cons.prob.bolts": "Mối nối {conn}: các bulông cách nhau {spacing} mm quá gần để tuýp lắp lên một bulông không chạm bulông kế bên (cần {need} mm cho bulông {d} mm).",
-  "cons.prob.weld": "{n} mối nối ({conns}): mối hàn góc {size} mm trên vật liệu dày {t} mm nằm ngoài giới hạn {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} mối nối ({conns}): mối hàn góc {size} mm trên vật liệu dày {t} mm nằm ngoài giới hạn {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Thanh {member}: đầu trên hở của thép hộp rỗng để nước mưa chảy vào. Hãy bịt nó hoặc làm lỗ thoát nước, hoặc đóng kín ống.",
   "problems.src.constructability": "Tính thi công được",
   "cons.prob.water-closed": "Thanh {member}: thép hộp rỗng kín cả hai đầu cần có lỗ thông hơi và lỗ thoát nước, như mạ kẽm nhúng nóng và áp suất do nung nóng yêu cầu.",
@@ -3571,7 +3583,9 @@
   "rc.kind.slab": "Sàn",
   "rc.kind.wall": "Tường",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} thanh, {fails} vấn đề.",
+  "rc.ref": {
+    "other": "{name}: {bars} thanh, {n} vấn đề."
+  },
   "rc.ref.loose": "Thanh {bar}, ký hiệu {mark}, đọc từ tệp (trong {host}).",
   "rc.props.loose": "Thanh đọc từ tệp",
   "rc.add.title": "Thêm theo lưới",
@@ -3896,7 +3910,9 @@
   "rc.sheets.pdf-all": "Tất cả tờ dưới dạng PDF",
   "rc.sheets.pdf-title": "{name}: cốt thép",
   "rc.sheets.file": "cốt thép",
-  "rc.sheets.saved": "Đã lưu {n} tờ cốt thép dưới dạng PDF.",
+  "rc.sheets.saved": {
+    "other": "Đã lưu {n} tờ cốt thép dưới dạng PDF."
+  },
   "rc.sheet.title": "cốt thép",
   "rc.sheet.sub": "{kind}, chi tiết theo {code}. Dành cho kỹ sư kiểm tra.",
   "rc.sheet.view.elevation": "Mặt đứng {scale}",

@@ -749,7 +749,13 @@
   "app.bar.select-all.why": "model je prazan",
   "app.bar.select-none": "Poništi odabir (Esc)",
   "app.bar.select-none.why": "ništa nije odabrano",
-  "app.bar.counts": "dijelova: {parts} · vijaka: {bolts} · čelik {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · čelik {steel} kg",
+  "app.count.parts": {
+    "other": "dijelova: {n}"
+  },
+  "app.count.bolts": {
+    "other": "vijaka: {n}"
+  },
   "app.bar.counts.rebar": "· armatura {rebar} kg",
   "app.tool.how.beam": "Kliknite dva sjecišta mreže za gredu.",
   "app.tool.how.brace": "Kliknite dva kraja sprega (Pročelje to olakšava).",
@@ -937,7 +943,9 @@
     "few": "{weld}, {n} mjesta.",
     "other": "{weld}, {n} mjesta."
   },
-  "sheet.holes": "Rupe: {n} Ø{d} u {mark}.",
+  "sheet.holes": {
+    "other": "Rupe: {n} Ø{d} u {mark}."
+  },
   "sheet.holes.each": "Rupe: {n} Ø{d} u svakom {mark}.",
   "sheet.dims-from": "Mjere od početka sklopa (lijevi kraj pogleda sprijeda).",
   "prof.source.param": "Parametarski (iz njegovih dimenzija)",
@@ -1923,9 +1931,13 @@
   "nest.bars": "Šipke i njihovi rezovi",
   "nest.summary": "Sažetak",
   "nest.note": "Grede, stupovi, spregovi i tetive po oznaci dijela, izrezani iz šipki svakog profila i materijala: najduži komadi prvo u prvu šipku u koju stanu, zatim se svaka šipka kupuje kao najkraća standardna duljina koja primi svoje rezove. Svaki rez uzima rez pile; svaka šipka gubi obrubljivanje. Ostatak duljine najmanje zadržne duljine vraća se na zalihu, kraći je otpad. Ploče se režu iz lima i raspoređuju u nastavku.",
-  "cons.prob.access": "Priključak {conn}: {n} vijaka ne može se zategnuti sa strane: {side}: {part} je {free} mm od vijka, a nasadni ključ treba {need} mm.",
+  "cons.prob.access": {
+    "other": "Priključak {conn}: {n} vijaka ne može se zategnuti sa strane: {side}: {part} je {free} mm od vijka, a nasadni ključ treba {need} mm."
+  },
   "cons.prob.bolts": "Priključak {conn}: vijci razmaknuti {spacing} mm preblizu su da nasadni ključ preko jednog ne dodirne sljedeći (potrebno {need} mm za vijke od {d} mm).",
-  "cons.prob.weld": "Priključaka: {n} ({conns}): kutni zavar od {size} mm na materijalu od {t} mm izvan je {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Priključaka: {n} ({conns}): kutni zavar od {size} mm na materijalu od {t} mm izvan je {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Štap {member}: otvoreni gornji kraj šupljeg profila pušta kišu unutra. Poklopite ga ili mu dajte odvod, ili zatvorite cijev.",
   "problems.src.constructability": "Izvedivost",
   "cons.prob.water-closed": "Štap {member}: šuplji profil zatvoren na oba kraja treba otvor za zrak i odvod, kako traže vruće pocinčavanje i tlak od zagrijavanja.",
@@ -3791,7 +3803,9 @@
   "rc.kind.slab": "Ploča",
   "rc.kind.wall": "Zid",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: šipke: {n}, problemi: {fails}.",
+  "rc.ref": {
+    "other": "{name}: šipke: {bars}, problemi: {n}."
+  },
   "rc.ref.loose": "Šipka {bar}, oznaka {mark}, pročitana iz datoteke (domaćin: {host}).",
   "rc.props.loose": "Šipka pročitana iz datoteke",
   "rc.add.title": "Dodaj po mreži",
@@ -4118,7 +4132,9 @@
   "rc.sheets.pdf-all": "Svi listovi kao PDF",
   "rc.sheets.pdf-title": "{name}: armatura",
   "rc.sheets.file": "armatura",
-  "rc.sheets.saved": "Listovi armature spremljeni kao PDF: {n}.",
+  "rc.sheets.saved": {
+    "other": "Listovi armature spremljeni kao PDF: {n}."
+  },
   "rc.sheet.title": "armatura",
   "rc.sheet.sub": "{kind}, detaljno prema {code}. Za provjeru od strane inženjera.",
   "rc.sheet.view.elevation": "Pročelje {scale}",
