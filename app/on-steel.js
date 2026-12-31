@@ -36,14 +36,20 @@ function inside(loop, [x, y]) {
 /** Is the hole (round or slotted: all within r of the segment a–b) farther than r from every edge of the loop? */
 const clear = (loop, a, b, r) => loop.every((q, i) => apart(a, b, q, loop[(i + 1) % loop.length]) >= r - 1e-6);
 
-/** A face of the part as { loop: its outline, out: [what is taken out of it] }, in the hole's own x, y. */
-function faceOf(part, face) {
+/** A face of the part as { loop: its outline, out: [what is taken out of it] }, in the hole's own x, y. `wall`: the hole's, on a tube drilled in one. */
+function faceOf(part, face, wall) {
   const p = part.profile, L = part.length, plate = p.kind === 'PL';
   if (plate && part.outline) return { loop: tessellate(part.outline.pts), out: (part.outline.inner || []).map((l) => tessellate(l)) };
   const web = face === 'web', half = (web ? p.depth : p.width) / 2;
-  // the ends as cut: (u, v) of the face at y, where a plane cut's face is (a saddle is no plane: the part's own length)
+  // the ends as cut: (u, v) of the face at y, where a plane cut's face is (a saddle is no plane: the part's own length). A tube's side is its two
+  // walls, or the one the hole is in: a hole through both has to be on the shorter one too
   const webU = p.kind === 'C' ? -p.width / 2 + p.tw / 2 : p.kind === 'L' ? -p.width / 2 + p.t / 2 : 0;
-  const at = (end, y) => (part.endCuts?.[end]?.saddle ? (end === 'start' ? 0 : L) : endX(part, end, web ? webU : y, web ? y : plate ? 0 : (face === 'top' ? 1 : -1) * p.depth / 2));
+  const us = p.kind === 'RHS' ? (wall ? [wall] : [-1, 1]).map((s) => s * (p.width - p.t) / 2) : [webU];
+  const at = (end, y) => {
+    if (part.endCuts?.[end]?.saddle) return end === 'start' ? 0 : L;
+    if (!web) return endX(part, end, y, plate ? 0 : (face === 'top' ? 1 : -1) * p.depth / 2);
+    return (end === 'start' ? Math.max : Math.min)(...us.map((u) => endX(part, end, u, y)));
+  };
   const loop = [[at('start', -half), -half], [at('end', -half), -half], [at('end', half), half], [at('start', half), half]];
   const out = [];
   if (COPED.has(p.kind)) {
@@ -71,19 +77,20 @@ export function offSteel(part) {
   const s = straight(part), faces = new Map();
   return part.holes.filter((h, i) => {
     if (missesSteel(part.profile, h)) return false;
-    if (!faces.has(h.face)) faces.set(h.face, faceOf(s, h.face));
-    return !fits(faces.get(h.face), s.holes[i]);
+    const key = h.face + (h.wall || '');
+    if (!faces.has(key)) faces.set(key, faceOf(s, h.face, h.wall));
+    return !fits(faces.get(key), s.holes[i]);
   });
 }
 
 /**
  * How a cope of the part fails to leave steel, as { why: 'deep' | 'long', max }, or null. `max` is what it had to stay under: the section's
- * height, or the part's length, less what a cope across from it takes.
+ * height, or the part's length, less what another cope takes. A cope that does not fit even alone takes nothing from the others: only it is named.
  */
 export function copeFault(part, c) {
   if (!COPED.has(part.profile.kind)) return null;
-  const copes = (part.cuts || []).filter((o) => o.kind === 'cope' && o !== c), h = part.profile.depth, L = part.length;
-  const deep = (o) => Math.max(o.depth, copeIn(o));
+  const h = part.profile.depth, L = part.length, deep = (o) => Math.max(o.depth, copeIn(o));
+  const copes = (part.cuts || []).filter((o) => o.kind === 'cope' && o !== c && deep(o) <= h - TOL && o.length <= L - TOL);
   // across the section: a cope on the other side over some of the same length; along it: one on the same side from the other end
   const across = copes.filter((o) => o.side !== c.side && (o.end === c.end || o.length + c.length > L + TOL));
   const along = copes.filter((o) => o.side === c.side && o.end !== c.end);

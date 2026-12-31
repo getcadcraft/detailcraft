@@ -16,6 +16,7 @@ const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const Md = await load('model.js'), { build } = await load('build.js'), Nc = await load('nc1.js'), { shopRefusal, shopSet } = await load('shop.js');
 const { cutFiles } = await load('cutfile.js'), { markParts } = await load('marks.js'), { assemblyGeometry, drawingSet } = await load('drawings.js');
+const { copeFault, unfitCopes } = await load('on-steel.js').catch(() => ({ copeFault: () => null, unfitCopes: () => [] }));   // an app without the rule fails its checks, one by one
 const { sampleModel } = await load('sample.js'), { readNum } = await load('numtext.js'), SS = await load('steelstair/steelstair.js');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); } };
@@ -83,6 +84,24 @@ for (const [what, fn] of [
   ['an ordinary cope', cope('end', 'top', 100, 40)], ['two copes at one end that leave web', all(cope('start', 'top', 100, 150), cope('start', 'bottom', 100, 150))],
   ['copes from both ends that do not meet', all(cope('start', 'top', 2000, 40), cope('end', 'top', 2000, 40))],
 ]) taken(beam(fn), what);
+{ // a cope that does not fit even alone is the only one named: the ordinary one across from it, or at the other end, still is one
+  for (const [what, bad, good, side] of [
+    ['too deep, with a cope across from it', cope('end', 'top', 100, 1000), cope('end', 'bottom', 100, 40), 'bottom'],
+    ['too long, with a cope at the other end', cope('start', 'top', 99999, 40), cope('end', 'top', 100, 40), 'top'],
+  ]) {
+    const r = beam(all(bad, good));
+    ok(unfitCopes(r.part).length === 1 && unfitCopes(r.part)[0] === r.part.cuts[0], `${what}: only the bad one does not fit (${unfitCopes(r.part).length})`);
+    ok(copeFault(r.part, { kind: 'cope', end: 'end', side, length: 100, depth: 40 }) === null, `${what}: an ordinary cope can still be added`);
+  }
+}
+
+// ---- a rectangular tube cut at an angle: a web hole goes through both walls, and one of them is shorter
+{
+  const skew = (tx, id) => tx.addCut(id, { kind: 'skew', end: 'end', web: 0, flange: 30 });
+  const near = beam(all(skew, hole('web', 1955, 0)), 'HSS8x4x1/4', 2000), far = beam(all(skew, hole('web', 1900, 0)), 'HSS8x4x1/4', 2000);
+  ok(near.said.some((s) => OFF.test(s)) && !!shopRefusal(near.part), 'a tube web hole past the cut on one wall: listed, no shop drawing ' + JSON.stringify(near.said));
+  ok(far.said.length === 0 && shopRefusal(far.part) === null, 'a tube web hole short of the cut on both walls: drawn ' + JSON.stringify(far.said));
+}
 
 // ---- plates, the DXF cutting file, the shop set
 function plate(holes, extra = {}) {

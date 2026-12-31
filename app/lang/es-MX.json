@@ -5376,7 +5376,7 @@
   "page.tool.cutdxf.title": "Un DXF por marca de placa a tamaño real, con su contorno y perforaciones verdaderos",
   "app.export.cutdxf.none": "No hay placas para cortar.",
   "app.export.cutdxf.done": "Se guardaron {n} archivos DXF de corte en un zip. Revíselos en su programa de corte antes de cortar.",
-  "app.export.nc.skipped4": "No escrito (un angular o tubo redondo con despatín, un agujero o despatín que no está sobre el acero, o una pieza con un agujero en una cara que no tiene): {marks}.",
+  "app.export.nc.skipped4": "No se escribió (un ángulo o tubo redondo con despatín, un agujero o despatín que no está sobre el acero, o una pieza con un agujero en una cara que no tiene): {marks}.",
   "app.export.cutdxf.off": "Sin archivo de corte (un agujero no está completo sobre el acero): {marks}.",
   "input.cmd.place.shape": "Placa por contorno",
   "input.cmd.place.taper": "Viga de canto variable",
