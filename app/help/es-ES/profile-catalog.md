@@ -13,7 +13,7 @@ DetailCraft tiene 2,311 tamaños incorporados, cada uno copiado de una tabla pub
 - **La tubería** se escribe como en la base de datos AISC: Pipe4STD, Pipe4XS, Pipe4XXS (estándar, extrafuerte, doble extrafuerte).
 - **Los perfiles europeos** se escriben como en EN 10365: IPE200, HEA240, HEB300, UPN200 (sin espacio).
 - **Los perfiles británicos** se escriben con la familia primero y luego el tamaño del Blue Book: UB305x165x40, UC203x203x46, PFC200x90x30, EA100x100x10.0, UEA150x90x10.0, SHS100x100x5.0, RHS200x100x8.0, CHS88.9x5.0. Los perfiles huecos conformados en frío empiezan por CF: CFSHS100x100x5.0. Escribirlos como suelen decirlo los planos también funciona: 305x165x40 UB, L100x100x10, SHS100x5.
-- **Las placas** son `PL<espesor>x<ancho>` en milímetros: PL20x200 tiene 20 mm de espesor y 200 mm de ancho. Cualquier tamaño de la herramienta {{ui:Placa}} es válido.
+- **Las placas** son `PL<espesor>x<ancho>` en milímetros: PL20x200 tiene 20 mm de espesor y 200 mm de ancho. Es válido cualquier tamaño de hasta 500 mm de espesor y 5000 mm de ancho.
 - **Los perfiles a medida** tienen el nombre que usted les dé, siempre que no sea un nombre del catálogo ni parezca un nombre de placa.
 
 En las listas de {{ui:Perfil}}, el título de cada grupo indica su origen, por ejemplo «Perfiles W — AISC Shapes Database v16.0».

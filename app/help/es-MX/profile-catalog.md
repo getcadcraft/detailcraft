@@ -13,7 +13,7 @@ DetailCraft tiene 2,311 tamaños integrados, cada uno copiado de una tabla publi
 - **Tubería** se escribe como en la base de datos AISC: Pipe4STD, Pipe4XS, Pipe4XXS (estándar, extrafuerte, doble extrafuerte).
 - **Perfiles europeos** se escriben como en EN 10365: IPE200, HEA240, HEB300, UPN200 (sin espacio).
 - **Perfiles británicos** se escriben con la familia primero y luego el tamaño del Blue Book: UB305x165x40, UC203x203x46, PFC200x90x30, EA100x100x10.0, UEA150x90x10.0, SHS100x100x5.0, RHS200x100x8.0, CHS88.9x5.0. Las secciones huecas formadas en frío empiezan con CF: CFSHS100x100x5.0. También funciona escribirlo como suelen decirlo los planos: 305x165x40 UB, L100x100x10, SHS100x5.
-- **Placas** son `PL<espesor>x<ancho>` en milímetros: PL20x200 tiene 20 mm de espesor y 200 mm de ancho. Funciona cualquier tamaño de la herramienta {{ui:Placa}}.
+- **Placas** son `PL<espesor>x<ancho>` en milímetros: PL20x200 tiene 20 mm de espesor y 200 mm de ancho. Funciona cualquier tamaño de hasta 500 mm de espesor y 5000 mm de ancho.
 - **Perfiles personalizados** tienen el nombre que usted les dé, siempre que no sea un nombre del catálogo y no parezca un nombre de placa.
 
 En las listas de {{ui:Perfil}}, el encabezado de cada grupo indica su fuente, por ejemplo "Perfiles W — AISC Shapes Database v16.0".

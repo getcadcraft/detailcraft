@@ -92,6 +92,7 @@ import { cleanSheetType } from './rc/mesh.js';   // 0.9 RC.1: reinforced concret
 import { cleanSlot } from './slot.js';
 import { t } from './i18n.js';
 import { cleanTemplate, withTemplate, MAX_TEMPLATES } from './conn-templates.js';   // 0.14 MW.502: connection templates kept in the project
+import { badPlateSizes } from './profiles.js';
 import { cleanOutline, fitOutline, isRectangle } from './plate.js';
 import { cleanEdgeWeld, MAX_EDGE_WELDS } from './edge-weld.js';   // FX.1358   // FX.852: plates with any outline
 import { cleanWeldQc, cleanSpot, cleanTreatments, CLASSES, MAX_SPOTS } from './weld-list.js';   // MW.659: execution class, treatment, spot welds
@@ -1109,8 +1110,15 @@ function tiedFrame(m, custom) {
   const prof = getProfile(m.profile, custom);
   return { f: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, prof.depth), t: prof.t };
 }
+/** Why a member cannot have its profile: a plate of a size that is no plate names the size and its range; any other name is unknown. */
+function profileError(m) {
+  const bad = badPlateSizes(m.profile), keys = Object.keys(bad);
+  if (!keys.length) return t('model.err.profile-unknown', { name: m.profile });
+  if (m.outline && !('tp' in bad)) return t('plate.err.size');   // a shaped plate's width is its outline's: it has no box
+  return keys.map((k) => plateSizeError(k, bad[k])).join(' ');
+}
 function checkMember(m, custom) {
-  if (!getProfile(m.profile, custom)) throw new Error(t('model.err.profile-unknown', { name: m.profile }));
+  if (!getProfile(m.profile, custom)) throw new Error(profileError(m));
   if (!MATERIALS.includes(m.material) && !cleanText(m.material, 30)) throw new Error(t('model.err.material'));
   m.material = cleanText(m.material, 30);
   if (!['top', 'middle', 'bottom'].includes(m.position)) throw new Error(t('model.err.position'));
