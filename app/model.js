@@ -457,7 +457,7 @@ class Tx {
     if (!levels.length) throw new Error(t('model.err.level-keep'));
     const names = new Set();
     const out = levels.map((l) => {
-      const name = cleanText(l.name, 40), z = Number(l.z);
+      const name = cleanText(l.name, 40), z = String(l.z ?? '').trim() === '' ? NaN : Number(l.z);   // Number('') is 0: an empty box is refused, not read as 0
       if (!name) throw new Error(t('model.err.level-name'));
       if (names.has(name)) throw new Error(t('model.err.level-twice', { name }));
       if (!Number.isFinite(z) || Math.abs(z) > 1e6) throw new Error(t('model.err.level-z'));
