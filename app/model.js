@@ -75,6 +75,7 @@ import { cleanSaddle } from './saddle.js';
 import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError } from './connections.js';
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
+import { settingError } from './connections.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
 import { clean as plantClean } from './plantsteel/plantsteel.js';   // 0.13 FX.745: the plant steel generator (lib/plantsteel)
 import { cleanAnalysis } from './analysis.js';
@@ -827,6 +828,7 @@ class Tx {
     for (const [k, v] of Object.entries(params)) {
       if (!(k in next) && k in (EN_EXTRA[c.type] || {})) next[k] = EN_EXTRA[c.type][k];   // 0.13 FX.745: an EN check parameter is written only once it is set
       if (!(k in next) && UNWRITTEN[c.type]?.includes(k)) next[k] = DEFAULTS_OF[c.type][k];
+      if (typeof next[k] === 'number') { const why = settingError(c.type, k, Number(v)); if (why) throw new Error(why); }
       if (!Object.hasOwn(next, k)) continue;   // own names only: 'constructor' or 'toString' from an assistant is not a parameter
       if (typeof next[k] === 'number') { const n = Number(v), no = plateSizeError(k, n); if (no) throw new Error(no); if (!Number.isFinite(n) || n < ((c.type === 'moment' || c.type === 'sheartab') && SIGNED_KEYS.has(k) ? -10000 : 0) || n > 10000) throw new Error(t('model.err.param-mm', { name: k })); next[k] = n; }
       else next[k] = cleanText(v, 30);

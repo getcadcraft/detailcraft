@@ -91,6 +91,10 @@ Las conexiones de ambos extremos recortan la pieza más de lo que mide, por ejem
 
 Seleccione la conexión existente para cambiarla, o bórrela primero.
 
+### "Gramil: escriba un número de 0 a 10000." / "Espesor de la placa debe estar entre 1 y 500 mm."
+
+Un ajuste de una conexión se escribió fuera de su intervalo. El mensaje empieza con el nombre de la casilla y la conexión no cambia: escriba un número dentro del intervalo. {{ui:Grupo de tornillos elevado}} puede ser menor que 0, para bajar los tornillos, en una cartela de cortante y en la chapa del alma de una unión a momento, no en casquillos de alma.
+
 ## Avisos en la pestaña Problemas
 
 Los avisos no impiden construir una conexión ni una zapata; le piden que la compruebe. Los avisos de distancia al borde y de separación usan los mínimos de la tabla 3.3 de EN 1993-1-8 (borde 1.2 × agujero, paso 2.2 × agujero, gramil 2.4 × agujero). Si su proyecto usa otras reglas, el aviso puede no aplicar: DetailCraft no diseña conexiones.
