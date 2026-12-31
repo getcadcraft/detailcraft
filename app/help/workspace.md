@@ -81,7 +81,7 @@ With a tab focused, {{key:Left}} and {{key:Right}} move between tabs.
 
 The bar along the bottom has three parts: the grid intersection under the pointer while placing, the latest message (what just happened, or why something was refused), and running totals of parts, bolts, steel weight and rebar weight. When an action seems to do nothing, read the message here first.
 
-The browser tab title starts with a dot (•) while the model has changes you have not saved.
+The browser tab title starts with a dot (•) while the model has changes you have not saved. A new model has no dot until you change something in it; until then, opening another model in its place asks nothing.
 
 ## On a narrow screen
 
