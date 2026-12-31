@@ -9,7 +9,7 @@
  */
 import { el } from './ui-util.js';
 import { t, has } from './i18n.js';
-import { readNum } from './numtext.js';
+import { readNum, readCount } from './numtext.js';
 import { BAR_SETS } from './rebar.js';
 import { hosted, seatOf } from './rc/placed.js';
 import { CORBEL_DEFAULTS, cleanCorbel, checkCorbel, corbelDrawing } from './corbel.js';
@@ -67,7 +67,8 @@ export function mountCorbel(app) {
   const field = (text, input) => { input.id = input.id || 'dc-cb' + (++fid); return [el('label', { for: input.id }, text), input]; };
   const num = (value, onSet, lo = -Infinity, hi = Infinity, key = '') => {
     const i = el('input', { type: 'text', className: 'dc-input dc-num', value: String(Math.round(value * 1000) / 1000), autocomplete: 'off', spellcheck: false, dataset: key ? { corbelIn: key } : {} });
-    i.addEventListener('change', () => { const r = readNum(i.value); if (!r.ok || r.value < lo || r.value > hi) { i.setAttribute('aria-invalid', 'true'); app.print(t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
+    const read = key === 'mainN' || key === 'tieN' ? readCount : readNum;   // the two numbers of bars
+    i.addEventListener('change', () => { const r = read(i.value); if (!r.ok || r.value < lo || r.value > hi) { i.setAttribute('aria-invalid', 'true'); app.print(r.code === 'count' ? t('calc.err.count', { text: r.text }) : t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
     return i;
   };
   const nextId = () => { let n = list().length + 1; while (list().some((x) => x.id === 'cb' + n)) n++; return 'cb' + n; };

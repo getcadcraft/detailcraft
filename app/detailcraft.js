@@ -71,7 +71,7 @@ import { lazyStrings as langStrings } from './i18n.js';
 let langStringsOnce = null;   // one proxy, so the problem templates are built once (problems-detailcraft.js caches on identity)
 import { dcProblems, anchorOf } from './problems-detailcraft.js';   // 0.7.1 → 0.8: the shell's Problems (docs/0.8-PROBLEMS-SPEC.md)
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation
-import { readNum } from './numtext.js';   // 0.6 DF.3: arithmetic in number boxes
+import { readNum, readCount } from './numtext.js';   // 0.6 DF.3: arithmetic in number boxes
 import { mountBarUi } from './bar-ui.js';   // MW.1513
 import { handPoints, moveXf, transformRefs, ghostLines, manyPatchable, applyToMany } from './transform.js';
 import { selectionItems, windowSelect } from './winsel.js';
@@ -1189,11 +1189,12 @@ async function start(root) {
   /** A labeled field row pair for a .dc-props grid. */
   function field(label, input) { if (!input.id) input.id = 'dc-f' + (++ST.fid); return [el('label', { for: input.id }, label), input]; }
   // a number box reads arithmetic too (0.6 DF.3, numtext.js: 2*450, 4500/3): a text box, refusals say where they went wrong
+  // o.count: the box counts things, and refuses a fraction
   function numIn(value, onSet, o = {}) {
     const i = el('input', { type: 'text', className: 'dc-input dc-num', value: String(Math.round(value * 1000) / 1000), id: o.id, autocomplete: 'off', spellcheck: false });
     i.addEventListener('change', () => {
       if (i.value.trim() === '') { i.setAttribute('aria-invalid', 'true'); print(tr('app.num.bad')); return; }
-      const r = readNum(i.value);
+      const r = (o.count ? readCount : readNum)(i.value);
       if (!r.ok) { i.setAttribute('aria-invalid', 'true'); print(tr('calc.err.' + r.code, { pos: r.pos + 1, text: r.text })); return; }
       i.removeAttribute('aria-invalid');
       onSet(r.value);

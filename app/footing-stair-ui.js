@@ -7,7 +7,7 @@
 import { el, fillDl } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { barLabel, BARS, footingVolume, BAR_SOURCE_BS, BAR_SOURCE, BAR_SETS, hookLeg } from './rebar.js';
-import { readNum } from './numtext.js';
+import { readNum, readCount } from './numtext.js';
 import { getProfile, catalogGroups } from './profiles.js';
 import { genForm, genResults } from './stair-ui.js';
 import { stairGeometry } from './stair.js';
@@ -44,7 +44,8 @@ export function mountFootingStair(ctx) {
       { id: 'starters.on', category: S, label: tr('app.foot.starters'), type: 'checkbox', value: !!f.starters.on });
     if (f.starters.on) {
       const s = f.starters;
-      rows.push({ id: 'starters.bar', category: S, label: tr('app.foot.bar'), type: 'select', value: s.bar, options: opts }, n('starters.nx', S, tr('app.foot.nx'), s.nx), n('starters.ny', S, tr('app.foot.ny'), s.ny),
+      const count = (id, label, value) => ({ ...n(id, S, label, value), parse: readCount });   // bars are counted: 2.5 is refused at the box
+      rows.push({ id: 'starters.bar', category: S, label: tr('app.foot.bar'), type: 'select', value: s.bar, options: opts }, count('starters.nx', tr('app.foot.nx'), s.nx), count('starters.ny', tr('app.foot.ny'), s.ny),
         n('starters.sx', S, tr('app.foot.sx'), s.sx), n('starters.sy', S, tr('app.foot.sy'), s.sy), n('starters.projection', S, tr('app.foot.projection'), s.projection),
         { id: 'starters.hook', category: S, label: tr('app.foot.hook'), type: 'checkbox', value: !!s.hook });
     }
@@ -77,7 +78,7 @@ export function mountFootingStair(ctx) {
     const st = el('div', { className: 'dc-props dc-block' }, el('p', { className: 'dc-sub' }, tr('app.foot.starters')),
       ...field(tr('app.foot.starters'), check(s.on, (v) => set({ starters: { on: v } }))));
     if (s.on) st.append(...field(tr('app.foot.bar'), selectIn(barO, s.bar, (v) => set({ starters: { bar: v } }))),
-      ...field(tr('app.foot.nx'), numIn(s.nx, (v) => set({ starters: { nx: v } }), { min: 1, step: 1 })), ...field(tr('app.foot.ny'), numIn(s.ny, (v) => set({ starters: { ny: v } }), { min: 1, step: 1 })),
+      ...field(tr('app.foot.nx'), numIn(s.nx, (v) => set({ starters: { nx: v } }), { min: 1, step: 1, count: true })), ...field(tr('app.foot.ny'), numIn(s.ny, (v) => set({ starters: { ny: v } }), { min: 1, step: 1, count: true })),
       ...field(tr('app.foot.sx'), numIn(s.sx, (v) => set({ starters: { sx: v } }), { min: 50 })), ...field(tr('app.foot.sy'), numIn(s.sy, (v) => set({ starters: { sy: v } }), { min: 50 })),
       ...field(tr('app.foot.projection'), numIn(s.projection, (v) => set({ starters: { projection: v } }), { min: 0 })),
       ...field(tr('app.foot.hook'), check(s.hook, (v) => set({ starters: { hook: v } }))));

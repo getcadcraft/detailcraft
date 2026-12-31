@@ -183,6 +183,8 @@ export function plateSizeError(k, n) {
 /** Numbers that may be under 0. */
 /** Settings that mean something only where the support is a girder. */
 export const GIRDER_KEYS = new Set(['girder', 'full']);
+/** Settings that count things: each a whole number, 1 or more. */
+export const COUNT_KEYS = new Set(['rows', 'fpRows', 'flangeRows', 'webRows', 'webCols', 'cols', 'bolts', 'tubeCols']);
 export const SIGNED_KEYS = new Set(['ev', 'lift']);
 /** Settings that mean something only at a column's web. */
 export const COLWEB_KEYS = new Set(['out', 'baseH', 'baseW', 'neckR', 'fpClip']);
