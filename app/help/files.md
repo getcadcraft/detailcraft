@@ -54,6 +54,7 @@ Its own model files (`.detailcraft`, or an older `.json`, up to 50 MB) and IFC f
 ## Lost work, recent files, the desktop app
 
 - While the model has changes you have not saved, DetailCraft keeps a copy in this browser. If the tab or the browser stops before you save, the next time you open DetailCraft it asks **Recover your work?**: recover the copy, or let it go. See [Recover your work](common:recover).
+- The copy holds the whole model, with what you saved in **Drawing details** and **Design reasons** and wrote in **Calc sheets**. {{key:Mod+Z}} does not undo these: taking back an edit of the steel leaves them as they are. Text you typed in a form and did not save there yet is not in the copy.
 - Models you opened lately are listed on the start screen when the browser lets DetailCraft open them again; click one to reopen it.
 - In the desktop app, {{ui:Save}} writes the model back to the file you opened (in the browser it downloads a copy), and double-clicking a DetailCraft model or an IFC file opens it in DetailCraft.
 

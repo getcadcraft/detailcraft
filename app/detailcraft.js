@@ -1379,7 +1379,7 @@ async function start(root) {
   ST.shellMount = mountDetailShell({
     model: () => ST.model, built: () => ST.built, schedule: () => ST.schedule, selected, setSelection: (refs) => { setTool('select'); setSelection(refs); },
     describe: describeRef, control: window.detailcraftControl, name: () => ST.model.state.name, path: () => ST.saveTarget?.path || ST.saveTarget?.name || '',
-    onSelection: (fn) => { selListeners.add(fn); return () => selListeners.delete(fn); },
+    onSelection: (fn) => { selListeners.add(fn); return () => selListeners.delete(fn); }, live: () => !!liveNow(),
   });
   // ---- drafting without sight (0.8 round 3, EG.52; assets/js/app-access.js): the model's members, connections, stairs and footings in order, each said with its mark ----
   {

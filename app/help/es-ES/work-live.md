@@ -16,6 +16,7 @@ Añada y edite elementos, uniones, zapatas, escaleras y tornillos como de costum
 - **Dos personas cambian un mismo elemento:** los ajustes distintos (uno el perfil, otro el punto final) se conservan ambos; el mismo ajuste se queda con el cambio posterior.
 - **Una unión sobre un elemento que alguien acaba de borrar** se retira, y la barra de estado indica el motivo.
 - Los ejes, los niveles y las fases quedan con quien los haya cambiado por último.
+- Lo que alguien guarda en **Propiedades del dibujo** o **Motivos de diseño**, o escribe en **Hojas de cálculo**, también llega a todos, y en una sesión {{key:Mod+Z}} lo deshace como un solo paso. Los motivos de diseño y las hojas de cálculo quedan con quien los haya cambiado por último.
 - La geometría construida, las marcas de pieza y el listado se calculan en cada ventana a partir del mismo modelo, así que coinciden.
 
 ## Verse unos a otros

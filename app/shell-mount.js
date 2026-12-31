@@ -5,7 +5,7 @@
  * Ask box (AC.8). The block in mountShellModules is the doc's, unchanged; detailHost() is what DetailCraft hands over as `host`.
  *
  *   mountDetailShell(dc) — dc = { model(), built(), schedule(), selected(), setSelection(refs), describe(ref), control, onSelection(fn) → off,
- *                                 name(), path() }
+ *                                 name(), path(), live() (optional: whether a live session is on) }
  * Calc sheets, reasons and the drawing details are saved in the model file under `calcs`, `reasons` and `docinfo` (the details are stamped by beforeSave) (model.js readModel keeps them; null removes the key).
  */
 import { assistantPrefs, ASSIST_KEY, getHost } from './host.js';
@@ -15,6 +15,9 @@ import { screenTour } from './screen-tour-stops.js';   // the stops of the Tour 
 
 /** The doc's block, now the shared shell-mount-core.js (0.11 PERF.74), with this app's two differences. */
 export function mountShellModules(host) { return mountCore(host, { titleFollow: false, opened: () => 'A file was opened.' }); }   // i18n-ignore: the words this app's copy of the block had; modelChanged passes the translated words
+
+/** What the shell's modules keep in the model file: the key, the module, and what the shell calls it. */
+const KEPT = [['calcs', 'ccCalc', 'shell.calc.title'], ['reasons', 'ccReasons', 'shell.reasons.title'], ['docinfo', 'ccDocInfo', 'shell.docinfo.title']];
 
 const sum = (list, f) => list.reduce((s, x) => s + (Number(f(x)) || 0), 0);
 
@@ -97,11 +100,30 @@ export function mountDetailShell(dc) {
     if (window.ccScreenTour) tour(); else document.addEventListener('cc-lessons-ready', tour, { once: true }); }
   const host = detailHost(dc);
   mountShellModules(host);
+  // What each module and the model last agreed on, as the model's history has it. A module is given its sheets again only when the model holds others than
+  // that: an undo of something else then leaves what is being typed in its form, and what was written a moment ago and is not stored yet.
+  const held = {};
+  const unstamped = (text) => { const { modified, modifiedBy, revision, ...rest } = JSON.parse(text || '{}'); return JSON.stringify(rest); };
+  const follow = (all) => {
+    const m = dc.model();
+    for (const [key, api] of KEPT) {
+      const now = m.h.cur.get('k:' + key), was = held[key], mod = window[api];
+      if (!mod || (!all && now === was)) continue;
+      held[key] = now;
+      if (all || unstamped(now) !== unstamped(was)) mod.load(m.state[key] || null);
+      else mod.info?.load(m.state[key]);   // somebody else in the session saved: the count moves on, and the form is not drawn again
+    }
+  };
+  /** A module stored something in the state outside an edit: the history takes it in, so the recovery copy has it and no undo of something else takes it away.
+   *  In a live session it is an edit like any other, so the others get it. */
+  const keep = () => {
+    const m = dc.model(), text = (key) => (key in m.state ? JSON.stringify(m.state[key]) : undefined), fresh = KEPT.filter(([key]) => text(key) !== held[key]);
+    for (const [key] of KEPT) held[key] = text(key);
+    if (dc.live?.()) m.change(fresh.map(([, , title]) => (window.ccShellT ? ccShellT(title) : title)).join(', '), () => {});
+    m.adopt(...KEPT.map(([key]) => key));
+  };
   const reload = () => {
-    const s = dc.model().state;
-    if (window.ccCalc) ccCalc.load(s.calcs || null);
-    if (window.ccReasons) ccReasons.load(s.reasons || null);
-    if (window.ccDocInfo) ccDocInfo.load(s.docinfo || null);
+    follow(true);
     if (window.ccLessons) ccLessons.emit('model', {});
   };
   let watched = null;
@@ -110,8 +132,9 @@ export function mountDetailShell(dc) {
     if (m === watched) return;
     watched = m;
     m.on((why) => {
-      if (why === 'load' || why === 'undo' || why === 'redo') reload();
-      else if (window.ccLessons) ccLessons.emit('model', {});
+      if (why === 'file') keep();
+      follow(why === 'load');
+      if (window.ccLessons) ccLessons.emit('model', {});
       if (window.ccTotals) ccTotals.invalidate();
     });
     reload();
@@ -125,6 +148,10 @@ export function mountDetailShell(dc) {
     /** The page calls this after setModel (a new or opened file). */
     modelChanged() { watch(); if (host.fileOpened) host.fileOpened(tr('lesson.file.opened')); },
     /** The page calls this before the model is written: the sheets and reasons go into the file. */
-    beforeSave() { const s = dc.model().state; for (const [k, api] of [['calcs', window.ccCalc], ['reasons', window.ccReasons], ['docinfo', window.ccDocInfo]]) { const j = api ? api.save() : null; if (j) s[k] = j; else delete s[k]; } },
+    beforeSave() {
+      const s = dc.model().state;
+      for (const [k, api] of KEPT) { if (!window[api]) continue; const j = window[api].save(); if (j) s[k] = j; else delete s[k]; }   // a module that is not on the page: what the file has stays
+      if (!dc.live?.()) keep();   // in a live session what a save adds (the count of saves, the time) goes out with the next edit
+    },
   };
 }
