@@ -108,6 +108,7 @@ Warnings do not stop a connection or footing from building; they ask you to chec
 | The starter bars do not fit inside the footing with 75 mm cover. | Fewer starters, closer spacing, or a bigger footing |
 | Bar spacing must be 50–1000 mm. | Type a spacing in that range |
 | Length must be 300–50000 mm. | Footing sizes have limits: length and width 300 to 50000, depth 150 to 10000 |
+| Rotation (°): enter a number from -360 to 360. | The message starts with the name of the box and gives its range. {{ui:Center x}} and {{ui:Center y}} take -10000000 to 10000000 mm, {{ui:Top z}} -1000000 to 1000000 mm |
 
 ## Grids and levels are refused
 

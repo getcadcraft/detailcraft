@@ -4642,6 +4642,7 @@
   "rc.bars.len": "Cut length (mm)",
   "rc.err.kind": "Not a concrete element.",
   "rc.err.position": "The position is not a number.",
+  "rc.err.range": "{name}: enter a number from {lo} to {hi}.",
   "rc.err.short": "A concrete element must be at least {min} mm long.",
   "rc.err.vertical-beam": "A beam cannot be vertical: place a column.",
   "rc.err.size": "The size is outside what DetailCraft takes (beams 100–3000 × 100–5000 mm, columns 150–3000 mm, slabs 80–3000 mm thick, walls 100–3000 mm thick).",

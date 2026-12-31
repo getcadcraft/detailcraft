@@ -40,7 +40,7 @@ Seleccione el elemento (en la vista o por su nombre en la pestaña {{ui:Hormigó
 | Losa | Espesor, tamaño, armado superior, recubrimientos; parrilla inferior y parrilla superior en cada dirección (tamaño y separación) o paneles de malla electrosoldada en cualquiera de las dos capas; barras en U alrededor de los bordes; refuerzos de hueco; huecos |
 | Muro | Espesor, recubrimiento, una o dos capas, barras horizontales y verticales (o paneles de malla electrosoldada en la cara próxima o lejana), barras en U en los extremos, barras verticales solapadas hacia arriba o no, refuerzos de hueco, huecos |
 
-Cada cambio es un paso de deshacer. Un cambio que no se puede construir se rechaza y la barra de estado indica el motivo, por ejemplo: "El hueco no cabe dentro del elemento con su recubrimiento."
+Cada cambio es un paso de deshacer. Un cambio que no se puede construir se rechaza y la barra de estado indica el motivo, por ejemplo: "El hueco no cabe dentro del elemento con su recubrimiento." En el giro de un pilar, la cota superior de una losa y la posición y el tamaño de un hueco, un número fuera del intervalo se rechaza con el nombre de su casilla y el intervalo, por ejemplo: "Anchura (mm): escriba un número de 50 a 100000."
 
 Los estribos y cercos son cerrados, con ambos ganchos en una misma esquina; la separación menor cubre al menos la longitud de la zona extrema que usted escribe. Las barras de una viga entran en un pilar de hormigón en sus extremos hasta la cara lejana del pilar menos el recubrimiento; donde no hay pilar, indique la {{ui:Longitud de apoyo en el inicio (mm)}} y la del final.
 
