@@ -112,6 +112,7 @@ const plate = { type: 'plate', profile: 'PL10x200', start: [0, 0, 0], end: [500,
 const tri = (flip) => ({ ...plate, outline: { pts: flip ? [[0, -100], [500, -100], [500, 100]] : [[0, -100], [500, 100], [0, 100]] } });
 for (const [a, b, n, m] of [
   [A, { ...A, end: [6000, 0.3, 3000] }, 1, 'ends 0.3 mm apart'],
+  [{ ...A, start: [0, 0, 190.5], end: [6000, 0, 190.5] }, { ...A, start: [0, 0, 190.49999999999997], end: [6000, 0, 190.49999999999997] }, 1, 'half a millimeter up, reached two ways'],
   [A, { ...A, end: [6010, 0, 3000] }, 0, '10 mm longer'],
   [A, { ...A, profile: 'W16x31' }, 0, 'another section on the same line (the clash check finds it)'],
   [A, { ...A, rotation: 90 }, 0, 'turned by 90°'],

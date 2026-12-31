@@ -484,7 +484,7 @@ section('Clipboard: copy, paste, marks, undo, tampered clipboards');
   ok(new Set(allIds).size === allIds.length && allIds.length === 64, 'every id unique after the paste (64)');
   ok(r1.refs.filter((x) => x.kind === 'conn').every((x) => { const c = m.connection(x.id); return r1.refs.some((y) => y.id === c.column) && (c.type !== 'endplate' || r1.refs.some((y) => y.id === c.beam)); }), 'pasted connections point at the pasted members, not the originals');
   ok(marksOf(m.state) === before.replace(/:(\d+)/g, (_, n) => ':' + 2 * n), 'marks numbered again from the model: identical copies share their part mark, every count doubles (' + marksOf(m.state) + ')');
-  ok([...build(m.state).sameSpot].join() === r1.refs.filter((x) => x.kind !== 'conn').map((x) => x.id).join(), 'all 11 members and 7 footings pasted in place are found on their originals');
+  ok(build(m.state).problems.filter((p) => p.twice).map((p) => p.ref).join() === r1.refs.filter((x) => x.kind !== 'conn').map((x) => x.id).join(), 'all 11 members and 7 footings pasted in place are found on their originals');
   m.undo();
   ok(marksOf(m.state) === before && m.state.members.length === 11 && m.state.connections.length === 14, 'one undo takes the whole paste away');
   m.redo(); m.undo();

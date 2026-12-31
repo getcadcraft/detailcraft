@@ -8,14 +8,15 @@
  *       drawn from its other end, an I-shape turned by 180° about its center). Turned another way, set another way on its line, or with another
  *       outline, curve or bend, it is another piece.
  *       Footings: one center in plan and depths that share some height, of any size: both count the same concrete.
- *   sameSpotText(built, refs) → text | ''   what the status bar says when `refs` were just placed or pasted
+ *   sameSpotText(built, refs) → text | ''   what the status bar says when `refs` were just placed or pasted (build.js marks such a problem `twice`)
  * A warning and nothing more: a second piece may be put there to be moved next. Pieces that only reach into each other are clash.js's.
  */
 import { add, mul, near } from './geom.js';
 import { t } from './i18n.js';
 
 const TOL = 1;   // mm
-const at = (p) => p.map((v) => Math.round(v / TOL)).join();
+// the steps lie between whole, half and tenth millimeters and 64ths of an inch: 190.5 and 190.49999999999997 (one place, reached two ways) are one
+const at = (p) => p.map((v) => Math.round(v / TOL + 0.1359)).join();
 
 export const spotOf = (m, profile) => profile.name + '|' + [at(m.start), at(m.end)].sort().join('|');
 
@@ -48,6 +49,7 @@ export function sameSpot(drafts, footings) {
 }
 
 export function sameSpotText(built, refs) {
-  const n = (kind) => refs.filter((r) => r.kind === kind && built.sameSpot.has(r.id)).length, m = n('member'), f = n('footing');
+  const twice = new Set(built.problems.filter((p) => p.twice).map((p) => p.ref));
+  const n = (kind) => refs.filter((r) => r.kind === kind && twice.has(r.id)).length, m = n('member'), f = n('footing');
   return [m ? t('app.paste.over', { n: m }) : '', f ? t('app.paste.over-footings', { n: f }) : ''].filter(Boolean).join(' ');
 }

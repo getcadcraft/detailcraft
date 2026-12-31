@@ -3,8 +3,7 @@
  * build.js — turns the stored model into the parts a fabricator gets. No DOM. Millimeters.
  *
  *   build(state) → { parts, bolts, welds, footings, problems, byId, infos (connection id → what its generator reports: a shear
- *                  tab's face/skew/slope, a gusset's mode, a mitre's angle and joint frame),
- *                  sameSpot (ids of the members and footings put where the same one already is, samespot.js) }
+ *                  tab's face/skew/slope, a gusset's mode, a mitre's angle and joint frame) }
  *
  * part = { id, member (stored member id or null), conn (connection id or null), type, role, ifc,
  *          name, profile (resolved), profileName, material, frame (o = the cut start; x, u, v; len = cut
@@ -358,10 +357,10 @@ export function build(state, opts = {}) {
     return { f, bars: r.bars, problems: r.problems };   // the bars of a footing are a function of the footing (kept under its text)
   });
   const twins = sameSpot(drafts, state.footings);
-  for (const id of twins) if (drafts.has(id)) problems.push({ ref: id, text: t('build.err.same-spot') });
-  for (const ft of footings) if (twins.has(ft.f.id)) ft.problems = [...ft.problems, { text: t('build.err.same-spot-footing') }];
-  for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text });
+  for (const id of twins) if (drafts.has(id)) problems.push({ ref: id, text: t('build.err.same-spot'), twice: true });   // twice: what the status bar reads (samespot.js)
+  for (const ft of footings) if (twins.has(ft.f.id)) ft.problems = [...ft.problems, { text: t('build.err.same-spot-footing'), twice: true }];
+  for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text, ...(pr.twice ? { twice: true } : {}) });
   if (cache) { cache.conns = seen; cache.parts = seenParts; cache.foot = footSeen; cache.pl = plSeen; }
   for (const p of boltLimits(state, { parts, bolts })) problems.push(p);
-  return { parts, byId, bolts, welds, footings, problems, infos, sameSpot: twins };
+  return { parts, byId, bolts, welds, footings, problems, infos };
 }
