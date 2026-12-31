@@ -7,6 +7,7 @@
  * A placed bolt is the model's loose bolt (the kind an IFC file brings in): it stays where it is, shows in 3D, in the bolt list and in the IFC export.
  * Every change is one undo step (ctx.edit); everything is stored through Model.addBolt / removeBolts / addSpotWelds / removeSpotWelds.
  */
+import { pieceKey } from './view-hidden.js';
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { readNum } from './numtext.js';
@@ -51,7 +52,7 @@ export function mountFreeUi(ctx) {
   }
   /** One click puts a spot weld on the nearest plate face. */
   function placeWeld(n) {
-    const o = opts.free, hit = snapPoint(plateShapes(ST.built.parts), n.p, o.tol);
+    const o = opts.free, off = ST.hidden.off, hit = snapPoint(plateShapes(off ? ST.built.parts.filter((p) => !off(pieceKey(p))) : ST.built.parts), n.p, o.tol);   // never on a plate that is not seen
     if (!hit) { print(tr('free.weld.off', { tol: fmt(o.tol) })); return null; }
     if ((state().spotWelds || []).some((w) => Math.hypot(w.p[0] - hit.p[0], w.p[1] - hit.p[1], w.p[2] - hit.p[2]) <= 0.5)) { print(tr('free.weld.dup')); return null; }
     const id = edit(tr('free.undo.weld'), (tx) => tx.addSpotWelds([{ p: hit.p.map(r3), on: hit.on, ...(o.spotD > 0 ? { d: o.spotD } : {}) }]));

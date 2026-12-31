@@ -2,7 +2,7 @@
 /**
  * winsel.js — window and crossing selection in the 3D view, plan and elevation (0.4 D1). No DOM.
  *
- *   selectionItems(state, built, hiddenPhases?) → [{ ref, segs: [[a, b], …] }]   (parts in hidden phases left out)   each part's box (section width × depth along its
+ *   selectionItems(state, built, hiddenPhases?, off?) → [{ ref, segs: [[a, b], …] }]   (parts in hidden phases and hidden by themselves left out)   each part's box (section width × depth along its
  *       cut length, 12 edges, mm) — members, connection plates (ref = the connection) and footings (with their bars'
  *       reach); bolts are not selected by a window
  *   windowSelect(items, project, path, mode, planes) → refs
@@ -14,6 +14,7 @@
  *              and a column cut by a plan is judged by the piece that shows.
  * Uses lasso-core.js (the shared copy) for the inside / touching tests.
  */
+import { pieceKey } from './view-hidden.js';
 import { lassoSelect } from './lasso-core.js';
 import { rolledPoint, stations } from './curve.js';
 
@@ -26,7 +27,7 @@ export function boxSegs(o, x, u, v, [x0, x1], [u0, u1], [v0, v1]) {
   return EDGES.map(([i, j]) => [k[i], k[j]]);
 }
 
-export function selectionItems(state, built, hiddenPhases = null) {
+export function selectionItems(state, built, hiddenPhases = null, off = null) {
   const items = [], byRef = new Map();
   const push = (ref, segs) => {
     const key = ref.kind + ':' + ref.id;
@@ -35,7 +36,7 @@ export function selectionItems(state, built, hiddenPhases = null) {
   };
   const shown = (ph) => !hiddenPhases || !hiddenPhases.has(ph || 1);
   for (const p of built.parts) {
-    if (!shown(p.phase)) continue;
+    if (!shown(p.phase) || off?.(pieceKey(p))) continue;
     const f = p.frame, w = p.profile.width / 2, h = p.profile.depth / 2;
     let segs;
     if (p.curve) {   // rolled (curve.js): its four corner lines along the arc and its two end rings
@@ -46,7 +47,7 @@ export function selectionItems(state, built, hiddenPhases = null) {
     push(p.member ? { kind: 'member', id: p.member } : p.stair ? { kind: 'stair', id: p.stair } : { kind: 'conn', id: p.conn }, segs);
   }
   for (const f of state.footings) {
-    if (!shown(f.phase)) continue;
+    if (!shown(f.phase) || off?.('footing:' + f.id)) continue;
     const a = (Number(f.rotation) || 0) * Math.PI / 180;
     const x = [Math.cos(a), Math.sin(a), 0], u = [-Math.sin(a), Math.cos(a), 0];
     const top = f.starters?.on ? f.top + (Number(f.starters.projection) || 0) : f.top;
@@ -54,7 +55,7 @@ export function selectionItems(state, built, hiddenPhases = null) {
   }
   // MW.1513: bars placed by hand, by their centre lines
   for (const g of built.rc?.hand || []) {
-    if (!shown(g.phase)) continue;
+    if (!shown(g.phase) || off?.('rchand:' + g.recId)) continue;
     push({ kind: 'rchand', id: g.recId }, g.polys.flatMap((p) => p.slice(1).map((q, i) => [p[i], q])));
   }
   return items;

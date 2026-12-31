@@ -228,6 +228,15 @@ $__tools = [
         <input type="text" inputmode="decimal" id="dc-vdepth" class="dc-input" data-vdepth autocomplete="off" aria-label="<?= Lang::e('page.view.depth.title') ?>">
         <span class="dc-muted"><?= Lang::e('page.view.depth.unit') ?></span>
       </span>
+      <details class="dc-menu dc-show" data-show-menu><!-- view-hidden.js -->
+        <summary class="dc-vbtn btn-icon-cc" title="<?= Lang::e('page.view.show-menu') ?>"><i class="bi bi-eye" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.show-menu') ?></span></summary>
+        <div class="dc-menu-list">
+          <button type="button" data-act="isolate" title="<?= Lang::e('page.view.isolate') ?>"><i class="bi bi-bullseye" aria-hidden="true"></i><span><?= Lang::e('page.view.isolate') ?></span></button>
+          <button type="button" data-act="hide-selection" title="<?= Lang::e('page.view.hide') ?>"><i class="bi bi-eye-slash" aria-hidden="true"></i><span><?= Lang::e('page.view.hide') ?></span></button>
+          <button type="button" data-act="show-all" title="<?= Lang::e('page.view.showall') ?>"><i class="bi bi-eye" aria-hidden="true"></i><span><?= Lang::e('page.view.showall') ?></span></button>
+          <button type="button" data-act="invert-shown" title="<?= Lang::e('page.view.invert') ?>"><i class="bi bi-circle-half" aria-hidden="true"></i><span><?= Lang::e('page.view.invert') ?></span></button>
+        </div>
+      </details>
       <button type="button" class="dc-vbtn btn-icon-cc" data-act="fit" title="<?= Lang::e('page.view.fit.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.fit') ?></span></button>
     </div>
     <canvas class="dc-canvas" data-canvas aria-label="<?= Lang::e('page.stage.canvas') ?>"></canvas>

@@ -31,6 +31,8 @@ Copies keep the phase of the part they were copied from, also when pasted into a
 
 A hidden phase is not drawn in the view, cannot be clicked or caught by a selection window, and {{key:Mod+A}} leaves it out. It is still in the bill of materials, the reports, the drawings and every export. Hiding is only for the view: it is not saved and has no undo.
 
+To hide single pieces instead of a phase, see [Show only what you need](topic:navigate-3d#show-only-what-you-need).
+
 ## Marks per phase
 
 With **Number marks per phase** on (it starts on) and parts in more than one phase, each phase is numbered on its own and its marks start with the phase number: part marks 1-b1, 2-b1, assembly marks 2-B1, footings 2-F1. Two identical beams in different phases then have different marks, because they are made and shipped at different times. With one phase in use, marks have no prefix. Turn it off to number the whole model as one, so identical pieces share a mark whatever their phase.

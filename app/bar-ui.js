@@ -102,14 +102,16 @@ export function mountBarUi(ctx) {
 
   // ---------------------------------------------------------------- picking: nodes, bar ends, concrete corners and edges, faces, planes
   function barEnds() {
-    const out = [], take = (polys) => { for (const p of polys) out.push(p[0], p[p.length - 1]); };
-    for (const it of ST.rcb?.items || []) for (const g of it.res.groups) take(g.polys);
-    for (const g of [...(ST.rcb?.hand || []), ...(ST.rcb?.loose || [])]) take(g.polys);
+    const out = [], take = (polys) => { for (const p of polys) out.push(p[0], p[p.length - 1]); }, off = ST.hidden.off;   // no snapping to what is hidden
+    for (const it of ST.rcb?.items || []) if (!off?.('rc:' + it.el.id)) for (const g of it.res.groups) take(g.polys);
+    for (const g of ST.rcb?.hand || []) if (!off?.('rchand:' + g.recId)) take(g.polys);
+    for (const g of ST.rcb?.loose || []) take(off ? g.polys.filter((_, i) => !off('rcbar:' + g.ids[i])) : g.polys);
     return out;
   }
   function concreteEdges() {
     const corners = [], edges = [];
     for (const it of ST.rcb?.items || []) {
+      if (ST.hidden.off?.('rc:' + it.el.id)) continue;
       const B = it.res.body, [a, b, c] = B.size;
       const q = (i, j, k) => add(add(add(B.o, mul(B.ex, a * i)), mul(B.ey, b * j)), mul(B.ez, c * k));
       for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) corners.push(q(i, j, k));

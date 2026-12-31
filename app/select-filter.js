@@ -2,13 +2,14 @@
 /**
  * select-filter.js — Edit › More › Select by properties: members picked by several properties at once. DOM-free; the model is only read.
  *
- *   filterMembers(state, crit, { built, marks, hidden, within }) → [member] | null
+ *   filterMembers(state, crit, { built, marks, hidden, off, within }) → [member] | null
  *       crit   { match: 'all' | 'any', types: ['beam' …], profile, material, mark: text, phases: [n], min, max: mm, locked, connected: true | false }
  *              only what is given counts; null when nothing is. A text can list several with commas, and * stands for anything ("W12*, HSS4x4*");
  *              upper and lower case are the same, but for marks (B1 and b1 can be two marks) when the model has the mark as it is written.
  *              mark: a part's own mark or its assembly's. Length: as cut (a rolled member's along its curve), or the drawn line of a member
  *              that could not be built. locked: itself or its assembly (lock.js). connected: some connection joins it
  *       hidden Set of phase numbers not shown: left out, unless the phase is one asked for
+ *       off    (key) → is a piece hidden by itself (view-hidden.js): always left out; null = none is
  *       within Set of member ids to look in (the selection); null = the whole model
  *   combine(current, found, mode) → refs   mode 'replace' | 'add' | 'remove' | 'keep' (of the selection, only what was found); anything that is
  *       not a member stays with 'add' and 'remove' and goes with the others
@@ -29,7 +30,7 @@ function fits(w, v) {
 }
 const some = (words, exact = false) => { const f = exact ? (x) => x : (x) => x.toLowerCase(), W = words.map(f); return (v) => W.some((w) => fits(w, f(v))); };
 
-export function filterMembers(state, crit = {}, { built = null, marks = null, hidden = new Set(), within = null } = {}) {
+export function filterMembers(state, crit = {}, { built = null, marks = null, hidden = new Set(), off = null, within = null } = {}) {
   const tests = [], has = (v) => v !== undefined && v !== null && v !== '';
   if (crit.types?.length) tests.push((m) => crit.types.includes(m.type));
   for (const k of ['profile', 'material']) { const w = list(crit[k]); if (w.length) { const is = some(w); tests.push((m) => is(String(m[k] || '').trim())); } }
@@ -48,7 +49,7 @@ export function filterMembers(state, crit = {}, { built = null, marks = null, hi
   if (typeof crit.locked === 'boolean') { const L = lockedIds(state); tests.push((m) => L.has(m.id) === crit.locked); }
   if (typeof crit.connected === 'boolean') { const C = new Set(state.connections.flatMap(membersOf)); tests.push((m) => C.has(m.id) === crit.connected); }
   if (!tests.length) return null;
-  const shown = (m) => !hidden.has(m.phase || 1) || !!crit.phases?.includes(m.phase || 1), hit = crit.match === 'any' ? (m) => tests.some((f) => f(m)) : (m) => tests.every((f) => f(m));
+  const shown = (m) => !off?.('member:' + m.id) && (!hidden.has(m.phase || 1) || !!crit.phases?.includes(m.phase || 1)), hit = crit.match === 'any' ? (m) => tests.some((f) => f(m)) : (m) => tests.every((f) => f(m));
   return state.members.filter((m) => shown(m) && (!within || within.has(m.id)) && hit(m));
 }
 
