@@ -14,7 +14,7 @@ const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? pro
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 const I18n = await load('i18n.js');
 I18n.init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
-const Md = await load('model.js'), { build } = await load('build.js'), { markParts, markFootings } = await load('marks.js'), { sampleModel } = await load('sample.js');
+const Md = await load('model.js'), { build } = await load('build.js'), { markParts, markFootings, asmLike } = await load('marks.js'), { sampleModel } = await load('sample.js');
 const Dw = await load('drawings.js'), Sh = await load('shop.js'), Pa = await load('paper.js'), Is = await load('issues.js');
 const Sn = await load('sheet-notes.js').catch(() => null);
 let pass = 0, fail = 0;
@@ -133,6 +133,17 @@ part('what an assembly is like does not hang on its mark', () => {
   m.change('beam', (tx) => { const id = tx.addMember({ type: 'beam', profile: 'W10x12', start: [0, -3000, 4000], end: [9000, -3000, 4000] }); tx.addMember({ type: 'plate', profile: 'PL10x100', start: [100, -3000, 4200], end: [400, -3000, 4200] }); void id; });
   const after = setOf(m), mine = after.sheets.find((s) => s.of?.includes(asm.of[0]));
   ok(mine.like === like && holding(after, 'MATCH MARK BOTH ENDS').join() === mine.id, 'the same after marks move', mine.like + ' was ' + like);
+});
+part('welds: a fingerprint goes by the ones the mark goes by', () => {
+  const { m, ids } = beams([6000, 6000]), plates = [];
+  m.change('a plate on each', (tx) => { ids.forEach((id, i) => { const y = i * 2000, p = tx.addMember({ type: 'plate', profile: 'PL10x100', position: 'middle', start: [1000, y - 100, 4260], end: [1000, y + 100, 4260], rotation: 90 }); tx.setAttach([p], id, 6); plates.push(p); }); });
+  // a weld that leaves the assembly (a brace on a gusset), on one of the two only
+  const b = build(m.state), out = { ...b, welds: [...b.welds, { ...b.welds[0], between: [ids[1], plates[0]], size: 12 }] }, k = markParts(out);
+  ok(k.assemblies.length === 1 && asmLike(out, k, ids[0]) === asmLike(out, k, ids[1]), 'it is not on the piece: one mark, one fingerprint');
+  noteOn(m, sheetOfPart(setOf(m), ids[0]), 'WELD BEFORE COATING');
+  m.change('one weld bigger', (tx) => tx.setAttach([plates[1]], ids[1], 12));
+  const after = made(m), set = setOf(m);
+  ok(asmLike(after.built, after.marks, ids[0]) !== asmLike(after.built, after.marks, ids[1]) && holding(set, 'WELD BEFORE COATING').length === 2, 'another size: two marks, and both drawings carry the note', holding(set, 'WELD BEFORE COATING').join());
 });
 part('clear of the title block and of each other', () => {
   const m = sampleModel(), asm = setOf(m).sheets.find((s) => s.kind === 'assembly'), shop = shopOf(m).sheets[0];
