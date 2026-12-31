@@ -207,7 +207,7 @@ for (const rot of [0, 90]) {
   const of = (m) => {
     const b = build(m.state), k = markParts(b);
     return { marks: sum([k.parts, k.assemblies]), sheets: sum(drawn(m, b, k).map((s) => [s.id, s.items.filter((i) => !i.ref), s.dims, s.welds, s.prints])) /* ref: what was added later beside the sheet's own drawing (detail numbers on plans, the 3D view) */, shop: sum(shop(b, k).map((s) => [s.mark, s.items])), nc: sum(b.parts.filter((p) => !Nc.ncRefusal(p)).map((p) => Nc.writeNc1(p, { mark: k.partMark.get(p.id) }))),
-      ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(0) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text), file: sum(m.state.connections) };
+      ifc: sum(writeIfc(m.state, b, Object.assign(k, { footingMark: new Map() }), Rb.bendingSchedule([]), { now: new Date(1970, 0, 1) }).replace(/'[0-9A-Za-z_$]{22}'/g, "''").replace(/DetailCraft [\d.]+/g, '')), welds: sum(Wl.weldCsv(Wl.weldRows(m.state, b, k))), kiss: sum(Ks.kissFile(m.state, b, k, { date: new Date(1969, 11, 31, 18, 0, 0) }).text), file: sum(m.state.connections) };
   };
   const sample = sampleModel(), BEFORE = {
     plain: { marks: '56e8a341023c', sheets: '1ee27778b73e', shop: '3e01da8df3d3', nc: 'ae18d338f89d', ifc: 'bbe196d54a4c', welds: '0683cfd28224', kiss: '7b5da2ebe2e4', file: 'f8b69a0c5715' },

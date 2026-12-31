@@ -16,6 +16,7 @@ import { cutListTables, plateCutTable, plateSheetTable } from './nest.js';
 import { phaseReport, reportCsv, reportSheets } from './report.js';
 import { toPdf } from './pdf.js';
 import { paperLabel } from './paper.js';
+import { localDay, localStamp } from './local-date.js';
 import { kissMetric, kissFile } from './kiss.js';
 import { revsByNumber } from './issues.js';
 import { scheduleTable } from './rebar.js';
@@ -38,11 +39,12 @@ export function mountExports(ctx) {
     if (!ctx.built.parts.length && !ctx.model.state.footings.length && !ctx.rcb.items.length && !ctx.rcb.loose.length && !ctx.rcb.hand.length) { print(tr('app.export.nothing')); return; }
     const schema = await pickIfcSchema(o);
     if (!schema) return;
-    let txt = writeIfc(ctx.model.state, ctx.built, ctx.marks, ctx.schedule, {});
+    const now = new Date();
+    let txt = writeIfc(ctx.model.state, ctx.built, ctx.marks, ctx.schedule, { now });
     if (schema !== 'IFC4') {
       const r = await exportInSchema(txt, schema);
       if (r.refused) { print(tr('ifc.schema.refused', { why: r.problems[0] ? r.problems[0].text : '' })); return; }
-      txt = r.text;
+      txt = r.text.replace(/^(FILE_NAME\('(?:[^']|'')*',')[^']*/m, (all, name) => name + localStamp(now));   // the move to 4.3 writes the header again, with the UTC time
       print(tr('ifc.schema.exported', { version: tr('ifc.schema.43'), file: safeName() + '.ifc' }) + (r.n ? ' ' + tr('ifc.schema.problems', { n: r.n }) + ' ' + noteLines(r, 3).join(' ') : ''));
       download(safeName() + '.ifc', txt, 'application/x-step');
       return;
@@ -173,7 +175,7 @@ export function mountExports(ctx) {
   }
   async function exportReportPdf() {
     const rep = phaseReport(ctx.model.state, ctx.built, ctx.marks, ctx.schedule);
-    const pages = reportSheets(rep, { paper: ctx.settings.paper, model: ctx.model.state.name, date: new Date().toISOString().slice(0, 10) });
+    const pages = reportSheets(rep, { paper: ctx.settings.paper, model: ctx.model.state.name, date: localDay() });
     const { bytes, missing } = await toPdf(pages, { title: tr('rep.title') });
     download(safeName() + ' ' + tr('rep.file') + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
     print(tr('rep.saved.pdf', { n: pages.length, paper: paperLabel(ctx.settings.paper) }) + (missing ? ' ' + tr('app.pdf.missing', { n: missing }) : ''));

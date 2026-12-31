@@ -25,7 +25,7 @@ Bolts placed one by one, or read from an IFC file, get a detail too ({{ui:Bolted
 
 **One label for a pair.** On an assembly drawing, plates that stand at the same place, such as a stiffener on each side of the web, share one label and one weld symbol; the notes count the places.
 
-Each sheet has a title block with the drawing number, the scale, the model name, the date, the sheet number with the sheet size, and the model ref: a code made from the saved model, so a print can be matched to the model it came from.
+Each sheet has a title block with the drawing number, the scale, the model name, the date, the sheet number with the sheet size, and the model ref: a code made from the saved model, so a print can be matched to the model it came from. The date is the day the drawings are made, by your computer's clock and time zone; the revision table keeps the day of each issue. Shop drawings, concrete drawings, PDF reports and the headers of DWG, IFC and KISS files go by the same clock.
 
 ## How the dimensions are written
 

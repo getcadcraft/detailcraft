@@ -325,7 +325,7 @@ export function framePanel(host) {
     return tables;
   }
   function exportPdf() {
-    const today = new Date().toISOString().slice(0, 10);
+    const d = new Date(), two = (n) => String(n).padStart(2, '0'), today = d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());   // the day where the person is
     const { bytes, missing } = reportPdf(tablesNow(), { title: t('frame.ui.report-title'), sub: [result.frame.model.name, today].filter(Boolean).join('   '), page: (n, of) => t('frame.ui.page', { n, of }), continued: t('frame.ui.continued') });
     host.download(host.fileName() + '-analysis.pdf', bytes, 'application/pdf');
     host.print(missing ? t('frame.ui.pdf-missing', { n: missing }) : t('frame.ui.pdf-done'));

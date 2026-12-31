@@ -10,6 +10,7 @@ import { drawingSet } from './drawings.js';
 import { toPdf } from './pdf.js';
 import { t as tr } from './i18n.js';
 import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey } from './paper.js';
+import { localDay, clockAsUtc } from './local-date.js';
 import { sheetStatus, planIssue } from './issues.js';
 import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
@@ -21,7 +22,7 @@ import { MAX_SHIFT, sigOf, spaceAt } from './dim-adjust.js';
 export function mountDrawings(ctx) {
   const { ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm } = ctx;
 
-  function makeDrawings(paper = ctx.settings.paper, titleBlock = null) { return drawingSet(ctx.model.state, ctx.built, ctx.marks, { date: (titleBlock?.use && titleBlock.date) || new Date().toISOString().slice(0, 10), paper, block: ctx.settings.block, asmDims: ctx.settings.asmDims, dims: ctx.settings.dims, titleBlock, office: ctx.settings.office }); }
+  function makeDrawings(paper = ctx.settings.paper, titleBlock = null) { return drawingSet(ctx.model.state, ctx.built, ctx.marks, { date: (titleBlock?.use && titleBlock.date) || localDay(), paper, block: ctx.settings.block, asmDims: ctx.settings.asmDims, dims: ctx.settings.dims, titleBlock, office: ctx.settings.office }); }
   /** The whole set as one PDF and its download: the drawings dialog's "all sheets" button, and the export set's entry (exportSet). */
   async function saveSetPdf(set) {
     const { bytes, missing } = await toPdf(set.sheets, { title: tr('app.dwg.pdf-title', { name: ctx.model.state.name }) });
@@ -87,7 +88,7 @@ export function mountDrawings(ctx) {
     ui.issueAll.disabled = !n;
   }
   function issueSheets(ids) {
-    const date = new Date().toISOString().slice(0, 10);
+    const date = localDay();
     const list = planIssue(ctx.dwgSet.sheets, ctx.model.state.issues, ids, { date, note: ui.issueNote.value });
     if (!list.length) return;
     if (!edit(tr('issue.undo'), (tx) => { tx.addIssues(list); tx.keepMarks(keptFrom(ctx.marks, ctx.model.state.footings, ctx.dwgSet.sheets.filter((s) => list.some((x) => x.sheet === s.id)))); })) return;   // an issued mark stays
@@ -123,7 +124,7 @@ export function mountDrawings(ctx) {
       catch { print(tr('dwg.nowriter')); return null; }
     }
     const version = f.slice(4), notes = [];
-    const files = sheets.map((sh) => { const r = dwgWriter.writeDwg(sheetModel(sh, { title: sh.title, layers }), { version }); notes.push(...r.report.notes); return { name: name(sh), data: r.bytes }; });
+    const files = sheets.map((sh) => { const r = dwgWriter.writeDwg(sheetModel(sh, { title: sh.title, layers }), { version, created: clockAsUtc() }); notes.push(...r.report.notes); return { name: name(sh), data: r.bytes }; });
     return { files, notes };
   }
   const latin1 = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0) & 255);
@@ -164,7 +165,7 @@ export function mountDrawings(ctx) {
   }
   /** (Re)makes the set: one sheet per part mark, on the chosen sheet size. Opens on the part's own mark, else on sheet `at`. */
   function fillShop(partId, at) {
-    const date = new Date().toISOString().slice(0, 10);
+    const date = localDay();
     const first = new Map(); for (const w of ctx.built.welds) if (!w.site) for (const id of w.between) if (!first.has(id)) first.set(id, w);
     const weld = (part) => { const w = first.get(part.id); return w ? tr('app.shop.weld' + weldKey(w), ftin() ? { ...weldSays(w), size: sizeText(w.size), s: tenthText(w.groove?.depth || 0), e: tenthText(w.groove?.throat || 0) } : weldSays(w)) : ''; };
     const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, office: ctx.settings.office, issues: ctx.model.state.issues, dims: ctx.settings.dims, edits: ctx.model.state.dimEdits, weld });
@@ -198,7 +199,7 @@ export function mountDrawings(ctx) {
     all.textContent = tr('issue.all', { n }); all.disabled = !n;
   }
   function issueShop(ids) {
-    const date = new Date().toISOString().slice(0, 10);
+    const date = localDay();
     const list = planIssue(shopSheets, ctx.model.state.issues, ids, { date, note: shopIssue('note').value });
     if (!list.length) return;
     if (!edit(tr('issue.undo'), (tx) => { tx.addIssues(list); tx.keepMarks(keptFrom(ctx.marks, ctx.model.state.footings, shopSheets.filter((s) => list.some((x) => x.sheet === s.id)))); })) return;   // an issued part keeps its mark
