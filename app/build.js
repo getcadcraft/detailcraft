@@ -30,6 +30,7 @@ import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMom
 import { boltCode, underCode, boltLimits } from './bolt-limits.js';   // AISC 360 bolt spacing and edges, where AISC applies
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
+import { endNeeds, shortMembers } from './short-member.js';   // members shorter than the connections at their ends need
 import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
 import { t } from './i18n.js';
 import { outlineArea } from './plate.js';   // FX.852: plates with any outline
@@ -140,7 +141,7 @@ export function build(state, opts = {}) {
     const cids = new Set(state.connections.map((c) => c.id));
     for (const id of [...cache.cver.keys()]) if (!cids.has(id)) { cache.cver.delete(id); cache.ctext.delete(id); }
   }
-  const plates = [], worldHoles = [], holeConn = [], connBolts = [], welds = [], infos = new Map();
+  const plates = [], worldHoles = [], holeConn = [], connBolts = [], welds = [], needs = [], infos = new Map();
   // 0.11 PERF.36: what drilled each part, as one short token per generator result (a kept result keeps its serial, so its holes are the same holes):
   // a part's key compares these instead of the JSON of every hole in every part on every edit. A result that is never kept (a gusset) gives its holes' text.
   const holeSrc = cache ? new Map() : null;
@@ -177,6 +178,7 @@ export function build(state, opts = {}) {
     const main = drafts.get(mainOf(c));
     connBolts.push(...r.bolts.map((b) => ({ ...b, phase: main?.m.phase || 1 })));
     welds.push(...r.welds);
+    needs.push(...(r.needs ||= endNeeds(c, r, drafts, code, state.profiles)));   // kept with the result
   }
 
 
@@ -358,5 +360,6 @@ export function build(state, opts = {}) {
   for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text });
   if (cache) { cache.conns = seen; cache.parts = seenParts; cache.foot = footSeen; cache.pl = plSeen; }
   for (const p of boltLimits(state, { parts, bolts })) problems.push(p);
+  for (const p of shortMembers(needs, drafts, byId)) problems.push(p);
   return { parts, byId, bolts, welds, footings, problems, infos };
 }
