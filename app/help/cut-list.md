@@ -22,7 +22,8 @@ These are kept in this browser, like the other [settings](topic:settings).
 
 ## How it nests
 
-- Every beam, column, brace, stair stringer and clip angle, by part mark and count; plates are cut from sheet and are not nested; they are listed under {{ui:Plates to cut}} with their true area and weight (see [Plates of any shape](topic:shaped-plates)).
+- Every beam, column, brace, stair stringer and clip angle, by part mark and count. Plates are not cut from bars: they are listed under {{ui:Plates to cut}} with their true area and weight (see [Plates of any shape](topic:shaped-plates)), and {{ui:Plate sheets}} lays their blanks on sheets.
+- Grating (platform decks, stair treads and landings) is bought to size, not cut from plate: it is not under {{ui:Plates to cut}} and not on the {{ui:Plate sheets}}. Its marks, sizes and weights are in the {{ui:Bill of materials}}.
 - Each profile and material on its own.
 - Longest pieces first, each into the first bar it fits; a new bar starts as the longest stock length. Then every bar is bought as the shortest stock length that still takes its cuts.
 - Each cut takes the kerf (none after a cut that ends exactly at the bar's end); each bar loses the end trim.
@@ -49,4 +50,4 @@ The list says where a splice goes, not how it is made. Design the weld, and have
 
 {{ui:Download CSV}} saves the tables as `<name> cut list.csv`.
 
-DetailCraft does not nest plates into sheets, and does not mix profiles or materials on a bar.
+DetailCraft does not mix profiles or materials on a bar, or thicknesses or materials on a plate sheet. A shaped plate takes its whole blank on a sheet, the rectangle it fits in.

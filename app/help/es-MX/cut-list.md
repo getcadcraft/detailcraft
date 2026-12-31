@@ -20,7 +20,8 @@ Estos valores se guardan en este navegador, como las demás [configuraciones](to
 
 ## Cómo acomoda
 
-- Cada viga, columna, contraviento y zanca de escalera, por marca de pieza y cantidad; las placas se cortan de lámina y no se acomodan aquí.
+- Cada viga, columna, contraviento y zanca de escalera, por marca de pieza y cantidad. Las placas no se cortan de barras: aparecen en {{ui:Placas por cortar}} y sus bloques en bruto se acomodan en {{ui:Hojas de placa}}.
+- Las rejillas (cubiertas de plataformas, peldaños y descansos) se compran a la medida, no se cortan de placa: no aparecen en {{ui:Placas por cortar}} ni en {{ui:Hojas de placa}}. Sus marcas, medidas y pesos están en la {{ui:Lista de materiales}}.
 - Cada perfil y material por separado.
 - Primero las piezas más largas, cada una en la primera barra donde quepa; una barra nueva empieza con la longitud comercial más larga. Después, cada barra se compra con la longitud comercial más corta que aún alcance para sus cortes.
 - Cada corte ocupa el espesor de sierra (ninguno después de un corte que termina exactamente en el extremo de la barra); cada barra pierde el recorte de extremo.
@@ -33,4 +34,4 @@ Estos valores se guardan en este navegador, como las demás [configuraciones](to
 
 {{ui:Descargar CSV}} guarda ambas tablas como `<name> cut list.csv`.
 
-DetailCraft no acomoda placas en láminas, y no mezcla perfiles ni materiales en una barra.
+DetailCraft no mezcla perfiles ni materiales en una barra, ni espesores ni materiales en una hoja. Una placa con forma ocupa en la hoja todo su bloque en bruto, el rectángulo en el que cabe.

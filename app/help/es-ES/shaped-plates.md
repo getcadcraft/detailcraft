@@ -40,7 +40,7 @@ Seleccione las piezas ({{key:Shift}}+clic), fije la {{ui:Soldadura en ángulo (m
 - {{ui:Plano de taller}}: la forma real con sus esquinas numeradas, cotas, una tabla de puntos con radios y las posiciones de los taladros.
 - {{ui:Archivos NC}}: el archivo DSTV lleva el contorno real, los arcos por su radio y los recortes como contornos interiores.
 - {{ui:Salida}} › {{ui:Más}} › {{ui:Archivos de corte (DXF)}}: un DXF por marca de chapa a tamaño real, en milímetros, con las capas OUTLINE, CUTOUTS y HOLES y nada más.
-- La pestaña {{ui:Lista de corte}} lista las chapas en {{ui:Chapas por cortar}}. Las chapas no se anidan en hojas.
+- La pestaña {{ui:Lista de corte}} lista las chapas en {{ui:Chapas por cortar}}. {{ui:Chapas de placas}}, debajo, coloca en una chapa la pieza en bruto de cada placa (el rectángulo en el que cabe), no su forma real.
 
 Compruebe los archivos NC y DXF en su programa de corte antes de cortar.
 
