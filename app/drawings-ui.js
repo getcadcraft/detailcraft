@@ -150,7 +150,7 @@ export function mountDrawings(ctx) {
   });
 
   // ---- shop drawing dialog ----
-  let shopSheets = null, shopList = null, shopMark = '';
+  let shopSheets = null, shopList = null, shopMark = '', shopOff = '';
   function openShop() {
     if (!ctx.built.parts.length) { print(tr('app.dwg.nothing')); return; }
     const part = selectedPart();
@@ -168,7 +168,8 @@ export function mountDrawings(ctx) {
     const first = new Map(); for (const w of ctx.built.welds) if (!w.site) for (const id of w.between) if (!first.has(id)) first.set(id, w);
     const weld = (part) => { const w = first.get(part.id); return w ? tr('app.shop.weld' + weldKey(w), ftin() ? { ...weldSays(w), size: sizeText(w.size), s: tenthText(w.groove?.depth || 0), e: tenthText(w.groove?.throat || 0) } : weldSays(w)) : ''; };
     const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, office: ctx.settings.office, issues: ctx.model.state.issues, dims: ctx.settings.dims, edits: ctx.model.state.dimEdits, weld });
-    if (!set.sheets.length) { print(tr('app.dwg.empty')); return false; }
+    shopOff = set.off ? tr('app.shop.off-steel', { marks: set.off.join(', ') }) : '';
+    if (!set.sheets.length) { print(shopOff || tr('app.dwg.empty')); return false; }
     shopSheets = set.sheets;
     const own = partId ? shopSheets.findIndex((s) => s.ids.includes(partId)) : -1;
     const st = sheetStatus(shopSheets, ctx.model.state.issues), tag = (s) => { const x = st.get(s.id); return !x.issued ? '' : x.changed ? ' ' + tr('issue.tag.changed', { rev: x.rev }) : ' ' + tr('issue.tag.rev', { rev: x.rev }); };
@@ -183,7 +184,7 @@ export function mountDrawings(ctx) {
     const s = shopSheets[Number(ui.shopSheet.value)] || shopSheets[0];
     shopList = s; shopMark = s.mark;
     ui.shopH.textContent = tr('app.shop.title', { mark: shopMark });
-    ui.shopNote.textContent = tr(ftin() ? 'shop.note.ft' : 'shop.note', { part: plateText(s.profileName) + ' x ' + (ftin() ? lenText(s.length) : mm(s.length)), n: s.count, paper: paperLabel(s.paper) });
+    ui.shopNote.textContent = tr(ftin() ? 'shop.note.ft' : 'shop.note', { part: plateText(s.profileName) + ' x ' + (ftin() ? lenText(s.length) : mm(s.length)), n: s.count, paper: paperLabel(s.paper) }) + (shopOff && ' ' + shopOff);
     syncShopIssue();
   }
   // ---- issuing part drawings: the same log, letters and rule as the drawing set's sheets (issues.js) ----

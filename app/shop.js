@@ -16,7 +16,8 @@
  * A plate with an outline (FX.852): the true shape with its corners numbered, the corner positions chained along the bottom
  * and up the right side from the lower left corner, a point table (X, Y, edge radius), hole positions, cutouts.
  *
- *   shopSet(built, marks, info) → { sheets: [one sheet per part mark, with .mark and .partId], refused: [marks] }
+ *   shopSet(built, marks, info) → { sheets: [one sheet per part mark, with .mark and .partId], refused: [marks], off?: [marks] }
+ * `off` (only when there are any): those of them refused for a hole or a cope that is not on the steel (on-steel.js).
  * makes the whole set at once, as the GA drawings are made: one sheet per mark, not per piece, in the marks' order.
  * A rolled part (curve.js) is drawn as cut, straight and at its developed length, with notes to roll it by.
  * Long parts are drawn with the length at one scale and the depth at a larger one when the depth would
@@ -32,6 +33,7 @@ import { rowH, rowV } from './dimrows.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
 import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
 import { holeSize, slotDir, slotReach, slotRing, wallOf } from './slot.js';
+import { steelRefusal } from './on-steel.js';
 import { endX } from './geom.js';
 import { endCutNotes } from './end-cut.js';
 import { unroll } from './saddle.js';   // a round tube cut to sit on another
@@ -56,7 +58,7 @@ const HOLES_IN_LEG = { web: 'shopdwg.holes.leg-up', bottom: 'shopdwg.holes.leg-f
 export function shopRefusal(part) {
   if (!part) return t('shopdwg.err.select');
   if (part.bought) return t('nc.refusal.bought', { profile: part.profileName });
-  if (['I', 'C', 'L', 'RHS', 'CHS', 'PL'].includes(part.profile.kind)) return null;
+  if (['I', 'C', 'L', 'RHS', 'CHS', 'PL'].includes(part.profile.kind)) return steelRefusal(part);   // on-steel.js: a hole or a cope that is not on the steel
   return t('shopdwg.err.kind', { profile: part.profileName });
 }
 
@@ -609,5 +611,6 @@ export function shopSet(built, marks, info = {}) {
       .map((q, n) => ({ ...q, id: id + ':t' + (n + 1), number: q.name, title: t('shopdwg.tpl.title', { mark: r.mark, end: t('shopdwg.end.' + q.template.end) }), rev, partMarks: [r.mark], mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: own.length }));
     return [own, ...tpls];
   }).flat();
-  return { sheets, refused };
+  const off = rows.filter((r) => refused.includes(r.mark) && !byId.get(r.ids[0]).bought && steelRefusal(byId.get(r.ids[0]))).map((r) => r.mark);
+  return { sheets, refused, ...(off.length ? { off } : {}) };
 }

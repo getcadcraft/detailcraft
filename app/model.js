@@ -120,6 +120,7 @@ export const VERSION_FORMED = 8;       // (8: 5-7 are the hand-bar versions abov
 export const VERSION_CUT = 9;          // GH.10, GH.31: written only when a cope's long cut runs at an angle, a tube end is saddle cut or an end is cut plumb or at an angle: an older build would cut it level or square, or drop it
 const usesRules = (rc) => /"rule":/.test(JSON.stringify((rc && rc.elements) || []));
 export const MAX_PHASE = 999;
+export const HOLE_D_MAX = 200;   // the widest hole that is taken
 export const MEMBER_TYPES = ['beam', 'column', 'brace', 'plate'];
 export const MATERIALS = ['A992', 'A36', 'A572 Gr 50', 'A500 Gr C', 'S235', 'S275', 'S355'];
 const UNDO_DEPTH = 200;
@@ -1259,7 +1260,7 @@ export function importLossText(losses) {
 function cleanHole(h) {
   if (!h || !['web', 'top', 'bottom', 'plate'].includes(h.face)) return null;
   const x = Number(h.x), y = Number(h.y), d = Number(h.d);
-  if (![x, y, d].every(Number.isFinite) || d <= 0 || d > 200 || Math.abs(x) > 1e6 || Math.abs(y) > 1e4) return null;
+  if (![x, y, d].every(Number.isFinite) || d <= 0 || d > HOLE_D_MAX || Math.abs(x) > 1e6 || Math.abs(y) > 1e4) return null;
   const out = { face: h.face, x, y, d };
   const cone = cleanCone(h.cone);   // FX.1154: optional; a cone that does not fit this hole is dropped, never kept
   const slot = cleanSlot(h.slot);

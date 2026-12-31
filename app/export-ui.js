@@ -8,7 +8,7 @@ import { t as tr } from './i18n.js';
 import { writeIfc } from './ifc.js';
 import { IFC_CHOICES, exportInSchema, lastChoice, noteLines, rememberChoice } from './ifc/export-schema.js';
 import { ncRefusal, writeNc1, markOutlines } from './nc1.js';
-import { cutFiles } from './cutfile.js';   // FX.852: DXF cutting files of the plates
+import { cutFiles, cutRefused } from './cutfile.js';   // FX.852: DXF cutting files of the plates
 import { zip } from './zip.js';
 import { bomTables } from './marks.js';
 import { sectionsCsv, toCsv } from './csv.js';
@@ -89,7 +89,7 @@ export function mountExports(ctx) {
   /** The marks of grating: bought to size, so no file cuts it. */
   const boughtMarks = () => ctx.marks.parts.filter((r) => ctx.built.byId.get(r.ids[0]).bought).map((r) => r.mark);
   /** What the person is told about the marks with no file, with no plate outlines and with no part mark in it. */
-  const ncNotes = (made) => [['skipped3', made.skipped], ['bought', made.bought], ['unmarked', made.unmarked], ['unsigned', made.unsigned]].map(([k, marks]) => (marks?.length ? ' ' + tr('app.export.nc.' + k, { marks: marks.join(', ') }) : '')).join('');
+  const ncNotes = (made) => [['skipped4', made.skipped], ['bought', made.bought], ['unmarked', made.unmarked], ['unsigned', made.unsigned]].map(([k, marks]) => (marks?.length ? ' ' + tr('app.export.nc.' + k, { marks: marks.join(', ') }) : '')).join('');
   // 0.8 round 3 (EG.40): "Send NC to a machine…". Studio's desktop shell offers `window.ccSendToMachine({ app, kind, files: [{ name, bytes }], note }) → Promise<{ ok, sent, error? }>`
   // (the dialog that picks the machine, studio_PART_3) and the bridge `cadcraftDesktop.machines`; without both the button stays hidden. Files are uploaded, never started from here.
   const machinesReady = () => !!(window.ccSendToMachine && window.cadcraftDesktop && window.cadcraftDesktop.machines);
@@ -149,10 +149,11 @@ export function mountExports(ctx) {
   }
   /** FX.852: one DXF per plate mark, the true outline and holes at full size, zipped. */
   function exportCutDxf() {
-    const files = cutFiles(ctx.built, ctx.marks);
-    if (!files.length) { print(tr('app.export.cutdxf.none') + ncNotes({ bought: boughtMarks() })); return; }
+    const files = cutFiles(ctx.built, ctx.marks), off = cutRefused(ctx.built, ctx.marks);
+    const notes = ncNotes({ bought: boughtMarks() }) + (off.length ? ' ' + tr('app.export.cutdxf.off', { marks: off.join(', ') }) : '');
+    if (!files.length) { print(off.length ? notes.trim() : tr('app.export.cutdxf.none') + notes); return; }
     download(safeName() + ' DXF.zip', new Blob([zip(files)], { type: 'application/zip' }));
-    print(tr('app.export.cutdxf.done', { n: files.length }) + ncNotes({ bought: boughtMarks() }));
+    print(tr('app.export.cutdxf.done', { n: files.length }) + notes);
   }
   function exportBom() {
     const t = bomTables(ctx.marks, ctx.built.bolts);

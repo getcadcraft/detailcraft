@@ -12,7 +12,7 @@ DetailCraft escribe un archivo NC DSTV (`.nc1`) por cada marca de pieza, para pe
 1. Vacíe primero la pestaña {{ui:Problemas}}: una conexión que no se pudo construir no añade agujeros.
 2. Guarde el modelo ({{key:Mod+S}}), para que los archivos NC coincidan con un modelo guardado.
 3. Elija {{ui:Archivos NC}} en el grupo {{ui:Salida}}.
-4. El navegador descarga `<name> NC.zip`. La barra de estado indica cuántos archivos contiene y muestra las marcas que no ha escrito (una cantonera o un tubo redondo con recorte).
+4. El navegador descarga `<name> NC.zip`. La barra de estado indica cuántos archivos contiene y muestra las marcas que no ha escrito (una cantonera o un tubo redondo con recorte, o una pieza con un taladro o un recorte que no se puede hacer como está dibujado).
 
 Dentro del zip, cada archivo lleva el nombre de su marca de pieza: `b1.nc1`, `c1.nc1`, `p1.nc1` … El zip no está comprimido y se abre con cualquier utilidad de zip.
 
@@ -48,6 +48,7 @@ Una máquina que no puede marcar debería saltarse estos bloques; pruebe antes u
 - Contornos marcados en lo que no sea un perfil en I, y ángulos de sierra distintos de a escuadra. La preparación de bordes para soldar de una placa se escribe con el ángulo y la distancia de la norma y como texto de cabecera; un agujero avellanado es un agujero simple con una línea de texto en la cabecera ([Preparación de bordes para soldar](topic:weld-preparation)).
 - Rejillas de tableros, peldaños y descansillos: se compran a medida, no se cortan de placa. Sus marcas aparecen en la barra de estado, aquí y con los archivos DXF de corte.
 - Agujeros alargados (DetailCraft solo tiene agujeros redondos).
+- Una pieza con un agujero que no queda entero sobre su acero, o un recorte que no deja nada: no hay archivo NC, plano de taller ni archivo de corte DXF. Vea [Taladros y cortes que no están sobre el acero](topic:holes-and-copes).
 
 ## Comprobar antes de mecanizar
 

@@ -34,7 +34,14 @@ Los ángulos y los tubos redondos todavía no admiten agujeros: su cuadro {{ui:A
 En la vista 3D los agujeros se dibujan como tapones oscuros, no cortados a través del acero. Son agujeros reales en los archivos NC, en los planos de taller y en la exportación IFC.
 :::
 
-Un agujero cuya x está más allá de cualquiera de los extremos de la pieza aparece en la pestaña {{ui:Problemas}} como "un agujero está fuera del extremo de la pieza".
+## Agujeros y despatines que no están sobre el acero
+
+Un agujero debe quedar completo sobre la cara que perfora: dentro de los extremos, dentro del peralte del alma o del ancho del patín o de la placa, y libre de cualquier recorte o hueco. Un despatín debe dejar acero: tiene menos profundidad que el peralte de la pieza y menos longitud que la pieza, contando un despatín que quede enfrente o en el otro extremo.
+
+- {{ui:Agregar agujero}} agrega un agujero que se sale y lo dice; quítelo con su × o cambie el perfil. Un diámetro de más de 200 mm no agrega nada.
+- {{ui:Agregar despatín}} no agrega un despatín demasiado profundo o demasiado largo, y dice el límite.
+- La pestaña {{ui:Problemas}} nombra la pieza: "un agujero está fuera del extremo de la pieza" cuando el centro del agujero pasa de un extremo, y si no "un agujero no queda completo sobre el acero" o "un recorte no cabe". Esto incluye los agujeros de las conexiones y las escaleras, y un perfil cambiado bajo un agujero o un despatín.
+- Mientras no se corrija, la pieza no tiene plano de taller, archivo NC ni archivo de corte DXF. Los planos de ensamble y de escalera no dibujan ese agujero o despatín y lo dicen en una nota.
 
 ## Agregar un despatín
 

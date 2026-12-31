@@ -24,6 +24,7 @@
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
 import { getProfile, missesSteel } from './profiles.js';
+import { offSteel, unfitCopes } from './on-steel.js';
 import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tube's end on another round tube
 import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMoment, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
@@ -340,6 +341,8 @@ export function build(state, opts = {}) {
     }
     for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: p.role + ' ' + (p.name || '') }) });
     if (p.member && p.holes.some((h) => !h.conn && missesSteel(p.profile, h))) problems.push({ ref: p.member, text: t('build.err.hole-face', { part: p.role + ' ' + (p.name || ''), profile: p.profileName }) });
+    if (offSteel(p).some((h) => h.x >= -0.5 && h.x <= p.length + 0.5)) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-steel', { part: p.role + ' ' + (p.name || '') }) });   // one whose middle is past an end is named above
+    if (unfitCopes(p).length) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.cope-fit', { part: p.role + ' ' + (p.name || '') }) });
   }
   const footSeen = cache ? new Map() : null;
   const footings = state.footings.map((f) => {
