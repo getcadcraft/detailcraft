@@ -23,7 +23,7 @@
  * point of its section box between its end faces (length = overall length, its smallest x is 0), and `part.endCuts`
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
-import { getProfile, missesSteel } from './profiles.js';
+import { getProfile, missesSteel, PL_MAX_T, PL_MAX_W } from './profiles.js';
 import { offSteel, unfitCopes } from './on-steel.js';
 import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tube's end on another round tube
 import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
@@ -55,6 +55,12 @@ const CONN_BUILDERS = {
   gusset: (c, parts, conns) => buildGusset(c, { parts, conns }),
   mitre: (c, parts) => buildMitre(c, { parts }),
 };
+
+/** A connection with a plate of a size that is no plate (an older file, or settings that add up past the limit) is not built, and says so. */
+function buildable(r, custom) {
+  const bad = r.plates?.find((p) => !getProfile(p.profileName, custom));
+  return bad ? { problems: [t('build.err.plate-size', { name: bad.profileName, maxT: PL_MAX_T, maxW: PL_MAX_W })] } : r;
+}
 
 const SAME = 0.1;   // mm: two connections' holes or bolts in one place
 /**
@@ -149,7 +155,7 @@ export function build(state, opts = {}) {
       ck = c.id + '#' + code + cv + '#' + membersOf(c).map((id) => cache.mver.get(id) ?? '-').join(',');
       r = cache.conns.get(ck);
     }
-    if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
+    if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? buildable(underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)), state.profiles) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
     if (ck) { seen.set(ck, r); if (!cache.rsn.has(r)) cache.rsn.set(r, ++cache.n); }
     for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates });
     if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false });
