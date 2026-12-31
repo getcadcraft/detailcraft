@@ -71,7 +71,7 @@ export function shortMembers(needs, drafts, byId) {
     const f = drafts.get(id).frame, L = part.length, from = { start: dot(sub(part.start, f.o), f.x) };
     from.end = from.start + L;
     const most = (list, k) => Math.max(0, ...list.map((q) => q[k]));
-    const need = (end, face) => Math.max(most(both[end], 'weld'), ...both[end].filter((q) => face in q.faces).map((q) => Math.abs(q.faces[face] - from[end])));
+    const need = (end, face) => Math.max(most(both[end], 'weld'), ...both[end].filter((q) => face in q.faces).map((q) => (end === 'start' ? 1 : -1) * (q.faces[face] - from[end])));   // under 0: a hole past the end, which build.js lists
     // [needed, there is, the message]. The welds go all round, so of an end cut at an angle the shortest side counts
     const side = part.endCuts ? Math.max(0, Math.min(...part.profile.loops[0].map(([u, v]) => endX(part, 'end', u, v) - endX(part, 'start', u, v)))) : L;
     const tests = [[most(both.start, 'weld') + most(both.end, 'weld'), side, side < L - TOL ? 'build.err.member-short-side' : 'build.err.member-short']];

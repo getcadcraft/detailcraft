@@ -134,6 +134,22 @@ for (const [name, a, b, need] of TWO) for (const [left, flagged] of [[need - 0.4
   ok(!shorts(B, b.m.state, b.id).length, 'and longer: quiet');
 }
 
+// ---- beams of ordinary length, level, sloped and skewed, with a joint at both ends: quiet ----
+{
+  let made = 0; const loud = [];
+  for (const [t1, p1] of [PLATE, TAB, SEAT, ['clipangle', {}], ['clipangle', { webWeld: 1 }], ['moment', {}]]) for (const slope of [0, 10, 25, 40]) for (const skew of [0, 15, 35]) for (const X of [1500, 6000]) {
+    const { m, id } = scene((tx) => {
+      const y = X * Math.tan(skew * Math.PI / 180), z = 4000 + X * Math.tan(slope * Math.PI / 180), c = col(tx), d = tx.addMember({ type: 'column', profile: 'W14x90', material: 'S355', start: [X, y, 0], end: [X, y, 12000] }), r = bm(tx, [0, 0, 4000], [X, y, z]);
+      for (const [end, column] of [['start', c], ['end', d]]) tx.addConnection({ type: t1, beam: r, end, column, params: p1 });
+      return r;
+    });
+    const b = build(m.state);
+    if (b.parts.some((p) => p.conn)) made++;
+    if (shorts(b, m.state, id).length) loud.push([t1, slope, skew, X].join(' '));
+  }
+  ok(made > 50 && !loud.length, 'beams 1.5 and 6 m long are quiet', made + ' made; ' + loud.join(', '));
+}
+
 // ---- results kept between builds say the same, and a purlin or a member with no connection is let be ----
 {
   const { m, id } = both(TAB, PLATE, 3000), cache = {}, far = m.state.members.find((x) => x.id === id).end[0];
