@@ -91,7 +91,7 @@ export function stairGeometry(s, profileOf) {
       start: P(mid, s.width / 2, i * r - s.tread.t / 2), end: P(mid, -s.width / 2, i * r - s.tread.t / 2), rotation: 0, position: 'middle', attachTo: 'stringerL' });
   }
   const welds = [];
-  for (let i = 1; i <= treads; i++) for (const sg of ['stringerL', 'stringerR']) welds.push({ between: [sg, 'tread' + i], size: Math.min(6, s.tread.t), length: 2 * depth, where: t('stair.weld.where') });
+  for (let i = 1; i <= treads; i++) for (const sg of ['stringerL', 'stringerR']) welds.push({ between: [sg, 'tread' + i], size: Math.min(6, s.tread.t), length: 2 * depth, where: t('stair.weld.where'), both: true });
   // checks (starting values, not design)
   if (r > 178 + 1e-6 || r < 102 - 1e-6) problems.push({ code: 'riser', text: 'stair.prob.riser', fills: { r: Math.round(r * 10) / 10 } });
   if (g + 1e-6 < 279) problems.push({ code: 'going', text: 'stair.prob.going', fills: { g } });

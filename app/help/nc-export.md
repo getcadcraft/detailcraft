@@ -48,6 +48,7 @@ A machine that cannot mark should skip these blocks; try one file on yours first
 - Holes in round tubes (DetailCraft does not make any).
 - A part with a hole on a face its section does not have, for example a top flange hole left on a beam whose profile was changed to an angle: no NC file, so the hole is never drilled in another face. The {{ui:Problems}} tab says which part; remove the hole and add it again.
 - Marked outlines on anything but an I-shape, and saw angles other than square. A plate's weld edge preparation is written as the standard's angle and distance and as header text; a countersunk hole is a plain hole with a header text line ([Weld edge preparation](topic:weld-preparation)).
+- Grating decks, treads and landings: they are bought to size, not cut from plate. Their marks are listed in the status bar, here and with the DXF cutting files.
 - Slotted holes (DetailCraft has round holes only).
 
 ## Check before machining

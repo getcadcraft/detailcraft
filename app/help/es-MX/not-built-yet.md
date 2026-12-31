@@ -48,7 +48,7 @@ DetailCraft construye siete conexiones: una cartela de contraviento (vea [Cartel
 
 | Todavía no | En su lugar, hoy |
 |---|---|
-| Verificaciones de diseño más allá de secciones I de acero: tubos, ángulos, canales, perfiles soldados, piezas esbeltas o de clase 4, torsión, conexiones; concreto: esbeltez por desplome, torsión, detallado sísmico, losas y muros | La pestaña {{ui:Análisis}} verifica secciones I de acero según AISC 360 o EN 1993-1-1 ([Verificar miembros de acero según un código de diseño](topic:design-checks)); lo demás queda marcado como "no verificado"; un ingeniero revisa todo |
+| Verificaciones de diseño más allá de secciones I y tubos de acero: ángulos, canales, perfiles soldados, piezas esbeltas o de clase 4, torsión, conexiones; concreto: esbeltez por desplome, torsión, detallado sísmico, losas y muros | La pestaña {{ui:Análisis}} verifica secciones I y tubos de acero según AISC 360 o EN 1993-1-1 ([Verificar miembros de acero según un código de diseño](topic:design-checks)); lo demás queda marcado como "no verificado"; un ingeniero revisa todo |
 | Análisis de pandeo, vibración | El segundo orden es solo P-Delta (elástico); no hay análisis de pandeo (modal, espectro de respuesta, historia en el tiempo y empuje lateral están en la pestaña Análisis) |
 | Verificaciones de diseño que un ingeniero haya revisado | Son una ayuda hasta entonces: verifique dos o tres miembros a mano o en el software de su ingeniero antes de confiar en ellas |
 | Cargas de piso, viento y nieve generadas por usted a partir de áreas | Coloque las cargas en las piezas a mano, en kN/m o kN |
