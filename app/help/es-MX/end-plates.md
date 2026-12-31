@@ -80,6 +80,7 @@ La conexión se construye igual, pero estas aparecen debajo de ella y en la pest
 - Agujeros que entran en el alma de la columna o en su filete, o que salen del ala de la columna.
 - Una placa más ancha que el ala de la columna, o (en un alma) más ancha que el espacio entre las alas; alas de viga que no caben entre ellas.
 - Una fila de pernos demasiado cerca de un ala de viga, o un gramil demasiado cerrado para el alma de la viga y su soldadura.
+- Un diámetro de perno de 0, un agujero más pequeño que su perno, pernos en el mismo lugar o una soldadura de filete de 0 (vea [Solución de problemas](topic:troubleshooting)).
 
 ## Soldaduras de ranura en los patines de la viga
 

@@ -2,7 +2,7 @@
 title: Añadir placas de base y barras de anclaje
 summary: Coloque una placa de base soldada con cuatro barras de anclaje bajo un pilar, defina sus dimensiones y cópiela a cada pilar similar.
 keywords: placa de base, placa base, barras de anclaje, pernos de anclaje, pernos de sujeción, base de pilar, pernos de cimentación, similar
-from: 182c7528
+from: 1e5cdf81
 ---
 
 Una unión con placa de base coloca una placa bajo el pilar, acorta el pilar en el espesor de la placa, suelda ambos entre sí y añade cuatro barras de anclaje que atraviesan orificios de la placa.
@@ -62,7 +62,7 @@ Las cuatro opciones están desactivadas en una placa de base nueva y en las plac
 
 La Tabla 2.3 de Design Guide 1 también recomienda el agujero de la barra en la placa: 1-5/16 in. para una barra de ¾ in., 1-9/16 in. para ⅞ in., 1-13/16 in. para 1 in. DetailCraft no cambia el tamaño del agujero que usted indique.
 
-También aparecen avisos cuando los agujeros de las barras están a menos de 1.2 × el diámetro del agujero del borde de la placa, cuando las barras caen dentro del contorno del pilar o cuando la placa es más pequeña que el pilar.
+También aparecen avisos cuando los agujeros de las barras están a menos de 1.2 × el diámetro del agujero del borde de la placa, cuando las barras caen dentro del contorno del pilar o cuando la placa es más pequeña que el pilar. También se avisa de un diámetro de barra de 0, un agujero más pequeño que su barra, barras más juntas que el diámetro de una barra o de su agujero, y una soldadura en ángulo de 0.
 
 ## Copiarla a pilares similares
 

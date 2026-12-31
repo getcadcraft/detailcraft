@@ -80,6 +80,7 @@ La unión se construye igualmente, pero estos avisos aparecen bajo ella y en la 
 - Agujeros que entran en el alma del pilar o en su acuerdo, o fuera del ala del pilar.
 - Una placa más ancha que el ala del pilar o (en un alma) más ancha que el espacio entre las alas; alas de viga que no caben entre ellas.
 - Una fila de tornillos demasiado cerca de un ala de viga, o un gramil demasiado estrecho para el alma de la viga y su soldadura.
+- Un diámetro de tornillo de 0, un agujero más pequeño que su tornillo, tornillos en el mismo sitio o una soldadura en ángulo de 0 (vea [Solución de problemas](topic:troubleshooting)).
 
 ## Soldaduras a tope en las alas de la viga
 

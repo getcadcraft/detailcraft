@@ -35,6 +35,7 @@ En una cartela de cortante, la tabla empieza por la resistencia del grupo de tor
 - Al levantarse, la soldadura del pilar a la placa base, el agarre de las barras de anclaje en el hormigón, y las barras a tracción y cortante a la vez.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
 - Un tubo ranurado sobre una cartela, o atornillado a ella con una chapa en su extremo.
+- Una unión con un diámetro de tornillo o de barra de 0, un agujero más pequeño que su tornillo o su barra, dos de ellos en el mismo sitio, o una soldadura sin tamaño (0 o PENDIENTE). Dice "no comprobado" y nombra lo que no se comprobó; una fila por encima de 1 sigue sin cumplir.
 
 ## Valores EN
 

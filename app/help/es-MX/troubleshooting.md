@@ -95,6 +95,8 @@ Seleccione la conexión existente para cambiarla, o bórrela primero.
 
 Las advertencias no impiden construir una conexión o una zapata; piden que la revise. Las de borde y espaciamiento usan los mínimos de la tabla 3.3 de EN 1993-1-8 (borde 1.2 × agujero, paso 2.2 × agujero, gramil 2.4 × agujero). Si su proyecto usa otras reglas, la advertencia puede no aplicar; DetailCraft no diseña conexiones.
 
+Sea cual sea el código de diseño, DetailCraft también advierte de lo que ningún taller puede hacer: un diámetro de perno o de ancla menor que 1 mm (0, o pulgadas escritas como milímetros), un agujero más pequeño que su perno o su ancla, dos o más pernos en el mismo lugar (un paso o un gramil de 0), anclas más juntas que el diámetro de un ancla o de su agujero, y una soldadura de filete menor que 1 mm. La conexión se construye igual con los números escritos, y sus planos y listas los muestran: corríjalos antes de emitir nada. Un archivo guardado con un número así se abre sin cambios y lo muestra en la lista. La [revisión EN de conexiones](topic:connection-checks) no da por buena una conexión así. No se advierte de un agujero mucho más grande que su perno.
+
 "un agujero está fuera del extremo de la pieza" significa que la x de un agujero es menor que 0 o mayor que la longitud de corte. Recuerde que x se mide desde el inicio del corte, después de que las conexiones recortan la pieza.
 
 ## Se rechazan los cambios en zapatas

@@ -28,6 +28,7 @@ import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tu
 import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMoment, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
 import { boltCode, underCode, boltLimits } from './bolt-limits.js';   // AISC 360 bolt spacing and edges, where AISC applies
+import { misfits } from './bolt-fit.js';   // bolts, holes and welds that cannot be made as they are set
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
 import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
@@ -157,7 +158,8 @@ export function build(state, opts = {}) {
     if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? buildable(underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)), state.profiles) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
     if (ck) { seen.set(ck, r); if (!cache.rsn.has(r)) cache.rsn.set(r, ++cache.n); }
     for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates });
-    if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false });
+    if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false, misfit: 'weldSize' });
+    for (const q of (r.misfits ||= misfits(c, r))) problems.push({ ref: c.id, text: t(q.key, q.fills), hard: false, misfit: q.why });   // kept with the result; misfit: what joint-check.js leaves open
     if (r.info) infos.set(c.id, r.info);
     if (!r.plates) continue;
     for (const s of r.setbacks) { const d = drafts.get(s.member); if (d) d.setback[s.end] = Math.max(d.setback[s.end], s.by); }
