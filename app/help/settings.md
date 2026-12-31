@@ -3,7 +3,7 @@ title: DetailCraft settings
 summary: Start new members as US or European shapes, set how far Duplicate moves a copy, choose whether copies bring their connections, and show or hide bolts in the 3D view.
 section: reference
 order: 5
-keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by
+keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by, sheet set-up, save settings, load settings, export settings, import settings, share settings, colleague, office standard
 ---
 
 Open {{ui:Settings}} with the gear in the app bar or {{key:Mod+,}}. The first tab, {{ui:DetailCraft}}, holds the settings that belong to this app; {{ui:General}} holds the ones every CadCraft app shares (theme, toolbar, panels). DetailCraft's settings exist only in the app: you change them here, they take effect at once, and this browser remembers them. They are not saved in your model file.
@@ -55,6 +55,28 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 ## Your office
 
 **Office name**, **Address** (three lines) and **Drawn by**: printed in the title block of general-arrangement, assembly and shop drawings. Fill in the ones you want; the others are left out. See [General-arrangement and assembly drawings](topic:drawings#put-your-office-on-the-title-block).
+
+## Give your sheet set-up to a colleague
+
+{{ui:Sheet set-up file}} puts the settings about your sheets in one small file, so that an office does not type them again on every computer.
+
+1. Choose {{ui:Save sheet set-up}}. The file is named `DetailCraft sheet set-up.json`. Rename it if you like, and send it as you send any file.
+2. On the other computer, open {{ui:Settings}}, tab {{ui:DetailCraft}}, and choose {{ui:Load sheet set-up…}}. ({{ui:Open}} is for models and does not take this file.)
+3. Read the list: each setting that differs, with its value now and the value in the file. Nothing has changed yet. Choose {{ui:Use this set-up}} to take all of it, or {{ui:Cancel}}. Closing Settings is a no as well.
+
+In the file are the sheet size, the place of the title block, all the settings of how drawings are dimensioned, the units on the drawings and lists, the layer names of the DWG and DXF files, the names of ASTM bars, the shape codes of the bending schedule, and your office's name and address.
+
+Not in the file:
+
+- **Drawn by**. Each person types their own, and loading a file leaves it alone.
+- Anything about the open model: its name, its parts, its sheet issues or the dimensions you moved on one drawing.
+- The other settings of this page, such as the steel of new members, the 3D view, KISS and NC files, and the stock lengths of the cut list.
+
+To go back, choose {{ui:Put the earlier set-up back}}. It is there after a set-up was loaded, until you close or reload the app, and goes back one file. A setting you have changed by hand since then keeps your change. To keep your own set-up for longer, save it to a file before you load another.
+
+The office's name and address go together: a file that has them replaces all four lines, and a file without them leaves yours. A value this version does not know is left as it is on your computer and named, and an entry that is not a sheet setting is left out and counted. A file that is not a sheet set-up, or that comes from a newer version of the format, is refused and changes nothing.
+
+Sheets are made again with the new settings, so sheets you have already issued can show as changed, as after any change to these settings by hand.
 
 ## Rebar
 

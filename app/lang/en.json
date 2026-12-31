@@ -508,6 +508,41 @@
   "set.office.address-line": "Address line {n}",
   "set.office.drawn": "Drawn by",
   "set.office.hint": "Printed in the title block of the sheets that Drawings and Shop drawing make. Kept in this browser, not in the model.",
+  "set.setup.legend": "Sheet set-up file",
+  "set.setup.save": "Save sheet set-up",
+  "set.setup.load": "Load sheet set-up…",
+  "set.setup.use": "Use this set-up",
+  "set.setup.cancel": "Cancel",
+  "set.setup.back": "Put the earlier set-up back",
+  "set.setup.hint": "The drawing settings in one small file, for a colleague or another computer: sheet size, title block, dimensions, units, layer names, rebar names, and your office's name and address. “Drawn by” stays out of it: each person types their own.",
+  "set.setup.file": "DetailCraft sheet set-up",
+  "set.setup.saved": "Saved the sheet set-up: {file}",
+  "set.setup.ask": {
+    "one": "“{file}” changes {n} setting. Nothing changes until you choose Use this set-up.",
+    "other": "“{file}” changes {n} settings. Nothing changes until you choose Use this set-up."
+  },
+  "set.setup.redraw": "Every sheet is then made again with them, so sheets already issued can show as changed.",
+  "set.setup.change": "{what}: now “{from}”, then “{to}”.",
+  "set.setup.same": "“{file}” has nothing to change here.",
+  "set.setup.bad": "Left as they are, because this version does not know the value in the file: {list}.",
+  "set.setup.unknown": {
+    "one": "{n} entry of the file is not a sheet setting of this version and was left out.",
+    "other": "{n} entries of the file are not sheet settings of this version and were left out."
+  },
+  "set.setup.done": {
+    "one": "Sheet set-up loaded: {n} setting changed.",
+    "other": "Sheet set-up loaded: {n} settings changed."
+  },
+  "set.setup.back-done": {
+    "one": "{n} setting is back as it was before the file.",
+    "other": "{n} settings are back as they were before the file."
+  },
+  "set.setup.not": "“{file}” is not a DetailCraft sheet set-up. Nothing was changed.",
+  "set.setup.newer": "“{file}” is from a newer DetailCraft. Nothing was changed: update DetailCraft to load it.",
+  "set.setup.on": "on",
+  "set.setup.off": "off",
+  "set.setup.empty": "(empty)",
+  "set.setup.office": "Office name and address",
   "dwg.paper.label": "Sheet size",
   "dwg.paper.title": "Sheet size: the drawings are made again on it",
   "dwg.paper.set": "Drawings and shop drawings now go on {paper}.",

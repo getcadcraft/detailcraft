@@ -15,6 +15,7 @@
  *   [data-assistants-settings]   Settings › Assistants (0.4 X.12): host.js mounts it (AGENTS-SPEC §7)
  *   barNames ASTM bars as #5 (imperial) or #16 (soft metric) · shapeCodes bending schedule codes dc / aci / bs8666 (D9)
  *   paper    sheet size for drawings and shop drawings (paper.js keys; default A3; the select is filled by detailcraft.js)
+ *   [data-sheet-setup]   the settings about sheets saved to a file and loaded from one (sheet-setup-ui.js)
  */
 ?>
 <fieldset data-sec-group="edit" data-sec-group-label="<?= Lang::e('set.group.edit') ?>" class="shell-set" data-dc-settings>
@@ -151,6 +152,24 @@
     <input type="text" id="dc-set-drawn" class="field-cc dc-set-text" name="dcOfficeDrawn" maxlength="40" autocomplete="off">
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.office.hint') ?></p>
+</fieldset>
+<fieldset data-sec-group="output" class="shell-set">
+  <legend><?= Lang::e('set.setup.legend') ?></legend>
+  <div class="shell-env" data-sheet-setup>
+    <div class="shell-env-row">
+      <button type="button" class="btn-line btn-sm-cc" data-setup-save><i class="bi bi-box-arrow-up" aria-hidden="true"></i> <?= Lang::e('set.setup.save') ?></button>
+      <button type="button" class="btn-line btn-sm-cc" data-setup-load><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> <?= Lang::e('set.setup.load') ?></button>
+      <button type="button" class="btn-line btn-sm-cc" data-setup-back hidden><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <?= Lang::e('set.setup.back') ?></button>
+      <input type="file" accept=".json,application/json" data-setup-file hidden>
+    </div>
+    <p class="shell-hint-text" data-setup-says role="status" aria-live="polite"></p>
+    <ul class="dc-msgs" data-setup-list hidden></ul>
+    <div class="shell-env-row" data-setup-ask hidden>
+      <button type="button" class="btn-plot btn-sm-cc" data-setup-use><?= Lang::e('set.setup.use') ?></button>
+      <button type="button" class="btn-line btn-sm-cc" data-setup-cancel><?= Lang::e('set.setup.cancel') ?></button>
+    </div>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.setup.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.rebar.legend') ?></legend>
