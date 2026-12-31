@@ -97,6 +97,12 @@ Clash checks, constructability checks, the analysis and the IFC and USD files st
 
 A model with a curved member can be opened only in a version of DetailCraft that has this feature: an older one says the file comes from a newer version and leaves it alone.
 
+## The same member twice
+
+A member placed exactly where the same one already is (the same section between the same ends, also when you clicked the ends the other way round) is not refused: you may want to move it next. But both are counted in the weights, the lists and the exports. After the Column, Beam, Brace and Plate tools, and after pasting, the status bar says "1 member now sits exactly on members already there". {{ui:Problems}} lists the one that comes last in the model until one of the two is moved or deleted, however it was placed.
+
+Only the same section in the same place is found this way. A member of another size, or one that covers only part of the other, is found by the [clash check](topic:clash-check) when you run it. Stairs and concrete members put twice in one place are not found.
+
 ## Delete a member
 
 Select it and press {{key:Delete}} or {{key:Backspace}}, or choose {{ui:Delete}}. Connections on it go too. {{key:Mod+Z}} brings everything back.

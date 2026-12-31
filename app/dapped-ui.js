@@ -9,11 +9,11 @@
  */
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
-import { readNum } from './numtext.js';
+import { readNum, readCount } from './numtext.js';
 import { BAR_SETS, BARS } from './rebar.js';
 import { starOf } from './unit-prefs.js';
 import { hosted } from './rc/placed.js';
-import { dappedDefaults, cleanDapped, checkDapped, dappedDrawing, num, shown, toShown, fromShown, MARKS, RANGE } from './dapped.js';
+import { dappedDefaults, cleanDapped, checkDapped, dappedDrawing, num, shown, toShown, fromShown, MARKS, RANGE, COUNTS } from './dapped.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); for (const k of kids) if (k != null) e.append(k); return e; };
@@ -93,7 +93,8 @@ export function mountDapped(app) {
     const N = (key, kind) => {
       const i = el('input', { type: 'text', className: 'dc-input dc-num', value: kind ? num(de[key], kind, u) : String(de[key]), autocomplete: 'off', spellcheck: false, dataset: { dappedIn: key } });
       i.addEventListener('change', () => {
-        const r = readNum(i.value);
+        const r = (COUNTS.has(key) ? readCount : readNum)(i.value);
+        if (r.code === 'count') { i.setAttribute('aria-invalid', 'true'); app.print(t('calc.err.count', { text: r.text })); return; }
         const v = r.ok ? (kind ? fromShown(r.value, kind, u) : r.value) : NaN, [lo, hi] = RANGE[key];
         if (!(v >= lo - 1e-9 && v <= hi + 1e-9) || (key === 'dn' && v >= de.h) || (key === 'h' && v <= rec.dn)) { i.setAttribute('aria-invalid', 'true'); app.print(t('app.num.bad')); return; }
         i.removeAttribute('aria-invalid');

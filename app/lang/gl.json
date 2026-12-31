@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "o modelo está baleiro",
   "app.bar.select-none": "Non seleccionar nada (Esc)",
   "app.bar.select-none.why": "non hai nada seleccionado",
-  "app.bar.counts": "{parts} pezas · {bolts} parafusos · aceiro {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · aceiro {steel} kg",
+  "app.count.parts": {
+    "one": "{n} peza",
+    "other": "{n} pezas"
+  },
+  "app.count.bolts": {
+    "one": "{n} parafuso",
+    "other": "{n} parafusos"
+  },
   "app.bar.counts.rebar": "· armadura {rebar} kg",
   "app.tool.how.beam": "Prema en dúas interseccións da cuadrícula para a viga.",
   "app.tool.how.brace": "Prema nos dous extremos do contraventamento (o alzado facilítao).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} lugares."
   },
-  "sheet.holes": "{n} furados Ø{d} en {mark}.",
+  "sheet.holes": {
+    "one": "{n} furado Ø{d} en {mark}.",
+    "other": "{n} furados Ø{d} en {mark}."
+  },
   "sheet.holes.each": "{n} furados Ø{d} en cada {mark}.",
   "sheet.dims-from": "Cotas desde o inicio do conxunto (o extremo esquerdo da vista frontal).",
   "prof.source.param": "Paramétrico (segundo as súas dimensións)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Barras e os seus cortes",
   "nest.summary": "Resumo",
   "nest.note": "Vigas, piares, diagonais e largueiros por marca de peza, cortados de barras de cada perfil e material: primeiro as pezas máis longas na primeira barra onde caben, e logo cada barra comprada como a lonxitude de existencia máis curta que admita os seus cortes. Cada corte consume a largura da serra; cada barra perde o recorte dos extremos. Un retallo de polo menos a lonxitude de conservación volve á existencia; o máis curto é refugallo. As placas córtanse da chapa e dispóñense abaixo.",
-  "cons.prob.access": "Conexión {conn}: {n} parafusos non se poden apertar desde o lado de {side}: {part} está a {free} mm do parafuso e un casquillo precisa {need} mm.",
+  "cons.prob.access": {
+    "one": "Conexión {conn}: {n} parafuso non se pode apertar desde o lado de {side}: {part} está a {free} mm do parafuso e un casquillo precisa {need} mm.",
+    "other": "Conexión {conn}: {n} parafusos non se poden apertar desde o lado de {side}: {part} está a {free} mm do parafuso e un casquillo precisa {need} mm."
+  },
   "cons.prob.bolts": "Conexión {conn}: parafusos a {spacing} mm de distancia son demasiado próximos para que un casquillo sobre un non toque o seguinte ({need} mm necesarios para parafusos de {d} mm).",
-  "cons.prob.weld": "{n} conexións ({conns}): un cordón de ángulo de {size} mm sobre material de {t} mm está fóra de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} conexión ({conns}): un cordón de ángulo de {size} mm sobre material de {t} mm está fóra de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} conexións ({conns}): un cordón de ángulo de {size} mm sobre material de {t} mm está fóra de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Peza {member}: un extremo superior aberto dun perfil hueco deixa entrar a choiva. Tápeo ou dálle un desaugadoiro, ou peche o tubo.",
   "problems.src.constructability": "Constructibilidade",
   "cons.prob.water-closed": "Peza {member}: un perfil hueco pechado polos dous extremos necesita un respiradoiro e un orificio de drenaxe, como piden a galvanización en quente e a presión do quentamento.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Laxe",
   "rc.kind.wall": "Muro",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} barras, {fails} problemas.",
+  "rc.ref": {
+    "one": "{name}: {bars} barras, {n} problema.",
+    "other": "{name}: {bars} barras, {n} problemas."
+  },
   "rc.ref.loose": "Barra {bar}, marca {mark}, lida dun ficheiro (en {host}).",
   "rc.props.loose": "Barra lida dun ficheiro",
   "rc.add.title": "Engadir pola cuadrícula",
@@ -4006,7 +4026,10 @@
   "rc.sheets.pdf-all": "Todas as follas en PDF",
   "rc.sheets.pdf-title": "{name}: armado",
   "rc.sheets.file": "armado",
-  "rc.sheets.saved": "{n} follas de armado gardadas en PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} folla de armado gardada en PDF.",
+    "other": "{n} follas de armado gardadas en PDF."
+  },
   "rc.sheet.title": "armado",
   "rc.sheet.sub": "{kind}, detallado segundo {code}. Para comprobación por un enxeñeiro.",
   "rc.sheet.view.elevation": "Alzado {scale}",

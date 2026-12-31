@@ -9,9 +9,13 @@ import { t as tr } from './i18n.js';
 import { nodeName } from './model.js';
 import { stairGeometry } from './stair.js';
 import { getProfile, plateName } from './profiles.js';
+import { sameSpotText } from './samespot.js';
 
 export function mountPlace(ctx) {
   const { ST, opts, print, edit, setTool } = ctx;
+
+  /** A blank and the warning when what was just placed stands where the same piece already is, else nothing. */
+  const over = (kind, id) => { const s = sameSpotText(ST.built, [{ kind, id }]); return s && ' ' + s; };
 
   // ---- placing ----
   function placeAt(n) {
@@ -46,13 +50,13 @@ export function mountPlace(ctx) {
       if (!top) { print(tr('app.place.column.no-level', { level: n.level })); return; }
       const o = opts.column;
       const id = edit(tr('app.undo.place.column'), (tx) => tx.addMember({ type: 'column', profile: o.profile, material: o.material, position: o.position, rotation: o.rotation, start: n.p, end: [n.p[0], n.p[1], top.z], phase: ST.curPhase }));
-      if (id) print(tr('app.place.column.done', { profile: o.profile, gy: n.gy, gx: n.gx, level: n.level, top: top.name }));
+      if (id) print(tr('app.place.column.done', { profile: o.profile, gy: n.gy, gx: n.gx, level: n.level, top: top.name }) + over('member', id));
       return;
     }
     if (ST.tool === 'footing') {
       const o = opts.footing;
       const id = edit(tr('app.undo.place.footing'), (tx) => tx.addFooting({ x: n.p[0], y: n.p[1], top: n.p[2], L: o.L, B: o.B, H: o.H, concrete: o.concrete, mat: o.mat, starters: o.starters, phase: ST.curPhase }));
-      if (id) print(tr('app.place.footing.done', { l: ctx.mm(o.L), b: ctx.mm(o.B), h: ctx.mm(o.H), gy: n.gy, gx: n.gx }));
+      if (id) print(tr('app.place.footing.done', { l: ctx.mm(o.L), b: ctx.mm(o.B), h: ctx.mm(o.H), gy: n.gy, gx: n.gx }) + over('footing', id));
       return;
     }
     if (ST.tool === 'stair') {
@@ -87,7 +91,7 @@ export function mountPlace(ctx) {
     const o = opts[ST.tool];
     const profile = ST.tool === 'plate' ? plateName(o.t, o.w) : o.profile;
     const id = edit(tr('app.undo.place.' + ST.tool), (tx) => tx.addMember({ type: ST.tool, profile, material: o.material, position: o.position, rotation: o.rotation, start: a, end: b, phase: ST.curPhase }));
-    if (id) print(tr('app.place.done.' + ST.tool, { profile, from: nodeName(ST.model.state, a), to: nodeName(ST.model.state, b) }));
+    if (id) print(tr('app.place.done.' + ST.tool, { profile, from: nodeName(ST.model.state, a), to: nodeName(ST.model.state, b) }) + over('member', id));
   }
 
   return { placeAt, placeLine };

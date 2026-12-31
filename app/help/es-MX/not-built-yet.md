@@ -2,7 +2,7 @@
 title: Lo que todavía no está desarrollado
 summary: Lo que esta versión temprana de DetailCraft todavía no puede hacer, y qué hacer en su lugar hoy.
 keywords: límites, limitaciones, faltantes, hoja de ruta, no compatible, próximamente, planeado, solución alterna, pendiente
-from: 393f9673
+from: 20b506d8
 ---
 
 DetailCraft es una versión temprana. Esta página enumera lo que todavía no hace, para que pueda planear alrededor de ello. Nada aquí es una promesa de fecha.
@@ -48,7 +48,7 @@ DetailCraft construye siete conexiones: una cartela de contraviento (vea [Cartel
 
 | Todavía no | En su lugar, hoy |
 |---|---|
-| Verificaciones de diseño más allá de secciones I y tubos de acero: ángulos, canales, perfiles soldados, piezas esbeltas o de clase 4, torsión, conexiones; concreto: esbeltez por desplome, torsión, detallado sísmico, losas y muros | La pestaña {{ui:Análisis}} verifica secciones I y tubos de acero según AISC 360 o EN 1993-1-1 ([Verificar miembros de acero según un código de diseño](topic:design-checks)); lo demás queda marcado como "no verificado"; un ingeniero revisa todo |
+| Verificaciones de diseño más allá de secciones I y tubos de acero: ángulos, canales, perfiles soldados con el Eurocódigo o con atiesadores, patines desiguales o peralte variable, piezas esbeltas a flexión, tubos de pared esbelta, piezas de clase 4, torsión, conexiones; concreto: esbeltez por desplome, torsión, detallado sísmico, losas y muros | La pestaña {{ui:Análisis}} verifica secciones I y tubos de acero según AISC 360 o EN 1993-1-1 ([Verificar miembros de acero según un código de diseño](topic:design-checks)); lo demás queda marcado como "no verificado"; un ingeniero revisa todo |
 | Análisis de pandeo, vibración | El segundo orden es solo P-Delta (elástico); no hay análisis de pandeo (modal, espectro de respuesta, historia en el tiempo y empuje lateral están en la pestaña Análisis) |
 | Verificaciones de diseño que un ingeniero haya revisado | Son una ayuda hasta entonces: verifique dos o tres miembros a mano o en el software de su ingeniero antes de confiar en ellas |
 | Cargas de piso, viento y nieve generadas por usted a partir de áreas | Coloque las cargas en las piezas a mano, en kN/m o kN |

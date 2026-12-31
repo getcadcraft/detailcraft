@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "das Modell ist leer",
   "app.bar.select-none": "Auswahl aufheben (Esc)",
   "app.bar.select-none.why": "nichts ist gewählt",
-  "app.bar.counts": "{parts} Bauteile · {bolts} Schrauben · Stahl {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · Stahl {steel} kg",
+  "app.count.parts": {
+    "one": "{n} Bauteil",
+    "other": "{n} Bauteile"
+  },
+  "app.count.bolts": {
+    "one": "{n} Schraube",
+    "other": "{n} Schrauben"
+  },
   "app.bar.counts.rebar": "· Bewehrung {rebar} kg",
   "app.tool.how.beam": "Zwei Rasterschnittpunkte für den Träger anklicken.",
   "app.tool.how.brace": "Die beiden Enden der Aussteifung anklicken (in der Ansicht geht das leicht).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} Stellen."
   },
-  "sheet.holes": "{n} Bohrungen Ø{d} in {mark}.",
+  "sheet.holes": {
+    "one": "{n} Bohrung Ø{d} in {mark}.",
+    "other": "{n} Bohrungen Ø{d} in {mark}."
+  },
   "sheet.holes.each": "{n} Bohrungen Ø{d} in jeder {mark}.",
   "sheet.dims-from": "Maße ab Anfang der Baugruppe (linkes Ende der Vorderansicht).",
   "prof.source.param": "Parametrisch (aus seinen Maßen)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Stäbe und ihre Zuschnitte",
   "nest.summary": "Zusammenfassung",
   "nest.note": "Träger, Stützen, Verbände und Wangen nach Positionsnummer, aus Stangen jedes Profils und Werkstoffs geschnitten: die längsten Teile zuerst in die erste Stange, in die sie passen, dann jede Stange als kürzeste Lagerlänge, die ihre Schnitte aufnimmt. Jeder Schnitt nimmt die Sägefuge, jede Stange verliert den Randschnitt. Ein Rest mindestens in Restlänge geht zurück ins Lager, kürzerer ist Verschnitt. Platten werden aus Tafeln geschnitten und unten ausgelegt.",
-  "cons.prob.access": "Anschluss {conn}: {n} Schrauben lassen sich von der Seite {side} nicht anziehen: {part} ist {free} mm von der Schraube entfernt, eine Nuss braucht {need} mm.",
+  "cons.prob.access": {
+    "one": "Anschluss {conn}: {n} Schraube lässt sich von der Seite {side} nicht anziehen: {part} ist {free} mm von der Schraube entfernt, eine Nuss braucht {need} mm.",
+    "other": "Anschluss {conn}: {n} Schrauben lassen sich von der Seite {side} nicht anziehen: {part} ist {free} mm von der Schraube entfernt, eine Nuss braucht {need} mm."
+  },
   "cons.prob.bolts": "Anschluss {conn}: Schrauben mit {spacing} mm Abstand liegen zu eng, damit eine Nuss über einer Schraube die nächste nicht berührt ({need} mm nötig bei Schrauben von {d} mm).",
-  "cons.prob.weld": "{n} Anschlüsse ({conns}): Eine Kehlnaht von {size} mm auf {t} mm Material liegt außerhalb von {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} Anschluss ({conns}): Eine Kehlnaht von {size} mm auf {t} mm Material liegt außerhalb von {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} Anschlüsse ({conns}): Eine Kehlnaht von {size} mm auf {t} mm Material liegt außerhalb von {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Stab {member}: Ein offenes oberes Ende eines Hohlprofils lässt Regen eindringen. Verschließen, mit einer Entwässerung versehen oder das Rohr schließen.",
   "problems.src.constructability": "Ausführbarkeit",
   "cons.prob.water-closed": "Stab {member}: Ein an beiden Enden geschlossenes Hohlprofil braucht eine Entlüftungs- und eine Entwässerungsbohrung, wie Feuerverzinken und der Druck beim Erwärmen es verlangen.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Decke",
   "rc.kind.wall": "Wand",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} Stäbe, {fails} Probleme.",
+  "rc.ref": {
+    "one": "{name}: {bars} Stäbe, {n} Problem.",
+    "other": "{name}: {bars} Stäbe, {n} Probleme."
+  },
   "rc.ref.loose": "Stab {bar}, Positionsnummer {mark}, aus einer Datei gelesen (in {host}).",
   "rc.props.loose": "Aus einer Datei gelesener Stab",
   "rc.add.title": "Nach Raster hinzufügen",
@@ -3955,7 +3975,10 @@
   "rc.sheets.pdf-all": "Alle Blätter als PDF",
   "rc.sheets.pdf-title": "{name}: Bewehrung",
   "rc.sheets.file": "Bewehrung",
-  "rc.sheets.saved": "{n} Bewehrungsblätter als PDF gespeichert.",
+  "rc.sheets.saved": {
+    "one": "{n} Bewehrungsblatt als PDF gespeichert.",
+    "other": "{n} Bewehrungsblätter als PDF gespeichert."
+  },
   "rc.sheet.title": "Bewehrung",
   "rc.sheet.sub": "{kind}, detailliert nach {code}. Zur Prüfung durch einen Ingenieur.",
   "rc.sheet.view.elevation": "Ansicht {scale}",

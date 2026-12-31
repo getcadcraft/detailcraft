@@ -246,6 +246,8 @@
     "calc.err.char": "Refusing a typed calculation such as 4+7/16 (0.6 DF.3). {text} = the character typed, {pos} = its place, 1 = first.",
     "cons.prob.access": "{side} = head or nut; {part} = the part in the way; lengths in mm.",
     "cons.prob.weld": "{which} = min or max: the smallest or largest fillet size the clause allows; {conns} = a list of connection ids.",
+    "rc.ref": "{n} = the number of problems, {bars} = the number of bars.",
+    "app.bar.counts": "{parts} and {bolts} = the texts app.count.parts and app.count.bolts, each with its number.",
     "cons.prob.water": "Problem text. {member} = member id.",
     "frm.summary": "{pieces} = count, {metres} = total length.",
     "frm.stock.title": "{bars} = stock lengths to buy, {waste} = percent.",
@@ -290,6 +292,8 @@
     "erect.col.start": "Column head: minute the lift starts.",
     "erect.file": "Part of the saved file's name, after the model name.",
     "calc.err.function": "abs, round, ceil, floor are the function names to type: keep them as they are.",
+    "calc.err.count": "Refusing a fraction in a box that counts things (bolt rows, bars, plates). {text} = what was typed.",
+    "model.err.count": "{name} = the box's label, e.g. Bars along L.",
     "what.and": "Joins two counts, e.g. \"3 members and 2 footings\". Keep the spaces.",
     "xf.mirror.grid": "A grid line in a list; {label} is the line's label such as A or 3.",
     "xf.rotate.middle.short": "Fills {about} in xf.done.rotate.",
@@ -450,7 +454,7 @@
     "other": "{n} connections join moved members to ones that stayed: check them in Problems."
   },
   "xf.note.detached": {
-    "one": "1 member was detached from its rack or platform.",
+    "one": "{n} member was detached from its rack or platform.",
     "other": "{n} members were detached from their rack or platform."
   },
   "xf.undo.hint": "Ctrl+Z undoes it.",
@@ -496,7 +500,7 @@
   "conn.role.seat": "Seat angle",
   "conn.role.top-angle": "Top angle",
   "conn.warn.seat-edge": "{what}: an edge distance of {e} is less than {min}.",
-  "conn.warn.seat-flange": "The bolts in the beam's flange: a gauge of {g} on a {bf} flange leaves too little edge or spacing.",
+  "conn.warn.seat-flange": "The bolts in the beam's flange: a gauge of {g} on a flange of {bf} leaves too little edge or spacing.",
   "conn.warn.seat-col": "The seat's gauge {g} does not fit the column's {bf} flange: too near its edge or its web fillet.",
   "conn.err.seat-girder": "A seated connection is made to a column, not to a girder.",
   "sheet.field.seat": "Seated connections",
@@ -508,6 +512,41 @@
   "set.office.address-line": "Address line {n}",
   "set.office.drawn": "Drawn by",
   "set.office.hint": "Printed in the title block of the sheets that Drawings and Shop drawing make. Kept in this browser, not in the model.",
+  "set.setup.legend": "Sheet set-up file",
+  "set.setup.save": "Save sheet set-up",
+  "set.setup.load": "Load sheet set-up…",
+  "set.setup.use": "Use this set-up",
+  "set.setup.cancel": "Cancel",
+  "set.setup.back": "Put the earlier set-up back",
+  "set.setup.hint": "The drawing settings in one small file, for a colleague or another computer: sheet size, title block, dimensions, units, layer names, rebar names, and your office's name and address. “Drawn by” stays out of it: each person types their own.",
+  "set.setup.file": "DetailCraft sheet set-up",
+  "set.setup.saved": "Saved the sheet set-up: {file}",
+  "set.setup.ask": {
+    "one": "“{file}” changes {n} setting. Nothing changes until you choose Use this set-up.",
+    "other": "“{file}” changes {n} settings. Nothing changes until you choose Use this set-up."
+  },
+  "set.setup.redraw": "Every sheet is then made again with them, so sheets already issued can show as changed.",
+  "set.setup.change": "{what}: now “{from}”, then “{to}”.",
+  "set.setup.same": "“{file}” has nothing to change here.",
+  "set.setup.bad": "Left as they are, because this version does not know the value in the file: {list}.",
+  "set.setup.unknown": {
+    "one": "{n} entry of the file is not a sheet setting of this version and was left out.",
+    "other": "{n} entries of the file are not sheet settings of this version and were left out."
+  },
+  "set.setup.done": {
+    "one": "Sheet set-up loaded: {n} setting changed.",
+    "other": "Sheet set-up loaded: {n} settings changed."
+  },
+  "set.setup.back-done": {
+    "one": "{n} setting is back as it was before the file.",
+    "other": "{n} settings are back as they were before the file."
+  },
+  "set.setup.not": "“{file}” is not a DetailCraft sheet set-up. Nothing was changed.",
+  "set.setup.newer": "“{file}” is from a newer DetailCraft. Nothing was changed: update DetailCraft to load it.",
+  "set.setup.on": "on",
+  "set.setup.off": "off",
+  "set.setup.empty": "(empty)",
+  "set.setup.office": "Office name and address",
   "dwg.paper.label": "Sheet size",
   "dwg.paper.title": "Sheet size: the drawings are made again on it",
   "dwg.paper.set": "Drawings and shop drawings now go on {paper}.",
@@ -521,7 +560,7 @@
     "other": "{part}, {n} off. {paper}, millimeters."
   },
   "shop.note.ft": {
-    "one": "{part}, 1 off. {paper}, feet and inches.",
+    "one": "{part}, {n} off. {paper}, feet and inches.",
     "other": "{part}, {n} off. {paper}, feet and inches."
   },
   "dwg.format.label": "File format",
@@ -819,6 +858,11 @@
   "conn.warn.gauge-tight": "The gauge is too tight for the beam web and its weld.",
   "conn.warn.rod-edge": "Rod holes are closer than 1.2·d0 = {min} mm to the plate edge.",
   "conn.warn.rods-inside": "The rods are inside the column outline.",
+  "conn.warn.fit-size": "\"{name}\" is {d} mm, which is not the size of a bolt or rod.",
+  "conn.warn.fit-hole": "\"{hole}\" is {d0} mm, smaller than \"{bolt}\" ({d} mm): the bolt or rod does not go through.",
+  "conn.warn.fit-place": "Two bolts are {s} mm apart, less than the {min} mm of a bolt or its hole. Check the bolt spacings.",
+  "conn.warn.fit-rods": "Two anchor rods are {s} mm apart, less than the {min} mm of a rod or its hole. Check the rod spacing.",
+  "conn.warn.fit-weld": "A fillet weld of {size} mm is no weld: {where}. Give its size.",
   "conn.warn.plate-small": "The plate is smaller than the column.",
   "conn.weld.beam-end": "All around the beam end",
   "conn.weld.column-base": "All around the column base",
@@ -961,6 +1005,14 @@
   "page.left.model": "Model",
   "page.left.name": "Name",
   "page.left.model.note": "Millimeters throughout. Saved models open again here; nothing is uploaded.",
+  "page.left.tf.title": "Title block fields",
+  "page.left.tf.label": "Label",
+  "page.left.tf.label.n": "Label {n}",
+  "page.left.tf.value.n": "Value {n}",
+  "page.left.tf.note": "Printed in the title block of this model's sheets and saved in the model. The labels are kept in this browser and offered in your other models.",
+  "page.left.tf.job": "Job no.",
+  "page.left.tf.client": "Client",
+  "page.left.tf.location": "Location",
   "page.left.grids.title": "Grids",
   "page.left.grids.numbered": "Numbered lines",
   "page.left.grids.spacings": "Spacings",
@@ -1069,6 +1121,7 @@
   "model.err.conn-gone": "That connection is gone.",
   "model.err.purlin-taken": "This purlin already has a cleat on that beam.",
   "model.err.param-mm": "\"{name}\" must be a number of millimeters.",
+  "model.err.setting-signed": "{name}: enter a number from -10000 to 10000.",
   "model.err.plate-size": "{name} must be {lo}–{hi} mm.",
   "model.err.plate-size-or-0": "{name} must be 0 or {lo}–{hi} mm.",
   "model.err.footing-gone": "That footing is gone.",
@@ -1095,11 +1148,11 @@
   },
   "model.warn.footing": "A footing was not valid and was left out ({error}).",
   "model.warn.cut": {
-    "one": "This file holds 1 thing more than this app opens: it was left out. Save asks for a new file, so the original stays whole.",
+    "one": "This file holds {n} thing more than this app opens: it was left out. Save asks for a new file, so the original stays whole.",
     "other": "This file holds {n} things more than this app opens: they were left out. Save asks for a new file, so the original stays whole."
   },
   "model.warn.twice": {
-    "one": "1 thing in this file had the same number as another. It got a new number, and what was joined to it may now be joined to the other one: check the connections.",
+    "one": "{n} thing in this file had the same number as another. It got a new number, and what was joined to it may now be joined to the other one: check the connections.",
     "other": "{n} things in this file had the same number as another. They got new numbers, and what was joined to them may now be joined to the others: check the connections."
   },
   "rebar.err.not-footing": "Not a footing.",
@@ -1191,7 +1244,15 @@
   "app.bar.select-all.why": "the model is empty",
   "app.bar.select-none": "Select none (Esc)",
   "app.bar.select-none.why": "nothing is selected",
-  "app.bar.counts": "{parts} parts · {bolts} bolts · steel {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · steel {steel} kg",
+  "app.count.parts": {
+    "one": "{n} part",
+    "other": "{n} parts"
+  },
+  "app.count.bolts": {
+    "one": "{n} bolt",
+    "other": "{n} bolts"
+  },
   "app.bar.counts.rebar": "· rebar {rebar} kg",
   "app.tool.how.beam": "Click two grid intersections for the beam.",
   "app.tool.how.brace": "Click the two ends of the brace (Elevation makes this easy).",
@@ -1262,7 +1323,7 @@
   "app.undo.cut": "Cut",
   "app.cut.done": "Cut {what}. Ctrl+V pastes it; Ctrl+Z puts it back.",
   "app.cut.stayed": {
-    "one": "1 selected item that cannot be copied was left in place.",
+    "one": "{n} selected item that cannot be copied was left in place.",
     "other": "{n} selected items that cannot be copied were left in place."
   },
   "app.paste.empty": "Nothing to paste: copy something first (Ctrl+C).",
@@ -1276,6 +1337,10 @@
   "app.paste.over": {
     "one": "{n} member now sits exactly on members already there: move it (Properties, Ends) or undo.",
     "other": "{n} members now sit exactly on members already there: move them (Properties, Ends) or undo."
+  },
+  "app.paste.over-footings": {
+    "one": "{n} footing now stands in the same place as footings already there: move it (Properties) or undo.",
+    "other": "{n} footings now stand in the same place as footings already there: move them (Properties) or undo."
   },
   "app.paste.profiles-kept": "This model already has a custom profile of the same name, so it was kept.",
   "app.paste.undo-hint": "Ctrl+Z undoes it.",
@@ -1394,8 +1459,12 @@
     "one": "{weld}.",
     "other": "{weld}, {n} places."
   },
-  "sheet.holes": "{n} holes Ø{d} in {mark}.",
+  "sheet.holes": {
+    "one": "{n} hole Ø{d} in {mark}.",
+    "other": "{n} holes Ø{d} in {mark}."
+  },
   "sheet.holes.each": "{n} holes Ø{d} in each {mark}.",
+  "sheet.off-steel": "{mark}: a hole or cope that is not on the steel is left out of this drawing.",
   "hole.slotted": "{d}x{l} slotted",
   "sheet.cope": "{mark}: cope {length} x {depth}, {side} at the {end}.",
   "sheet.dims-from": "Dimensions from the start of the assembly (the left end of the front view).",
@@ -1497,6 +1566,7 @@
   "app.undo.grids": "Change grids",
   "app.grids.done": "Grids updated.",
   "app.undo.rename-model": "Rename model",
+  "app.undo.title-fields": "Change title block fields",
   "app.dim.depth": "Depth d (mm)",
   "app.dim.flange-width": "Flange width bf (mm)",
   "app.dim.web": "Web tw (mm)",
@@ -1645,6 +1715,8 @@
   "app.holes.add": "Add hole",
   "app.undo.add-hole": "Add hole",
   "app.holes.added": "Hole added. x is from the cut start; y from the section center (web: up, flange/plate: across).",
+  "app.holes.added-off": "Hole added, but it is not wholly on the steel. The part gets no shop drawing, NC file or cutting file until the hole is removed or the part is changed.",
+  "app.holes.too-big": "A hole can be at most {max} mm in diameter. Nothing was added.",
   "app.copes.title": "Copes",
   "app.copes.item": "{side} at the {end}: {length} x {depth}",
   "app.side.top": "Top",
@@ -1659,6 +1731,9 @@
   "app.copes.length": "Length (mm)",
   "app.copes.depth": "Depth (mm)",
   "app.copes.add": "Add cope",
+  "app.copes.added": "Cope added.",
+  "app.copes.too-deep": "Nothing was added: a cope here must be shallower than {max} mm to leave any steel.",
+  "app.copes.too-long": "Nothing was added: a cope here must be shorter than {max} mm to stay on the part.",
   "app.undo.add-cope": "Add cope",
   "shopdwg.err.select": "Select a part first.",
   "shopdwg.err.kind": "Shop drawings cover I-shapes and plates so far; {profile} is not drawn yet.",
@@ -1700,11 +1775,19 @@
   "build.role.plate": "Plate",
   "build.err.profile": "Unknown profile \"{name}\".",
   "build.warn.bolts-across": "The bolts of this joint and of the one on the other side are {e} mm apart: they cannot both be fitted. Give both the same bolt lines, to share the bolts, or move one clear.",
+  "build.err.same-spot": "This member sits exactly on another one: the same section between the same ends. Weights and lists count both. Move one of them, or delete it.",
+  "build.err.same-spot-footing": "This footing stands in the same place as another one. Concrete and bars are counted for both. Move one of them, or delete it.",
   "build.err.connection": "Unknown connection.",
   "build.err.plate-size": "Not built: {name} is not a plate size. A plate takes a thickness up to {maxT} mm and a width up to {maxW} mm, both above 0.",
   "build.err.cut-to-nothing": "Connections cut this member to nothing.",
+  "build.err.member-short": "This member is too short for its connections: their welds and bolts need {min} mm of its length and it has {l} mm.",
+  "build.err.member-short-side": "This member is too short for its connections: their welds need {min} mm of its length and its shortest side, where the ends are cut at an angle, has {l} mm.",
   "build.err.hole-off": "{part}: a hole is off the end of the part.",
   "build.err.hole-face": "{part}: a hole is on a face that {profile} does not have. Remove the hole and add it again where it belongs.",
+  "build.err.hole-steel": "{part}: a hole is not wholly on the steel: it runs over an edge or into a cope. The part gets no shop drawing, NC file or cutting file until the hole is moved or removed, or the part is changed.",
+  "build.err.cope-fit": "{part}: a cope does not fit: it is too deep for the section or too long for the part, alone or with another cope. The part gets no shop drawing or NC file until the cope is changed or removed.",
+  "build.err.hole-steel-own": "{part}: a hole made by its connection or stair is not wholly on the steel: it runs over an edge, the cut end or a cope. The shop drawing and the files for the shop show it as it is: change the connection or the part first.",
+  "build.err.cope-fit-own": "{part}: a cope made by its connection does not fit: it is too deep for the section or too long for the part. The shop drawing and the files for the shop show it as it is: change the connection or the part first.",
   "ifcout.err.profile": "No IFC profile for {kind}",
   "app.k.beam": "Beam",
   "app.k.end": "End",
@@ -1850,6 +1933,7 @@
   "app.dwg.saved.pdf": "{n} drawing sheets downloaded (model ref {ref}).",
   "app.dwg.saved.sheet": "Sheet {number} downloaded.",
   "app.shop.title": "Shop drawing {mark}",
+  "app.shop.off-steel": "No shop drawing for {marks}: a hole or cope is not on the steel (see Problems).",
   "app.shop.weld": "{size} mm fillet, {where}",
   "app.shop.saved": "Shop drawing {mark} downloaded.",
   "app.shop.saved.all": {
@@ -1949,7 +2033,7 @@
   "app.conn.choice.plumb.0": "Square to the beam",
   "app.conn.choice.plumb.1": "Plumb, following the slope",
   "app.moment.added": {
-    "one": "Flange plates added at 1 beam end. Select them to change the plates, bolts and welds; Similar copies them.",
+    "one": "Flange plates added at {n} beam end. Select them to change the plates, bolts and welds; Similar copies them.",
     "other": "Flange plates added at {n} beam ends. Select one to change its plates, bolts and welds; Similar copies it."
   },
   "app.moment.skew": "This beam meets a column at an angle in plan or slopes over 30°: flange plates are not built there.",
@@ -2005,7 +2089,7 @@
   "conn.warn.mo-gauge": "Flange bolts {g} mm apart: a nut does not clear the beam's web and fillet.",
   "conn.warn.mo-side": "Flange plates: {e} mm from the bolts to the side, under 1.2 d0 = {min} mm (EN 1993-1-8 Table 3.3).",
   "conn.warn.mo-tab": "The plate on the web runs into the flange plates: make it lower.",
-  "conn.warn.mo-wedge": "The slope leaves a {gap} mm gap under the flange plates' square ends at the column: cut them to the slope or ask the engineer about the weld.",
+  "conn.warn.mo-wedge": "The slope leaves a gap under the flange plates' square ends at the column ({gap} mm): cut them to the slope or ask the engineer about the weld.",
   "conn.warn.st-base": "The web plate's height inside the column must be more than at its bolts: it is made straight.",
   "conn.warn.st-base-fillet": "The web plate is {h} mm tall inside the column, where the beam's near corner goes in: over {max} mm it runs into the beam's fillets.",
   "conn.weld.mo": "Both sides of the flange plate to the column's flange",
@@ -2013,7 +2097,7 @@
   "conn.weld.mo-web": "Both sides of the flange plate to the column's web and flanges",
   "conn.weld.mo-web-cjp": "The flange plate to the column's web and flanges",
   "frame.note.moment": {
-    "one": "1 beam end with flange plates is rigid.",
+    "one": "{n} beam end with flange plates is rigid.",
     "other": "{n} beam ends with flange plates are rigid."
   },
   "input.cmd.connect.moments": "Flange plates",
@@ -2047,6 +2131,7 @@
   "app.export.nc.none2": "None of the parts can go to an NC file.",
   "app.export.nc.skipped2": "Not written (an angle or round tube with a cope): {marks}.",
   "app.export.nc.skipped3": "Not written (an angle or round tube with a cope, or a part with a hole on a face it does not have): {marks}.",
+  "app.export.nc.skipped4": "Not written (an angle or round tube with a cope, a hole or cope that is not on the steel, or a part with a hole on a face it does not have): {marks}.",
   "conn.param.grout": "Grout gap (mm)",
   "conn.param.stiffeners": "Stiffeners",
   "conn.param.stiff-t": "Stiffener thickness (mm)",
@@ -2489,9 +2574,15 @@
   "nest.bars": "Bars and their cuts",
   "nest.summary": "Summary",
   "nest.note": "Beams, columns, braces and stringers by part mark, cut from bars of each profile and material: longest pieces first into the first bar they fit, then each bar bought as the shortest stock length that takes its cuts. Each cut takes the kerf; each bar loses the end trim. A drop at least the keep length goes back to stock, shorter is scrap. Plates are cut from sheet and laid out below.",
-  "cons.prob.access": "Connection {conn}: {n} bolts cannot be tightened from the {side} side: {part} is {free} mm from the bolt and a socket needs {need} mm.",
+  "cons.prob.access": {
+    "one": "Connection {conn}: {n} bolt cannot be tightened from the {side} side: {part} is {free} mm from the bolt and a socket needs {need} mm.",
+    "other": "Connection {conn}: {n} bolts cannot be tightened from the {side} side: {part} is {free} mm from the bolt and a socket needs {need} mm."
+  },
   "cons.prob.bolts": "Connection {conn}: bolts {spacing} mm apart are too close for a socket over one not to touch the next ({need} mm needed for {d} mm bolts).",
-  "cons.prob.weld": "{n} connections ({conns}): a {size} mm fillet weld on {t} mm material is outside {limit} mm ({which}: AISC 360-16 min by Table J2.4, max by J2.2b).",
+  "cons.prob.weld": {
+    "one": "{n} connection ({conns}): the {size} mm fillet weld on {t} mm material is outside {limit} mm ({which}: AISC 360-16 min by Table J2.4, max by J2.2b).",
+    "other": "{n} connections ({conns}): the {size} mm fillet weld on {t} mm material is outside {limit} mm ({which}: AISC 360-16 min by Table J2.4, max by J2.2b)."
+  },
   "cons.prob.water": "Member {member}: an open upper end of a hollow section lets rain run in. Cap it or give it a drain, or close the tube.",
   "problems.src.constructability": "Constructability",
   "cons.prob.water-closed": "Member {member}: a hollow section closed at both ends needs a vent and a drain hole, as hot-dip galvanizing and pressure from heating ask.",
@@ -2889,6 +2980,8 @@
   "build.err.cut-plane": "A miter's cut plane runs along this member, so its end cannot be cut on it.",
   "nc.refusal.endcut": "{profile} has an end cut at an angle: DSTV export writes plane-cut ends on I-shapes only.",
   "nc.refusal.hole-face": "{profile} has a hole on a face it does not have: DSTV export does not write the hole in another face. Remove the hole and add it again where it belongs.",
+  "nc.refusal.off-steel": "{profile} has a hole that is not wholly on the steel: no shop drawing, NC file or cutting file is made of it. Move or remove the hole (see Problems).",
+  "nc.refusal.cope-fit": "{profile} has a cope that does not fit it: no shop drawing or NC file is made of it. Change or remove the cope (see Problems).",
   "shopdwg.endcut": "{end}: cut {web}° from square in the web, {flange}° across the flanges.",
   "shopdwg.endcut.flat": "{end}: cut {angle}° from square",
   "shopdwg.endcut.plate": "{end}: cut {across}° from square across the width, {thick}° through the thickness",
@@ -3009,7 +3102,7 @@
   "input.cmd.output.usd": "Export USD",
   "frame.kind.roof": "Roof live",
   "frame.des.h": "Design checks",
-  "frame.des.aid": "Steel member checks to a design code, for I-shapes and tubes. An aid until an engineer has reviewed it: first-order forces only (no second-order effects), no torsion, no slender or class 4 parts, no connections. It does not replace an engineer’s check.",
+  "frame.des.aid": "Steel member checks to a design code, for I-shapes and tubes. An aid until an engineer has reviewed it: first-order forces only (no second-order effects), no torsion, no slender parts in bending, no slender tube walls, no class 4 parts, no connections. It does not replace an engineer’s check.",
   "frame.des.pick": "Choose a design code to make load combinations and check the steel members.",
   "frame.des.code-none": "None (analysis only)",
   "frame.des.code-asce-aisc": "ASCE 7 + AISC 360 (US, LRFD)",
@@ -3054,7 +3147,7 @@
   "frame.des.lengths": "Lengths",
   "frame.des.lengths-text": "K strong axis {ky}, K weak axis {kz}, braced length {lb} of the length between held points, braces equally spaced from the first. The held points come from the drawing and are not verified: an engineer must confirm them.",
   "frame.des.not-built": "Not checked",
-  "frame.des.not-built-text": "Torsion, slender and class 4 parts, welded shapes, sections other than I-shapes and tubes, connections, fatigue, fire, seismic detailing.",
+  "frame.des.not-built-text": "Torsion, slender parts in bending, slender tube walls, class 4 parts, welded shapes to EN 1993 and the weld between their web and flanges, sections other than I-shapes and tubes, connections, fatigue, fire, seismic detailing.",
   "frame.des.na": "National Annex values",
   "frame.des.counts": "Members",
   "frame.des.counts-text": "{n} checked ({partial} of them partly), {bad} over capacity, {skip} not checked; {combos} strength combinations.",
@@ -3069,7 +3162,9 @@
   "frame.des.st.fail": "Over capacity",
   "frame.des.st.not-checked": "Not checked",
   "frame.des.why.no-shape": "Not an I-shape or tube the check knows",
-  "frame.des.why.welded": "Welded shape (not built)",
+  "frame.des.why.welded": "Welded shape (checked to AISC only)",
+  "frame.des.why.web-weld": "the weld between web and flanges",
+  "frame.des.why.web-too-thin": "web too thin for a beam without stiffeners (F13.2)",
   "frame.des.why.no-grade": "No steel grade",
   "frame.des.why.slender-compression": "Slender element in compression (not built)",
   "frame.des.why.slender-flange": "Slender flange (not built)",
@@ -3737,6 +3832,9 @@
   "calc.err.ratio": "A plain number divided by a length is not a length (character {pos}).",
   "calc.err.function": "No function called \"{text}\" (character {pos}). Use abs, round, ceil or floor.",
   "calc.err.number": "The result is not a number (character {pos}).",
+  "calc.err.count": "\"{text}\" is not a whole number. This box takes a count.",
+  "model.err.count": "\"{name}\" must be a whole number.",
+  "model.err.count-1": "\"{name}\" must be a whole number, 1 or more.",
   "frame.case.dead": "Dead",
   "frame.case.live": "Live",
   "frame.case.dl": "Dead + live",
@@ -4343,7 +4441,10 @@
   "rc.kind.slab": "Slab",
   "rc.kind.wall": "Wall",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} bars, {fails} problems.",
+  "rc.ref": {
+    "one": "{name}: {bars} bars, {n} problem.",
+    "other": "{name}: {bars} bars, {n} problems."
+  },
   "rc.ref.loose": "Bar {bar}, mark {mark}, read from a file (in {host}).",
   "rc.props.loose": "Bar read from a file",
   "rc.add.title": "Add by grid",
@@ -4620,7 +4721,7 @@
   "rc.place.sheet.pass": "Checks: none of {of} fails. For an engineer to review.",
   "rc.place.sheet.fail": "Checks: {n} of {of} fail. For an engineer to review.",
   "app.count.rc": {
-    "one": "1 concrete member",
+    "one": "{n} concrete member",
     "other": "{n} concrete members"
   },
   "rc.role.bot": "Bottom bars",
@@ -4651,6 +4752,7 @@
   "rc.bars.len": "Cut length (mm)",
   "rc.err.kind": "Not a concrete element.",
   "rc.err.position": "The position is not a number.",
+  "rc.err.range": "{name}: enter a number from {lo} to {hi}.",
   "rc.err.short": "A concrete element must be at least {min} mm long.",
   "rc.err.vertical-beam": "A beam cannot be vertical: place a column.",
   "rc.err.size": "The size is outside what DetailCraft takes (beams 100–3000 × 100–5000 mm, columns 150–3000 mm, slabs 80–3000 mm thick, walls 100–3000 mm thick).",
@@ -4680,7 +4782,10 @@
   "rc.sheets.pdf-all": "All sheets as PDF",
   "rc.sheets.pdf-title": "{name}: reinforcement",
   "rc.sheets.file": "reinforcement",
-  "rc.sheets.saved": "{n} reinforcement sheets saved as PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} reinforcement sheet saved as PDF.",
+    "other": "{n} reinforcement sheets saved as PDF."
+  },
   "rc.sheet.title": "reinforcement",
   "rc.sheet.sub": "{kind}, detailed to {code}. For checking by an engineer.",
   "rc.sheet.view.elevation": "Elevation {scale}",
@@ -5691,6 +5796,11 @@
   "frame.joint.note.gussettubeslot": "A tube slotted over the gusset: the net section takes the slot as wide as the gusset is thick, in two walls; the weld check spreads the force evenly over the four runs.",
   "frame.joint.note.gussetplatenotchecked": "The gusset plate itself (Whitmore section, tension and compression) and the weld to the support beyond the simple row above are not checked.",
   "frame.joint.note.notchecked.axial": "Not checked: this beam also carries an axial force, and only its shear is checked here.",
+  "frame.joint.note.notchecked.boltsize": "Not checked: the bolts or rods. Their diameter is not the size of a bolt or rod.",
+  "frame.joint.note.notchecked.hole": "Not checked: the bolts or rods in their holes, which are too small for them.",
+  "frame.joint.note.notchecked.oneplace": "Not checked: bolts or rods closer together than the diameter of one or its hole.",
+  "frame.joint.note.notchecked.notbuilt": "Not checked: this connection could not be made. See Problems.",
+  "frame.joint.note.notchecked.weldsize": "Not checked: a weld that has no size.",
   "frame.joint.note.notchecked.basemoment": "Not checked: the moment on this base. The method used here does not cover this mix of compression and moment.",
   "frame.joint.note.notchecked.basetensionmoment": "Not checked: tension and moment together on this base. The anchors of one side carry more than their share.",
   "frame.joint.note.notchecked.baseweakmoment": "Not checked: the moment about the column's weak axis. The method used here covers bending about the strong axis only.",
@@ -5845,6 +5955,7 @@
   "page.tool.cutdxf.title": "One DXF per plate mark at full size, with its true outline and holes",
   "app.export.cutdxf.none": "There are no plates to cut.",
   "app.export.cutdxf.done": "Saved {n} DXF cutting files in a zip. Check them in your cutting program before cutting.",
+  "app.export.cutdxf.off": "No cutting file (a hole is not wholly on the steel): {marks}.",
   "input.cmd.place.shape": "Plate by outline",
   "input.cmd.place.taper": "Tapered beam",
   "input.cmd.output.cutdxf": "Cutting files (DXF)",
@@ -6373,11 +6484,12 @@
   "xf.done.axis": "Rotated {what} {deg}° about {about}.",
   "xf.done.axis.copy": "Copied {what} turned {deg}° about {about}.",
   "xf.note.upright": {
-    "one": "1 footing or stair stayed where it was: it cannot lean.",
+    "one": "{n} footing or stair stayed where it was: it cannot lean.",
     "other": "{n} footings and stairs stayed where they were: they cannot lean."
   },
   "model.err.locked": {
-    "one": "Not changed: it would change a locked part or connection. Unlock it first (Edit › More › Unlock).",
+    "=1": "Not changed: it would change a locked part or connection. Unlock it first (Edit › More › Unlock).",
+    "one": "Not changed: it would change {n} locked parts or connections. Unlock them first (Edit › More › Unlock).",
     "other": "Not changed: it would change {n} locked parts or connections. Unlock them first (Edit › More › Unlock)."
   },
   "page.edit.lock": "Lock",
@@ -6392,11 +6504,11 @@
   "app.undo.unlock": "Unlock",
   "app.lock.none": "Select the members to lock or unlock first.",
   "app.lock.done": {
-    "one": "Locked 1 member, with the parts welded to it.",
+    "one": "Locked {n} member, with the parts welded to it.",
     "other": "Locked {n} members, with the parts welded to them."
   },
   "app.unlock.done": {
-    "one": "Unlocked 1 member.",
+    "one": "Unlocked {n} member.",
     "other": "Unlocked {n} members."
   },
   "app.lock.is": "Locked: it cannot be moved, changed or deleted, nor can its connections, until it is unlocked.",
@@ -6419,11 +6531,11 @@
   "xf.array.bad.many": "That makes more than {n} parts in one go: make fewer copies, or array a smaller selection.",
   "xf.undo.array": "Array",
   "xf.done.array.line": {
-    "one": "Made 1 copy of {what}, a step of x {x}, y {y}, z {z} mm.",
+    "one": "Made {n} copy of {what}, a step of x {x}, y {y}, z {z} mm.",
     "other": "Made {n} copies of {what}, each a step of x {x}, y {y}, z {z} mm from the one before."
   },
   "xf.done.array.turn": {
-    "one": "Made 1 copy of {what}, turned {deg}° about {about}.",
+    "one": "Made {n} copy of {what}, turned {deg}° about {about}.",
     "other": "Made {n} copies of {what}, each turned {deg}° from the one before about {about}."
   },
   "sheet.row.plates": "Plates",
@@ -6486,7 +6598,7 @@
   "conn.warn.ca-weld-wide": "The angles and their site welds take {w} mm across, more than the {clear} mm between the column's flanges and fillets.",
   "conn.warn.ca-weld-flange": "The angles and their site welds take {w} mm across, more than the column flange's {bf} mm: no room for the fillet at the angle's edge.",
   "conn.warn.ca-weld-off": "The angles reach past the end of the column: part of the site weld has nothing under it.",
-  "conn.warn.ca-weld-short": "The site weld is only {l} mm long: a {w} mm fillet needs at least {min} mm (AISC 360-16 J2.2b).",
+  "conn.warn.ca-weld-short": "The site weld is only {l} mm long: a fillet of {w} mm needs at least {min} mm (AISC 360-16 J2.2b).",
   "page.tool.clipangles": "Clip angles",
   "page.tool.clipangles.title": "Angles on the web of the selected beam where it meets columns or another beam's web, square and level: bolted or welded to the beam in the shop, bolted or welded to the support on site",
   "page.tool.purlins": "Purlin cleats",
@@ -6499,13 +6611,13 @@
   "app.undo.purlin": "Add purlin cleats",
   "app.purlin.none": "No purlin without a cleat here. A purlin is a rectangular tube or a channel that rests on the top of a beam it crosses.",
   "app.purlin.added": {
-    "one": "1 purlin cleat added. Select it to change its plate, bolts and weld; Similar copies it.",
+    "one": "{n} purlin cleat added. Select it to change its plate, bolts and weld; Similar copies it.",
     "other": "{n} purlin cleats added. Select one to change its plate, bolts and weld; Similar copies it."
   },
   "app.undo.clipangles": "Add clip angles",
   "app.clipangle.skew": "This beam meets a column at an angle or slopes: clip angles are built for square, level joints. Use Shear tabs.",
   "app.clipangle.added": {
-    "one": "Clip angles added at 1 beam end. Select them to change the angle, bolts and weld; Similar copies them to joints like it.",
+    "one": "Clip angles added at {n} beam end. Select them to change the angle, bolts and weld; Similar copies them to joints like it.",
     "other": "Clip angles added at {n} beam ends. Select one to change its angle, bolts and weld; Similar copies it to joints like it."
   },
   "app.conn.choice.sides.1": "One side of the web",
@@ -6521,7 +6633,7 @@
   "input.cmd.connect.clipangles": "Clip angles",
   "input.cmd.connect.purlins": "Purlin cleats",
   "frame.note.clipangle": {
-    "one": "1 beam end with clip angles is pinned.",
+    "one": "{n} beam end with clip angles is pinned.",
     "other": "{n} beam ends with clip angles are pinned."
   },
   "model.err.curve-rise": "The rise of a curved member must be less than half its length (a half circle).",
@@ -6550,7 +6662,7 @@
   "conn.role.seat-stiff": "Seat stiffener",
   "conn.weld.seat-stiff": "seat stiffener to both legs of the seat angle, both sides",
   "conn.warn.seat-stiff-small": "The seat angle is too small for a stiffener: no stiffener is made.",
-  "conn.warn.seat-stiff-bolts": "The seat's bolts, {g} apart, leave too little room for the nuts beside a {t} mm stiffener and its welds.",
+  "conn.warn.seat-stiff-bolts": "The seat's bolts, {g} apart, leave too little room for the nuts beside a stiffener of {t} mm and its welds.",
   "app.face.leg-up": "Leg of the elevation (along v)",
   "app.face.leg-flat": "Other leg (along u)",
   "build.err.saddle-round": "A saddle cut is for a round tube: this end is left square.",
@@ -6708,14 +6820,14 @@
   "filter.mode.remove": "are taken out of the selection",
   "filter.mode.keep": "are kept, the rest of the selection is dropped",
   "filter.count": {
-    "one": "1 member matches.",
+    "one": "{n} member matches.",
     "other": "{n} members match."
   },
   "filter.empty": "Fill in at least one property.",
   "filter.range": "The length to must not be less than the length from.",
   "filter.go": "Select",
   "filter.done": {
-    "one": "Matching members: 1. Selected now: {total}.",
+    "one": "Matching members: {n}. Selected now: {total}.",
     "other": "Matching members: {n}. Selected now: {total}."
   },
   "filter.none": "No member shown matches. The selection stays as it was.",
@@ -6762,11 +6874,11 @@
   "conn.warn.gu-edge": "A bolt is {e} mm from the edge of a plate, less than 1.2 d0 = {min} mm.",
   "conn.err.gu-tube-size": "The plate in the tube needs a thickness, a width and a lap of 1 mm or more (width 0 = worked out).",
   "frame.err.mechanism-loose": "The frame can move without bending anything (a mechanism) at {at}, {dof}. If one of those ends should rest on a member, join it first: a support put there would hide the gap. Otherwise hold that place with a support, a fixed joint or a brace. Then run again.",
-  "frame.loose.n": {"one": "1 member end touches no other member and has no support.", "other": "{n} member ends touch no other member and have no support."},
+  "frame.loose.n": {"one": "{n} member end touches no other member and has no support.", "other": "{n} member ends touch no other member and have no support."},
   "frame.loose.near": "The nearest member is {member}, {d} away.",
   "frame.loose.row": "at {at}: {d} from {member}",
   "frame.loose.alone": "at {at}: there is no other member",
-  "frame.loose.more": {"one": "and 1 more", "other": "and {n} more"},
+  "frame.loose.more": {"one": "and {n} more", "other": "and {n} more"},
   "frame.own.h": "This member",
   "frame.own.h-many": "These {n} members",
   "frame.own.f-ky": "Effective length factor (strong axis)",
@@ -6795,11 +6907,11 @@
   "frame.des.own-defl": "deflection limit L/{v}",
   "app.props.place.bar": "Place bar",
   "app.count.hand": {
-    "one": "1 placed bar or set",
+    "one": "{n} placed bar or set",
     "other": "{n} placed bars or sets"
   },
   "what.hand": {
-    "one": "1 placed bar or set",
+    "one": "{n} placed bar or set",
     "other": "{n} placed bars or sets"
   },
   "rc.hand.tool": "Place bar",
@@ -6843,7 +6955,7 @@
   "rc.hand.path.count": "{n} bars, {s} mm apart along the path, at most {max} mm between neighbours; {rest0} mm left at the start and {rest1} mm at the end.",
   "rc.hand.path.make": "Make set",
   "rc.hand.set.done": {
-    "one": "Made a set of 1 bar.",
+    "one": "Made a set of {n} bar.",
     "other": "Made a set of {n} bars."
   },
   "rc.hand.drag": "Now at {at} mm: {n} bars.",
@@ -6860,7 +6972,7 @@
   "rc.role.hand": "Placed by hand",
   "rc.role.hand-set": "Set along a path",
   "rc.warn.hand-dropped": {
-    "one": "1 placed bar in the file could not be read and was left out.",
+    "one": "{n} placed bar in the file could not be read and was left out.",
     "other": "{n} placed bars in the file could not be read and were left out."
   },
   "rc.hand.err.record": "This placed bar cannot be read.",
@@ -7078,11 +7190,11 @@
   "frame.joint.geo.slots": "its holes are slotted",
   "frame.joint.geo.rows": "its bolt rows are in two groups",
   "frame.note.wall-bases": {
-    "one": "1 wall stands on the lowest level and is supported along its foot, held as the column bases are.",
+    "one": "{n} wall stands on the lowest level and is supported along its foot, held as the column bases are.",
     "other": "{n} walls stand on the lowest level and are supported along their feet, held as the column bases are."
   },
   "frame.note.plates-unsupported": {
-    "one": "1 concrete wall or slab has nothing holding it up and is left out: its weight and loads are not in the results. It is named under the parts left out.",
+    "one": "{n} concrete wall or slab has nothing holding it up and is left out: its weight and loads are not in the results. It is named under the parts left out.",
     "other": "{n} concrete walls or slabs have nothing holding them up and are left out: their weight and loads are not in the results. They are named under the parts left out."
   },
   "fnd.set-worst": "The worst for each footing",

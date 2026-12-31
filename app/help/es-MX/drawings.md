@@ -22,7 +22,7 @@ Elija {{ui:Planos}} en el grupo {{ui:Salida}}. DetailCraft genera el conjunto co
 
 **Una etiqueta para un par.** En un plano de ensamble, las placas que están en el mismo lugar, como un rigidizador a cada lado del alma, comparten una etiqueta y un símbolo de soldadura; las notas cuentan los lugares.
 
-Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del modelo, la fecha, el número de hoja con el tamaño de hoja, y la referencia de modelo: un código generado a partir del modelo guardado, para que una impresión pueda relacionarse con el modelo del que proviene.
+Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del modelo, la fecha, el número de hoja con el tamaño de hoja, y la referencia de modelo: un código generado a partir del modelo guardado, para que una impresión pueda relacionarse con el modelo del que proviene. La fecha es la del día en que se generan los planos, según el reloj y la zona horaria de su computadora; la tabla de revisiones conserva el día de cada emisión. Los planos de taller, los planos de concreto, los informes en PDF y los encabezados de los archivos DWG, IFC y KISS usan el mismo reloj.
 
 ## Elegir el tamaño de hoja
 

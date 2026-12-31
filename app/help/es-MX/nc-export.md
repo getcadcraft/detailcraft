@@ -12,7 +12,7 @@ DetailCraft escribe un archivo NC DSTV (`.nc1`) por cada marca de pieza, para se
 1. Primero limpie la pestaña {{ui:Problemas}}: una conexión que no se pudo construir no agrega perforaciones.
 2. Guarde el modelo ({{key:Mod+S}}), para que los archivos NC coincidan con un modelo guardado.
 3. Elija {{ui:Archivos NC}} en el grupo {{ui:Salida}}.
-4. El navegador descarga `<nombre> NC.zip`. La barra de estado indica cuántos archivos contiene y enumera las marcas que no pudo escribir (un ángulo o un tubo redondo con un recorte).
+4. El navegador descarga `<nombre> NC.zip`. La barra de estado indica cuántos archivos contiene y enumera las marcas que no pudo escribir (un ángulo o un tubo redondo con un recorte, o una pieza con un agujero o un recorte que no se puede hacer como está dibujado).
 
 Dentro del ZIP, cada archivo se nombra según su marca de pieza: `b1.nc1`, `c1.nc1`, `p1.nc1` … El ZIP no está comprimido y se abre con cualquier programa para archivos ZIP.
 
@@ -48,6 +48,7 @@ Una máquina que no puede marcar debería saltarse estos bloques; pruebe antes u
 - Contornos marcados en lo que no sea un perfil I, y ángulos de corte distintos de la escuadra. La preparación de bordes para soldar de una placa se escribe con el ángulo y la distancia de la norma y como texto de cabecera; un agujero avellanado es un agujero simple con una línea de texto en la cabecera ([Preparación de bordes para soldar](topic:weld-preparation)).
 - Rejillas de cubiertas, peldaños y descansos: se compran a la medida, no se cortan de placa. Sus marcas aparecen en la barra de estado, aquí y con los archivos DXF de corte.
 - Perforaciones alargadas (DetailCraft solo tiene perforaciones redondas).
+- Una pieza con un agujero que no queda completo sobre su acero, o un recorte que no deja nada, escrito por usted o leído de un archivo IFC: no hay archivo NC, plano de taller ni archivo de corte DXF. El que hace una conexión o una escalera se escribe tal como está y aparece en {{ui:Problemas}}. Vea [Agujeros y despatines que no están sobre el acero](topic:holes-and-copes).
 
 ## Revise antes de maquinar
 

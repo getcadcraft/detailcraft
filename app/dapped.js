@@ -52,7 +52,7 @@ export const RANGE = Object.freeze({
   bw: [50, 3000], h: [100, 4000], dn: [75, 3000], ln: [50, 2000], bl: [10, 1000], xb: [5, 2000], a: [0, 3000], ext: [0, 10000], cover: [0, 150],
   Vu: [0, 1e5], Nu: [0, 1e5], fc: [15, 100], fy: [200, 700], lambda: [0.5, 1], nibN: [0, 40], hanN: [0, 40], hanLegs: [1, 8], thN: [0, 40], tvN: [0, 40],
 });
-const COUNTS = new Set(['nibN', 'hanN', 'hanLegs', 'thN', 'tvN']);
+export const COUNTS = new Set(['nibN', 'hanN', 'hanLegs', 'thN', 'tvN']);
 
 export function cleanDapHost(h) {
   return h && typeof h === 'object' && typeof h.el === 'string' && /^[A-Za-z0-9_.-]{1,60}$/.test(h.el) && (h.end === 'start' || h.end === 'end') ? { el: h.el, end: h.end } : null;

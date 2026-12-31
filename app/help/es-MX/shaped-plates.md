@@ -40,7 +40,7 @@ Seleccione las piezas ({{key:Shift}}+clic), fije la {{ui:Soldadura de filete (mm
 - {{ui:Plano de taller}}: la forma real con sus esquinas numeradas, cotas, una tabla de puntos con radios y las posiciones de los agujeros.
 - {{ui:Archivos NC}}: el archivo DSTV lleva el contorno real, los arcos por su radio y los recortes como contornos interiores.
 - {{ui:Salida}} › {{ui:Más}} › {{ui:Archivos de corte (DXF)}}: un DXF por marca de placa a tamaño real, en milímetros, con las capas OUTLINE, CUTOUTS y HOLES y nada más.
-- La pestaña {{ui:Lista de corte}} lista las placas en {{ui:Placas por cortar}}. Las placas no se anidan en hojas.
+- La pestaña {{ui:Lista de corte}} lista las placas en {{ui:Placas por cortar}}. {{ui:Hojas de placa}}, debajo, acomoda en una hoja el bloque en bruto de cada placa (el rectángulo en el que cabe), no su forma verdadera.
 
 Revise los archivos NC y DXF en su programa de corte antes de cortar.
 

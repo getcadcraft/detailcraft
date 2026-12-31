@@ -8,7 +8,7 @@
  */
 import { el } from './ui-util.js';
 import { t, has } from './i18n.js';
-import { readNum } from './numtext.js';
+import { readNum, readCount } from './numtext.js';
 import { frame } from './geom.js';
 import { SOIL_DEFAULTS, checkFooting, toFootingAxes, columnOnFooting, worstSet, flexibleMat, pileGroup, retainingWall } from './foundation.js';
 
@@ -120,9 +120,9 @@ export function mountFoundation(app) {
   // ---- the panel ----
   let fid = 0;
   const field = (text, input) => { input.id = input.id || 'dc-fn' + (++fid); return [el('label', { for: input.id }, text), input]; };
-  const num = (value, onSet, lo = -Infinity, hi = Infinity) => {
+  const num = (value, onSet, lo = -Infinity, hi = Infinity, read = readNum) => {
     const i = el('input', { type: 'text', className: 'dc-input dc-num', value: String(Math.round(value * 1000) / 1000), autocomplete: 'off', spellcheck: false });
-    i.addEventListener('change', () => { const r = readNum(i.value); if (!r.ok || r.value < lo || r.value > hi) { i.setAttribute('aria-invalid', 'true'); app.print(t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
+    i.addEventListener('change', () => { const r = read(i.value); if (!r.ok || r.value < lo || r.value > hi) { i.setAttribute('aria-invalid', 'true'); app.print(r.code === 'count' ? t('calc.err.count', { text: r.text }) : t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
     return i;
   };
   const sel = { service: null, strength: null };
@@ -244,10 +244,13 @@ export function mountFoundation(app) {
     });
     // a new group from a grid: nx × ny piles at a spacing (mm)
     const grid = { nx: 2, ny: 2, s: 900 };
-    const gf = (key, lo, hi) => num(grid[key], (v) => { grid[key] = v; }, lo, hi);
-    out.push(el('div', { className: 'dc-props' }, ...field(t('fnd.pile.nx'), gf('nx', 1, 20)), ...field(t('fnd.pile.ny'), gf('ny', 1, 20)), ...field(t('fnd.pile.s'), gf('s', 100, 20000)),
+    const gf = (key, lo, hi, read) => num(grid[key], (v) => { grid[key] = v; }, lo, hi, read);
+    const nxIn = gf('nx', 1, 20, readCount), nyIn = gf('ny', 1, 20, readCount);
+    out.push(el('div', { className: 'dc-props' }, ...field(t('fnd.pile.nx'), nxIn), ...field(t('fnd.pile.ny'), nyIn), ...field(t('fnd.pile.s'), gf('s', 100, 20000)),
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { fndPileAdd: '' }, onclick: () => {
-        const nx = Math.round(grid.nx), ny = Math.round(grid.ny), piles = [];
+        // a count box that shows a refused entry adds no group: the number before it is not the one on the screen
+        if ([nxIn, nyIn].some((i) => i.getAttribute('aria-invalid'))) return;
+        const { nx, ny } = grid, piles = [];
         for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) piles.push({ x: Math.round((i - (nx - 1) / 2) * grid.s), y: Math.round((j - (ny - 1) / 2) * grid.s) });
         again(t('fnd.undo.pile-add'), (x) => { x.piles = [...(x.piles || []), { id: nextId(x.piles || [], 'pg'), name: t('fnd.pile.default-name', { n: (x.piles || []).length + 1 }), piles, load: { P: 0, Mx: 0, My: 0 }, cap: { compression: 0, tension: 0 } }]; });
       } }, t('fnd.pile.add'))));

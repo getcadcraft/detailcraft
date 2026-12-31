@@ -725,7 +725,14 @@
   "app.bar.select-all.why": "ماڈل خالی ہے",
   "app.bar.select-none": "انتخاب ختم کریں (Esc)",
   "app.bar.select-none.why": "کچھ منتخب نہیں",
-  "app.bar.counts": "{parts} پرزے · {bolts} بولٹ · اسٹیل {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · اسٹیل {steel} kg",
+  "app.count.parts": {
+    "one": "{n} پرزہ",
+    "other": "{n} پرزے"
+  },
+  "app.count.bolts": {
+    "other": "{n} بولٹ"
+  },
   "app.bar.counts.rebar": "· سریا {rebar} kg",
   "app.tool.how.beam": "شہتیر کے لیے گرڈ کے دو تقاطع پر کلک کریں۔",
   "app.tool.how.brace": "بریس کے دونوں سروں پر کلک کریں (ایلیویشن میں یہ آسان ہو جاتا ہے)۔",
@@ -903,7 +910,9 @@
     "one": "{weld}۔",
     "other": "{weld}، {n} جگہوں پر۔"
   },
-  "sheet.holes": "{mark} میں {n} سوراخ Ø{d}۔",
+  "sheet.holes": {
+    "other": "{mark} میں {n} سوراخ Ø{d}۔"
+  },
   "sheet.holes.each": "ہر {mark} میں {n} سوراخ Ø{d}۔",
   "sheet.dims-from": "ڈائمینشن اسمبلی کے شروع سے ہیں (سامنے کے منظر کا بایاں سرا)۔",
   "prof.source.param": "پیرامیٹرک (اس کے ڈائمینشن سے)",
@@ -1865,9 +1874,13 @@
   "nest.bars": "سلاخیں اور ان کے کٹ",
   "nest.summary": "خلاصہ",
   "nest.note": "شہتیر، ستون، بریس اور اسٹرنگر پارٹ مارک کے مطابق، ہر پروفائل اور مواد کی بارز سے کاٹے گئے: سب سے لمبے ٹکڑے پہلے اس بار میں جو فٹ ہوں، پھر ہر بار اتنی کم سے کم اسٹاک لمبائی میں خریدی جاتی ہے جو اس کی کٹس لے سکے۔ ہر کٹ میں کرف لگتا ہے؛ ہر بار کی آخری تراش ضائع ہوتی ہے۔ محفوظ رکھنے کی لمبائی کے برابر یا اس سے زیادہ بچا ہوا ٹکڑا واپس اسٹاک میں جاتا ہے، چھوٹا ٹکڑا اسکریپ ہے۔ پلیٹیں شیٹ سے کاٹی جاتی ہیں اور نیچے ترتیب دی گئی ہیں۔",
-  "cons.prob.access": "کنیکشن {conn}: {n} بولٹ {side} کی طرف سے نہیں کسے جا سکتے: {part} بولٹ سے {free} mm پر ہے، اور ساکٹ کو {need} mm چاہیے۔",
+  "cons.prob.access": {
+    "other": "کنیکشن {conn}: {n} بولٹ {side} کی طرف سے نہیں کسے جا سکتے: {part} بولٹ سے {free} mm پر ہے، اور ساکٹ کو {need} mm چاہیے۔"
+  },
   "cons.prob.bolts": "کنیکشن {conn}: {spacing} mm کے فاصلے پر بولٹ اتنے قریب ہیں کہ ایک ساکٹ اگلے کو چھوئے بغیر نہیں آ سکتی ({d} mm بولٹ کے لیے {need} mm درکار ہے)۔",
-  "cons.prob.weld": "{n} کنیکشنز ({conns}): {t} mm مواد پر {size} mm فلیٹ ویلڈ (fillet) حد {limit} mm سے باہر ہے (AISC 360-16 {which})۔",
+  "cons.prob.weld": {
+    "other": "{n} کنیکشنز ({conns}): {t} mm مواد پر {size} mm فلیٹ ویلڈ (fillet) حد {limit} mm سے باہر ہے (AISC 360-16 {which})۔"
+  },
   "cons.prob.water": "رکن {member}: کھوکھلے سیکشن کا کھلا اوپری سرا بارش کا پانی اندر آنے دیتا ہے۔ اسے ڈھانپیں یا نکاس دیں، یا ٹیوب بند کریں۔",
   "problems.src.constructability": "قابلِ تعمیر ہونے کی جانچ",
   "cons.prob.water-closed": "رکن {member}: دونوں سروں سے بند کھوکھلے سیکشن کو ہوا کا سوراخ اور نکاس کا سوراخ چاہیے، جیسا کہ ہاٹ ڈپ گیلوانائزنگ اور گرم کرنے کا دباؤ تقاضا کرتے ہیں۔",
@@ -3680,7 +3693,10 @@
   "rc.kind.slab": "سلیب",
   "rc.kind.wall": "دیوار",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} سریے، {fails} مسائل۔",
+  "rc.ref": {
+    "one": "{name}: {bars} سریے، {n} مسئلہ۔",
+    "other": "{name}: {bars} سریے، {n} مسائل۔"
+  },
   "rc.ref.loose": "بار {bar}، مارک {mark}، فائل سے پڑھا گیا ({host} میں)۔",
   "rc.props.loose": "فائل سے پڑھا گیا سریا",
   "rc.add.title": "گرڈ کے ذریعے شامل کریں",
@@ -4006,7 +4022,9 @@
   "rc.sheets.pdf-all": "تمام شیٹس بطور PDF",
   "rc.sheets.pdf-title": "{name}: ریبار",
   "rc.sheets.file": "ریبار",
-  "rc.sheets.saved": "{n} ریبار شیٹس بطور PDF محفوظ ہو گئیں۔",
+  "rc.sheets.saved": {
+    "other": "{n} ریبار شیٹس بطور PDF محفوظ ہو گئیں۔"
+  },
   "rc.sheet.title": "ریبار",
   "rc.sheet.sub": "{kind}، {code} کے مطابق تفصیل۔ انجینئر کی جانچ کے لیے۔",
   "rc.sheet.view.elevation": "ایلیویشن {scale}",

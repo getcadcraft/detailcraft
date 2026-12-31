@@ -35,7 +35,15 @@ Holes in a round tube are drawn and counted, but its NC file is refused: unrolle
 In the 3D view holes are drawn as dark plugs, not cut through the steel. They are real holes in the NC files, the shop drawings and the IFC export.
 :::
 
-A hole whose x is beyond either end of the part shows in the {{ui:Problems}} tab as "a hole is off the end of the part".
+## Holes and copes that are not on the steel
+
+A hole must lie wholly on the face it is drilled in: inside the ends, inside the depth of the web or the width of the flange or plate, and clear of any cope or cutout. A cope must leave steel behind: it is shallower than the part is deep and shorter than the part is long, counting a cope across from it or at the other end.
+
+- {{ui:Add hole}} adds a hole that runs off and says so; remove it with its ×, or change the section. A diameter over 200 mm adds nothing.
+- {{ui:Add cope}} adds nothing for a cope that is too deep or too long, and says the limit.
+- The {{ui:Problems}} tab names the part: "a hole is off the end of the part" when the middle of the hole is past an end, "a hole is not wholly on the steel" or "a cope does not fit" otherwise. This also covers a section changed under a hole or a cope.
+- Until such a hole or cope of the member itself is put right, one you typed or one read from an IFC file, the part gets no shop drawing, NC file or DXF cutting file. Assembly drawings leave the hole or the cope out and say so in a note.
+- A hole or cope made by a connection or a stair is listed too, but the part is still drawn and its files are still written, with the hole where the connection puts it. It happens on a sloped beam: its end is cut square to the slope, and a shear tab's bolts can come over the cut. Put it right before the drawing goes to the shop: for a [shear tab](topic:shear-tabs), make {{ui:Bolt line from the face of the support}} and {{ui:Plate width}} larger by the same amount.
 
 ## Add a cope
 

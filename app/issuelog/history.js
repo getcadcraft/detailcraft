@@ -340,7 +340,7 @@ export function fromSheetIssues(entries, { app = '', purpose = 'construction', t
   const groups = new Map();
   for (const e of entries || []) { const k = String(e.date || '') + '|' + String(e.note || ''); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
   const seen = new Set();
-  for (const [k, g] of [...groups].sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [k, g] of groups) {   // in the order they were issued, not by date: a date is the day where the person is, so a later issue can have an earlier one
     const code = g.map((e) => String(e.rev || '')).sort((a, b) => a.length - b.length || a.localeCompare(b)).pop() || 'A';
     const sheets = g.map((e) => { const id = idOk(String(e.sheet).replace(/[^A-Za-z0-9._:$-]/g, '_')); const first = !seen.has(id); seen.add(id); return { id, number: e.number, title: titles?.get(e.sheet) || '', rev: e.rev, hash: String(e.hash ?? ''), state: first ? 'first' : 'revised', scope: null }; }).filter((s) => s.id);
     h = addIssue(h, { id: 'i' + textPrint(app + '|' + k), code, purpose, name: '', date: g[0].date, by: '', note: g[0].note, app, sheets });

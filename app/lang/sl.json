@@ -285,7 +285,7 @@
   "clash.intro": "Najde dele, ki segajo drug v drugega: jeklo v jeklo in jeklo v temeljno stopo. Deli, ki jih povezuje spoj (čelna plošča, njen nosilec in pasnica stebra, na katero je privijačena; podložna plošča in njen steber), se morajo stikati in so izpuščeni, prav tako vijaki in armatura. Preveri zdaj pregleda prikazane faze.",
   "clash.stale": "Model se je od tega preverjanja spremenil: znova pritisnite Preveri zdaj.",
   "clash.clean": {
-    "one": "Ni kolizij med enim preverjenim delom.",
+    "one": "Ni kolizij med {parts} preverjenim delom.",
     "two": "Ni kolizij med {parts} preverjenima deloma.",
     "few": "Ni kolizij med {parts} preverjenimi deli.",
     "other": "Ni kolizij med {parts} preverjenimi deli in temeljnimi stopami."
@@ -297,7 +297,7 @@
     "other": "Najdenih je {n} kolizij (zavihek Kolizije)."
   },
   "clash.none": {
-    "one": "Ni kolizij: en del preverjen v {ms} ms.",
+    "one": "Ni kolizij: {parts} del preverjen v {ms} ms.",
     "two": "Ni kolizij: {parts} dela preverjena v {ms} ms.",
     "few": "Ni kolizij: {parts} deli preverjeni v {ms} ms.",
     "other": "Ni kolizij: {parts} delov in temeljnih stop preverjenih v {ms} ms."
@@ -773,7 +773,13 @@
   "app.bar.select-all.why": "model je prazen",
   "app.bar.select-none": "Prekliči izbor (Esc)",
   "app.bar.select-none.why": "nič ni izbrano",
-  "app.bar.counts": "Deli: {parts} · vijaki: {bolts} · jeklo {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · jeklo {steel} kg",
+  "app.count.parts": {
+    "other": "Deli: {n}"
+  },
+  "app.count.bolts": {
+    "other": "vijaki: {n}"
+  },
   "app.bar.counts.rebar": "· armatura {rebar} kg",
   "app.tool.how.beam": "Kliknite dve presečišči mreže za nosilec.",
   "app.tool.how.brace": "Kliknite oba konca diagonale (v pogledu je to preprosto).",
@@ -966,12 +972,15 @@
   "sheet.edgeweld.differs": "Robni vari se pri kosih s to oznako razlikujejo: preverite seznam varov.",
   "sheet.weld.to": "do",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, mest: {n}.",
     "two": "{weld}, mest: {n}.",
     "few": "{weld}, mest: {n}.",
     "other": "{weld}, mest: {n}."
   },
-  "sheet.holes": "Izvrtine: {n} × Ø{d} v {mark}.",
+  "sheet.holes": {
+    "other": "Izvrtine: {n} × Ø{d} v {mark}."
+  },
   "sheet.holes.each": "Izvrtine: {n} × Ø{d} v vsakem {mark}.",
   "sheet.dims-from": "Mere od začetka sestava (levi konec pogleda od spredaj).",
   "prof.source.param": "Parametrični (iz svojih mer)",
@@ -1450,7 +1459,7 @@
   "app.shop.set-title": "Delavniške risbe {name}",
   "app.shop.file": "Delavniške risbe",
   "shop.all": {
-    "one": "Prenesi vse (1 list)",
+    "one": "Prenesi vse ({n} list)",
     "two": "Prenesi vse ({n} lista)",
     "few": "Prenesi vse ({n} listi)",
     "other": "Prenesi vse ({n} listov)"
@@ -1582,7 +1591,8 @@
   "tpl.use": "Uporabi predlogo",
   "tpl.none": "Za to vrsto stika ni predlog",
   "tpl.apply": {
-    "one": "Uporabi pri tem stiku",
+    "=1": "Uporabi pri tem stiku",
+    "one": "Uporabi pri {n} stiku",
     "two": "Uporabi pri {n} stikih",
     "few": "Uporabi pri {n} stikih",
     "other": "Uporabi pri {n} stikih"
@@ -1981,9 +1991,13 @@
   "nest.bars": "Palice in njihovi rezi",
   "nest.summary": "Povzetek",
   "nest.note": "Grede, stebri, diagonale in stringerji po oznaki kosa, rezani iz palic vsakega profila in materiala: najdaljši kosi najprej v prvo palico, v katero se prilegajo, nato se vsaka palica kupi kot najkrajša zaloga, ki zadosti njenim rezom. Vsak rez vzame režo žage; vsaka palica izgubi obrez na koncu. Ostanek, ki je vsaj dolžine zadrževanja, gre nazaj v zalogo; krajši je odpad. Plošče so rezane iz lista in razporejene spodaj.",
-  "cons.prob.access": "Spoj {conn}: vijakov, ki jih ni mogoče zategniti s strani {side}: {n}. {part} je {free} mm od vijaka, nasadni ključ pa potrebuje {need} mm.",
+  "cons.prob.access": {
+    "other": "Spoj {conn}: vijakov, ki jih ni mogoče zategniti s strani {side}: {n}. {part} je {free} mm od vijaka, nasadni ključ pa potrebuje {need} mm."
+  },
   "cons.prob.bolts": "Spoj {conn}: vijaki, razmaknjeni {spacing} mm, so preblizu, da bi se nasadni ključ čez enega ne dotaknil naslednjega (potrebnih {need} mm za vijake {d} mm).",
-  "cons.prob.weld": "Spoji: {n} ({conns}): kotni var {size} mm na materialu {t} mm je izven {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Spoji: {n} ({conns}): kotni var {size} mm na materialu {t} mm je izven {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Element {member}: odprt zgornji konec votlega profila spusti dež noter. Pokrijte ga ali mu dajte odtok, ali pa cev zaprite.",
   "problems.src.constructability": "Izvedljivost",
   "cons.prob.water-closed": "Element {member}: votel profil, zaprt na obeh koncih, potrebuje odzračevalno in odtočno izvrtino, kot zahtevata vroče cinkanje in pritisk zaradi segrevanja.",
@@ -2374,7 +2388,8 @@
   "mitre.dlg.close": "Zapri",
   "mitre.dlg.joint": "{a} in {b} se stikata pod {angle}°; vsak konec je odrezan {cut}° od pravokotnega.",
   "mitre.dlg.joints": {
-    "one": "Zajeralni spoj pride na en stik, najden v izboru.",
+    "=1": "Zajeralni spoj pride na en stik, najden v izboru.",
+    "one": "Isti zajeralni spoj pride na {n} stik, najden v izboru.",
     "two": "Isti zajeralni spoj pride na vsaka {n} stika, najdena v izboru.",
     "few": "Isti zajeralni spoj pride na vse {n} stike, najdene v izboru.",
     "other": "Isti zajeralni spoj pride na vseh {n} stikov, najdenih v izboru."
@@ -3444,7 +3459,8 @@
   "frame.ui.type-brace": "Diagonala",
   "frame.ui.h-loads": "Obtežbe",
   "frame.ui.load-sel": {
-    "one": "Dodajanje izbranemu elementu.",
+    "=1": "Dodajanje izbranemu elementu.",
+    "one": "Dodajanje izbranim elementom ({n}).",
     "two": "Dodajanje izbranima elementoma ({n}).",
     "few": "Dodajanje izbranim elementom ({n}).",
     "other": "Dodajanje izbranim elementom ({n})."
@@ -3528,7 +3544,8 @@
   "frame.ui.undo-combo-add": "Dodaj kombinacijo",
   "frame.ui.undo-combo-remove": "Odstrani kombinacijo",
   "frame.ui.undo-load-add": {
-    "one": "Dodaj obtežbo",
+    "=1": "Dodaj obtežbo",
+    "one": "Dodaj obtežbe ({n})",
     "two": "Dodaj obtežbi ({n})",
     "few": "Dodaj obtežbe ({n})",
     "other": "Dodaj obtežbe ({n})"
@@ -3902,7 +3919,9 @@
   "rc.kind.slab": "Plošča",
   "rc.kind.wall": "Zid",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: palice: {n}, težave: {fails}.",
+  "rc.ref": {
+    "other": "{name}: palice: {bars}, težave: {n}."
+  },
   "rc.ref.loose": "Palica {bar}, oznaka {mark}, prebrana iz datoteke. Gostitelj: {host}.",
   "rc.props.loose": "Palica, prebrana iz datoteke",
   "rc.add.title": "Dodaj po mreži",
@@ -4230,7 +4249,9 @@
   "rc.sheets.pdf-all": "Vsi listi kot PDF",
   "rc.sheets.pdf-title": "{name}: armatura",
   "rc.sheets.file": "armatura",
-  "rc.sheets.saved": "Listi armature, shranjeni kot PDF: {n}.",
+  "rc.sheets.saved": {
+    "other": "Listi armature, shranjeni kot PDF: {n}."
+  },
   "rc.sheet.title": "armatura",
   "rc.sheet.sub": "{kind}, podrobno po {code}. Namenjeno preverjanju s strani inženirja.",
   "rc.sheet.view.elevation": "Pogled {scale}",
@@ -5236,7 +5257,8 @@
   "frame.total.share-length": "Po dolžini",
   "frame.total.share-equal": "Enako",
   "frame.total.sel": {
-    "one": "Ena skupna vrednost nad izbranim elementom.",
+    "=1": "Ena skupna vrednost nad izbranim elementom.",
+    "one": "Ena skupna vrednost nad {n} izbranim elementom.",
     "two": "Ena skupna vrednost nad {n} izbranima elementoma.",
     "few": "Ena skupna vrednost nad {n} izbranimi elementi.",
     "other": "Ena skupna vrednost nad {n} izbranimi elementi."
@@ -5259,32 +5281,32 @@
   "frame.total.dir-gy": "vzdolž Y",
   "frame.total.dir-gz": "vzdolž Z (navzgor)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} nad 1 elementom, po dolžini",
+    "one": "{p} kN {dir} nad {n} elementom, po dolžini",
     "two": "{p} kN {dir} nad {n} elementoma, po dolžini",
     "few": "{p} kN {dir} nad {n} elementi, po dolžini",
     "other": "{p} kN {dir} nad {n} elementi, po dolžini"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} nad 1 elementom, enakomerno",
+    "one": "{p} kN {dir} nad {n} elementom, enakomerno",
     "two": "{p} kN {dir} nad {n} elementoma, enakomerno",
     "few": "{p} kN {dir} nad {n} elementi, enakomerno",
     "other": "{p} kN {dir} nad {n} elementi, enakomerno"
   },
   "frame.total.missing": {
-    "one": "1 element, ki ga ta obtežba navaja, ni zdaj v analizi: skupna sila se deli na preostale.",
+    "one": "{n} element, ki ga ta obtežba navaja, ni zdaj v analizi: skupna sila se deli na preostale.",
     "two": "{n} elementa, ki ju ta obtežba navaja, nista zdaj v analizi: skupna sila se deli na preostale.",
     "few": "{n} elementi, ki jih ta obtežba navaja, niso zdaj v analizi: skupna sila se deli na preostale.",
     "other": "{n} elementov, ki jih ta obtežba navaja, ni zdaj v analizi: skupna sila se deli na preostale."
   },
   "frame.total.none": "Noben od elementov, ki jih ta obtežba navaja, ni zdaj v analizi: obtežba ni uporabljena.",
   "frame.total.added": {
-    "one": "Skupna sila dodana nad 1 elementom.",
+    "one": "Skupna sila dodana nad {n} elementom.",
     "two": "Skupna sila dodana nad {n} elementoma.",
     "few": "Skupna sila dodana nad {n} elementi.",
     "other": "Skupna sila dodana nad {n} elementi."
   },
   "frame.total.saved": {
-    "one": "Skupna sila shranjena nad 1 elementom.",
+    "one": "Skupna sila shranjena nad {n} elementom.",
     "two": "Skupna sila shranjena nad {n} elementoma.",
     "few": "Skupna sila shranjena nad {n} elementi.",
     "other": "Skupna sila shranjena nad {n} elementi."
@@ -5292,13 +5314,13 @@
   "frame.total.undo-add": "Dodaj skupno silo",
   "frame.total.undo-edit": "Spremeni skupno silo",
   "frame.note.total-missing": {
-    "one": "Skupna sila navaja 1 element, ki ni v analizi: deli se na preostale.",
+    "one": "Skupna sila navaja {n} element, ki ni v analizi: deli se na preostale.",
     "two": "Skupna sila navaja {n} elementa, ki nista v analizi: deli se na preostale.",
     "few": "Skupne sile navajajo {n} elemente, ki niso v analizi: vsaka se deli na preostale.",
     "other": "Skupne sile navajajo {n} elementov, ki niso v analizi: vsaka se deli na preostale."
   },
   "frame.note.total-none": {
-    "one": "1 skupna sila nima elementa v analizi in ni uporabljena.",
+    "one": "{n} skupna sila nima elementa v analizi in ni uporabljena.",
     "two": "{n} skupni sili nimata elementa v analizi in nista uporabljeni.",
     "few": "{n} skupne sile nimajo elementa v analizi in niso uporabljene.",
     "other": "{n} skupnih sil nima elementa v analizi in niso uporabljene."
@@ -5658,7 +5680,8 @@
     "other": "Sestavljeni nosilci, obnovljeni iz lastnosti te aplikacije: {n} (višine rebra na obeh koncih in {welds} velikosti varov)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Ena skupina zvarjenih pločevin je prišla kot posamezne pločevine. Datoteka ne pove, kako so bile pločevine zvarjene ali kakšne višine je imel iz njih sestavljen nosilec, zato velikosti varov in nastavitve sestavljenega nosilca niso obnovljene: nastavite jih znova na pločevini rebra.",
+    "=1": "Ena skupina zvarjenih pločevin je prišla kot posamezne pločevine. Datoteka ne pove, kako so bile pločevine zvarjene ali kakšne višine je imel iz njih sestavljen nosilec, zato velikosti varov in nastavitve sestavljenega nosilca niso obnovljene: nastavite jih znova na pločevini rebra.",
+    "one": "{n} skupina zvarjenih pločevin je prišla kot posamezne pločevine. Datoteka ne pove, kako so bile pločevine zvarjene ali kakšne višine je imel iz njih sestavljen nosilec, zato velikosti varov in nastavitve sestavljenega nosilca niso obnovljene: nastavite jih znova na pločevinah rebra.",
     "two": "{n} skupini zvarjenih pločevin sta prišli kot posamezne pločevine. Datoteka ne pove, kako so bile pločevine zvarjene ali kakšne višine je imel iz njih sestavljen nosilec, zato velikosti varov in nastavitve sestavljenega nosilca niso obnovljene: nastavite jih znova na pločevinah rebra.",
     "few": "{n} skupine zvarjenih pločevin so prišle kot posamezne pločevine. Datoteka ne pove, kako so bile pločevine zvarjene ali kakšne višine je imel iz njih sestavljen nosilec, zato velikosti varov in nastavitve sestavljenega nosilca niso obnovljene: nastavite jih znova na pločevinah rebra.",
     "other": "{n} skupin zvarjenih pločevin je prišlo kot posamezne pločevine. Datoteka ne pove, kako so bile pločevine zvarjene ali kakšne višine je imel iz njih sestavljen nosilec, zato velikosti varov in nastavitve sestavljenega nosilca niso obnovljene: nastavite jih znova na pločevinah rebra."
@@ -5715,7 +5738,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5907,7 +5930,8 @@
   "frame.own.mark": "lastne projektne vrednosti",
   "frame.own.bad": "Vpišite število od {min} do {max} ali pustite polje prazno.",
   "frame.own.dropped": {
-    "one": "Lastne projektne vrednosti elementa, ki ni več v modelu, so bile izpuščene.",
+    "=1": "Lastne projektne vrednosti elementa, ki ni več v modelu, so bile izpuščene.",
+    "one": "Lastne projektne vrednosti {n} elementa, ki ni več v modelu, so bile izpuščene.",
     "two": "Lastne projektne vrednosti {n} elementa, ki nista več v modelu, so bile izpuščene.",
     "few": "Lastne projektne vrednosti {n} elementi, ki niso več v modelu, so bile izpuščene.",
     "other": "Lastne projektne vrednosti {n} elementov, ki niso več v modelu, so bile izpuščene."

@@ -8,11 +8,13 @@
  *       across the flat plate at the middle of each bend with its name, angle, side and inside radius as TEXT, nothing to cut; layer PREP (only when the plate has an edge preparation or a cone
  *       hole, FX.1153/1154): TEXT notes with the values, nothing to cut. Nothing else is in the file (no border), so a
  *       cutting program takes every entity as a cut.
- *   cutFiles(built, marks) → [{ name: '<mark> t<thickness> <material> x<count>.dxf', data }] for every plate mark but grating, which is bought.
+ *   cutFiles(built, marks) → [{ name: '<mark> t<thickness> <material> x<count>.dxf', data }] for every plate mark but grating, which is bought, and
+ *   those cutRefused names (a hole that is not on the steel).
  */
 import { outlineOf } from './plate.js';
 import { dxfNotes } from './prep.js';   // FX.1153/FX.1154: edge preparation and cone notes
 import { slotLoop } from './slot.js';
+import { steelRefusal } from './on-steel.js';
 
 const num = (v) => { const n = Math.round(v * 1e6) / 1e6 + 0; return Number.isInteger(n) ? n.toFixed(1) : String(n); };
 
@@ -60,11 +62,15 @@ export function plateDxf(part, mark = '') {
 
 const safe = (s) => String(s).replace(/[^\w.+-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
 
+const cut = (part) => !!part && part.profile.kind === 'PL' && part.type === 'plate' && !part.bought;
+/** The plate marks with no cutting file: a hole of theirs is not on the steel (on-steel.js). */
+export const cutRefused = (built, marks) => marks.parts.filter((r) => cut(built.byId.get(r.ids[0])) && steelRefusal(built.byId.get(r.ids[0]))).map((r) => r.mark);
+
 export function cutFiles(built, marks) {
   const files = [];
   for (const row of marks.parts) {
     const part = built.byId.get(row.ids[0]);
-    if (!part || part.profile.kind !== 'PL' || part.type !== 'plate' || part.bought) continue;
+    if (!cut(part) || steelRefusal(part)) continue;
     const name = [safe(row.mark), 't' + safe(part.profile.t), safe(part.material), 'x' + row.count].filter(Boolean).join(' ') + '.dxf';
     files.push({ name, data: plateDxf(part, row.mark) });
   }

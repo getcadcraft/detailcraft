@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "model kosong",
   "app.bar.select-none": "Nyahpilih semua (Esc)",
   "app.bar.select-none.why": "tiada apa-apa dipilih",
-  "app.bar.counts": "{parts} bahagian · {bolts} bolt · keluli {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · keluli {steel} kg",
+  "app.count.parts": {
+    "other": "{n} bahagian"
+  },
+  "app.count.bolts": {
+    "other": "{n} bolt"
+  },
   "app.bar.counts.rebar": "· tetulang {rebar} kg",
   "app.tool.how.beam": "Klik dua persilangan grid untuk rasuk.",
   "app.tool.how.brace": "Klik dua hujung tupang (Dongakan memudahkan ini).",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}, {n} tempat."
   },
-  "sheet.holes": "{n} lubang Ø{d} dalam {mark}.",
+  "sheet.holes": {
+    "other": "{n} lubang Ø{d} dalam {mark}."
+  },
   "sheet.holes.each": "{n} lubang Ø{d} dalam setiap {mark}.",
   "sheet.dims-from": "Dimensi dari permulaan himpunan (hujung kiri pandangan hadapan).",
   "prof.source.param": "Berparameter (daripada dimensinya)",
@@ -1807,9 +1815,13 @@
   "nest.bars": "Bar dan potongannya",
   "nest.summary": "Ringkasan",
   "nest.note": "Rasuk, tiang, pengikat dan gelegar mengikut tanda bahagian, dipotong daripada bar bagi setiap profil dan bahan: bahagian terpanjang dahulu ke bar pertama yang muat, kemudian setiap bar dibeli sebagai panjang stok terpendek yang memuatkan potongannya. Setiap potongan mengambil lebar gergaji; setiap bar kehilangan pemangkasan hujung. Baki yang sekurang-kurangnya panjang simpanan dikembalikan ke stok; yang lebih pendek menjadi sisa. Plat dipotong daripada helaian dan disusun di bawah.",
-  "cons.prob.access": "Sambungan {conn}: {n} bolt tidak dapat diketatkan dari sisi {side}: {part} berada {free} mm dari bolt dan soket memerlukan {need} mm.",
+  "cons.prob.access": {
+    "other": "Sambungan {conn}: {n} bolt tidak dapat diketatkan dari sisi {side}: {part} berada {free} mm dari bolt dan soket memerlukan {need} mm."
+  },
   "cons.prob.bolts": "Sambungan {conn}: bolt berjarak {spacing} mm terlalu dekat untuk soket di atas satu bolt tanpa menyentuh yang seterusnya ({need} mm diperlukan untuk bolt {d} mm).",
-  "cons.prob.weld": "{n} sambungan ({conns}): kimpalan fillet {size} mm pada bahan {t} mm berada di luar {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} sambungan ({conns}): kimpalan fillet {size} mm pada bahan {t} mm berada di luar {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Anggota {member}: hujung atas terbuka bagi keratan berongga membenarkan hujan masuk. Tutupnya atau beri saluran keluar, atau tutup tiub.",
   "problems.src.constructability": "Kebolehbinaan",
   "cons.prob.water-closed": "Anggota {member}: keratan berongga yang ditutup di kedua-dua hujung memerlukan lubang udara dan lubang salir, seperti yang diperlukan oleh penggalvanisan celup panas dan tekanan daripada pemanasan.",
@@ -3571,7 +3583,9 @@
   "rc.kind.slab": "Papak",
   "rc.kind.wall": "Dinding",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} bar, {fails} masalah.",
+  "rc.ref": {
+    "other": "{name}: {bars} bar, {n} masalah."
+  },
   "rc.ref.loose": "Bar {bar}, tanda {mark}, dibaca daripada fail (dalam {host}).",
   "rc.props.loose": "Bar dibaca daripada fail",
   "rc.add.title": "Tambah mengikut grid",
@@ -3896,7 +3910,9 @@
   "rc.sheets.pdf-all": "Semua helaian sebagai PDF",
   "rc.sheets.pdf-title": "{name}: tetulangan",
   "rc.sheets.file": "tetulangan",
-  "rc.sheets.saved": "{n} helaian tetulangan disimpan sebagai PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} helaian tetulangan disimpan sebagai PDF."
+  },
   "rc.sheet.title": "tetulangan",
   "rc.sheet.sub": "{kind}, diperincikan mengikut {code}. Untuk semakan oleh jurutera.",
   "rc.sheet.view.elevation": "Dongakan {scale}",

@@ -24,23 +24,29 @@
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
 import { getProfile, missesSteel, PL_MAX_T, PL_MAX_W } from './profiles.js';
+import { offSteel, unfitCopes, typed } from './on-steel.js';
 import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tube's end on another round tube
 import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMoment, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
 import { boltCode, underCode, boltLimits } from './bolt-limits.js';   // AISC 360 bolt spacing and edges, where AISC applies
+import { misfits } from './bolt-fit.js';   // bolts, holes and welds that cannot be made as they are set
 import { footingBars, footingProblems } from './rebar.js';
 import { stairGeometry } from './stair.js';
+import { endNeeds, shortMembers } from './short-member.js';   // members shorter than the connections at their ends need
 import { build as plantBuild } from './plantsteel/plantsteel.js';   // 0.13 FX.745: guard rails, ladders and decks of the plant steel records
 import { t } from './i18n.js';
 import { outlineArea } from './plate.js';   // FX.852: plates with any outline
 import { buildPurlinCleat } from './purlin.js';
 import { STEEL_DENSITY } from './profiles.js';
 import { cleanSlot } from './slot.js';
+import { spotOf, sameSpot } from './samespot.js';   // a piece put twice in one place
 import { partCurve, cutLength } from './curve.js';   // a member rolled to an arc
 import { layout as bendLayout } from './bend.js';   // a plate bent on a press brake
 
 export const IFC_CLASS = { beam: 'IfcBeam', column: 'IfcColumn', brace: 'IfcMember', plate: 'IfcPlate', stringer: 'IfcMember' };
 const ROLE = { beam: 'build.role.beam', column: 'build.role.column', brace: 'build.role.brace', plate: 'build.role.plate' };
+/** A part as a problem names it: what it is, then its name; once when the name says what it is (a connection's plate, a beam called "Beam 12"). */
+const partCalled = ({ role = '', name }) => { const n = name || ''; return (n + ' ').toLowerCase().startsWith(role.toLowerCase() + ' ') ? n : (role + ' ' + n).trim(); };
 
 /** 0.11 PERF.78 (perf-finish-11 r2): the generator for each connection type (was a ?: chain in build()); the gusset also reads the other connections. */
 const CONN_BUILDERS = {
@@ -128,11 +134,11 @@ export function build(state, opts = {}) {
     let base = cache && cache.base.get(m.id);
     if (!base || base.ver !== ver) {
       const profile = getProfile(m.profile, state.profiles);
-      base = profile ? { ver, profile, frame: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, profile.depth) } : { ver, profile: null };
+      base = profile ? { ver, profile, frame: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, profile.depth), spot: spotOf(m, profile) } : { ver, profile: null };
       if (cache) cache.base.set(m.id, base);
     }
     if (!base.profile) { problems.push({ ref: m.id, text: t('build.err.profile', { name: m.profile }) }); continue; }
-    drafts.set(m.id, { m, profile: base.profile, frame: base.frame, voff: base.voff, setback: { start: 0, end: 0 }, plane: { start: null, end: null }, bevels: { start: null, end: null }, cuts: [], extraHoles: [] });
+    drafts.set(m.id, { m, profile: base.profile, frame: base.frame, voff: base.voff, spot: base.spot, setback: { start: 0, end: 0 }, plane: { start: null, end: null }, bevels: { start: null, end: null }, cuts: [], extraHoles: [] });
   }
   if (cache && !fast && (cache.mver.size > state.members.length || cache.cver.size > state.connections.length)) {   // a member or connection went: let its entries go
     const ids = new Set(state.members.map((m) => m.id));
@@ -140,7 +146,7 @@ export function build(state, opts = {}) {
     const cids = new Set(state.connections.map((c) => c.id));
     for (const id of [...cache.cver.keys()]) if (!cids.has(id)) { cache.cver.delete(id); cache.ctext.delete(id); }
   }
-  const plates = [], worldHoles = [], holeConn = [], connBolts = [], welds = [], infos = new Map();
+  const plates = [], worldHoles = [], holeConn = [], connBolts = [], welds = [], needs = [], infos = new Map();
   // 0.11 PERF.36: what drilled each part, as one short token per generator result (a kept result keeps its serial, so its holes are the same holes):
   // a part's key compares these instead of the JSON of every hole in every part on every edit. A result that is never kept (a gusset) gives its holes' text.
   const holeSrc = cache ? new Map() : null;
@@ -156,8 +162,9 @@ export function build(state, opts = {}) {
     }
     if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? buildable(underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)), state.profiles) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
     if (ck) { seen.set(ck, r); if (!cache.rsn.has(r)) cache.rsn.set(r, ++cache.n); }
-    for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates });
-    if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false });
+    for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates, ...(r.plates ? {} : { misfit: 'notBuilt' }) });
+    if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false, misfit: 'weldSize' });
+    for (const q of (r.misfits ||= misfits(c, r))) problems.push({ ref: c.id, text: t(q.key, q.fills), hard: false, misfit: q.why });   // kept with the result; misfit: what joint-check.js leaves open
     if (r.info) infos.set(c.id, r.info);
     if (!r.plates) continue;
     for (const s of r.setbacks) { const d = drafts.get(s.member); if (d) d.setback[s.end] = Math.max(d.setback[s.end], s.by); }
@@ -177,6 +184,7 @@ export function build(state, opts = {}) {
     const main = drafts.get(mainOf(c));
     connBolts.push(...r.bolts.map((b) => ({ ...b, phase: main?.m.phase || 1 })));
     welds.push(...r.welds);
+    needs.push(...(r.needs ||= endNeeds(c, r, drafts, code, state.profiles)));   // kept with the result
   }
 
 
@@ -344,8 +352,13 @@ export function build(state, opts = {}) {
       p.weight = p.outline ? outlineArea(p.outline) * p.profile.t * (p.profile.density || STEEL_DENSITY) * 1e-9   // FX.852: the true face
         : p.profile.mass * cutLength(p) / 1000;        // gross: holes and copes are not deducted; a rolled part by its developed length
     }
-    for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: p.role + ' ' + (p.name || '') }) });
+    for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: partCalled(p) }) });
     if (p.member && p.holes.some((h) => !h.conn && missesSteel(p.profile, h))) problems.push({ ref: p.member, text: t('build.err.hole-face', { part: p.role + ' ' + (p.name || ''), profile: p.profileName }) });
+    // typed there: no drawing or file is made of the part; put there by a connection or a stair: made, and listed (on-steel.js)
+    const off = offSteel(p).filter((h) => h.x >= -0.5 && h.x <= p.length + 0.5), unfit = unfitCopes(p);   // a hole whose middle is past an end is named above
+    for (const [list, key] of [[off, 'build.err.hole-steel'], [unfit, 'build.err.cope-fit']]) {
+      for (const own of [false, true]) if (list.some((x) => typed(p, x) !== own)) problems.push({ ref: p.member || p.conn || p.stair, text: t(key + (own ? '-own' : ''), { part: p.role + ' ' + (p.name || '') }) });
+    }
   }
   const footSeen = cache ? new Map() : null;
   const footings = state.footings.map((f) => {
@@ -355,8 +368,12 @@ export function build(state, opts = {}) {
     footSeen.set(fk, r);
     return { f, bars: r.bars, problems: r.problems };   // the bars of a footing are a function of the footing (kept under its text)
   });
-  for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text });
+  const twins = sameSpot(drafts, state.footings);
+  for (const id of twins) if (drafts.has(id)) problems.push({ ref: id, text: t('build.err.same-spot'), twice: true });   // twice: what the status bar reads (samespot.js)
+  for (const ft of footings) if (twins.has(ft.f.id)) ft.problems = [...ft.problems, { text: t('build.err.same-spot-footing'), twice: true }];
+  for (const ft of footings) for (const pr of ft.problems) problems.push({ ref: ft.f.id, text: pr.text, ...(pr.twice ? { twice: true } : {}) });
   if (cache) { cache.conns = seen; cache.parts = seenParts; cache.foot = footSeen; cache.pl = plSeen; }
   for (const p of boltLimits(state, { parts, bolts })) problems.push(p);
+  for (const p of shortMembers(needs, drafts, byId)) problems.push(p);
   return { parts, byId, bolts, welds, footings, problems, infos };
 }

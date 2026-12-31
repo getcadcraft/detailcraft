@@ -2,7 +2,7 @@
 title: Agregar placas base y varillas de anclaje
 summary: Coloque una placa base soldada con cuatro varillas de anclaje bajo una columna, defina sus medidas y cópiela a cada columna similar.
 keywords: placa base, baseplate, varillas de anclaje, pernos de anclaje, pernos de sujeción, base de columna, pernos de cimentación, similares
-from: 182c7528
+from: 1e5cdf81
 ---
 
 Una conexión de placa base coloca una placa bajo la columna, acorta la columna en el espesor de la placa, la suelda a ella y agrega cuatro varillas de anclaje que atraviesan los agujeros de la placa.
@@ -62,7 +62,7 @@ Las cuatro opciones están desactivadas en una placa base nueva y en las placas 
 
 La Design Guide 1, Tabla 2.3, también recomienda el agujero de la varilla en la placa: 1-5/16 in. para una varilla de ¾ in., 1-9/16 in. para ⅞ in., 1-13/16 in. para 1 in. DetailCraft no cambia el tamaño de su agujero.
 
-También aparecen advertencias cuando los agujeros de varilla están a menos de 1.2 × el diámetro del agujero del borde de la placa, cuando las varillas caen dentro del contorno de la columna o cuando la placa es más pequeña que la columna.
+También aparecen advertencias cuando los agujeros de varilla están a menos de 1.2 × el diámetro del agujero del borde de la placa, cuando las varillas caen dentro del contorno de la columna o cuando la placa es más pequeña que la columna. También se advierte de un diámetro de varilla de 0, un agujero más pequeño que su varilla, varillas más juntas que el diámetro de una varilla o de su agujero, y una soldadura de filete de 0.
 
 ## Copiarla a columnas similares
 

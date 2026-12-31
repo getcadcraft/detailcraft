@@ -8,12 +8,13 @@
  */
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
-import { readNum } from './numtext.js';
+import { readNum, readCount } from './numtext.js';
 import { sectionsCsv } from './csv.js';
+import { localDay } from './local-date.js';
 import { panelOf, cutList, nestPanels, panelSvg, panelProblems, cleanPanelSpec, newPanelId, placePanel, panelsPdf, TIMBER, STEEL, WALL_DEFAULTS, FLOOR_DEFAULTS, ROOF_DEFAULTS } from './framing.js';
 
 const FIELDS = {
-  wall: [['length', 'num'], ['height', 'num'], ['spacing', 'num'], ['size', 'size'], ['topPlates', 'num'], ['headerSize', 'size'], ['headerPlies', 'num']],
+  wall: [['length', 'num'], ['height', 'num'], ['spacing', 'num'], ['size', 'size'], ['topPlates', 'count'], ['headerSize', 'size'], ['headerPlies', 'count']],
   floor: [['width', 'num'], ['span', 'num'], ['spacing', 'num'], ['size', 'size'], ['rim', 'bool'], ['blocking', 'bool']],
   roof: [['length', 'num'], ['run', 'num'], ['rise', 'num'], ['overhang', 'num'], ['spacing', 'num'], ['size', 'size'], ['ridge', 'size']],
 };
@@ -36,9 +37,9 @@ export function mountFraming(app) {
 
   let fid = 0;
   const field = (text, input) => { input.id = input.id || 'dc-fr' + (++fid); return [el('label', { for: input.id }, text), input]; };
-  const num = (value, onSet) => {
+  const num = (value, onSet, read = readNum) => {
     const i = el('input', { type: 'text', className: 'dc-input dc-num', value: String(Math.round(value * 100) / 100), autocomplete: 'off', spellcheck: false });
-    i.addEventListener('change', () => { const r = readNum(i.value); if (!r.ok || r.value < 0) { i.setAttribute('aria-invalid', 'true'); app.print(t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
+    i.addEventListener('change', () => { const r = read(i.value); if (!r.ok || r.value < 0) { i.setAttribute('aria-invalid', 'true'); app.print(r.code === 'count' ? t('calc.err.count', { text: r.text }) : t('app.num.bad')); return; } i.removeAttribute('aria-invalid'); onSet(r.value); });
     return i;
   };
   const select = (value, options, onSet, label = (v) => v) => { const s = el('select', { className: 'select-cc' }, ...options.map((o) => el('option', { value: o, selected: o === value }, label(o)))); s.addEventListener('change', () => onSet(s.value)); return s; };
@@ -77,7 +78,7 @@ export function mountFraming(app) {
   async function savePdf() {
     const list = panels();
     if (!list.length) return;
-    const r = await panelsPdf(list.map(built), { names: list.map(nameOf), project: model().state.name, words: pdfWords(), title: t('frm.title'), date: new Date().toISOString().slice(0, 10) });
+    const r = await panelsPdf(list.map(built), { names: list.map(nameOf), project: model().state.name, words: pdfWords(), title: t('frm.title'), date: localDay() });
     app.download(app.safeName() + ' ' + t('frm.file') + '.pdf', r.bytes, 'application/pdf');
     app.print(t('frm.saved.pdf', { n: list.length }));
   }
@@ -91,7 +92,7 @@ export function mountFraming(app) {
     ];
     for (const [key, type] of FIELDS[p.kind]) {
       const label = t('frm.f.' + key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()));
-      if (type === 'num') rows.push(...field(label, num(p[key] ?? DEFAULTS[p.kind][key], (v) => set(key, v))));
+      if (type === 'num' || type === 'count') rows.push(...field(label, num(p[key] ?? DEFAULTS[p.kind][key], (v) => set(key, v), type === 'count' ? readCount : readNum)));
       else if (type === 'size') rows.push(...field(label, select(p[key], sizes, (v) => set(key, v))));
       else rows.push(...field(label, (() => { const c = el('input', { type: 'checkbox', checked: !!p[key] }); c.addEventListener('change', () => set(key, c.checked)); return c; })()));
     }
