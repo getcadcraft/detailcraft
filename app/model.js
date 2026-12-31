@@ -100,7 +100,7 @@ import { cleanPrep, cleanCone, prepProblem, coneProblem, coneWall, MAX_PREPS } f
 import { cleanBuiltup } from './builtup.js';   // FX.852: the tapered welded I-beam
 import { frame, add, mul, voffFor, toWorld, toLocal } from './geom.js';
 import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';   // DC.132: how deep an elevation looks
-import { cleanTitleFields } from './title-fields.js';
+import { cleanTitleFields, TITLE_FIELDS } from './title-fields.js';
 import { cleanCurve, riseFits } from './curve.js';   // a member rolled to an arc
 import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
@@ -1318,7 +1318,7 @@ export function readModel(text) {
   const first = (list, max) => { const a = Array.isArray(list) ? list : []; over += Math.max(0, a.length - max); return a.slice(0, max); };
   const s = emptyState(cleanText(j.name, 80) || t('model.name.untitled'));
   const gl = (arr) => first(arr, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
-  { const tf = cleanTitleFields(j.titleFields); if (tf.length) s.titleFields = tf; }
+  { const tf = cleanTitleFields(first(j.titleFields, TITLE_FIELDS)); if (tf.length) s.titleFields = tf; }
   s.grids = { x: gl(j.grids?.x).sort((a, b) => a.at - b.at), y: gl(j.grids?.y).sort((a, b) => a.at - b.at) };
   { const ed = cleanElevDepth(j.elevDepth); if (ed !== null) s.elevDepth = ed; }   // DC.132: the project's default elevation depth; a file without it keeps 1000 (elevdepth.js)
   const lv = first(j.levels, 200).map((l) => ({ name: cleanText(l?.name, 40), z: Number(l?.z) })).filter((l) => l.name && Number.isFinite(l.z));

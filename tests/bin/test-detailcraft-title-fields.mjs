@@ -19,7 +19,7 @@ const VENDOR = pathToFileURL(path.join(ROOT, 'public_html/assets/vendor')).href;
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, n) { if (s === 'three') return { url: '${VENDOR}/three/current/three.module.js', format: 'module', shortCircuit: true }; const m = /^@noble\\/(\\w+)\\/(.*)$/.exec(s); return m ? { url: '${VENDOR}/noble-' + m[1] + '/2.4.0/' + m[2], format: 'module', shortCircuit: true } : n(s, c); }`));
 
 (await load('i18n.js')).init({ strings: JSON.parse(read('lang/en.json')) });
-const { Model, starterState } = await load('model.js');
+const { Model, starterState, recoverText } = await load('model.js');
 const { build } = await load('build.js'), { markParts, markFootings } = await load('marks.js'), { sampleModel } = await load('sample.js');
 const Dw = await load('drawings.js'), Sh = await load('shop.js'), Pa = await load('paper.js'), { textWidth } = await load('pdf.js');
 let pass = 0, fail = 0;
@@ -30,10 +30,10 @@ const part = async (name, fn) => { try { await fn(); } catch (e) { ok(false, nam
 const Tf = await load('title-fields.js').catch(() => ({}));
 
 const f = (label, value) => ({ label, value });
-const JOB = [f('Job no.', '2406-A'), f('Client', 'Harbor Steel'), f('Location', 'Exampleton')], SAID = ['Job no.: 2406-A', 'Client: Harbor Steel', 'Location: Exampleton'];
+const JOB = [f('Job no.', '2417-A'), f('Client', 'Sample Steel'), f('Location', 'Exampleton')], SAID = ['Job no.: 2417-A', 'Client: Sample Steel', 'Location: Exampleton'];
 const OFFICE = [['firm', 'Example Steel Design'], ['address1', '12 Sample Road'], ['address2', 'Unit 3'], ['address3', 'Exampleton'], ['drawn', 'QXZ']].map(([key, value]) => ({ key, label: key, value }));
 
-await part('the model keeps them', () => {
+await part('the model keeps them', async () => {
   const m = new Model(starterState('One')), was = m.toJSON();
   ok(!('titleFields' in m.state) && !was.includes('titleFields'), 'a model without them has nothing of them in its file');
   m.change('t', (tx) => tx.setTitleFields(JOB));
@@ -44,10 +44,15 @@ await part('the model keeps them', () => {
   m.redo(); same(m.state.titleFields, JOB, 'and redo brings them back');
   m.change('t', (tx) => tx.setTitleFields([f('Client', '  ')])); ok(!('titleFields' in m.state), 'with the last value cleared the model is as one that never had any');
   const text = (raw) => { const j = JSON.parse(was); j.titleFields = raw; const r = new Model(); r.load(JSON.stringify(j)); return r.state.titleFields; };
-  same(text([f(' Client:  ', ' Harbor\n Steel\u202e '), f('Empty', ''), null, 'x', f(7, 2406), { value: 'alone' }]), [f('Client', 'Harbor Steel'), f('7', '2406'), f('', 'alone')], 'a file is read with care: words on one line, no empty ones');
+  same(text([f(' Client:  ', ' Sample\n Steel\u202e '), f('Empty', ''), null, 'x', f(7, 2417), { value: 'alone' }]), [f('Client', 'Sample Steel'), f('7', '2417'), f('', 'alone')], 'a file is read with care: words on one line, no empty ones');
   same([text('x'), text({}), text([])], [undefined, undefined, undefined], 'and what is not a list is left out');
   const many = text(Array.from({ length: 9 }, () => f('L'.repeat(90), 'V'.repeat(900))));
   ok(many.length === 6 && many[0].label.length === 24 && many[0].value.length === 60, 'at most six, of 24 and 60 letters');
+  const open = (n) => { const j = JSON.parse(was); j.titleFields = Array.from({ length: n }, (_, i) => f('F' + i, 'v')); return new Model().load(JSON.stringify(j)); };
+  same([open(6).cut, open(7).cut, open(7).warnings.length], [false, true, 1], 'a file with more of them than that says so, and is not saved over');
+  const a = new Model(starterState('One')), journal = a.autosaveJournal(), first = await journal.base(); first.commit();
+  a.change('t', (tx) => tx.setTitleFields(JOB)); const then = await journal.delta();
+  const again = new Model(); again.load(recoverText({ data: first.data, segments: [then.data] })); same(again.state.titleFields, JOB, 'they are in the copy a crash is recovered from');
 });
 
 await part('the rows to fill in', () => {
@@ -60,6 +65,7 @@ await part('the rows to fill in', () => {
   same(type([f('Client', 'X')], 2, f('Location', 'Y')), [f('Client', 'X'), f('Location', 'Y')], 'and one under it, under it');
   same(type([f('Client', 'X')], 1, f('Client', '')), [], 'a cleared value is taken out');
   same(type([f('Job no.', '7'), f('Client', 'Z')], 1, f('Client', 'Y')), [f('Job no.', '7'), f('Client', 'Y')], 'someone else\'s field typed meanwhile is kept');
+  const six = 'ABCDEF'.split('').map((x) => f(x, x)); same(withTitleField(six, [], f('', ''), f('New', '1')), six, 'no room for a seventh: none of the six is pushed out');
   same(withLabel(L, 'Client', 'Customer'), ['Job no.', 'Customer', 'Location'], 'a label typed over');
   same([withLabel(L, '', 'Contract:'), withLabel(L, 'Client', ''), withLabel(L, 'Client', 'location')], [[...L, 'Contract'], ['Job no.', 'Location'], ['Job no.', 'location']], 'a new one, one cleared, one there already (once, as typed)');
   same([cleanLabels(undefined), cleanLabels('x'), cleanLabels([]), cleanLabels(['A', ' a ', null, 5])], [null, null, [], ['A', '5']], 'labels out of the browser\'s store');
@@ -125,7 +131,7 @@ await part('every sheet, size and layout', () => {
 });
 await part('many and long fields', () => {
   const s2 = { ...state, name: 'EXAMPLE DISTRIBUTION CENTRE EXTENSION PHASE TWO STEELWORK, SAMPLE ROAD' };
-  const six = [f('Job no.', '2406-A'), f('Client', 'Harbor Steel Fabrication Ltd'), f('Location', '12 Sample Road, Exampleton'), f('Contract', 'C-118/2'), f('Your ref.', 'HS 77-1'), f('Architect', 'Example & Partners')];
+  const six = [f('Job no.', '2417-A'), f('Client', 'Sample Steel Fabrication Ltd'), f('Location', '12 Sample Road, Exampleton'), f('Contract', 'C-118/2'), f('Your ref.', 'HS 77-1'), f('Architect', 'Example & Partners')];
   const r = onSheets(['A4', 'A3', 'A1'], six, OFFICE, six.map((x) => x.label + ': ' + x.value), s2);
   ok(!r.missing.length && !r.over.length && !r.outside.length, 'six fields as people have them are printed whole', [...r.missing, ...r.over, ...r.outside].slice(0, 3).join(' | '));
   for (const [what, letter] of [['the longest there can be', 'W'], ['the widest Cyrillic letters', 'Щ']]) {
@@ -134,8 +140,8 @@ await part('many and long fields', () => {
   }
   const small = KINDS.flatMap(([, make]) => make({ office: officeOf(six, OFFICE) }).flatMap((s) => texts(s).filter((x) => x.s.includes('Contract: ')).map((x) => x.h)));
   ok(small.length > 5 && Math.min(...small) >= 1.5, 'and never under 1.5 mm', String(Math.min(...small)));
-  const alone = setOf({ office: officeOf([f('', 'For the use of Harbor Steel only')]) })[0];
-  ok(texts(alone).some((x) => x.s.endsWith('For the use of Harbor Steel only') && !x.s.includes('job1')), 'a value without a label is printed alone');
+  const alone = setOf({ office: officeOf([f('', 'For the use of Sample Steel only')]) })[0];
+  ok(texts(alone).some((x) => x.s.endsWith('For the use of Sample Steel only') && !x.s.includes('job1')), 'a value without a label is printed alone');
 });
 await part('nothing typed', () => {
   for (const block of ['corner', 'side']) same([setOf({ block, office: officeOf([], OFFICE) }), shopOf({ block, office: officeOf([], OFFICE) })], [setOf({ block, office: OFFICE }), shopOf({ block, office: OFFICE })], block + ': the sheets are as they were');
@@ -144,7 +150,7 @@ await part('a project of the export set', () => {
   for (const block of ['corner', 'side']) {
     const s = setOf({ block, office: officeOf(JOB, OFFICE), titleBlock: { use: true, project: 'Example hall', client: 'Example client', drawnBy: 'PJW', labels: { client: 'Client', drawn_by: 'Drawn by' } } })[0];
     const said = texts(s).map((x) => x.s).join(' '), hit = spoilt(s, blockOf('A3', block, 'set'));
-    ok(said.includes('Example client') && said.includes(SAID[0]) && !said.includes('Harbor Steel') && !hit.length, block + ': the project\'s client is not printed twice; the job number is there', said.slice(-300) + hit);
+    ok(said.includes('Example client') && said.includes(SAID[0]) && !said.includes('Sample Steel') && !hit.length, block + ': the project\'s client is not printed twice; the job number is there', said.slice(-300) + hit);
   }
 });
 
@@ -168,15 +174,23 @@ await part('the fold of the Model panel', async () => {
   const rows = head.next.kids[1].kids.map((li) => ({ li, label: li.kids[0], value: li.kids[1] })), seen = () => rows.filter((r) => !r.li.hidden).map((r) => r.label.value + '=' + r.value.value).join(' | ');
   const type = (i, box, v) => { const n = rows[i][box]; doc.activeElement = n; n.value = v; n.on.change(); doc.activeElement = null; };
   same(seen(), 'Job no.= | Client= | Location= | =', 'three labels and an empty row to start');
-  type(1, 'value', ' Harbor  Steel '); same([model.state.titleFields, steps, kept], [[f('Client', 'Harbor Steel')], ['Change title block fields'], null], 'a value goes into the model, one undo step; the labels stay as they come');
-  type(0, 'value', '2406-A'); same(model.state.titleFields, JOB.slice(0, 2), 'in the order of the rows');
-  type(3, 'label', 'Contract'); same([steps.length, kept, seen()], [2, ['Job no.', 'Client', 'Location', 'Contract'], 'Job no.=2406-A | Client=Harbor Steel | Location= | Contract= | ='], 'a label alone is kept in the browser and does not touch the model');
+  type(1, 'value', ' Sample  Steel '); same([model.state.titleFields, steps, kept], [[f('Client', 'Sample Steel')], ['Change title block fields'], null], 'a value goes into the model, one undo step; the labels stay as they come');
+  type(0, 'value', '2417-A'); same(model.state.titleFields, JOB.slice(0, 2), 'in the order of the rows');
+  type(3, 'label', 'Contract'); same([steps.length, kept, seen()], [2, ['Job no.', 'Client', 'Location', 'Contract'], 'Job no.=2417-A | Client=Sample Steel | Location= | Contract= | ='], 'a label alone is kept in the browser and does not touch the model');
   type(3, 'value', 'C-118'); type(3, 'label', 'Contract no.'); same([model.state.titleFields[2], kept[3], steps.length], [f('Contract no.', 'C-118'), 'Contract no.', 4], 'typed over with a value beside it, it changes in both');
   type(3, 'value', 'C-118'); same(steps.length, 4, 'the same value again is no step');
   model.undo(); form.render(); same(seen().includes('Contract=C-118'), true, 'undo is shown');
   rows[2].value.value = 'half typ'; doc.activeElement = rows[2].value; form.render(); same(rows[2].value.value, 'half typ', 'what is being typed stays when something else redraws the panel');
   rows[2].value.on.keydown({ key: 'f' }); const before = model.state.titleFields.length; rows[2].value.on.keydown({ key: 's', ctrlKey: true });
   same([before, model.state.titleFields.length, model.state.titleFields[2]], [3, 4, f('Location', 'half typ')], 'and Ctrl+S saves it with the rest');
+  // a live session: someone else's field comes into the row that is being typed in
+  model = new Model(starterState('Shared')); kept = null; form.render();
+  doc.activeElement = rows[3].label; rows[3].label.value = 'Your ref.'; model.change('theirs', (tx) => tx.setTitleFields([f('Contract', '9')])); form.render();
+  rows[3].label.on.change(); doc.activeElement = null; rows[3].label.on.blur(); same(model.state.titleFields, [f('Contract', '9')], 'their field keeps its label and its value');
+  doc.activeElement = rows[3].value; rows[3].value.value = '77'; rows[3].value.on.change(); doc.activeElement = null; same([...model.state.titleFields].sort((x, y) => (x.label < y.label ? -1 : 1)), [f('Contract', '9'), f('Your ref.', '77')], 'and the one typed here goes beside it');
+  doc.activeElement = rows[1].value; rows[1].value.value = 'half'; model.change('theirs', (tx) => tx.setTitleFields([])); form.render(); rows[1].value.value = ''; doc.activeElement = null; rows[1].value.on.blur(); ok(!seen().includes('=9'), 'a box left as it was: the rows show what the others did meanwhile');
+  doc.activeElement = rows[1].value; rows[1].value.value = 'half'; model.state = starterState('Joined'); form.render(); same(rows[1].value.value, '', 'a session joined: what was half typed for the last model does not go into this one'); doc.activeElement = null;
+  kept = ['Job no.', 'Client', 'Location', 'Contract no.'];
   model = new Model(starterState('Two')); form.render(); same(seen(), 'Job no.= | Client= | Location= | Contract no.= | =', 'another model opened: the office\'s labels and none of the first one\'s values');
   type(1, 'value', 'Y'); same(model.state.titleFields, [f('Client', 'Y')], 'and what is typed goes into the one that is open');
 });

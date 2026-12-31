@@ -13,9 +13,9 @@ import { TITLE_FIELDS, LABEL_LENGTH, VALUE_LENGTH, cleanTitleField, titleRows, w
 
 export function mountTitleFields({ after, model, edit, labels, setLabels }) {
   const office = () => labels() || [t('page.left.tf.job'), t('page.left.tf.client'), t('page.left.tf.location')];
-  let shown = [], of = null;   // the rows as they were last filled in, and the model they are of
+  let shown = [], of = null;   // the rows as they were last filled in, and the state they are of (a file opened or a session joined puts in a new one)
   // Ctrl+S and Ctrl+O do not leave the box: what is typed in it goes into the model first, so it is in the file that is saved
-  const box = (i, part, max) => el('input', { type: 'text', className: 'dc-input', maxlength: String(max), autocomplete: 'off', onchange: () => typed(i, part), onkeydown: (e) => { if ((e.ctrlKey || e.metaKey) && /^[so]$/i.test(e.key)) typed(i, part); } });
+  const box = (i, part, max) => el('input', { type: 'text', className: 'dc-input', maxlength: String(max), autocomplete: 'off', onchange: () => typed(i, part), onblur: () => render(), onkeydown: (e) => { if ((e.ctrlKey || e.metaKey) && /^[so]$/i.test(e.key)) typed(i, part); } });
   const rows = Array.from({ length: TITLE_FIELDS }, (_, i) => {
     const label = box(i, 'label', LABEL_LENGTH), value = box(i, 'value', VALUE_LENGTH);
     label.placeholder = t('page.left.tf.label'); label.setAttribute('aria-label', t('page.left.tf.label.n', { n: i + 1 }));
@@ -33,16 +33,19 @@ export function mountTitleFields({ after, model, edit, labels, setLabels }) {
     render();
   }
   const fill = (i) => { for (const k of ['label', 'value']) if (rows[i][k].value !== shown[i][k]) rows[i][k].value = shown[i][k]; };
-  /** The rows of the open model. What is being typed in a box stays, unless another model was opened under it. */
+  /** The rows of the open model. While a box is half typed in they all stay as they are, so what is typed never lands on a field that someone else
+   *  put in that row meanwhile; they are filled in again when it is left. Another model opened under it: at once. */
   function render() {
-    const active = after.ownerDocument.activeElement, next = titleRows(model().state.titleFields, office()), same = of === model();   // the panel's own document: it may be in the panels window
+    const active = after.ownerDocument.activeElement, state = model().state;   // the panel's own document: it may be in the panels window
+    if (of === state && rows.some((r, i) => shown[i] && ['label', 'value'].some((k) => r[k] === active && r[k].value !== shown[i][k]))) return;
+    const next = titleRows(state.titleFields, office());
     rows.forEach((r, i) => {
       r.li.hidden = !next[i];
-      const was = shown[i], now = next[i] || { label: '', value: '' };
-      for (const k of ['label', 'value']) if (!(same && r[k] === active && was && r[k].value !== was[k]) && r[k].value !== now[k]) r[k].value = now[k];
+      const now = next[i] || { label: '', value: '' };
+      for (const k of ['label', 'value']) if (r[k].value !== now[k]) r[k].value = now[k];
       r.value.setAttribute('aria-label', now.label || t('page.left.tf.value.n', { n: i + 1 }));
     });
-    shown = next; of = model();
+    shown = next; of = state;
   }
   render();
   return { render };

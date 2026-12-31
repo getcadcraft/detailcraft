@@ -8,7 +8,7 @@
  *   cleanLabels(anything) → the labels an office uses, or null when it has none of its own yet
  *   titleRows(fields, labels) → the rows to fill in: the model's fields in their order, the office's other labels, an empty one
  *   withTitleField(fields, above, was, now) → the fields after one row was typed in: `was` became `now`, a new one goes under
- *                                             the nearest of the rows `above` it; the others stay as they are
+ *                                             the nearest of the rows `above` it, if there is room; the others stay as they are
  *   withLabel(labels, was, now) → the office's labels after one was typed over
  *   blockFields(office, fields) → the office's fields (office.js) and the model's in the one list the drawings take
  */
@@ -46,7 +46,7 @@ export function withTitleField(fields, above, was, now) {
   const find = (f) => { const i = f?.value ? list.findIndex((x) => x.label === f.label && x.value === f.value) : -1; return i < 0 && f?.value && f.label ? list.findIndex((x) => same(x.label, f.label)) : i; };
   const at = find(was);
   if (at >= 0) list.splice(at, 1, ...(next ? [next] : []));
-  else if (next) list.splice(above.reduce((k, f) => Math.max(k, find(f) + 1), 0), 0, next);
+  else if (next && list.length < TITLE_FIELDS) list.splice(above.reduce((k, f) => Math.max(k, find(f) + 1), 0), 0, next);
   return cleanTitleFields(list);
 }
 

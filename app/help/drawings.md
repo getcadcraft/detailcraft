@@ -87,7 +87,7 @@ Type your office's name, up to three address lines and who draws under {{ui:Your
 
 Open {{ui:Title block fields}} in the {{ui:Model}} panel, under the model's {{ui:Name}}. Each row is a label and its value. The first three labels are {{ui:Job no.}}, {{ui:Client}} and {{ui:Location}}: type a value beside the ones you want, type over a label to change it, or use the empty row for one more, such as "Contract" or "Your ref.". A model has room for six fields.
 
-Every general-arrangement, assembly and shop drawing of the model then prints them, for example "Job no.: 2406-A   Client: Harbor Steel". A label without a value is not printed, and a value without a label is printed alone. With the title block in the corner they go under the sheet's title (on a shop drawing, at the foot of the block). With the block down the side they go under the model's name. The PDF, DWG and DXF files carry them all.
+Every general-arrangement, assembly and shop drawing of the model then prints them, for example "Job no.: 2417-A   Client: Sample Steel". A label without a value is not printed, and a value without a label is printed alone. With the title block in the corner they go under the sheet's title (on a shop drawing, at the foot of the block). With the block down the side they go under the model's name. The PDF, DWG and DXF files carry them all.
 
 - The values are saved in the model, so each job keeps its own. Changing one is one undo step.
 - The labels are kept in this browser and offered, empty, in your other models. Clear a label to drop it.
