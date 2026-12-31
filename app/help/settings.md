@@ -72,7 +72,7 @@ Not in the file:
 - Anything about the open model: its name, its parts, its sheet issues or the dimensions you moved on one drawing.
 - The other settings of this page, such as the steel of new members, the 3D view, KISS and NC files, and the stock lengths of the cut list.
 
-To go back, choose {{ui:Put the earlier set-up back}}. It is there after a set-up was loaded, until you close or reload the app, and goes back one file. A setting you have changed by hand since then keeps your change. To keep your own set-up for longer, save it to a file before you load another.
+To go back, choose {{ui:Put the earlier set-up back}}. It goes back one file, and is there until you close or reload the app or reset the settings. A setting you have changed by hand since then keeps your change. To keep your own set-up for longer, save it to a file before you load another.
 
 The office's name and address go together: a file that has them replaces all four lines, and a file without them leaves yours. A value this version does not know is left as it is on your computer and named, and an entry that is not a sheet setting is left out and counted. A file that is not a sheet set-up, or that comes from a newer version of the format, is refused and changes nothing.
 
