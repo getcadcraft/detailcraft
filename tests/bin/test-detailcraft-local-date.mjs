@@ -43,7 +43,7 @@ const { t } = I18n;
 const { build } = await load('build.js'), { markParts, markFootings } = await load('marks.js'), { sampleModel } = await load('sample.js'), { bendingSchedule } = await load('rebar.js'), { kissFile } = await load('kiss.js');
 const { mountDrawings } = await load('drawings-ui.js'), { mountExports } = await load('export-ui.js'), { framePanel } = await load('frame/frame-panel.js'), An = await load('analysis.js');
 const { mountFraming } = await load('framing-ui.js'), { cleanPanelSpec, WALL_DEFAULTS } = await load('framing.js'), { mountRc } = await load('rc-ui.js'), Rc = await load('rc-detail.js');
-const { mountDetailIssues } = await load('issues-detail.js'), { mountSupply } = await load('supply-ui.js'), { emptyState, Model } = await load('model.js');
+const { mountDetailIssues } = await load('issues-detail.js'), { changelogTable } = await load('issuelog/history.js'), { mountSupply } = await load('supply-ui.js'), { emptyState, Model } = await load('model.js');
 const { readDwg } = await import(pathToFileURL(path.join(ROOT, 'lib/dwg/read.js')).href);
 
 const nothing = () => {};
@@ -171,6 +171,11 @@ for (const [zone, iso, day, time, what] of WHERE) {
   ok(m.state.issues.map((x) => x.rev + ' ' + x.date).join() === 'A 2026-12-31,B 2026-12-30', 'a stored issue keeps its date, the new one has today\'s', JSON.stringify(m.state.issues.map((x) => [x.rev, x.date])));
   const table = ctx.dwgSet.sheets[0].items.filter((i) => i.k === 'text').map((i) => i.s);
   ok(table.includes('2026-12-31') && table.includes('2026-12-30'), 'both are in the revision table');
+  // the Issues tab lists them as they were issued: someone further west can issue B on an earlier day than A
+  const host = mountDetailIssues({ root: { querySelector: (s) => (s === '[data-issues]' ? node() : null) }, t, model: () => m, download: nothing }).host;
+  const T = changelogTable(host.get());
+  ok(T.log.issues.map((i) => i.code + ' ' + i.date).join() === 'A 2026-12-31,B 2026-12-30', 'the Issues tab: the first issue comes first', JSON.stringify(T.log.issues.map((i) => [i.code, i.date])));
+  ok(T.rows.length === 1 && T.rows[0].at(-1) === 'B' && T.log.issues.map((i) => [i.first, i.revised].join('+')).join() === '1+0,0+1', 'the Issues tab: B is the current revision, and a revision of A', JSON.stringify(T.rows));
 }
 
 // ---- no file of the app takes today from the UTC clock
