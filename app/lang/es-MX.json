@@ -654,6 +654,7 @@
   "model.err.conn-unknown": "Conexión desconocida.",
   "model.err.conn-gone": "Esa conexión ya no existe.",
   "model.err.param-mm": "\"{name}\" debe ser un número de milímetros.",
+  "model.err.setting-signed": "{name}: escriba un número de -10000 a 10000.",
   "model.err.plate-size": "{name} debe ser de {lo}–{hi} mm.",
   "model.err.plate-size-or-0": "{name} debe ser 0 o de {lo}–{hi} mm.",
   "model.err.footing-gone": "Esa zapata ya no existe.",

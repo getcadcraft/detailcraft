@@ -92,6 +92,10 @@ Las conexiones de ambos extremos recortan el miembro más de lo que mide, por ej
 
 Seleccione la conexión existente para cambiarla, o bórrela primero.
 
+### "Gramil: escriba un número de 0 a 10000." / "Espesor de placa debe ser de 1–500 mm."
+
+Un ajuste de una conexión se escribió fuera de su rango. El mensaje empieza con el nombre de la casilla y la conexión no cambia: escriba un número dentro del rango. {{ui:Grupo de pernos elevado}} puede ser menor que 0, para bajar los pernos, en una placa de cortante y en la placa del alma de una conexión a momento, no en ángulos de alma.
+
 ## Advertencias en la pestaña Problemas
 
 Las advertencias no impiden construir una conexión o una zapata; piden que la revise. Las de borde y espaciamiento usan los mínimos de la tabla 3.3 de EN 1993-1-8 (borde 1.2 × agujero, paso 2.2 × agujero, gramil 2.4 × agujero). Si su proyecto usa otras reglas, la advertencia puede no aplicar; DetailCraft no diseña conexiones.

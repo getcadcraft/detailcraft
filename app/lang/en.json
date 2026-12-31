@@ -1062,6 +1062,7 @@
   "model.err.conn-gone": "That connection is gone.",
   "model.err.purlin-taken": "This purlin already has a cleat on that beam.",
   "model.err.param-mm": "\"{name}\" must be a number of millimeters.",
+  "model.err.setting-signed": "{name}: enter a number from -10000 to 10000.",
   "model.err.plate-size": "{name} must be {lo}–{hi} mm.",
   "model.err.plate-size-or-0": "{name} must be 0 or {lo}–{hi} mm.",
   "model.err.footing-gone": "That footing is gone.",

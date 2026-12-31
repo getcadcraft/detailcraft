@@ -41,6 +41,8 @@ import { layout as bendLayout } from './bend.js';   // a plate bent on a press b
 
 export const IFC_CLASS = { beam: 'IfcBeam', column: 'IfcColumn', brace: 'IfcMember', plate: 'IfcPlate', stringer: 'IfcMember' };
 const ROLE = { beam: 'build.role.beam', column: 'build.role.column', brace: 'build.role.brace', plate: 'build.role.plate' };
+/** A part as a problem names it: what it is, then its name; once when the name says what it is (a connection's plate, a beam called "Beam 12"). */
+const partCalled = ({ role = '', name }) => { const n = name || ''; return (n + ' ').toLowerCase().startsWith(role.toLowerCase() + ' ') ? n : (role + ' ' + n).trim(); };
 
 /** 0.11 PERF.78 (perf-finish-11 r2): the generator for each connection type (was a ?: chain in build()); the gusset also reads the other connections. */
 const CONN_BUILDERS = {
@@ -344,7 +346,7 @@ export function build(state, opts = {}) {
       p.weight = p.outline ? outlineArea(p.outline) * p.profile.t * (p.profile.density || STEEL_DENSITY) * 1e-9   // FX.852: the true face
         : p.profile.mass * cutLength(p) / 1000;        // gross: holes and copes are not deducted; a rolled part by its developed length
     }
-    for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: p.role + ' ' + (p.name || '') }) });
+    for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: partCalled(p) }) });
     if (p.member && p.holes.some((h) => !h.conn && missesSteel(p.profile, h))) problems.push({ ref: p.member, text: t('build.err.hole-face', { part: p.role + ' ' + (p.name || ''), profile: p.profileName }) });
   }
   const footSeen = cache ? new Map() : null;
