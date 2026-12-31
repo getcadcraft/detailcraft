@@ -4,7 +4,7 @@
  * paper.js; mm, y up) for pdf.js and the in-page preview. No DOM.
  *
  *   info.block 'side' puts the title block down the right side (sideblock.js).
- *   info.office: the office's name, address lines and drawn by for the title block, as office.js keeps them.
+ *   info.office: the office's name, address lines and drawn by for the title block, as office.js keeps them, and the model's own fields.
  *   shopDrawing(part, info) → { w, h, paper, items, dims, scale, refused? }
  * The layout comes from the sheet (A3: length room 265, depth 60, section at 372, 205): rooms grow with paper.k,
  * text sizes and dimension gaps stay.
@@ -30,7 +30,7 @@ import { tracker, applyEdits, sigOf } from './dim-adjust.js';
 import { t } from './i18n.js';
 import { rowH, rowV } from './dimrows.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
-import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
+import { officeWords, officeBox, OFFICE_BOX, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
 import { holeSize, slotDir, slotReach, slotRing, wallOf } from './slot.js';
 import { endX } from './geom.js';
 import { endCutNotes } from './end-cut.js';
@@ -382,22 +382,24 @@ function titleBlock(part, info, { SHEET, P, T, thin }) {
     [t('shopdwg.tb.weight-each'), weightText(part.weight) + ' ' + weightUnit(), t('shopdwg.tb.total'), weightText(part.weight * (info.count || 1)) + ' ' + weightUnit()],
     [t('shopdwg.tb.model'), info.model || '', t('shopdwg.tb.date'), info.date || ''],
   ];
+  let foot = 12.5;   // how high the words at the block's foot stand
   const no = (info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + paperName(SHEET.key);
   if (SHEET.strip) {   // down the right side (sideblock.js): the mark at its foot, the model at its head
     const cells = [...rows.slice(0, 4).flatMap(([a, b, c, d]) => [[a, b], [c, d]]).slice(1), rows[4].slice(2), [t('sheet.tb.sheet'), no]];
-    sideBlock({ P, T }, SHEET, { office, title: t('shopdwg.title', { mark: info.mark || '' }), project: info.model ? [info.model] : [], sign: '', rows: cells, number: rows[0].slice(0, 2) });
-  } else cornerBlock(rows, office, { SHEET, P, T, thin });
+    sideBlock({ P, T }, SHEET, { office, title: t('shopdwg.title', { mark: info.mark || '' }), project: [...(info.model ? [info.model] : []), ...office.job], sign: '', rows: cells, number: rows[0].slice(0, 2) });
+  } else foot = cornerBlock(rows, office, { SHEET, P, T, thin });
   T(t('shopdwg.title', { mark: info.mark || '' }), 30, SHEET.h - 22, 5, { bold: true });
   T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: plateText(part.profileName), length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
-  if (!SHEET.strip) T(no, SHEET.w - 12, 12.5, 1.9, { align: 'right' });
+  if (!SHEET.strip) T(no, SHEET.w - 12, foot, 1.9, { align: 'right' });
 }
 
-/** The rows in a box in the lower right corner. */
+/** The rows in a box in the lower right corner, and under them the model's own fields. Returns how high the words at its foot stand. */
 function cornerBlock(rows, office, { SHEET, P, T, thin }) {
   const tb = [SHEET.w - 190, 10, SHEET.w - 10, 64];
   // the office's name and address: at the right end of the rows under the assembly list, which keeps its whole width
   const box = office.name || office.address.length ? tb[2] - OFFICE_BOX : tb[2];
   const last = tb[3] - 9 - (rows.length - 1) * 9;   // the row of the model and the date
+  const job = office.job.length ? jobLines(office.job, tb[2] - tb[0] - 4, [1.8, 1.5], 1.5) : [], foot = job.length > 1 ? 11.2 : 12.5;
   P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
   rows.forEach((r, i) => {
     const y = tb[3] - 9 - i * 9;
@@ -407,7 +409,7 @@ function cornerBlock(rows, office, { SHEET, P, T, thin }) {
     T(r[0], tb[0] + 2, y + 2.6, 1.9); T(name, tb[0] + 2, y - 0.6, nh, { bold: i === 0 });
     T(r[2], tb[0] + 92, y + 2.6, 1.9); T(value, tb[0] + 92, y - 0.6, vh, { bold: i === 0 });
   });
-  P([[tb[0] + 90, tb[1]], [tb[0] + 90, tb[3]]], thin);
+  P([[tb[0] + 90, job.length ? last - 2.2 : tb[1]], [tb[0] + 90, tb[3]]], thin);
   // who drew it: at the foot of the office's box, level with the date; with no box, beside the date
   const at = box < tb[2] ? box : tb[0] + 111, drawnTop = last + 6.8;
   if (box < tb[2]) officeBox({ P, T }, [box, office.drawnBy ? drawnTop : last - 2.2, tb[2], tb[3] - 11.2], office);
@@ -417,7 +419,9 @@ function cornerBlock(rows, office, { SHEET, P, T, thin }) {
     if (box < tb[2]) P([[box, drawnTop], [tb[2], drawnTop]], thin);
     T(t('sheet.side.drawn'), at + 2, last + 2.6, 1.9); T(value, at + 2, last - 0.6, h);
   }
-  T(t(ftin() ? 'shopdwg.tb.footer.ft' : 'shopdwg.tb.footer'), tb[0] + 2, tb[1] + 2.5, 1.9);
+  job.forEach(([s, h], i) => T(s, tb[0] + 2, job.length > 1 ? last - 3.7 - 2.1 * i : last - 4.4, h));
+  T(t(ftin() ? 'shopdwg.tb.footer.ft' : 'shopdwg.tb.footer'), tb[0] + 2, foot, 1.9);
+  return foot;
 }
 
 /** The sheet of a plate with an outline (FX.852). Coordinates are from the lower left corner of its box, as in its NC and DXF. */

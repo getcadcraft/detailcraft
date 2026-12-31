@@ -51,6 +51,8 @@ import { writeIfc, guidFor } from './ifc.js';
 import { mountIds } from './ids-ui.js';   // 0.7.1 71.25: Output › Check against IDS… (cc-ids in ./ids/)
 import { shopRefusal } from './shop.js';
 import { cleanFields, officeTyped, officeFill, OFFICE_BOXES } from './office.js';   // the office's name, address lines and drawn by (title blocks)
+import { cleanLabels, blockFields } from './title-fields.js';   // the model's own title block fields
+import { mountTitleFields } from './title-fields-ui.js';
 import { toPdf } from './pdf.js';
 import { sampleModel } from './sample.js';
 import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey, customKey, paperOf } from './paper.js';
@@ -438,7 +440,7 @@ async function start(root) {
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
   const DIM_BOXES = new Map([['dcDimGroup', 'group'], ['dcDimHoles', 'holes'], ['dcDimEdges', 'edges'], ['dcDimHeights', 'heights'], ['dcDimOverall', 'overall']]);
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [] };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [], titleLabels: null };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -475,6 +477,7 @@ async function start(root) {
         if (['imperial', 'metric'].includes(v.barNames)) out.barNames = v.barNames;
         if (['dc', 'aci', 'bs8666'].includes(v.shapeCodes)) out.shapeCodes = v.shapeCodes;
         out.office = cleanFields(v.office);
+        out.titleLabels = cleanLabels(v.titleLabels);
       }
     } catch { /* private window or a damaged value: the defaults */ }
     return out;
@@ -587,7 +590,7 @@ async function start(root) {
       else if (t.name === 'dcBars3d') { setSetting('bars3d', ['show', 'soft', 'hide'].includes(t.value) ? t.value : 'show', tr('app.set.bars3d.' + t.value)); applyBolts(); }
       else if (t.name === 'dcBolts') setSetting('bolts', t.checked, tr(t.checked ? 'app.set.bolts.on' : 'app.set.bolts.off'));
     });
-    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); });
+    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); ST.titleForm?.render(); });
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
   }
@@ -1024,6 +1027,7 @@ async function start(root) {
     const s = ST.model.state;
     const focused = ui.name.ownerDocument.activeElement;   // the panel's own document: it may be in the panels window
     if (focused !== ui.name) ui.name.value = s.name;
+    ST.titleForm?.render();
     const inGrid = ui.gridForm.contains(focused);
     if (!inGrid) {
       ui.gx.value = s.grids.x.map((g) => g.label).join(' '); ui.gxs.value = spacingsOf(s.grids.x);
@@ -1143,6 +1147,7 @@ async function start(root) {
     if (edit(tr('app.undo.grids'), (tx) => tx.setGrids(g))) { print(tr('app.grids.done')); if (ST.view) { ST.view.fitted = false; ST.view.fit(); } }
   });
   ui.name.addEventListener('change', () => edit(tr('app.undo.rename-model'), (tx) => tx.setName(ui.name.value)));
+  ST.titleForm = mountTitleFields({ after: ui.name.closest('section'), model: () => ST.model, edit, labels: () => ST.settings.titleLabels, setLabels: (v) => setSetting('titleLabels', v) });
 
   // custom profiles
   const DIM_LABEL = { d: 'depth', bf: 'flange-width', tw: 'web', tf: 'flange', r: 'fillet', b: 'width', t: 'thickness', h: 'height', D: 'diameter' };   // app.dim.<name>
@@ -1611,7 +1616,7 @@ async function start(root) {
   ST.dwgSet = null;
   const { makeDrawings, exportSet, openDrawings, openShop, drawList } = mountDrawings({
     ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm,
-    get settings() { return ST.settings; },
+    get settings() { return { ...ST.settings, office: blockFields(ST.settings.office, ST.model.state.titleFields) }; },   // the office's fields and the model's, for the title blocks
     get model() { return ST.model; },
     get built() { return ST.built; },
     get marks() { return ST.marks; },

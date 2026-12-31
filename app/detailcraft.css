@@ -94,6 +94,9 @@ body.app-shell .sp-tab { bottom: 15rem; }
 
 .dc-levels { list-style: none; margin: 0 0 .25rem; padding: 0; display: grid; gap: .3rem; }
 .dc-levels li { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 1.6rem; gap: .3rem; align-items: center; }
+.dc-tfields { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }   /* title-fields-ui.js: a label and its value */
+.dc-tfields li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .3rem; }
+.dc-tfields li[hidden] { display: none; }
 
 .dc-list, .dc-marks { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
 .dc-list li, .dc-marks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; padding: .2rem 0; border-top: var(--pen-1) solid var(--grid); }

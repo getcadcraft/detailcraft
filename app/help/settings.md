@@ -54,7 +54,7 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 
 ## Your office
 
-**Office name**, **Address** (three lines) and **Drawn by**: printed in the title block of general-arrangement, assembly and shop drawings. Fill in the ones you want; the others are left out. See [General-arrangement and assembly drawings](topic:drawings#put-your-office-on-the-title-block).
+**Office name**, **Address** (three lines) and **Drawn by**: printed in the title block of general-arrangement, assembly and shop drawings. Fill in the ones you want; the others are left out. See [General-arrangement and assembly drawings](topic:drawings#put-your-office-on-the-title-block). A job number, a client and other words of one job are not settings: they go into the model ([Add a job number, a client or a field of your own](topic:drawings#add-a-job-number-a-client-or-a-field-of-your-own)).
 
 ## Rebar
 

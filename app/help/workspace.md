@@ -33,12 +33,13 @@ Buttons and menu items that cannot act right now are grayed out, and hovering ov
 ## The Model panel (left)
 
 - {{ui:Model}}: the model {{ui:Name}}. It names every file you save or export.
+- {{ui:Title block fields}}: a job number, a client and other words for the title block of this model's sheets. Closed until you open it. See [Add a job number, a client or a field of your own](topic:drawings#add-a-job-number-a-client-or-a-field-of-your-own).
 - {{ui:Grids}}: the grid lines and their spacings, and {{ui:Apply grids}}. See [Set up grids and levels](topic:grids-and-levels).
 - {{ui:Levels}}: one row per level (name and elevation in mm), {{ui:Add level}} and {{ui:Apply levels}}.
 - {{ui:Custom profile}}: make your own parametric section. Closed until you open it.
 - {{ui:Part marks}}: every part mark in the model with its profile, length and count. Click a mark to select the first part with it.
 
-{{ui:Grids}}, {{ui:Levels}} and {{ui:Custom profile}} fold away: click their headings.
+{{ui:Title block fields}}, {{ui:Grids}}, {{ui:Levels}} and {{ui:Custom profile}} fold away: click their headings.
 
 ## The view (middle)
 
