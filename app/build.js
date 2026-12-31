@@ -11,6 +11,7 @@
  *          main part an end/base plate is welded to), weight (kg) }
  * part.stair: the stair a stringer or tread belongs to (0.4 D23; ids "<stair>.stringerL", "<stair>.tread3" …; type
  * 'stringer' or 'plate'; the treads and the right stringer are attached to the left one, so a stair is one assembly).
+ * part.bought: grating, drawn as the plate of its weight (profile) and called what it is (profileName): bought to size, not cut from plate.
  * part.outline: a shaped plate's outline (plate.js; FX.852): its weight is that face × thickness, not the box.
  * part.attachTo also comes from a member's own `attach` (a built-up member, an imported assembly); `weld` makes a fillet.
  * part.phase: the member's phase; a plate's is its main member's (0.4 D13). bolt.phase: its connection's (the main
@@ -22,7 +23,7 @@
  * point of its section box between its end faces (length = overall length, its smallest x is 0), and `part.endCuts`
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
-import { getProfile, missesSteel } from './profiles.js';
+import { getProfile, missesSteel, PL_MAX_T, PL_MAX_W } from './profiles.js';
 import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tube's end on another round tube
 import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMoment, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
@@ -53,6 +54,12 @@ const CONN_BUILDERS = {
   gusset: (c, parts, conns) => buildGusset(c, { parts, conns }),
   mitre: (c, parts) => buildMitre(c, { parts }),
 };
+
+/** A connection with a plate of a size that is no plate (an older file, or settings that add up past the limit) is not built, and says so. */
+function buildable(r, custom) {
+  const bad = r.plates?.find((p) => !getProfile(p.profileName, custom));
+  return bad ? { problems: [t('build.err.plate-size', { name: bad.profileName, maxT: PL_MAX_T, maxW: PL_MAX_W })] } : r;
+}
 
 const SAME = 0.1;   // mm: two connections' holes or bolts in one place
 /**
@@ -147,7 +154,7 @@ export function build(state, opts = {}) {
       ck = c.id + '#' + code + cv + '#' + membersOf(c).map((id) => cache.mver.get(id) ?? '-').join(',');
       r = cache.conns.get(ck);
     }
-    if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
+    if (!r) r = Object.hasOwn(CONN_BUILDERS, c.type) ? buildable(underCode(code, () => CONN_BUILDERS[c.type](c, drafts, state.connections)), state.profiles) : { problems: [t('build.err.connection')] };   // 0.11 PERF.78: the table above build()
     if (ck) { seen.set(ck, r); if (!cache.rsn.has(r)) cache.rsn.set(r, ++cache.n); }
     for (const text of r.problems || []) problems.push({ ref: c.id, text, hard: !r.plates });
     if (r.welds?.some((w) => w.pending)) problems.push({ ref: c.id, text: t('conn.warn.weld-pending'), hard: false });
@@ -239,7 +246,7 @@ export function build(state, opts = {}) {
   }
   for (const [id, d] of drafts) {   // FX.852: the fillets of parts welded on by hand or by a built-up member
     if (!(d.m.weld > 0) || !d.m.attach || !byId.has(id) || !byId.has(d.m.attach)) continue;
-    welds.push({ member: d.m.attach, kind: 'fillet', size: d.m.weld, between: [d.m.attach, id], length: byId.get(id).length, where: t('build.weld.both-sides') });
+    welds.push({ member: d.m.attach, kind: 'fillet', size: d.m.weld, between: [d.m.attach, id], length: byId.get(id).length, where: t('build.weld.both-sides'), both: true });
   }
   const plSeen = cache ? new Map() : null;
   for (const p of plates) {
@@ -292,12 +299,12 @@ export function build(state, opts = {}) {
       finish({
         endCuts,
         id: st.id + '.' + q.key, member: null, conn: null, stair: st.id, type: q.type, role: q.role, ifc: q.type === 'stringer' ? 'IfcMember' : q.type === 'column' ? 'IfcColumn' : 'IfcPlate', name: q.role,
-        profile, profileName: profile.name, material: q.material, frame: f, voff: 0, length: f.len, start, end,
+        profile, profileName: q.label || profile.name, ...(q.bought ? { bought: true } : {}), material: q.material, frame: f, voff: 0, length: f.len, start, end,
         position: 'middle', rotation: q.rotation, holes: (q.holes || []).map((h) => ({ face: profile.kind === 'PL' ? 'plate' : h.face, x: h.x - a0, y: h.y, d: h.d, conn: null })), cuts: [], setback: { start: 0, end: 0 }, attachTo: q.attachTo ? st.id + '.' + q.attachTo : null,
         phase: st.phase || 1,
       });
     }
-    for (const w of g.welds) welds.push({ stair: st.id, kind: 'fillet', size: w.size, between: w.between.map((k) => st.id + '.' + k), length: w.length, where: w.where });
+    for (const w of g.welds) welds.push({ stair: st.id, kind: 'fillet', size: w.size, between: w.between.map((k) => st.id + '.' + k), length: w.length, where: w.where, ...(w.both ? { both: true } : {}) });
   }
   // 0.13 FX.745: plant steel. A rack's and a platform's members are real members (above); a platform's deck panels, every guard rail and every ladder are parts made here from the record.
   if (state.plant && state.plant.length) {
@@ -315,7 +322,7 @@ export function build(state, opts = {}) {
         const f = frame(q.start, q.end, q.rotation);
         finish({
           id: pl.id + '.' + q.key, member: null, conn: null, plant: pl.id, type: q.type, role: q.role, ifc: IFC_CLASS[q.type] || 'IfcMember', name: q.role, markAs: q.markAs || null,
-          profile, profileName: profile.name, material: q.material, frame: f, voff: 0, length: f.len, start: q.start, end: q.end, position: q.position || 'middle', rotation: q.rotation,
+          profile, profileName: q.label || profile.name, ...(q.bought ? { bought: true } : {}), material: q.material, frame: f, voff: 0, length: f.len, start: q.start, end: q.end, position: q.position || 'middle', rotation: q.rotation,
           holes: [], cuts: [], setback: { start: 0, end: 0 }, endCuts: null, attachTo: q.attachTo ? pl.id + '.' + q.attachTo : null, phase: pl.phase || 1,
         });
       }

@@ -36,7 +36,7 @@
  * (e1, e2 ≥ 1.2·d0; p1 ≥ 2.2·d0; p2 ≥ 2.4·d0, d0 = hole diameter), or, where AISC applies, ANSI/AISC 360-22 (bolt-limits.js).
  */
 import { frame, add, sub, mul, dot, norm, len, cross } from './geom.js';
-import { getProfile, plateName } from './profiles.js';
+import { getProfile, plateName, PL_MAX_T, PL_MAX_W } from './profiles.js';
 import { inPolygon, outlineOf, reverseLoop, tessellate } from './plate.js';
 import { ANGLE_RANGE, GAP_MAX } from './prep.js';
 import { t } from './i18n.js';
@@ -169,6 +169,17 @@ export const gussetHides = (p, k, kind, onPlate) => {
   if (k.startsWith('tube')) return !bolted || (onPlate && k === 'tubeSide');
   return bolted && (k === 'braceGauge' || (onPlate && ['tp', 'weld', 'braceGap'].includes(k)));
 };
+/** The settings that size a connection's plates (PL<thickness>x<width>), and those of them where 0 says none or worked out. */
+const PLATE_T_KEYS = new Set(['tp', 'cstT', 'haunchTw', 'haunchTf', 'seatStT', 'fpT', 'stiffT', 'lugT', 'washerT', 'flangeT', 'webT', 'tubeT']);
+const PLATE_W_KEYS = new Set(['width', 'length', 'lugW', 'cstWidth', 'haunchD', 'haunchBf', 'fpW', 'stiffH', 'lugD', 'washerSize', 'webH', 'mWidth', 'tubeW']);
+const PLATE_ZERO_KEYS = new Set(['cstWidth', 'haunchD', 'haunchBf', 'washerT', 'lugD', 'washerSize', 'webH', 'mWidth', 'tubeW']);
+/** Why `n` cannot be setting `k` of a plate, said with the field's name; null when it can, or when `k` sizes no plate. */
+export function plateSizeError(k, n) {
+  const max = PLATE_T_KEYS.has(k) ? PL_MAX_T : PLATE_W_KEYS.has(k) ? PL_MAX_W : 0, zero = PLATE_ZERO_KEYS.has(k);
+  if (!max || (n >= 1 && n <= max) || (zero && n === 0)) return null;
+  const name = (PARAM_LABELS[k] || k).replace(/ *\(mm\)$/, '');   // the message gives the unit after the range
+  return t(zero ? 'model.err.plate-size-or-0' : 'model.err.plate-size', { name, lo: 1, hi: max });
+}
 /** Numbers that may be under 0. */
 /** Settings that mean something only where the support is a girder. */
 export const GIRDER_KEYS = new Set(['girder', 'full']);
@@ -666,11 +677,11 @@ function haunch(conn, p, bp, hD, plateKey, at, s0, across, problems) {
     outline: { pts: [[0, hD / 2, 0], [tip, hD / 2, 0], [0, foot + hD / 2, 0]] } };
   const f = { conn: conn.id, kind: 'fillet', size: p.weld };
   const welds = [
-    { ...f, between: [conn.beam, web.key], length: 2 * tip, where: t('conn.weld.haunch-web'), both: true },
-    { ...f, between: [web.key, flange.key], length: 2 * Math.hypot(tip, hD - tf * L / hL), where: t('conn.weld.haunch-web'), both: true },
-    { ...f, between: [web.key, plateKey], length: 2 * (hD - tf * L / hL), where: t('conn.weld.haunch-web'), both: true },
-    { ...f, between: [flange.key, plateKey], length: 2 * bf, where: t('conn.weld.haunch-flange'), both: true },
-    { ...f, between: [conn.beam, flange.key], length: 2 * bf, where: t('conn.weld.haunch-flange'), both: true },
+    { ...f, between: [conn.beam, web.key], length: 2 * tip, where: t('conn.weld.haunch-web'), both: true, told: true },
+    { ...f, between: [web.key, flange.key], length: 2 * Math.hypot(tip, hD - tf * L / hL), where: t('conn.weld.haunch-web'), both: true, told: true },
+    { ...f, between: [web.key, plateKey], length: 2 * (hD - tf * L / hL), where: t('conn.weld.haunch-web'), both: true, told: true },
+    { ...f, between: [flange.key, plateKey], length: 2 * bf, where: t('conn.weld.haunch-flange'), both: true, told: true },
+    { ...f, between: [conn.beam, flange.key], length: 2 * bf, where: t('conn.weld.haunch-flange'), both: true, told: true },
   ];
   if (hD > hL) problems.push(t('conn.warn.haunch-steep', { d: num(hD), l: num(hL) }));
   if (bf > bp.bf + 1e-6) problems.push(t('conn.warn.haunch-wide', { b: num(bf), bf: num(bp.bf) }));
@@ -714,7 +725,7 @@ function columnStiffeners(conn, p, B, C, beamTop, problems) {
       out.plates.push({ key, role: t('conn.role.col-stiffener'), profileName: 'PL' + num(p.cstT) + 'x' + num(w), material: p.plateGrade || 'A36',
         start: st, end: en, rotation: 0, position: 'middle', attachTo: conn.column, ...(outline ? { outline } : {}) });
       // fillets both sides of the plate: along the web (its length less the clips) and along each flange (its width less the clip)
-      out.welds.push({ conn: conn.id, kind: 'fillet', size: p.cstWeld, between: [conn.column, key], length: 2 * (L - 2 * c) + 4 * (w - c), where: t('conn.weld.col-stiffener') });
+      out.welds.push({ conn: conn.id, kind: 'fillet', size: p.cstWeld, between: [conn.column, key], length: 2 * (L - 2 * c) + 4 * (w - c), where: t('conn.weld.col-stiffener'), both: true });
     });
   });
   return out;
@@ -895,7 +906,7 @@ export function buildShearTab(conn, ctx) {
     setbacks: [{ member: conn.beam, end: conn.end, by: setback }],
     ...(cope ? { cuts: cope.cuts.map((c) => ({ ...c, member: conn.beam })) } : {}),
     plates: [plate], holes, bolts,
-    welds: [{ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, plate.key], length: full ? 2 * (pHi - pLo - 2 * clip) + 4 * (base - clip) : 2 * (pHi - pLo), where: t('conn.weld.tab'), ...(moment ? { both: true, moment: true, ...(p.weld ? {} : { pending: true }) } : {}) }],
+    welds: [{ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, plate.key], length: full ? 2 * (pHi - pLo - 2 * clip) + 4 * (base - clip) : 2 * (pHi - pLo), where: t('conn.weld.tab'), both: true, ...(moment ? { moment: true, ...(p.weld ? {} : { pending: true }) } : {}) }],
     problems: [...new Set(problems)],
     info: { face: onWeb ? 'web' : 'flange', skew, slope, ...(gd ? { girder: coped ? 'coped' : reach ? 'reach' : 'clear' } : {}) },
   };
@@ -1109,7 +1120,7 @@ function buildSeat(conn, p, B, C) {
         plates.push({ key: sk, role: t('conn.role.seat-stiff'), profileName: plateName(tS, H), material: p.plateGrade || 'A36', start: ws, end: we,
           rotation: Math.atan2(dot(V, wf.v), dot(V, wf.u)) * 180 / Math.PI, position: 'middle', attachTo: conn.column,
           outline: { pts: [[0, H / 2 - c, 0], [c, H / 2, 0], [W, H / 2, 0], [W, H / 2 - f, 0], [f, -H / 2, 0], [0, -H / 2, 0]] } });
-        welds.push({ conn: conn.id, kind: 'fillet', size: p.seatStWeld, between: [key, sk], length: 2 * (W - c) + 2 * (H - c), where: t('conn.weld.seat-stiff'), both: true });
+        welds.push({ conn: conn.id, kind: 'fillet', size: p.seatStWeld, between: [key, sk], length: 2 * (W - c) + 2 * (H - c), where: t('conn.weld.seat-stiff'), both: true, told: true });
         if (p.seatStWeld > tS + 1e-6) problems.push(t('conn.warn.cst-weld', { weld: num(p.seatStWeld), t: num(tS) }));
         // the nuts on the seat's legs, either side of the plate, need room past it and its welds
         if (Math.min(across, gB) / 2 - 1.1 * p.boltD < tS / 2 + p.seatStWeld - 1e-6) problems.push(t('conn.warn.seat-stiff-bolts', { g: num(Math.min(across, gB)), t: num(tS) }));
@@ -1163,7 +1174,7 @@ export function buildBasePlate(conn, ctx) {
       const st = { key: conn.id + '.st' + (i + 1), role: t('conn.role.stiffener'), profileName: 'PL' + num(p.stiffT) + 'x' + num(p.stiffH), material: p.plateGrade || 'A36',
         start: [a[0], a[1], z], end: [b[0], b[1], z], rotation: 90, position: 'middle', attachTo: conn.column };
       plates.push(st);
-      welds.push({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, st.key], length: 2 * (p.stiffH + (to - from)), where: t('conn.weld.stiffener') });
+      welds.push({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.column, st.key], length: 2 * (p.stiffH + (to - from)), where: t('conn.weld.stiffener'), both: true });
     });
   } else if (p.stiffeners) problems.push(t('conn.warn.stiff-count'));
   // shear lug: a vertical plate under the base plate, in line with the column depth
@@ -1206,11 +1217,11 @@ export function buildSplice(conn, ctx) {
   if (!A || !B) return { problems: [t('conn.err.part-missing')] };
   if (A.profile.kind !== 'I' || B.profile.kind !== 'I') return { problems: [t('conn.err.sp-i')] };
   const ap = A.profile, bpf = B.profile;
-  // two sizes of one depth series (a lighter column over a heavier one): the plates bear on the deeper piece and the bigger web,
-  // the other gets fillers (packs) as thick as half the difference, under its flange plates and on both sides of its web
+  // two sizes of one depth series (a lighter column over a heavier one): on each side the flange plate bears on the flange that stands out
+  // further and the other piece is packed up to it; the web plates bear on the bigger web, with fillers on both sides of the other
   if (Math.abs(ap.d - bpf.d) > SPLICE_DEPTH_MAX) return { problems: [t('conn.err.sp-depths', { max: num(SPLICE_DEPTH_MAX) })] };
-  const dMax = Math.max(ap.d, bpf.d), bfMin = Math.min(ap.bf, bpf.bf), twMax = Math.max(ap.tw, bpf.tw);
-  const fillF = (q) => Math.round((dMax - q.d) / 2 * 10) / 10, fillW = (q) => Math.round((twMax - q.tw) / 2 * 10) / 10;   // per side, to 0.1 mm as the plate's name gives it
+  const bfMin = Math.min(ap.bf, bpf.bf), twMax = Math.max(ap.tw, bpf.tw);
+  const tenth = (v) => Math.round(v * 10) / 10, fillW = (q) => tenth((twMax - q.tw) / 2);   // a filler to 0.1 mm, as its plate's name gives it
   const J = A.m[conn.aEnd];
   const ax = A.frame.x, out_ = conn.aEnd === 'end' ? ax : mul(ax, -1);          // from a, across the joint, into b
   const bAx = B.frame.x;
@@ -1219,12 +1230,15 @@ export function buildSplice(conn, ctx) {
   const dJ = sub(B.m[bNear], J);
   if (len(sub(dJ, mul(ax, dot(dJ, ax)))) > TOL || len(dJ) > 50) return { problems: [t('conn.err.sp-line')] };
   const problems = [];
-  // b turned against a? (a channel's web side, a beam's top) — the section axes must agree
-  if (dot(A.frame.v, B.frame.v) < 0.9999 || Math.abs(A.voff - B.voff) > 0.5) problems.push(t('conn.warn.sp-turned'));
+  // b turned against a? (a channel's web side, a beam's top) — the section axes and the reference line must agree
+  const alike = dot(A.frame.v, B.frame.v) >= 0.9999 && Math.sign(A.voff) === Math.sign(B.voff);
+  if (!alike) problems.push(t('conn.warn.sp-turned'));
   const U = A.frame.u, V = A.frame.v;
+  // b's middle above a's: two depths set out by top (or bottom) of steel are flush there, not on one middle. Not alike: all about a.
+  const rise = alike ? B.voff - A.voff : 0;
   const mid = add(J, mul(out_, dot(dJ, out_) / 2));                                 // the middle of the joint
   const W = (s, u, v) => add(mid, add(mul(out_, s), add(mul(U, u), mul(V, v + A.voff))));
-  const d2 = dMax / 2, gap = p.jointGap;
+  const gap = p.jointGap;
   const setbacks = [{ member: conn.a, end: conn.aEnd, by: Math.max(0, gap / 2 - dot(dJ, out_) / 2) }, { member: conn.b, end: bNear, by: Math.max(0, gap / 2 - dot(dJ, out_) / 2) }];
   const plates = [], holes = [], bolts = [];
   const plateAlong = (key, role, t_, width, length, u, v, Wdir, s0 = -length / 2, on = conn.a) => {
@@ -1240,36 +1254,41 @@ export function buildSplice(conn, ctx) {
   const nF = Math.max(1, Math.round(p.flangeRows));
   const LF = gap + 2 * (2 * p.flangeEdge + (nF - 1) * p.flangePitch);
   const gF = p.flangeGauge || bfMin - 80;
-  const sideOf = (side) => (side < 0 ? { id: conn.a, part: A, q: ap } : { id: conn.b, part: B, q: bpf });
+  const sideOf = (side) => (side < 0 ? { id: conn.a, part: A, q: ap, up: 0 } : { id: conn.b, part: B, q: bpf, up: rise });
+  let thick = Math.max(fillW(ap), fillW(bpf));   // the thickest filler
   for (const sg of [1, -1]) {
-    const pl = plateAlong(sg > 0 ? 'ft' : 'fb', t(sg > 0 ? 'conn.role.sp-flange-top' : 'conn.role.sp-flange-bottom'), p.flangeT, bfMin, LF, 0, sg * (d2 + p.flangeT / 2), U);
+    const reach = (side) => sideOf(side).q.d / 2 + sg * sideOf(side).up;   // from a's middle out to that piece's flange face
+    const seat = Math.max(reach(-1), reach(1));   // the plate bears on the flange that stands out further
+    const pl = plateAlong(sg > 0 ? 'ft' : 'fb', t(sg > 0 ? 'conn.role.sp-flange-top' : 'conn.role.sp-flange-bottom'), p.flangeT, bfMin, LF, 0, sg * (seat + p.flangeT / 2), U);
     for (const side of [-1, 1]) {
-      const { id, part, q } = sideOf(side), f = fillF(q);
-      // a filler under the plate on the shallower piece, from the joint's edge to the plate's end
-      const fl = f >= FILLER_MIN ? plateAlong((sg > 0 ? 'ft' : 'fb') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, bfMin, LF / 2 - gap / 2, 0, sg * (q.d / 2 + f / 2), U, side < 0 ? -LF / 2 : gap / 2, id) : null;
+      const { id, part, q } = sideOf(side), own = reach(side), f = tenth(seat - own);
+      // a filler under the plate on the piece whose flange stands back, from the joint's edge to the plate's end
+      const fl = f >= FILLER_MIN ? plateAlong((sg > 0 ? 'ft' : 'fb') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, bfMin, LF / 2 - gap / 2, 0, sg * (own + f / 2), U, side < 0 ? -LF / 2 : gap / 2, id) : null;
+      if (fl) thick = Math.max(thick, f);
       const grip = q.tf + p.flangeT + (fl ? f : 0), bl = ceil5(grip + p.allowance);
       for (let i = 0; i < nF; i++) for (const gu of [-gF / 2, gF / 2]) {
         const sx = side * (gap / 2 + p.flangeEdge + i * p.flangePitch);
-        holes.push({ target: id, world: W(sx, gu, sg * (q.d / 2 - q.tf / 2)), face: faceOf(part, mul(V, sg)), d: p.hole });
-        holes.push({ target: pl.key, world: W(sx, gu, sg * (d2 + p.flangeT / 2)), face: 'plate', d: p.hole });
-        if (fl) holes.push({ target: fl.key, world: W(sx, gu, sg * (q.d / 2 + f / 2)), face: 'plate', d: p.hole });
-        bolts.push({ conn: conn.id, d: p.boltD, length: bl, grip, grade: p.grade, head: W(sx, gu, sg * (d2 + p.flangeT)), axis: mul(V, -sg), kind: 'BOLT' });
+        holes.push({ target: id, world: W(sx, gu, sg * (own - q.tf / 2)), face: faceOf(part, mul(V, sg)), d: p.hole });
+        holes.push({ target: pl.key, world: W(sx, gu, sg * (seat + p.flangeT / 2)), face: 'plate', d: p.hole });
+        if (fl) holes.push({ target: fl.key, world: W(sx, gu, sg * (own + f / 2)), face: 'plate', d: p.hole });
+        bolts.push({ conn: conn.id, d: p.boltD, length: bl, grip, grade: p.grade, head: W(sx, gu, sg * (seat + p.flangeT)), axis: mul(V, -sg), kind: 'BOLT' });
       }
     }
   }
-  // web plates: both sides of the web, between the fillets
-  const clear = Math.min(ap.d - 2 * (ap.tf + (ap.r || 0)), bpf.d - 2 * (bpf.tf + (bpf.r || 0)));
+  // web plates: both sides of the web, between the fillets of both pieces (vw: the middle of that clear height, from a's middle)
+  const half = (q) => q.d / 2 - q.tf - (q.r || 0);
+  const lo = Math.max(-half(ap), rise - half(bpf)), hi = Math.min(half(ap), rise + half(bpf)), clear = hi - lo, vw = (lo + hi) / 2;
   const nW = Math.max(1, Math.round(p.webRows)), cW = Math.max(1, Math.round(p.webCols));
   const HW = p.webH || Math.floor((clear - 20) / 5) * 5;
   const LW = gap + 2 * (2 * p.webEdge + (cW - 1) * p.webPitchX);
   const wps = [];
-  for (const sg of [1, -1]) wps.push(plateAlong(sg > 0 ? 'w1' : 'w2', t('conn.role.sp-web'), p.webT, HW, LW, sg * (twMax / 2 + p.webT / 2), 0, V));
+  for (const sg of [1, -1]) wps.push(plateAlong(sg > 0 ? 'w1' : 'w2', t('conn.role.sp-web'), p.webT, HW, LW, sg * (twMax / 2 + p.webT / 2), vw, V));
   for (const side of [-1, 1]) {
     const { id, q } = sideOf(side), f = fillW(q);
-    const fls = f >= FILLER_MIN ? [1, -1].map((sg) => plateAlong('w' + (sg > 0 ? '1' : '2') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, HW, LW / 2 - gap / 2, sg * (q.tw / 2 + f / 2), 0, V, side < 0 ? -LW / 2 : gap / 2, id)) : [];
+    const fls = f >= FILLER_MIN ? [1, -1].map((sg) => plateAlong('w' + (sg > 0 ? '1' : '2') + (side < 0 ? 'a' : 'b'), t('conn.role.sp-filler'), f, HW, LW / 2 - gap / 2, sg * (q.tw / 2 + f / 2), vw, V, side < 0 ? -LW / 2 : gap / 2, id)) : [];
     const gripW = q.tw + 2 * p.webT + (fls.length ? 2 * f : 0), blW = ceil5(gripW + p.allowance);
     for (let j = 0; j < cW; j++) for (let i = 0; i < nW; i++) {
-      const sx = side * (gap / 2 + p.webEdge + j * p.webPitchX), v = ((nW - 1) / 2 - i) * p.webPitch;
+      const sx = side * (gap / 2 + p.webEdge + j * p.webPitchX), v = vw + ((nW - 1) / 2 - i) * p.webPitch;
       holes.push({ target: id, world: W(sx, 0, v), face: 'web', d: p.hole });
       for (const [k, pl] of wps.entries()) holes.push({ target: pl.key, world: W(sx, (k === 0 ? 1 : -1) * (twMax / 2 + p.webT / 2), v), face: 'plate', d: p.hole });
       for (const [k, fl] of fls.entries()) holes.push({ target: fl.key, world: W(sx, (k === 0 ? 1 : -1) * (q.tw / 2 + f / 2), v), face: 'plate', d: p.hole });
@@ -1286,7 +1305,6 @@ export function buildSplice(conn, ctx) {
   if ((bfMin - gF) / 2 < enEdge(1.2, p.boltD, d0)) problems.push(t('conn.warn.sp-gauge-edge', { e: num((bfMin - gF) / 2), min: num(1.2 * d0) }));
   if (gF / 2 - d0 / 2 < Math.max(ap.tw / 2 + (ap.r || 0), bpf.tw / 2 + (bpf.r || 0))) problems.push(t('conn.warn.sp-gauge-web'));
   // AISC 360 J5.2: a filler over 6 mm (1/4 in.) under bolts lowers their shear strength unless it is developed; the engineer decides
-  const thick = Math.max(fillF(ap), fillF(bpf), fillW(ap), fillW(bpf));
   if (thick > FILLER_THICK) problems.push(t('conn.warn.sp-filler', { t: num(thick) }));
   if (HW > clear + 1e-6) problems.push(t('conn.warn.sp-web-deep', { h: num(HW), clear: num(clear) }));
   if ((nW - 1) * p.webPitch + 2 * 1.2 * d0 > HW + 1e-6) problems.push(t('conn.warn.sp-web-rows'));
@@ -1496,7 +1514,7 @@ export function buildGusset(conn, ctx) {
   let outline = null;
   if (ring) { const turn = Math.sign(dot(frame(c0, c1, rot).u, wv)) || 1, l = ring.map(([a, w]) => [a - a0, turn * (w - wm)]); outline = { pts: turn > 0 ? l : reverseLoop(l) }; }
   plates.push({ ...(outline ? { outline } : {}), key: gkey, role: t('conn.role.gusset'), profileName: outline ? plateName(tg, Math.round((top - w0) * 100) / 100) : 'PL' + num(tg) + 'x' + num(Math.round(w1 - w0)), material: p.plateGrade || 'A36', start: c0, end: c1, rotation: rot, position: 'middle', attachTo: conn.support });
-  welds.unshift({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.support, gkey], length: 2 * foot, where: t('conn.weld.gusset') });
+  welds.unshift({ conn: conn.id, kind: 'fillet', size: p.weld, between: [conn.support, gkey], length: 2 * foot, where: t('conn.weld.gusset'), both: true });
   return { setbacks, plates, holes, bolts, welds, problems: [...new Set(problems)], info: { mode, setback } };
 }
 
@@ -1670,7 +1688,7 @@ export function buildMitre(conn, ctx) {
         const key = conn.id + '.s' + tag + (sg > 0 ? '1' : '2');
         out_.plates.push({ key, role: t('conn.role.mitre-stiffener'), profileName: 'PL' + num(p.stiffT) + 'x' + num(wS), material: p.plateGrade || 'A36',
           start: st, end: en, rotation: rot, position: 'middle', attachTo: P.m.id });
-        out_.welds.push({ conn: conn.id, kind: 'fillet', size: Math.min(p.weld, p.stiffT), between: [P.m.id, key], length: 2 * hS + 4 * wS, where: t('conn.weld.mitre-stiffener') });
+        out_.welds.push({ conn: conn.id, kind: 'fillet', size: Math.min(p.weld, p.stiffT), between: [P.m.id, key], length: 2 * hS + 4 * wS, where: t('conn.weld.mitre-stiffener'), both: true });
       }
     }
   }

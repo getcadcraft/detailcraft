@@ -9,8 +9,8 @@
  *   checkThisFrame(input, shapes, { code = 'asce-aisc' | 'en', grade?, weldSize?, fexx?, na? })
  *     input = buildFrame's input (members [{ id, a, b, section, roll? }] in mm +Z up, supports, equipment, nodeLoads, selfWeight)
  *   → { ok, error?, code, build, sol, design, welds, summary, warnings, notReviewed: true }
- *     summary = { members, memberMax, memberFailed, memberNotChecked, welds, weldMax, weldFailed, weldNotChecked, worst: { kind, id, util } | null, pass }
- *     pass is true only when something was checked and nothing failed; items not checked are counted, never counted as passing.
+ *     summary = { members, memberMax, memberFailed, memberNotChecked, memberPartly, welds, weldMax, weldFailed, weldNotChecked, worst: { kind, id, util } | null, pass }
+ *     pass is true only when something was checked, nothing failed and nothing was left out; items not or partly checked are counted, never counted as passing.
  *   partTables(result, t) → report tables (design then weld) for frame-report.js / frame-pdf.js
  */
 import { buildFrame, jointWelds } from './frame-members.js';
@@ -34,11 +34,11 @@ export function checkThisFrame(input, shapes, opts = {}) {
   if (w) for (const g of w.groups) if (g.util != null) worst.push({ kind: 'weld', id: g.id, util: g.util });
   worst.sort((a, b) => b.util - a.util);
   const summary = {
-    members: m ? m.members.length : 0, memberMax: m ? m.max : null, memberFailed: m ? m.counts.failed : 0, memberNotChecked: m ? m.counts.notChecked : 0,
+    members: m ? m.members.length : 0, memberMax: m ? m.max : null, memberFailed: m ? m.counts.failed : 0, memberNotChecked: m ? m.counts.notChecked : 0, memberPartly: m ? m.counts.partial : 0,
     welds: w ? w.groups.length : 0, weldMax: w ? w.max : null, weldFailed: w ? w.counts.failed : 0, weldNotChecked: w ? w.counts.notChecked : 0,
     worst: worst[0] || null,
   };
-  summary.pass = worst.length > 0 && !summary.memberFailed && !summary.weldFailed && !summary.memberNotChecked && !summary.weldNotChecked;
+  summary.pass = worst.length > 0 && !summary.memberFailed && !summary.weldFailed && !summary.memberNotChecked && !summary.memberPartly && !summary.weldNotChecked;
   return { ok: !!(m || w), error: m || w ? undefined : design.error || welds.error, code, build, sol, design, welds, summary, warnings: build.warnings, notReviewed: true };
 }
 

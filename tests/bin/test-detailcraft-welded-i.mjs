@@ -66,7 +66,7 @@ const M = (q, Fy, Lb, Cb = 1) => A.flexureMajor(q.p, Fy * KSI, E * KSI, Lb * IN,
   if (sol.ok) for (const [code, want] of [['asce-aisc', 'partial'], ['en', 'not-checked']]) {
     const r = D.checkFrame(model, sol, D.cleanDesign({ code, grade: code === 'en' ? 'S355' : 'A992', lbRatio: 0.5 })), q = r.members[0]; ok(q.status === want, `${code}: ${q.status} ${q.why || ''}`);
     if (code === 'en') { ok(q.why === 'welded', 'not to EN'); continue; }
-    ok(q.partial.includes('web-weld') && q.partial.length === 1, 'the weld of the web is said: ' + q.partial); const b = q.sets[0].checks.find((c) => c.id === 'bending-y'); ok(/F4|F5/.test(b.clause), b.clause);
+    ok(q.partial.includes('web-weld') && q.partial.length === 1, 'the weld of the web is said: ' + q.partial); const b = q.sets[0].checks.find((c) => c.id === 'bending-y'); ok(['F4', 'F5'].some((c) => b.clause.includes(c)), b.clause);
     near(b.demand, 1.4 * 12 * 9000 ** 2 / 8, 0.01, 'its moment'); near(b.capacity, hand({ h: 750 / IN, tw: 6 / IN, bf: 200 / IN, tf: 12 / IN }, 345 / KSI, 4500 / IN, A.cb({ max: 1, a: 0.4375, b: 0.75, c: 0.9375 })) * KIP * IN, 0.006, 'its strength');
   }
 }

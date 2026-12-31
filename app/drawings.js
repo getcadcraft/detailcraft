@@ -62,8 +62,11 @@ import { formed, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { paintArea } from './report.js';
 import { endCutNotes } from './end-cut.js';
 import { edgeWeldPath } from './edge-weld.js';   // FX.1358
+import { weldForm, countedBefore } from './marks.js';
+import { boltsFor, looseLines, looseKinds, placeOf } from './loose-bolts.js';
 import { assemblyNotes } from './prep-draw.js';   // FX.1153 / FX.1154
 import { lenText, sizeText, tenthText, plateText, unitText, weightText, headText, ftin } from './sheet-units.js';   // detailcraft#46
+import { cellKey } from './cells.js';
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 import { holeSize, slotDir, slotForm, slotRing, wallOf } from './slot.js';
 import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
@@ -92,7 +95,7 @@ const STYLE = {
 };
 
 /** A display-list builder with dimensions. */
-function sheetBuilder() {
+export function sheetBuilder() {
   const items = [], dims = [], labels = [], regions = [];
   let nDim = 0;   // the dimensions drawn: each one's pieces carry its number (o.dim), its line what it measures (o.dimRec), for dwgout.js
   const track = tracker(items, dims);   // which items make each dimension (dim-adjust.js): it can be moved or hidden
@@ -304,26 +307,35 @@ function linesAt(S, s, x, y, h, o = {}, pad = 0) {
   // in the label's own axes, the letters alone: no descender or padding, so a label may stand close to its part
   const w = textWidth(s, h, o.bold), a = o.rot || 0, c = Math.cos(a), sn = Math.sin(a), dx = o.align === 'center' ? -w / 2 : o.align === 'right' ? -w : 0;
   const L = ([px, py]) => [(px - x) * c + (py - y) * sn, (y - py) * -c - (px - x) * sn], box = { x0: dx - pad, x1: dx + w + pad, y0: -pad, y1: 0.72 * h + pad };
-  const R = w + h + pad;
-  for (const it of itemsNear(S, x, y, R)) {
-    if (it.k === 'circle') { const q = L(it.c), near = Math.hypot(Math.max(box.x0 - q[0], 0, q[0] - box.x1), Math.max(box.y0 - q[1], 0, q[1] - box.y1)), far = Math.hypot(Math.max(q[0] - box.x0, box.x1 - q[0]), Math.max(q[1] - box.y0, box.y1 - q[1])); if (near < it.r && far > it.r) return true; continue; }
-    if (crossesBox(L(it.p), L(it.q), box)) return true;
-  }
-  return false;
+  // that box on the sheet: what stays off it cannot run through it
+  const xs = [box.x0, box.x1].flatMap((u) => [box.y0, box.y1].map((v) => x + u * c - v * sn)), ys = [box.x0, box.x1].flatMap((u) => [box.y0, box.y1].map((v) => y + u * sn + v * c));
+  return itemsIn(S, Math.min(...xs) - 0.01, Math.min(...ys) - 0.01, Math.max(...xs) + 0.01, Math.max(...ys) + 0.01, (it) => {
+    if (it.k === 'circle') { const q = L(it.c), near = Math.hypot(Math.max(box.x0 - q[0], 0, q[0] - box.x1), Math.max(box.y0 - q[1], 0, q[1] - box.y1)), far = Math.hypot(Math.max(q[0] - box.x0, box.x1 - q[0]), Math.max(q[1] - box.y0, box.y1 - q[1])); return near < it.r && far > it.r; }
+    return crossesBox(L(it.p), L(it.q), box);
+  });
 }
-const CELL = 20;   // mm
-/** The line segments { p, q } and circles drawn so far whose box comes within R of x, y. They are kept by paper cells, filled as the sheet grows. */
-function itemsNear(S, x, y, R) {
+const CELL = 8;   // mm
+/** Is `f` true of one of the line segments { p, q } and circles drawn so far whose box meets x0 … y1? They are kept by paper cells, filled as the sheet grows; one in several cells may be asked again. */
+function itemsIn(S, x0, y0, x1, y1, f) {
   const at = (v) => Math.floor(v / CELL), ix = S.index || (S.index = { done: 0, cells: new Map() });
-  const put = (o, x0, y0, x1, y1) => { o.box = [x0, y0, x1, y1]; for (let i = at(x0); i <= at(x1); i++) for (let j = at(y0); j <= at(y1); j++) { const k = i + ',' + j; if (!ix.cells.has(k)) ix.cells.set(k, []); ix.cells.get(k).push(o); } };
+  const put = (o, x0, y0, x1, y1) => {
+    o.box = [x0, y0, x1, y1];
+    for (let i = at(x0); i <= at(x1); i++) {
+      let a = y0, b = y1;
+      if (o.p && x1 - x0 > CELL && y1 - y0 > CELL) {      // a long slanting line: only the cells it goes through
+        const y = (x) => o.p[1] + (o.q[1] - o.p[1]) * Math.max(0, Math.min(1, (x - o.p[0]) / (o.q[0] - o.p[0]))), u = y(i * CELL), v = y((i + 1) * CELL);
+        a = Math.min(u, v) - 0.01; b = Math.max(u, v) + 0.01;
+      }
+      for (let j = at(a); j <= at(b); j++) { const k = cellKey(i, j), l = ix.cells.get(k); if (l) l.push(o); else ix.cells.set(k, [o]); }
+    }
+  };
   for (; ix.done < S.items.length; ix.done++) {
     const it = S.items[ix.done];
     if (it.k === 'circle') put({ k: 'circle', c: it.c, r: it.r }, it.c[0] - it.r, it.c[1] - it.r, it.c[0] + it.r, it.c[1] + it.r);
     else if (it.k === 'path') it.pts.forEach((p, i) => { const q = it.pts[i + 1] || (it.closed ? it.pts[0] : null); if (q) put({ k: 'line', p, q }, Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])); });
   }
-  const out = new Set();
-  for (let i = at(x - R); i <= at(x + R); i++) for (let j = at(y - R); j <= at(y + R); j++) for (const o of ix.cells.get(i + ',' + j) || []) if (o.box[0] <= x + R && o.box[2] >= x - R && o.box[1] <= y + R && o.box[3] >= y - R) out.add(o);
-  return out;
+  for (let i = at(x0); i <= at(x1); i++) for (let j = at(y0); j <= at(y1); j++) for (const o of ix.cells.get(cellKey(i, j)) || []) if (o.box[0] <= x1 && o.box[2] >= x0 && o.box[1] <= y1 && o.box[3] >= y0 && f(o)) return true;
+  return false;
 }
 /**
  * The shortest leader from one of the points `ats` to a place for a level label: the label and the leader clear of the
@@ -331,10 +343,20 @@ function itemsNear(S, x, y, R) {
  */
 function leaderSpot(S, s, h, ats, clearLines, reach) {
   const far = reach + textWidth(s, h) + 2, taken = S.taken.filter((t) => ats.some((q) => t.x0 < q[0] + far && t.x1 > q[0] - far && t.y0 < q[1] + far && t.y1 > q[1] - far));
-  for (let r = 5; r <= reach; r += 1.5) for (const at of ats) for (let i = 0; i < 24; i++) {
+  // those boxes by cells of the paper: each try looks only at the ones by its label and its leader. A leader may start inside a box, and that one does not stop it
+  const xs = ats.map((q) => q[0]), ys = ats.map((q) => q[1]), X0 = Math.min(...xs) - far, X1 = Math.max(...xs) + far, Y0 = Math.min(...ys) - far, Y1 = Math.max(...ys) + far, cells = new Map(), w = textWidth(s, h);
+  const at8 = (v, lo, hi) => Math.floor(Math.max(lo, Math.min(hi, v)) / 8);
+  for (const t of taken) for (let i = at8(t.x0, X0, X1); i <= at8(t.x1, X0, X1); i++) for (let j = at8(t.y0, Y0, Y1); j <= at8(t.y1, Y0, Y1); j++) { const k = cellKey(i, j), l = cells.get(k); if (l) l.push(t); else cells.set(k, [t]); }
+  const any = (x0, y0, x1, y1, f) => {
+    for (let i = at8(x0 - 0.01, X0, X1), I = at8(x1 + 0.01, X0, X1); i <= I; i++) for (let j = at8(y0 - 0.01, Y0, Y1), J = at8(y1 + 0.01, Y0, Y1); j <= J; j++) if (cells.get(cellKey(i, j))?.some(f)) return true;
+    return false;
+  };
+  const under = ats.map((q) => new Set(taken.filter((t) => overlap(t, { x0: q[0] - 0.01, x1: q[0] + 0.01, y0: q[1] - 0.01, y1: q[1] + 0.01 }))));
+  for (let r = 5; r <= reach; r += 1.5) for (const [n, at] of ats.entries()) for (let i = 0; i < 24; i++) {
     const a = (i + 0.5) * Math.PI / 12, end = [at[0] + r * Math.cos(a), at[1] + r * Math.sin(a)], right = end[0] >= at[0];
-    const x = end[0] + (right ? 0.6 : -0.6), y = end[1] - 0.36 * h, o = right ? {} : { align: 'right' }, b = textBox(s, x, y, h, o);
-    if (b.x0 < AREA.x0 || b.x1 > AREA.x1 || b.y0 < AREA.y0 || b.y1 > AREA.y1 || taken.some((t) => overlap(t, b) || (crossesBox(at, end, t) && !overlap(t, { x0: at[0] - 0.01, x1: at[0] + 0.01, y0: at[1] - 0.01, y1: at[1] + 0.01 })))) continue;
+    const x = end[0] + (right ? 0.6 : -0.6), y = end[1] - 0.36 * h, o = right ? {} : { align: 'right' }, u = right ? 0 : -w, b = { x0: x + u - 0.4, x1: x + (u + w) + 0.4, y0: y - 0.25 * h - 0.4, y1: y + h + 0.4 };   // textBox's, to the last digit
+    if (b.x0 < AREA.x0 || b.x1 > AREA.x1 || b.y0 < AREA.y0 || b.y1 > AREA.y1 || any(b.x0, b.y0, b.x1, b.y1, (t) => overlap(t, b))) continue;
+    if (any(Math.min(at[0], end[0]), Math.min(at[1], end[1]), Math.max(at[0], end[0]), Math.max(at[1], end[1]), (t) => !under[n].has(t) && crossesBox(at, end, t))) continue;
     if (clearLines && linesAt(S, s, x, y, h, o, 0.7)) continue;   // the margin keeps it from fitting inside another part
     return { x, y, o, at, end, r };
   }
@@ -847,7 +869,7 @@ function view3d(S, G) {
   for (let k = first; k < S.items.length; k++) S.items[k].ref = true;
 }
 
-export function assemblySheet(built, marks, row, i, edgeWelds = []) {
+export function assemblySheet(built, marks, row, i, edgeWelds = [], { state = null, boltsOf = boltsFor(built, marks) } = {}) {
   const G = assemblyGeometry(built, marks, row.ids[0], edgeWelds);
   // FX.1358: pieces of one mark may carry different edge welds (the mark does not tell them apart): the sheet says so
   const sig = (id) => JSON.stringify(assemblyGeometry(built, marks, id, edgeWelds).edge.map((w) => [w.size, Math.round(w.length), w.side]).sort());
@@ -971,7 +993,7 @@ export function assemblySheet(built, marks, row, i, edgeWelds = []) {
     const faced = w.open ? opens([b.part.id]) : 0, right = faced ? faced > 0 : tip[0] <= xMidPaper;
     if (faced) tip[0] = X(right ? bx1 : bx0);
     // the same weld at the same spot (a plate on each side of the web) is one symbol; the notes count the places
-    if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size && q.allAround === !!w.allRound)) continue;
+    if (S.welds.some((q) => Math.hypot(q.x - tip[0], q.y - tip[1]) < 1 && q.size === w.size && q.allAround === !!w.allRound && !!q.both === !!w.both)) continue;
     S.weldSymbol(tip, w.size, { ...weldLook(w), tail: w.zone ? t('sheet.weld.typ') : '', dir: right ? 1 : -1 });
   }
   // FX.1358: a fillet along a plate edge: the symbol at the middle of the weld
@@ -1093,7 +1115,7 @@ export function assemblySheet(built, marks, row, i, edgeWelds = []) {
   const colX = [];
   let cxx = 22;
   widths.forEach((wd, ci) => { colX.push(right.has(ci) ? cxx + wd : cxx); cxx += wd + 3; });
-  const listRight = cxx - 3;
+  let listRight = cxx - 3;
   let y = band;
   S.T(t('sheet.parts.title', { count: row.count }), 22, y + 2, 2.6, { bold: true });
   y -= 3;
@@ -1105,12 +1127,25 @@ export function assemblySheet(built, marks, row, i, edgeWelds = []) {
     });
     if (ri === 0 || ri === rowsT.length - 2) S.P([[20, y - 1.3], [listRight, y - 1.3]], STYLE.thin);
   });
-  const bl = new Map();
-  for (const b of G.bolts) { const k = [b.kind, b.d, b.length, b.grade, b.shop ? 1 : 0].join('|'); bl.set(k, (bl.get(k) || 0) + 1); }
-  if (bl.size) {
+  const kinds = looseKinds(boltsOf, row.ids), line = (text, x = 22) => { y -= 4.4; S.T(text, x, y, 2.2); };
+  if (kinds.length > 1 || G.bolts.length) {
     y -= 7;
     S.T(t('sheet.loose.title'), 22, y, 2.4, { bold: true });
-    for (const [k, n] of bl) { y -= 4.4; const [kind, d, len, grade, shop] = k.split('|'); S.T(t(kind === 'ANCHORBOLT' ? 'sheet.loose.rod' : 'sheet.loose.bolt', { n, d: sizeText(d), length: sizeText(len), grade }) + (shop === '1' ? '  ' + t('sheet.loose.shop') : ''), 22, y, 2.2); }
+  }
+  if (kinds.length < 2) for (const q of looseLines(G.bolts)) line(q);
+  else {   // the pieces with this mark do not need the same bolts: which has which
+    const room = Math.max(70, W - 165 - 28);
+    let left = row.ids.length;
+    line(t('sheet.loose.differ'));
+    for (const [i, g] of kinds.entries()) {
+      if (i && y - 4.4 * (g.lines.length + 1) < (i + 1 < kinds.length ? 18.4 : 14)) { line(t('sheet.loose.others', { n: left })); break; }
+      const at = g.ids.map((id) => placeOf(state, built.byId.get(id))), say = (n) => t('sheet.loose.pieces', { n: g.ids.length }) + ': ' + at.slice(0, n).join('; ') + (n < at.length ? ' ' + t('sheet.field.more', { n: at.length - n }) : '');
+      let n = at.length;
+      while (n > 1 && textWidth(say(n), 2.2) > room) n--;
+      line(say(n)); listRight = Math.max(listRight, 22 + textWidth(say(n), 2.2));
+      for (const q of g.lines.length ? g.lines : [t('sheet.loose.none')]) line(q, 27);
+      left -= g.ids.length;
+    }
   }
   const notes = [];
   for (const q of new Map([main, ...G.subs].filter((x) => x.curve).map((x) => [marks.partMark.get(x.id), x])).values()) notes.push(t('sheet.rolled', { mark: marks.partMark.get(q.id), r: lenText(q.curve.R) }));   // curve.js: these views show it as cut
@@ -1342,7 +1377,7 @@ export function fieldSheets(state, built, marks, types = fieldTypes(state, built
       for (const p of g.plates) { const m = marks.partMark.get(p.id) + '  ' + plateText(p.profileName) + ' x ' + lenText(p.length) + '  ' + p.material; pl.set(m, (pl.get(m) || 0) + 1); }
       for (const [m, n] of pl) notes.push(n + ' × ' + m);
       const wide = views.reduce((w, v) => w + v.win[1] - v.win[0], 0), high = Math.max(...views.map((v) => v.win[3] - v.win[2]));
-      const most = g.shopWelds.length ? 8 : 5, foot = 3.4 * Math.min(most, notes.length) + 5, n = SCALES.find((q) => wide / q <= cw - 10 - 18 * views.length && high / q <= ch - 26 - foot) || SCALES[SCALES.length - 1];
+      const most = g.shopWelds.length ? 8 : 12, foot = 3.4 * Math.min(most, notes.length) + 5, n = SCALES.find((q) => wide / q <= cw - 10 - 18 * views.length && high / q <= ch - 26 - foot) || SCALES[SCALES.length - 1];
       scales.add(n);
       const name = 'D' + (k * per + i + 1), where = g.places.map((p) => p.a + '–' + p.b + (p.n > 1 ? ' ×' + p.n : ''));
       let list = '', shown = 0;
@@ -1549,14 +1584,18 @@ export function drawingSet(state, built, marks, { dims = null, date = '', paper 
 /**
  * Prints of every part and footing (0.4 D19), CRC-32 of what a sheet shows of it, so a cloud marks only a change you can
  * see there: { detail (assembly drawings, anchor plan): profile, material, ends, turn, holes, cuts; ga (plans and
- * elevations, which draw no holes or copes): profile, material, ends, turn, and the assembly mark written beside it }.
+ * elevations, which draw no holes or copes): profile, material, ends, turn, and the assembly mark written beside it;
+ * weld: the welds of each welded-on part in its assembly (assembly drawings); fieldWeld: the site welds of a connection's part (site details) }.
+ * Welds have prints of their own, stored as 'part:weld:<id>': a sheet issued without them does not cloud every weld.
  * A footing: its size, place, bars and mark.
  */
 export function partPrints(built, marks) {
   const r = (v) => Math.round(v * 10) / 10;
   const crc = (o) => crc32(new TextEncoder().encode(JSON.stringify(o))).toString(16).toUpperCase().padStart(8, '0');
-  const detail = new Map(), ga = new Map(), said = new Map();
-  for (const w of built.welds) if (w.open || w.both) for (const id of w.between) said.set(id, [...(said.get(id) || []), [w.kind, w.size, w.groove || 0, w.zone ?? null]]);
+  const detail = new Map(), ga = new Map(), said = new Map(), weld = new Map(), fieldWeld = new Map(), weldsOf = new Map();
+  for (const w of built.welds) for (const id of w.between) (weldsOf.get(id) || weldsOf.set(id, []).get(id)).push(w);
+  const weldPrint = (l) => crc(l.map((w) => weldForm(w) + (w.zone || 0)).sort());
+  for (const w of built.welds) if (countedBefore(w)) for (const id of w.between) said.set(id, [...(said.get(id) || []), [w.kind, w.size, w.groove || 0, w.zone ?? null]]);
   for (const p of built.parts) {
     const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length), ...(p.bends ? [p.bends.bends.map((q) => [r(q.at), r(q.angle), r(q.r)])] : [])];
     if (p.curve) body.push({ curve: [p.curve.axis, r(p.curve.R), r(p.curve.dev), Math.sign(p.curve.rise)] });   // said only where a part is rolled: older prints stay good
@@ -1566,10 +1605,13 @@ export function partPrints(built, marks) {
     const made = [...(p.preps?.length ? [{ preps: p.preps }] : []), ...(p.holes.some((h) => h.cone) ? [{ cones: p.holes.map((h) => h.cone || 0) }] : [])];
     const cut = [...(p.endBevels ? [{ ends: p.endBevels }] : []), ...(said.has(p.id) ? [{ welds: said.get(p.id) }] : [])];   // what a groove weld cuts, and what those welds say
     detail.set('part:' + p.id, crc([...body, ...made, ...cut, p.holes.map((h) => [h.face, r(h.x), r(h.y), r(h.d), ...slotForm(h, r)]), (p.cuts || []).map((c) => [c.kind, c.end, c.side, r(c.length), r(c.depth), ...(c.r > 0 ? [r(c.r)] : []), ...(c.depthIn > 0 ? ['i', r(c.depthIn)] : [])])]));
+    const main = marks.asmOf.get(p.id), own = weldsOf.get(p.id) || [];
+    if (main !== p.id) weld.set('part:' + p.id, weldPrint(own.filter((w) => w.between.every((id) => marks.asmOf.get(id) === main))));
+    if (p.conn) fieldWeld.set('part:' + p.id, weldPrint(own.filter((w) => new Set(w.between.map((id) => marks.asmOf.get(id))).size > 1)));
     ga.set('part:' + p.id, crc([...body, marks.asmOf.get(p.id) === p.id ? marks.asmMark.get(p.id) || '' : '']));
   }
   for (const ft of built.footings || []) { const { id, ...f } = ft.f; const v = crc([f, marks.footingMark?.get(id) || '']); detail.set('footing:' + id, v); ga.set('footing:' + id, v); }
-  return { detail, ga };
+  return { detail, ga, weld, fieldWeld };
 }
 
 /**
@@ -1577,10 +1619,11 @@ export function partPrints(built, marks) {
  * cloudBase), each with a revision triangle carrying the revision letter. Scalloped: arcs bulging outward, about 4 mm.
  * Drawn after the content hash, so a cloud never counts as a change itself. Returns the clouds' boxes.
  */
-function revisionClouds(S, prints, base) {
+function revisionClouds(S, prints, base, welds) {
   const byKey = new Map();
   for (const g of S.regions) {
-    if (base.parts[g.key] !== undefined && base.parts[g.key] === prints.get(g.key)) continue;
+    const was = base.parts[weldKey(g.key)], sameWelds = was === undefined || !welds?.has(g.key) || was === welds.get(g.key);
+    if (sameWelds && base.parts[g.key] !== undefined && base.parts[g.key] === prints.get(g.key)) continue;
     (byKey.get(g.key) || byKey.set(g.key, []).get(g.key)).push(g);
   }
   const clouds = [];
@@ -1597,6 +1640,8 @@ function revisionClouds(S, prints, base) {
   }
   return clouds;
 }
+/** Under which name a part's weld print is stored with an issue. */
+const weldKey = (key) => key.replace('part:', 'part:weld:');
 /** A closed scalloped outline round a box (counter-clockwise, arcs bulging out). */
 function cloudPath(b) {
   const pts = [], side = (ax, ay, bx, by) => {
@@ -1662,8 +1707,8 @@ function makeSet(state, built, marks, date, ptb, office) {
   const joints = fieldTypes(state, built, marks);
   raw.push(...fieldSheets(state, built, marks, joints));
   for (const r of raw) if (r.kind === 'plan') detailRefs(r, joints);
-  const nGa = raw.length;
-  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a, undefined, state.edgeWelds || []));
+  const nGa = raw.length, boltsOf = boltsFor(built, marks);
+  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a, undefined, state.edgeWelds || [], { state, boltsOf }));
   for (const st of state.stairs || []) if (st.gen && built.byId.has(st.id + '.f1stringerL')) raw.push(stairSheet(state, built, marks, st, raw.length));   // 0.10 SU.1814c
   const printSets = partPrints(built, marks);
   const edits = new Map();   // the dimensions moved or hidden on each sheet (dim-adjust.js)
@@ -1676,10 +1721,10 @@ function makeSet(state, built, marks, date, ptb, office) {
     const log = (state.issues || []).filter((x) => x.sheet === r.id);
     const rev = log.length ? log[log.length - 1].rev : '';
     const allPrints = r.kind === 'plan' || r.kind === 'elevation' ? printSets.ga : printSets.detail;
-    const prints = {};
-    for (const g of r.S.regions) if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key);
+    const prints = {}, weldPrints = r.kind === 'assembly' ? printSets.weld : r.kind === 'field' ? printSets.fieldWeld : null;   // the sheets that show welds
+    for (const g of r.S.regions) { if (allPrints.has(g.key)) prints[g.key] = allPrints.get(g.key); if (weldPrints?.has(g.key)) prints[weldKey(g.key)] = weldPrints.get(g.key); }
     const base = cloudBase(log, hash);
-    const clouds = base ? revisionClouds(r.S, allPrints, base) : [];
+    const clouds = base ? revisionClouds(r.S, allPrints, base, weldPrints) : [];
     const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
     tb.drawnBy = ptb?.drawnBy ? '' : office.drawnBy;   // a project's own drawn by is printed with its name and client: not two names
     if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb, office); else { titleBlock(r.S, tb, office); revisionTable(r.S, log); }

@@ -2,7 +2,7 @@
 title: Viento, sitio sísmico y combinaciones ASCE 7
 summary: Cree casos de carga de viento para un edificio rígido cerrado, obtenga los valores de diseño sísmico de un sitio y genere las combinaciones ASCE 7, en la pestaña Análisis.
 keywords: viento, carga de viento, asce 7, procedimiento direccional, exposición, cerramiento, sísmico, clase de sitio, ss, s1, sds, sd1, usgs, espectro de diseño, combinaciones de carga, lrfd, asd, kzt, kd, ráfaga
-from: 676fcbf3
+from: 4002a8ef
 ---
 
 Tres bloques de la pestaña {{ui:Análisis}} preparan las entradas de viento y sísmicas de un marco y las combinan: {{ui:Cargas de viento (procedimiento direccional ASCE 7)}}, {{ui:Sitio sísmico y sistema (ASCE 7)}} y {{ui:Combinaciones de carga ASCE 7}}. Son ayudas: **no son una revisión de código; su ingeniero revisa los resultados.**
@@ -13,7 +13,7 @@ Cree casos de carga de viento para un edificio cerrado y rígido, tome los valor
 
 ## Pasos
 
-1. Abra la pestaña {{ui:Análisis}} y elija {{ui:Ejecutar}}, para que se conozcan los pisos y el tamaño del edificio. Si un bloque indica que no hay pisos, elija {{ui:Buscar pisos}} en él.
+1. Abra la pestaña {{ui:Análisis}} y elija {{ui:Ejecutar}}, para que se conozcan los pisos y el tamaño del edificio. Si un bloque indica que no hay pisos, elija {{ui:Buscar pisos}} en él; agregue en {{ui:Cargas sísmicas}} el piso que no encuentre.
 2. En {{ui:Cargas de viento (procedimiento direccional ASCE 7)}}, seleccione la {{ui:Edición}}, escriba la {{ui:Velocidad básica del viento V}} de su mapa de viento y elija su {{ui:Unidad de velocidad}}, luego la {{ui:Exposición}} y el {{ui:Cerramiento}}. También están Kzt, Kd, G, la elevación del terreno, el Cp de sotavento, la excentricidad y la dirección.
 3. Lea la presión en cada piso y la fuerza sobre cada piso en la tabla, luego elija {{ui:Hacer casos de viento}}. Los casos son +X, -X, +Y y -Y.
 4. En {{ui:Sitio sísmico y sistema (ASCE 7)}}, seleccione la edición y escriba Ss y S1 (SMS, SM1 y S1 para ASCE 7-22), la clase de sitio de A a D, la categoría de riesgo y el sistema sísmico resistente a fuerzas. O escriba la latitud y la longitud y elija {{ui:Consultar al USGS (en línea)}}; el servicio en línea solo se consulta cuando lo pulsa.

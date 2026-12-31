@@ -63,7 +63,7 @@ await part('the moment under a point load', () => {
 
 await part('what breaks first, second order', async () => {
   const BF = await load('frame/frame-breakit.js'), B = await load('study/breakit.js');
-  const { frame: F } = AN.analyse(st([mem('c', 'column', 'W8x31', [0, 0, 0], [0, 0, 5000])]), only([{ type: 'node', at: [0, 0, 5000], F: [8000, 0, -3e5, 0, 0, 0] }]));
+  const { frame: F } = AN.analyse(st([mem('c', 'column', 'W8x31', [0, 0, 0], [0, 0, 5000])]), only([{ type: 'node', at: [0, 0, 5000], F: [8000, 0, -2e5, 0, 0, 0] }]));
   const so = FD.checkFrame(F.model, FS.solveFrame(F.model, { secondOrder: true }), US), b = await BF.breakFrame(F.model, US, { B, secondOrder: true }), first = await BF.breakFrame(F.model, US, { B });
   near(b.combo.util, so.max, 1e-9, 'it finds what the checks of a second-order run say'); ok(b.reserve.factor < 0.95 * first.reserve.factor, 'and less in reserve than to first order');
   ok(FD.designTables(so, t)[0].rows.some((x) => /^Second order/.test(x[1])), 'the report says second order');

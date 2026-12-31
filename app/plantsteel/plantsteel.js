@@ -16,7 +16,7 @@
  *   build(rec, { profileOf, lookup })  -> { members, parts, welds, problems, stats, rec }
  *       members (rack, platform): real members in the host's shape { key, type: beam|column|brace, profile, material, start, end, rotation, position, role, group }
  *                                 keys are stable and come from the role and the grid ("C-2-A", "B-T1-3", "S-T1-A-2", "BR-2-A-1", "PC-1-1", "PM-1-2", "PJ-2-1")
- *       parts (guard, ladder, deck): generated parts in the stair shape { key, type, group, role, profileName, material, start, end, rotation, position, attachTo, holes, markAs }
+ *       parts (guard, ladder, deck): generated parts in the stair shape { key, type, group, role, profileName, material, start, end, rotation, position, attachTo, holes, markAs, label? + bought? (grating: what it is called; bought to size, not cut from plate) }
  *                                 markAs: the mark family ('hr' guard rails, 'ld' ladders, 'p' deck plates)
  *       lookup(id) -> { kind, rec } of another plant record (a guard or ladder names its platform); lookup.all() -> every { id, kind, rec }
  *   cutList(layout, { profileOf }), cutListCsv(list)
@@ -260,6 +260,7 @@ function buildPlatform(rec, ctx) {
     }
     return null;
   };
+  const bought = (w) => (dk.kind === 'grating' ? { bought: true, label: `Grating ${dk.barDepth}x${dk.barT}/${dk.barPitch} x ${r1(w)}` } : {});   // i18n-ignore: section name written into marks, cut list and IFC
   const zd = z + deckHeight(dk) - te / 2;   // its top is the walking surface
   // the panels stop 10 mm inside the platform's edge, or at the face of the posts of a guard rail there: those stand on the beam
   const edgeGap = [10, 10, 10, 10], all = ctx.lookup?.all?.() || [], me = all.find((o) => o.rec === ctx.rec);
@@ -273,7 +274,7 @@ function buildPlatform(rec, ctx) {
     if (o === 'part') partial++;
     const p0 = ps[i] + (i ? 10 : pLo), p1 = ps[i + 1] - (i < sp.length - 1 ? 10 : pHi), q0 = qs[j] + (j ? 10 : qLo), q1 = qs[j + 1] - (j < sq.length - 1 ? 10 : qHi);
     const w = q1 - q0, len = p1 - p0, pm = (p0 + p1) / 2, qm = (q0 + q1) / 2;   // width across the joists, length along the main beams
-    parts.push({ key: `D-${i + 1}-${j + 1}`, type: 'plate', group: 'deck', role, profileName: 'PL' + te + 'x' + r1(w), material: rec.material,
+    parts.push({ key: `D-${i + 1}-${j + 1}`, type: 'plate', group: 'deck', role, profileName: 'PL' + te + 'x' + r1(w), ...bought(w), material: rec.material,
       start: P(p0, qm, zd), end: P(p1, qm, zd), rotation: 0, position: 'middle', attachTo: null, holes: [], markAs: 'p', _L: len });
   }
   if (partial) problems.push({ code: 'opening-partial', fills: { n: partial } });
@@ -417,14 +418,14 @@ export function countMembers(rec0) {
 /** The cut list: one row per section and length with the quantity and the mass of one and of all. Grating's mass is the equivalent plate (noted). */
 export function cutList(layout, { profileOf = () => null } = {}) {
   const rows = new Map();
-  const put = (group, role, section, length, note) => {
+  const put = (group, role, section, length, note, profile = section) => {
     const L = Math.round(length * 10) / 10, key = section + '|' + L + '|' + group + '|' + role;
-    if (!rows.has(key)) { const pr = profileOf(section); rows.set(key, { item: 0, group, role, section, length: L, qty: 0, unitKg: pr && pr.mass ? Math.round(pr.mass * L / 1000 * 100) / 100 : 0, totalKg: 0, note: note || '' }); }
+    if (!rows.has(key)) { const pr = profileOf(profile); rows.set(key, { item: 0, group, role, section, length: L, qty: 0, unitKg: pr && pr.mass ? Math.round(pr.mass * L / 1000 * 100) / 100 : 0, totalKg: 0, note: note || '' }); }
     rows.get(key).qty++;
   };
   for (const m of layout.members) put(m.group.replace(/\d+$/, ''), m.role, m.profile, Math.hypot(m.end[0] - m.start[0], m.end[1] - m.start[1], m.end[2] - m.start[2]));
   // i18n-ignore: cut-list note written into the cut list file
-  for (const p of layout.parts) put(p.group.replace(/^g\d+s\d+$/, 'guard'), p.role, p.profileName, p.length, /^Grating/.test(p.role) ? 'equivalent solid plate of the bars (bearing bar depth x thickness / pitch); cross bars and banding not counted' : '');
+  for (const p of layout.parts) put(p.group.replace(/^g\d+s\d+$/, 'guard'), p.role, p.label || p.profileName, p.length, p.bought ? 'bought to size; mass as the equivalent solid plate of the bars (bearing bar depth x thickness / pitch); cross bars and banding not counted' : '', p.profileName);
   const out = [...rows.values()].sort((a, b) => a.group.localeCompare(b.group) || a.role.localeCompare(b.role) || b.length - a.length);
   out.forEach((r, i) => { r.item = i + 1; r.totalKg = Math.round(r.unitKg * r.qty * 100) / 100; });
   return { rows: out, totalKg: Math.round(out.reduce((a, r) => a + r.totalKg, 0) * 10) / 10, count: out.reduce((a, r) => a + r.qty, 0) };

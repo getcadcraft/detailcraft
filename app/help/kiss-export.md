@@ -14,7 +14,7 @@ In the {{ui:Output}} group, open {{ui:More}} and choose {{ui:KISS file for fabri
 - For each assembly mark: its main part (quantity = how many of the assembly), a drawing line (A-B1 and so on, the assembly drawing's number), an assembly line (name, type, weight, overall length, depth and width), one sequence line per [phase](topic:phases) the assembly is in, and labor lines: holes (how many, diameter, thickness through), copes and welds.
 - Then each part attached to it, with the **total** quantity (per assembly × assemblies), as the standard asks.
 - Loose bolts and anchor rods on drawing BOLTS, assembly FIELD.
-- Every line gives the type (W, C, L, HSS, PL, or MI for a custom profile), size, grade, cut length in millimeters, part name and weight.
+- Every line gives the type (W, C, L, HSS, PL, or MI for a custom profile or grating), size, grade, cut length in millimeters, part name and weight.
 
 ## Imperial or metric
 
