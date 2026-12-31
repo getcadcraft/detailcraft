@@ -67,6 +67,8 @@ export function catalogGroups(custom = []) {
 }
 
 const PL_RE = /^PL\s*(\d+(?:\.\d+)?)\s*[xX*]\s*(\d+(?:\.\d+)?)$/;
+/** The largest thickness and width of a plate. */
+export const PL_MAX_T = 500, PL_MAX_W = 5000;
 /** "PL20x200" = 20 mm thick, 200 mm wide. */
 export function plateName(t, w) { return 'PL' + num(t) + 'x' + num(w); }
 const num = (v) => String(Number(Number(v).toFixed(2)));
@@ -131,7 +133,7 @@ export function getProfile(name, custom = []) {
   const m = name.trim().match(PL_RE);
   if (m) {
     const t = Number(m[1]), w = Number(m[2]);
-    if (t > 0 && w > 0 && t <= 500 && w <= 5000) return withDerived({ name: plateName(t, w), family: 'PL', kind: 'PL', source: 'param', t, b: w });
+    if (t > 0 && w > 0 && t <= PL_MAX_T && w <= PL_MAX_W) return withDerived({ name: plateName(t, w), family: 'PL', kind: 'PL', source: 'param', t, b: w });
     return null;
   }
   const c = custom.find((x) => x.name.toUpperCase() === key);

@@ -29,7 +29,7 @@
  */
 import { frame, voffFor, dot, sub } from './geom.js';
 import { getProfile, plateName } from './profiles.js';
-import { membersOf } from './connections.js';
+import { membersOf, plateSizeError } from './connections.js';
 import { build } from './build.js';
 import { mirrorOutline } from './plate.js';
 import { mirrorPreps } from './prep.js';   // FX.1153
@@ -373,7 +373,7 @@ export function applyToMany(tx, state, ids, field, value) {
     else if ((field === 'plateT' || field === 'plateW') && m.type === 'plate' && !(field === 'plateW' && m.outline)) {
       const p = getProfile(m.profile, state.profiles);
       const t = field === 'plateT' ? Number(value) : p?.t ?? 20, w = field === 'plateW' ? Number(value) : p?.b ?? 200;
-      if (!(t > 0 && w > 0)) throw new Error('bad-plate');
+      if (!(t > 0 && w > 0)) throw new Error(plateSizeError(field === 'plateT' ? 'tp' : 'width', Number(value)));
       patch = { profile: plateName(t, w) };
     } else if (field === 'material') patch = { material: value };
     else if (field === 'position' && m.type !== 'plate') patch = { position: value };
