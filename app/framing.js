@@ -22,6 +22,7 @@
  * person's; the defaults are common starting values, not a code check. Whether a stud at that spacing carries that wall, and a header that span,
  * is for the code tables (BimCraft's Regulations add-on has the IRC's) and the engineer.
  */
+import { safeWidth } from './sideblock.js';
 import { nestBars } from './nest.js';
 import { toPdf } from './pdf.js';
 
@@ -347,36 +348,45 @@ export function placePanel(panel, place = {}) {
 export function panelPages(panel, { title = '', project = '', words = {}, date = '' } = {}) {
   const w = { sheet: 'Framing panel', mark: 'Mark', piece: 'Piece', size: 'Size', length: 'Length (mm)', count: 'Count', total: 'Total (m)', scale: 'Scale', pieces: 'pieces', note: 'Dressed sizes; check against the code tables and the engineer.', kinds: {}, ...words };
   const items = [], W = SHEET_W, H = SHEET_H, M = SHEET_M;
-  const draw = { x: M, y: 70, w: W - 2 * M, h: H - 70 - 34 };
-  const pw = panel.width || 1000, ph = panel.height || 1000;
-  const k = Math.min(draw.w / pw, draw.h / ph), ox = draw.x + (draw.w - pw * k) / 2, oy = draw.y + (draw.h - ph * k) / 2;
-  const wall = panel.spec.kind === 'wall' || panel.spec.kind === 'roof';
+  const pw = panel.width || 1000, ph = panel.height || 1000, roof = panel.spec.kind === 'roof', rows = cutList(panel);
+  // the panel's own room: under the cut list, however many rows that has, and over the foot; the overall dimensions stand to its left and below, the marks of
+  // the plates to its right and the ridge board's above
+  const draw = { x: M + 15, y: M + 26, w: W - 2 * M - 22, h: H - 2 * M - 50 - listDepth(rows.length) * LIST_LINE - (roof ? 4 : 0) };
+  // what is drawn can reach past the panel's own width and height: the rafters' thickness, a deep ridge board, the studs of an opening too near an end
+  const out = roof ? RAFTER / 2 : 0, all = panel.pieces, x0 = Math.min(-out, ...all.map((p) => p.x)), x1 = Math.max(pw + out, ...all.map((p) => p.x + p.w)), y0 = Math.min(-out, ...all.map((p) => p.y)), y1 = Math.max(ph, ...all.map((p) => p.y + p.h));
+  const k = Math.min(draw.w / (x1 - x0), draw.h / (y1 - y0)), ox = draw.x + (draw.w - (x0 + x1) * k) / 2, oy = draw.y + (draw.h - (y0 + y1) * k) / 2;
+  const wall = panel.spec.kind === 'wall' || roof;
   const X = (x) => ox + x * k, Y = (y, h) => (wall ? oy + y * k : oy + (ph - y - h) * k);   // the page's y is up; a floor's span runs down the page
   const rect = (x, y, rw, rh, o = {}) => items.push({ k: 'path', pts: [[x, y], [x + rw, y], [x + rw, y + rh], [x, y + rh]], closed: true, w: o.w ?? 0.25, dash: o.dash || null, fill: !!o.fill });
   const frameOf = () => ({ k: 'path', pts: [[M, M], [W - M, M], [W - M, H - M], [M, H - M]], closed: true, w: 0.5, dash: null, fill: false });
   items.push(frameOf());
-  const roof = panel.spec.kind === 'roof';
+  let named = Infinity;   // the height of the last plate's mark: the plates of a wall are one piece and share it where they lie too close for two
   for (const pc of panel.pieces) {
     if (roof && pc.kind === 'rafter') {
       const left = pc.x === 0;
-      items.push({ k: 'path', pts: left ? [[X(pc.x), Y(0, 0)], [X(pc.x + pc.w), Y(pc.h, 0)]] : [[X(pc.x), Y(pc.h, 0)], [X(pc.x + pc.w), Y(0, 0)]], closed: false, w: Math.max(0.5, 38 * k), dash: null, fill: false });
+      items.push({ k: 'path', pts: left ? [[X(pc.x), Y(0, 0)], [X(pc.x + pc.w), Y(pc.h, 0)]] : [[X(pc.x), Y(pc.h, 0)], [X(pc.x + pc.w), Y(0, 0)]], closed: false, w: Math.max(0.5, RAFTER * k), dash: null, fill: false });
       continue;
     }
     const hh = Math.max(pc.h, 1.2 / k);
     rect(X(pc.x), Y(pc.y, hh), pc.w * k, hh * k, { w: 0.2 });
-    if (pc.w * k >= 3.5 && pc.h * k >= 6 && pc.kind !== 'cripple') items.push({ k: 'text', x: X(pc.x) + pc.w * k / 2, y: Y(pc.y, hh) + hh * k / 2, s: pc.mark, h: Math.min(3.2, pc.w * k * 0.9), align: 'center', rot: Math.PI / 2, bold: false });
-    else if (pc.kind === 'plate') items.push({ k: 'text', x: X(pc.x) + 2, y: Y(pc.y, hh) + hh * k + 1, s: pc.mark, h: 2.8, align: 'left', rot: 0, bold: false });
+    // a mark stands in its piece, clear of the edges; a plate's beside the wall, where no stud's edge goes through it, and the ridge board's over it, clear of the rafters
+    const size = Math.min(3.2, pc.w * k * 0.9, (pc.h * k - 0.6) / safeWidth(pc.mark, 1)), midX = X(pc.x) + pc.w * k / 2, midY = Y(pc.y, hh) + hh * k / 2;
+    if (pc.kind === 'plate') {
+      if (Math.abs(named - midY) >= 2.8) { named = midY; items.push({ k: 'text', x: X(x1) + 1.5, y: midY - 1, s: pc.mark, h: 2.8, align: 'left', rot: 0, bold: false }); }
+    } else if (pc.kind === 'ridge') items.push({ k: 'text', x: midX, y: midY + hh * k / 2 + 1, s: pc.mark, h: 2.8, align: 'center', rot: 0, bold: false });
+    else if (size >= 2.5 && pc.kind !== 'cripple') items.push({ k: 'text', x: midX + size * 0.36, y: midY, s: pc.mark, h: size, align: 'center', rot: Math.PI / 2, bold: false });
   }
   if (panel.spec.kind === 'wall') for (const o of (panel.spec.openings || [])) {
     rect(X(o.x), Y(o.sill || 0, o.height), o.width * k, o.height * k, { w: 0.2, dash: [2, 1] });
   }
-  // overall dimensions
-  items.push({ k: 'path', pts: [[X(0), oy - 8], [X(pw), oy - 8]], closed: false, w: 0.2, dash: null, fill: false });
-  items.push({ k: 'text', x: X(pw / 2), y: oy - 12, s: String(Math.round(pw)), h: 3.2, align: 'center', rot: 0, bold: false });
-  items.push({ k: 'path', pts: [[ox - 8, oy], [ox - 8, oy + ph * k]], closed: false, w: 0.2, dash: null, fill: false });
-  items.push({ k: 'text', x: ox - 11, y: oy + ph * k / 2, s: String(Math.round(ph)), h: 3.2, align: 'center', rot: Math.PI / 2, bold: false });
+  // overall dimensions, clear of what reaches past the panel
+  const under = oy + y0 * k, left = X(x0);
+  items.push({ k: 'path', pts: [[X(0), under - 8], [X(pw), under - 8]], closed: false, w: 0.2, dash: null, fill: false });
+  items.push({ k: 'text', x: X(pw / 2), y: under - 12, s: String(Math.round(pw)), h: 3.2, align: 'center', rot: 0, bold: false });
+  items.push({ k: 'path', pts: [[left - 8, oy], [left - 8, oy + ph * k]], closed: false, w: 0.2, dash: null, fill: false });
+  items.push({ k: 'text', x: left - 11, y: oy + ph * k / 2, s: String(Math.round(ph)), h: 3.2, align: 'center', rot: Math.PI / 2, bold: false });
   // title and cut list (top band), title block (bottom)
-  const rows = cutList(panel), here = LIST_COLS * 8;
+  const here = LIST_COLS * 8;
   listRows(items, rows.slice(0, here), w, H - M - 20, 8);
   const foot = [project, `${w.scale} 1:${Math.max(1, Math.round(1 / k))}`, `${panel.summary.pieces} ${w.pieces}`, date].filter(Boolean).join('   ');
   const footer = (list, s) => {
@@ -397,15 +407,22 @@ export function panelPages(panel, { title = '', project = '', words = {}, date =
   return pages;
 }
 
-const SHEET_W = 420, SHEET_H = 297, SHEET_M = 12, LIST_COLS = 3, LIST_LINE = 4.4;
-/** The cut list's rows from height y down, `deep` to a column and the columns side by side, each under its own heading. */
-function listRows(items, rows, w, y, deep) {
-  const cols = [[w.mark, 14], [w.piece, 30], [w.size, 20], [w.length, 24], [w.count, 14], [w.total, 18]];
-  const line = (cells, x, yy, bold) => cells.forEach((c, i) => { items.push({ k: 'text', x, y: yy, s: String(c), h: 3.2, align: 'left', rot: 0, bold }); x += cols[i][1]; });
+const SHEET_W = 420, SHEET_H = 297, SHEET_M = 12, LIST_COLS = 3, LIST_LINE = 4.4, LIST_W = 125, RAFTER = 38;
+/** How many rows of n go to a column of the list: side by side, so that the panel under them is as large as it can be. */
+const listDepth = (n, most = 8) => Math.min(most, n, Math.max(3, Math.ceil(n / LIST_COLS)));
+/** The cut list's rows from height y down, at most `most` to a column and the columns side by side, each under its own heading. */
+function listRows(items, rows, w, y, most) {
+  const deep = listDepth(rows.length, most);
+  const heads = [w.mark, w.piece, w.size, w.length, w.count, w.total], table = rows.map((r) => [r.mark, w.kinds[r.kind] || r.kind, r.size, Math.round(r.length * 10) / 10, r.count, r.total]);
+  // a column is as wide as its longest word: the wide ones take from those with room to spare, and where that is not enough all the text is smaller
+  const need = heads.map((q, i) => Math.max(safeWidth(q, 3.2, true), ...table.map((r) => safeWidth(String(r[i]), 3.2))) + 1.5), sum = (a) => a.reduce((p, q) => p + q, 0);
+  const cols = [14, 30, 20, 24, 14, 18].map((q, i) => Math.max(q, need[i])), room = LIST_W - 3, spare = sum(cols) - sum(need);
+  const take = spare > 0 ? Math.max(0, Math.min(1, (sum(cols) - room) / spare)) : 0, small = Math.min(1, room / sum(need));
+  const line = (cells, x, yy, bold) => cells.forEach((c, i) => { items.push({ k: 'text', x, y: yy, s: String(c), h: 3.2 * small, align: 'left', rot: 0, bold }); x += (cols[i] - (cols[i] - need[i]) * take) * small; });
   for (let c = 0; c * deep < rows.length; c++) {
-    const x = SHEET_M + 3 + c * 125;
-    line(cols.map((q) => q[0]), x, y, true);
-    rows.slice(c * deep, (c + 1) * deep).forEach((r, i) => line([r.mark, w.kinds[r.kind] || r.kind, r.size, Math.round(r.length * 10) / 10, r.count, r.total], x, y - (i + 1) * LIST_LINE, false));
+    const x = SHEET_M + 3 + c * LIST_W;
+    line(heads, x, y, true);
+    table.slice(c * deep, (c + 1) * deep).forEach((r, i) => line(r, x, y - (i + 1) * LIST_LINE, false));
   }
 }
 
