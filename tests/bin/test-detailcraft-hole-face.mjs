@@ -24,7 +24,7 @@ const info = { order: 'o', mark: 'b1', count: 1, phase: '1' };
 const changed = (face, profile, was = 'W16x26') => {
   const m = new Md.Model(Md.starterState('T'));
   let id;
-  m.change('a', (tx) => { id = tx.addMember({ type: 'beam', profile: was, start: [0, 0, 0], end: [3000, 0, 0] }); tx.addHole(id, { face, x: 500, y: 40, d: 18 }); });
+  m.change('a', (tx) => { id = tx.addMember({ type: 'beam', profile: was, start: [0, 0, 0], end: [3000, 0, 0] }); tx.addHole(id, { face, x: 500, y: 20, d: 18 }); });   // y 20: on the face of every section used below, the narrowest flange being 66 mm
   ok(told(build(m.state), id).length === 0 || was !== 'W16x26' || face === 'plate', 'before the change: nothing to say about a ' + face + ' hole');
   if (profile !== was) m.change('b', (tx) => tx.updateMember(id, { profile }));
   const b = build(m.state), part = b.byId.get(id);

@@ -49,6 +49,7 @@ Más en [Navegadores y equipos](common:browsers).
 | Los dos extremos son el mismo punto. | En {{ui:Agregar por ejes}}, los puntos "Desde" y "Hasta" son iguales |
 | Agregue líneas de eje a la izquierda para colocar miembros. | El modelo no tiene líneas de eje en una dirección |
 | Perfil desconocido "…" | El perfil no está en el catálogo ni en los perfiles personalizados del modelo. Elija uno de la lista |
+| Ancho de placa debe ser de 1–5000 mm. / Espesor de placa debe ser de 1–500 mm. | Ninguna placa puede tener la medida escrita, así que no se colocó ni cambió nada. Escriba una medida dentro de ese rango |
 | Escriba un número. | Un campo numérico quedó vacío o tiene texto |
 
 ## Las conexiones no se construyen
@@ -83,6 +84,21 @@ Movió la viga o la columna después de agregar la conexión. Regrésela o borre
 
 Las conexiones de ambos extremos recortan el miembro más de lo que mide, por ejemplo una viga muy corta entre dos columnas profundas. Revise los extremos del miembro y el espesor de la placa.
 
+### "Este miembro es demasiado corto para sus conexiones: …"
+
+Es una advertencia. Las conexiones dejan algo del miembro, pero menos de lo que necesitan a lo largo de él. DetailCraft construye el miembro tal como está y no cambia nada. A lo largo del miembro, un extremo necesita:
+
+- la soldadura de filete a una placa de extremo, una placa base o una placa de inglete, o el bisel de una soldadura de ranura ahí;
+- el agujero de perno más alejado del miembro, con su distancia al borde;
+- lo que va soldado a lo largo del miembro: el ala de un ángulo de alma, una placa de nudo o una placa en la ranura de un tubo, un acartelamiento, los atiesadores de una placa base o los rigidizadores de un inglete;
+- entre dos placas de extremo (o placa base y placa de inglete), espacio para meter un perno desde el lado del miembro, tal como está dibujado: la longitud del perno y su cabeza. Metido desde el otro lado, puede necesitar menos.
+
+Lo que necesitan los dos extremos en la misma cara del miembro se suma. El mensaje habla del "lado más corto" cuando un extremo está cortado en ángulo, porque la soldadura lo rodea por completo.
+
+Revise primero los {{ui:Extremos (x, y, z mm)}} del miembro: un número equivocado ahí es la causa habitual. Si no, use una placa, una soldadura o un grupo de pernos más pequeño, u otra conexión.
+
+No se revisa: las placas de los dos extremos que chocan entre sí (las encuentra [Revisar interferencias](topic:clash-check)), el espacio para una llave o una antorcha ([Revisiones de constructibilidad](topic:constructability)), las anclas, un inglete sin placas, la placa que sujeta una correa, lo que las conexiones de otros miembros necesitan de este ni la resistencia. Que un miembro no tenga este mensaje no quiere decir que se haya revisado nada de esto.
+
 ### "No hay otras uniones como esta … sin conexión."
 
 {{ui:Similares}} solo copia a uniones con el mismo perfil de viga, el mismo perfil de columna y el mismo tipo de conexión (viga a un patín) que aún no tengan conexión.
@@ -91,9 +107,15 @@ Las conexiones de ambos extremos recortan el miembro más de lo que mide, por ej
 
 Seleccione la conexión existente para cambiarla, o bórrela primero.
 
+### "Gramil: escriba un número de 0 a 10000." / "Espesor de placa debe ser de 1–500 mm."
+
+Un ajuste de una conexión se escribió fuera de su rango. El mensaje empieza con el nombre de la casilla y la conexión no cambia: escriba un número dentro del rango. {{ui:Grupo de pernos elevado}} puede ser menor que 0, para bajar los pernos, en una placa de cortante y en la placa del alma de una conexión a momento, no en ángulos de alma.
+
 ## Advertencias en la pestaña Problemas
 
 Las advertencias no impiden construir una conexión o una zapata; piden que la revise. Las de borde y espaciamiento usan los mínimos de la tabla 3.3 de EN 1993-1-8 (borde 1.2 × agujero, paso 2.2 × agujero, gramil 2.4 × agujero). Si su proyecto usa otras reglas, la advertencia puede no aplicar; DetailCraft no diseña conexiones.
+
+Sea cual sea el código de diseño, DetailCraft también advierte de lo que ningún taller puede hacer: un diámetro de perno o de ancla menor que 1 mm (0, o pulgadas escritas como milímetros), un agujero más pequeño que su perno o su ancla, pernos o anclas más juntos que el diámetro de uno de ellos o de su agujero (un paso o un gramil de 0, o en pulgadas), y una soldadura de filete menor que 1 mm. La conexión se construye igual con los números escritos, y sus planos y listas los muestran: corríjalos antes de emitir nada. Un archivo guardado con un número así se abre sin cambios y lo muestra en la lista. La [revisión EN de conexiones](topic:connection-checks) no da por buena una conexión así. No se advierte de un agujero mucho más grande que su perno.
 
 "un agujero está fuera del extremo de la pieza" significa que la x de un agujero es menor que 0 o mayor que la longitud de corte. Recuerde que x se mide desde el inicio del corte, después de que las conexiones recortan la pieza.
 
@@ -106,6 +128,7 @@ Las advertencias no impiden construir una conexión o una zapata; piden que la r
 | Las varillas de arranque no caben dentro de la zapata con 75 mm de recubrimiento. | Menos arranques, separación más cerrada o una zapata más grande |
 | La separación de varillas debe estar entre 50–1000 mm. | Escriba una separación dentro de ese rango |
 | La longitud debe estar entre 300 y 50000 mm. | Las zapatas tienen límites de tamaño: longitud y ancho de 300 a 50000, profundidad de 150 a 10000 |
+| Rotación (°): escriba un número de -360 a 360. | El mensaje empieza con el nombre de la casilla y da su rango. {{ui:Centro x}} y {{ui:Centro y}} aceptan de -10000000 a 10000000 mm; {{ui:z superior}}, de -1000000 a 1000000 mm |
 
 ## Se rechazan ejes y niveles
 

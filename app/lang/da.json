@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "modellen er tom",
   "app.bar.select-none": "Fravælg alle (Esc)",
   "app.bar.select-none.why": "intet er valgt",
-  "app.bar.counts": "{parts} dele · {bolts} bolte · stål {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · stål {steel} kg",
+  "app.count.parts": {
+    "one": "{n} del",
+    "other": "{n} dele"
+  },
+  "app.count.bolts": {
+    "one": "{n} bolt",
+    "other": "{n} bolte"
+  },
   "app.bar.counts.rebar": "· armering {rebar} kg",
   "app.tool.how.beam": "Klik på to gitterkryds for bjælken.",
   "app.tool.how.brace": "Klik på afstivningens to ender (Facade gør det let).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} steder."
   },
-  "sheet.holes": "{n} huller Ø{d} i {mark}.",
+  "sheet.holes": {
+    "one": "{n} hul Ø{d} i {mark}.",
+    "other": "{n} huller Ø{d} i {mark}."
+  },
   "sheet.holes.each": "{n} huller Ø{d} i hver {mark}.",
   "sheet.dims-from": "Mål fra samlingens start (venstre ende af set forfra).",
   "prof.source.param": "Parametrisk (ud fra dens mål)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Stænger og deres snit",
   "nest.summary": "Oversigt",
   "nest.note": "Bjælker, søjler, afstivninger og trappevanger efter positionsnummer, skåret af stænger i hver profil og hvert materiale: de længste stykker først i den første stang, de passer i; derefter købes hver stang som den korteste lagerlængde, der rummer dens skær. Hvert skær tager savsnittet, og hver stang mister endeafskæringen. Et restemne på mindst beholdningslængden går tilbage til lager; kortere er skrot. Plader skæres af plade og er udlagt nedenfor.",
-  "cons.prob.access": "Forbindelse {conn}: {n} bolte kan ikke spændes fra {side}-siden: {part} er {free} mm fra bolten, og en top kræver {need} mm.",
+  "cons.prob.access": {
+    "one": "Forbindelse {conn}: {n} bolt kan ikke spændes fra {side}-siden: {part} er {free} mm fra bolten, og en top kræver {need} mm.",
+    "other": "Forbindelse {conn}: {n} bolte kan ikke spændes fra {side}-siden: {part} er {free} mm fra bolten, og en top kræver {need} mm."
+  },
   "cons.prob.bolts": "Forbindelse {conn}: bolte med {spacing} mm afstand ligger for tæt til, at en top over den ene ikke rører den næste ({need} mm kræves til {d} mm bolte).",
-  "cons.prob.weld": "{n} forbindelser ({conns}): en {size} mm kantsvejsning på {t} mm materiale ligger uden for {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} forbindelse ({conns}): en {size} mm kantsvejsning på {t} mm materiale ligger uden for {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} forbindelser ({conns}): en {size} mm kantsvejsning på {t} mm materiale ligger uden for {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Stålprofil {member}: en åben øvre ende på et hult profil lader regn løbe ind. Luk den med en hætte, eller giv den et afløb, eller luk røret.",
   "problems.src.constructability": "Udførbarhed",
   "cons.prob.water-closed": "Stålprofil {member}: et hult profil lukket i begge ender kræver et ventilationshul og et afløbshul, som varmgalvanisering og trykket fra opvarmning kræver.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Dæk",
   "rc.kind.wall": "Væg",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} armeringsjern, {fails} problemer.",
+  "rc.ref": {
+    "one": "{name}: {bars} armeringsjern, {n} problem.",
+    "other": "{name}: {bars} armeringsjern, {n} problemer."
+  },
   "rc.ref.loose": "Armeringsjern {bar}, jernmærke {mark}, indlæst fra en fil (i {host}).",
   "rc.props.loose": "Armeringsjern indlæst fra en fil",
   "rc.add.title": "Tilføj efter gitter",
@@ -3955,7 +3975,9 @@
   "rc.sheets.pdf-all": "Alle ark som PDF",
   "rc.sheets.pdf-title": "{name}: armering",
   "rc.sheets.file": "armering",
-  "rc.sheets.saved": "{n} armeringsark er gemt som PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} armeringsark er gemt som PDF."
+  },
   "rc.sheet.title": "armering",
   "rc.sheet.sub": "{kind}, dimensioneret efter {code}. Til kontrol af en ingeniør.",
   "rc.sheet.view.elevation": "Facade {scale}",

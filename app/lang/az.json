@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "model boşdur",
   "app.bar.select-none": "Heç nəyi seçmə (Esc)",
   "app.bar.select-none.why": "heç nə seçilməyib",
-  "app.bar.counts": "{parts} detal · {bolts} bolt · polad {steel} kq",
+  "app.bar.counts": "{parts} · {bolts} · polad {steel} kq",
+  "app.count.parts": {
+    "other": "{n} detal"
+  },
+  "app.count.bolts": {
+    "other": "{n} bolt"
+  },
   "app.bar.counts.rebar": "· armatur {rebar} kq",
   "app.tool.how.beam": "Tir üçün iki şəbəkə kəsişməsinə klik edin.",
   "app.tool.how.brace": "Bağlamanın iki ucuna klik edin (Fasad bunu asanlaşdırır).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} yerdə."
   },
-  "sheet.holes": "{mark} detalında {n} deşik Ø{d}.",
+  "sheet.holes": {
+    "other": "{mark} detalında {n} deşik Ø{d}."
+  },
   "sheet.holes.each": "Hər {mark} detalında {n} deşik Ø{d}.",
   "sheet.dims-from": "Ölçülər yığımın başlanğıcından ölçülür (ön görünüşün sol ucundan).",
   "prof.source.param": "Parametrik (ölçülərindən)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Çubuqlar və onların kəsimləri",
   "nest.summary": "Xülasə",
   "nest.note": "Kirişlər, sütunlar, bağlar və nərdivan tirləri detal markasına görə, hər profil və materialın millərindən kəsilir: ən uzun detallar sığdığı ilk milə yerləşdirilir, sonra hər mil kəsiklərə uyğun ən qısa standart uzunluqda alınır. Hər kəsik mişar kerfini, hər mil isə kənar kəsimi itirir. Ən azı saxlama uzunluğu qədər qalıq stoka qaytarılır, qısası tullantıdır. Lövhələr vərəqdən kəsilir və aşağıda yerləşdirilir.",
-  "cons.prob.access": "Birləşmə {conn}: {n} bolt {side} tərəfdən sıxıla bilmir: {part} boltdan {free} mm uzaqdadır, açar isə {need} mm tələb edir.",
+  "cons.prob.access": {
+    "other": "Birləşmə {conn}: {n} bolt {side} tərəfdən sıxıla bilmir: {part} boltdan {free} mm uzaqdadır, açar isə {need} mm tələb edir."
+  },
   "cons.prob.bolts": "Birləşmə {conn}: {spacing} mm aralı boltlar üst-üstə düşən açarlar üçün çox yaxındır, belə ki biri digərinə toxunur ({d} mm boltlar üçün {need} mm lazımdır).",
-  "cons.prob.weld": "{n} birləşmə ({conns}): {t} mm materialda {size} mm künc qaynağı {limit} mm-dən kənardır (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} birləşmə ({conns}): {t} mm materialda {size} mm künc qaynağı {limit} mm-dən kənardır (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Element {member}: boş profilin açıq yuxarı ucu yağış suyunun içəri axmasına imkan verir. Onu bağlayın və ya drenaj verin, ya da borunu bağlayın.",
   "problems.src.constructability": "Tikilməyə yararlılıq",
   "cons.prob.water-closed": "Element {member}: hər iki ucu bağlı boş profil üçün isti daldırma sinklənməsi və qızdırmadan yaranan təzyiq tələb etdiyi kimi, hava deşiyi və drenaj deşiyi lazımdır.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Plitə",
   "rc.kind.wall": "Divar",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} armatur, {fails} problem.",
+  "rc.ref": {
+    "other": "{name}: {bars} armatur, {n} problem."
+  },
   "rc.ref.loose": "Armatur {bar}, marka {mark}, fayldan oxunub ({host} daxilində).",
   "rc.props.loose": "Fayldan oxunmuş armatur",
   "rc.add.title": "Şəbəkə ilə əlavə et",
@@ -3955,7 +3969,9 @@
   "rc.sheets.pdf-all": "Bütün vərəqlər PDF kimi",
   "rc.sheets.pdf-title": "{name}: armatur",
   "rc.sheets.file": "armatur",
-  "rc.sheets.saved": "{n} armatur vərəqi PDF kimi saxlanıldı.",
+  "rc.sheets.saved": {
+    "other": "{n} armatur vərəqi PDF kimi saxlanıldı."
+  },
   "rc.sheet.title": "armatur",
   "rc.sheet.sub": "{kind}, {code} üzrə təfsilatlandırılıb. Mühəndis tərəfindən yoxlanılması üçündür.",
   "rc.sheet.view.elevation": "Fasad {scale}",

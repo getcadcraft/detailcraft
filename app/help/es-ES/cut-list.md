@@ -20,7 +20,8 @@ Estos valores se guardan en este navegador, como los demás [ajustes](topic:sett
 
 ## Cómo optimiza
 
-- Cada viga, pilar, riostra y zanca de escalera, por marca de pieza y número; las placas se cortan de chapa y no se optimizan aquí.
+- Cada viga, pilar, riostra y zanca de escalera, por marca de pieza y número. Las placas no se cortan de barras: aparecen en {{ui:Chapas por cortar}} y sus piezas en bruto se colocan en {{ui:Chapas de placas}}.
+- Las rejillas (tableros de plataformas, peldaños y descansillos) se compran a medida, no se cortan de placa: no aparecen en {{ui:Chapas por cortar}} ni en {{ui:Chapas de placas}}. Sus marcas, medidas y pesos están en la {{ui:Lista de materiales}}.
 - Cada perfil y material por separado.
 - Las piezas más largas primero, cada una en la primera barra donde quepa; una barra nueva empieza con la longitud comercial más larga. Después, cada barra se compra con la longitud comercial más corta que aún admite sus cortes.
 - Cada corte consume el ancho de corte (ninguno después de un corte que termina exactamente en el extremo de la barra); cada barra pierde el recorte de extremo.
@@ -33,4 +34,4 @@ Estos valores se guardan en este navegador, como los demás [ajustes](topic:sett
 
 {{ui:Descargar CSV}} guarda ambas tablas como `<nombre> lista de corte.csv`.
 
-DetailCraft no optimiza placas en chapas y no mezcla perfiles ni materiales en una misma barra.
+DetailCraft no mezcla perfiles ni materiales en una misma barra, ni espesores ni materiales en una misma chapa. Una placa con forma ocupa en la chapa toda su pieza en bruto, el rectángulo en el que cabe.

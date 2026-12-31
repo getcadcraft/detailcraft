@@ -11,6 +11,7 @@
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { readNum } from './numtext.js';
+import { localDay } from './local-date.js';
 import { readSupplyCsv, addSource, check, problemsOf, emptySupply, readSupply, writeSupply } from './lib-supply/supply.js';
 
 /** What the model buys, per section: stock bars (ea), their length in metres and their weight in kilograms (the profile's kg/m). */
@@ -55,7 +56,7 @@ export function mountSupply(app) {
     if (!r.ok) { app.print(t('supply.err.read', { error: t('supply.err.' + r.code) })); return; }
     const need = needs();
     let got = null;
-    again(t('supply.undo.add'), (cur) => { got = addSource(cur, { name: String(file.name).slice(0, 120), at: new Date().toISOString().slice(0, 10), rows: r.rows }, need); return got.supply; });
+    again(t('supply.undo.add'), (cur) => { got = addSource(cur, { name: String(file.name).slice(0, 120), at: localDay(), rows: r.rows }, need); return got.supply; });
     app.print(t('supply.read', { n: got ? got.kept : r.rows.length, matched: got ? got.matched : 0, name: file.name }) + (r.warnings.length ? ' ' + r.warnings[0] : ''));
   }
   const unitWord = (u) => (u === 'ea' ? t('supply.unit.ea') : u);

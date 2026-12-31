@@ -22,7 +22,7 @@ Elija {{ui:Planos}} en el grupo {{ui:Salida}}. DetailCraft genera el conjunto co
 
 **Una etiqueta para un par.** En un plano de conjunto, las chapas que están en el mismo sitio, como un rigidizador a cada lado del alma, comparten una etiqueta y un símbolo de soldadura; las notas cuentan los sitios.
 
-Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del modelo, la fecha, el número de hoja con el tamaño de hoja, y la referencia del modelo: un código generado a partir del modelo guardado, de modo que una copia impresa pueda relacionarse con el modelo del que procede.
+Cada hoja tiene un cajetín con el número de plano, la escala, el nombre del modelo, la fecha, el número de hoja con el tamaño de hoja, y la referencia del modelo: un código generado a partir del modelo guardado, de modo que una copia impresa pueda relacionarse con el modelo del que procede. La fecha es la del día en que se generan los planos, según el reloj y la zona horaria de su ordenador; la tabla de revisiones conserva el día de cada emisión. Los planos de taller, los planos de hormigón, los informes en PDF y las cabeceras de los archivos DWG, IFC y KISS usan el mismo reloj.
 
 ## Elija el tamaño de hoja
 

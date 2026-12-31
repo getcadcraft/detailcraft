@@ -79,6 +79,8 @@ export const FOOTING_DEFAULTS = Object.freeze({
 });
 
 const SIZE_KEYS = { L: 'rebar.err.length', B: 'rebar.err.width', H: 'rebar.err.depth' };
+/** The boxes of a footing's place in Properties (footing-stair-ui.js): a refusal calls each what the page calls it. */
+const PLACE_BOXES = { x: 'app.foot.cx', y: 'app.foot.cy', top: 'app.foot.top', rotation: 'app.f.rotation' };
 const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
 
 /** Checks a footing (untrusted). { ok, footing } or { ok:false, error }. Cover and spacing are checked here. */
@@ -87,7 +89,7 @@ export function cleanFooting(f) {
   const out = {};
   for (const [k, lo, hi] of [['x', -1e7, 1e7], ['y', -1e7, 1e7], ['top', -1e6, 1e6], ['L', 300, 50000], ['B', 300, 50000], ['H', 150, 10000], ['rotation', -360, 360]]) {
     const v = num(f[k], lo, hi);
-    if (v === null) return { ok: false, error: SIZE_KEYS[k] ? t(SIZE_KEYS[k], { lo, hi }) : t('rebar.err.position', { name: k }) };
+    if (v === null) return { ok: false, error: SIZE_KEYS[k] ? t(SIZE_KEYS[k], { lo, hi }) : t(Number.isFinite(Number(f[k])) ? 'rc.err.range' : 'rebar.err.position', { name: t(PLACE_BOXES[k]), lo, hi }) };
     out[k] = v;
   }
   out.concrete = String(f.concrete ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 30) || '4000 psi';

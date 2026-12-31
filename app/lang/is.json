@@ -5,25 +5,25 @@
   "tool.select.how": "Smelltu á hluta til að velja hann; Shift+smellur bætir við eða tekur úr. Dragðu glugga í Grunnmynd eða Útliti (Shift+dráttur í 3D): til hægri tekur hann það sem er alveg innan í honum, til vinstri það sem hann snertir.",
   "sel.window.none": "Ekkert er alveg innan í glugganum. Dragðu til vinstri fyrir krossglugga: hann tekur það sem hann snertir.",
   "sel.window.got": {
-    "one": "Valdi 1 hlut alveg innan í glugganum.",
+    "one": "Valdi {n} hlut alveg innan í glugganum.",
     "other": "Valdi {n} hluti alveg innan í glugganum."
   },
   "sel.crossing.none": "Krossglugginn snertir ekkert.",
   "sel.crossing.got": {
-    "one": "Valdi 1 hlut sem krossglugginn snertir.",
+    "one": "Valdi {n} hlut sem krossglugginn snertir.",
     "other": "Valdi {n} hluti sem krossglugginn snertir."
   },
   "sel.total": {
-    "one": "1 valið alls.",
+    "one": "{n} valið alls.",
     "other": "{n} valin alls."
   },
   "sel.window.cancel": "Valglugga sleppt.",
   "what.members": {
-    "one": "1 eining",
+    "one": "{n} eining",
     "other": "{n} einingar"
   },
   "what.footings": {
-    "one": "1 undirstaða",
+    "one": "{n} undirstaða",
     "other": "{n} undirstöður"
   },
   "what.and": " og ",
@@ -38,11 +38,11 @@
   "many.note": "Snið og staðsetning eiga við um bita, súlur og skástífur; þykkt og breidd við um plötur. Hver breyting er eitt skref í afturköllun.",
   "many.undo": "Breyta á mörgum: {field}",
   "many.done": {
-    "one": "{field} sett á 1 einingu.",
+    "one": "{field} sett á {n} einingu.",
     "other": "{field} sett á {n} einingar."
   },
   "many.skipped": {
-    "one": "1 valin eining er ekki af þeirri gerð og hélt sinni eigin.",
+    "one": "{n} valin eining er ekki af þeirri gerð og hélt sinni eigin.",
     "other": "{n} valdar einingar eru ekki af þeirri gerð og héldu sínum eigin."
   },
   "xf.title": "Færa, snúa, spegla",
@@ -85,7 +85,7 @@
   "xf.done.mirror": "Speglaði {what} í rastlínu {line}.",
   "xf.done.mirror.copy": "Afritaði {what} og speglaði í rastlínu {line}.",
   "xf.note.split": {
-    "one": "1 tenging tengir færðan lið við einn sem var kyrr: athugaðu hana í Vandamálum.",
+    "one": "{n} tenging tengir færðan lið við einn sem var kyrr: athugaðu hana í Vandamálum.",
     "other": "{n} tengingar tengja færðar einingar við þær sem voru kyrrar: athugaðu þær í Vandamálum."
   },
   "xf.undo.hint": "Ctrl+Z afturkallar því.",
@@ -99,11 +99,11 @@
   "dwg.paper.title": "Blaðastærð: teikningarnar eru gerðar aftur á henni",
   "dwg.paper.set": "Teikningar og verkstæðisteikningar fara nú á {paper}.",
   "dwg.note": {
-    "one": "1 blað ({paper}) gert úr líkaninu eins og það er núna (líkanvísun {ref}). Breyttu líkaninu og það er gert aftur.",
+    "one": "{n} blað ({paper}) gert úr líkaninu eins og það er núna (líkanvísun {ref}). Breyttu líkaninu og það er gert aftur.",
     "other": "{n} blöð ({paper}) gerð úr líkaninu eins og það er núna (líkanvísun {ref}). Breyttu líkaninu og þau eru gerð aftur."
   },
   "shop.note": {
-    "one": "{part}, 1 stk. {paper} lárétt, millimetrar.",
+    "one": "{part}, {n} stk. {paper} lárétt, millimetrar.",
     "other": "{part}, {n} stk. {paper} lárétt, millimetrar."
   },
   "dwg.format.label": "Skráarsnið",
@@ -119,11 +119,11 @@
   "dwg.nowriter": "DWG-ritarinn hlóðst ekki í þessari útgáfu. Veldu DXF eða PDF í staðinn.",
   "dwg.saved.one": "Blað sótt sem {format}, full stærð á {paper}: 1 eining = 1 mm á pappírnum.",
   "dwg.saved.all": {
-    "one": "1 blað sótt sem {format}, full stærð á {paper}: 1 eining = 1 mm á pappírnum.",
+    "one": "{n} blað sótt sem {format}, full stærð á {paper}: 1 eining = 1 mm á pappírnum.",
     "other": "{n} blöð sótt sem {format} í einni zip-skrá, full stærð á {paper}: 1 eining = 1 mm á pappírnum."
   },
   "dxf.note.fills": {
-    "one": "1 fyllt form er ekki tekið með í DXF (R12 styður ekki fyllingar).",
+    "one": "{n} fyllt form er ekki tekið með í DXF (R12 styður ekki fyllingar).",
     "other": "{n} fyllt form eru ekki tekin með í DXF (R12 styður ekki fyllingar)."
   },
   "phase.title": "Áfangar",
@@ -131,7 +131,7 @@
   "phase.show": "Sýna {phase} í sýninni",
   "phase.name": "Heiti áfanga {n}",
   "phase.count": {
-    "one": "1 hluti",
+    "one": "{n} hluti",
     "other": "{n} hlutar"
   },
   "phase.remove": "Fjarlægja {phase}",
@@ -158,7 +158,7 @@
   "phase.err.max": "Mest {max} áfangar.",
   "phase.err.gone": "Sá áfangi er horfinn.",
   "phase.err.used": {
-    "one": "Áfangi {phase} hefur enn 1 hlut: settu hann fyrst í annan áfanga.",
+    "one": "Áfangi {phase} hefur enn {n} hlut: settu hann fyrst í annan áfanga.",
     "other": "Áfangi {phase} hefur enn {n} hluti: settu þá fyrst í annan áfanga."
   },
   "phase.err.last": "Hafðu að minnsta kosti einn áfanga.",
@@ -239,11 +239,11 @@
   "rep.file": "þyngdarskýrsla",
   "rep.opened": "Skýrslan um efni og þyngd er á flipanum Eftir áfanga hér að neðan: Sæktu CSV eða PDF þar.",
   "rep.saved.csv": {
-    "one": "Skýrsla um efni og þyngd sótt (CSV, 1 áfangi).",
+    "one": "Skýrsla um efni og þyngd sótt (CSV, {n} áfangi).",
     "other": "Skýrsla um efni og þyngd sótt (CSV, {n} áfangar)."
   },
   "rep.saved.pdf": {
-    "one": "Skýrsla um efni og þyngd sótt (PDF, 1 síða á {paper}).",
+    "one": "Skýrsla um efni og þyngd sótt (PDF, {n} síða á {paper}).",
     "other": "Skýrsla um efni og þyngd sótt (PDF, {n} síður á {paper})."
   },
   "clash.tab": "Árekstrar",
@@ -253,15 +253,15 @@
   "clash.intro": "Finnur hluta sem ganga inn í hvorn annan: stál inn í stál, og stál inn í undirstöðu. Hlutar sem tenging tengir (endaplata, bitinn hennar og súlubrúnin sem hún er boltuð við; grunnplata og súla hennar) eiga að mætast og eru skildir út undan, sem og boltar og steypustyrktarjárn. Athuga núna skoðar áfangana sem eru sýndir.",
   "clash.stale": "Líkanið hefur breyst síðan þessi athugun var gerð: Athugaðu núna aftur.",
   "clash.clean": {
-    "one": "Engir árekstrar meðal 1 hluta sem var athugaður.",
+    "one": "Engir árekstrar meðal {parts} hluta sem var athugaður.",
     "other": "Engir árekstrar meðal {parts} hluta og undirstaðna sem voru athuguð."
   },
   "clash.found": {
-    "one": "1 árekstur fannst (flipinn Árekstrar).",
+    "one": "{n} árekstur fannst (flipinn Árekstrar).",
     "other": "{n} árekstrar fundust (flipinn Árekstrar)."
   },
   "clash.none": {
-    "one": "Engir árekstrar: 1 hluti athugaður á {ms} ms.",
+    "one": "Engir árekstrar: {parts} hluti athugaður á {ms} ms.",
     "other": "Engir árekstrar: {parts} hlutar og undirstöður athugaðar á {ms} ms."
   },
   "clash.col.a": "Hlutur",
@@ -291,7 +291,7 @@
   "issue.one.why": "Þegar gefið út og óbreytt síðan",
   "issue.all": {
     "=0": "Gefa út breytt blöð",
-    "one": "Gefa út breytt blöð (1)",
+    "one": "Gefa út breytt blöð ({n})",
     "other": "Gefa út breytt blöð ({n})"
   },
   "issue.st.new": "Ekki gefið út enn.",
@@ -302,7 +302,7 @@
   "issue.undo": "Gefa út teikningar",
   "issue.done.one": "{number} gefið út sem útgáfa {rev}.",
   "issue.done.all": {
-    "one": "1 blað gefið út.",
+    "one": "{n} blað gefið út.",
     "other": "{n} blöð gefin út."
   },
   "issue.err.bad": "Þessi útgáfa teikningar er ekki gild.",
@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "líkanið er tómt",
   "app.bar.select-none": "Velja ekkert (Esc)",
   "app.bar.select-none.why": "ekkert er valið",
-  "app.bar.counts": "{parts} hlutir · {bolts} boltar · stál {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · stál {steel} kg",
+  "app.count.parts": {
+    "other": "{n} hlutir"
+  },
+  "app.count.bolts": {
+    "other": "{n} boltar"
+  },
   "app.bar.counts.rebar": "· steypustyrktarjárn {rebar} kg",
   "app.tool.how.beam": "Smelltu á tvo skurðpunkta rista fyrir bitann.",
   "app.tool.how.brace": "Smelltu á báða enda skástífunnar (Útlit gerir þetta auðveldara).",
@@ -900,10 +906,13 @@
   "sheet.edgeweld.differs": "Brúnsuður eru mismunandi milli hluta með þessu merki: athugaðu suðulistann.",
   "sheet.weld.to": "við",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} staður.",
     "other": "{weld}, {n} staðir."
   },
-  "sheet.holes": "Gat: {n} stk. Ø{d} í {mark}.",
+  "sheet.holes": {
+    "other": "Gat: {n} stk. Ø{d} í {mark}."
+  },
   "sheet.holes.each": "Gat: {n} stk. Ø{d} í hverjum {mark}.",
   "sheet.dims-from": "Mál frá upphafi samsetningar (vinstri endi framsýnar).",
   "prof.source.param": "Parametrískt (út frá málum þess)",
@@ -1348,13 +1357,13 @@
   "app.shop.weld": "{size} mm hornsuða, {where}",
   "app.shop.saved": "Verkstæðisteikning {mark} sótt.",
   "app.shop.saved.all": {
-    "one": "1 verkstæðisteikning sótt, eitt blað fyrir hvert hlutmerki.",
+    "one": "{n} verkstæðisteikning sótt, eitt blað fyrir hvert hlutmerki.",
     "other": "{n} verkstæðisteikningar sóttar, eitt blað fyrir hvert hlutmerki."
   },
   "app.shop.set-title": "Verkstæðisteikningar {name}",
   "app.shop.file": "Verkstæðisteikningar",
   "shop.all": {
-    "one": "Sækja allt (1 blað)",
+    "one": "Sækja allt ({n} blað)",
     "other": "Sækja allt ({n} blöð)"
   },
   "shopdwg.sheet-of": "Blað {n} af {of}",
@@ -1404,7 +1413,7 @@
   "app.endplate.skew": "Þessi bitinn mætir súlu í horni eða hallar: endaplötur eru smíðaðar fyrir ferhyrnd, lárétt samskeyti. Notaðu Klippiplötur.",
   "app.undo.sheartabs": "Bæta við klippiplötum",
   "app.sheartab.added": {
-    "one": "1 klippiplata bætt við. Veldu hana til að breyta plötu, boltum og suðu; Svipað afritar hana í eins samskeyti.",
+    "one": "{n} klippiplata bætt við. Veldu hana til að breyta plötu, boltum og suðu; Svipað afritar hana í eins samskeyti.",
     "other": "{n} klippiplötur bættar við. Veldu eina til að breyta plötu, boltum og suðu; Svipað afritar hana í eins samskeyti."
   },
   "app.ref.sheartab": "Klippiplata {id}.",
@@ -1482,7 +1491,8 @@
   "tpl.use": "Nota sniðmát",
   "tpl.none": "Engin sniðmát fyrir þessa gerð tengingar",
   "tpl.apply": {
-    "one": "Nota á þessa tengingu",
+    "=1": "Nota á þessa tengingu",
+    "one": "Nota á {n} tengingu",
     "other": "Nota á {n} tengingar"
   },
   "tpl.delete": "Eyða sniðmáti",
@@ -1571,7 +1581,7 @@
   "app.k.piece-a": "Fyrsta stykki",
   "app.k.piece-b": "Annað stykki",
   "app.splice.added2": {
-    "one": "1 skeyti bætt við. Veldu það til að breyta plötum og boltum; Svipað afritar það í eins samskeyti.",
+    "one": "{n} skeyti bætt við. Veldu það til að breyta plötum og boltum; Svipað afritar það í eins samskeyti.",
     "other": "{n} skeyti bætt við. Veldu eitt til að breyta plötum og boltum; Svipað afritar það í eins samskeyti."
   },
   "app.ref.splice": "Skeyti {id}.",
@@ -1601,7 +1611,7 @@
   "page.tool.gusset.title": "Kjálkaplötur þar sem valdar skástífur lenda á súlu eða bita: horn og flatjárn boltuð, rör rifuð og soðin",
   "app.gusset.none": "Enginn laus skástífuendi hér: veldu skástífu sem endi lendir á línu súlu eða bita.",
   "app.gusset.added": {
-    "one": "1 kjálkaplata bætt við. Veldu hana til að breyta plötu, boltum og bili; Svipað afritar hana í eins skástífuenda.",
+    "one": "{n} kjálkaplata bætt við. Veldu hana til að breyta plötu, boltum og bili; Svipað afritar hana í eins skástífuenda.",
     "other": "{n} kjálkaplötur bættar við. Veldu eina til að breyta plötu, boltum og bili; Svipað afritar hana í eins skástífuenda."
   },
   "app.undo.gusset": "Bæta við kjálkaplötum",
@@ -1638,7 +1648,7 @@
   "app.stair.blondel": "2 × hækkun + trédýpt",
   "app.stair.props-note": "Þrepin og hægri burðarbitinn eru soðin við vinstri burðarbitann: stiginn er ein samsetning. Endaskurðir burðarbita við gólfin eru ekki líkanaðir.",
   "app.count.stairs": {
-    "one": "1 stigi",
+    "one": "{n} stigi",
     "other": "{n} stigar"
   },
   "stair.err.field": "Stigi: gildið fyrir {name} er utan marka.",
@@ -1815,7 +1825,7 @@
   "plant.prob.cage-alone": "Búr eitt sér uppfyllir ekki þetta reglusett á stiga af þessari hæð.",
   "sel.fence.none": "Girðingin sker ekkert.",
   "sel.fence.got": {
-    "one": "Valdi 1 hlut sem girðingin sker.",
+    "one": "Valdi {n} hlut sem girðingin sker.",
     "other": "Valdi {n} hluti sem girðingin sker."
   },
   "set.drag.legend": "Dráttur til að velja",
@@ -1834,13 +1844,13 @@
   "model.err.bolt": "Stærð eða staðsetning þess bolta er utan marka.",
   "ifcimp.rep.holes": "Göt og úrtök úr opnunum: {holes}; lausir boltar úr festingum: {bolts}.",
   "app.bolts.loose": {
-    "one": "1 laus bolti úr IFC-innflutningi. Hann helst þar sem hann er þegar hlutar eru færðir; tengingar sem þú bætir við búa til sína eigin bolta.",
+    "one": "{n} laus bolti úr IFC-innflutningi. Hann helst þar sem hann er þegar hlutar eru færðir; tengingar sem þú bætir við búa til sína eigin bolta.",
     "other": "{n} lausir boltar úr IFC-innflutningi. Þeir haldast þar sem þeir eru þegar hlutar eru færðir; tengingar sem þú bætir við búa til sína eigin bolta."
   },
   "app.btn.bolts-remove": "Fjarlægja lausa bolta",
   "app.undo.bolts-remove": "Fjarlægja lausa bolta",
   "app.bolts.removed": {
-    "one": "1 laus bolti fjarlægður.",
+    "one": "{n} laus bolti fjarlægður.",
     "other": "{n} lausir boltar fjarlægðir."
   },
   "nest.sheet.title": "Plötublöð ({n})",
@@ -1865,9 +1875,14 @@
   "nest.bars": "Stangir og skurðir þeirra",
   "nest.summary": "Samantekt",
   "nest.note": "Bitar, súlur, skástag og strengir eftir hlutamerki, skornir úr stöngum af hverju sniði og efni: lengstu bitarnir fyrst í fyrstu stöngina sem þeir passa í, svo er hver stöng keypt í stystu lengd á lager sem tekur skurðina. Hver skurður tekur sagarraufina; hver stöng tapar endaskurðinum. Afgangur sem er að minnsta kosti lengdin til geymslu fer aftur á lager, styttri er rusl. Plötur eru skornar úr blaði og lagðar út hér að neðan.",
-  "cons.prob.access": "Tenging {conn}: {n} boltar verða ekki hertir frá hlið {side}: {part} er {free} mm frá boltanum og innstunga þarf {need} mm.",
+  "cons.prob.access": {
+    "other": "Tenging {conn}: {n} boltar verða ekki hertir frá hlið {side}: {part} er {free} mm frá boltanum og innstunga þarf {need} mm."
+  },
   "cons.prob.bolts": "Tenging {conn}: boltar {spacing} mm á milli eru of þétt til að innstunga yfir einum snerti ekki þann næsta ({need} mm þarf fyrir {d} mm bolta).",
-  "cons.prob.weld": "{n} tengingar ({conns}): {size} mm hornsuða á {t} mm efni er utan {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} tenging ({conns}): {size} mm hornsuða á {t} mm efni er utan {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} tengingar ({conns}): {size} mm hornsuða á {t} mm efni er utan {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Hluti {member}: opinn efri endi á holsniði hleypir regni inn. Lokaðu honum eða gefðu honum frárennsli, eða lokaðu rörinu.",
   "problems.src.constructability": "Smíðanleiki",
   "cons.prob.water-closed": "Hluti {member}: holsnið sem er lokað í báða enda þarf loftop og frárennslisgat, eins og heitgalvanhúðun og þrýstingur frá hitun krefjast.",
@@ -2196,7 +2211,7 @@
   "page.tool.mitre.title": "Hornsamskeyti þar sem tveir valdir I-laga hlutar mætast enda við enda í horni: báðir endar skornir á fleti sem helminga hornið, með endaplötum, boltum og styrkjum ef þú vilt",
   "app.mitre.none": "Ekkert laust hornsamskeyti hér: veldu tvo I-laga hluti þar sem endar þeirra mætast á sama hnút í horni (Shift+smellur bætir við þeim seinni).",
   "app.mitre.added": {
-    "one": "1 hornsamskeyti bætt við. Veldu það til að breyta skurðinum, plötunum, boltunum og styrkjunum; Similar afritar það yfir á samskeyti sem líkjast því.",
+    "one": "{n} hornsamskeyti bætt við. Veldu það til að breyta skurðinum, plötunum, boltunum og styrkjunum; Similar afritar það yfir á samskeyti sem líkjast því.",
     "other": "{n} hornsamskeyti bætt við. Veldu eitt til að breyta skurðinum, plötunum, boltunum og styrkjunum; Similar afritar það yfir á samskeyti sem líkjast því."
   },
   "app.mitre.changed": "Skáskurður breyttur.",
@@ -2256,7 +2271,8 @@
   "mitre.dlg.close": "Loka",
   "mitre.dlg.joint": "{a} og {b} mætast í {angle}°; hvor endi er skorinn {cut}° frá réttu horni.",
   "mitre.dlg.joints": {
-    "one": "Skáskurðurinn fer á eitt samskeyti sem fannst í valinu.",
+    "=1": "Skáskurðurinn fer á eitt samskeyti sem fannst í valinu.",
+    "one": "Sami skáskurður fer á {n} samskeyti sem fannst í valinu.",
     "other": "Sami skáskurður fer á öll {n} samskeytin sem fundust í valinu."
   },
   "mitre.dlg.preview": "Samskeytið, séð hornrétt á flötinn sem bitarnir tveir eiga sameiginlegan. Tölurnar samsvara reitunum.",
@@ -2488,7 +2504,7 @@
   "ws.opt.title": "Breyta",
   "ws.opt.tool": "Esc lýkur verkfærinu.",
   "ws.opt.sel": {
-    "one": "1 valinn: breyttu honum í Eiginleikum.",
+    "one": "{n} valinn: breyttu honum í Eiginleikum.",
     "other": "{n} valdir: breyttu þeim í Eiginleikum."
   },
   "problems.src.build": "Tengingar, hlutar, undirstöður og stigar",
@@ -2589,7 +2605,7 @@
   "frame.rc.setup": "Setja upp sem steypu…",
   "frame.rc.undo": "Steypustillingar",
   "frame.rc.bars": {
-    "one": "1 stöng",
+    "one": "{n} stöng",
     "other": "{n} stangir"
   },
   "frame.rc.f-cover": "Steypuhula að miðju stanga (mm)",
@@ -2661,7 +2677,7 @@
   "frame.eq.dir-both": "X og Y",
   "frame.eq.case": "Jarðskjálfti {dir} ({sign} snúningur)",
   "frame.eq.made": {
-    "one": "Bjó til 1 jarðskjálftatilvik; grunnskúbbun {V} kN.",
+    "one": "Bjó til {n} jarðskjálftatilvik; grunnskúbbun {V} kN.",
     "other": "Bjó til {n} jarðskjálftatilvik; grunnskúbbun {V} kN."
   },
   "frame.eq.skipped": "Gólf sem rammann vantar: {ids}.",
@@ -2693,7 +2709,7 @@
   "frame.eq.weights-none": "Gefðu að minnsta kosti einu tilviki stuðul yfir núlli (fasta álagið er 1 þar til þú breytir því).",
   "frame.eq.weights-err": "Ekki tókst að reikna þyngdirnar: greiningin hefur ekkert gilt líkan enn.",
   "frame.eq.weights-done": {
-    "one": "Þyngd 1 gólfs stillt á {total} kN alls; {ground} kN fara beint í jörðina.",
+    "one": "Þyngd {n} gólfs stillt á {total} kN alls; {ground} kN fara beint í jörðina.",
     "other": "Þyngdir {n} gólfa stilltar á {total} kN alls; {ground} kN fara beint í jörðina."
   },
   "frame.ui.craft-plates": "CraftScript-skráin hefur hvorki plötur né gólf (frame3d þekkir þau ekki), þannig að engin er búin til fyrir þetta líkan.",
@@ -3121,68 +3137,68 @@
   "frame.warn.bad-combo": "Samsetningu án heitis var sleppt.",
   "frame.warn.duplicate": "Eitthvað sem heitir {id} var gefið tvisvar; seinna skiptið var sleppt.",
   "frame.note.bases-fixed": {
-    "one": "1 súlufótur er fastur (haldinn í öllum áttum).",
+    "one": "{n} súlufótur er fastur (haldinn í öllum áttum).",
     "other": "{n} súlufætur eru fastir (haldnir í öllum áttum)."
   },
   "frame.note.bases-pinned": {
-    "one": "1 súlufótur er festur (haldinn á sínum stað og gegn snúningi, frjáls að snúast).",
+    "one": "{n} súlufótur er festur (haldinn á sínum stað og gegn snúningi, frjáls að snúast).",
     "other": "{n} súlufætur eru festir (haldnir á sínum stað og gegn snúningi, frjálsir að snúast)."
   },
   "frame.note.endplate": {
-    "one": "1 bitaendi með endaplötu er stífur.",
+    "one": "{n} bitaendi með endaplötu er stífur.",
     "other": "{n} bitaendar með endaplötu eru stífir."
   },
   "frame.note.sheartab": {
-    "one": "1 bitaendi með skerflipa er festur.",
+    "one": "{n} bitaendi með skerflipa er festur.",
     "other": "{n} bitaendar með skerflipa eru festir."
   },
   "frame.note.free-rigid": {
-    "one": "1 bitaendi án teiknaðrar tengingar er talinn stífur.",
+    "one": "{n} bitaendi án teiknaðrar tengingar er talinn stífur.",
     "other": "{n} bitaendar án teiknaðrar tengingar eru taldir stífir."
   },
   "frame.note.free-pinned": {
-    "one": "1 bitaendi án teiknaðrar tengingar er talinn festur.",
+    "one": "{n} bitaendi án teiknaðrar tengingar er talinn festur.",
     "other": "{n} bitaendar án teiknaðrar tengingar eru taldir festir."
   },
   "frame.note.braces-pinned": {
-    "one": "1 stífa er fest í báðum endum.",
+    "one": "{n} stífa er fest í báðum endum.",
     "other": "{n} stífur eru festar í báðum endum."
   },
   "frame.note.braces-rigid": {
-    "one": "1 stífa er stíf í báðum endum.",
+    "one": "{n} stífa er stíf í báðum endum.",
     "other": "{n} stífur eru stífar í báðum endum."
   },
   "frame.note.own-ends": {
-    "one": "1 burðarhlutaendi er með eigin losun.",
+    "one": "{n} burðarhlutaendi er með eigin losun.",
     "other": "{n} burðarhlutaendar eru með eigin losun."
   },
   "frame.note.own-supports": {
-    "one": "1 stuðningur var stilltur handvirkt.",
+    "one": "{n} stuðningur var stilltur handvirkt.",
     "other": "{n} stuðningar voru stilltir handvirkt."
   },
   "frame.note.worklines": {
-    "one": "1 burðarhlutur er greindur á vinnulínu sinni (án færslna); plötur, stigar, undirstöður og boltar eru ekki hluti af grindinni.",
+    "one": "{n} burðarhlutur er greindur á vinnulínu sinni (án færslna); plötur, stigar, undirstöður og boltar eru ekki hluti af grindinni.",
     "other": "{n} burðarhlutar eru greindir á vinnulínum sínum (án færslna); plötur, stigar, undirstöður og boltar eru ekki hluti af grindinni."
   },
   "frame.note.steel": "Stál: E = 200 GPa, G = 77 GPa, 7850 kg/m³ fyrir allar gerðir.",
   "frame.note.skipped": {
-    "one": "1 burðarhlutur var sleppt (snið hans er óþekkt eða hann hefur enga lengd).",
+    "one": "{n} burðarhlutur var sleppt (snið hans er óþekkt eða hann hefur enga lengd).",
     "other": "{n} burðarhlutum var sleppt (snið þeirra er óþekkt eða þeir hafa enga lengd)."
   },
   "frame.note.ifc-elements": {
-    "one": "1 bita, súlu eða stífa var lesin úr líkaninu með sniði sínu.",
+    "one": "{n} bita, súlu eða stífa var lesin úr líkaninu með sniði sínu.",
     "other": "{n} bitar, súlur og stífur voru lesnar úr líkaninu með sniðum sínum."
   },
   "frame.note.ifc-snapped": {
-    "one": "1 burðarhlutaendi var færður eftir eigin línu yfir á ás burðarhlutans sem hann tengist við (burðarhlutar enda við fleti í líkani).",
+    "one": "{n} burðarhlutaendi var færður eftir eigin línu yfir á ás burðarhlutans sem hann tengist við (burðarhlutar enda við fleti í líkani).",
     "other": "{n} burðarhlutaendar voru færðir eftir eigin línum yfir á ása burðarhlutanna sem þeir tengjast við (burðarhlutar enda við fleti í líkani)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "1 burðarhlutur er með snið gefið aðeins með útlínum sínum: snúningsstuðull hans er áætlaður.",
+    "one": "{n} burðarhlutur er með snið gefið aðeins með útlínum sínum: snúningsstuðull hans er áætlaður.",
     "other": "{n} burðarhlutar eru með snið gefin aðeins með útlínum sínum: snúningsstuðlar þeirra eru áætlaðir."
   },
   "frame.note.ifc-not-read": {
-    "one": "Ekki var hægt að lesa 1 bita, súlu eða burðarhluta sem beinan útdrátt; hann er ekki í grindinni.",
+    "one": "Ekki var hægt að lesa {n} bita, súlu eða burðarhluta sem beinan útdrátt; hann er ekki í grindinni.",
     "other": "Ekki var hægt að lesa {n} bita, súlur eða burðarhluta sem beina útdrætti; þeir eru ekki í grindinni."
   },
   "frame.note.ifc-material": "Efni úr líkaninu eru ekki lesin: hver burðarhluti er stál nema efnið hans nefni steinsteypu eða timbur.",
@@ -3215,7 +3231,7 @@
   "frame.ui.scale-used": "Beygjur teiknaðar {s} sinnum stærri.",
   "frame.ui.summary": "{nodes} punktar, {members} burðarhlutar, {dofs} óþekktar stærðir, {ms} ms. Álag niður {fz} kN, viðbrögð upp {rz} kN.",
   "frame.ui.skipped": {
-    "one": "1 burðarhlutur ekki með: {ids}.",
+    "one": "{n} burðarhlutur ekki með: {ids}.",
     "other": "{n} burðarhlutar ekki með: {ids}."
   },
   "frame.ui.col-member": "Burðarhluti",
@@ -3230,7 +3246,8 @@
   "frame.ui.type-brace": "Skáhalli",
   "frame.ui.h-loads": "Álag",
   "frame.ui.load-sel": {
-    "one": "Bætist við valda stöng.",
+    "=1": "Bætist við valda stöng.",
+    "one": "Bætist við {n} valda stöng.",
     "other": "Bætist við {n} valdar stangir."
   },
   "frame.ui.load-pick": "Veldu eina eða fleiri stangir til að setja á þær álag.",
@@ -3259,7 +3276,7 @@
   "frame.ui.load-bad-value": "Sláðu inn gildi álagsins (ekki núll).",
   "frame.ui.load-bad-range": "Frá og Til verða að vera vegalengdir eftir stönginni, með Frá á undan Til.",
   "frame.ui.load-added": {
-    "one": "Álagi bætt við 1 stöng.",
+    "one": "Álagi bætt við {n} stöng.",
     "other": "Álagi bætt við {n} stangir."
   },
   "frame.ui.col-case": "Tilvik",
@@ -3310,7 +3327,8 @@
   "frame.ui.undo-combo-add": "Bæta við samsetningu",
   "frame.ui.undo-combo-remove": "Fjarlægja samsetningu",
   "frame.ui.undo-load-add": {
-    "one": "Bæta við álagi",
+    "=1": "Bæta við álagi",
+    "one": "Bæta við {n} álagi",
     "other": "Bæta við {n} álögum"
   },
   "frame.ui.undo-load-remove": "Fjarlægja álag",
@@ -3321,7 +3339,7 @@
   "frame.ui.continued": "(framhald)",
   "frame.ui.pdf-done": "Skýrsla greiningarinnar er í niðurhali.",
   "frame.ui.pdf-missing": {
-    "one": "Skýrsla greiningarinnar er í niðurhali. 1 stafur sem PDF-leturgerðin hefur ekki prentast sem „?“.",
+    "one": "Skýrsla greiningarinnar er í niðurhali. {n} stafur sem PDF-leturgerðin hefur ekki prentast sem „?“.",
     "other": "Skýrsla greiningarinnar er í niðurhali. {n} stafir sem PDF-leturgerðin hefur ekki prentast sem „?“."
   },
   "frame.ui.csv-done": "Greiningartöflurnar eru í niðurhali sem CSV.",
@@ -3680,7 +3698,9 @@
   "rc.kind.slab": "Plata",
   "rc.kind.wall": "Veggur",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} stengur, {fails} vandamál.",
+  "rc.ref": {
+    "other": "{name}: {bars} stengur, {n} vandamál."
+  },
   "rc.ref.loose": "Stöng {bar}, merki {mark}, lesin úr skrá (í {host}).",
   "rc.props.loose": "Stöng lesin úr skrá",
   "rc.add.title": "Bæta við eftir ás",
@@ -3947,7 +3967,7 @@
   "rc.place.sheet.pass": "Athuganir: engin af {of} fellur. Fyrir verkfræðing til yfirferðar.",
   "rc.place.sheet.fail": "Athuganir: {n} af {of} falla. Fyrir verkfræðing til yfirferðar.",
   "app.count.rc": {
-    "one": "1 steyptur burðarhluti",
+    "one": "{n} steyptur burðarhluti",
     "other": "{n} steyptir burðarhlutir"
   },
   "rc.role.bot": "Neðri stengur",
@@ -4006,7 +4026,9 @@
   "rc.sheets.pdf-all": "Öll blöð sem PDF",
   "rc.sheets.pdf-title": "{name}: styrking",
   "rc.sheets.file": "styrking",
-  "rc.sheets.saved": "{n} styrkingarblöð vistuð sem PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} styrkingarblöð vistuð sem PDF."
+  },
   "rc.sheet.title": "styrking",
   "rc.sheet.sub": "{kind}, útfært samkvæmt {code}. Til yfirferðar verkfræðings.",
   "rc.sheet.view.elevation": "Útlit {scale}",
@@ -5002,7 +5024,8 @@
   "frame.total.share-length": "Eftir lengd",
   "frame.total.share-equal": "Jafnt",
   "frame.total.sel": {
-    "one": "Ein heildarsumma yfir valda stöng.",
+    "=1": "Ein heildarsumma yfir valda stöng.",
+    "one": "Ein heildarsumma yfir {n} valda stöng.",
     "other": "Ein heildarsumma yfir {n} valdar stangir."
   },
   "frame.total.pick": "Veldu stangirnar sem deila kraftinum.",
@@ -5023,34 +5046,34 @@
   "frame.total.dir-gy": "eftir Y",
   "frame.total.dir-gz": "eftir Z (upp)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} yfir 1 stöng, eftir lengd",
+    "one": "{p} kN {dir} yfir {n} stöng, eftir lengd",
     "other": "{p} kN {dir} yfir {n} stangir, eftir lengd"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} yfir 1 stöng, jafnt",
+    "one": "{p} kN {dir} yfir {n} stöng, jafnt",
     "other": "{p} kN {dir} yfir {n} stangir, jafnt"
   },
   "frame.total.missing": {
-    "one": "1 stöng sem þetta álag nefnir er ekki í greiningunni núna: heildin deilist á hinar.",
+    "one": "{n} stöng sem þetta álag nefnir er ekki í greiningunni núna: heildin deilist á hinar.",
     "other": "{n} stangir sem þetta álag nefnir eru ekki í greiningunni núna: heildin deilist á hinar."
   },
   "frame.total.none": "Engin af stöngunum sem þetta álag nefnir er í greiningunni núna: álagið er ekki beitt.",
   "frame.total.added": {
-    "one": "Heildarkraftur bættur við yfir 1 stöng.",
+    "one": "Heildarkraftur bættur við yfir {n} stöng.",
     "other": "Heildarkraftur bættur við yfir {n} stangir."
   },
   "frame.total.saved": {
-    "one": "Heildarkraftur vistaður yfir 1 stöng.",
+    "one": "Heildarkraftur vistaður yfir {n} stöng.",
     "other": "Heildarkraftur vistaður yfir {n} stangir."
   },
   "frame.total.undo-add": "Bæta við heildarkrafti",
   "frame.total.undo-edit": "Breyta heildarkrafti",
   "frame.note.total-missing": {
-    "one": "Heildarkraftur nefnir 1 stöng sem er ekki í greiningunni: hann deilist á hinar.",
+    "one": "Heildarkraftur nefnir {n} stöng sem er ekki í greiningunni: hann deilist á hinar.",
     "other": "Heildarkraftar nefna {n} stangir sem eru ekki í greiningunni: hver þeirra deilist á hinar."
   },
   "frame.note.total-none": {
-    "one": "1 heildarkraftur hefur enga stöng í greiningunni og er ekki beitt.",
+    "one": "{n} heildarkraftur hefur enga stöng í greiningunni og er ekki beitt.",
     "other": "{n} heildarkraftar hafa enga stöng í greiningunni og eru ekki beittir."
   },
   "frame.rep.total": "Heildarkraftur yfir stangir: {set}",
@@ -5202,11 +5225,11 @@
   "frame.ui.am-undo-free": "Losa greiningarhnúta",
   "frame.ui.am-undo-leave": "Útiloka greiningareiningar",
   "frame.note.left-out": {
-    "one": "1 eining var útilokuð úr greiningunni að vali.",
+    "one": "{n} eining var útilokuð úr greiningunni að vali.",
     "other": "{n} einingar voru útilokaðar úr greiningunni að vali."
   },
   "frame.note.locked": {
-    "one": "1 hnútur er hafður þar sem hann var læstur.",
+    "one": "{n} hnútur er hafður þar sem hann var læstur.",
     "other": "{n} hnútar eru hafðir þar sem þeir voru læstir."
   },
   "frame.ui.am-from-file": "Þetta líkan kemur úr skránni: {members} einingar og {supports} stuðningar eru greiningarskrárnar sem IFC geymir, ekki gerðar úr bitum og súlum.",
@@ -5219,7 +5242,7 @@
   "frame.ui.am-undo-ifc": "Skrifa greiningarlíkan í IFC",
   "frame.ui.am-undo-ifc-remove": "Fjarlægja greiningarlíkan úr IFC",
   "frame.note.from-file": {
-    "one": "Líkanið er 1 eining sem IFC-skráin geymir sem greiningarskrá.",
+    "one": "Líkanið er {n} eining sem IFC-skráin geymir sem greiningarskrá.",
     "other": "Líkanið er {n} einingar sem IFC-skráin geymir sem greiningarskrár."
   },
   "ccdwg.open.r12_header": "skemmdur R10 / R12 skráarhaus (flatarmál eininga vísar út fyrir skrána)",
@@ -5386,7 +5409,8 @@
     "other": "Samsettir bitar endurheimtir úr eigin eiginleikum forritsins: {n} (vefjadýpt í báðum endum og {welds} suðustærðir)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Einn hópur soðinna platna kom inn sem aðskildar plötur. Skráin segir ekki hvernig plöturnar voru soðnar né hvaða dýpt bitinn úr þeim hafði, þannig að suðustærðir og stýringar samsetta bitans eru ekki endurheimtar: stilltu þær aftur á vefjaplötunni.",
+    "=1": "Einn hópur soðinna platna kom inn sem aðskildar plötur. Skráin segir ekki hvernig plöturnar voru soðnar né hvaða dýpt bitinn úr þeim hafði, þannig að suðustærðir og stýringar samsetta bitans eru ekki endurheimtar: stilltu þær aftur á vefjaplötunni.",
+    "one": "{n} hópur soðinna platna kom inn sem aðskildar plötur. Skráin segir ekki hvernig plöturnar voru soðnar né hvaða dýpt bitinn úr þeim hafði, þannig að suðustærðir og stýringar samsetta bitans eru ekki endurheimtar: stilltu þær aftur á vefjaplötunum.",
     "other": "{n} hópar soðinna platna komu inn sem aðskildar plötur. Skráin segir ekki hvernig plöturnar voru soðnar né hvaða dýpt bitinn úr þeim hafði, þannig að suðustærðir og stýringar samsetta bitans eru ekki endurheimtar: stilltu þær aftur á vefjaplötunum."
   },
   "app.ifc.rep.note2": "Viljandi sleppt: tengingar eru ekki endurbyggðar (IFC-skrá geymir plötur og bolta tengingar, ekki regluna sem bjó þær til), þannig að þær koma inn sem venjulegar plötur og lausir boltar; suður á tengiplötum, undirstöðum og veggjum eða plötum eru ekki lesnar. Komið inn: bitar, plötur, rist, hæðir, kringlótt göt, úrtök, lausir boltar og samsetningar, og fyrir skrá úr þessu forriti suðustærðir og vefjadýpt samsetta bitans. Hjálp: Hvað IFC-hringferð geymir og hvað hún skilur eftir.",
@@ -5439,7 +5463,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5631,7 +5655,7 @@
   "frame.own.mark": "eigin hönnunargildi",
   "frame.own.bad": "Sláðu inn tölu frá {min} til {max}, eða skildu reitinn eftir auðan.",
   "frame.own.dropped": {
-    "one": "Eigin hönnunargildi 1 hlutar, sem er ekki lengur í líkaninu, voru felld niður.",
+    "one": "Eigin hönnunargildi {n} hlutar, sem er ekki lengur í líkaninu, voru felld niður.",
     "other": "Eigin hönnunargildi {n} hluta, sem eru ekki lengur í líkaninu, voru felld niður."
   },
   "frame.own.undo": "Breyta hönnunargildum hlutar",
@@ -5645,11 +5669,11 @@
   "frame.des.own-defl": "sigmörk L/{v}",
   "app.props.place.bar": "Setja stöng",
   "app.count.hand": {
-    "one": "1 sett stöng eða hópur",
+    "one": "{n} sett stöng eða hópur",
     "other": "{n} settar stangir eða hópar"
   },
   "what.hand": {
-    "one": "1 sett stöng eða hópur",
+    "one": "{n} sett stöng eða hópur",
     "other": "{n} settar stangir eða hópar"
   },
   "rc.hand.tool": "Setja stöng",
@@ -5693,7 +5717,7 @@
   "rc.hand.path.count": "{n} kambstál, {s} mm bil eftir leiðinni, mest {max} mm á milli nágranna; {rest0} mm eftir í byrjun og {rest1} mm í enda.",
   "rc.hand.path.make": "Búa til samstæðu",
   "rc.hand.set.done": {
-    "one": "Gerð var samstæða af 1 kambstáli.",
+    "one": "Gerð var samstæða af {n} kambstáli.",
     "other": "Gerð var samstæða af {n} kambstálum."
   },
   "rc.hand.drag": "Nú við {at} mm: {n} kambstál.",
@@ -5710,7 +5734,7 @@
   "rc.role.hand": "Lagt með hendi",
   "rc.role.hand-set": "Samstæða eftir leið",
   "rc.warn.hand-dropped": {
-    "one": "1 lagt kambstál í skránni var ekki hægt að lesa og var sleppt.",
+    "one": "{n} lagt kambstál í skránni var ekki hægt að lesa og var sleppt.",
     "other": "{n} lögð kambstál í skránni var ekki hægt að lesa og var þeim sleppt."
   },
   "rc.hand.err.record": "Ekki er hægt að lesa þetta lagða kambstál.",

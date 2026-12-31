@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "model kosong",
   "app.bar.select-none": "Batalkan pilihan (Esc)",
   "app.bar.select-none.why": "tidak ada yang dipilih",
-  "app.bar.counts": "{parts} part · {bolts} baut · baja {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · baja {steel} kg",
+  "app.count.parts": {
+    "other": "{n} part"
+  },
+  "app.count.bolts": {
+    "other": "{n} baut"
+  },
   "app.bar.counts.rebar": "· tulangan {rebar} kg",
   "app.tool.how.beam": "Klik dua perpotongan grid untuk balok.",
   "app.tool.how.brace": "Klik kedua ujung bresing (Tampak memudahkannya).",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}, {n} tempat."
   },
-  "sheet.holes": "{n} lubang Ø{d} di {mark}.",
+  "sheet.holes": {
+    "other": "{n} lubang Ø{d} di {mark}."
+  },
   "sheet.holes.each": "{n} lubang Ø{d} di setiap {mark}.",
   "sheet.dims-from": "Dimensi dari awal rakitan (ujung kiri tampak depan).",
   "prof.source.param": "Parametrik (dari dimensinya)",
@@ -1807,9 +1815,13 @@
   "nest.bars": "Batang dan potongannya",
   "nest.summary": "Ringkasan",
   "nest.note": "Balok, kolom, bresing, dan ibu tangga menurut tanda part, dipotong dari batang tiap profil dan material: potongan terpanjang lebih dulu ke batang pertama yang muat, lalu tiap batang dibeli sebagai panjang stok terpendek yang memuat potongannya. Setiap potongan memakan kerf; setiap batang kehilangan pemangkasan ujung. Sisa minimal sepanjang panjang simpan kembali ke stok; yang lebih pendek menjadi scrap. Pelat dipotong dari lembar dan ditata di bawah.",
-  "cons.prob.access": "Sambungan {conn}: {n} baut tidak dapat dikencangkan dari sisi {side}: {part} berjarak {free} mm dari baut dan kunci sok memerlukan {need} mm.",
+  "cons.prob.access": {
+    "other": "Sambungan {conn}: {n} baut tidak dapat dikencangkan dari sisi {side}: {part} berjarak {free} mm dari baut dan kunci sok memerlukan {need} mm."
+  },
   "cons.prob.bolts": "Sambungan {conn}: baut berjarak {spacing} mm terlalu rapat sehingga kunci sok pada satu baut tidak menyentuh baut berikutnya (diperlukan {need} mm untuk baut {d} mm).",
-  "cons.prob.weld": "{n} sambungan ({conns}): las sudut {size} mm pada material {t} mm berada di luar {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} sambungan ({conns}): las sudut {size} mm pada material {t} mm berada di luar {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Batang {member}: ujung atas terbuka pada penampang berongga membuat air hujan masuk. Tutup, beri lubang pembuangan, atau tutup tabungnya.",
   "problems.src.constructability": "Kemudahan konstruksi",
   "cons.prob.water-closed": "Batang {member}: penampang berongga yang tertutup di kedua ujung memerlukan lubang ventilasi dan lubang pembuangan, seperti yang dituntut galvanisasi celup panas dan tekanan akibat pemanasan.",
@@ -3569,7 +3581,9 @@
   "rc.kind.slab": "Pelat lantai",
   "rc.kind.wall": "Dinding",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} tulangan, {fails} masalah.",
+  "rc.ref": {
+    "other": "{name}: {bars} tulangan, {n} masalah."
+  },
   "rc.ref.loose": "Tulangan {bar}, tanda {mark}, dibaca dari file (di {host}).",
   "rc.props.loose": "Tulangan dibaca dari file",
   "rc.add.title": "Tambah berdasarkan grid",
@@ -3894,7 +3908,9 @@
   "rc.sheets.pdf-all": "Semua lembar sebagai PDF",
   "rc.sheets.pdf-title": "{name}: penulangan",
   "rc.sheets.file": "penulangan",
-  "rc.sheets.saved": "{n} lembar penulangan disimpan sebagai PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} lembar penulangan disimpan sebagai PDF."
+  },
   "rc.sheet.title": "penulangan",
   "rc.sheet.sub": "{kind}, didetailkan sesuai {code}. Untuk diperiksa oleh insinyur.",
   "rc.sheet.view.elevation": "Tampak {scale}",

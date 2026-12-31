@@ -5,25 +5,25 @@
   "tool.select.how": "Clique em uma peça para selecioná-la; Shift+clique adiciona ou retira. Arraste uma janela na Planta ou na Elevação (Shift+arrastar em 3D): para a direita pega o que está totalmente dentro, para a esquerda pega o que ela toca.",
   "sel.window.none": "Nada está totalmente dentro da janela. Arraste para a esquerda para uma janela de cruzamento: ela pega o que toca.",
   "sel.window.got": {
-    "one": "1 item totalmente dentro da janela selecionado.",
+    "one": "{n} item totalmente dentro da janela selecionado.",
     "other": "{n} itens totalmente dentro da janela selecionados."
   },
   "sel.crossing.none": "A janela de cruzamento não toca em nada.",
   "sel.crossing.got": {
-    "one": "1 item tocado pela janela de cruzamento selecionado.",
+    "one": "{n} item tocado pela janela de cruzamento selecionado.",
     "other": "{n} itens tocados pela janela de cruzamento selecionados."
   },
   "sel.total": {
-    "one": "1 selecionado no total.",
+    "one": "{n} selecionado no total.",
     "other": "{n} selecionados no total."
   },
   "sel.window.cancel": "Janela de seleção descartada.",
   "what.members": {
-    "one": "1 barra",
+    "one": "{n} barra",
     "other": "{n} barras"
   },
   "what.footings": {
-    "one": "1 sapata",
+    "one": "{n} sapata",
     "other": "{n} sapatas"
   },
   "what.and": " e ",
@@ -38,11 +38,11 @@
   "many.note": "Perfil e posição valem para vigas, pilares e contraventamentos; espessura e largura valem para chapas. Cada alteração é uma etapa de desfazer.",
   "many.undo": "Alterar {field} em vários",
   "many.done": {
-    "one": "{field} definido em 1 barra.",
+    "one": "{field} definido em {n} barra.",
     "other": "{field} definido em {n} barras."
   },
   "many.skipped": {
-    "one": "1 barra selecionada não é desse tipo e manteve o valor próprio.",
+    "one": "{n} barra selecionada não é desse tipo e manteve o valor próprio.",
     "other": "{n} barras selecionadas não são desse tipo e mantiveram o valor próprio."
   },
   "xf.title": "Mover, girar, espelhar",
@@ -85,7 +85,7 @@
   "xf.done.mirror": "{what} espelhado(s) no eixo {line}.",
   "xf.done.mirror.copy": "{what} copiado(s) e espelhado(s) no eixo {line}.",
   "xf.note.split": {
-    "one": "1 ligação une uma barra movida a outra que ficou: verifique em Problemas.",
+    "one": "{n} ligação une uma barra movida a outra que ficou: verifique em Problemas.",
     "other": "{n} ligações unem barras movidas a outras que ficaram: verifique em Problemas."
   },
   "xf.undo.hint": "Ctrl+Z desfaz.",
@@ -99,11 +99,11 @@
   "dwg.paper.title": "Tamanho da folha: os desenhos são refeitos nela",
   "dwg.paper.set": "Os desenhos e os desenhos de fabricação agora vão em {paper}.",
   "dwg.note": {
-    "one": "1 folha ({paper}) feita a partir do modelo como está agora (ref. do modelo {ref}). Se o modelo mudar, ela é refeita.",
+    "one": "{n} folha ({paper}) feita a partir do modelo como está agora (ref. do modelo {ref}). Se o modelo mudar, ela é refeita.",
     "other": "{n} folhas ({paper}) feitas a partir do modelo como está agora (ref. do modelo {ref}). Se o modelo mudar, elas são refeitas."
   },
   "shop.note": {
-    "one": "{part}, 1 un. {paper} paisagem, milímetros.",
+    "one": "{part}, {n} un. {paper} paisagem, milímetros.",
     "other": "{part}, {n} un. {paper} paisagem, milímetros."
   },
   "dwg.format.label": "Formato do arquivo",
@@ -119,11 +119,11 @@
   "dwg.nowriter": "O gravador de DWG não foi carregado nesta versão. Escolha DXF ou PDF.",
   "dwg.saved.one": "Folha baixada como {format}, em tamanho real em {paper}: 1 unidade = 1 mm no papel.",
   "dwg.saved.all": {
-    "one": "1 folha baixada como {format}, em tamanho real em {paper}: 1 unidade = 1 mm no papel.",
+    "one": "{n} folha baixada como {format}, em tamanho real em {paper}: 1 unidade = 1 mm no papel.",
     "other": "{n} folhas baixadas como {format} em um único zip, em tamanho real em {paper}: 1 unidade = 1 mm no papel."
   },
   "dxf.note.fills": {
-    "one": "1 forma preenchida ficou de fora do DXF (o R12 não tem preenchimentos).",
+    "one": "{n} forma preenchida ficou de fora do DXF (o R12 não tem preenchimentos).",
     "other": "{n} formas preenchidas ficaram de fora do DXF (o R12 não tem preenchimentos)."
   },
   "phase.title": "Fases",
@@ -131,7 +131,7 @@
   "phase.show": "Mostrar {phase} na vista",
   "phase.name": "Nome da fase {n}",
   "phase.count": {
-    "one": "1 peça",
+    "one": "{n} peça",
     "other": "{n} peças"
   },
   "phase.remove": "Remover {phase}",
@@ -158,7 +158,7 @@
   "phase.err.max": "No máximo {max} fases.",
   "phase.err.gone": "Essa fase não existe mais.",
   "phase.err.used": {
-    "one": "A fase {phase} ainda tem 1 peça: coloque-a em outra fase antes.",
+    "one": "A fase {phase} ainda tem {n} peça: coloque-a em outra fase antes.",
     "other": "A fase {phase} ainda tem {n} peças: coloque-as em outra fase antes."
   },
   "phase.err.last": "Mantenha pelo menos uma fase.",
@@ -239,11 +239,11 @@
   "rep.file": "relatório de pesos",
   "rep.opened": "O relatório de materiais e pesos está na guia Por fase abaixo: baixe o CSV ou o PDF lá.",
   "rep.saved.csv": {
-    "one": "Relatório de materiais e pesos baixado (CSV, 1 fase).",
+    "one": "Relatório de materiais e pesos baixado (CSV, {n} fase).",
     "other": "Relatório de materiais e pesos baixado (CSV, {n} fases)."
   },
   "rep.saved.pdf": {
-    "one": "Relatório de materiais e pesos baixado (PDF, 1 página em {paper}).",
+    "one": "Relatório de materiais e pesos baixado (PDF, {n} página em {paper}).",
     "other": "Relatório de materiais e pesos baixado (PDF, {n} páginas em {paper})."
   },
   "clash.tab": "Interferências",
@@ -253,15 +253,15 @@
   "clash.intro": "Encontra peças que avançam umas sobre as outras: aço contra aço e aço contra sapata. As peças que uma ligação une (uma chapa de extremidade, a viga dela e a mesa do pilar em que é parafusada; uma chapa de base e o pilar dela) foram feitas para se encontrar e ficam de fora, assim como parafusos e armadura. Verificar agora examina as fases mostradas.",
   "clash.stale": "O modelo mudou desde esta verificação: use Verificar agora de novo.",
   "clash.clean": {
-    "one": "Nenhuma interferência na 1 peça verificada.",
+    "one": "Nenhuma interferência na {parts} peça verificada.",
     "other": "Nenhuma interferência nas {parts} peças e sapatas verificadas."
   },
   "clash.found": {
-    "one": "1 interferência encontrada (guia Interferências).",
+    "one": "{n} interferência encontrada (guia Interferências).",
     "other": "{n} interferências encontradas (guia Interferências)."
   },
   "clash.none": {
-    "one": "Nenhuma interferência: 1 peça verificada em {ms} ms.",
+    "one": "Nenhuma interferência: {parts} peça verificada em {ms} ms.",
     "other": "Nenhuma interferência: {parts} peças e sapatas verificadas em {ms} ms."
   },
   "clash.col.a": "Peça",
@@ -302,7 +302,7 @@
   "issue.undo": "Emitir desenhos",
   "issue.done.one": "{number} emitida como rev {rev}.",
   "issue.done.all": {
-    "one": "1 folha emitida.",
+    "one": "{n} folha emitida.",
     "other": "{n} folhas emitidas."
   },
   "issue.err.bad": "Essa emissão de desenhos não é válida.",
@@ -725,7 +725,17 @@
   "app.bar.select-all.why": "o modelo está vazio",
   "app.bar.select-none": "Limpar seleção (Esc)",
   "app.bar.select-none.why": "nada está selecionado",
-  "app.bar.counts": "{parts} peças · {bolts} parafusos · aço {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · aço {steel} kg",
+  "app.count.parts": {
+    "=0": "{n} peças",
+    "one": "{n} peça",
+    "other": "{n} peças"
+  },
+  "app.count.bolts": {
+    "=0": "{n} parafusos",
+    "one": "{n} parafuso",
+    "other": "{n} parafusos"
+  },
   "app.bar.counts.rebar": "· armadura {rebar} kg",
   "app.tool.how.beam": "Clique em duas interseções de eixos para a viga.",
   "app.tool.how.brace": "Clique nas duas extremidades do contraventamento (a Elevação facilita isso).",
@@ -900,10 +910,14 @@
   "sheet.edgeweld.differs": "As soldas de aresta diferem entre peças com esta marca: confira a lista de soldas.",
   "sheet.weld.to": "com",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} locais.",
     "other": "{weld}, {n} locais."
   },
-  "sheet.holes": "{n} furos Ø{d} em {mark}.",
+  "sheet.holes": {
+    "one": "{n} furo Ø{d} em {mark}.",
+    "other": "{n} furos Ø{d} em {mark}."
+  },
   "sheet.holes.each": "{n} furos Ø{d} em cada {mark}.",
   "sheet.dims-from": "Cotas a partir do início da montagem (a extremidade esquerda da vista frontal).",
   "prof.source.param": "Paramétrico (a partir das dimensões)",
@@ -1348,13 +1362,13 @@
   "app.shop.weld": "filete de {size} mm, {where}",
   "app.shop.saved": "Desenho de fabricação {mark} baixado.",
   "app.shop.saved.all": {
-    "one": "1 desenho de fabricação baixado, uma folha por marca de peça.",
+    "one": "{n} desenho de fabricação baixado, uma folha por marca de peça.",
     "other": "{n} desenhos de fabricação baixados, uma folha por marca de peça."
   },
   "app.shop.set-title": "Desenhos de fabricação {name}",
   "app.shop.file": "Desenhos de fabricação",
   "shop.all": {
-    "one": "Baixar tudo (1 folha)",
+    "one": "Baixar tudo ({n} folha)",
     "other": "Baixar tudo ({n} folhas)"
   },
   "shopdwg.sheet-of": "Chapa {n} de {of}",
@@ -1404,7 +1418,7 @@
   "app.endplate.skew": "Esta viga encontra um pilar em ângulo ou é inclinada: as chapas de extremidade são feitas para juntas em esquadro e niveladas. Use Chapas de cisalhamento.",
   "app.undo.sheartabs": "Adicionar chapas de cisalhamento",
   "app.sheartab.added": {
-    "one": "1 chapa de cisalhamento adicionada. Selecione-a para alterar a chapa, os parafusos e a solda; Semelhante a copia para juntas iguais.",
+    "one": "{n} chapa de cisalhamento adicionada. Selecione-a para alterar a chapa, os parafusos e a solda; Semelhante a copia para juntas iguais.",
     "other": "{n} chapas de cisalhamento adicionadas. Selecione uma para alterar a chapa, os parafusos e a solda; Semelhante a copia para juntas iguais."
   },
   "app.ref.sheartab": "Chapa de cisalhamento {id}.",
@@ -1482,7 +1496,8 @@
   "tpl.use": "Usar um modelo",
   "tpl.none": "Não há modelos para este tipo de ligação",
   "tpl.apply": {
-    "one": "Usar nesta ligação",
+    "=1": "Usar nesta ligação",
+    "one": "Usar em {n} ligações",
     "other": "Usar em {n} ligações"
   },
   "tpl.delete": "Excluir modelo",
@@ -1571,7 +1586,7 @@
   "app.k.piece-a": "Primeira peça",
   "app.k.piece-b": "Segunda peça",
   "app.splice.added2": {
-    "one": "1 emenda adicionada. Selecione-a para alterar as chapas e os parafusos; Semelhante a copia para juntas iguais.",
+    "one": "{n} emenda adicionada. Selecione-a para alterar as chapas e os parafusos; Semelhante a copia para juntas iguais.",
     "other": "{n} emendas adicionadas. Selecione uma para alterar as chapas e os parafusos; Semelhante a copia para juntas iguais."
   },
   "app.ref.splice": "Emenda {id}.",
@@ -1601,7 +1616,7 @@
   "page.tool.gusset.title": "Chapas de ligação onde os contraventamentos selecionados chegam a um pilar ou viga: cantoneiras e barras chatas parafusadas, tubos rasgados e soldados",
   "app.gusset.none": "Não há extremidade de contraventamento livre aqui: selecione um contraventamento cuja extremidade chegue a uma linha de pilar ou viga.",
   "app.gusset.added": {
-    "one": "1 chapa de ligação adicionada. Selecione-a para alterar a chapa, os parafusos e a folga; Semelhante a copia para extremidades de contraventamento iguais.",
+    "one": "{n} chapa de ligação adicionada. Selecione-a para alterar a chapa, os parafusos e a folga; Semelhante a copia para extremidades de contraventamento iguais.",
     "other": "{n} chapas de ligação adicionadas. Selecione uma para alterar a chapa, os parafusos e a folga; Semelhante a copia para extremidades de contraventamento iguais."
   },
   "app.undo.gusset": "Adicionar chapas de ligação",
@@ -1638,7 +1653,7 @@
   "app.stair.blondel": "2 × espelho + piso",
   "app.stair.props-note": "Os pisos e a longarina direita são soldados à longarina esquerda: a escada é uma única montagem. Os cortes de extremidade das longarinas junto aos pavimentos não são modelados.",
   "app.count.stairs": {
-    "one": "1 escada",
+    "one": "{n} escada",
     "other": "{n} escadas"
   },
   "stair.err.field": "Escada: o valor de {name} está fora do intervalo.",
@@ -1815,7 +1830,7 @@
   "plant.prob.cage-alone": "Uma gaiola sozinha não atende a este conjunto de regras em uma escada desta altura.",
   "sel.fence.none": "A cerca não cruza nada.",
   "sel.fence.got": {
-    "one": "1 item cruzado pela cerca selecionado.",
+    "one": "{n} item cruzado pela cerca selecionado.",
     "other": "{n} itens cruzados pela cerca selecionados."
   },
   "set.drag.legend": "Arrastar para selecionar",
@@ -1834,13 +1849,13 @@
   "model.err.bolt": "O tamanho ou o lugar desse parafuso está fora do intervalo.",
   "ifcimp.rep.holes": "Furos e rebaixos vindos de aberturas: {holes}; parafusos avulsos vindos de fixadores: {bolts}.",
   "app.bolts.loose": {
-    "one": "1 parafuso avulso de uma importação de IFC. Ele fica onde está quando as barras se movem; as ligações que você adicionar geram os próprios parafusos.",
+    "one": "{n} parafuso avulso de uma importação de IFC. Ele fica onde está quando as barras se movem; as ligações que você adicionar geram os próprios parafusos.",
     "other": "{n} parafusos avulsos de uma importação de IFC. Eles ficam onde estão quando as barras se movem; as ligações que você adicionar geram os próprios parafusos."
   },
   "app.btn.bolts-remove": "Remover parafusos avulsos",
   "app.undo.bolts-remove": "Remover parafusos avulsos",
   "app.bolts.removed": {
-    "one": "1 parafuso avulso removido.",
+    "one": "{n} parafuso avulso removido.",
     "other": "{n} parafusos avulsos removidos."
   },
   "nest.sheet.title": "Chapas ({n})",
@@ -1865,9 +1880,15 @@
   "nest.bars": "Barras e seus cortes",
   "nest.summary": "Resumo",
   "nest.note": "Vigas, pilares, contraventamentos e longarinas por marca de peça, cortados de barras de cada perfil e material: as peças mais longas primeiro, na primeira barra em que cabem; depois, cada barra comprada como o menor comprimento de estoque que comporta seus cortes. Cada corte consome a espessura do corte; cada barra perde o refugo de borda. Uma sobra de pelo menos o comprimento de reaproveitamento volta ao estoque; uma menor é sucata. As chapas são cortadas de folhas e dispostas abaixo.",
-  "cons.prob.access": "Ligação {conn}: {n} parafusos não podem ser apertados pelo lado da {side}: {part} está a {free} mm do parafuso e uma chave de caixa precisa de {need} mm.",
+  "cons.prob.access": {
+    "one": "Ligação {conn}: {n} parafuso não pode ser apertado pelo lado da {side}: {part} está a {free} mm do parafuso e uma chave de caixa precisa de {need} mm.",
+    "other": "Ligação {conn}: {n} parafusos não podem ser apertados pelo lado da {side}: {part} está a {free} mm do parafuso e uma chave de caixa precisa de {need} mm."
+  },
   "cons.prob.bolts": "Ligação {conn}: parafusos a {spacing} mm de distância estão próximos demais para que uma chave de caixa sobre um deles não encoste no seguinte (são necessários {need} mm para parafusos de {d} mm).",
-  "cons.prob.weld": "{n} ligações ({conns}): uma solda de filete de {size} mm em material de {t} mm está fora de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} ligação ({conns}): uma solda de filete de {size} mm em material de {t} mm está fora de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} ligações ({conns}): uma solda de filete de {size} mm em material de {t} mm está fora de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Barra {member}: a extremidade superior aberta de um perfil tubular deixa a chuva entrar. Tampe-a ou dê a ela um dreno, ou feche o tubo.",
   "problems.src.constructability": "Construtibilidade",
   "cons.prob.water-closed": "Barra {member}: um perfil tubular fechado nas duas extremidades precisa de um furo de ventilação e um de drenagem, como pedem a galvanização por imersão a quente e a pressão do aquecimento.",
@@ -2196,7 +2217,7 @@
   "page.tool.mitre.title": "Ligação em meia-esquadria onde duas barras de perfil I selecionadas se encontram de topo em ângulo: as duas pontas são cortadas no plano que divide o ângulo ao meio, com chapas de extremidade, parafusos e enrijecedores se você quiser",
   "app.mitre.none": "Nenhuma meia-esquadria livre aqui: selecione duas barras de perfil I cujas pontas se encontram no mesmo nó em ângulo (Shift+clique adiciona a segunda).",
   "app.mitre.added": {
-    "one": "1 meia-esquadria adicionada. Selecione-a para alterar o corte, as chapas, os parafusos e os enrijecedores; Semelhante a copia para ligações iguais.",
+    "one": "{n} meia-esquadria adicionada. Selecione-a para alterar o corte, as chapas, os parafusos e os enrijecedores; Semelhante a copia para ligações iguais.",
     "other": "{n} meias-esquadrias adicionadas. Selecione uma para alterar o corte, as chapas, os parafusos e os enrijecedores; Semelhante a copia para ligações iguais."
   },
   "app.mitre.changed": "Meia-esquadria alterada.",
@@ -2256,7 +2277,8 @@
   "mitre.dlg.close": "Fechar",
   "mitre.dlg.joint": "{a} e {b} se encontram a {angle}°; cada ponta é cortada a {cut}° do esquadro.",
   "mitre.dlg.joints": {
-    "one": "A meia-esquadria vai na única ligação encontrada na seleção.",
+    "=1": "A meia-esquadria vai na única ligação encontrada na seleção.",
+    "one": "A mesma meia-esquadria vai em todas as {n} ligações encontradas na seleção.",
     "other": "A mesma meia-esquadria vai em todas as {n} ligações encontradas na seleção."
   },
   "mitre.dlg.preview": "A ligação, vista perpendicular ao plano que as duas barras compartilham. Os números correspondem aos campos.",
@@ -2488,7 +2510,7 @@
   "ws.opt.title": "Modificar",
   "ws.opt.tool": "Esc encerra a ferramenta.",
   "ws.opt.sel": {
-    "one": "1 selecionado: altere em Propriedades.",
+    "one": "{n} selecionado: altere em Propriedades.",
     "other": "{n} selecionados: altere em Propriedades."
   },
   "problems.src.build": "Ligações, peças, sapatas e escadas",
@@ -2589,7 +2611,7 @@
   "frame.rc.setup": "Configurar como concreto…",
   "frame.rc.undo": "Configurações de concreto",
   "frame.rc.bars": {
-    "one": "1 barra",
+    "one": "{n} barra",
     "other": "{n} barras"
   },
   "frame.rc.f-cover": "Cobrimento até o centro das barras (mm)",
@@ -2661,7 +2683,7 @@
   "frame.eq.dir-both": "X e Y",
   "frame.eq.case": "Sísmico {dir} ({sign} torção)",
   "frame.eq.made": {
-    "one": "Gerado 1 caso sísmico; cortante na base {V} kN.",
+    "one": "Gerado {n} caso sísmico; cortante na base {V} kN.",
     "other": "Gerados {n} casos sísmicos; cortante na base {V} kN."
   },
   "frame.eq.skipped": "Pavimentos que o pórtico não tem: {ids}.",
@@ -2693,7 +2715,7 @@
   "frame.eq.weights-none": "Dê a pelo menos um caso um fator acima de zero (permanente é 1 até você mudar).",
   "frame.eq.weights-err": "Não foi possível calcular os pesos: a análise ainda não tem um modelo válido.",
   "frame.eq.weights-done": {
-    "one": "Peso de 1 pavimento definido em {total} kN no total; {ground} kN vão direto ao solo.",
+    "one": "Peso de {n} pavimento definido em {total} kN no total; {ground} kN vão direto ao solo.",
     "other": "Pesos de {n} pavimentos definidos em {total} kN no total; {ground} kN vão direto ao solo."
   },
   "frame.ui.craft-plates": "O arquivo CraftScript não tem placas nem pavimentos (o frame3d não os conhece), então nenhum é criado para este modelo.",
@@ -3121,68 +3143,68 @@
   "frame.warn.bad-combo": "Uma combinação sem nome foi deixada de fora.",
   "frame.warn.duplicate": "Algo chamado {id} foi informado duas vezes; o segundo foi deixado de fora.",
   "frame.note.bases-fixed": {
-    "one": "1 base de pilar é engastada (presa em todas as direções).",
+    "one": "{n} base de pilar é engastada (presa em todas as direções).",
     "other": "{n} bases de pilar são engastadas (presas em todas as direções)."
   },
   "frame.note.bases-pinned": {
-    "one": "1 base de pilar é articulada (presa no lugar e contra torção, livre para girar).",
+    "one": "{n} base de pilar é articulada (presa no lugar e contra torção, livre para girar).",
     "other": "{n} bases de pilar são articuladas (presas no lugar e contra torção, livres para girar)."
   },
   "frame.note.endplate": {
-    "one": "1 ponta de viga com chapa de extremidade é rígida.",
+    "one": "{n} ponta de viga com chapa de extremidade é rígida.",
     "other": "{n} pontas de viga com chapa de extremidade são rígidas."
   },
   "frame.note.sheartab": {
-    "one": "1 ponta de viga com chapa de cisalhamento é articulada.",
+    "one": "{n} ponta de viga com chapa de cisalhamento é articulada.",
     "other": "{n} pontas de viga com chapa de cisalhamento são articuladas."
   },
   "frame.note.free-rigid": {
-    "one": "1 ponta de viga sem ligação desenhada é considerada rígida.",
+    "one": "{n} ponta de viga sem ligação desenhada é considerada rígida.",
     "other": "{n} pontas de viga sem ligação desenhada são consideradas rígidas."
   },
   "frame.note.free-pinned": {
-    "one": "1 ponta de viga sem ligação desenhada é considerada articulada.",
+    "one": "{n} ponta de viga sem ligação desenhada é considerada articulada.",
     "other": "{n} pontas de viga sem ligação desenhada são consideradas articuladas."
   },
   "frame.note.braces-pinned": {
-    "one": "1 contraventamento é articulado nas duas pontas.",
+    "one": "{n} contraventamento é articulado nas duas pontas.",
     "other": "{n} contraventamentos são articulados nas duas pontas."
   },
   "frame.note.braces-rigid": {
-    "one": "1 contraventamento é rígido nas duas pontas.",
+    "one": "{n} contraventamento é rígido nas duas pontas.",
     "other": "{n} contraventamentos são rígidos nas duas pontas."
   },
   "frame.note.own-ends": {
-    "one": "1 ponta de barra tem uma liberação própria.",
+    "one": "{n} ponta de barra tem uma liberação própria.",
     "other": "{n} pontas de barra têm uma liberação própria."
   },
   "frame.note.own-supports": {
-    "one": "1 apoio foi definido manualmente.",
+    "one": "{n} apoio foi definido manualmente.",
     "other": "{n} apoios foram definidos manualmente."
   },
   "frame.note.worklines": {
-    "one": "1 barra é analisada pela linha de trabalho dela (sem excentricidades); chapas, escadas, sapatas e parafusos não fazem parte do pórtico.",
+    "one": "{n} barra é analisada pela linha de trabalho dela (sem excentricidades); chapas, escadas, sapatas e parafusos não fazem parte do pórtico.",
     "other": "{n} barras são analisadas pelas linhas de trabalho delas (sem excentricidades); chapas, escadas, sapatas e parafusos não fazem parte do pórtico."
   },
   "frame.note.steel": "Aço: E = 200 GPa, G = 77 GPa, 7850 kg/m³ para todas as classes.",
   "frame.note.skipped": {
-    "one": "1 barra foi deixada de fora (a seção dela é desconhecida ou ela não tem comprimento).",
+    "one": "{n} barra foi deixada de fora (a seção dela é desconhecida ou ela não tem comprimento).",
     "other": "{n} barras foram deixadas de fora (a seção delas é desconhecida ou elas não têm comprimento)."
   },
   "frame.note.ifc-elements": {
-    "one": "1 viga, pilar ou contraventamento foi lido do modelo com a sua seção.",
+    "one": "{n} viga, pilar ou contraventamento foi lido do modelo com a sua seção.",
     "other": "{n} vigas, pilares e contraventamentos foram lidos do modelo com as suas seções."
   },
   "frame.note.ifc-snapped": {
-    "one": "1 ponta de barra foi levada ao longo da própria linha até o eixo da barra em que se apoia (as barras terminam nas faces em um modelo).",
+    "one": "{n} ponta de barra foi levada ao longo da própria linha até o eixo da barra em que se apoia (as barras terminam nas faces em um modelo).",
     "other": "{n} pontas de barra foram levadas ao longo das próprias linhas até os eixos das barras em que se apoiam (as barras terminam nas faces em um modelo)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "1 barra tem uma seção dada somente pelo contorno: a constante de torção dela é uma estimativa.",
+    "one": "{n} barra tem uma seção dada somente pelo contorno: a constante de torção dela é uma estimativa.",
     "other": "{n} barras têm seções dadas somente pelo contorno: as constantes de torção delas são estimativas."
   },
   "frame.note.ifc-not-read": {
-    "one": "1 viga, pilar ou barra não pôde ser lido como uma extrusão reta e não está no pórtico.",
+    "one": "{n} viga, pilar ou barra não pôde ser lido como uma extrusão reta e não está no pórtico.",
     "other": "{n} vigas, pilares ou barras não puderam ser lidos como extrusões retas e não estão no pórtico."
   },
   "frame.note.ifc-material": "Os materiais do modelo não são lidos: toda barra é de aço, a menos que o material dela cite concreto ou madeira.",
@@ -3215,7 +3237,7 @@
   "frame.ui.scale-used": "Flechas desenhadas {s} vezes maiores.",
   "frame.ui.summary": "{nodes} pontos, {members} barras, {dofs} incógnitas, {ms} ms. Cargas para baixo {fz} kN, reações para cima {rz} kN.",
   "frame.ui.skipped": {
-    "one": "1 barra deixada de fora: {ids}.",
+    "one": "{n} barra deixada de fora: {ids}.",
     "other": "{n} barras deixadas de fora: {ids}."
   },
   "frame.ui.col-member": "Barra",
@@ -3230,7 +3252,8 @@
   "frame.ui.type-brace": "Contraventamento",
   "frame.ui.h-loads": "Cargas",
   "frame.ui.load-sel": {
-    "one": "Adicionando à barra selecionada.",
+    "=1": "Adicionando à barra selecionada.",
+    "one": "Adicionando às {n} barras selecionadas.",
     "other": "Adicionando às {n} barras selecionadas."
   },
   "frame.ui.load-pick": "Selecione uma ou mais barras para carregá-las.",
@@ -3259,7 +3282,7 @@
   "frame.ui.load-bad-value": "Digite o valor da carga (diferente de zero).",
   "frame.ui.load-bad-range": "De e Até devem ser distâncias ao longo da barra, com De antes de Até.",
   "frame.ui.load-added": {
-    "one": "Carga adicionada a 1 barra.",
+    "one": "Carga adicionada a {n} barra.",
     "other": "Carga adicionada a {n} barras."
   },
   "frame.ui.col-case": "Caso",
@@ -3310,7 +3333,8 @@
   "frame.ui.undo-combo-add": "Adicionar uma combinação",
   "frame.ui.undo-combo-remove": "Remover uma combinação",
   "frame.ui.undo-load-add": {
-    "one": "Adicionar uma carga",
+    "=1": "Adicionar uma carga",
+    "one": "Adicionar {n} cargas",
     "other": "Adicionar {n} cargas"
   },
   "frame.ui.undo-load-remove": "Remover uma carga",
@@ -3321,7 +3345,7 @@
   "frame.ui.continued": "(continuação)",
   "frame.ui.pdf-done": "O relatório da análise está sendo baixado.",
   "frame.ui.pdf-missing": {
-    "one": "O relatório da análise está sendo baixado. 1 caractere que a fonte do PDF não tem é impresso como \"?\".",
+    "one": "O relatório da análise está sendo baixado. {n} caractere que a fonte do PDF não tem é impresso como \"?\".",
     "other": "O relatório da análise está sendo baixado. {n} caracteres que a fonte do PDF não tem são impressos como \"?\"."
   },
   "frame.ui.csv-done": "As tabelas da análise estão sendo baixadas como CSV.",
@@ -3680,7 +3704,11 @@
   "rc.kind.slab": "Laje",
   "rc.kind.wall": "Parede",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} barras, {fails} problemas.",
+  "rc.ref": {
+    "=0": "{name}: {bars} barras, {n} problemas.",
+    "one": "{name}: {bars} barras, {n} problema.",
+    "other": "{name}: {bars} barras, {n} problemas."
+  },
   "rc.ref.loose": "Barra {bar}, marca {mark}, lida de um arquivo (em {host}).",
   "rc.props.loose": "Barra lida de um arquivo",
   "rc.add.title": "Adicionar por eixo",
@@ -3947,7 +3975,7 @@
   "rc.place.sheet.pass": "Verificações: nenhuma de {of} não atende. Para revisão de um engenheiro.",
   "rc.place.sheet.fail": "Verificações: {n} de {of} não atendem. Para revisão de um engenheiro.",
   "app.count.rc": {
-    "one": "1 elemento de concreto",
+    "one": "{n} elemento de concreto",
     "other": "{n} elementos de concreto"
   },
   "rc.role.bot": "Barras inferiores",
@@ -4006,7 +4034,10 @@
   "rc.sheets.pdf-all": "Todas as folhas em PDF",
   "rc.sheets.pdf-title": "{name}: armadura",
   "rc.sheets.file": "armadura",
-  "rc.sheets.saved": "{n} folhas de armadura salvas em PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} folha de armadura salva em PDF.",
+    "other": "{n} folhas de armadura salvas em PDF."
+  },
   "rc.sheet.title": "armadura",
   "rc.sheet.sub": "{kind}, detalhado conforme {code}. Para verificação por um engenheiro.",
   "rc.sheet.view.elevation": "Elevação {scale}",
@@ -5002,7 +5033,8 @@
   "frame.total.share-length": "Por comprimento",
   "frame.total.share-equal": "Igualmente",
   "frame.total.sel": {
-    "one": "Uma força total sobre a barra selecionada.",
+    "=1": "Uma força total sobre a barra selecionada.",
+    "one": "Uma força total sobre as {n} barras selecionadas.",
     "other": "Uma força total sobre as {n} barras selecionadas."
   },
   "frame.total.pick": "Selecione as barras que distribuem a força.",
@@ -5023,34 +5055,34 @@
   "frame.total.dir-gy": "ao longo de Y",
   "frame.total.dir-gz": "ao longo de Z (para cima)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} em 1 barra, por comprimento",
+    "one": "{p} kN {dir} em {n} barra, por comprimento",
     "other": "{p} kN {dir} em {n} barras, por comprimento"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} em 1 barra, igualmente",
+    "one": "{p} kN {dir} em {n} barra, igualmente",
     "other": "{p} kN {dir} em {n} barras, igualmente"
   },
   "frame.total.missing": {
-    "one": "1 barra nomeada por esta carga não está na análise agora: a força total é distribuída sobre as demais.",
+    "one": "{n} barra nomeada por esta carga não está na análise agora: a força total é distribuída sobre as demais.",
     "other": "{n} barras nomeadas por esta carga não estão na análise agora: a força total é distribuída sobre as demais."
   },
   "frame.total.none": "Nenhuma das barras nomeadas por esta carga está na análise agora: a carga não é aplicada.",
   "frame.total.added": {
-    "one": "Força total adicionada em 1 barra.",
+    "one": "Força total adicionada em {n} barra.",
     "other": "Força total adicionada em {n} barras."
   },
   "frame.total.saved": {
-    "one": "Força total salva em 1 barra.",
+    "one": "Força total salva em {n} barra.",
     "other": "Força total salva em {n} barras."
   },
   "frame.total.undo-add": "Adicionar força total",
   "frame.total.undo-edit": "Alterar força total",
   "frame.note.total-missing": {
-    "one": "Uma força total nomeia 1 barra que não está na análise: ela é distribuída sobre as demais.",
+    "one": "Uma força total nomeia {n} barra que não está na análise: ela é distribuída sobre as demais.",
     "other": "Forças totais nomeiam {n} barras que não estão na análise: cada uma é distribuída sobre as demais."
   },
   "frame.note.total-none": {
-    "one": "1 força total não tem barra na análise e não é aplicada.",
+    "one": "{n} força total não tem barra na análise e não é aplicada.",
     "other": "{n} forças totais não têm barra na análise e não são aplicadas."
   },
   "frame.rep.total": "Força total sobre barras: {set}",
@@ -5202,11 +5234,11 @@
   "frame.ui.am-undo-free": "Liberar nós analíticos",
   "frame.ui.am-undo-leave": "Excluir barras analíticas",
   "frame.note.left-out": {
-    "one": "1 barra foi excluída da análise por escolha.",
+    "one": "{n} barra foi excluída da análise por escolha.",
     "other": "{n} barras foram excluídas da análise por escolha."
   },
   "frame.note.locked": {
-    "one": "1 nó é mantido onde foi travado.",
+    "one": "{n} nó é mantido onde foi travado.",
     "other": "{n} nós são mantidos onde foram travados."
   },
   "frame.ui.am-from-file": "Este modelo veio do arquivo: suas {members} barras e {supports} apoios são os registros analíticos que o IFC contém, não feitos a partir de vigas e pilares.",
@@ -5219,7 +5251,7 @@
   "frame.ui.am-undo-ifc": "Gravar modelo analítico no IFC",
   "frame.ui.am-undo-ifc-remove": "Remover modelo analítico do IFC",
   "frame.note.from-file": {
-    "one": "O modelo é a 1 barra que o arquivo IFC contém como registro analítico.",
+    "one": "O modelo é a {n} barra que o arquivo IFC contém como registro analítico.",
     "other": "O modelo é o conjunto de {n} barras que o arquivo IFC contém como registros analíticos."
   },
   "ccdwg.open.r12_header": "cabeçalho do arquivo R10 / R12 danificado (as áreas de entidades apontam para fora do arquivo)",
@@ -5386,7 +5418,8 @@
     "other": "Vigas compostas restauradas a partir das propriedades próprias deste aplicativo: {n} (alturas de alma nas duas extremidades e {welds} tamanhos de solda)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Um grupo de chapas soldadas entrou como chapas separadas. O arquivo não informa como as chapas foram soldadas nem quais alturas uma viga feita com elas tinha; por isso os tamanhos de solda e os controles da viga composta não são restaurados: defina-os novamente na chapa da alma.",
+    "=1": "Um grupo de chapas soldadas entrou como chapas separadas. O arquivo não informa como as chapas foram soldadas nem quais alturas uma viga feita com elas tinha; por isso os tamanhos de solda e os controles da viga composta não são restaurados: defina-os novamente na chapa da alma.",
+    "one": "{n} grupos de chapas soldadas entraram como chapas separadas. O arquivo não informa como as chapas foram soldadas nem quais alturas uma viga feita com elas tinha; por isso os tamanhos de solda e os controles da viga composta não são restaurados: defina-os novamente nas chapas da alma.",
     "other": "{n} grupos de chapas soldadas entraram como chapas separadas. O arquivo não informa como as chapas foram soldadas nem quais alturas uma viga feita com elas tinha; por isso os tamanhos de solda e os controles da viga composta não são restaurados: defina-os novamente nas chapas da alma."
   },
   "app.ifc.rep.note2": "Deixado de fora de propósito: as ligações não são reconstruídas (um arquivo IFC guarda as chapas e os parafusos de uma ligação, não a regra que os gerou), então entram como chapas comuns e parafusos soltos; soldas em chapas de ligação, sapatas e paredes ou lajes não são lidas. Trazidos: peças, chapas, eixos, níveis, furos redondos, recortes, parafusos soltos e montagens e, para um arquivo deste aplicativo, os tamanhos de solda e as alturas de alma de uma viga composta. Ajuda: O que uma ida e volta IFC mantém e o que deixa de fora.",
@@ -5439,7 +5472,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5631,7 +5664,7 @@
   "frame.own.mark": "valores de projeto próprios",
   "frame.own.bad": "Digite um número de {min} a {max}, ou deixe a caixa vazia.",
   "frame.own.dropped": {
-    "one": "Valores de projeto próprios de 1 elemento que não está mais no modelo foram descartados.",
+    "one": "Valores de projeto próprios de {n} elemento que não está mais no modelo foram descartados.",
     "other": "Valores de projeto próprios de {n} elementos que não estão mais no modelo foram descartados."
   },
   "frame.own.undo": "Alterar os valores de projeto de um elemento",
@@ -5645,11 +5678,11 @@
   "frame.des.own-defl": "limite de deslocamento L/{v}",
   "app.props.place.bar": "Posicionar barra",
   "app.count.hand": {
-    "one": "1 barra ou conjunto posicionado",
+    "one": "{n} barra ou conjunto posicionado",
     "other": "{n} barras ou conjuntos posicionados"
   },
   "what.hand": {
-    "one": "1 barra ou conjunto posicionado",
+    "one": "{n} barra ou conjunto posicionado",
     "other": "{n} barras ou conjuntos posicionados"
   },
   "rc.hand.tool": "Posicionar barra",
@@ -5693,7 +5726,7 @@
   "rc.hand.path.count": "{n} armaduras, a {s} mm uma da outra ao longo do caminho, no máximo {max} mm entre vizinhas; sobram {rest0} mm no início e {rest1} mm no fim.",
   "rc.hand.path.make": "Criar conjunto",
   "rc.hand.set.done": {
-    "one": "Criado um conjunto de 1 armadura.",
+    "one": "Criado um conjunto de {n} armadura.",
     "other": "Criado um conjunto de {n} armaduras."
   },
   "rc.hand.drag": "Agora em {at} mm: {n} armaduras.",
@@ -5710,7 +5743,7 @@
   "rc.role.hand": "Posicionada à mão",
   "rc.role.hand-set": "Conjunto ao longo de um caminho",
   "rc.warn.hand-dropped": {
-    "one": "1 armadura posicionada no arquivo não pôde ser lida e foi deixada de fora.",
+    "one": "{n} armadura posicionada no arquivo não pôde ser lida e foi deixada de fora.",
     "other": "{n} armaduras posicionadas no arquivo não puderam ser lidas e foram deixadas de fora."
   },
   "rc.hand.err.record": "Não é possível ler esta armadura posicionada.",

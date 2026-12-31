@@ -51,11 +51,14 @@ import { writeIfc, guidFor } from './ifc.js';
 import { mountIds } from './ids-ui.js';   // 0.7.1 71.25: Output › Check against IDS… (cc-ids in ./ids/)
 import { shopRefusal } from './shop.js';
 import { cleanFields, officeTyped, officeFill, OFFICE_BOXES } from './office.js';   // the office's name, address lines and drawn by (title blocks)
+import { cleanLabels, blockFields } from './title-fields.js';   // the model's own title block fields
+import { mountTitleFields } from './title-fields-ui.js';
 import { toPdf } from './pdf.js';
 import { sampleModel } from './sample.js';
 import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey, customKey, paperOf } from './paper.js';
 import { membersOf, connKind } from './connections.js';
 import { DIM_DEFAULTS, cleanDims } from './dim-style.js';   // how the drawings are dimensioned
+import { mountSheetSetup } from './sheet-setup-ui.js';   // the settings about sheets as a file
 import { paramsFor } from './dim-adjust.js';
 import { phaseReport, reportTables } from './report.js';
 import { getHost } from "./host.js";
@@ -71,7 +74,7 @@ import { lazyStrings as langStrings } from './i18n.js';
 let langStringsOnce = null;   // one proxy, so the problem templates are built once (problems-detailcraft.js caches on identity)
 import { dcProblems, anchorOf } from './problems-detailcraft.js';   // 0.7.1 → 0.8: the shell's Problems (docs/0.8-PROBLEMS-SPEC.md)
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation
-import { readNum } from './numtext.js';   // 0.6 DF.3: arithmetic in number boxes
+import { readNum, readCount } from './numtext.js';   // 0.6 DF.3: arithmetic in number boxes
 import { mountBarUi } from './bar-ui.js';   // MW.1513
 import { handPoints, moveXf, transformRefs, ghostLines, manyPatchable, applyToMany } from './transform.js';
 import { selectionItems, windowSelect } from './winsel.js';
@@ -440,7 +443,7 @@ async function start(root) {
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
   const DIM_BOXES = new Map([['dcDimGroup', 'group'], ['dcDimHoles', 'holes'], ['dcDimEdges', 'edges'], ['dcDimHeights', 'heights'], ['dcDimOverall', 'overall']]);
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [] };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [], titleLabels: null };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -477,6 +480,7 @@ async function start(root) {
         if (['imperial', 'metric'].includes(v.barNames)) out.barNames = v.barNames;
         if (['dc', 'aci', 'bs8666'].includes(v.shapeCodes)) out.shapeCodes = v.shapeCodes;
         out.office = cleanFields(v.office);
+        out.titleLabels = cleanLabels(v.titleLabels);
       }
     } catch { /* private window or a damaged value: the defaults */ }
     return out;
@@ -528,6 +532,7 @@ async function start(root) {
     const sz = paperOf(ST.settings.paper);   // the custom size boxes start from the sheet chosen
     for (const [n, v] of [['dcPaperW', sz.w], ['dcPaperH', sz.h]]) if (q(n)) q(n).value = String(Math.round(v));
     officeFill(ST.settings.office, q, document.activeElement);
+    ST.sheetSetup?.refresh();
   }
   /** A sheet-size list (Settings, the Drawings and Shop drawing dialogs): the standard sheets, a custom size when it is the one chosen,
    * and in Settings (pick) an entry that takes the size typed in its boxes. */
@@ -545,6 +550,13 @@ async function start(root) {
     if (k === 'sheetUnits') { setSheetUnits(v); renderReport(); }
     syncSettingsForm();
     if (say) print(say);
+  }
+  /** A whole set of settings at once (a sheet set-up file, sheet-setup-ui.js). Only its units and its rebar names and codes show outside the drawing windows. */
+  function takeSettings(next) {
+    ST.settings = next;
+    persistSettings();
+    setSheetUnits(next.sheetUnits);
+    renderProps(); renderReport(); syncSettingsForm();
   }
   /** Settings changed elsewhere (another tab, or before the dialog opened): take them, re-applying only what moved. */
   function reloadSettings() {
@@ -589,9 +601,10 @@ async function start(root) {
       else if (t.name === 'dcBars3d') { setSetting('bars3d', ['show', 'soft', 'hide'].includes(t.value) ? t.value : 'show', tr('app.set.bars3d.' + t.value)); applyBolts(); }
       else if (t.name === 'dcBolts') setSetting('bolts', t.checked, tr(t.checked ? 'app.set.bolts.on' : 'app.set.bolts.off'));
     });
-    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); });
+    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); ST.titleForm?.render(); });
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
+    ST.sheetSetup = mountSheetSetup({ dlg: settingsDlg, settings: () => ST.settings, take: takeSettings, download: (...a) => download(...a), print: (s) => print(s) });
   }
   window.addEventListener('storage', (e) => {
     if (e.key === SET_KEY) reloadSettings();
@@ -796,7 +809,7 @@ async function start(root) {
     btn('shop').disabled = !ST.built.parts.length;   // no selection needed: the dialog holds every part mark
     for (const b of ui.tools.querySelectorAll('[data-act^="tool:"]')) b.setAttribute('aria-pressed', String(b.dataset.act === 'tool:' + ST.tool));
     const steel = ST.built.parts.reduce((s, p) => s + p.weight, 0), bars = ST.schedule.rows.reduce((s, r) => s + r.totalWeight, 0);
-    ui.counts.textContent = tr('app.bar.counts', { parts: ST.built.parts.length, bolts: ST.built.bolts.length, steel: kg(steel) }) + (bars ? ' ' + tr('app.bar.counts.rebar', { rebar: kg(bars) }) : '');
+    ui.counts.textContent = tr('app.bar.counts', { parts: tr('app.count.parts', { n: ST.built.parts.length }), bolts: tr('app.count.bolts', { n: ST.built.bolts.length }), steel: kg(steel) }) + (bars ? ' ' + tr('app.bar.counts.rebar', { rebar: kg(bars) }) : '');
     if (ST.hidden.size) { const s = picked.filter((r) => ST.hidden.has(refKey(r))).length; ui.counts.textContent += ' · ' + tr(s ? 'app.hide.count.sel' : 'app.hide.count', { n: ST.hidden.count, s }); }   // a list can still select what is not seen
     window.ccSetDocTitle ? window.ccSetDocTitle(ST.model.state.name, ST.model.dirty) : (document.title = (ST.model.dirty ? '• ' : '') + ST.model.state.name + ' — DetailCraft | CadCraft');   // 2026-11-09: the shell's one title pattern
     ST.workspace?.refresh();
@@ -954,7 +967,7 @@ async function start(root) {
     if (r.kind === 'conn') { const c = ST.model.connection(r.id); return tr('app.ref.' + connKind(c), { id: c.id }); }
     if (r.kind === 'stair') { const x = ST.model.stair(r.id); return tr('app.ref.stair', { mark: (ST.marks.asmMark.get(r.id + '.stringerL') || ST.marks.asmMark.get(r.id + '.f1stringerL') || ''), rise: mm(x.rise), width: mm(x.width) }); }
     if (r.kind === 'picture') { const p = ST.model.picture(r.id), [w, h] = pictureSizeMm(p); return tr('pic.ref', { name: p.name || tr('pic.unnamed'), w: mm(w), h: mm(h) }); }
-    if (r.kind === 'rc') { const x = ST.model.state.rc.elements.find((q) => q.id === r.id), it = ST.rcb?.byId.get(r.id); return tr('rc.ref', { name: ST.rcb?.labels.get(r.id) || r.id, n: it ? it.res.groups.reduce((a, g) => a + g.count, 0) : 0, fails: it ? it.checks.filter((c) => c.status === 'fail').length : 0, kind: tr('rc.kind.' + x.kind) }); }
+    if (r.kind === 'rc') { const x = ST.model.state.rc.elements.find((q) => q.id === r.id), it = ST.rcb?.byId.get(r.id); return tr('rc.ref', { name: ST.rcb?.labels.get(r.id) || r.id, bars: it ? it.res.groups.reduce((a, g) => a + g.count, 0) : 0, n: it ? it.checks.filter((c) => c.status === 'fail').length : 0, kind: tr('rc.kind.' + x.kind) }); }
     if (r.kind === 'rchand') return barUi.describe(r.id);   // MW.1513
     if (r.kind === 'rcbar') { const b = ST.model.state.rc.loose.find((q) => q.id === r.id); return tr('rc.ref.loose', { bar: barLabel(b.bar, ST.settings.barNames), mark: b.mark || '—', host: b.host?.name || b.host?.cls || tr('rc.loose.nohost') }); }
     const f = ST.model.footing(r.id); return tr('app.ref.footing', { mark: ST.marks.footingMark.get(f.id) || '', l: mm(f.L), b: mm(f.B), h: mm(f.H) });
@@ -994,6 +1007,7 @@ async function start(root) {
     get clipRaw() { return ST.clipRaw; }, set clipRaw(v) { ST.clipRaw = v; },
     get clip() { return ST.clip; }, set clip(v) { ST.clip = v; },
     get model() { return ST.model; },
+    get built() { return ST.built; },
     get settings() { return ST.settings; },
     get tool() { return ST.tool; },
     get viewMode() { return ST.viewMode; },
@@ -1034,6 +1048,7 @@ async function start(root) {
     const s = ST.model.state;
     const focused = ui.name.ownerDocument.activeElement;   // the panel's own document: it may be in the panels window
     if (focused !== ui.name) ui.name.value = s.name;
+    ST.titleForm?.render();
     const inGrid = ui.gridForm.contains(focused);
     if (!inGrid) {
       ui.gx.value = s.grids.x.map((g) => g.label).join(' '); ui.gxs.value = spacingsOf(s.grids.x);
@@ -1171,6 +1186,7 @@ async function start(root) {
     if (edit(tr('app.undo.grids'), (tx) => tx.setGrids(g))) { print(tr('app.grids.done')); if (ST.view) { ST.view.fitted = false; ST.view.fit(); } }
   });
   ui.name.addEventListener('change', () => edit(tr('app.undo.rename-model'), (tx) => tx.setName(ui.name.value)));
+  ST.titleForm = mountTitleFields({ after: ui.name.closest('section'), model: () => ST.model, edit, labels: () => ST.settings.titleLabels, setLabels: (v) => setSetting('titleLabels', v) });
 
   // custom profiles
   const DIM_LABEL = { d: 'depth', bf: 'flange-width', tw: 'web', tf: 'flange', r: 'fillet', b: 'width', t: 'thickness', h: 'height', D: 'diameter' };   // app.dim.<name>
@@ -1217,11 +1233,12 @@ async function start(root) {
   /** A labeled field row pair for a .dc-props grid. */
   function field(label, input) { if (!input.id) input.id = 'dc-f' + (++ST.fid); return [el('label', { for: input.id }, label), input]; }
   // a number box reads arithmetic too (0.6 DF.3, numtext.js: 2*450, 4500/3): a text box, refusals say where they went wrong
+  // o.count: the box counts things, and refuses a fraction
   function numIn(value, onSet, o = {}) {
     const i = el('input', { type: 'text', className: 'dc-input dc-num', value: String(Math.round(value * 1000) / 1000), id: o.id, autocomplete: 'off', spellcheck: false });
     i.addEventListener('change', () => {
       if (i.value.trim() === '') { i.setAttribute('aria-invalid', 'true'); print(tr('app.num.bad')); return; }
-      const r = readNum(i.value);
+      const r = (o.count ? readCount : readNum)(i.value);
       if (!r.ok) { i.setAttribute('aria-invalid', 'true'); print(tr('calc.err.' + r.code, { pos: r.pos + 1, text: r.text })); return; }
       i.removeAttribute('aria-invalid');
       onSet(r.value);
@@ -1639,7 +1656,7 @@ async function start(root) {
   ST.dwgSet = null;
   const { makeDrawings, exportSet, openDrawings, openShop, drawList } = mountDrawings({
     ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm,
-    get settings() { return ST.settings; },
+    get settings() { return { ...ST.settings, office: blockFields(ST.settings.office, ST.model.state.titleFields) }; },   // the office's fields and the model's, for the title blocks
     get model() { return ST.model; },
     get built() { return ST.built; },
     get marks() { return ST.marks; },

@@ -120,12 +120,15 @@ export function spliceList(res) {
   return [...out.values()].sort((a, b) => a.mark.localeCompare(b.mark, 'en', { numeric: true }) || a.at[0] - b.at[0]);
 }
 
+/** The part rows cut from plate. Grating is a plate in the model, but bought to size: not one of them. */
+const plateRows = (built, marks) => marks.parts.filter((r) => { const p = built.byId.get(r.ids[0]); return r.type === 'plate' && p?.profile.kind === 'PL' && !p.bought; });
+
 /**
  * FX.852: the plates to cut, one row per plate mark (header first, total last): thickness, material, the blank (the plate's
  * box) and the true face area and weight. Plates are not nested, and grating is bought: [] when there are none.
  */
 export function plateCutTable(built, marks) {
-  const rows = marks.parts.filter((p) => p.type === 'plate' && built.byId.get(p.ids[0])?.profile.kind === 'PL' && !built.byId.get(p.ids[0]).bought);
+  const rows = plateRows(built, marks);
   if (!rows.length) return [];
   let count = 0, area = 0, weight = 0;
   const out = rows.map((r) => {
@@ -140,10 +143,10 @@ export function plateCutTable(built, marks) {
 
 /**
  * FX.1358: the plate blanks on sheets: one row per sheet with each blank's mark and its corner from the sheet's lower left
- * (header first). { table: [] when there are no plates, tooBig: [marks larger than the sheet], count }.
+ * (header first), of the same plates as plateCutTable. { table: [] when there are none, tooBig: [marks larger than the sheet], count }.
  */
 export function plateSheetTable(built, marks, { sheet = [3000, 1500], kerf = 3, trim = 0 } = {}) {
-  const plates = marks.parts.filter((p) => p.type === 'plate' && built.byId.get(p.ids[0])?.profile.kind === 'PL').map((r) => {
+  const plates = plateRows(built, marks).map((r) => {
     const p = built.byId.get(r.ids[0]);
     return { mark: r.mark, thickness: p.profile.t, material: p.material, w: p.length, h: p.profile.b, count: r.count };
   });

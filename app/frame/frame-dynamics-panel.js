@@ -60,6 +60,8 @@ export function dynamicsPanel(ui) {
   const dyn = () => cleanDyn(current().dyn) || cleanDyn({});
   const edit = (label, fn) => change(label, (x) => { const d = cleanDyn(x.dyn) || cleanDyn({}); fn(d); x.dyn = cleanDyn(d); });
   const input = (value, onchange, attrs = {}) => el('input', { type: 'text', inputMode: 'decimal', className: C.input + ' fa-factor', value: String(value), onchange: (e) => { const v = Number(String(e.target.value).replace(',', '.')); if (Number.isFinite(v)) onchange(v); else rerender(); }, ...attrs });
+  // a box that takes a whole number (mode numbers, steps): a fraction is refused, with words, and the box shows what it held
+  const count = (value, onchange, attrs) => input(value, (v) => { if (Number.isInteger(v)) return onchange(v); host.print(t('calc.err.count', { text: String(v) })); rerender(); }, attrs);
   const check = (on, onchange, label, attrs = {}) => el('label', { className: 'fa-live' }, el('input', { type: 'checkbox', checked: !!on, onchange: (e) => onchange(e.target.checked), ...attrs }), ' ', label);
   const f1 = (v, n = 1) => (Number.isFinite(v) ? v.toFixed(n) : '–');
   const warnNotes = (list) => (list || []).map((w) => note(t('frame.dyn.warn.' + w.code, { n: w.n ?? '', dirs: w.dirs ?? '', pct: w.pct ?? '' }), { className: C.note + ' fa-warn' }));
@@ -245,7 +247,7 @@ export function dynamicsPanel(ui) {
       field(t('frame.dyn.f-tmethod'), sel(x.method, [['modal', t('frame.dyn.tm-modal')], ['direct', t('frame.dyn.tm-direct')]], (v) => edit(t('frame.dyn.undo'), (y) => { y.th.method = v; }), { 'data-fa-th-method': '' })),
       field(t('frame.dyn.f-damp'), sel(x.damping.kind, [['modal', t('frame.dyn.dm-modal')], ['rayleigh', t('frame.dyn.dm-rayleigh')]], (v) => edit(t('frame.dyn.undo'), (y) => { y.th.damping.kind = v; }), { 'data-fa-th-damp': '' })),
       field(t('frame.dyn.f-xi'), input(x.damping.xi * 100, (v) => edit(t('frame.dyn.undo'), (y) => { y.th.damping.xi = v / 100; }), { 'data-fa-th-xi': '' })),
-      x.damping.kind === 'rayleigh' ? field(t('frame.dyn.f-rmodes'), el('span', {}, input(x.damping.modes[0], (v) => edit(t('frame.dyn.undo'), (y) => { y.th.damping.modes[0] = v; }), { 'data-fa-th-r1': '' }), ' ', input(x.damping.modes[1], (v) => edit(t('frame.dyn.undo'), (y) => { y.th.damping.modes[1] = v; }), { 'data-fa-th-r2': '' }))) : null,
+      x.damping.kind === 'rayleigh' ? field(t('frame.dyn.f-rmodes'), el('span', {}, count(x.damping.modes[0], (v) => edit(t('frame.dyn.undo'), (y) => { y.th.damping.modes[0] = v; }), { 'data-fa-th-r1': '' }), ' ', count(x.damping.modes[1], (v) => edit(t('frame.dyn.undo'), (y) => { y.th.damping.modes[1] = v; }), { 'data-fa-th-r2': '' }))) : null,
       field(t('frame.dyn.f-step'), input(x.h, (v) => edit(t('frame.dyn.undo'), (y) => { y.th.h = v; }), { 'data-fa-th-step': '' })),
       field(t('frame.dyn.f-tail'), input(x.tail, (v) => edit(t('frame.dyn.undo'), (y) => { y.th.tail = v; }), { 'data-fa-th-tail': '' }))));
     if (x.method === 'direct' && x.damping.kind === 'modal') out.push(note(t('frame.dyn.direct-note')));
@@ -301,7 +303,7 @@ export function dynamicsPanel(ui) {
       field(t('frame.dyn.f-fy'), input(p.fy, (v) => edit(t('frame.dyn.undo'), (y) => { y.push.fy = v; }), { 'data-fa-ps-fy': '' })),
       field(t('frame.dyn.f-r'), input(p.r * 100, (v) => edit(t('frame.dyn.undo'), (y) => { y.push.r = v / 100; }), { 'data-fa-ps-r': '' })),
       field(t('frame.dyn.f-target', { u: mark }), input(p.target, (v) => edit(t('frame.dyn.undo'), (y) => { y.push.target = v; }), { 'data-fa-ps-target': '' })),
-      field(t('frame.dyn.f-steps'), input(p.steps, (v) => edit(t('frame.dyn.undo'), (y) => { y.push.steps = v; }), { 'data-fa-ps-steps': '' })),
+      field(t('frame.dyn.f-steps'), count(p.steps, (v) => edit(t('frame.dyn.undo'), (y) => { y.push.steps = v; }), { 'data-fa-ps-steps': '' })),
       field(t('frame.dyn.f-gravity'), sel(p.gravity, [['', t('frame.dyn.g-none')], ...a.combos.map((c) => [c.id, c.name])], (v) => edit(t('frame.dyn.undo'), (y) => { y.push.gravity = v; }), { 'data-fa-ps-gravity': '' })),
       check(p.pdelta, (on) => edit(t('frame.dyn.undo'), (y) => { y.push.pdelta = on; }), t('frame.dyn.f-pdelta'), { 'data-fa-ps-pdelta': '' })));
     if (fyDefault() !== 355) out.push(note(t('frame.dyn.fy-note', { fy: fyDefault() })));

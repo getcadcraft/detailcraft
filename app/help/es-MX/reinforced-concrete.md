@@ -40,7 +40,7 @@ Seleccione el elemento (en la vista o por su nombre en la pestaña {{ui:Concreto
 | Losa | Espesor, tamaño, superior, recubrimientos; malla inferior y malla superior en cada dirección (tamaño y separación) o hojas de malla electrosoldada en cualquiera de las dos capas; barras en U alrededor de los bordes; refuerzos de abertura; vanos |
 | Muro | Espesor, recubrimiento, una o dos capas, barras horizontales y verticales (u hojas de malla electrosoldada en la cara cercana o lejana), barras en U en los extremos, barras verticales traslapadas arriba o no, refuerzos de abertura, vanos |
 
-Cada cambio es un paso de deshacer. Un cambio que no se puede construir se rechaza y la barra de estado indica por qué, por ejemplo: «El vano no cabe dentro del elemento con su recubrimiento».
+Cada cambio es un paso de deshacer. Un cambio que no se puede construir se rechaza y la barra de estado indica por qué, por ejemplo: «El vano no cabe dentro del elemento con su recubrimiento». En la rotación de una columna, la parte superior de una losa y la posición y el tamaño de un vano, un número fuera del rango se rechaza con el nombre de su casilla y el rango, por ejemplo: «Ancho (mm): escriba un número de 50 a 100000».
 
 Los estribos y amarres son cerrados, con ambos ganchos en una misma esquina; la separación menor cubre al menos la longitud de la zona extrema que usted escribe. Las barras de una viga entran en la columna de concreto en sus extremos hasta la cara lejana de la columna menos el recubrimiento; donde no hay columna, indique la {{ui:Longitud de apoyo al inicio (mm)}} y la del final.
 

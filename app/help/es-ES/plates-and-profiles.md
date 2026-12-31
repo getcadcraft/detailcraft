@@ -18,6 +18,8 @@ El nombre de perfil de la placa se escribe `PL<espesor>x<ancho>`, por ejemplo PL
 
 Para cambiar el tamaño de una placa colocada, selecciónela y cambie {{ui:Espesor (mm)}} o {{ui:Ancho (mm)}}. Para cualquier otra forma, consulte [Chapas de cualquier forma](topic:shaped-plates).
 
+Una placa puede tener hasta 500 mm de espesor y 5000 mm de ancho. Una medida fuera de esos límites, o 0, se rechaza: la barra de estado indica la medida y su intervalo, por ejemplo "Ancho de la placa debe estar entre 1 y 5000 mm.", y la placa queda como estaba.
+
 Las placas que usted coloca son piezas independientes (marca p, conjunto P). Las placas de extremo y las placas base que crean las conexiones también son placas, pero se cambian a través de su conexión; consulte [Placas de extremo](topic:end-plates).
 
 ## Plegar una placa

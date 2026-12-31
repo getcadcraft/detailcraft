@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "moodeelku waa madhan yahay",
   "app.bar.select-none": "Ka saar doorasho dhammaan (Esc)",
   "app.bar.select-none.why": "wax lama doortay",
-  "app.bar.counts": "{parts} qayb · {bolts} boolo · bir {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · bir {steel} kg",
+  "app.count.parts": {
+    "other": "{n} qayb"
+  },
+  "app.count.bolts": {
+    "other": "{n} boolo"
+  },
   "app.bar.counts.rebar": "· birta dhismaha {rebar} kg",
   "app.tool.how.beam": "Riix laba isgoyska shabakadda si aad biimka u samayso.",
   "app.tool.how.brace": "Riix labada dhamaad ee dhiiradda (Muuqaal dhinac ayaa tan fudud gareeya).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} meelood."
   },
-  "sheet.holes": "{n} god Ø{d} ee {mark}.",
+  "sheet.holes": {
+    "other": "{n} god Ø{d} ee {mark}."
+  },
   "sheet.holes.each": "{n} god Ø{d} ee {mark} kasta.",
   "sheet.dims-from": "Cabbirada waxay ka bilaabmaan bilowga isku-dhiska (dhamaadka bidix ee muuqaalka hore).",
   "prof.source.param": "Parametric (ka soo baxa cabbirradiisa)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Xarriiqyada iyo goynteeda",
   "nest.summary": "Soo koobid",
   "nest.note": "Biimada, tiirarka, xidhaha iyo stringer-yada waxaa loo gooyaa calaamadda qaybta, iyadoo laga jaraa xadhaa cabbir kasta iyo alaab kasta: qaybaha ugu dheer marka hore, ku dhig xadhaha ugu horeeya ee ay ku habboonaadaan, kadibna xadhig kasta waa la iibsadaa dherer kaydka ugu gaaban oo ku filan gooyntiisa. Goyn kasta waxay qaadataa kerfka; xadhig kasta wuxuu lumiyaa qaybta dhamaadka. Hoos ka hadhay oo ugu yaraan dhererka la hayo ayaa kaydka dib loogu celinayaa; kuwa ka gaaban waa qashin. Saxanada waxaa laga jaraa xaashi, waxaana lagu qaabeeyaa hoose.",
-  "cons.prob.access": "Xidhiidh {conn}: {n} boolt ma la adkayn karo dhinaca {side}: {part} wuxuu ka fog yahay boolta {free} mm, socket-na wuxuu u baahan yahay {need} mm.",
+  "cons.prob.access": {
+    "other": "Xidhiidh {conn}: {n} boolt ma la adkayn karo dhinaca {side}: {part} wuxuu ka fog yahay boolta {free} mm, socket-na wuxuu u baahan yahay {need} mm."
+  },
   "cons.prob.bolts": "Xidhiidh {conn}: boolalka {spacing} mm u dhexeeya ayaa aad ugu dhow socket-ka oo ha taabanin kan xiga ({need} mm ayaa loo baahan yahay boolalka {d} mm).",
-  "cons.prob.weld": "{n} xidhiidh ({conns}): xuddunta lulka {size} mm ee biraha {t} mm waa ka baxsan {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} xidhiidh ({conns}): xuddunta lulka {size} mm ee biraha {t} mm waa ka baxsan {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Xubinta {member}: dhamaadka sare ee furan ee tuubo godan ayaa roobka gudaha u galinaysa. Xidh ama siiso dhuumo, ama tuubada xir.",
   "problems.src.constructability": "Dhisme-karnaan",
   "cons.prob.water-closed": "Xubinta {member}: tuubo godan oo labada dhamaadka laga xiray waxay u baahan tahay god hawo-galin iyo god dhuumo, sida galvanizing-ka kulaylka iyo cadaadiska ay weydiiyaan.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Sagxad shub",
   "rc.kind.wall": "Darbi shub ah",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} bir, {fails} dhibaato.",
+  "rc.ref": {
+    "other": "{name}: {bars} bir, {n} dhibaato."
+  },
   "rc.ref.loose": "Bir {bar}, calaamad {mark}, oo laga akhriyay fayl (ku jirta {host}).",
   "rc.props.loose": "Bir laga akhriyay fayl",
   "rc.add.title": "Ku dar gridka",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Dhammaan xaashida PDF ahaan",
   "rc.sheets.pdf-title": "{name}: birgelin",
   "rc.sheets.file": "birgelin",
-  "rc.sheets.saved": "{n} xaashi oo birgelin ah ayaa loo kaydiyay PDF ahaan.",
+  "rc.sheets.saved": {
+    "other": "{n} xaashi oo birgelin ah ayaa loo kaydiyay PDF ahaan."
+  },
   "rc.sheet.title": "birgelin",
   "rc.sheet.sub": "{kind}, faahfaahin ilaa {code}. Injineer ayaa hubin doona.",
   "rc.sheet.view.elevation": "Muuqaal dhinac {scale}",

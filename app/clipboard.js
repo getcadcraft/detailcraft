@@ -191,10 +191,3 @@ export function clipSegments(clip) {
   for (const h of clip.hand || []) { const q = h.set ? h.set.path : [h.frame.o, add(h.frame.o, h.frame.x.map((v) => v * (h.dims.A || 500)))]; for (let i = 1; i < q.length; i++) segs.push([rel(q[i - 1]), rel(q[i])]); }
   return segs;
 }
-
-/** Members already in the model that the pasted ones would sit exactly on (same profile, same ends). */
-export function overlaps(state, clip, offset) {
-  const key = (m, o) => m.profile + '|' + [...add(m.start, o), ...add(m.end, o)].map((v) => Math.round(v)).join(',');
-  const have = new Set(state.members.map((m) => key(m, [0, 0, 0])));
-  return clip.members.filter((m) => have.has(key(m, offset))).length;
-}

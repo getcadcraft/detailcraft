@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "模型為空",
   "app.bar.select-none": "取消全部選取（Esc）",
   "app.bar.select-none.why": "未選取任何內容",
-  "app.bar.counts": "{parts} 個零件 · {bolts} 根螺栓 · 鋼材 {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · 鋼材 {steel} kg",
+  "app.count.parts": {
+    "other": "{n} 個零件"
+  },
+  "app.count.bolts": {
+    "other": "{n} 根螺栓"
+  },
   "app.bar.counts.rebar": "· 鋼筋 {rebar} kg",
   "app.tool.how.beam": "點按兩個格線交點以放置樑。",
   "app.tool.how.brace": "點按斜撐的兩端（在立面中較容易操作）。",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}，共 {n} 處。"
   },
-  "sheet.holes": "{mark} 上有 {n} 個 Ø{d} 孔。",
+  "sheet.holes": {
+    "other": "{mark} 上有 {n} 個 Ø{d} 孔。"
+  },
   "sheet.holes.each": "每個 {mark} 上有 {n} 個 Ø{d} 孔。",
   "sheet.dims-from": "尺寸自組合件的起點（正視圖的左端）量起。",
   "prof.source.param": "參數化（依其尺寸）",
@@ -1807,9 +1815,13 @@
   "nest.bars": "各料與其切割",
   "nest.summary": "摘要",
   "nest.note": "梁、柱、斜撐與斜梁依構件編號，從各斷面及材質的棒材下料：最長的件先放入能容納的第一根棒材，再依需要買進能滿足切割的最短定尺長度。每次切割扣除鋸縫，每根棒材扣除端切量。剩料若不小於保留長度則回庫，較短者作廢料。鋼板自板材切割，並排於下方。",
-  "cons.prob.access": "連接{conn}：有{n}個螺栓無法從{side}側鎖緊：{part}距螺栓{free} mm，而套筒需要{need} mm。",
+  "cons.prob.access": {
+    "other": "連接{conn}：有{n}個螺栓無法從{side}側鎖緊：{part}距螺栓{free} mm，而套筒需要{need} mm。"
+  },
   "cons.prob.bolts": "連接{conn}：間距{spacing} mm的螺栓太近，套在其中一個上的套筒會碰到下一個（{d} mm螺栓需要{need} mm）。",
-  "cons.prob.weld": "{n}個連接（{conns}）：{t} mm材料上的{size} mm角銲超出{limit} mm（AISC 360-16 {which}）。",
+  "cons.prob.weld": {
+    "other": "{n}個連接（{conns}）：{t} mm材料上的{size} mm角銲超出{limit} mm（AISC 360-16 {which}）。"
+  },
   "cons.prob.water": "構件{member}：中空斷面敞開的上端會讓雨水流入。請加蓋或設置排水孔，或封閉管端。",
   "problems.src.constructability": "可施工性",
   "cons.prob.water-closed": "構件{member}：兩端封閉的中空斷面需要通氣孔與排水孔，熱浸鍍鋅與受熱產生的壓力都有此要求。",
@@ -3569,7 +3581,9 @@
   "rc.kind.slab": "樓板",
   "rc.kind.wall": "牆",
   "rc.label": "{kind}{n}",
-  "rc.ref": "{name}：{n}根鋼筋，{fails}項問題。",
+  "rc.ref": {
+    "other": "{name}：{bars}根鋼筋，{n}項問題。"
+  },
   "rc.ref.loose": "鋼筋{bar}，編號{mark}，由檔案讀取（位於{host}）。",
   "rc.props.loose": "由檔案讀取的鋼筋",
   "rc.add.title": "依格線新增",
@@ -3894,7 +3908,9 @@
   "rc.sheets.pdf-all": "將所有圖紙輸出為 PDF",
   "rc.sheets.pdf-title": "{name}：鋼筋",
   "rc.sheets.file": "鋼筋",
-  "rc.sheets.saved": "已將 {n} 張鋼筋圖紙儲存為 PDF。",
+  "rc.sheets.saved": {
+    "other": "已將 {n} 張鋼筋圖紙儲存為 PDF。"
+  },
   "rc.sheet.title": "鋼筋",
   "rc.sheet.sub": "{kind}，依{code}詳細配置。供工程師檢核。",
   "rc.sheet.view.elevation": "立面圖 {scale}",

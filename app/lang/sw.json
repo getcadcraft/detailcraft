@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "modeli ni tupu",
   "app.bar.select-none": "Usichague chochote (Esc)",
   "app.bar.select-none.why": "hakuna kilichochaguliwa",
-  "app.bar.counts": "{parts} sehemu · {bolts} bolti · chuma {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · chuma {steel} kg",
+  "app.count.parts": {
+    "other": "{n} sehemu"
+  },
+  "app.count.bolts": {
+    "other": "{n} bolti"
+  },
   "app.bar.counts.rebar": "· fimbo za chuma {rebar} kg",
   "app.tool.how.beam": "Bofya makutano mawili ya gridi kwa ajili ya boriti.",
   "app.tool.how.brace": "Bofya ncha mbili za mshikio (Mwinuko hurahisisha hili).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, maeneo {n}."
   },
-  "sheet.holes": "Matundu {n} ya Ø{d} kwenye {mark}.",
+  "sheet.holes": {
+    "other": "Matundu {n} ya Ø{d} kwenye {mark}."
+  },
   "sheet.holes.each": "Matundu {n} ya Ø{d} kwenye kila {mark}.",
   "sheet.dims-from": "Vipimo vinatokana na mwanzo wa mkusanyiko (ncha ya kushoto ya mwonekano wa mbele).",
   "prof.source.param": "Parametriki (kutoka vipimo vyake)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Vijiti na kupunguzwa kwake",
   "nest.summary": "Muhtasari",
   "nest.note": "Mihimili, nguzo, mabano na vibao kwa alama ya kipengele, vikikatwa kutoka kwenye baa za kila wasifu na nyenzo: vipande virefu kwanza kwenye baa ya kwanza wanapotoshea, kisha kila baa inanunuliwa kama urefu mfupi zaidi wa hisa unaotosha vikato vyake. Kila kikato kinachukua pengo la msumeno; kila baa inapoteza ukingo wa mwisho. Mabaki yenye angalau urefu wa kuhifadhi yanarudi kwenye hisa; mafupi zaidi ni chakavu. Bamba zinakatwa kutoka karatasi na kupangwa hapa chini.",
-  "cons.prob.access": "Muunganiko {conn}: bolti {n} haziwezi kukazwa kutoka upande wa {side}: {part} iko umbali wa {free} mm kutoka bolti, na soketi inahitaji {need} mm.",
+  "cons.prob.access": {
+    "other": "Muunganiko {conn}: bolti {n} haziwezi kukazwa kutoka upande wa {side}: {part} iko umbali wa {free} mm kutoka bolti, na soketi inahitaji {need} mm."
+  },
   "cons.prob.bolts": "Muunganiko {conn}: bolti zilizo umbali wa {spacing} mm ni karibu mno kwa soketi kutogusa iliyo karibu (inahitajika {need} mm kwa bolti za {d} mm).",
-  "cons.prob.weld": "Miunganiko {n} ({conns}): weld ya kona ya {size} mm kwenye nyenzo ya {t} mm iko nje ya {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Miunganiko {n} ({conns}): weld ya kona ya {size} mm kwenye nyenzo ya {t} mm iko nje ya {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Mwanachama {member}: ncha wazi ya juu ya sehemu tupu inaruhusu mvua kuingia. Ifunike au iwekee tundu la kutolea maji, au funga bomba.",
   "problems.src.constructability": "Uwezekano wa ujenzi",
   "cons.prob.water-closed": "Mwanachama {member}: sehemu tupu iliyofungwa pande zote mbili inahitaji tundu la hewa na tundu la kutolea maji, kama mabati ya moto na shinikizo la joto vinavyodai.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Bamba",
   "rc.kind.wall": "Ukuta",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: nondo {n}, matatizo {fails}.",
+  "rc.ref": {
+    "other": "{name}: nondo {bars}, matatizo {n}."
+  },
   "rc.ref.loose": "Nondo {bar}, alama {mark}, zilisomwa kutoka faili (katika {host}).",
   "rc.props.loose": "Nondo zilizosomwa kutoka faili",
   "rc.add.title": "Ongeza kwa gridi",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Karatasi zote kama PDF",
   "rc.sheets.pdf-title": "{name}: uimarishaji",
   "rc.sheets.file": "uimarishaji",
-  "rc.sheets.saved": "Karatasi {n} za uimarishaji zimehifadhiwa kama PDF.",
+  "rc.sheets.saved": {
+    "other": "Karatasi {n} za uimarishaji zimehifadhiwa kama PDF."
+  },
   "rc.sheet.title": "uimarishaji",
   "rc.sheet.sub": "{kind}, imechorwa kulingana na {code}. Kwa ukaguzi wa mhandisi.",
   "rc.sheet.view.elevation": "Mwinuko {scale}",

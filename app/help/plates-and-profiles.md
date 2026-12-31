@@ -19,6 +19,8 @@ The plate's profile name is written `PL<thickness>x<width>`, for example PL20x20
 
 To resize a placed plate, select it and change {{ui:Thickness (mm)}} or {{ui:Width (mm)}}. For any other shape, see [Plates of any shape](topic:shaped-plates).
 
+A plate can be up to 500 mm thick and 5000 mm wide. A size outside that, or 0, is refused: the status bar names the size and its range, for example "Plate width must be 1–5000 mm.", and the plate stays as it was.
+
 Plates you place are parts of their own (mark p, assembly P). End plates and base plates made by connections are plates too, but you change them through their connection; see [End plates](topic:end-plates).
 
 ## Bend a plate

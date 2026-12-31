@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "el model és buit",
   "app.bar.select-none": "Neteja la selecció (Esc)",
   "app.bar.select-none.why": "no hi ha res seleccionat",
-  "app.bar.counts": "{parts} peces · {bolts} cargols · acer {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · acer {steel} kg",
+  "app.count.parts": {
+    "one": "{n} peça",
+    "other": "{n} peces"
+  },
+  "app.count.bolts": {
+    "one": "{n} cargol",
+    "other": "{n} cargols"
+  },
   "app.bar.counts.rebar": "· armadura {rebar} kg",
   "app.tool.how.beam": "Feu clic en dues interseccions de la quadrícula per a la biga.",
   "app.tool.how.brace": "Feu clic als dos extrems del reforç diagonal (l'alçat ho facilita).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} llocs."
   },
-  "sheet.holes": "{n} forats Ø{d} a {mark}.",
+  "sheet.holes": {
+    "one": "{n} forat Ø{d} a {mark}.",
+    "other": "{n} forats Ø{d} a {mark}."
+  },
   "sheet.holes.each": "{n} forats Ø{d} a cadascun de {mark}.",
   "sheet.dims-from": "Cotes des de l'inici del conjunt (l'extrem esquerre de la vista de davant).",
   "prof.source.param": "Paramètric (segons les seves dimensions)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Barres i els seus talls",
   "nest.summary": "Resum",
   "nest.note": "Bigues, pilars, riostres i llargers per marca de peça, tallats de barres de cada perfil i material: les peces més llargues primer, a la primera barra on encaixen, i després cada barra es compra com la longitud d'estoc més curta que admet els seus talls. Cada tall pren el gruix de serra; cada barra perd el retall de vora. Una sobra d'almenys la longitud de reserva torna a l'estoc; si és més curta, és ferralla. Les plaques es tallen de planxa i es disposen a sota.",
-  "cons.prob.access": "Connexió {conn}: {n} cargols no es poden estrènyer des del costat {side}: {part} és a {free} mm del cargol i una clau de cubs necessita {need} mm.",
+  "cons.prob.access": {
+    "one": "Connexió {conn}: {n} cargol no es pot estrènyer des del costat {side}: {part} és a {free} mm del cargol i una clau de cubs necessita {need} mm.",
+    "other": "Connexió {conn}: {n} cargols no es poden estrènyer des del costat {side}: {part} és a {free} mm del cargol i una clau de cubs necessita {need} mm."
+  },
   "cons.prob.bolts": "Connexió {conn}: els cargols separats {spacing} mm són massa a prop perquè una clau de cubs sobre un no toqui el següent ({need} mm calen per als cargols de {d} mm).",
-  "cons.prob.weld": "{n} connexions ({conns}): una soldadura de cordó de {size} mm sobre material de {t} mm és fora de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} connexió ({conns}): una soldadura de cordó de {size} mm sobre material de {t} mm és fora de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} connexions ({conns}): una soldadura de cordó de {size} mm sobre material de {t} mm és fora de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Barra {member}: un extrem superior obert d'una secció buida deixa entrar la pluja. Tapeu-lo o doneu-li un desguàs, o tanqueu el tub.",
   "problems.src.constructability": "Constructibilitat",
   "cons.prob.water-closed": "Barra {member}: una secció buida tancada pels dos extrems necessita una ventilació i un forat de desguàs, tal com ho demanen la galvanització en calent i la pressió de l'escalfament.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Llosa",
   "rc.kind.wall": "Mur",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} barres, {fails} problemes.",
+  "rc.ref": {
+    "one": "{name}: {bars} barres, {n} problema.",
+    "other": "{name}: {bars} barres, {n} problemes."
+  },
   "rc.ref.loose": "Barra {bar}, marca {mark}, llegida d'un fitxer (a {host}).",
   "rc.props.loose": "Barra llegida d'un fitxer",
   "rc.add.title": "Afegeix per quadrícula",
@@ -3955,7 +3975,10 @@
   "rc.sheets.pdf-all": "Tots els fulls en PDF",
   "rc.sheets.pdf-title": "{name}: armadura",
   "rc.sheets.file": "armadura",
-  "rc.sheets.saved": "{n} fulls d'armadura desats en PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} full d'armadura desat en PDF.",
+    "other": "{n} fulls d'armadura desats en PDF."
+  },
   "rc.sheet.title": "armadura",
   "rc.sheet.sub": "{kind}, detallat segons {code}. Per a la revisió d'un enginyer.",
   "rc.sheet.view.elevation": "Alçat {scale}",

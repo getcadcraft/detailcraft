@@ -3,6 +3,7 @@
 /**
  * test-detailcraft-plate-size.mjs — a connection's plate is a profile PL<thickness>x<width>, up to 500 by 5000 mm (profiles.js). A size
  * that is no plate is refused where it is typed, and a model that holds one (a file saved before) still builds: only that connection is left out.
+ * A plate drawn by hand is such a profile too: a size it cannot have is refused by the name of the size, with its range.
  *   node bin/test-detailcraft-plate-size.mjs [--build dev]
  */
 import path from 'node:path';
@@ -173,6 +174,45 @@ for (const [name, k] of [['endplate', 'width'], ['endplate', 'tp'], ['baseplate'
     if (refused) ok(status === 'Plate width must be 1–5000 mm.' && now === 115, 'a template with a plate width of 0: the reason stays on the status line', status + ' / ' + now);
     else ok(now === 150 && /T/.test(status) && !/must be/.test(status), 'a good template is still applied and reported', status + ' / ' + now);
   }
+
+  // ---- a plate drawn by hand: its own boxes, the boxes for several plates and the Plate tool say which size is wrong, and its range ----
+  const { mountMemberProps } = await load('member-props-ui.js'), { mountManyProps } = await load('many-props-ui.js'), { mountPlace } = await load('place-ui.js');
+  const W = 'Plate width must be 1–5000 mm.', H = 'Plate thickness must be 1–500 mm.';
+  const m = new Md.Model(Md.starterState('Plate'));
+  let ids, status = '';
+  m.change('plates', (tx) => { ids = [0, 1000].map((y) => tx.addMember({ type: 'plate', profile: 'PL20x200', start: [0, y, 0], end: [500, y, 0] })); });
+  const ST = { model: m, tool: 'plate', built: build(m.state), marks: { partMark: new Map(), asmMark: new Map(), asmOf: new Map() } };
+  let boxes = {};
+  const none = () => [], print = (x) => { status = x; };
+  const ctx = { ST, print, edit: (label, fn) => { try { const r = m.change(label, fn); return r === undefined ? true : r; } catch (e) { print(e.message); return null; } },
+    field: (label, node) => { boxes[label] = node.set; return [node]; }, numIn: (value, set) => Object.assign(new Node(), { value, set, classList: { add() {} } }), textIn: () => new Node(), selectIn: () => Object.assign(new Node(), { classList: { add() {} } }),
+    phaseField: none, profileOptions: none, materialOptions: none, positionOptions: [], xfBlock: none, plateUi: { assemblyProps: none, outlineProps: none }, r1: (v) => v, kg: (v) => v, mm: (v) => v };
+  const type = (label, v, draw) => { boxes = {}; status = ''; draw(); boxes[label](v); return status; };
+  const one = () => mountMemberProps(ctx).memberProps(m.member(ids[0])), many = () => mountManyProps(ctx).manyEditor(ids);
+  const was = JSON.stringify(m.state), steps = m.undoStack.length;
+  for (const [t, w, draw] of [['Thickness (mm)', 'Width (mm)', one], ['Plate thickness (mm)', 'Plate width (mm)', many]]) {
+    for (const v of [0, 0.001, -5, 5000.01, 6000]) { const said = type(w, v, draw); ok(said === W, `${w} = ${v} is refused with its range`, said); }
+    for (const v of [0, 0.001, -5, 500.01, 6000]) { const said = type(t, v, draw); ok(said === H, `${t} = ${v} is refused with its range`, said); }
+  }
+  ok(JSON.stringify(m.state) === was && m.undoStack.length === steps, 'nothing changed, no undo step');
+  for (const [label, v, profile] of [['Width (mm)', 5000, 'PL20x5000'], ['Width (mm)', 1, 'PL20x1'], ['Thickness (mm)', 500, 'PL500x1'], ['Thickness (mm)', 0.5, 'PL0.5x1']]) {
+    const said = type(label, v, one);
+    ok(said === '' && m.member(ids[0]).profile === profile, `${label} = ${v} is taken`, said || m.member(ids[0]).profile);
+  }
+  ok(type('Width (mm)', 6000, one) === W, 'only the size that is wrong is named: the thickness of 0.5 stays');
+
+  const place = (t, w) => { status = ''; mountPlace({ ST, print, edit: ctx.edit, opts: { plate: { t, w, material: 'A36', position: 'middle', rotation: 0 } }, setTool() {} }).placeLine([0, 5000, 0], [3000, 5000, 0]); return status; };
+  const count = m.state.members.length;
+  for (const [t, w, want] of [[20, 0, W], [20, 6000, W], [0, 200, H], [600, 200, H], [0, 0, H + ' ' + W]]) { const said = place(t, w); ok(said === want, `the Plate tool with ${t} x ${w}`, said); }
+  ok(m.state.members.length === count, 'no plate was placed');
+  ok(!/must be/.test(place(20, 300)) && m.state.members.length === count + 1, 'a good size is still placed', status);
+
+  // a shape drawn point by point has no width box: the words of its outline; its thickness has one
+  const shape = (profile, w) => refusal(() => m.change('shape', (tx) => tx.addMember({ type: 'plate', profile, start: [0, 0, 0], end: [9000, 0, 0], outline: { pts: [[0, -w / 2], [9000, -w / 2], [0, w / 2]] } })));
+  ok(shape('PL12x6000', 6000) === 'The plate is out of range: at most 5000 mm across and 500 mm thick.', 'a drawn shape too wide', String(shape('PL12x6000', 6000)));
+  ok(shape('PL0x3000', 3000) === H && shape('PL12x3000', 3000) === null, 'a drawn shape without thickness', String(shape('PL0x3000', 3000)));
+  // a name that is no plate's is still unknown
+  for (const name of ['W99x1', 'PL20', 'PL20x', 'PL20x200x5', 'PLATE']) { const said = refusal(() => m.change('p', (tx) => tx.updateMember(ids[0], { profile: name }))); ok(said === `Unknown profile "${name}".`, name + ' is an unknown profile', String(said)); }
   delete globalThis.document;
 }
 

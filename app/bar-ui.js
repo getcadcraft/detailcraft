@@ -332,7 +332,7 @@ export function mountBarUi(ctx) {
   const ruleRows = (rule, change) => {
     const k = rule.kind, out = [...field(tr('rc.rule.by'), selectIn([['max', tr('rc.rule.max')], ['fixed', tr('rc.rule.fixed')], ['nAt', tr('rc.rule.nat')], ['clear', tr('rc.rule.clear')], ...(k === 'at' ? [['at', tw('rc.rule.at')]] : [])], k, (v) => change({ kind: v }), { id: 'dc-hand-rule' }))];
     if (k === 'max' || k === 'nAt') out.push(...field(tr('rc.f.s'), numIn(rule.s ?? opts.hand.rule.s, (v) => change({ s: v }), { id: 'dc-hand-s' })));
-    if (k === 'fixed' || k === 'nAt') out.push(...field(tr('rc.rule.n'), numIn(rule.n ?? opts.hand.rule.n, (v) => change({ n: Math.round(v) }), { id: 'dc-hand-n' })));
+    if (k === 'fixed' || k === 'nAt') out.push(...field(tr('rc.rule.n'), numIn(rule.n ?? opts.hand.rule.n, (v) => change({ n: v }), { id: 'dc-hand-n', count: true })));
     if (k === 'clear') out.push(...field(tr('rc.rule.g'), numIn(rule.g ?? opts.hand.rule.g, (v) => change({ g: v }), { id: 'dc-hand-g' })));
     return out;
   };
@@ -531,8 +531,8 @@ export function mountBarUi(ctx) {
     const go = () => {
       let k = null;
       if (place.value.trim()) { const v = readNum(place.value.trim()); if (v.ok) k = barAtPlace(rec(r.id), BARS.get(r.bar), v.value); }
-      else { const v = readNum(num.value.trim()); if (v.ok) k = Math.round(v.value) - 1; }
-      if (!(k >= 1 && k < n)) { print(tw('rc.hand.err.split-at', { n })); return; }
+      else { const v = readNum(num.value.trim()); if (v.ok) k = v.value - 1; }
+      if (!(Number.isInteger(k) && k >= 1 && k < n)) { print(tw('rc.hand.err.split-at', { n })); return; }   // a bar's number: 2.5 is none
       split(r.id, k);
     };
     const p = el('div', { className: 'dc-props', dataset: { handSplitForm: '' } });

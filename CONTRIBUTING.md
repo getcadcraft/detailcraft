@@ -49,9 +49,11 @@ open-source apps for CAD and BIM work, each in its own repository. It is early: 
 ## Languages
 
 `app/lang/en.json` is the source; a translation is `app/lang/<locale>.json` with the same keys and the same `{fills}`
-(plural forms by CLDR: `{"one": …, "other": …}` and whatever your language needs). Help topics translate one file at a
-time into `app/help/<locale>/<topic>.md`, with `from: <8 hex>` naming the English text they translate (the help build
-prints it). Try your work with `?lang=<locale>`; `?lang=en-XA` shows text that skipped the language files.
+(plural forms by CLDR: `{"one": …, "other": …}` and whatever your language needs). Write `{n}` in "one" too, not a 1: many
+languages use that form for 21 or for 0 as well, and a text a language does not have yet is shown in English by that
+language's rules. Words that are right for exactly one go under `"=1"`. Help topics translate one file at a time into
+`app/help/<locale>/<topic>.md`, with `from: <8 hex>` naming the English text they translate (the help build prints it).
+Try your work with `?lang=<locale>`; `?lang=en-XA` shows text that skipped the language files.
 
 ## Design notes named in comments
 

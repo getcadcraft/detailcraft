@@ -5,25 +5,25 @@
   "tool.select.how": "Cliquez une pièce pour la sélectionner ; Maj+clic ajoute ou retire. Glissez une fenêtre en Plan ou en Élévation (Maj+glissement en 3D) : vers la droite prend ce qui est entièrement dedans, vers la gauche ce qu'elle touche.",
   "sel.window.none": "Rien n'est entièrement dans la fenêtre. Glissez vers la gauche pour une fenêtre de croisement : elle prend ce qu'elle touche.",
   "sel.window.got": {
-    "one": "1 élément entièrement dans la fenêtre sélectionné.",
+    "one": "{n} élément entièrement dans la fenêtre sélectionné.",
     "other": "{n} éléments entièrement dans la fenêtre sélectionnés."
   },
   "sel.crossing.none": "La fenêtre de croisement ne touche rien.",
   "sel.crossing.got": {
-    "one": "1 élément touché par la fenêtre de croisement sélectionné.",
+    "one": "{n} élément touché par la fenêtre de croisement sélectionné.",
     "other": "{n} éléments touchés par la fenêtre de croisement sélectionnés."
   },
   "sel.total": {
-    "one": "1 sélectionné au total.",
+    "one": "{n} sélectionné au total.",
     "other": "{n} sélectionnés au total."
   },
   "sel.window.cancel": "Fenêtre de sélection abandonnée.",
   "what.members": {
-    "one": "1 élément",
+    "one": "{n} élément",
     "other": "{n} éléments"
   },
   "what.footings": {
-    "one": "1 semelle",
+    "one": "{n} semelle",
     "other": "{n} semelles"
   },
   "what.and": " et ",
@@ -38,11 +38,11 @@
   "many.note": "Le profil et la position concernent les poutres, poteaux et contreventements ; l'épaisseur et la largeur concernent les platines. Chaque modification est une étape d'annulation.",
   "many.undo": "Modifier {field} sur plusieurs",
   "many.done": {
-    "one": "{field} réglé sur 1 élément.",
+    "one": "{field} réglé sur {n} élément.",
     "other": "{field} réglé sur {n} éléments."
   },
   "many.skipped": {
-    "one": "1 élément sélectionné n'est pas de ce type et a gardé le sien.",
+    "one": "{n} élément sélectionné n'est pas de ce type et a gardé le sien.",
     "other": "{n} éléments sélectionnés ne sont pas de ce type et ont gardé les leurs."
   },
   "xf.title": "Déplacer, pivoter, miroir",
@@ -85,7 +85,7 @@
   "xf.done.mirror": "{what} mis en miroir dans la ligne de trame {line}.",
   "xf.done.mirror.copy": "{what} copié et mis en miroir dans la ligne de trame {line}.",
   "xf.note.split": {
-    "one": "1 connexion relie un élément déplacé à un élément resté en place : vérifiez-la dans Problèmes.",
+    "one": "{n} connexion relie un élément déplacé à un élément resté en place : vérifiez-la dans Problèmes.",
     "other": "{n} connexions relient des éléments déplacés à des éléments restés en place : vérifiez-les dans Problèmes."
   },
   "xf.undo.hint": "Ctrl+Z l'annule.",
@@ -99,11 +99,11 @@
   "dwg.paper.title": "Format de feuille : les dessins sont refaits dessus",
   "dwg.paper.set": "Les dessins et plans d'atelier vont maintenant sur {paper}.",
   "dwg.note": {
-    "one": "1 feuille ({paper}) faite à partir du modèle tel qu'il est maintenant (réf. modèle {ref}). Modifiez le modèle et elle est refaite.",
+    "one": "{n} feuille ({paper}) faite à partir du modèle tel qu'il est maintenant (réf. modèle {ref}). Modifiez le modèle et elle est refaite.",
     "other": "{n} feuilles ({paper}) faites à partir du modèle tel qu'il est maintenant (réf. modèle {ref}). Modifiez le modèle et elles sont refaites."
   },
   "shop.note": {
-    "one": "{part}, 1 exemplaire. {paper} paysage, millimètres.",
+    "one": "{part}, {n} exemplaire. {paper} paysage, millimètres.",
     "other": "{part}, {n} exemplaires. {paper} paysage, millimètres."
   },
   "dwg.format.label": "Format de fichier",
@@ -119,11 +119,11 @@
   "dwg.nowriter": "Le générateur DWG n'a pas été chargé dans cette version. Choisissez DXF ou PDF à la place.",
   "dwg.saved.one": "Feuille téléchargée en {format}, grandeur réelle sur {paper} : 1 unité = 1 mm sur le papier.",
   "dwg.saved.all": {
-    "one": "1 feuille téléchargée en {format}, grandeur réelle sur {paper} : 1 unité = 1 mm sur le papier.",
+    "one": "{n} feuille téléchargée en {format}, grandeur réelle sur {paper} : 1 unité = 1 mm sur le papier.",
     "other": "{n} feuilles téléchargées en {format} dans un seul zip, grandeur réelle sur {paper} : 1 unité = 1 mm sur le papier."
   },
   "dxf.note.fills": {
-    "one": "1 forme pleine est laissée de côté dans le DXF (R12 n'a pas de remplissage).",
+    "one": "{n} forme pleine est laissée de côté dans le DXF (R12 n'a pas de remplissage).",
     "other": "{n} formes pleines sont laissées de côté dans le DXF (R12 n'a pas de remplissage)."
   },
   "phase.title": "Phases",
@@ -131,7 +131,7 @@
   "phase.show": "Afficher {phase} dans la vue",
   "phase.name": "Nom de la phase {n}",
   "phase.count": {
-    "one": "1 pièce",
+    "one": "{n} pièce",
     "other": "{n} pièces"
   },
   "phase.remove": "Retirer {phase}",
@@ -158,7 +158,7 @@
   "phase.err.max": "{max} phases au maximum.",
   "phase.err.gone": "Cette phase n'existe plus.",
   "phase.err.used": {
-    "one": "La phase {phase} contient encore 1 pièce : mettez-la d'abord dans une autre phase.",
+    "one": "La phase {phase} contient encore {n} pièce : mettez-la d'abord dans une autre phase.",
     "other": "La phase {phase} contient encore {n} pièces : mettez-les d'abord dans une autre phase."
   },
   "phase.err.last": "Gardez au moins une phase.",
@@ -239,11 +239,11 @@
   "rep.file": "rapport de poids",
   "rep.opened": "Le rapport de matière et de poids se trouve dans l'onglet Par phase ci-dessous : Télécharger CSV ou PDF s'y trouve.",
   "rep.saved.csv": {
-    "one": "Rapport de matière et de poids téléchargé (CSV, 1 phase).",
+    "one": "Rapport de matière et de poids téléchargé (CSV, {n} phase).",
     "other": "Rapport de matière et de poids téléchargé (CSV, {n} phases)."
   },
   "rep.saved.pdf": {
-    "one": "Rapport de matière et de poids téléchargé (PDF, 1 page sur {paper}).",
+    "one": "Rapport de matière et de poids téléchargé (PDF, {n} page sur {paper}).",
     "other": "Rapport de matière et de poids téléchargé (PDF, {n} pages sur {paper})."
   },
   "clash.tab": "Interférences",
@@ -253,15 +253,15 @@
   "clash.intro": "Trouve les pièces qui se pénètrent : acier dans acier, et acier dans une semelle. Les pièces que relie une connexion (une platine d'extrémité, sa poutre et l'aile du poteau à laquelle elle est boulonnée ; une platine de pied et son poteau) doivent se toucher et sont laissées de côté, ainsi que les boulons et les armatures. Vérifier maintenant regarde les phases affichées.",
   "clash.stale": "Le modèle a changé depuis cette vérification : vérifiez à nouveau.",
   "clash.clean": {
-    "one": "Aucune interférence parmi la 1 pièce vérifiée.",
+    "one": "Aucune interférence parmi la {parts} pièce vérifiée.",
     "other": "Aucune interférence parmi les {parts} pièces et semelles vérifiées."
   },
   "clash.found": {
-    "one": "1 interférence trouvée (onglet Interférences).",
+    "one": "{n} interférence trouvée (onglet Interférences).",
     "other": "{n} interférences trouvées (onglet Interférences)."
   },
   "clash.none": {
-    "one": "Aucune interférence : 1 pièce vérifiée en {ms} ms.",
+    "one": "Aucune interférence : {parts} pièce vérifiée en {ms} ms.",
     "other": "Aucune interférence : {parts} pièces et semelles vérifiées en {ms} ms."
   },
   "clash.col.a": "Partie",
@@ -302,7 +302,7 @@
   "issue.undo": "Émettre les dessins",
   "issue.done.one": "{number} émis en révision {rev}.",
   "issue.done.all": {
-    "one": "1 feuille émise.",
+    "one": "{n} feuille émise.",
     "other": "{n} feuilles émises."
   },
   "issue.err.bad": "Cette émission de dessin n'est pas valide.",
@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "le modèle est vide",
   "app.bar.select-none": "Ne rien sélectionner (Échap)",
   "app.bar.select-none.why": "rien n'est sélectionné",
-  "app.bar.counts": "{parts} pièces · {bolts} boulons · acier {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · acier {steel} kg",
+  "app.count.parts": {
+    "one": "{n} pièce",
+    "other": "{n} pièces"
+  },
+  "app.count.bolts": {
+    "one": "{n} boulon",
+    "other": "{n} boulons"
+  },
   "app.bar.counts.rebar": "· armatures {rebar} kg",
   "app.tool.how.beam": "Cliquez deux intersections de trames pour la poutre.",
   "app.tool.how.brace": "Cliquez les deux extrémités du contreventement (l'élévation facilite cela).",
@@ -900,10 +908,14 @@
   "sheet.edgeweld.differs": "Les cordons d'arête diffèrent entre les pièces de ce repère : vérifiez la liste des soudures.",
   "sheet.weld.to": "à",
   "sheet.weld.note": {
-    "one": "{weld}.",
+    "=1": "{weld}.",
+    "one": "{weld}, {n} endroits.",
     "other": "{weld}, {n} endroits."
   },
-  "sheet.holes": "{n} trous Ø{d} dans {mark}.",
+  "sheet.holes": {
+    "one": "{n} trou Ø{d} dans {mark}.",
+    "other": "{n} trous Ø{d} dans {mark}."
+  },
   "sheet.holes.each": "{n} trous Ø{d} dans chaque {mark}.",
   "sheet.dims-from": "Cotes depuis le début de l'assemblage (l'extrémité gauche de la vue de face).",
   "prof.source.param": "Paramétrique (d'après ses dimensions)",
@@ -1348,13 +1360,13 @@
   "app.shop.weld": "Cordon d'angle de {size} mm, {where}",
   "app.shop.saved": "Plan d'atelier {mark} téléchargé.",
   "app.shop.saved.all": {
-    "one": "1 plan d'atelier téléchargé, une feuille par repère de pièce.",
+    "one": "{n} plan d'atelier téléchargé, une feuille par repère de pièce.",
     "other": "{n} plans d'atelier téléchargés, une feuille par repère de pièce."
   },
   "app.shop.set-title": "Plans d'atelier {name}",
   "app.shop.file": "Plans d'atelier",
   "shop.all": {
-    "one": "Tout télécharger (1 feuille)",
+    "one": "Tout télécharger ({n} feuille)",
     "other": "Tout télécharger ({n} feuilles)"
   },
   "shopdwg.sheet-of": "Feuille {n} sur {of}",
@@ -1404,7 +1416,7 @@
   "app.endplate.skew": "Cette poutre rejoint un poteau en biais ou est inclinée : les platines d'extrémité sont prévues pour des nœuds d'équerre et horizontaux. Utilisez Pattes de cisaillement.",
   "app.undo.sheartabs": "Ajouter des pattes de cisaillement",
   "app.sheartab.added": {
-    "one": "1 patte de cisaillement ajoutée. Sélectionnez-la pour modifier sa platine, ses boulons et sa soudure ; Semblable la copie sur les nœuds semblables.",
+    "one": "{n} patte de cisaillement ajoutée. Sélectionnez-la pour modifier sa platine, ses boulons et sa soudure ; Semblable la copie sur les nœuds semblables.",
     "other": "{n} pattes de cisaillement ajoutées. Sélectionnez-en une pour modifier sa platine, ses boulons et sa soudure ; Semblable la copie sur les nœuds semblables."
   },
   "app.ref.sheartab": "Patte de cisaillement {id}.",
@@ -1482,7 +1494,8 @@
   "tpl.use": "Utiliser un modèle",
   "tpl.none": "Aucun modèle pour ce type d'assemblage",
   "tpl.apply": {
-    "one": "Utiliser sur cet assemblage",
+    "=1": "Utiliser sur cet assemblage",
+    "one": "Utiliser sur {n} assemblages",
     "other": "Utiliser sur {n} assemblages"
   },
   "tpl.delete": "Supprimer le modèle",
@@ -1571,7 +1584,7 @@
   "app.k.piece-a": "Première pièce",
   "app.k.piece-b": "Deuxième pièce",
   "app.splice.added2": {
-    "one": "1 éclissage ajouté. Sélectionnez-le pour modifier ses platines et ses boulons ; Semblable le copie sur les nœuds semblables.",
+    "one": "{n} éclissage ajouté. Sélectionnez-le pour modifier ses platines et ses boulons ; Semblable le copie sur les nœuds semblables.",
     "other": "{n} éclissages ajoutés. Sélectionnez-en un pour modifier ses platines et ses boulons ; Semblable les copie sur les nœuds semblables."
   },
   "app.ref.splice": "Éclissage {id}.",
@@ -1601,7 +1614,7 @@
   "page.tool.gusset.title": "Goussets là où les contreventements sélectionnés arrivent sur un poteau ou une poutre : cornières et plats boulonnés, tubes fendus et soudés",
   "app.gusset.none": "Aucune extrémité de contreventement libre ici : sélectionnez un contreventement dont l'extrémité arrive sur l'axe d'un poteau ou d'une poutre.",
   "app.gusset.added": {
-    "one": "1 gousset ajouté. Sélectionnez-le pour modifier sa platine, ses boulons et son jeu ; Semblable le copie sur les extrémités de contreventements semblables.",
+    "one": "{n} gousset ajouté. Sélectionnez-le pour modifier sa platine, ses boulons et son jeu ; Semblable le copie sur les extrémités de contreventements semblables.",
     "other": "{n} goussets ajoutés. Sélectionnez-en un pour modifier sa platine, ses boulons et son jeu ; Semblable les copie sur les extrémités de contreventements semblables."
   },
   "app.undo.gusset": "Ajouter des goussets",
@@ -1638,7 +1651,7 @@
   "app.stair.blondel": "2 × contremarche + giron",
   "app.stair.props-note": "Les marches et le limon droit sont soudés au limon gauche : l'escalier est un seul assemblage. Les coupes d'extrémité des limons contre les planchers ne sont pas modélisées.",
   "app.count.stairs": {
-    "one": "1 escalier",
+    "one": "{n} escalier",
     "other": "{n} escaliers"
   },
   "stair.err.field": "Escalier : la valeur de {name} est hors plage.",
@@ -1815,7 +1828,7 @@
   "plant.prob.cage-alone": "Une crinoline seule ne satisfait pas ce jeu de règles pour une échelle de cette hauteur.",
   "sel.fence.none": "La clôture ne croise rien.",
   "sel.fence.got": {
-    "one": "1 élément croisé par la clôture sélectionné.",
+    "one": "{n} élément croisé par la clôture sélectionné.",
     "other": "{n} éléments croisés par la clôture sélectionnés."
   },
   "set.drag.legend": "Glisser pour sélectionner",
@@ -1834,13 +1847,13 @@
   "model.err.bolt": "La taille ou l'emplacement de ce boulon est hors plage.",
   "ifcimp.rep.holes": "Trous et découpes issus des ouvertures : {holes} ; boulons en vrac issus des fixations : {bolts}.",
   "app.bolts.loose": {
-    "one": "1 boulon en vrac venant d'un import IFC. Il reste en place quand les éléments bougent ; les connexions que vous ajoutez créent leurs propres boulons.",
+    "one": "{n} boulon en vrac venant d'un import IFC. Il reste en place quand les éléments bougent ; les connexions que vous ajoutez créent leurs propres boulons.",
     "other": "{n} boulons en vrac venant d'un import IFC. Ils restent en place quand les éléments bougent ; les connexions que vous ajoutez créent leurs propres boulons."
   },
   "app.btn.bolts-remove": "Retirer les boulons en vrac",
   "app.undo.bolts-remove": "Retirer les boulons en vrac",
   "app.bolts.removed": {
-    "one": "1 boulon en vrac retiré.",
+    "one": "{n} boulon en vrac retiré.",
     "other": "{n} boulons en vrac retirés."
   },
   "nest.sheet.title": "Feuilles de tôle ({n})",
@@ -1865,9 +1878,15 @@
   "nest.bars": "Barres et leurs coupes",
   "nest.summary": "Récapitulatif",
   "nest.note": "Poutres, poteaux, contreventements et limons par repère de pièce, découpés dans des barres de chaque profilé et matériau : les pièces les plus longues d'abord dans la première barre où elles tiennent, puis chaque barre achetée à la longueur de stock la plus courte qui couvre ses coupes. Chaque coupe prend le trait de scie ; chaque barre perd la chute de rive. Une chute d'au moins la longueur de conservation retourne au stock ; plus courte, c'est de la ferraille. Les plaques sont découpées dans la tôle et disposées ci-dessous.",
-  "cons.prob.access": "Assemblage {conn} : {n} boulons ne peuvent pas être serrés du côté {side} : {part} est à {free} mm du boulon et une douille demande {need} mm.",
+  "cons.prob.access": {
+    "one": "Assemblage {conn} : {n} boulon ne peut pas être serré du côté {side} : {part} est à {free} mm du boulon et une douille demande {need} mm.",
+    "other": "Assemblage {conn} : {n} boulons ne peuvent pas être serrés du côté {side} : {part} est à {free} mm du boulon et une douille demande {need} mm."
+  },
   "cons.prob.bolts": "Assemblage {conn} : des boulons espacés de {spacing} mm sont trop rapprochés pour qu'une douille posée sur l'un ne touche pas le suivant ({need} mm nécessaires pour des boulons de {d} mm).",
-  "cons.prob.weld": "{n} assemblages ({conns}) : un cordon d'angle de {size} mm sur un matériau de {t} mm sort de la limite de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} assemblage ({conns}) : un cordon d'angle de {size} mm sur un matériau de {t} mm sort de la limite de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} assemblages ({conns}) : un cordon d'angle de {size} mm sur un matériau de {t} mm sort de la limite de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Barre {member} : l'extrémité supérieure ouverte d'un profil creux laisse entrer la pluie. Bouchez-la ou ménagez un drain, ou fermez le tube.",
   "problems.src.constructability": "Faisabilité de construction",
   "cons.prob.water-closed": "Barre {member} : un profil creux fermé aux deux bouts a besoin d'un évent et d'un trou de purge, comme l'exigent la galvanisation à chaud et la pression due à l'échauffement.",
@@ -2196,7 +2215,7 @@
   "page.tool.mitre.title": "Assemblage d'onglet là où deux barres en I sélectionnées se rejoignent bout à bout en formant un angle : les deux extrémités sont coupées selon le plan qui divise l'angle en deux, avec platines d'about, boulons et raidisseurs si vous le souhaitez",
   "app.mitre.none": "Aucun onglet libre ici : sélectionnez deux barres en I dont les extrémités se rejoignent sur le même nœud en formant un angle (Maj+clic ajoute la seconde).",
   "app.mitre.added": {
-    "one": "1 onglet ajouté. Sélectionnez-le pour modifier sa coupe, ses platines, ses boulons et ses raidisseurs ; Similaire le copie sur les assemblages comparables.",
+    "one": "{n} onglet ajouté. Sélectionnez-le pour modifier sa coupe, ses platines, ses boulons et ses raidisseurs ; Similaire le copie sur les assemblages comparables.",
     "other": "{n} onglets ajoutés. Sélectionnez-en un pour modifier sa coupe, ses platines, ses boulons et ses raidisseurs ; Similaire le copie sur les assemblages comparables."
   },
   "app.mitre.changed": "Onglet modifié.",
@@ -2256,7 +2275,8 @@
   "mitre.dlg.close": "Fermer",
   "mitre.dlg.joint": "{a} et {b} se rejoignent à {angle}° ; chaque extrémité est coupée à {cut}° de l'équerre.",
   "mitre.dlg.joints": {
-    "one": "L'onglet est posé sur l'unique assemblage trouvé dans la sélection.",
+    "=1": "L'onglet est posé sur l'unique assemblage trouvé dans la sélection.",
+    "one": "Le même onglet est posé sur les {n} assemblages trouvés dans la sélection.",
     "other": "Le même onglet est posé sur les {n} assemblages trouvés dans la sélection."
   },
   "mitre.dlg.preview": "L'assemblage, vu perpendiculairement au plan que partagent les deux barres. Les numéros correspondent aux champs.",
@@ -2488,7 +2508,7 @@
   "ws.opt.title": "Modifier",
   "ws.opt.tool": "Échap termine l'outil.",
   "ws.opt.sel": {
-    "one": "1 sélectionné : modifiez-le dans Propriétés.",
+    "one": "{n} sélectionné : modifiez-le dans Propriétés.",
     "other": "{n} sélectionnés : modifiez-les dans Propriétés."
   },
   "problems.src.build": "Assemblages, pièces, semelles de fondation et escaliers",
@@ -2589,7 +2609,7 @@
   "frame.rc.setup": "Définir comme béton…",
   "frame.rc.undo": "Paramètres du béton",
   "frame.rc.bars": {
-    "one": "1 barre",
+    "one": "{n} barre",
     "other": "{n} barres"
   },
   "frame.rc.f-cover": "Enrobage jusqu'aux centres des barres (mm)",
@@ -2661,7 +2681,7 @@
   "frame.eq.dir-both": "X et Y",
   "frame.eq.case": "Séisme {dir} (torsion {sign})",
   "frame.eq.made": {
-    "one": "1 cas sismique créé ; effort tranchant à la base {V} kN.",
+    "one": "{n} cas sismique créé ; effort tranchant à la base {V} kN.",
     "other": "{n} cas sismiques créés ; effort tranchant à la base {V} kN."
   },
   "frame.eq.skipped": "Planchers que l'ossature n'a pas : {ids}.",
@@ -2693,7 +2713,7 @@
   "frame.eq.weights-none": "Donnez à au moins un cas un coefficient supérieur à zéro (le permanent vaut 1 tant que vous ne le changez pas).",
   "frame.eq.weights-err": "Les poids n'ont pas pu être calculés : l'analyse n'a pas encore de modèle valide.",
   "frame.eq.weights-done": {
-    "one": "Poids de 1 plancher fixé à {total} kN au total ; {ground} kN vont directement au sol.",
+    "one": "Poids de {n} plancher fixé à {total} kN au total ; {ground} kN vont directement au sol.",
     "other": "Poids de {n} planchers fixés à {total} kN au total ; {ground} kN vont directement au sol."
   },
   "frame.ui.craft-plates": "Le fichier CraftScript n'a ni plaques ni planchers (frame3d ne les connaît pas), aucun n'est donc créé pour ce modèle.",
@@ -3121,68 +3141,68 @@
   "frame.warn.bad-combo": "Une combinaison sans nom a été exclue.",
   "frame.warn.duplicate": "Quelque chose nommé {id} a été donné deux fois ; le second a été exclu.",
   "frame.note.bases-fixed": {
-    "one": "1 pied de poteau est encastré (bloqué dans toutes les directions).",
+    "one": "{n} pied de poteau est encastré (bloqué dans toutes les directions).",
     "other": "{n} pieds de poteau sont encastrés (bloqués dans toutes les directions)."
   },
   "frame.note.bases-pinned": {
-    "one": "1 pied de poteau est articulé (bloqué en position et contre la torsion, libre de tourner).",
+    "one": "{n} pied de poteau est articulé (bloqué en position et contre la torsion, libre de tourner).",
     "other": "{n} pieds de poteau sont articulés (bloqués en position et contre la torsion, libres de tourner)."
   },
   "frame.note.endplate": {
-    "one": "1 extrémité de poutre avec platine d'extrémité est rigide.",
+    "one": "{n} extrémité de poutre avec platine d'extrémité est rigide.",
     "other": "{n} extrémités de poutre avec platine d'extrémité sont rigides."
   },
   "frame.note.sheartab": {
-    "one": "1 extrémité de poutre avec gousset d'âme est articulée.",
+    "one": "{n} extrémité de poutre avec gousset d'âme est articulée.",
     "other": "{n} extrémités de poutre avec gousset d'âme sont articulées."
   },
   "frame.note.free-rigid": {
-    "one": "1 extrémité de poutre sans assemblage dessiné est considérée comme rigide.",
+    "one": "{n} extrémité de poutre sans assemblage dessiné est considérée comme rigide.",
     "other": "{n} extrémités de poutre sans assemblage dessiné sont considérées comme rigides."
   },
   "frame.note.free-pinned": {
-    "one": "1 extrémité de poutre sans assemblage dessiné est considérée comme articulée.",
+    "one": "{n} extrémité de poutre sans assemblage dessiné est considérée comme articulée.",
     "other": "{n} extrémités de poutre sans assemblage dessiné sont considérées comme articulées."
   },
   "frame.note.braces-pinned": {
-    "one": "1 contreventement est articulé aux deux extrémités.",
+    "one": "{n} contreventement est articulé aux deux extrémités.",
     "other": "{n} contreventements sont articulés aux deux extrémités."
   },
   "frame.note.braces-rigid": {
-    "one": "1 contreventement est rigide aux deux extrémités.",
+    "one": "{n} contreventement est rigide aux deux extrémités.",
     "other": "{n} contreventements sont rigides aux deux extrémités."
   },
   "frame.note.own-ends": {
-    "one": "1 extrémité de barre a un relâchement propre.",
+    "one": "{n} extrémité de barre a un relâchement propre.",
     "other": "{n} extrémités de barre ont un relâchement propre."
   },
   "frame.note.own-supports": {
-    "one": "1 appui a été réglé à la main.",
+    "one": "{n} appui a été réglé à la main.",
     "other": "{n} appuis ont été réglés à la main."
   },
   "frame.note.worklines": {
-    "one": "1 barre est analysée sur sa ligne de travail (sans excentrements) ; les platines, escaliers, semelles et boulons ne font pas partie du portique.",
+    "one": "{n} barre est analysée sur sa ligne de travail (sans excentrements) ; les platines, escaliers, semelles et boulons ne font pas partie du portique.",
     "other": "{n} barres sont analysées sur leurs lignes de travail (sans excentrements) ; les platines, escaliers, semelles et boulons ne font pas partie du portique."
   },
   "frame.note.steel": "Acier : E = 200 GPa, G = 77 GPa, 7850 kg/m³ pour toutes les nuances.",
   "frame.note.skipped": {
-    "one": "1 barre a été exclue (sa section est inconnue ou elle n'a pas de longueur).",
+    "one": "{n} barre a été exclue (sa section est inconnue ou elle n'a pas de longueur).",
     "other": "{n} barres ont été exclues (leur section est inconnue ou elles n'ont pas de longueur)."
   },
   "frame.note.ifc-elements": {
-    "one": "1 poutre, poteau ou contreventement a été lu dans le modèle avec sa section.",
+    "one": "{n} poutre, poteau ou contreventement a été lu dans le modèle avec sa section.",
     "other": "{n} poutres, poteaux et contreventements ont été lus dans le modèle avec leurs sections."
   },
   "frame.note.ifc-snapped": {
-    "one": "1 extrémité de barre a été prolongée le long de sa propre ligne jusqu'à l'axe de la barre sur laquelle elle s'appuie (dans un modèle, les barres s'arrêtent aux faces).",
+    "one": "{n} extrémité de barre a été prolongée le long de sa propre ligne jusqu'à l'axe de la barre sur laquelle elle s'appuie (dans un modèle, les barres s'arrêtent aux faces).",
     "other": "{n} extrémités de barre ont été prolongées le long de leurs propres lignes jusqu'aux axes des barres sur lesquelles elles s'appuient (dans un modèle, les barres s'arrêtent aux faces)."
   },
   "frame.note.ifc-approx-j": {
-    "one": "1 barre a une section donnée seulement par son contour : sa constante de torsion est une estimation.",
+    "one": "{n} barre a une section donnée seulement par son contour : sa constante de torsion est une estimation.",
     "other": "{n} barres ont des sections données seulement par leur contour : leurs constantes de torsion sont des estimations."
   },
   "frame.note.ifc-not-read": {
-    "one": "1 poutre, poteau ou barre n'a pas pu être lu comme une extrusion droite et n'est pas dans le portique.",
+    "one": "{n} poutre, poteau ou barre n'a pas pu être lu comme une extrusion droite et n'est pas dans le portique.",
     "other": "{n} poutres, poteaux ou barres n'ont pas pu être lus comme des extrusions droites et ne sont pas dans le portique."
   },
   "frame.note.ifc-material": "Les matériaux du modèle ne sont pas lus : chaque barre est en acier, sauf si son matériau nomme du béton ou du bois.",
@@ -3215,7 +3235,7 @@
   "frame.ui.scale-used": "Flèches dessinées {s} fois plus grandes.",
   "frame.ui.summary": "{nodes} points, {members} barres, {dofs} inconnues, {ms} ms. Charges vers le bas {fz} kN, réactions vers le haut {rz} kN.",
   "frame.ui.skipped": {
-    "one": "1 barre exclue : {ids}.",
+    "one": "{n} barre exclue : {ids}.",
     "other": "{n} barres exclues : {ids}."
   },
   "frame.ui.col-member": "Barre",
@@ -3230,7 +3250,8 @@
   "frame.ui.type-brace": "Contreventement",
   "frame.ui.h-loads": "Charges",
   "frame.ui.load-sel": {
-    "one": "Ajout à la barre sélectionnée.",
+    "=1": "Ajout à la barre sélectionnée.",
+    "one": "Ajout aux {n} barres sélectionnées.",
     "other": "Ajout aux {n} barres sélectionnées."
   },
   "frame.ui.load-pick": "Sélectionnez une ou plusieurs barres pour les charger.",
@@ -3259,7 +3280,7 @@
   "frame.ui.load-bad-value": "Entrez la valeur de la charge (pas zéro).",
   "frame.ui.load-bad-range": "De et À doivent être des distances le long de la barre, De avant À.",
   "frame.ui.load-added": {
-    "one": "Charge ajoutée à 1 barre.",
+    "one": "Charge ajoutée à {n} barre.",
     "other": "Charge ajoutée à {n} barres."
   },
   "frame.ui.col-case": "Cas",
@@ -3310,7 +3331,8 @@
   "frame.ui.undo-combo-add": "Ajouter une combinaison",
   "frame.ui.undo-combo-remove": "Supprimer une combinaison",
   "frame.ui.undo-load-add": {
-    "one": "Ajouter une charge",
+    "=1": "Ajouter une charge",
+    "one": "Ajouter {n} charges",
     "other": "Ajouter {n} charges"
   },
   "frame.ui.undo-load-remove": "Supprimer une charge",
@@ -3321,7 +3343,7 @@
   "frame.ui.continued": "(suite)",
   "frame.ui.pdf-done": "Le rapport d'analyse se télécharge.",
   "frame.ui.pdf-missing": {
-    "one": "Le rapport d'analyse se télécharge. 1 caractère que la police du PDF n'a pas s'imprime comme « ? ».",
+    "one": "Le rapport d'analyse se télécharge. {n} caractère que la police du PDF n'a pas s'imprime comme « ? ».",
     "other": "Le rapport d'analyse se télécharge. {n} caractères que la police du PDF n'a pas s'impriment comme « ? »."
   },
   "frame.ui.csv-done": "Les tableaux d'analyse se téléchargent en CSV.",
@@ -3680,7 +3702,10 @@
   "rc.kind.slab": "Dalle",
   "rc.kind.wall": "Voile",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name} : {n} armatures, {fails} problèmes.",
+  "rc.ref": {
+    "one": "{name} : {bars} armatures, {n} problème.",
+    "other": "{name} : {bars} armatures, {n} problèmes."
+  },
   "rc.ref.loose": "Armature {bar}, repère {mark}, lue dans un fichier (dans {host}).",
   "rc.props.loose": "Armature lue dans un fichier",
   "rc.add.title": "Ajouter par trame",
@@ -3947,7 +3972,7 @@
   "rc.place.sheet.pass": "Vérifications : aucune sur {of} n'échoue. À revoir par un ingénieur.",
   "rc.place.sheet.fail": "Vérifications : {n} sur {of} échouent. À revoir par un ingénieur.",
   "app.count.rc": {
-    "one": "1 élément en béton",
+    "one": "{n} élément en béton",
     "other": "{n} éléments en béton"
   },
   "rc.role.bot": "Armatures inférieures",
@@ -4006,7 +4031,10 @@
   "rc.sheets.pdf-all": "Toutes les feuilles en PDF",
   "rc.sheets.pdf-title": "{name} : ferraillage",
   "rc.sheets.file": "ferraillage",
-  "rc.sheets.saved": "{n} feuilles de ferraillage enregistrées au format PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} feuille de ferraillage enregistrée au format PDF.",
+    "other": "{n} feuilles de ferraillage enregistrées au format PDF."
+  },
   "rc.sheet.title": "ferraillage",
   "rc.sheet.sub": "{kind}, détaillé selon {code}. Pour vérification par un ingénieur.",
   "rc.sheet.view.elevation": "Élévation {scale}",
@@ -5002,7 +5030,8 @@
   "frame.total.share-length": "Selon la longueur",
   "frame.total.share-equal": "Également",
   "frame.total.sel": {
-    "one": "Une force totale sur la barre sélectionnée.",
+    "=1": "Une force totale sur la barre sélectionnée.",
+    "one": "Une force totale sur les {n} barres sélectionnées.",
     "other": "Une force totale sur les {n} barres sélectionnées."
   },
   "frame.total.pick": "Sélectionnez les barres qui se partagent la force.",
@@ -5023,34 +5052,34 @@
   "frame.total.dir-gy": "selon Y",
   "frame.total.dir-gz": "selon Z (vers le haut)",
   "frame.total.line-length": {
-    "one": "{p} kN {dir} sur 1 barre, selon la longueur",
+    "one": "{p} kN {dir} sur {n} barre, selon la longueur",
     "other": "{p} kN {dir} sur {n} barres, selon la longueur"
   },
   "frame.total.line-equal": {
-    "one": "{p} kN {dir} sur 1 barre, également",
+    "one": "{p} kN {dir} sur {n} barre, également",
     "other": "{p} kN {dir} sur {n} barres, également"
   },
   "frame.total.missing": {
-    "one": "1 barre nommée par cette charge ne fait plus partie de l'analyse : la force totale est répartie sur les autres.",
+    "one": "{n} barre nommée par cette charge ne fait plus partie de l'analyse : la force totale est répartie sur les autres.",
     "other": "{n} barres nommées par cette charge ne font plus partie de l'analyse : la force totale est répartie sur les autres."
   },
   "frame.total.none": "Aucune des barres nommées par cette charge ne fait partie de l'analyse : la charge n'est pas appliquée.",
   "frame.total.added": {
-    "one": "Force totale ajoutée sur 1 barre.",
+    "one": "Force totale ajoutée sur {n} barre.",
     "other": "Force totale ajoutée sur {n} barres."
   },
   "frame.total.saved": {
-    "one": "Force totale enregistrée sur 1 barre.",
+    "one": "Force totale enregistrée sur {n} barre.",
     "other": "Force totale enregistrée sur {n} barres."
   },
   "frame.total.undo-add": "Ajouter une force totale",
   "frame.total.undo-edit": "Modifier une force totale",
   "frame.note.total-missing": {
-    "one": "Une force totale nomme 1 barre qui ne fait pas partie de l'analyse : elle est répartie sur les autres.",
+    "one": "Une force totale nomme {n} barre qui ne fait pas partie de l'analyse : elle est répartie sur les autres.",
     "other": "Des forces totales nomment {n} barres qui ne font pas partie de l'analyse : chacune est répartie sur les autres."
   },
   "frame.note.total-none": {
-    "one": "1 force totale n'a aucune barre dans l'analyse et n'est pas appliquée.",
+    "one": "{n} force totale n'a aucune barre dans l'analyse et n'est pas appliquée.",
     "other": "{n} forces totales n'ont aucune barre dans l'analyse et ne sont pas appliquées."
   },
   "frame.rep.total": "Force totale sur des barres : {set}",
@@ -5202,11 +5231,11 @@
   "frame.ui.am-undo-free": "Libérer les nœuds analytiques",
   "frame.ui.am-undo-leave": "Exclure les barres analytiques",
   "frame.note.left-out": {
-    "one": "1 barre a été exclue de l'analyse volontairement.",
+    "one": "{n} barre a été exclue de l'analyse volontairement.",
     "other": "{n} barres ont été exclues de l'analyse volontairement."
   },
   "frame.note.locked": {
-    "one": "1 nœud est maintenu à l'endroit où il a été verrouillé.",
+    "one": "{n} nœud est maintenu à l'endroit où il a été verrouillé.",
     "other": "{n} nœuds sont maintenus à l'endroit où ils ont été verrouillés."
   },
   "frame.ui.am-from-file": "Ce modèle provient du fichier : ses {members} barres et ses {supports} appuis sont les enregistrements analytiques que contient l'IFC, et non des poutres et poteaux.",
@@ -5219,7 +5248,7 @@
   "frame.ui.am-undo-ifc": "Écrire le modèle analytique dans l'IFC",
   "frame.ui.am-undo-ifc-remove": "Retirer le modèle analytique de l'IFC",
   "frame.note.from-file": {
-    "one": "Le modèle correspond à la 1 barre que le fichier IFC contient comme enregistrement analytique.",
+    "one": "Le modèle correspond à la {n} barre que le fichier IFC contient comme enregistrement analytique.",
     "other": "Le modèle correspond aux {n} barres que le fichier IFC contient comme enregistrements analytiques."
   },
   "ccdwg.open.r12_header": "en-tête de fichier R10 / R12 endommagé (les zones d'entités pointent hors du fichier)",
@@ -5386,7 +5415,8 @@
     "other": "Poutres composées restaurées depuis les propriétés propres à cette application : {n} (hauteurs d'âme aux deux extrémités et {welds} dimensions de soudure)."
   },
   "ifcimp.warn.plate-groups": {
-    "one": "Un groupe de platines soudées est entré comme platines séparées. Le fichier ne précise ni comment les platines étaient soudées ni les hauteurs d'une poutre qu'elles formaient : les dimensions de soudure et les réglages de la poutre composée ne sont pas restaurés ; redéfinissez-les sur la platine d'âme.",
+    "=1": "Un groupe de platines soudées est entré comme platines séparées. Le fichier ne précise ni comment les platines étaient soudées ni les hauteurs d'une poutre qu'elles formaient : les dimensions de soudure et les réglages de la poutre composée ne sont pas restaurés ; redéfinissez-les sur la platine d'âme.",
+    "one": "{n} groupes de platines soudées sont entrés comme platines séparées. Le fichier ne précise ni comment les platines étaient soudées ni les hauteurs d'une poutre qu'elles formaient : les dimensions de soudure et les réglages de la poutre composée ne sont pas restaurés ; redéfinissez-les sur les platines d'âme.",
     "other": "{n} groupes de platines soudées sont entrés comme platines séparées. Le fichier ne précise ni comment les platines étaient soudées ni les hauteurs d'une poutre qu'elles formaient : les dimensions de soudure et les réglages de la poutre composée ne sont pas restaurés ; redéfinissez-les sur les platines d'âme."
   },
   "app.ifc.rep.note2": "Volontairement exclu : les assemblages ne sont pas reconstruits (un fichier IFC contient les platines et boulons d'un assemblage, pas la règle qui les a produits), donc ils entrent comme de simples platines et boulons isolés ; les soudures sur les platines d'assemblage, les semelles et les murs ou dalles ne sont pas lues. Importés : barres, platines, trames, niveaux, trous ronds, découpes, boulons isolés et ensembles, et, pour un fichier de cette application, les dimensions de soudure et les hauteurs d'âme d'une poutre composée. Aide : Ce qu'un aller-retour IFC conserve et ce qu'il omet.",
@@ -5439,7 +5469,7 @@
   "frame.ui.src-about": "The analytical model in the file is what was written then: later changes to beams, columns, slabs or walls are not in it. Loads changed here while working from it are kept apart from the loads on the beams and columns. Your choice is saved with the file.",
   "frame.ui.src-undo": "Choose what the frame analysis uses",
   "frame.note.file-area": {
-    "one": "1 area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
+    "one": "{n} area load on a slab or wall comes from the analytical model in the file; it is applied but not listed with the loads.",
     "other": "{n} area loads on slabs and walls come from the analytical model in the file; they are applied but not listed with the loads."
   },
   "frame.ui.undo-load-move": "Move a point load",
@@ -5631,7 +5661,7 @@
   "frame.own.mark": "valeurs de calcul propres",
   "frame.own.bad": "Saisissez un nombre de {min} à {max}, ou laissez la case vide.",
   "frame.own.dropped": {
-    "one": "Les valeurs de calcul propres de 1 élément qui n'est plus dans le modèle ont été écartées.",
+    "one": "Les valeurs de calcul propres de {n} élément qui n'est plus dans le modèle ont été écartées.",
     "other": "Les valeurs de calcul propres de {n} éléments qui ne sont plus dans le modèle ont été écartées."
   },
   "frame.own.undo": "Modifier les valeurs de calcul d'un élément",
@@ -5645,11 +5675,11 @@
   "frame.des.own-defl": "limite de flèche L/{v}",
   "app.props.place.bar": "Placer une barre",
   "app.count.hand": {
-    "one": "1 barre ou jeu placé",
+    "one": "{n} barre ou jeu placé",
     "other": "{n} barres ou jeux placés"
   },
   "what.hand": {
-    "one": "1 barre ou jeu placé",
+    "one": "{n} barre ou jeu placé",
     "other": "{n} barres ou jeux placés"
   },
   "rc.hand.tool": "Placer une barre",
@@ -5693,7 +5723,7 @@
   "rc.hand.path.count": "{n} barres, espacées de {s} mm le long du tracé, {max} mm au maximum entre voisines ; {rest0} mm restants au début et {rest1} mm à la fin.",
   "rc.hand.path.make": "Créer l’ensemble",
   "rc.hand.set.done": {
-    "one": "Ensemble de 1 barre créé.",
+    "one": "Ensemble de {n} barre créé.",
     "other": "Ensemble de {n} barres créé."
   },
   "rc.hand.drag": "Position actuelle : {at} mm, {n} barres.",
@@ -5710,7 +5740,7 @@
   "rc.role.hand": "Placée à la main",
   "rc.role.hand-set": "Ensemble le long d’un tracé",
   "rc.warn.hand-dropped": {
-    "one": "1 barre placée du fichier n’a pas pu être lue et a été omise.",
+    "one": "{n} barre placée du fichier n’a pas pu être lue et a été omise.",
     "other": "{n} barres placées du fichier n’ont pas pu être lues et ont été omises."
   },
   "rc.hand.err.record": "Cette barre placée ne peut pas être lue.",

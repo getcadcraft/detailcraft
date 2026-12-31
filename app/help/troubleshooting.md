@@ -50,6 +50,7 @@ More in [Browsers and computers](common:browsers).
 | The two ends are the same point. | In {{ui:Add by grid}}, the "From" and "To" picks are the same |
 | Add grid lines on the left to place members. | The model has no grid lines in one direction |
 | Unknown profile "…" | The profile is not in the catalog or the model's custom profiles. Pick one from the list |
+| Plate width must be 1–5000 mm. / Plate thickness must be 1–500 mm. | No plate can have the size that was typed, so nothing was placed or changed. Type a size in that range |
 | Type a number. | A number field was left empty or has text in it |
 
 ## Connections will not build
@@ -84,6 +85,21 @@ You moved the beam or the column after adding the connection. Move it back, or d
 
 The connections at both ends cut the member back further than its length, for example a very short beam between two deep columns. Check the member's ends and the plate thickness.
 
+### "This member is too short for its connections: …"
+
+A warning. The connections leave some of the member, but less than they need along it. DetailCraft builds the member as it is and changes nothing. Along the member, an end needs:
+
+- the fillet weld to an end plate, a base plate or a miter plate, or the bevel of a groove weld there;
+- the farthest bolt hole in the member, with its edge distance;
+- what is welded along the member: the leg of a clip angle, a gusset or a plate in a tube's slot, a haunch, the stiffeners on a base plate or at a miter;
+- between two end plates (or base plate and miter plate), room to put a bolt in from the member's side, as it is drawn: the bolt's length and its head. Put in from the other side, it may need less.
+
+What the two ends need on the same face of the member is added together. The message speaks of the "shortest side" when an end is cut at an angle, because the weld runs all round it.
+
+Check the member's {{ui:Ends (x, y, z mm)}} first: one wrong number there is the usual cause. Otherwise use a smaller plate, weld or bolt group, or another connection.
+
+Not looked at: plates of the two ends that run into each other ([Check for clashes](topic:clash-check) finds them), room for a wrench or a torch ([Constructability checks](topic:constructability)), anchor rods, a miter without plates, a purlin's cleat, what the connections of other members need of this one, and strength. A member without this message has not been checked for any of these.
+
 ### "No other joints like this one … are without a connection."
 
 {{ui:Similar}} copies only to joints with the same beam profile, column profile and kind of connection, beam into a flange, that do not have a connection yet.
@@ -92,9 +108,15 @@ The connections at both ends cut the member back further than its length, for ex
 
 Select the existing connection to change it, or delete it first.
 
+### "Gauge: enter a number from 0 to 10000." / "Plate thickness must be 1–500 mm."
+
+A connection setting was typed outside its range. The message starts with the name of the box, and the connection is not changed: type a number in the range. {{ui:Bolt group raised by}} can be under 0, to lower the bolts, on a shear tab and on the web plate of a moment connection, not on clip angles.
+
 ## Warnings in the Problems tab
 
 Warnings do not stop a connection or footing from building; they ask you to check it. The edge and spacing ones use the EN 1993-1-8 Table 3.3 minimums (edge 1.2 × hole, pitch 2.2 × hole, gauge 2.4 × hole) where AISC does not apply. Where AISC applies (the project's design code is the AISC one, or none is chosen and the bolts are A325 or A490) the spacing and edge warnings are ANSI/AISC 360-22's instead, each named in the warning: bolt centers at least 2⅔ d apart and d clear between holes (J3.4); the minimum edge distance of Table J3.4M for M16 to M30 (J3.5; another bolt size keeps the EN edge warning); at most 12 t and 150 mm to the nearest edge of a plate or angle, and 24 t and 300 mm between bolts along a line, painted or not exposed to corrosion (J3.6). Not looked at: the additions for oversized and slotted holes, weathering steel, the edges of copes and end cuts, and anchor rods (they keep the warning above). These are detailing limits, not a design: the designer confirms the values. If your project uses other rules, the warning may not apply; DetailCraft does not design connections.
+
+Whatever the design code, DetailCraft also lists what no shop can make: a bolt or rod diameter under 1 mm (0, or inches typed as millimeters), a hole smaller than its bolt or rod, bolts or anchor rods closer together than the diameter of one or its hole (a pitch or gauge of 0, or in inches), and a fillet weld under 1 mm. The joint is still built with the numbers you typed, and its drawings and lists show them, so put them right before you issue anything. A file saved with such a number opens unchanged and lists it. The [EN connection check](topic:connection-checks) does not pass such a joint. A hole much larger than its bolt is not warned of.
 
 "a hole is off the end of the part" means a hole's x is less than 0 or more than the cut length. Remember x is from the cut start, after connections cut the part back.
 
@@ -107,6 +129,7 @@ Warnings do not stop a connection or footing from building; they ask you to chec
 | The starter bars do not fit inside the footing with 75 mm cover. | Fewer starters, closer spacing, or a bigger footing |
 | Bar spacing must be 50–1000 mm. | Type a spacing in that range |
 | Length must be 300–50000 mm. | Footing sizes have limits: length and width 300 to 50000, depth 150 to 10000 |
+| Rotation (°): enter a number from -360 to 360. | The message starts with the name of the box and gives its range. {{ui:Center x}} and {{ui:Center y}} take -10000000 to 10000000 mm, {{ui:Top z}} -1000000 to 1000000 mm |
 
 ## Grids and levels are refused
 

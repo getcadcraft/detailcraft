@@ -33,6 +33,8 @@ export function concretePanel(ui) {
   const conc = () => cleanConcrete(ui.current().concrete) || cleanConcrete({});
   const edit = (label, fn) => ui.change(label, (x) => { const c = cleanConcrete(x.concrete) || cleanConcrete({}); fn(c); x.concrete = c; });
   const num = (value, onchange, attrs = {}) => el('input', { type: 'text', inputMode: 'decimal', className: C.input + ' fa-factor', value: String(value), onchange: (e) => { const v = Number(String(e.target.value).replace(',', '.')); if (Number.isFinite(v)) onchange(v); else ui.rerender(); }, ...attrs });
+  // a box that counts bars or legs: a fraction is refused, with words, and the box shows what it held
+  const count = (value, onchange, attrs) => num(value, (v) => { if (Number.isInteger(v)) return onchange(v); host.print(t('calc.err.count', { text: String(v) })); ui.rerender(); }, attrs);
   const undo = () => t('frame.rc.undo');
   // 0.9 GH.3-A: floor heights and drifts in the app's display unit when it passes host.len (frame-panel.js); otherwise mm as before
   const L = host.len || null;
@@ -149,7 +151,7 @@ export function concretePanel(ui) {
     const key = sec.name.toUpperCase();
     const set = (fn) => edit(undo(), (c) => fn(c.forms[key]));
     const bars = f.cage ? 2 * (f.cage.ny + f.cage.nz) - 4 : f.top.n + f.bottom.n + 2 * f.side.n;
-    const barField = (label, row, put, attr) => ui.field(label, el('span', { className: 'fa-inline' }, num(row.n, (v) => set((q) => put(q).n = Math.round(v)), { 'data-fa-rc': key + ':' + attr + '-n', 'aria-label': label + ' n' }), ' ⌀ ', num(row.d, (v) => set((q) => { put(q).d = v; }), { 'data-fa-rc': key + ':' + attr + '-d', 'aria-label': label + ' ⌀' })));
+    const barField = (label, row, put, attr) => ui.field(label, el('span', { className: 'fa-inline' }, count(row.n, (v) => set((q) => put(q).n = v), { 'data-fa-rc': key + ':' + attr + '-n', 'aria-label': label + ' n' }), ' ⌀ ', num(row.d, (v) => set((q) => { put(q).d = v; }), { 'data-fa-rc': key + ':' + attr + '-d', 'aria-label': label + ' ⌀' })));
     return el('details', { className: 'fa-rcform', 'data-fa-rc-form': key, open: true },
       el('summary', {}, `${sec.name} · ${f.b} × ${f.h} mm · ${t('frame.rc.bars', { n: bars })}`),      // i18n-ignore: symbols and units
       el('div', { className: 'fa-row' },
@@ -159,12 +161,12 @@ export function concretePanel(ui) {
         ui.field(t('frame.rc.f-cage'), el('input', { type: 'checkbox', checked: !!f.cage, 'data-fa-rc': key + ':cage', onchange: (e) => set((q) => { q.cage = e.target.checked ? { ny: 3, nz: 3, d: 25 } : null; }) }))),
       f.cage
         ? el('div', { className: 'fa-row' },
-          ui.field(t('frame.rc.f-ny'), num(f.cage.ny, (v) => set((q) => { q.cage.ny = Math.round(v); }), { 'data-fa-rc': key + ':ny' })), ui.field(t('frame.rc.f-nz'), num(f.cage.nz, (v) => set((q) => { q.cage.nz = Math.round(v); }), { 'data-fa-rc': key + ':nz' })),
+          ui.field(t('frame.rc.f-ny'), count(f.cage.ny, (v) => set((q) => { q.cage.ny = v; }), { 'data-fa-rc': key + ':ny' })), ui.field(t('frame.rc.f-nz'), count(f.cage.nz, (v) => set((q) => { q.cage.nz = v; }), { 'data-fa-rc': key + ':nz' })),
           ui.field(t('frame.rc.f-bar'), num(f.cage.d, (v) => set((q) => { q.cage.d = v; }), { 'data-fa-rc': key + ':cage-d' })),
           ui.field(t('frame.rc.f-spiral'), el('input', { type: 'checkbox', checked: f.spiral, onchange: (e) => set((q) => { q.spiral = e.target.checked; }) })))
         : el('div', { className: 'fa-row' }, barField(t('frame.rc.f-top'), f.top, (q) => q.top, 'top'), barField(t('frame.rc.f-bottom'), f.bottom, (q) => q.bottom, 'bottom'), barField(t('frame.rc.f-side'), f.side, (q) => q.side, 'side')),
       el('div', { className: 'fa-row' },
-        ui.field(t('frame.rc.f-legs'), num(f.tie.legs, (v) => set((q) => { q.tie.legs = Math.round(v); }), { 'data-fa-rc': key + ':legs' })),
+        ui.field(t('frame.rc.f-legs'), count(f.tie.legs, (v) => set((q) => { q.tie.legs = v; }), { 'data-fa-rc': key + ':legs' })),
         ui.field(t('frame.rc.f-tie'), num(f.tie.d, (v) => set((q) => { q.tie.d = v; }), { 'data-fa-rc': key + ':tie-d' })),
         ui.field(t('frame.rc.f-s'), num(f.tie.s, (v) => set((q) => { q.tie.s = v; }), { 'data-fa-rc': key + ':tie-s' })),
         ui.link(t('frame.ui.remove'), () => edit(undo(), (c) => { delete c.forms[key]; }), { 'data-fa-rc-remove': key })));

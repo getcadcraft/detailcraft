@@ -7,6 +7,7 @@
  *   grids: { x: [{label, at}], y: [{label, at}] }   x-grids are lines x = at (labels 1, 2, 3 …),
  *                                                     y-grids are lines y = at (labels A, B, C …)
  *                                                     a grid may carry `depth` (mm): its elevation's own depth (0.12 DC.132)
+ *   titleFields: [{ label, value }]   optional: the model's own title block fields, in the order they are printed (title-fields.js); absent = none
  *   elevDepth: mm   optional (0.12 DC.132): the default depth of an elevation, each side of its grid line; absent = 1000 (elevdepth.js)
  *   levels: [{ name, z }]                              sorted by z
  *   members: [{ id, type: beam|column|brace|plate, profile, material, start:[x,y,z], end:[x,y,z],
@@ -72,9 +73,10 @@ import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { cleanKept } from './kept-marks.js';
 import { copeRMax } from './cope.js';
 import { cleanSaddle } from './saddle.js';
-import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError } from './connections.js';
+import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError, COUNT_KEYS, PARAM_LABELS } from './connections.js';
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
+import { settingError } from './connections.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
 import { clean as plantClean } from './plantsteel/plantsteel.js';   // 0.13 FX.745: the plant steel generator (lib/plantsteel)
 import { cleanAnalysis } from './analysis.js';
@@ -92,6 +94,7 @@ import { cleanSheetType } from './rc/mesh.js';   // 0.9 RC.1: reinforced concret
 import { cleanSlot } from './slot.js';
 import { t } from './i18n.js';
 import { cleanTemplate, withTemplate, MAX_TEMPLATES } from './conn-templates.js';   // 0.14 MW.502: connection templates kept in the project
+import { badPlateSizes } from './profiles.js';
 import { cleanOutline, fitOutline, isRectangle } from './plate.js';
 import { cleanEdgeWeld, MAX_EDGE_WELDS } from './edge-weld.js';   // FX.1358   // FX.852: plates with any outline
 import { cleanWeldQc, cleanSpot, cleanTreatments, CLASSES, MAX_SPOTS } from './weld-list.js';   // MW.659: execution class, treatment, spot welds
@@ -99,6 +102,7 @@ import { cleanPrep, cleanCone, prepProblem, coneProblem, coneWall, MAX_PREPS } f
 import { cleanBuiltup } from './builtup.js';   // FX.852: the tapered welded I-beam
 import { frame, add, mul, voffFor, toWorld, toLocal } from './geom.js';
 import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';   // DC.132: how deep an elevation looks
+import { cleanTitleFields, TITLE_FIELDS } from './title-fields.js';
 import { cleanCurve, riseFits } from './curve.js';   // a member rolled to an arc
 import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
@@ -120,6 +124,7 @@ export const VERSION_FORMED = 8;       // (8: 5-7 are the hand-bar versions abov
 export const VERSION_CUT = 9;          // GH.10, GH.31: written only when a cope's long cut runs at an angle, a tube end is saddle cut or an end is cut plumb or at an angle: an older build would cut it level or square, or drop it
 const usesRules = (rc) => /"rule":/.test(JSON.stringify((rc && rc.elements) || []));
 export const MAX_PHASE = 999;
+export const HOLE_D_MAX = 200;   // the widest hole that is taken
 export const MEMBER_TYPES = ['beam', 'column', 'brace', 'plate'];
 export const MATERIALS = ['A992', 'A36', 'A572 Gr 50', 'A500 Gr C', 'S235', 'S275', 'S355'];
 const UNDO_DEPTH = 200;
@@ -401,6 +406,19 @@ export function recoverText(rec) {
   return tmp.toJSON();
 }
 
+/** A count typed or sent with a fraction (starter bars, bars of a concrete element) is refused, never rounded to another count. */
+const wholeCount = (v, label) => { if (v !== undefined && !Number.isInteger(Number(v))) throw new Error(t('model.err.count', { name: t(label) })); };
+const wholeStarters = (s) => { wholeCount(s?.nx, 'app.foot.nx'); wholeCount(s?.ny, 'app.foot.ny'); };
+const BAR_COUNT_LABELS = { 'top.n': 'rc.f.top.n', 'bot.n': 'rc.f.bot.n', 'skin.n': 'rc.f.skin.n', 'long.nw': 'rc.f.long.nw', 'long.nd': 'rc.f.long.nd' };
+/** The counts anywhere in a concrete element's patch; the other n's are those of set-out rules. */
+function wholeBarCounts(patch, at = '') {
+  for (const [k, v] of Object.entries(patch)) {
+    const where = at ? at + '.' + k : k;
+    if (v && typeof v === 'object') wholeBarCounts(v, where);
+    else if (k === 'n' || k === 'nw' || k === 'nd') wholeCount(v, BAR_COUNT_LABELS[where] || 'rc.rule.n');
+  }
+}
+
 /** The edit vocabulary; each checks its input so a bad edit throws before anything is kept. */
 class Tx {
   constructor(state) { this._s = state; this.keys = new Set(); this.full = false; }
@@ -431,6 +449,8 @@ class Tx {
   nextId(prefix) { this.keys.add('k:seq'); const n = nextNumber(this._s.seq || 1); this._s.seq = n + 1; return prefix + n; }   // 0.11 DC.27: past its tag's last number, a new tag
 
   setName(name) { this._s.name = cleanText(name, 80) || t('model.name.untitled'); }
+  /** The model's own title block fields, [{ label, value }]; one without a value is left out. */
+  setTitleFields(list) { const f = cleanTitleFields(list); if (f.length) this._s.titleFields = f; else delete this._s.titleFields; }
   setGrids(grids) {
     // DC.132: a grid keeps the elevation depth it had when it is made again under the same label
     const had = (axis, g) => (this._s.grids?.[axis] || []).find((o) => o.label === g.label)?.depth;
@@ -457,7 +477,7 @@ class Tx {
     if (!levels.length) throw new Error(t('model.err.level-keep'));
     const names = new Set();
     const out = levels.map((l) => {
-      const name = cleanText(l.name, 40), z = Number(l.z);
+      const name = cleanText(l.name, 40), z = String(l.z ?? '').trim() === '' ? NaN : Number(l.z);   // Number('') is 0: an empty box is refused, not read as 0
       if (!name) throw new Error(t('model.err.level-name'));
       if (names.has(name)) throw new Error(t('model.err.level-twice', { name }));
       if (!Number.isFinite(z) || Math.abs(z) > 1e6) throw new Error(t('model.err.level-z'));
@@ -827,7 +847,10 @@ class Tx {
     for (const [k, v] of Object.entries(params)) {
       if (!(k in next) && k in (EN_EXTRA[c.type] || {})) next[k] = EN_EXTRA[c.type][k];   // 0.13 FX.745: an EN check parameter is written only once it is set
       if (!(k in next) && UNWRITTEN[c.type]?.includes(k)) next[k] = DEFAULTS_OF[c.type][k];
+      if (typeof next[k] === 'number') { const why = settingError(c.type, k, Number(v)); if (why) throw new Error(why); }
       if (!Object.hasOwn(next, k)) continue;   // own names only: 'constructor' or 'toString' from an assistant is not a parameter
+      // a count that is not whole and 1 or more is refused; the value the joint already holds (an older file, or a template of it) passes
+      if (COUNT_KEYS.has(k) && Number(v) !== c.params[k] && !(Number.isInteger(Number(v)) && Number(v) >= 1)) throw new Error(t('model.err.count-1', { name: PARAM_LABELS[k] || k }));
       if (typeof next[k] === 'number') { const n = Number(v), no = plateSizeError(k, n); if (no) throw new Error(no); if (!Number.isFinite(n) || n < ((c.type === 'moment' || c.type === 'sheartab') && SIGNED_KEYS.has(k) ? -10000 : 0) || n > 10000) throw new Error(t('model.err.param-mm', { name: k })); next[k] = n; }
       else next[k] = cleanText(v, 30);
     }
@@ -849,6 +872,7 @@ class Tx {
   removeConnections(ids) { const set = new Set(ids); this._s.connections = this._s.connections.filter((c) => !set.has(c.id)); }
 
   addFooting(f) {
+    wholeStarters(f.starters);
     const id = this.nextId('f');
     const r = cleanFooting({ ...FOOTING_DEFAULTS, ...f, mat: { ...FOOTING_DEFAULTS.mat, ...(f.mat || {}) }, starters: { ...FOOTING_DEFAULTS.starters, ...(f.starters || {}) } });
     if (!r.ok) throw new Error(r.error);
@@ -860,6 +884,7 @@ class Tx {
   updateFooting(id, patch) {
     const i = this._s.footings.findIndex((x) => x.id === id);
     if (i < 0) throw new Error(t('model.err.footing-gone'));
+    wholeStarters(patch.starters);
     const f = this._s.footings[i];
     const r = cleanFooting({ ...f, ...patch, mat: { ...f.mat, ...(patch.mat || {}) }, starters: { ...f.starters, ...(patch.starters || {}) } });
     if (!r.ok) throw new Error(r.error);
@@ -927,6 +952,7 @@ class Tx {
   updateRc(id, patch) {
     const rc = this.rcState(), i = rc.elements.findIndex((x) => x.id === id);
     if (i < 0) throw new Error(t('rc.err.gone'));
+    wholeBarCounts(patch);
     const cur = rc.elements[i];
     const el = cleanOne(mergeInto(cur, patch));
     const phase = patch.phase !== undefined ? cleanPhase(patch.phase) : cur.phase || 1;
@@ -1109,8 +1135,15 @@ function tiedFrame(m, custom) {
   const prof = getProfile(m.profile, custom);
   return { f: frame(m.start, m.end, m.rotation), voff: voffFor(m.position, prof.depth), t: prof.t };
 }
+/** Why a member cannot have its profile: a plate of a size that is no plate names the size and its range; any other name is unknown. */
+function profileError(m) {
+  const bad = badPlateSizes(m.profile), keys = Object.keys(bad);
+  if (!keys.length) return t('model.err.profile-unknown', { name: m.profile });
+  if (m.outline && !('tp' in bad)) return t('plate.err.size');   // a shaped plate's width is its outline's: it has no box
+  return keys.map((k) => plateSizeError(k, bad[k])).join(' ');
+}
 function checkMember(m, custom) {
-  if (!getProfile(m.profile, custom)) throw new Error(t('model.err.profile-unknown', { name: m.profile }));
+  if (!getProfile(m.profile, custom)) throw new Error(profileError(m));
   if (!MATERIALS.includes(m.material) && !cleanText(m.material, 30)) throw new Error(t('model.err.material'));
   m.material = cleanText(m.material, 30);
   if (!['top', 'middle', 'bottom'].includes(m.position)) throw new Error(t('model.err.position'));
@@ -1259,7 +1292,7 @@ export function importLossText(losses) {
 function cleanHole(h) {
   if (!h || !['web', 'top', 'bottom', 'plate'].includes(h.face)) return null;
   const x = Number(h.x), y = Number(h.y), d = Number(h.d);
-  if (![x, y, d].every(Number.isFinite) || d <= 0 || d > 200 || Math.abs(x) > 1e6 || Math.abs(y) > 1e4) return null;
+  if (![x, y, d].every(Number.isFinite) || d <= 0 || d > HOLE_D_MAX || Math.abs(x) > 1e6 || Math.abs(y) > 1e4) return null;
   const out = { face: h.face, x, y, d };
   const cone = cleanCone(h.cone);   // FX.1154: optional; a cone that does not fit this hole is dropped, never kept
   const slot = cleanSlot(h.slot);
@@ -1314,6 +1347,7 @@ export function readModel(text) {
   const first = (list, max) => { const a = Array.isArray(list) ? list : []; over += Math.max(0, a.length - max); return a.slice(0, max); };
   const s = emptyState(cleanText(j.name, 80) || t('model.name.untitled'));
   const gl = (arr) => first(arr, 60).map((g) => { const o = { label: cleanText(g?.label, 8), at: Number(g?.at) }; const dp = cleanElevDepth(g?.depth); if (dp !== null) o.depth = dp; return o; }).filter((g) => g.label && Number.isFinite(g.at));   // DC.132: depth = this elevation's own depth
+  { const tf = cleanTitleFields(first(j.titleFields, TITLE_FIELDS)); if (tf.length) s.titleFields = tf; }
   s.grids = { x: gl(j.grids?.x).sort((a, b) => a.at - b.at), y: gl(j.grids?.y).sort((a, b) => a.at - b.at) };
   { const ed = cleanElevDepth(j.elevDepth); if (ed !== null) s.elevDepth = ed; }   // DC.132: the project's default elevation depth; a file without it keeps 1000 (elevdepth.js)
   const lv = first(j.levels, 200).map((l) => ({ name: cleanText(l?.name, 40), z: Number(l?.z) })).filter((l) => l.name && Number.isFinite(l.z));

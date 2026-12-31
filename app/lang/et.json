@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "mudel on tühi",
   "app.bar.select-none": "Tühista valik (Esc)",
   "app.bar.select-none.why": "midagi pole valitud",
-  "app.bar.counts": "{parts} detaili · {bolts} polti · teras {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · teras {steel} kg",
+  "app.count.parts": {
+    "one": "{n} detail",
+    "other": "{n} detaili"
+  },
+  "app.count.bolts": {
+    "one": "{n} polt",
+    "other": "{n} polti"
+  },
   "app.bar.counts.rebar": "· armatuur {rebar} kg",
   "app.tool.how.beam": "Tala jaoks klõpsa kahte ruudustiku ristumiskohta.",
   "app.tool.how.brace": "Klõpsa diagonaaltoe kahte otsa (vaade muudab selle lihtsaks).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} kohta."
   },
-  "sheet.holes": "{n} auku Ø{d}, detail {mark}.",
+  "sheet.holes": {
+    "one": "{n} auk Ø{d}, detail {mark}.",
+    "other": "{n} auku Ø{d}, detail {mark}."
+  },
   "sheet.holes.each": "{n} auku Ø{d} igas {mark}.",
   "sheet.dims-from": "Mõõdud koosti algusest (eestvaate vasak ots).",
   "prof.source.param": "Parameetriline (mõõtmete järgi)",
@@ -1865,9 +1876,14 @@
   "nest.bars": "Tükid ja nende lõiked",
   "nest.summary": "Kokkuvõte",
   "nest.note": "Talad, postid, ristsidemed ja trepikaared detailimärgise järgi, lõigatud iga profiili ja materjali vardadest: pikimad tükid esimesse sobivasse varrasse, seejärel ostetakse iga varras lühimas laos oleva pikkuses, mis mahutab selle lõiked. Iga lõige võtab saelõike, iga varras kaotab lõikejäägi. Jääk, mis on vähemalt hoidmispikkusega, läheb tagasi lattu; lühem on jäätmed. Plaadid lõigatakse lehest ja paigutatakse allpool.",
-  "cons.prob.access": "Ühendus {conn}: {n} polti ei saa pingutada, sest {part} on polti {free} mm kaugusel ja padrun vajab {need} mm. Pingutamise pool: {side}.",
+  "cons.prob.access": {
+    "other": "Ühendus {conn}: {n} polti ei saa pingutada, sest {part} on polti {free} mm kaugusel ja padrun vajab {need} mm. Pingutamise pool: {side}."
+  },
   "cons.prob.bolts": "Ühendus {conn}: poldid {spacing} mm vahedega on liiga lähestikku, et padrun ühe kohal ei puudutaks järgmist ({need} mm vajalik {d} mm poltide jaoks).",
-  "cons.prob.weld": "{n} ühendust ({conns}): {size} mm nurkkeevis {t} mm materjalil on väljaspool piiri {limit} mm (AISC 360-16, {which}).",
+  "cons.prob.weld": {
+    "one": "{n} ühendus ({conns}): {size} mm nurkkeevis {t} mm materjalil on väljaspool piiri {limit} mm (AISC 360-16, {which}).",
+    "other": "{n} ühendust ({conns}): {size} mm nurkkeevis {t} mm materjalil on väljaspool piiri {limit} mm (AISC 360-16, {which})."
+  },
   "cons.prob.water": "Element {member}: õõnesprofiili lahtine ülemine ots lubab vihma sisse. Kata see või tee sinna äravool, või sulge toru.",
   "problems.src.constructability": "Ehitatavus",
   "cons.prob.water-closed": "Element {member}: mõlemast otsast suletud õõnesprofiil vajab õhutusava ja äravoolu auku, nagu nõuavad kuumtsinkimine ja kuumusest tulenev rõhk.",
@@ -3680,7 +3696,10 @@
   "rc.kind.slab": "Plaat",
   "rc.kind.wall": "Sein",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} varrast, {fails} probleemi.",
+  "rc.ref": {
+    "one": "{name}: {bars} varrast, {n} probleem.",
+    "other": "{name}: {bars} varrast, {n} probleemi."
+  },
   "rc.ref.loose": "Varras {bar}, märgis {mark}, loetud failist (asukoht: {host}).",
   "rc.props.loose": "Failist loetud varras",
   "rc.add.title": "Lisa ruudustiku järgi",
@@ -3955,7 +3974,9 @@
   "rc.sheets.pdf-all": "Kõik lehed PDF-ina",
   "rc.sheets.pdf-title": "{name}: armatuur",
   "rc.sheets.file": "armatuur",
-  "rc.sheets.saved": "{n} armatuurilehte on salvestatud PDF-ina.",
+  "rc.sheets.saved": {
+    "other": "{n} armatuurilehte on salvestatud PDF-ina."
+  },
   "rc.sheet.title": "armatuur",
   "rc.sheet.sub": "{kind}, detailitud normi {code} järgi. Insenerikontrolliks.",
   "rc.sheet.view.elevation": "Vaade {scale}",

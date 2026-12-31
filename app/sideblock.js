@@ -99,7 +99,7 @@ export function sideBlock({ P, T }, sheet, o) {
     for (const s of o.office.address) put(wrapText(s, 2.2, w - 4, false, safeWidth), 2.2, false);
     top -= 1; line(top); top -= 4;
   }
-  for (const [i, s] of (o.project || []).entries()) put(wrapText(s, i ? 2.2 : 3.2, w - 4, !i), i ? 2.2 : 3.2, !i);
+  for (const [i, s] of (o.project || []).entries()) put(wrapText(s, i ? 2.2 : 3.2, w - 4, !i, i ? safeWidth : textWidth), i ? 2.2 : 3.2, !i);   // under the name: words people typed
   if (o.project?.length) { top -= 1; line(top); top -= 4; }
   put(wrapText(o.title, 3.6, w - 4, true), 3.6, true);
   if (o.sub) put(wrapText(o.sub, 2.2, w - 4), 2.2, false);

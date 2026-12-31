@@ -49,6 +49,7 @@ Más información en [Navegadores y ordenadores](common:browsers).
 | Los dos extremos son el mismo punto. | En {{ui:Add by grid}}, los puntos "Desde" y "Hasta" son iguales |
 | Añada líneas de rejilla en la parte izquierda para colocar piezas. | El modelo no tiene líneas de rejilla en una dirección |
 | Perfil desconocido "…" | El perfil no está en el catálogo ni en los perfiles propios del modelo. Elija uno de la lista |
+| Ancho de la placa debe estar entre 1 y 5000 mm. / Espesor de la placa debe estar entre 1 y 500 mm. | Ninguna placa puede tener la medida escrita, así que no se colocó ni cambió nada. Escriba una medida dentro de ese intervalo |
 | Escriba un número. | Un campo numérico quedó vacío o tiene texto |
 
 ## Las conexiones no se construyen
@@ -83,6 +84,21 @@ Movió la viga o el pilar después de añadir la conexión. Devuélvalo a su pos
 
 Las conexiones de ambos extremos recortan la pieza más de lo que mide, por ejemplo una viga muy corta entre dos pilares de gran canto. Compruebe los extremos de la pieza y el espesor de la placa.
 
+### "Este elemento es demasiado corto para sus conexiones: …"
+
+Es un aviso. Las conexiones dejan algo de la pieza, pero menos de lo que necesitan a lo largo de ella. DetailCraft construye la pieza tal como está y no cambia nada. A lo largo de la pieza, un extremo necesita:
+
+- la soldadura en ángulo a una chapa de testa, una placa de base o una placa de inglete, o el bisel de una soldadura a tope allí;
+- el agujero de tornillo más alejado de la pieza, con su distancia al borde;
+- lo que va soldado a lo largo de la pieza: el ala de un casquillo de alma, una cartela o una chapa en la ranura de un tubo, un acartelamiento, los rigidizadores de una placa de base o de un inglete;
+- entre dos chapas de testa (o placa de base y placa de inglete), sitio para meter un tornillo desde el lado de la pieza, tal como está dibujado: la longitud del tornillo y su cabeza. Metido desde el otro lado, puede necesitar menos.
+
+Lo que necesitan los dos extremos en la misma cara de la pieza se suma. El mensaje habla del "lado más corto" cuando un extremo está cortado en ángulo, porque la soldadura lo rodea por completo.
+
+Compruebe primero los {{ui:Extremos (x, y, z mm)}} de la pieza: un número equivocado ahí es la causa habitual. Si no, use una placa, una soldadura o un grupo de tornillos más pequeño, u otra conexión.
+
+No se mira: las placas de los dos extremos que chocan entre sí (las encuentra [Comprobar interferencias](topic:clash-check)), el sitio para una llave o una antorcha ([Comprobaciones de constructibilidad](topic:constructability)), las barras de anclaje, un inglete sin placas, la chapa que sujeta una correa, lo que las conexiones de otras piezas necesitan de esta ni la resistencia. Que una pieza no tenga este mensaje no quiere decir que se haya comprobado nada de esto.
+
 ### "No hay otras uniones como esta … sin conexión."
 
 {{ui:Similar}} copia solo a las uniones con el mismo perfil de viga, el mismo perfil de pilar y el mismo tipo de conexión (viga contra un ala) que todavía no tienen conexión.
@@ -91,9 +107,15 @@ Las conexiones de ambos extremos recortan la pieza más de lo que mide, por ejem
 
 Seleccione la conexión existente para cambiarla, o bórrela primero.
 
+### "Gramil: escriba un número de 0 a 10000." / "Espesor de la placa debe estar entre 1 y 500 mm."
+
+Un ajuste de una conexión se escribió fuera de su intervalo. El mensaje empieza con el nombre de la casilla y la conexión no cambia: escriba un número dentro del intervalo. {{ui:Grupo de tornillos elevado}} puede ser menor que 0, para bajar los tornillos, en una cartela de cortante y en la chapa del alma de una unión a momento, no en casquillos de alma.
+
 ## Avisos en la pestaña Problemas
 
 Los avisos no impiden construir una conexión ni una zapata; le piden que la compruebe. Los avisos de distancia al borde y de separación usan los mínimos de la tabla 3.3 de EN 1993-1-8 (borde 1.2 × agujero, paso 2.2 × agujero, gramil 2.4 × agujero). Si su proyecto usa otras reglas, el aviso puede no aplicar: DetailCraft no diseña conexiones.
+
+Sea cual sea la norma de cálculo, DetailCraft también avisa de lo que ningún taller puede hacer: un diámetro de tornillo o de barra menor que 1 mm (0, o pulgadas escritas como milímetros), un agujero más pequeño que su tornillo o su barra, tornillos o barras de anclaje más juntos que el diámetro de uno de ellos o de su agujero (un paso o un gramil de 0, o en pulgadas), y una soldadura en ángulo menor que 1 mm. La unión se construye igualmente con los números escritos, y sus planos y listas los muestran: corríjalos antes de emitir nada. Un archivo guardado con un número así se abre sin cambios y lo muestra en la lista. La [comprobación EN de uniones](topic:connection-checks) no da por buena una unión así. No se avisa de un agujero mucho más grande que su tornillo.
 
 "un agujero está fuera del extremo de la pieza" significa que la x de un agujero es menor que 0 o mayor que la longitud de corte. Recuerde que x se mide desde el inicio del corte, después de que las conexiones recorten la pieza.
 
@@ -106,6 +128,7 @@ Los avisos no impiden construir una conexión ni una zapata; le piden que la com
 | Las barras de arranque no caben dentro de la zapata con 75 mm de recubrimiento. | Menos arranques, separación menor o una zapata más grande |
 | La separación de las barras debe estar entre 50–1000 mm. | Escriba una separación dentro de ese rango |
 | La longitud debe estar entre 300–50000 mm. | Las zapatas tienen límites de tamaño: longitud y anchura de 300 a 50000, profundidad de 150 a 10000 |
+| Giro (°): escriba un número de -360 a 360. | El mensaje empieza con el nombre de la casilla y da su intervalo. {{ui:Centro x}} y {{ui:Centro y}} admiten de -10000000 a 10000000 mm; {{ui:Cota superior z}}, de -1000000 a 1000000 mm |
 
 ## Las rejillas y los niveles se rechazan
 

@@ -748,7 +748,13 @@
   "app.bar.select-all.why": "model je prázdny",
   "app.bar.select-none": "Zrušiť výber (Esc)",
   "app.bar.select-none.why": "nič nie je vybrané",
-  "app.bar.counts": "dielce: {parts} · skrutky: {bolts} · oceľ {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · oceľ {steel} kg",
+  "app.count.parts": {
+    "other": "dielce: {n}"
+  },
+  "app.count.bolts": {
+    "other": "skrutky: {n}"
+  },
   "app.bar.counts.rebar": "· výstuž {rebar} kg",
   "app.tool.how.beam": "Kliknite na dva priesečníky mriežky pre nosník.",
   "app.tool.how.brace": "Kliknite na oba konce diagonály (v Pohľade je to ľahké).",
@@ -936,7 +942,10 @@
     "few": "{weld}, {n} miesta.",
     "other": "{weld}, {n} miest."
   },
-  "sheet.holes": "{n} otvorov Ø{d} v {mark}.",
+  "sheet.holes": {
+    "one": "{n} otvor Ø{d} v {mark}.",
+    "other": "{n} otvorov Ø{d} v {mark}."
+  },
   "sheet.holes.each": "{n} otvorov Ø{d} v každom {mark}.",
   "sheet.dims-from": "Kóty od začiatku zostavy (ľavý koniec pohľadu spredu).",
   "prof.source.param": "Parametrický (z jeho rozmerov)",
@@ -1922,9 +1931,13 @@
   "nest.bars": "Tyče a ich rezy",
   "nest.summary": "Súhrn",
   "nest.note": "Nosníky, stĺpy, diagonály a schodnice podľa značky dielu, rezané z tyčí každého profilu a materiálu: najdlhšie kusy najskôr do prvej tyče, do ktorej sa zmestia, potom sa každá tyč kupuje ako najkratšia skladová dĺžka, ktorá pojme jej rezy. Každý rez berie pílovú špáru; každá tyč stratí orez konca. Odrezok aspoň na dĺžku zachovania sa vráti na sklad, kratší je odpad. Plechy sa rezia z tabule a sú rozložené nižšie.",
-  "cons.prob.access": "Spoj {conn}: {n} skrutiek sa nedá utiahnuť zo strany {side}: {part} je {free} mm od skrutky a nástrčný kľúč potrebuje {need} mm.",
+  "cons.prob.access": {
+    "other": "Spoj {conn}: {n} skrutiek sa nedá utiahnuť zo strany {side}: {part} je {free} mm od skrutky a nástrčný kľúč potrebuje {need} mm."
+  },
   "cons.prob.bolts": "Spoj {conn}: skrutky vo vzdialenosti {spacing} mm sú príliš blízko, aby sa nástrčný kľúč na jednu nedotkol ďalšej (potrebných {need} mm pre skrutky {d} mm).",
-  "cons.prob.weld": "Spoje: {n} ({conns}): kútový zvar {size} mm na materiáli {t} mm je mimo {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Spoje: {n} ({conns}): kútový zvar {size} mm na materiáli {t} mm je mimo {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Prvok {member}: otvorený horný koniec dutého profilu necháva dažďovú vodu vtekať. Zakryte ho alebo dajte odtok, alebo rúrku uzavrite.",
   "problems.src.constructability": "Vyrobiteľnosť",
   "cons.prob.water-closed": "Prvok {member}: dutý profil uzavretý na oboch koncoch potrebuje odvzdušňovací a odtokový otvor, ako to vyžaduje žiarové zinkovanie a tlak pri zahrievaní.",
@@ -3790,7 +3803,9 @@
   "rc.kind.slab": "Doska",
   "rc.kind.wall": "Stena",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: prúty: {n}, problémy: {fails}.",
+  "rc.ref": {
+    "other": "{name}: prúty: {bars}, problémy: {n}."
+  },
   "rc.ref.loose": "Prút {bar}, označenie {mark}, načítaný zo súboru (v {host}).",
   "rc.props.loose": "Prút načítaný zo súboru",
   "rc.add.title": "Pridať podľa mriežky",
@@ -4117,7 +4132,9 @@
   "rc.sheets.pdf-all": "Všetky listy ako PDF",
   "rc.sheets.pdf-title": "{name}: výstuž",
   "rc.sheets.file": "výstuž",
-  "rc.sheets.saved": "Listy výstuže uložené ako PDF: {n}.",
+  "rc.sheets.saved": {
+    "other": "Listy výstuže uložené ako PDF: {n}."
+  },
   "rc.sheet.title": "výstuž",
   "rc.sheet.sub": "{kind}, podrobnosti podľa {code}. Na kontrolu inžinierom.",
   "rc.sheet.view.elevation": "Pohľad {scale}",

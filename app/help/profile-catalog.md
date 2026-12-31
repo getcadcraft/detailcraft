@@ -14,7 +14,7 @@ DetailCraft has 2,311 built-in sizes, each copied from a published table and che
 - **Pipe** is written as in the AISC database: Pipe4STD, Pipe4XS, Pipe4XXS (standard, extra strong, double extra strong).
 - **European shapes** are written as in EN 10365: IPE200, HEA240, HEB300, UPN200 (no space).
 - **UK shapes** are written with the family first, then the Blue Book's size: UB305x165x40, UC203x203x46, PFC200x90x30, EA100x100x10.0, UEA150x90x10.0, SHS100x100x5.0, RHS200x100x8.0, CHS88.9x5.0. Cold-formed hollow sections start with CF: CFSHS100x100x5.0. Typing the way drawings often say it also works: 305x165x40 UB, L100x100x10, SHS100x5.
-- **Plates** are `PL<thickness>x<width>` in millimeters: PL20x200 is 20 mm thick and 200 mm wide. Any size from the {{ui:Plate}} tool works.
+- **Plates** are `PL<thickness>x<width>` in millimeters: PL20x200 is 20 mm thick and 200 mm wide. Any size up to 500 mm thick and 5000 mm wide works.
 - **Custom profiles** have whatever name you give them, as long as it is not a catalog name and does not look like a plate name.
 
 In the {{ui:Profile}} lists, each group's heading names its source, for example "W shapes — AISC Shapes Database v16.0".
