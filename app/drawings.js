@@ -806,7 +806,7 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
  * as cut, before rolling: x is measured along its center line, as on its own shop drawing, and what is welded on moves along with it, unstretched.
  */
 export function assemblyGeometry(built, marks, mainId, edgeWelds = []) {
-  // a hole or a cope that is not on the steel (on-steel.js) is not drawn; `left` names the marks it was left out of
+  // a hole or a cope typed off the steel (on-steel.js) is not drawn; `left` names the marks it was left out of
   const asBuilt = built.byId.get(mainId), whole = straight(asBuilt), main = onSteelOnly(whole), left = new Set(main === whole ? [] : [marks.partMark.get(mainId)]);
   const subs = built.parts.filter((p) => p.id !== mainId && marks.asmOf.get(p.id) === mainId).map((p) => { const q = onSteelOnly(p); if (q !== p) left.add(marks.partMark.get(p.id)); return q; });
   const f = main.frame;
@@ -1202,12 +1202,8 @@ export function stairSheet(state, built, marks, st, i) {
   const asm = marks.asmMark.get(st.id + '.f1stringerL') || st.id;
   S.T(t('sheet.stair.title', { id: asm }), 22, Hs - 18, 4.2, { bold: true });
   S.T(t('sheet.stair.sub', { rule: g.rule, n: g.n, r: lenText(g.riser), g: lenText(g.going), pitch: Math.round(g.pitch * 10) / 10, f: g.flights.length, l: g.landings.length }), 22, Hs - 24, 2.6);
-  // stringers: one bar per flight, the part's own length and the holes where its web has them; one that is not on the steel is left out and noted
-  const left = new Set(), bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)).map((p) => {
-    const whole = built.byId.get(st.id + '.' + p.key), part = whole && onSteelOnly(whole);
-    if (part !== whole) left.add(marks.partMark.get(whole.id));
-    return { key: p.key, part };
-  }).filter((b) => b.part), room = W - 28 - 28;
+  // stringers: one bar per flight, the part's own length and the holes where its web has them
+  const bars = g.parts.filter((p) => /^f\d+stringerL$/.test(p.key)).map((p) => ({ key: p.key, part: built.byId.get(st.id + '.' + p.key) })).filter((b) => b.part), room = W - 28 - 28;
   const nx = pickScale(Math.max(...bars.map((b) => b.part.length)), room);
   let y = Hs - 36 * k;
   S.T(t('sheet.stair.stringer'), 28, y, 2.8, { bold: true });
@@ -1248,7 +1244,7 @@ export function stairSheet(state, built, marks, st, i) {
   if (td.bolted) notes.push(t('sheet.stair.tread.holes', { d: sizeText(td.holeD), a: sizeText(td.holeAt[0]), b: sizeText(td.holeAt[1]) }));
   else notes.push(t('sheet.stair.tread.weld'));
   if (td.bar) notes.push(t('sheet.stair.tread.bar', { depth: sizeText(td.bar.depth), t: sizeText(td.bar.t), pitch: sizeText(td.bar.pitch) }));
-  notes.push(t(ftin() ? 'sheet.stair.note.ft' : 'sheet.stair.note'), ...[...left].map((mark) => t('sheet.off-steel', { mark })));
+  notes.push(t(ftin() ? 'sheet.stair.note.ft' : 'sheet.stair.note'));
   for (const n of notes) { S.T(n, 28, ny, 2.1); ny -= 4.4; }
   return { id: 'stair:' + st.id, kind: 'stair', title: t('sheet.stair.title', { id: asm }), scale: ratio(nx) + ' / ' + ratio(ns), S, sortKey: i };
 }

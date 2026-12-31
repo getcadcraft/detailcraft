@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
- * test-detailcraft-holes-off.mjs — a hole that is not wholly on the steel, and a cope that leaves none, are listed in the Problems tab and get no
- * shop drawing, NC file or DXF cutting file; assembly drawings leave them out and say so; the Add hole and Add cope boxes say so or add nothing.
+ * test-detailcraft-holes-off.mjs — a hole that is not wholly on the steel, and a cope that leaves none, are listed in the Problems tab. Typed ones get no
+ * shop drawing, NC file or DXF cutting file; assembly drawings leave them out and say so; the Add hole and Add cope boxes say so or add nothing. Those a
+ * connection or a stair makes are listed, and the part is drawn and written as it is.
  * No browser: stand-ins for the two forms, the export button and the shop drawing window. Figures worked by hand: a W16x26 is 398.8 deep with a 139.7 flange; a W8x31 is 203.2 deep.
  *   node bin/test-detailcraft-holes-off.mjs [--build dev]
  */
@@ -16,7 +17,7 @@ const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const Md = await load('model.js'), { build } = await load('build.js'), Nc = await load('nc1.js'), { shopRefusal, shopSet } = await load('shop.js');
 const { cutFiles } = await load('cutfile.js'), { markParts } = await load('marks.js'), { assemblyGeometry, drawingSet } = await load('drawings.js');
-const { copeFault, unfitCopes } = await load('on-steel.js').catch(() => ({ copeFault: () => null, unfitCopes: () => [] }));   // an app without the rule fails its checks, one by one
+const { copeFault, unfitCopes, steelRefusal } = await load('on-steel.js').catch(() => ({ copeFault: () => null, unfitCopes: () => [], steelRefusal: () => null }));   // an app without the rule fails its checks, one by one
 const { sampleModel } = await load('sample.js'), { readNum } = await load('numtext.js'), SS = await load('steelstair/steelstair.js');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); } };
@@ -156,7 +157,7 @@ function plate(holes, extra = {}) {
   ok(r.part.holes.length === 2 && r.part.cuts.length === 2, 'the model keeps both holes and both copes');
 }
 
-// ---- a stair whose stringer is too shallow for the tread holes: the stair sheet leaves them out and says so
+// ---- a stair whose stringer is too shallow for the tread holes: listed, and drawn as it is
 {
   const sheetOf = (stringer) => {
     const m = new Md.Model(Md.starterState('S'));
@@ -166,10 +167,11 @@ function plate(holes, extra = {}) {
   };
   const deep = sheetOf('C10x15.3'), shallow = sheetOf('PL10x150');
   ok(!deep.noted && deep.b.parts.every((p) => shopRefusal(p) === null), 'a stair on a deep stringer: nothing left out');
-  ok(shallow.noted && shallow.circles < deep.circles, `a shallow stringer: holes off the bar are not drawn, and the sheet says so (${shallow.circles} of ${deep.circles})`);
+  ok(!shallow.noted && shallow.circles === deep.circles && shallow.b.parts.every((p) => shopRefusal(p) === null), `a shallow stringer: every hole drawn (${shallow.circles} of ${deep.circles})`);
+  ok(shallow.b.problems.some((q) => /made by its connection or stair is not wholly on the steel/.test(q.text)), 'and the holes off the bar are listed');
 }
 
-// ---- connections: the sample is clean; a square cut on a sloped channel puts its bolt holes over the end
+// ---- connections: the sample is clean; the square cut of a sloped beam runs over its tab's bolt holes: listed, and still drawn and written
 {
   const s = sampleModel(), b = build(s.state);
   ok(!b.problems.some((q) => OFF.test(q.text) || COPE.test(q.text)) && b.parts.every((p) => shopRefusal(p) === null), 'the sample frame: nothing refused');
@@ -181,7 +183,37 @@ function plate(holes, extra = {}) {
     tx.addConnection({ type: 'sheartab', beam: id, end: 'start', column: c[0] }); tx.addConnection({ type: 'sheartab', beam: id, end: 'end', column: c[1] });
   });
   const part = build(m.state).byId.get(id);
-  ok(part.holes.some((h) => h.x + h.d / 2 > part.length + 0.5) && !!Nc.ncRefusal(part), 'bolt holes that break the cut end: no NC file');
+  ok(part.holes.some((h) => h.x + h.d / 2 > part.length + 0.5) && Nc.ncRefusal(part) === null && shopRefusal(part) === null, 'a sloped channel with bolt holes over its cut end: drawn and written');
+  // a W24x55 between two columns at a slope, shear tabs at both ends (their usual sizes unless given)
+  const sloped = (deg, more = {}, fn = () => {}) => {
+    const m = new Md.Model(Md.starterState('S')), run = 6000;
+    let id;
+    m.change('a', (tx) => {
+      const c = [0, run].map((x) => tx.addMember({ type: 'column', profile: 'W12x65', start: [x, 0, 0], end: [x, 0, 9000], rotation: 0 }));
+      id = tx.addMember({ type: 'beam', profile: 'W24x55', start: [0, 0, 4000], end: [run, 0, 4000 + run * Math.tan(deg * Math.PI / 180)] });
+      for (const [i, end] of ['start', 'end'].entries()) { const j = tx.addConnection({ type: 'sheartab', beam: id, end, column: c[i] }); if (Object.keys(more).length) tx.updateConnection(j, more); }
+      fn(tx, id);
+    });
+    const b = build(m.state), k = markParts(b), p = b.byId.get(id);
+    return { m, b, k, id, p, said: b.problems.filter((q) => q.ref === id).map((q) => q.text), over: p.holes.filter((h) => h.x - h.d / 2 < -0.5 || h.x + h.d / 2 > p.length + 0.5).length };
+  };
+  const level = sloped(0);
+  ok(level.over === 0 && level.said.length === 0 && level.p.holes.length === 6, 'a level beam: six holes on the steel, nothing listed ' + JSON.stringify(level.said));
+  for (const deg of [5, 10]) {
+    const r = sloped(deg), set = shopSet(r.b, r.k, {}), mark = r.k.partMark.get(r.id);
+    ok(r.over > 0 && r.said.some((s) => OFF.test(s)) && !r.said.some((s) => /gets no shop drawing/.test(s)), `${deg} degrees: ${r.over} holes over the cut end, listed: ${r.said[0]}`);
+    ok(shopRefusal(r.p) === null && set.sheets.some((s) => s.mark === mark) && !set.refused.includes(mark), `${deg} degrees: the beam keeps its shop drawing`);
+    ok(Nc.ncRefusal(r.p) === null && rows(Nc.writeNc1(r.p, info)) === 6, `${deg} degrees: and its NC file, with all six holes`);
+    const G = assemblyGeometry(r.b, r.k, r.id);
+    ok(G.left.length === 0 && G.holes.filter((h) => !h.sub).length >= 6, `${deg} degrees: the assembly drawing leaves nothing out (${G.holes.length})`);
+    const typed = sloped(deg, {}, (tx, id) => tx.addHole(id, { face: 'web', x: 3000, y: 5000, d: 22 }));
+    ok(!!shopRefusal(typed.p) && !!Nc.ncRefusal(typed.p) && typed.said.some((s) => /gets no shop drawing/.test(s)), `${deg} degrees: a hole typed off the same beam still stops both`);
+    const D = Math.ceil(300 * Math.tan(deg * Math.PI / 180)) * 2 + 30, far = sloped(deg, { eh: 65 + D, width: 115 + D });   // the help's way out: the bolt line and the plate reach out by the same amount
+    ok(far.over === 0 && !far.said.some((s) => OFF.test(s)), `${deg} degrees, bolt line and plate ${D} mm further out: the holes are on the steel (${JSON.stringify(far.said)})`);
+  }
+  // a cope a connection cut, too deep for the section: listed, not refused; the same cope typed is refused
+  const w = beam().part, deepCope = { kind: 'cope', end: 'end', side: 'top', length: 100, depth: 1000 };
+  ok(unfitCopes({ ...w, cuts: [{ ...deepCope, conn: true }] }).length === 1 && steelRefusal({ ...w, cuts: [{ ...deepCope, conn: true }] }) === null && !!steelRefusal({ ...w, cuts: [deepCope] }), 'a cope: refused when typed, not when a connection cuts it');
 }
 
 // ---- the Add hole and Add cope boxes (member-props-ui.js), on a page made of stand-ins; numIn marks a box it refused, as detailcraft.js does

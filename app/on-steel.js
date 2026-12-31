@@ -5,8 +5,9 @@
  * Holes and copes are typed by position, and the part can change under them (a smaller section, a moved end, a connection's cut-back). A hole is on
  * the steel when all of it lies inside the face it is on, as the drawings and the NC file draw that face: between the ends as they are cut, inside
  * the section's height or width (a plate: its outline, clear of its cutouts) and clear of what a cope takes away. A cope fits when it leaves steel:
- * shallower than the section and shorter than the part, together with a cope across from it. build.js lists what is not so in the Problems tab, and
- * shop.js, nc1.js and cutfile.js make nothing of such a part.
+ * shallower than the section and shorter than the part, together with a cope across from it. build.js lists what is not so in the Problems tab.
+ * shop.js, nc1.js and cutfile.js make nothing of a part when a person typed it there. What the app's own connections and stairs put there (a tab's
+ * bolt holes past the square cut of a sloped beam) is only listed: that part is drawn and written as it is, since its owner cannot move the hole.
  */
 import { t } from './i18n.js';
 import { endX } from './geom.js';
@@ -99,20 +100,24 @@ export function copeFault(part, c) {
   if (c.length > maxLong - TOL) return { why: 'long', max: Math.max(0, maxLong) };
   return null;
 }
+/** Did a person type this hole or cope, on a member? The rest are the app's own: its connections' and its stairs'. */
+export const typed = (part, x) => !!part.member && !x.conn;
+
 /** The part's copes that do not fit it. */
 export const unfitCopes = (part) => (part.cuts || []).filter((c) => c.kind === 'cope' && copeFault(part, c));
 
 const otherFace = (part) => (part.holes || []).filter((h) => missesSteel(part.profile, h));
+/** What a person typed on the part that is not on its steel: { holes, copes }. */
+const typedOff = (part) => ({ holes: [...offSteel(part), ...otherFace(part)].filter((h) => typed(part, h)), copes: unfitCopes(part).filter((c) => typed(part, c)) });
 
 /** Why no shop drawing, NC file or cutting file is made of this part, in words, or null. */
 export function steelRefusal(part) {
-  if (unfitCopes(part).length) return t('nc.refusal.cope-fit', { profile: part.profileName });
-  if (offSteel(part).length || otherFace(part).length) return t('nc.refusal.off-steel', { profile: part.profileName });
-  return null;
+  const off = typedOff(part);
+  return off.copes.length ? t('nc.refusal.cope-fit', { profile: part.profileName }) : off.holes.length ? t('nc.refusal.off-steel', { profile: part.profileName }) : null;
 }
 
-/** The part without what is not on its steel, for a drawing that shows it among others; the part itself when all of it is. */
+/** The part without what was typed off its steel, for a drawing that shows it among others; the part itself when there is none. */
 export function onSteelOnly(part) {
-  const bad = new Set([...offSteel(part), ...otherFace(part), ...unfitCopes(part)]);
+  const off = typedOff(part), bad = new Set([...off.holes, ...off.copes]);
   return bad.size ? { ...part, holes: part.holes.filter((h) => !bad.has(h)), cuts: part.cuts.filter((c) => !bad.has(c)) } : part;
 }
