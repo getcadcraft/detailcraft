@@ -1276,6 +1276,10 @@
     "one": "{n} member now sits exactly on members already there: move it (Properties, Ends) or undo.",
     "other": "{n} members now sit exactly on members already there: move them (Properties, Ends) or undo."
   },
+  "app.paste.over-footings": {
+    "one": "{n} footing now stands in the same place as footings already there: move it (Properties) or undo.",
+    "other": "{n} footings now stand in the same place as footings already there: move them (Properties) or undo."
+  },
   "app.paste.profiles-kept": "This model already has a custom profile of the same name, so it was kept.",
   "app.paste.undo-hint": "Ctrl+Z undoes it.",
   "app.endplate.no-joint": "This beam does not end on a column line. End plates go where a beam end meets a vertical column.",
@@ -1699,6 +1703,8 @@
   "build.role.plate": "Plate",
   "build.err.profile": "Unknown profile \"{name}\".",
   "build.warn.bolts-across": "The bolts of this joint and of the one on the other side are {e} mm apart: they cannot both be fitted. Give both the same bolt lines, to share the bolts, or move one clear.",
+  "build.err.same-spot": "This member sits exactly on another one: the same section between the same ends. Weights and lists count both. Move one of them, or delete it.",
+  "build.err.same-spot-footing": "This footing stands in the same place as another one. Concrete and bars are counted for both. Move one of them, or delete it.",
   "build.err.connection": "Unknown connection.",
   "build.err.plate-size": "Not built: {name} is not a plate size. A plate takes a thickness up to {maxT} mm and a width up to {maxW} mm, both above 0.",
   "build.err.cut-to-nothing": "Connections cut this member to nothing.",

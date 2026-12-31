@@ -868,6 +868,10 @@
     "one": "{n} miembro quedó exactamente sobre miembros existentes: desplácelo (Propiedades, Extremos) o deshaga.",
     "other": "{n} miembros quedaron exactamente sobre miembros existentes: desplácelos (Propiedades, Extremos) o deshaga."
   },
+  "app.paste.over-footings": {
+    "one": "{n} zapata quedó en el mismo lugar que zapatas existentes: desplácela (Propiedades) o deshaga.",
+    "other": "{n} zapatas quedaron en el mismo lugar que zapatas existentes: desplácelas (Propiedades) o deshaga."
+  },
   "app.paste.profiles-kept": "Este modelo ya tiene un perfil personalizado con el mismo nombre, así que se conservó.",
   "app.paste.undo-hint": "Ctrl+Z lo deshace.",
   "app.endplate.no-joint": "Esta viga no termina en una línea de columna. Las placas de extremo van donde el extremo de una viga llega a una columna vertical.",
@@ -1279,6 +1283,8 @@
   "build.role.brace": "Contraviento",
   "build.role.plate": "Placa",
   "build.err.profile": "Perfil desconocido \"{name}\".",
+  "build.err.same-spot": "Este miembro quedó exactamente sobre otro: el mismo perfil entre los mismos extremos. Los pesos y las listas cuentan los dos. Desplace uno de ellos o elimínelo.",
+  "build.err.same-spot-footing": "Esta zapata está en el mismo lugar que otra. El concreto y las varillas se cuentan en las dos. Desplace una de ellas o elimínela.",
   "build.err.connection": "Conexión desconocida.",
   "build.err.plate-size": "No se genera: {name} no es un tamaño de placa. Una placa admite un espesor de hasta {maxT} mm y un ancho de hasta {maxW} mm, ambos mayores que 0.",
   "build.err.cut-to-nothing": "Las conexiones recortan este miembro por completo.",
