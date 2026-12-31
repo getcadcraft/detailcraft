@@ -841,11 +841,11 @@ class Tx {
       if (!(k in next) && k in (EN_EXTRA[c.type] || {})) next[k] = EN_EXTRA[c.type][k];   // 0.13 FX.745: an EN check parameter is written only once it is set
       if (!(k in next) && UNWRITTEN[c.type]?.includes(k)) next[k] = DEFAULTS_OF[c.type][k];
       if (!Object.hasOwn(next, k)) continue;   // own names only: 'constructor' or 'toString' from an assistant is not a parameter
+      // a count that is not whole and 1 or more is refused; the value the joint already holds (an older file, or a template of it) passes
+      if (COUNT_KEYS.has(k) && Number(v) !== c.params[k] && !(Number.isInteger(Number(v)) && Number(v) >= 1)) throw new Error(t('model.err.count-1', { name: PARAM_LABELS[k] || k }));
       if (typeof next[k] === 'number') { const n = Number(v), no = plateSizeError(k, n); if (no) throw new Error(no); if (!Number.isFinite(n) || n < ((c.type === 'moment' || c.type === 'sheartab') && SIGNED_KEYS.has(k) ? -10000 : 0) || n > 10000) throw new Error(t('model.err.param-mm', { name: k })); next[k] = n; }
       else next[k] = cleanText(v, 30);
     }
-    // a count that is not whole and 1 or more is refused; the value the joint already holds (an older file, or a template of it) passes
-    for (const k of COUNT_KEYS) if (Object.hasOwn(params, k) && Object.hasOwn(next, k) && next[k] !== c.params[k] && !(Number.isInteger(Number(next[k])) && Number(next[k]) >= 1)) throw new Error(t('model.err.count-1', { name: PARAM_LABELS[k] || k }));
     c.params = slimParams(c.type, next);
   }
   /** 0.14 MW.502: keeps a connection's settings under a name in the project (same type and name: replaced). Returns the template's id. */

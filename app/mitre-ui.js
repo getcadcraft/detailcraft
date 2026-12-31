@@ -25,9 +25,9 @@ export function mountMitre(ctx) {
     let bad = new Set();
     const num_ = (k) => {
       const i = numIn(params[k], (v) => {
-        if (!(v >= 0 && v <= 10000)) { i.setAttribute('aria-invalid', 'true'); bad.add(k); print(tr('mitre.dlg.bad', { name: PARAM_LABELS[k] || k })); update(); return; }
         // a count: whole and 1 or more, unless it is what the joint already holds (model.js refuses the same)
         if (COUNT_KEYS.has(k) && v !== conn?.params[k] && !(Number.isInteger(v) && v >= 1)) { i.setAttribute('aria-invalid', 'true'); bad.add(k); print(tr('model.err.count-1', { name: PARAM_LABELS[k] || k })); update(); return; }
+        if (!(v >= 0 && v <= 10000)) { i.setAttribute('aria-invalid', 'true'); bad.add(k); print(tr('mitre.dlg.bad', { name: PARAM_LABELS[k] || k })); update(); return; }
         bad.delete(k); params[k] = v; update();
       }, { id: 'dc-mi-' + k });
       i.dataset.mitreParam = k;

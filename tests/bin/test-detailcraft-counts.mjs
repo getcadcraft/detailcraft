@@ -82,13 +82,14 @@ await part('connections: the counts of every kind of joint', async () => {
       tried++;
       refused(m, (tx) => tx.updateConnection(jid, { [k]: 2.5 }), `${kind} ${k} 2.5`);
       refused(m, (tx) => tx.updateConnection(jid, { [k]: 0 }), `${kind} ${k} 0`);
+      refused(m, (tx) => tx.updateConnection(jid, { [k]: -1 }), `${kind} ${k} -1`);
       m.change('whole', (tx) => tx.updateConnection(jid, { [k]: 3 }));
       ok(m.state.connections.find((c) => c.id === jid).params[k] === 3 || C.DEFAULTS_OF[kind][k] === 3, `${kind} ${k} 3 is taken`);
     }
   }
   ok(tried >= 10, 'the counts were found', tried);
 
-  // the tester's case: an end plate with four rows, 2.5 typed: it stays at eight bolts (it was built with six)
+  // an end plate with four rows, 2.5 typed: it stays at eight bolts (it was built with six)
   const s = new Md.Model(Md.starterState('Example'));
   let jid = null;
   s.change('make', (tx) => {
@@ -215,6 +216,8 @@ await part('the miter dialog', async () => {
   ok(add.disabled === true && app.said.some((s) => /whole number/.test(s)), 'Bolt rows 2.5 is refused and Add waits', [add.disabled, app.said]);
   add.click();
   ok(!m.state.connections.length, 'nothing is added');
+  app.said.length = 0; type(rows, '-1');
+  ok(add.disabled === true && app.said.some((s) => /whole number/.test(s)), 'and so is -1', [add.disabled, app.said]);
   type(rows, '3');
   ok(add.disabled === false, 'a whole number is taken', app.said);
 });
