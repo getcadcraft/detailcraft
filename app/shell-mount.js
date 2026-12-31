@@ -128,7 +128,7 @@ export function mountDetailShell(dc) {
   document.addEventListener('cc-reasons-ready', reload, { once: true });
   document.addEventListener('cc-docinfo-ready', reload, { once: true });
   window.addEventListener('cc-doc-new', host.newModel);
-  const details = () => ccDocInfo.info.on(host.detailsWritten);
+  const details = () => ccDocInfo.info?.on(host.detailsWritten);
   if (window.ccDocInfo) details(); else document.addEventListener('cc-docinfo-ready', details, { once: true });
   return {
     host,
