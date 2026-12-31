@@ -16,8 +16,7 @@
  * A plate with an outline (FX.852): the true shape with its corners numbered, the corner positions chained along the bottom
  * and up the right side from the lower left corner, a point table (X, Y, edge radius), hole positions, cutouts.
  *
- *   shopSet(built, marks, info) → { sheets: [one sheet per part mark, with .mark and .partId], refused: [marks], off?: [marks] }
- * `off` (only when there are any): those of them refused for a hole or a cope that is not on the steel (on-steel.js).
+ *   shopSet(built, marks, info) → { sheets: [one sheet per part mark, with .mark and .partId], refused: [marks] }
  * makes the whole set at once, as the GA drawings are made: one sheet per mark, not per piece, in the marks' order.
  * A rolled part (curve.js) is drawn as cut, straight and at its developed length, with notes to roll it by.
  * Long parts are drawn with the length at one scale and the depth at a larger one when the depth would
@@ -60,6 +59,12 @@ export function shopRefusal(part) {
   if (part.bought) return t('nc.refusal.bought', { profile: part.profileName });
   if (['I', 'C', 'L', 'RHS', 'CHS', 'PL'].includes(part.profile.kind)) return steelRefusal(part);   // on-steel.js: a hole or a cope that is not on the steel
   return t('shopdwg.err.kind', { profile: part.profileName });
+}
+
+/** The part marks that get no shop drawing because a hole or a cope is not on the steel (on-steel.js). */
+export function offSteelMarks(built, marks) {
+  const byId = new Map(built.parts.map((p) => [p.id, p]));
+  return marks.parts.filter((r) => { const p = byId.get(r.ids[0]); return p && !p.bought && steelRefusal(p); }).map((r) => r.mark);
 }
 
 export function shopDrawing(part0, info = {}) {
@@ -611,6 +616,5 @@ export function shopSet(built, marks, info = {}) {
       .map((q, n) => ({ ...q, id: id + ':t' + (n + 1), number: q.name, title: t('shopdwg.tpl.title', { mark: r.mark, end: t('shopdwg.end.' + q.template.end) }), rev, partMarks: [r.mark], mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: own.length }));
     return [own, ...tpls];
   }).flat();
-  const off = rows.filter((r) => refused.includes(r.mark) && !byId.get(r.ids[0]).bought && steelRefusal(byId.get(r.ids[0]))).map((r) => r.mark);
-  return { sheets, refused, ...(off.length ? { off } : {}) };
+  return { sheets, refused };
 }

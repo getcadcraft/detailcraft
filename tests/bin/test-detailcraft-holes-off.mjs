@@ -15,7 +15,7 @@ const bi = process.argv.indexOf('--build');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? process.argv[bi + 1] : 'dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
-const Md = await load('model.js'), { build } = await load('build.js'), Nc = await load('nc1.js'), { shopRefusal, shopSet } = await load('shop.js');
+const Md = await load('model.js'), { build } = await load('build.js'), Nc = await load('nc1.js'), { shopRefusal, shopSet, offSteelMarks } = await load('shop.js');
 const { cutFiles } = await load('cutfile.js'), { markParts } = await load('marks.js'), { assemblyGeometry, drawingSet } = await load('drawings.js');
 const { copeFault, unfitCopes, steelRefusal } = await load('on-steel.js').catch(() => ({ copeFault: () => null, unfitCopes: () => [], steelRefusal: () => null }));   // an app without the rule fails its checks, one by one
 const { sampleModel } = await load('sample.js'), { readNum } = await load('numtext.js'), SS = await load('steelstair/steelstair.js');
@@ -118,7 +118,7 @@ function plate(holes, extra = {}) {
   const off = plate([[100, 0], [400, 145]]);
   ok(off.said.some((s) => OFF.test(s)) && off.dxf === 0 && !!Nc.ncRefusal(off.part) && !!shopRefusal(off.part), 'a hole over the plate edge: listed; no DXF, NC file or drawing');
   const set = shopSet(off.b, off.k, {});
-  ok(set.sheets.length === 0 && set.refused.length === 1 && set.off?.length === 1, 'the shop set names the mark it has no sheet for');
+  ok(set.sheets.length === 0 && set.refused.length === 1 && offSteelMarks(off.b, off.k).join() === set.refused.join(), 'the shop set names the mark it has no sheet for');
   // an L-shaped plate with a square cutout
   const outline = { pts: [[0, -150], [500, -150], [500, 0], [250, 0], [250, 150], [0, 150]], inner: [[[40, -110], [160, -110], [160, -40], [40, -40]]] };
   const inL = plate([[100, 100], [400, -100], [200, 20]], { outline });
@@ -202,7 +202,7 @@ function plate(holes, extra = {}) {
   for (const deg of [5, 10]) {
     const r = sloped(deg), set = shopSet(r.b, r.k, {}), mark = r.k.partMark.get(r.id);
     ok(r.over > 0 && r.said.some((s) => OFF.test(s)) && !r.said.some((s) => /gets no shop drawing/.test(s)), `${deg} degrees: ${r.over} holes over the cut end, listed: ${r.said[0]}`);
-    ok(shopRefusal(r.p) === null && set.sheets.some((s) => s.mark === mark) && !set.refused.includes(mark), `${deg} degrees: the beam keeps its shop drawing`);
+    ok(shopRefusal(r.p) === null && set.sheets.some((s) => s.mark === mark) && !set.refused.includes(mark) && !offSteelMarks(r.b, r.k).includes(mark), `${deg} degrees: the beam keeps its shop drawing`);
     ok(Nc.ncRefusal(r.p) === null && rows(Nc.writeNc1(r.p, info)) === 6, `${deg} degrees: and its NC file, with all six holes`);
     const G = assemblyGeometry(r.b, r.k, r.id);
     ok(G.left.length === 0 && G.holes.filter((h) => !h.sub).length >= 6, `${deg} degrees: the assembly drawing leaves nothing out (${G.holes.length})`);

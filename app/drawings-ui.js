@@ -14,7 +14,7 @@ import { sheetStatus, planIssue } from './issues.js';
 import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
 import { zip } from './zip.js';
-import { shopSet, shopRefusal } from './shop.js';
+import { shopSet, shopRefusal, offSteelMarks } from './shop.js';
 import { keptFrom } from './kept-marks.js';
 import { MAX_SHIFT, sigOf, spaceAt } from './dim-adjust.js';
 
@@ -150,11 +150,12 @@ export function mountDrawings(ctx) {
   });
 
   // ---- shop drawing dialog ----
-  let shopSheets = null, shopList = null, shopMark = '', shopOff = '';
+  let shopSheets = null, shopList = null, shopMark = '';
   function openShop() {
     if (!ctx.built.parts.length) { print(tr('app.dwg.nothing')); return; }
     const part = selectedPart();
     const open = fillShop(part ? part.id : null, 0);
+    if (!open && offSteel()) print(offSteel());
     if (part && shopRefusal(part)) print(shopRefusal(part));
     if (!open) return;
     ctx.lastFocus = document.activeElement;
@@ -168,8 +169,7 @@ export function mountDrawings(ctx) {
     const first = new Map(); for (const w of ctx.built.welds) if (!w.site) for (const id of w.between) if (!first.has(id)) first.set(id, w);
     const weld = (part) => { const w = first.get(part.id); return w ? tr('app.shop.weld' + weldKey(w), ftin() ? { ...weldSays(w), size: sizeText(w.size), s: tenthText(w.groove?.depth || 0), e: tenthText(w.groove?.throat || 0) } : weldSays(w)) : ''; };
     const set = shopSet(ctx.built, ctx.marks, { model: ctx.model.state.name, date, paper: ctx.settings.paper, block: ctx.settings.block, office: ctx.settings.office, issues: ctx.model.state.issues, dims: ctx.settings.dims, edits: ctx.model.state.dimEdits, weld });
-    shopOff = set.off ? tr('app.shop.off-steel', { marks: set.off.join(', ') }) : '';
-    if (!set.sheets.length) { print(shopOff || tr('app.dwg.empty')); return false; }
+    if (!set.sheets.length) { print(tr('app.dwg.empty')); return false; }
     shopSheets = set.sheets;
     const own = partId ? shopSheets.findIndex((s) => s.ids.includes(partId)) : -1;
     const st = sheetStatus(shopSheets, ctx.model.state.issues), tag = (s) => { const x = st.get(s.id); return !x.issued ? '' : x.changed ? ' ' + tr('issue.tag.changed', { rev: x.rev }) : ' ' + tr('issue.tag.rev', { rev: x.rev }); };
@@ -177,8 +177,15 @@ export function mountDrawings(ctx) {
     ui.shopSheet.value = String(own >= 0 ? own : Math.min(at, shopSheets.length - 1));
     ui.shopAll.lastChild.textContent = ' ' + tr('shop.all', { n: shopSheets.length });
     fillPaper(ui.shopPaper);
+    shopOff = offSteel();
     showShop();
     return true;
+  }
+  let shopOff = '';   // what the dialog says of the marks that have no sheet
+  /** Names the marks without a sheet because a hole or a cope is not on the steel; '' when there are none. */
+  function offSteel() {
+    const marks = offSteelMarks(ctx.built, ctx.marks);
+    return marks.length ? tr('app.shop.off-steel', { marks: marks.join(', ') }) : '';
   }
   function showShop() {
     const s = shopSheets[Number(ui.shopSheet.value)] || shopSheets[0];
