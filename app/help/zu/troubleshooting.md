@@ -169,7 +169,7 @@ Uma usungaphandle kwe-inthanethi futhi inkinobho ingafundi i-{{ui:Ilungele ukuse
 
 ## Umsebenzi ongakalondolozwa
 
-Uma isiphequluli sibuza ukuthi ufuna ukushiya ikhasi, i-DetailCraft inoshintsho olungakalondolozwa. Khetha ukuhlala, bese ucindezela {{key:Mod+S}}. I-DetailCraft ayikwazi ukubuyisa imodeli ngemva kokuvalwa kwethebhu.
+Uma isiphequluli sibuza ukuthi ufuna ukushiya ikhasi, i-DetailCraft inoshintsho olungakalondolozwa. Khetha ukuhlala, bese ucindezela {{key:Mod+S}}. Ngenkathi imodeli inezinguquko ongazilondolozanga, i-DetailCraft igcina ikopi kulesi siphequluli. Uma ithebhu noma isiphequluli simi ngaphambi kokuthi ulondoloze, ngesikhathi esilandelayo uvula i-DetailCraft ibuza **Buyisa umsebenzi wakho?**: buyisa ikopi, noma uyilahle. Bheka [Buyisa umsebenzi wakho](common:recover).
 
 ## Usaphazamekile
 

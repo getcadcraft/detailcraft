@@ -169,7 +169,7 @@ Jei esate neprisijungę, o mygtukas nerodo {{ui:Paruošta neprisijungus}}, neper
 
 ## Neįrašyti darbai
 
-Jei naršyklė klausia, ar palikti puslapį, DetailCraft turi neįrašytų pakeitimų. Pasirinkite likti, tada paspauskite {{key:Mod+S}}. Uždarius skirtuką DetailCraft negali atkurti modelio.
+Jei naršyklė klausia, ar palikti puslapį, DetailCraft turi neįrašytų pakeitimų. Pasirinkite likti, tada paspauskite {{key:Mod+S}}. Kol modelyje yra neįrašytų pakeitimų, DetailCraft saugo kopiją šioje naršyklėje. Jei skirtukas ar naršyklė užsidaro prieš įrašant, kitą kartą atidarius DetailCraft paklaus **Atkurti jūsų darbą?**: atkurti kopiją arba ją atmesti. Žr. [Atkurti darbą](common:recover).
 
 ## Vis dar nepavyksta
 

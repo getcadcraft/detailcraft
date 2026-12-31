@@ -169,7 +169,7 @@ Ako ste van mreže i dugme ne glasi {{ui:Spremno za rad van mreže}}, nemojte po
 
 ## Nespremljen rad
 
-Ako pretraživač pita da li želite napustiti stranicu, DetailCraft ima nespremljene promjene. Izaberite da ostanete, pa pritisnite {{key:Mod+S}}. DetailCraft ne može povratiti model nakon što se kartica zatvori.
+Ako pretraživač pita da li želite napustiti stranicu, DetailCraft ima nespremljene promjene. Izaberite da ostanete, pa pritisnite {{key:Mod+S}}. Dok model ima izmjene koje niste spasili, DetailCraft čuva kopiju u ovom pregledniku. Ako se kartica ili preglednik zatvore prije nego spasite, sljedeći put kad otvorite DetailCraft pita **Vrati vaš rad?**: vrati kopiju ili je odbaci. Vidi [Vraćanje vašeg rada](common:recover).
 
 ## I dalje ne ide
 

@@ -169,7 +169,7 @@ Oflayn olsanız və düymə {{ui:Oflayn hazırdır}} yazmırsa, səhifəni yenid
 
 ## Saxlanılmamış iş
 
-Brauzer səhifədən çıxıb-çıxmamağı soruşursa, DetailCraft-ın saxlanılmamış dəyişiklikləri var. Qalmağı seçin, sonra {{key:Mod+S}} basın. Sekmə bağlandıqdan sonra DetailCraft modeli bərpa edə bilməz.
+Brauzer səhifədən çıxıb-çıxmamağı soruşursa, DetailCraft-ın saxlanılmamış dəyişiklikləri var. Qalmağı seçin, sonra {{key:Mod+S}} basın. Modelində saxlanmamış dəyişikliklər olduğu müddətdə DetailCraft bu brauzerdə bir nüsxə saxlayır. Siz saxlamadan sekme və ya brauzer dayanarsa, DetailCraft-ı növbəti dəfə açanda **İşinizi bərpa edək?** soruşur: nüsxəni bərpa edin və ya buraxın. Bax: [İşinizi bərpa etmək](common:recover).
 
 ## Hələ də həll olunmayıb
 

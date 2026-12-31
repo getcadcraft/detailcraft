@@ -17,7 +17,8 @@
  *     problems: checks against IBC 2021 1011.5.2 (riser 4–7 in = 102–178 mm, tread depth ≥ 11 in = 279 mm) and the
  *     comfort rule 2·riser + going = 600–650 mm (Blondel); a stringer too shallow for the nosing offset. Starting values,
  *     not design: the stringers are not checked for strength.
- *   cleanStair(obj) → { ok, stair } | { ok: false, error } — the checks a stored or pasted stair goes through.
+ *   cleanStair(obj) → { ok, stair } | { ok: false, error, box?, lo?, hi? } — the checks a stored or pasted stair goes through; a
+ *     refused number comes with its box (a language key) and its range, and stairError(r) says it.
  * The stringers run square-ended between where their axis meets the floor and the upper floor; their end cuts against the
  * floors and the landing are not modeled (said in the help).
  */
@@ -29,21 +30,46 @@ export const STAIR_DEFAULTS = Object.freeze({ dir: 0, rise: 3000, going: 280, wi
 const R = Math.PI / 180;
 const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
 
+/** The numbers of a stair: [the language key of the box on the page, lowest, highest]. `t` and `nosing` are the tread's. */
+const PLACE = { x: ['app.foot.cx', -1e7, 1e7], y: ['app.foot.cy', -1e7, 1e7], z: ['app.stair.z', -1e7, 1e7], dir: ['app.stair.dir', -3600, 3600] };
+const BOXES = {
+  ...PLACE, rise: ['app.stair.rise', 300, 10000], going: ['app.stair.going', 150, 600], width: ['app.stair.width', 400, 5000], maxRiser: ['app.stair.max-riser', 100, 300],
+  t: ['app.stair.tread-t', 3, 50], nosing: ['app.stair.nosing', 0, 100],
+};
+/** The same of a generator stair. The generator checks them itself and answers only yes or no: these are its ranges, to say which number it was. */
+const GEN_BOXES = {
+  ...PLACE, rise: ['app.stair.rise', 600, 12000], run: ['app.stair.gen.run', 0, 40000], width: ['app.stair.width', 400, 5000],
+  landings: ['app.stair.gen.landings', -1, 4], landingDepth: ['app.stair.gen.landing-depth', 0, 5000], baseT: ['app.stair.gen.base-t', 6, 40], anchor: ['app.stair.gen.anchor', 8, 36],
+  railTop: ['app.stair.gen.rail-top', 500, 1500], postSpacing: ['app.stair.gen.post-spacing', 400, 3000], balusterGap: ['app.stair.gen.baluster-gap', 20, 600],
+};
+const GEN_TREAD_BOXES = {
+  t: ['app.stair.tread-t', 2, 25], nosing: ['app.stair.nosing', 0, 100], fold: ['app.stair.gen.fold', 20, 100], bolt: ['app.stair.gen.bolt', 6, 24],
+  barDepth: ['app.stair.gen.bar-depth', 15, 80], barT: ['app.stair.gen.bar-t', 2, 12], barPitch: ['app.stair.gen.bar-pitch', 15, 80],
+};
+const refuse = (error, [box, lo, hi] = []) => ({ ok: false, error, ...(box && { box, lo, hi }) });
+/** The refusal of a generator stair: its first number that is out of range. */
+function genRefusal(s) {
+  for (const [from, boxes] of [[s, GEN_BOXES], [s.tread || {}, GEN_TREAD_BOXES]]) for (const [k, b] of Object.entries(boxes)) if (from[k] != null && num(from[k], b[1], b[2]) === null) return refuse(k, b);
+  return refuse('stair');
+}
+/** Why cleanStair refused, in words. */
+export const stairError = (r) => (r.box ? t('rc.err.range', { name: t(r.box), lo: r.lo, hi: r.hi }) : t('stair.err.field', { name: r.error }));
+
 export function cleanStair(s) {
-  if (!s || typeof s !== 'object') return { ok: false, error: 'stair' };
-  if (s.gen) { const g = genClean(s); return g ? { ok: true, stair: g } : { ok: false, error: 'stair' }; }   // a generator stair (gen: 1) is checked by the generator
-  const d = STAIR_DEFAULTS;
+  if (!s || typeof s !== 'object') return refuse('stair');
+  if (s.gen) { const g = genClean(s); return g ? { ok: true, stair: g } : genRefusal(s); }   // a generator stair (gen: 1) is checked by the generator
+  const d = STAIR_DEFAULTS, inBox = (k, v) => num(v, BOXES[k][1], BOXES[k][2]);
   const out = {
-    x: num(s.x ?? 0, -1e7, 1e7), y: num(s.y ?? 0, -1e7, 1e7), z: num(s.z ?? 0, -1e7, 1e7), dir: num(s.dir ?? d.dir, -3600, 3600),
-    rise: num(s.rise ?? d.rise, 300, 10000), going: num(s.going ?? d.going, 150, 600), width: num(s.width ?? d.width, 400, 5000),
-    maxRiser: num(s.maxRiser ?? d.maxRiser, 100, 300),
+    x: inBox('x', s.x ?? 0), y: inBox('y', s.y ?? 0), z: inBox('z', s.z ?? 0), dir: inBox('dir', s.dir ?? d.dir),
+    rise: inBox('rise', s.rise ?? d.rise), going: inBox('going', s.going ?? d.going), width: inBox('width', s.width ?? d.width),
+    maxRiser: inBox('maxRiser', s.maxRiser ?? d.maxRiser),
     stringer: String(s.stringer ?? d.stringer).trim().slice(0, 40),
-    tread: { t: num(s.tread?.t ?? d.tread.t, 3, 50), nosing: num(s.tread?.nosing ?? d.tread.nosing, 0, 100) },
+    tread: { t: inBox('t', s.tread?.t ?? d.tread.t), nosing: inBox('nosing', s.tread?.nosing ?? d.tread.nosing) },
     material: String(s.material ?? d.material).replace(/[\u0000-\u001f]/g, '').trim().slice(0, 30) || d.material,
   };
   const bad = Object.entries(out).find(([, v]) => v === null) || Object.entries(out.tread).find(([, v]) => v === null);
-  if (bad) return { ok: false, error: bad[0] };
-  if (!out.stringer) return { ok: false, error: 'stringer' };
+  if (bad) return refuse(bad[0], BOXES[bad[0]]);
+  if (!out.stringer) return refuse('stringer');
   out.dir = ((out.dir % 360) + 360) % 360;
   return { ok: true, stair: out };
 }

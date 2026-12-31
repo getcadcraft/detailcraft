@@ -27,7 +27,7 @@ const id = m.change('stair', (tx) => tx.addStair({ ...gen.defaults('us-ibc-2021'
 const st = m.stair(id);
 ok(st && st.gen === 1 && st.rule === 'us-ibc-2021' && st.treadType === 'folded' && st.x === 1000 && st.y === 2000, 'the generator stair is stored with its settings and place: ' + JSON.stringify(st && { gen: st.gen, x: st.x, y: st.y }));
 let threw = ''; try { m.change('bad', (tx) => tx.updateStair(id, { rise: -3 })); } catch (e) { threw = e.message; }
-ok(/out of range/.test(threw) && m.stair(id).rise === 3000, 'a bad value is refused and nothing changes: ' + threw);
+ok(threw === 'Rise, floor to floor: enter a number from 600 to 12000.' && m.stair(id).rise === 3000, 'a bad value is refused and nothing changes: ' + threw);
 m.change('rule', (tx) => tx.updateStair(id, { rule: 'us-osha-1910', railTop: gen.defaults('us-osha-1910').railTop }));
 ok(m.stair(id).rule === 'us-osha-1910' && m.stair(id).railTop === 940, 'changing the rule set stores it (the OSHA rail height 940 mm = 37 in)');
 m.change('back', (tx) => tx.updateStair(id, { rule: 'us-ibc-2021', railTop: gen.defaults('us-ibc-2021').railTop }));

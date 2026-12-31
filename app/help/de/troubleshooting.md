@@ -169,7 +169,7 @@ Wenn Sie offline sind und die Schaltfläche nicht {{ui:Offline bereit}} anzeigt,
 
 ## Nicht gespeicherte Arbeit
 
-Wenn der Browser fragt, ob Sie die Seite verlassen wollen, hat DetailCraft nicht gespeicherte Änderungen. Wählen Sie, auf der Seite zu bleiben, und drücken Sie dann {{key:Mod+S}}. DetailCraft kann ein Modell nach dem Schließen des Tabs nicht wiederherstellen.
+Wenn der Browser fragt, ob Sie die Seite verlassen wollen, hat DetailCraft nicht gespeicherte Änderungen. Wählen Sie, auf der Seite zu bleiben, und drücken Sie dann {{key:Mod+S}}. Solange das Modell Änderungen hat, die Sie nicht gespeichert haben, behält DetailCraft eine Kopie in diesem Browser. Wenn der Tab oder der Browser stoppt, bevor Sie speichern, fragt DetailCraft beim nächsten Öffnen **Ihre Arbeit wiederherstellen?**: die Kopie wiederherstellen oder verwerfen. Siehe [Ihre Arbeit wiederherstellen](common:recover).
 
 ## Immer noch festgefahren
 

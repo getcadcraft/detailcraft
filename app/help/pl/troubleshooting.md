@@ -169,7 +169,7 @@ Jeśli jesteś offline, a przycisk nie pokazuje {{ui:Gotowe offline}}, nie prze�
 
 ## Niezapisane zmiany
 
-Jeśli przeglądarka pyta, czy opuścić stronę, DetailCraft ma niezapisane zmiany. Wybierz pozostanie na stronie, a następnie naciśnij {{key:Mod+S}}. DetailCraft nie może odzyskać modelu po zamknięciu karty.
+Jeśli przeglądarka pyta, czy opuścić stronę, DetailCraft ma niezapisane zmiany. Wybierz pozostanie na stronie, a następnie naciśnij {{key:Mod+S}}. Dopóki model ma zmiany, których nie zapisałeś, DetailCraft trzyma kopię w tej przeglądarce. Jeśli karta lub przeglądarka zostanie zamknięta przed zapisem, przy następnym otwarciu DetailCraft zapyta **Odzyskać swoją pracę?**: możesz odzyskać kopię albo ją odrzucić. Zobacz [Odzyskaj swoją pracę](common:recover).
 
 ## Nadal masz problem
 

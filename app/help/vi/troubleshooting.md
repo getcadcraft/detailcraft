@@ -169,7 +169,7 @@ Nếu bạn ngoại tuyến và nút không hiển thị {{ui:Offline ready}}, �
 
 ## Công việc chưa lưu
 
-Nếu trình duyệt hỏi bạn có muốn rời trang không, nghĩa là DetailCraft có thay đổi chưa lưu. Chọn ở lại, rồi nhấn {{key:Mod+S}}. DetailCraft không thể khôi phục mô hình sau khi thẻ đã đóng.
+Nếu trình duyệt hỏi bạn có muốn rời trang không, nghĩa là DetailCraft có thay đổi chưa lưu. Chọn ở lại, rồi nhấn {{key:Mod+S}}. Khi mô hình có thay đổi chưa lưu, DetailCraft giữ một bản sao trong trình duyệt này. Nếu thẻ hoặc trình duyệt dừng trước khi bạn lưu, lần mở DetailCraft tiếp theo sẽ hỏi **Khôi phục công việc của bạn?**: khôi phục bản sao, hoặc bỏ qua. Xem [Khôi phục công việc của bạn](common:recover).
 
 ## Vẫn chưa giải quyết được
 

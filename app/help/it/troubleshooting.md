@@ -169,7 +169,7 @@ Se si è offline e il pulsante non mostra {{ui:Pronto per l'uso offline}}, non r
 
 ## Lavoro non salvato
 
-Se il browser chiede se lasciare la pagina, DetailCraft ha modifiche non salvate. Scegliere di restare, poi premere {{key:Mod+S}}. DetailCraft non può recuperare un modello dopo che la scheda è chiusa.
+Se il browser chiede se lasciare la pagina, DetailCraft ha modifiche non salvate. Scegliere di restare, poi premere {{key:Mod+S}}. Finché il modello ha modifiche non salvate, DetailCraft conserva una copia in questo browser. Se la scheda o il browser si chiudono prima del salvataggio, alla successiva apertura di DetailCraft chiede **Recuperare il lavoro?**: recuperare la copia, oppure scartarla. Vedere [Recupera il lavoro](common:recover).
 
 ## Ancora bloccati
 

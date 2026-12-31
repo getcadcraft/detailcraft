@@ -77,7 +77,7 @@ import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWR
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
 import { settingError } from './connections.js';
-import { STAIR_DEFAULTS, cleanStair } from './stair.js';
+import { STAIR_DEFAULTS, cleanStair, stairError } from './stair.js';
 import { clean as plantClean } from './plantsteel/plantsteel.js';   // 0.13 FX.745: the plant steel generator (lib/plantsteel)
 import { cleanAnalysis } from './analysis.js';
 import { readSupply } from './lib-supply/supply.js';   // 0.8 round 3 (EG.51): the supplier stock rows kept in the file
@@ -992,7 +992,7 @@ class Tx {
   addStair(x) {
     const id = this.nextId('s');
     const r = cleanStair({ ...STAIR_DEFAULTS, ...x, tread: { ...STAIR_DEFAULTS.tread, ...(x.tread || {}) } });
-    if (!r.ok) throw new Error(t('stair.err.field', { name: r.error }));
+    if (!r.ok) throw new Error(stairError(r));
     const phase = cleanPhase(x.phase) || 1;
     this.ensurePhase(phase);
     if (!Array.isArray(this._s.stairs)) this._s.stairs = [];
@@ -1004,7 +1004,7 @@ class Tx {
     if (i < 0) throw new Error(t('stair.err.gone'));
     const x = this._s.stairs[i];
     const r = cleanStair({ ...x, ...patch, tread: { ...x.tread, ...(patch.tread || {}) } });
-    if (!r.ok) throw new Error(t('stair.err.field', { name: r.error }));
+    if (!r.ok) throw new Error(stairError(r));
     const phase = patch.phase !== undefined ? cleanPhase(patch.phase) : x.phase || 1;
     if (!phase) throw new Error(t('phase.err.number', { max: MAX_PHASE }));
     this.ensurePhase(phase);
@@ -1434,7 +1434,7 @@ export function readModel(text) {
   s.stairs = [];
   for (const x of first(j.stairs, 2000)) {
     const r = cleanStair(x);
-    if (r.ok) s.stairs.push({ id: uid(x.id, 's'), ...r.stair, phase: cleanPhase(x.phase) || 1 }); else warnings.push(t('model.warn.stair', { name: r.error }));
+    if (r.ok) s.stairs.push({ id: uid(x.id, 's'), ...r.stair, phase: cleanPhase(x.phase) || 1 }); else warnings.push(t('model.warn.stair', { name: r.box ? t(r.box) : r.error }));
   }
   for (const x of first(j.plant, 2000)) {   // 0.13 FX.745: plant steel records (plantsteel/plantsteel.js checks every field); the key exists only when there is one
     const rec = plantClean(x?.rec);

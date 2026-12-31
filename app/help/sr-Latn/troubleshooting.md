@@ -169,7 +169,7 @@ Ako ste van mreže i dugme ne glasi {{ui:Spremno za rad van mreže}}, nemojte os
 
 ## Nesačuvan rad
 
-Ako pregledač pita da li želite da napustite stranicu, DetailCraft ima nesačuvane izmene. Izaberite da ostanete, pa pritisnite {{key:Mod+S}}. DetailCraft ne može da povrati model posle zatvaranja kartice.
+Ako pregledač pita da li želite da napustite stranicu, DetailCraft ima nesačuvane izmene. Izaberite da ostanete, pa pritisnite {{key:Mod+S}}. Dok model ima izmene koje niste sačuvali, DetailCraft čuva kopiju u ovom pregledaču. Ako se kartica ili pregledač zaustave pre čuvanja, sledeći put kad otvorite DetailCraft pita **Oporaviti vaš rad?**: oporavite kopiju ili je odbacite. Pogledajte [Oporavak rada](common:recover).
 
 ## I dalje ste zaglavljeni
 

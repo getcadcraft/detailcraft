@@ -36,7 +36,7 @@
 import { el, fillDl } from './ui-util.js';
 import { Model, modelFromImport, importLossText, olderCopy, starterState, gridsFromSpacings, spacingsOf, nodeName, pointAt, MATERIALS, defaultsFor, connPhase, recoverText } from './model.js';
 import { followJournal } from './history/index.js';   // 0.10 PERF.24
-import { getProfile, catalogGroups, plateName, CUSTOM_KINDS, describe, holeFaces, cleanCustom, cleanLibrary } from './profiles.js';
+import { getProfile, catalogGroups, plateName, CUSTOM_KINDS, describe, holeFaces, cleanCustom, cleanLibrary, DIM_BOX } from './profiles.js';
 import { build } from './build.js';
 import { markParts, bomTables, markFootings } from './marks.js';
 import { setSheetUnits } from './sheet-units.js';   // detailcraft#46
@@ -1161,12 +1161,11 @@ async function start(root) {
   ST.titleForm = mountTitleFields({ after: ui.name.closest('section'), model: () => ST.model, edit, labels: () => ST.settings.titleLabels, setLabels: (v) => setSetting('titleLabels', v) });
 
   // custom profiles
-  const DIM_LABEL = { d: 'depth', bf: 'flange-width', tw: 'web', tf: 'flange', r: 'fillet', b: 'width', t: 'thickness', h: 'height', D: 'diameter' };   // app.dim.<name>
   function renderProfileDims() {
     const kind = ui.pkind.value;
     ui.pdims.replaceChildren(...CUSTOM_KINDS[kind].flatMap((k) => {
       const id = 'dc-pd-' + k;
-      return [el('label', { for: id }, tr('app.dim.' + DIM_LABEL[k])), el('input', { type: 'number', id, className: 'dc-input', min: '0', step: 'any', dataset: { pdim: k } })];
+      return [el('label', { for: id }, tr(DIM_BOX[k])), el('input', { type: 'number', id, className: 'dc-input', min: '0', step: 'any', dataset: { pdim: k } })];
     }));
   }
   ui.pkind.addEventListener('change', renderProfileDims);

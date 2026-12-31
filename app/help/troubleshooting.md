@@ -131,6 +131,16 @@ Whatever the design code, DetailCraft also lists what no shop can make: a bolt o
 | Length must be 300–50000 mm. | Footing sizes have limits: length and width 300 to 50000, depth 150 to 10000 |
 | Rotation (°): enter a number from -360 to 360. | The message starts with the name of the box and gives its range. {{ui:Center x}} and {{ui:Center y}} take -10000000 to 10000000 mm, {{ui:Top z}} -1000000 to 1000000 mm |
 
+## A stair, a custom profile or a cover is refused
+
+Nothing is changed or added. The message names the box you typed in.
+
+| Message | What to do |
+|---|---|
+| Highest riser allowed: enter a number from 100 to 300. | Every number of a stair has its range: the message starts with the name of the box and gives it. The steel stair generator has its own ranges |
+| Size "Depth d (mm)" must be a positive number of millimeters. / Depth d (mm): enter a number above 0, up to 5000. | A dimension of a custom profile is empty, 0 or more than 5000 mm. Only a fillet radius can be 0 |
+| Cover, bottom (mm): enter a number from 5 to 150. | Concrete slabs and walls take a cover of 5 to 150 mm, beams and columns 10 to 150 mm |
+
 ## Grids and levels are refused
 
 | Message | What to do |
@@ -193,7 +203,7 @@ If you are offline and the button does not read {{ui:Offline ready}}, do not rel
 
 ## Unsaved work
 
-If the browser asks whether to leave the page, DetailCraft has unsaved changes. Choose to stay, then press {{key:Mod+S}}. DetailCraft cannot recover a model after the tab is closed.
+If the browser asks whether to leave the page, DetailCraft has unsaved changes. Choose to stay, then press {{key:Mod+S}}. While the model has changes you have not saved, DetailCraft keeps a copy in this browser. If the tab or the browser stops before you save, the next time you open DetailCraft it asks **Recover your work?**: recover the copy, or let it go. See [Recover your work](common:recover).
 
 ## Still stuck
 

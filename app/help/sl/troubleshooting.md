@@ -169,7 +169,7 @@ Gumb {{ui:Shrani za delo brez povezave}} v vrstici aplikacije pokaže, v kakšne
 
 ## Neshranjene spremembe
 
-Če brskalnik vpraša, ali želite zapustiti stran, ima DetailCraft neshranjene spremembe. Izberite ostanek na strani in pritisnite {{key:Mod+S}}. DetailCraft modela ne more obnoviti, potem ko se zavihek zapre.
+Če brskalnik vpraša, ali želite zapustiti stran, ima DetailCraft neshranjene spremembe. Izberite ostanek na strani in pritisnite {{key:Mod+S}}. Dokler model vsebuje spremembe, ki jih niste shranili, DetailCraft hrani kopijo v tem brskalniku. Če se zavihek ali brskalnik zapre, preden shranite, vas DetailCraft ob naslednjem odprtju vpraša **Obnovite svoje delo?**: obnovite kopijo ali jo zavrzite. Glejte [Obnovitev dela](common:recover).
 
 ## Še vedno ne veste, kaj storiti
 

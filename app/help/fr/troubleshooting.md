@@ -169,7 +169,7 @@ Si vous êtes hors ligne et que le bouton n'affiche pas {{ui:Prêt hors ligne}},
 
 ## Travail non enregistré
 
-Si le navigateur demande s'il faut quitter la page, DetailCraft a des modifications non enregistrées. Choisissez de rester, puis appuyez sur {{key:Mod+S}}. DetailCraft ne peut pas récupérer un modèle après la fermeture de l'onglet.
+Si le navigateur demande s'il faut quitter la page, DetailCraft a des modifications non enregistrées. Choisissez de rester, puis appuyez sur {{key:Mod+S}}. Tant que le modèle contient des modifications non enregistrées, DetailCraft garde une copie dans ce navigateur. Si l'onglet ou le navigateur s'arrête avant que vous n'enregistriez, la prochaine ouverture de DetailCraft demande **Récupérer votre travail ?** : récupérez la copie ou abandonnez-la. Voir [Récupérer votre travail](common:recover).
 
 ## Toujours bloqué ?
 

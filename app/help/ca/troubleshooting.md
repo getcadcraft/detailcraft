@@ -169,7 +169,7 @@ Si esteu sense connexió i el botó no diu {{ui:Disponible sense connexió}}, no
 
 ## Canvis sense desar
 
-Si el navegador pregunta si voleu sortir de la pàgina, DetailCraft té canvis sense desar. Trieu quedar-vos-hi i després premeu {{key:Mod+S}}. DetailCraft no pot recuperar un model després de tancar la pestanya.
+Si el navegador pregunta si voleu sortir de la pàgina, DetailCraft té canvis sense desar. Trieu quedar-vos-hi i després premeu {{key:Mod+S}}. Mentre el model té canvis que no heu desat, DetailCraft guarda una còpia en aquest navegador. Si la pestanya o el navegador s'aturen abans de desar-lo, la pròxima vegada que obriu DetailCraft pregunta **Recuperar el treball?**: recupereu la còpia o deixeu-la anar. Vegeu [Recuperació del treball](common:recover).
 
 ## Encara no ho heu resolt
 

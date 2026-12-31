@@ -169,7 +169,7 @@ Hvis du er offline, og knappen ikke viser {{ui:Klar offline}}, så genindlæs ik
 
 ## Ikke-gemt arbejde
 
-Hvis browseren spørger, om du vil forlade siden, har DetailCraft ikke-gemte ændringer. Vælg at blive, og tryk derefter på {{key:Mod+S}}. DetailCraft kan ikke gendanne en model, når fanen er lukket.
+Hvis browseren spørger, om du vil forlade siden, har DetailCraft ikke-gemte ændringer. Vælg at blive, og tryk derefter på {{key:Mod+S}}. Mens modellen har ændringer, du ikke har gemt, gemmer DetailCraft en kopi i denne browser. Hvis fanen eller browseren stopper, før du gemmer, spørger DetailCraft næste gang, du åbner den, **Gendan dit arbejde?**: gendan kopien eller lad den gå. Se [Gendan dit arbejde](common:recover).
 
 ## Stadig problemer
 
