@@ -57,6 +57,7 @@ import { freeRoom } from './freeroom.js';
 import { dimRec } from './dwgout.js';
 import { worldCorners, worldLoops, tessellate } from './plate.js';   // FX.852
 import { filletLoop, pushNotch, copeIn, copeSloped } from './cope.js';
+import { onSteelOnly } from './on-steel.js';
 import { rolledPoint, stations, straight, alongPart, cutLength } from './curve.js';   // a member rolled to an arc
 import { formed, sideLoop } from './bend.js';   // a plate bent on a press brake
 import { paintArea } from './report.js';
@@ -800,13 +801,14 @@ export function elevationSheet(state, built, marks, grid, axis, i) {
 // Assembly drawings
 
 /**
- * Everything in an assembly in the main part's own frame: { main, subs, boxes, holes, bolts, welds, ext }.
+ * Everything in an assembly in the main part's own frame: { main, subs, boxes, holes, bolts, welds, ext, left }.
  * Local coordinates [x, u, v]: x along the main part from its cut start, (u, v) from its section center. A rolled main part (curve.js) is taken
  * as cut, before rolling: x is measured along its center line, as on its own shop drawing, and what is welded on moves along with it, unstretched.
  */
 export function assemblyGeometry(built, marks, mainId, edgeWelds = []) {
-  const asBuilt = built.byId.get(mainId), main = straight(asBuilt);
-  const subs = built.parts.filter((p) => p.id !== mainId && marks.asmOf.get(p.id) === mainId);
+  // a hole or a cope typed off the steel (on-steel.js) is not drawn; `left` names the marks it was left out of
+  const asBuilt = built.byId.get(mainId), whole = straight(asBuilt), main = onSteelOnly(whole), left = new Set(main === whole ? [] : [marks.partMark.get(mainId)]);
+  const subs = built.parts.filter((p) => p.id !== mainId && marks.asmOf.get(p.id) === mainId).map((p) => { const q = onSteelOnly(p); if (q !== p) left.add(marks.partMark.get(p.id)); return q; });
   const f = main.frame;
   // FX.852: a plate that is the main part of a built-up member (or has its own outline) is drawn with its face to the front:
   // the view's (x, u, v) is the plate's (x, −v, u)
@@ -826,7 +828,7 @@ export function assemblyGeometry(built, marks, mainId, edgeWelds = []) {
   const all = [[0, -pd.width / 2, -pd.depth / 2], [main.length, pd.width / 2, pd.depth / 2], ...boxes.flatMap((b) => b.pts)];
   const ext = [0, 1, 2].map((k) => [Math.min(...all.map((p) => p[k])), Math.max(...all.map((p) => p[k]))]);
   const edge = edgeWelds.filter((w) => ids.has(w.on)).map((w) => { const p = built.byId.get(w.on), q = p && edgeWeldPath(p, w); return q && { size: w.size, length: q.length, side: w.side, tip: loc(q.mid), mark: marks.partMark.get(w.on) }; }).filter(Boolean);   // FX.1358
-  return { main, subs, boxes, holes, bolts, welds, edge, ext, face, section: pd };
+  return { main, subs, boxes, holes, bolts, welds, edge, ext, face, section: pd, left: [...left] };
 }
 /** A plate's cross-section seen along it, for the face-on assembly views: t wide, from v = lo to hi. */
 const faceSection = (t, lo, hi) => ({ kind: 'PL', width: t, depth: hi - lo, t, loops: [[[-t / 2, lo], [t / 2, lo], [t / 2, hi], [-t / 2, hi]]] });
@@ -1147,7 +1149,7 @@ export function assemblySheet(built, marks, row, i, edgeWelds = [], { state = nu
       left -= g.ids.length;
     }
   }
-  const notes = [];
+  const notes = G.left.map((mark) => t('sheet.off-steel', { mark }));
   for (const q of new Map([main, ...G.subs].filter((x) => x.curve).map((x) => [marks.partMark.get(x.id), x])).values()) notes.push(t('sheet.rolled', { mark: marks.partMark.get(q.id), r: lenText(q.curve.R) }));   // curve.js: these views show it as cut
   const count = (list) => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return m; };
   for (const [weld, n] of count(G.welds.map((w) => weldWords(w, marks)))) notes.push(t('sheet.weld.note', { weld, n }));

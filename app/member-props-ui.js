@@ -7,7 +7,8 @@
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { getProfile, plateName, holeFaces } from './profiles.js';
-import { nodeName } from './model.js';
+import { nodeName, HOLE_D_MAX } from './model.js';
+import { offSteel, copeFault } from './on-steel.js';
 import { shopRefusal } from './shop.js';
 import { holeSize } from './slot.js';
 import { rollData, cutLength, radiusOf, riseOfRadius, arcThrough } from './curve.js';
@@ -98,7 +99,7 @@ export function mountMemberProps(ctx) {
       for (const [k, v] of rows) if (v) info.append(el('dt', { className: 'k' }, k), el('dd', { className: 'v' }, v));
       out.push(info);
     }
-    out.push(...(ST.welds?.assemblyBlocks([m.id]) || []), ...ctx.plateUi.assemblyProps(m), ...ctx.plateUi.outlineProps(m), ...holeEditor(m, part), ...(ST.prep?.memberBlocks(m, part) || []), ...endEditor(m, part), ...copeEditor(m), ...bendEditor(m, upd), ...xfBlock([{ kind: 'member', id: m.id }]));
+    out.push(...(ST.welds?.assemblyBlocks([m.id]) || []), ...ctx.plateUi.assemblyProps(m), ...ctx.plateUi.outlineProps(m), ...holeEditor(m, part), ...(ST.prep?.memberBlocks(m, part) || []), ...endEditor(m, part), ...copeEditor(m, part), ...bendEditor(m, upd), ...xfBlock([{ kind: 'member', id: m.id }]));
     const acts = el('div', { className: 'dc-actions' });
     if (m.type === 'beam') acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addEndPlates }, tr('app.btn.endplates')));
     if (m.type === 'beam') acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addShearTabs }, tr('app.btn.sheartabs')), el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: addClipAngles }, tr('app.btn.clipangles')));
@@ -148,7 +149,10 @@ export function mountMemberProps(ctx) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       for (const i of form.querySelectorAll('input')) i.dispatchEvent(new Event('change'));
-      if (edit(tr('app.undo.add-hole'), (tx) => tx.addHole(m.id, { face: f.face, x: f.x, y: f.y, d: f.d, ...(f.l > f.d ? { slot: { run: f.l - f.d, a: f.a } } : {}) }))) print(tr('app.holes.added'));
+      if (form.querySelector('[aria-invalid]')) return;   // a box that was refused has said why: nothing is added with the number it held before
+      if (f.d > HOLE_D_MAX) { print(tr('app.holes.too-big', { max: HOLE_D_MAX })); return; }
+      const hole = { face: f.face, x: f.x, y: f.y, d: f.d, ...(f.l > f.d ? { slot: { run: f.l - f.d, a: f.a } } : {}) };
+      if (edit(tr('app.undo.add-hole'), (tx) => tx.addHole(m.id, hole))) print(tr(part && offSteel({ ...part, holes: [hole] }).length ? 'app.holes.added-off' : 'app.holes.added'));
     });
     box.append(form);
     return [box];
@@ -196,7 +200,7 @@ export function mountMemberProps(ctx) {
     }
     return [box];
   }
-  function copeEditor(m) {
+  function copeEditor(m, part) {
     const prof = getProfile(m.profile, ST.model.state.profiles);
     if (!prof || !COPE_KINDS.includes(prof.kind)) return [];   // I-shapes, channels and rectangular tubes: the drawings, the NC file and the views cut all three
     const box = el('div', { className: 'dc-block', dataset: { copes: '' } }, el('p', { className: 'dc-sub' }, tr('app.copes.title')));
@@ -217,9 +221,12 @@ export function mountMemberProps(ctx) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       for (const i of form.querySelectorAll('input')) i.dispatchEvent(new Event('change'));
+      if (form.querySelector('[aria-invalid]')) return;
       const { more, ...cut } = f;
       if (more && !(f.depth + more > 0)) { print(tr('app.copes.more.bad')); return; }
-      edit(tr('app.undo.add-cope'), (tx) => tx.addCut(m.id, more ? { ...cut, depthIn: f.depth + more } : cut));
+      const cope = more ? { ...cut, depthIn: f.depth + more } : cut, no = part && f.length > 0 && f.depth > 0 && copeFault(part, cope);
+      if (no) { print(tr(no.why === 'deep' ? 'app.copes.too-deep' : 'app.copes.too-long', { max: ctx.r1(no.max) })); return; }
+      if (edit(tr('app.undo.add-cope'), (tx) => tx.addCut(m.id, cope))) print(tr('app.copes.added'));
     });
     box.append(list, form);
     return [box];

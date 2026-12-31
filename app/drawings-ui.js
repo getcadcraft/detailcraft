@@ -15,7 +15,7 @@ import { sheetStatus, planIssue } from './issues.js';
 import { el } from './ui-util.js';
 import { sheetDxf, sheetModel, LAYER_SETS } from './dwgout.js';
 import { zip } from './zip.js';
-import { shopSet, shopRefusal } from './shop.js';
+import { shopSet, shopRefusal, offSteelMarks } from './shop.js';
 import { keptFrom } from './kept-marks.js';
 import { MAX_SHIFT, sigOf, spaceAt } from './dim-adjust.js';
 
@@ -156,6 +156,7 @@ export function mountDrawings(ctx) {
     if (!ctx.built.parts.length) { print(tr('app.dwg.nothing')); return; }
     const part = selectedPart();
     const open = fillShop(part ? part.id : null, 0);
+    if (!open && offSteel()) print(offSteel());
     if (part && shopRefusal(part)) print(shopRefusal(part));
     if (!open) return;
     ctx.lastFocus = document.activeElement;
@@ -177,14 +178,21 @@ export function mountDrawings(ctx) {
     ui.shopSheet.value = String(own >= 0 ? own : Math.min(at, shopSheets.length - 1));
     ui.shopAll.lastChild.textContent = ' ' + tr('shop.all', { n: shopSheets.length });
     fillPaper(ui.shopPaper);
+    shopOff = offSteel();
     showShop();
     return true;
+  }
+  let shopOff = '';   // what the dialog says of the marks that have no sheet
+  /** Names the marks without a sheet because a hole or a cope is not on the steel; '' when there are none. */
+  function offSteel() {
+    const marks = offSteelMarks(ctx.built, ctx.marks);
+    return marks.length ? tr('app.shop.off-steel', { marks: marks.join(', ') }) : '';
   }
   function showShop() {
     const s = shopSheets[Number(ui.shopSheet.value)] || shopSheets[0];
     shopList = s; shopMark = s.mark;
     ui.shopH.textContent = tr('app.shop.title', { mark: shopMark });
-    ui.shopNote.textContent = tr(ftin() ? 'shop.note.ft' : 'shop.note', { part: plateText(s.profileName) + ' x ' + (ftin() ? lenText(s.length) : mm(s.length)), n: s.count, paper: paperLabel(s.paper) });
+    ui.shopNote.textContent = tr(ftin() ? 'shop.note.ft' : 'shop.note', { part: plateText(s.profileName) + ' x ' + (ftin() ? lenText(s.length) : mm(s.length)), n: s.count, paper: paperLabel(s.paper) }) + (shopOff && ' ' + shopOff);
     syncShopIssue();
   }
   // ---- issuing part drawings: the same log, letters and rule as the drawing set's sheets (issues.js) ----

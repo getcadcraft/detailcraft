@@ -24,6 +24,7 @@
  * { start, end } holds each cut face as { x0, ku, kv } (geom.js endX); a square end is null.
  */
 import { getProfile, missesSteel, PL_MAX_T, PL_MAX_W } from './profiles.js';
+import { offSteel, unfitCopes, typed } from './on-steel.js';
 import { saddleFace, saddleX, saddleMisses } from './saddle.js';   // a round tube's end on another round tube
 import { cutFace, frame, voffFor, toLocal, add, mul, sub, dot } from './geom.js';
 import { buildEndPlate, buildBasePlate, buildShearTab, buildClipAngles, buildMoment, buildSplice, buildGusset, buildMitre, mainOf, membersOf } from './connections.js';
@@ -353,6 +354,11 @@ export function build(state, opts = {}) {
     }
     for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: partCalled(p) }) });
     if (p.member && p.holes.some((h) => !h.conn && missesSteel(p.profile, h))) problems.push({ ref: p.member, text: t('build.err.hole-face', { part: p.role + ' ' + (p.name || ''), profile: p.profileName }) });
+    // typed there: no drawing or file is made of the part; put there by a connection or a stair: made, and listed (on-steel.js)
+    const off = offSteel(p).filter((h) => h.x >= -0.5 && h.x <= p.length + 0.5), unfit = unfitCopes(p);   // a hole whose middle is past an end is named above
+    for (const [list, key] of [[off, 'build.err.hole-steel'], [unfit, 'build.err.cope-fit']]) {
+      for (const own of [false, true]) if (list.some((x) => typed(p, x) !== own)) problems.push({ ref: p.member || p.conn || p.stair, text: t(key + (own ? '-own' : ''), { part: p.role + ' ' + (p.name || '') }) });
+    }
   }
   const footSeen = cache ? new Map() : null;
   const footings = state.footings.map((f) => {

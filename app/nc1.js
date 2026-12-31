@@ -62,6 +62,7 @@
 
 import { slotEnds } from './slot.js';
 import { STEEL_DENSITY as STEEL_KG_PER_M3, missesSteel } from './profiles.js';
+import { steelRefusal } from './on-steel.js';
 import { t } from './i18n.js';
 import { endX, toLocal } from './geom.js';
 import { loopArea, radiusOf, reverseLoop, rectOutline, tessellate, worldCorners } from './plate.js';
@@ -101,7 +102,7 @@ export function ncRefusal(part) {
   // a round tube's holes would need their places unrolled on the tube (not written yet): refused, never written as NaN (it was, up to 0.13)
   if (k === 'CHS' && (part.holes || []).length) return t('nc.refusal.tube-holes', { profile: part.profileName });
   if (CODE[k] && (part.holes || []).some((h) => missesSteel(part.profile, h))) return t('nc.refusal.hole-face', { profile: part.profileName });   // it would be drilled in another face
-  if (CODE[k]) return null;
+  if (CODE[k]) return steelRefusal(part);   // on-steel.js: a hole or a cope that is not on the steel
   return t('nc.refusal.profile', { profile: part.profileName });
 }
 

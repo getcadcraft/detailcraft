@@ -32,6 +32,7 @@ import { rowH, rowV } from './dimrows.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
 import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
 import { holeSize, slotDir, slotReach, slotRing, wallOf } from './slot.js';
+import { steelRefusal } from './on-steel.js';
 import { endX } from './geom.js';
 import { endCutNotes } from './end-cut.js';
 import { unroll } from './saddle.js';   // a round tube cut to sit on another
@@ -56,8 +57,14 @@ const HOLES_IN_LEG = { web: 'shopdwg.holes.leg-up', bottom: 'shopdwg.holes.leg-f
 export function shopRefusal(part) {
   if (!part) return t('shopdwg.err.select');
   if (part.bought) return t('nc.refusal.bought', { profile: part.profileName });
-  if (['I', 'C', 'L', 'RHS', 'CHS', 'PL'].includes(part.profile.kind)) return null;
+  if (['I', 'C', 'L', 'RHS', 'CHS', 'PL'].includes(part.profile.kind)) return steelRefusal(part);   // on-steel.js: a hole or a cope that is not on the steel
   return t('shopdwg.err.kind', { profile: part.profileName });
+}
+
+/** The part marks that get no shop drawing because a hole or a cope is not on the steel (on-steel.js). */
+export function offSteelMarks(built, marks) {
+  const byId = new Map(built.parts.map((p) => [p.id, p]));
+  return marks.parts.filter((r) => { const p = byId.get(r.ids[0]); return p && !p.bought && steelRefusal(p); }).map((r) => r.mark);
 }
 
 export function shopDrawing(part0, info = {}) {
