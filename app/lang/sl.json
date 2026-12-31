@@ -773,7 +773,13 @@
   "app.bar.select-all.why": "model je prazen",
   "app.bar.select-none": "Prekliči izbor (Esc)",
   "app.bar.select-none.why": "nič ni izbrano",
-  "app.bar.counts": "Deli: {parts} · vijaki: {bolts} · jeklo {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · jeklo {steel} kg",
+  "app.count.parts": {
+    "other": "Deli: {n}"
+  },
+  "app.count.bolts": {
+    "other": "vijaki: {n}"
+  },
   "app.bar.counts.rebar": "· armatura {rebar} kg",
   "app.tool.how.beam": "Kliknite dve presečišči mreže za nosilec.",
   "app.tool.how.brace": "Kliknite oba konca diagonale (v pogledu je to preprosto).",
@@ -972,7 +978,9 @@
     "few": "{weld}, mest: {n}.",
     "other": "{weld}, mest: {n}."
   },
-  "sheet.holes": "Izvrtine: {n} × Ø{d} v {mark}.",
+  "sheet.holes": {
+    "other": "Izvrtine: {n} × Ø{d} v {mark}."
+  },
   "sheet.holes.each": "Izvrtine: {n} × Ø{d} v vsakem {mark}.",
   "sheet.dims-from": "Mere od začetka sestava (levi konec pogleda od spredaj).",
   "prof.source.param": "Parametrični (iz svojih mer)",
@@ -1983,9 +1991,13 @@
   "nest.bars": "Palice in njihovi rezi",
   "nest.summary": "Povzetek",
   "nest.note": "Grede, stebri, diagonale in stringerji po oznaki kosa, rezani iz palic vsakega profila in materiala: najdaljši kosi najprej v prvo palico, v katero se prilegajo, nato se vsaka palica kupi kot najkrajša zaloga, ki zadosti njenim rezom. Vsak rez vzame režo žage; vsaka palica izgubi obrez na koncu. Ostanek, ki je vsaj dolžine zadrževanja, gre nazaj v zalogo; krajši je odpad. Plošče so rezane iz lista in razporejene spodaj.",
-  "cons.prob.access": "Spoj {conn}: vijakov, ki jih ni mogoče zategniti s strani {side}: {n}. {part} je {free} mm od vijaka, nasadni ključ pa potrebuje {need} mm.",
+  "cons.prob.access": {
+    "other": "Spoj {conn}: vijakov, ki jih ni mogoče zategniti s strani {side}: {n}. {part} je {free} mm od vijaka, nasadni ključ pa potrebuje {need} mm."
+  },
   "cons.prob.bolts": "Spoj {conn}: vijaki, razmaknjeni {spacing} mm, so preblizu, da bi se nasadni ključ čez enega ne dotaknil naslednjega (potrebnih {need} mm za vijake {d} mm).",
-  "cons.prob.weld": "Spoji: {n} ({conns}): kotni var {size} mm na materialu {t} mm je izven {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Spoji: {n} ({conns}): kotni var {size} mm na materialu {t} mm je izven {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Element {member}: odprt zgornji konec votlega profila spusti dež noter. Pokrijte ga ali mu dajte odtok, ali pa cev zaprite.",
   "problems.src.constructability": "Izvedljivost",
   "cons.prob.water-closed": "Element {member}: votel profil, zaprt na obeh koncih, potrebuje odzračevalno in odtočno izvrtino, kot zahtevata vroče cinkanje in pritisk zaradi segrevanja.",
@@ -3907,7 +3919,9 @@
   "rc.kind.slab": "Plošča",
   "rc.kind.wall": "Zid",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: palice: {n}, težave: {fails}.",
+  "rc.ref": {
+    "other": "{name}: palice: {bars}, težave: {n}."
+  },
   "rc.ref.loose": "Palica {bar}, oznaka {mark}, prebrana iz datoteke. Gostitelj: {host}.",
   "rc.props.loose": "Palica, prebrana iz datoteke",
   "rc.add.title": "Dodaj po mreži",
@@ -4235,7 +4249,9 @@
   "rc.sheets.pdf-all": "Vsi listi kot PDF",
   "rc.sheets.pdf-title": "{name}: armatura",
   "rc.sheets.file": "armatura",
-  "rc.sheets.saved": "Listi armature, shranjeni kot PDF: {n}.",
+  "rc.sheets.saved": {
+    "other": "Listi armature, shranjeni kot PDF: {n}."
+  },
   "rc.sheet.title": "armatura",
   "rc.sheet.sub": "{kind}, podrobno po {code}. Namenjeno preverjanju s strani inženirja.",
   "rc.sheet.view.elevation": "Pogled {scale}",

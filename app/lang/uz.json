@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "model boʻsh",
   "app.bar.select-none": "Hech narsani tanlamaslik (Esc)",
   "app.bar.select-none.why": "hech narsa tanlanmagan",
-  "app.bar.counts": "{parts} qism · {bolts} bolt · poʻlat {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · poʻlat {steel} kg",
+  "app.count.parts": {
+    "other": "{n} qism"
+  },
+  "app.count.bolts": {
+    "other": "{n} bolt"
+  },
   "app.bar.counts.rebar": "· armatura {rebar} kg",
   "app.tool.how.beam": "Toʻsin uchun ikkita toʻr kesishmasini bosing.",
   "app.tool.how.brace": "Tirgakning ikki uchini bosing (Fasad buni osonlashtiradi).",
@@ -903,7 +909,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} joyda."
   },
-  "sheet.holes": "{mark} da {n} ta teshik Ø{d}.",
+  "sheet.holes": {
+    "other": "{mark} da {n} ta teshik Ø{d}."
+  },
   "sheet.holes.each": "Har bir {mark} da {n} ta teshik Ø{d}.",
   "sheet.dims-from": "Oʻlchamlar yigʻmaning boshlanishidan (old koʻrinishning chap uchidan) olingan.",
   "prof.source.param": "Parametrik (oʻlchamlaridan)",
@@ -1865,9 +1873,13 @@
   "nest.bars": "Tayoqlar va ularning kesimlari",
   "nest.summary": "Xulosa",
   "nest.note": "Balkalar, ustunlar, bogʻlar va pogonalar belgisi boʻyicha, har bir profil va materialning prokatidan kesiladi: eng uzun qismlar birinchi sigʻadigan prokatdan boshlanadi, soʻng har bir prokat kesmalariga mos eng qisqa standart uzunlikda sotib olinadi. Har bir kesim arra kesimini oladi; har bir prokat chekka qirqimni yoʻqotadi. Saqlash uzunligidan kam boʻlmagan qoldiq omborga qaytadi, qisqasi chiqindi. Plastinalar varaqdan kesiladi va pastda joylanadi.",
-  "cons.prob.access": "Bogʻlanish {conn}: {n} ta boltni {side} tomonidan burab boʻlmaydi: {part} boltdan {free} mm masofada, qalpoqli kalit esa {need} mm talab qiladi.",
+  "cons.prob.access": {
+    "other": "Bogʻlanish {conn}: {n} ta boltni {side} tomonidan burab boʻlmaydi: {part} boltdan {free} mm masofada, qalpoqli kalit esa {need} mm talab qiladi."
+  },
   "cons.prob.bolts": "Bogʻlanish {conn}: {spacing} mm oraliqdagi boltlar juda yaqin: qalpoqli kalit bir boltga kirganda keyingisiga tegmasligi uchun {d} mm boltlar uchun {need} mm kerak.",
-  "cons.prob.weld": "{n} ta bogʻlanish ({conns}): {t} mm materialdagi {size} mm burchak chok {limit} mm chegarasidan tashqarida (AISC 360-16, {which}).",
+  "cons.prob.weld": {
+    "other": "{n} ta bogʻlanish ({conns}): {t} mm materialdagi {size} mm burchak chok {limit} mm chegarasidan tashqarida (AISC 360-16, {which})."
+  },
   "cons.prob.water": "Element {member}: berk boʻlmagan profilning ochiq yuqori uchi orqali yomgʻir ichkariga kiradi. Uni berkiting yoki drenaj teshigi qoʻying, yoki naychani yoping.",
   "problems.src.constructability": "Qurilishga yaroqlilik",
   "cons.prob.water-closed": "Element {member}: ikki uchi yopilgan berk profilda shamollatish va drenaj teshigi boʻlishi kerak, chunki issiq botirma rux qoplash va qizdirishdagi bosim buni talab qiladi.",
@@ -3680,7 +3692,9 @@
   "rc.kind.slab": "Plita",
   "rc.kind.wall": "Devor",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} ta armatura, {fails} ta muammo.",
+  "rc.ref": {
+    "other": "{name}: {bars} ta armatura, {n} ta muammo."
+  },
   "rc.ref.loose": "Armatura {bar}, belgi {mark}, fayldan oʻqilgan ({host} ichida).",
   "rc.props.loose": "Fayldan oʻqilgan armatura",
   "rc.add.title": "Toʻr boʻyicha qoʻshish",
@@ -4006,7 +4020,9 @@
   "rc.sheets.pdf-all": "Barcha varaqlarni PDF sifatida",
   "rc.sheets.pdf-title": "{name}: armatura",
   "rc.sheets.file": "armatura",
-  "rc.sheets.saved": "{n} ta armatura varaqi PDF sifatida saqlandi.",
+  "rc.sheets.saved": {
+    "other": "{n} ta armatura varaqi PDF sifatida saqlandi."
+  },
   "rc.sheet.title": "armatura",
   "rc.sheet.sub": "{kind}, {code} boʻyicha batafsil. Muhandis tekshiruvi uchun.",
   "rc.sheet.view.elevation": "Fasad {scale}",

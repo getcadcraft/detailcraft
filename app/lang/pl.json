@@ -773,7 +773,15 @@
   "app.bar.select-all.why": "model jest pusty",
   "app.bar.select-none": "Odznacz wszystko (Esc)",
   "app.bar.select-none.why": "nic nie jest zaznaczone",
-  "app.bar.counts": "{parts} części · {bolts} śrub · stal {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · stal {steel} kg",
+  "app.count.parts": {
+    "one": "{n} część",
+    "other": "{n} części"
+  },
+  "app.count.bolts": {
+    "one": "{n} śruba",
+    "other": "{n} śrub"
+  },
   "app.bar.counts.rebar": "· zbrojenie {rebar} kg",
   "app.tool.how.beam": "Kliknij dwa przecięcia siatki dla belki.",
   "app.tool.how.brace": "Kliknij dwa końce stężenia (Elewacja ułatwia to).",
@@ -971,7 +979,10 @@
     "many": "{weld}, {n} miejsc.",
     "other": "{weld}, {n} miejsca."
   },
-  "sheet.holes": "{n} otworów Ø{d} w {mark}.",
+  "sheet.holes": {
+    "one": "{n} otwór Ø{d} w {mark}.",
+    "other": "{n} otworów Ø{d} w {mark}."
+  },
   "sheet.holes.each": "{n} otworów Ø{d} w każdym {mark}.",
   "sheet.dims-from": "Wymiary od początku zespołu (lewego końca widoku z przodu).",
   "prof.source.param": "Parametryczny (z wymiarów)",
@@ -1981,9 +1992,13 @@
   "nest.bars": "Pręty i ich cięcia",
   "nest.summary": "Podsumowanie",
   "nest.note": "Belki, słupy, stężenia i policzki według oznaczenia elementu, cięte z prętów każdego profilu i materiału: najdłuższe elementy najpierw, do pierwszego pręta, w którym się mieszczą; potem każdy pręt kupowany jako najkrótsza dostępna długość, która pomieści jego cięcia. Każde cięcie zabiera szerokość piły; każdy pręt traci przycięcie końcowe. Odpad o długości co najmniej długości zachowania wraca na magazyn, krótszy jest złomem. Blachy są cięte z arkusza i rozłożone poniżej.",
-  "cons.prob.access": "Połączenie {conn}: śrub, których nie da się dokręcić od strony {side}: {n}: {part} jest {free} mm od śruby, a klucz nasadowy potrzebuje {need} mm.",
+  "cons.prob.access": {
+    "other": "Połączenie {conn}: śrub, których nie da się dokręcić od strony {side}: {n}: {part} jest {free} mm od śruby, a klucz nasadowy potrzebuje {need} mm."
+  },
   "cons.prob.bolts": "Połączenie {conn}: śruby w rozstawie {spacing} mm są za blisko, by klucz nasadowy na jednej nie dotykał następnej (potrzeba {need} mm dla śrub {d} mm).",
-  "cons.prob.weld": "Połączenia ({n}, {conns}): spoina pachwinowa {size} mm na materiale {t} mm wykracza poza {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "Połączenia ({n}, {conns}): spoina pachwinowa {size} mm na materiale {t} mm wykracza poza {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Element {member}: otwarty górny koniec profilu zamkniętego wpuszcza deszcz. Zamknij go nakładką lub zrób odpływ albo zamknij rurę.",
   "problems.src.constructability": "Wykonalność",
   "cons.prob.water-closed": "Element {member}: profil zamknięty na obu końcach wymaga otworu odpowietrzającego i odpływowego, jak tego wymaga cynkowanie ogniowe i ciśnienie od nagrzewania.",
@@ -3902,7 +3917,9 @@
   "rc.kind.slab": "Płyta",
   "rc.kind.wall": "Ściana",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: pręty: {n}, problemy: {fails}.",
+  "rc.ref": {
+    "other": "{name}: pręty: {bars}, problemy: {n}."
+  },
   "rc.ref.loose": "Pręt {bar}, znacznik {mark}, odczytany z pliku (w: {host}).",
   "rc.props.loose": "Pręt odczytany z pliku",
   "rc.add.title": "Dodaj według siatki",
@@ -4230,7 +4247,9 @@
   "rc.sheets.pdf-all": "Wszystkie arkusze jako PDF",
   "rc.sheets.pdf-title": "{name}: zbrojenie",
   "rc.sheets.file": "zbrojenie",
-  "rc.sheets.saved": "Zapisano {n} arkuszy zbrojenia jako PDF.",
+  "rc.sheets.saved": {
+    "other": "Zapisano {n} arkuszy zbrojenia jako PDF."
+  },
   "rc.sheet.title": "zbrojenie",
   "rc.sheet.sub": "{kind}, szczegółowo wg {code}. Do sprawdzenia przez inżyniera.",
   "rc.sheet.view.elevation": "Elewacja {scale}",

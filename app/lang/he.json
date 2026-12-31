@@ -749,7 +749,15 @@
   "app.bar.select-all.why": "המודל ריק",
   "app.bar.select-none": "ביטול הבחירה (Esc)",
   "app.bar.select-none.why": "לא נבחר דבר",
-  "app.bar.counts": "{parts} חלקים · {bolts} ברגים · פלדה {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · פלדה {steel} kg",
+  "app.count.parts": {
+    "one": "חלק אחד",
+    "other": "{n} חלקים"
+  },
+  "app.count.bolts": {
+    "one": "בורג אחד",
+    "other": "{n} ברגים"
+  },
   "app.bar.counts.rebar": "· זיון {rebar} kg",
   "app.tool.how.beam": "לחצו על שני צמתי רשת עבור הקורה.",
   "app.tool.how.brace": "לחצו על שני קצות החיזוק האלכסוני (תצוגת חזית מקלה על כך).",
@@ -937,7 +945,10 @@
     "two": "{weld}, {n} מקומות.",
     "other": "{weld}, {n} מקומות."
   },
-  "sheet.holes": "{n} חורים Ø{d} ב-{mark}.",
+  "sheet.holes": {
+    "one": "חור אחד Ø{d} ב-{mark}.",
+    "other": "{n} חורים Ø{d} ב-{mark}."
+  },
   "sheet.holes.each": "{n} חורים Ø{d} בכל {mark}.",
   "sheet.dims-from": "המידות נמדדות מתחילת ההרכבה (הקצה השמאלי של מבט החזית).",
   "prof.source.param": "פרמטרי (לפי מידותיו)",
@@ -1923,9 +1934,14 @@
   "nest.bars": "מוטות וחיתוכיהם",
   "nest.summary": "סיכום",
   "nest.note": "קורות, עמודים, חיזוקים אלכסוניים ומסדים לפי סימון חלק, נחתכים ממוטות של כל פרופיל וחומר: החלקים הארוכים ביותר קודם, לתוך המוט הראשון שהם נכנסים בו, ואז כל מוט נרכש כאורך המלאי הקצר ביותר שמכיל את החיתוכים שלו. כל חיתוך לוקח את רוחב המסור; כל מוט מאבד את חיתוך הקצה. שארית שאורכה לפחות אורך השמירה חוזרת למלאי, קצרה ממנה היא פסולת. הפלטות נחתכות מגיליון ומוצבות למטה.",
-  "cons.prob.access": "חיבור {conn}: {n} ברגים לא ניתן להדק מצד {side}: {part} נמצא {free} mm מהבורג, ושקע דורש {need} mm.",
+  "cons.prob.access": {
+    "other": "חיבור {conn}: {n} ברגים לא ניתן להדק מצד {side}: {part} נמצא {free} mm מהבורג, ושקע דורש {need} mm."
+  },
   "cons.prob.bolts": "חיבור {conn}: ברגים במרחק {spacing} mm זה מזה קרובים מדי כדי ששקע מעל אחד לא יגע בשכנו ({need} mm נדרשים לברגים בקוטר {d} mm).",
-  "cons.prob.weld": "{n} חיבורים ({conns}): ריתוך זווית בגודל {size} mm על חומר בעובי {t} mm מחוץ ל-{limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "חיבור אחד ({conns}): ריתוך זווית בגודל {size} mm על חומר בעובי {t} mm מחוץ ל-{limit} mm (AISC 360-16 {which}).",
+    "other": "{n} חיבורים ({conns}): ריתוך זווית בגודל {size} mm על חומר בעובי {t} mm מחוץ ל-{limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "אלמנט {member}: קצה עליון פתוח של פרופיל חלול מאפשר לגשם לחדור פנימה. סגרו אותו או הוסיפו לו ניקוז, או סגרו את הצינור.",
   "problems.src.constructability": "בנייתיות",
   "cons.prob.water-closed": "אלמנט {member}: פרופיל חלול הסגור בשני קצותיו צריך פתח אוורור וחור ניקוז, כפי שדורשים גלוון בטבילה חמה ולחץ מהחימום.",
@@ -3799,7 +3815,9 @@
   "rc.kind.slab": "דליה",
   "rc.kind.wall": "קיר",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} מוט, בעיות: {fails}",
+  "rc.ref": {
+    "other": "{name}: {bars} מוט, בעיות: {n}"
+  },
   "rc.ref.loose": "מוט {bar}, סימון {mark}, נקרא מקובץ (ב-{host}).",
   "rc.props.loose": "מוט שנקרא מקובץ",
   "rc.add.title": "הוספה לפי רשת",
@@ -4126,7 +4144,9 @@
   "rc.sheets.pdf-all": "כל הגיליונות כ-PDF",
   "rc.sheets.pdf-title": "{name}: זיון",
   "rc.sheets.file": "זיון",
-  "rc.sheets.saved": "{n} גיליונות זיון נשמרו כ-PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} גיליונות זיון נשמרו כ-PDF."
+  },
   "rc.sheet.title": "זיון",
   "rc.sheet.sub": "{kind}, מפורט לפי {code}. לבדיקה על ידי מהנדס.",
   "rc.sheet.view.elevation": "חזית {scale}",

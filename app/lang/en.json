@@ -246,6 +246,8 @@
     "calc.err.char": "Refusing a typed calculation such as 4+7/16 (0.6 DF.3). {text} = the character typed, {pos} = its place, 1 = first.",
     "cons.prob.access": "{side} = head or nut; {part} = the part in the way; lengths in mm.",
     "cons.prob.weld": "{which} = min or max: the smallest or largest fillet size the clause allows; {conns} = a list of connection ids.",
+    "rc.ref": "{n} = the number of problems, {bars} = the number of bars.",
+    "app.bar.counts": "{parts} and {bolts} = the texts app.count.parts and app.count.bolts, each with its number.",
     "cons.prob.water": "Problem text. {member} = member id.",
     "frm.summary": "{pieces} = count, {metres} = total length.",
     "frm.stock.title": "{bars} = stock lengths to buy, {waste} = percent.",
@@ -496,7 +498,7 @@
   "conn.role.seat": "Seat angle",
   "conn.role.top-angle": "Top angle",
   "conn.warn.seat-edge": "{what}: an edge distance of {e} is less than {min}.",
-  "conn.warn.seat-flange": "The bolts in the beam's flange: a gauge of {g} on a {bf} flange leaves too little edge or spacing.",
+  "conn.warn.seat-flange": "The bolts in the beam's flange: a gauge of {g} on a flange of {bf} leaves too little edge or spacing.",
   "conn.warn.seat-col": "The seat's gauge {g} does not fit the column's {bf} flange: too near its edge or its web fillet.",
   "conn.err.seat-girder": "A seated connection is made to a column, not to a girder.",
   "sheet.field.seat": "Seated connections",
@@ -1190,7 +1192,15 @@
   "app.bar.select-all.why": "the model is empty",
   "app.bar.select-none": "Select none (Esc)",
   "app.bar.select-none.why": "nothing is selected",
-  "app.bar.counts": "{parts} parts · {bolts} bolts · steel {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · steel {steel} kg",
+  "app.count.parts": {
+    "one": "{n} part",
+    "other": "{n} parts"
+  },
+  "app.count.bolts": {
+    "one": "{n} bolt",
+    "other": "{n} bolts"
+  },
   "app.bar.counts.rebar": "· rebar {rebar} kg",
   "app.tool.how.beam": "Click two grid intersections for the beam.",
   "app.tool.how.brace": "Click the two ends of the brace (Elevation makes this easy).",
@@ -1397,7 +1407,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} places."
   },
-  "sheet.holes": "{n} holes Ø{d} in {mark}.",
+  "sheet.holes": {
+    "one": "{n} hole Ø{d} in {mark}.",
+    "other": "{n} holes Ø{d} in {mark}."
+  },
   "sheet.holes.each": "{n} holes Ø{d} in each {mark}.",
   "hole.slotted": "{d}x{l} slotted",
   "sheet.cope": "{mark}: cope {length} x {depth}, {side} at the {end}.",
@@ -2012,7 +2025,7 @@
   "conn.warn.mo-gauge": "Flange bolts {g} mm apart: a nut does not clear the beam's web and fillet.",
   "conn.warn.mo-side": "Flange plates: {e} mm from the bolts to the side, under 1.2 d0 = {min} mm (EN 1993-1-8 Table 3.3).",
   "conn.warn.mo-tab": "The plate on the web runs into the flange plates: make it lower.",
-  "conn.warn.mo-wedge": "The slope leaves a {gap} mm gap under the flange plates' square ends at the column: cut them to the slope or ask the engineer about the weld.",
+  "conn.warn.mo-wedge": "The slope leaves a gap under the flange plates' square ends at the column ({gap} mm): cut them to the slope or ask the engineer about the weld.",
   "conn.warn.st-base": "The web plate's height inside the column must be more than at its bolts: it is made straight.",
   "conn.warn.st-base-fillet": "The web plate is {h} mm tall inside the column, where the beam's near corner goes in: over {max} mm it runs into the beam's fillets.",
   "conn.weld.mo": "Both sides of the flange plate to the column's flange",
@@ -2496,9 +2509,15 @@
   "nest.bars": "Bars and their cuts",
   "nest.summary": "Summary",
   "nest.note": "Beams, columns, braces and stringers by part mark, cut from bars of each profile and material: longest pieces first into the first bar they fit, then each bar bought as the shortest stock length that takes its cuts. Each cut takes the kerf; each bar loses the end trim. A drop at least the keep length goes back to stock, shorter is scrap. Plates are cut from sheet and laid out below.",
-  "cons.prob.access": "Connection {conn}: {n} bolts cannot be tightened from the {side} side: {part} is {free} mm from the bolt and a socket needs {need} mm.",
+  "cons.prob.access": {
+    "one": "Connection {conn}: {n} bolt cannot be tightened from the {side} side: {part} is {free} mm from the bolt and a socket needs {need} mm.",
+    "other": "Connection {conn}: {n} bolts cannot be tightened from the {side} side: {part} is {free} mm from the bolt and a socket needs {need} mm."
+  },
   "cons.prob.bolts": "Connection {conn}: bolts {spacing} mm apart are too close for a socket over one not to touch the next ({need} mm needed for {d} mm bolts).",
-  "cons.prob.weld": "{n} connections ({conns}): a {size} mm fillet weld on {t} mm material is outside {limit} mm ({which}: AISC 360-16 min by Table J2.4, max by J2.2b).",
+  "cons.prob.weld": {
+    "one": "{n} connection ({conns}): the {size} mm fillet weld on {t} mm material is outside {limit} mm ({which}: AISC 360-16 min by Table J2.4, max by J2.2b).",
+    "other": "{n} connections ({conns}): the {size} mm fillet weld on {t} mm material is outside {limit} mm ({which}: AISC 360-16 min by Table J2.4, max by J2.2b)."
+  },
   "cons.prob.water": "Member {member}: an open upper end of a hollow section lets rain run in. Cap it or give it a drain, or close the tube.",
   "problems.src.constructability": "Constructability",
   "cons.prob.water-closed": "Member {member}: a hollow section closed at both ends needs a vent and a drain hole, as hot-dip galvanizing and pressure from heating ask.",
@@ -4348,7 +4367,10 @@
   "rc.kind.slab": "Slab",
   "rc.kind.wall": "Wall",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} bars, {fails} problems.",
+  "rc.ref": {
+    "one": "{name}: {bars} bars, {n} problem.",
+    "other": "{name}: {bars} bars, {n} problems."
+  },
   "rc.ref.loose": "Bar {bar}, mark {mark}, read from a file (in {host}).",
   "rc.props.loose": "Bar read from a file",
   "rc.add.title": "Add by grid",
@@ -4686,7 +4708,10 @@
   "rc.sheets.pdf-all": "All sheets as PDF",
   "rc.sheets.pdf-title": "{name}: reinforcement",
   "rc.sheets.file": "reinforcement",
-  "rc.sheets.saved": "{n} reinforcement sheets saved as PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} reinforcement sheet saved as PDF.",
+    "other": "{n} reinforcement sheets saved as PDF."
+  },
   "rc.sheet.title": "reinforcement",
   "rc.sheet.sub": "{kind}, detailed to {code}. For checking by an engineer.",
   "rc.sheet.view.elevation": "Elevation {scale}",
@@ -6498,7 +6523,7 @@
   "conn.warn.ca-weld-wide": "The angles and their site welds take {w} mm across, more than the {clear} mm between the column's flanges and fillets.",
   "conn.warn.ca-weld-flange": "The angles and their site welds take {w} mm across, more than the column flange's {bf} mm: no room for the fillet at the angle's edge.",
   "conn.warn.ca-weld-off": "The angles reach past the end of the column: part of the site weld has nothing under it.",
-  "conn.warn.ca-weld-short": "The site weld is only {l} mm long: a {w} mm fillet needs at least {min} mm (AISC 360-16 J2.2b).",
+  "conn.warn.ca-weld-short": "The site weld is only {l} mm long: a fillet of {w} mm needs at least {min} mm (AISC 360-16 J2.2b).",
   "page.tool.clipangles": "Clip angles",
   "page.tool.clipangles.title": "Angles on the web of the selected beam where it meets columns or another beam's web, square and level: bolted or welded to the beam in the shop, bolted or welded to the support on site",
   "page.tool.purlins": "Purlin cleats",
@@ -6562,7 +6587,7 @@
   "conn.role.seat-stiff": "Seat stiffener",
   "conn.weld.seat-stiff": "seat stiffener to both legs of the seat angle, both sides",
   "conn.warn.seat-stiff-small": "The seat angle is too small for a stiffener: no stiffener is made.",
-  "conn.warn.seat-stiff-bolts": "The seat's bolts, {g} apart, leave too little room for the nuts beside a {t} mm stiffener and its welds.",
+  "conn.warn.seat-stiff-bolts": "The seat's bolts, {g} apart, leave too little room for the nuts beside a stiffener of {t} mm and its welds.",
   "app.face.leg-up": "Leg of the elevation (along v)",
   "app.face.leg-flat": "Other leg (along u)",
   "build.err.saddle-round": "A saddle cut is for a round tube: this end is left square.",

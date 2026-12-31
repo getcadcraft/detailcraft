@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "modeli është bosh",
   "app.bar.select-none": "Mos përzgjidh asnjë (Esc)",
   "app.bar.select-none.why": "asgjë nuk është përzgjedhur",
-  "app.bar.counts": "{parts} pjesë · {bolts} bulona · çelik {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · çelik {steel} kg",
+  "app.count.parts": {
+    "other": "{n} pjesë"
+  },
+  "app.count.bolts": {
+    "other": "{n} bulona"
+  },
   "app.bar.counts.rebar": "· armaturë {rebar} kg",
   "app.tool.how.beam": "Klikoni dy kryqëzime rrjeti për trarin.",
   "app.tool.how.brace": "Klikoni dy skajet e lidhësit diagonal (Fasada e bën këtë të lehtë).",
@@ -903,7 +909,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} vende."
   },
-  "sheet.holes": "{n} vrima Ø{d} në {mark}.",
+  "sheet.holes": {
+    "one": "{n} vrimë Ø{d} në {mark}.",
+    "other": "{n} vrima Ø{d} në {mark}."
+  },
   "sheet.holes.each": "{n} vrima Ø{d} në secilën {mark}.",
   "sheet.dims-from": "Dimensionet nga fillimi i montimit (skaji i majtë i pamjes së përparme).",
   "prof.source.param": "Parametrik (nga dimensionet e tij)",
@@ -1865,9 +1874,13 @@
   "nest.bars": "Shufrat dhe prerjet e tyre",
   "nest.summary": "Përmbledhje",
   "nest.note": "Trarët, kolonat, diagonalet dhe mbajtësit e shkallëve sipas shenjës së pjesës, prerë nga shufra të çdo profili dhe materiali: pjesët më të gjata së pari në shufrën e parë ku përshtaten, pastaj çdo shufër blihet si gjatësi standarde më e shkurtër që mbulon prerjet e saj. Çdo prerje merr hapësirën e sharrës; çdo shufër humbet kufirin e skajeve. Mbetja më e gjatë ose e barabartë me gjatësinë e mbajtjes kthehet në stok; më e shkurtra është mbeturinë. Pllakat priten nga fleta dhe vendosen më poshtë.",
-  "cons.prob.access": "Lidhja {conn}: {n} bulona nuk mund të shtrëngohen nga ana {side}: {part} është {free} mm larg bulonit dhe një çelës kërkon {need} mm.",
+  "cons.prob.access": {
+    "other": "Lidhja {conn}: {n} bulona nuk mund të shtrëngohen nga ana {side}: {part} është {free} mm larg bulonit dhe një çelës kërkon {need} mm."
+  },
   "cons.prob.bolts": "Lidhja {conn}: bulonat në distancë {spacing} mm janë shumë afër për një çelës mbi një tjetër pa prekur të tjetrin ({need} mm nevojiten për bulona {d} mm).",
-  "cons.prob.weld": "{n} lidhje ({conns}): një saldim këndor {size} mm mbi material {t} mm është jashtë {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} lidhje ({conns}): një saldim këndor {size} mm mbi material {t} mm është jashtë {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Elementi {member}: një skaj i hapur i sipërm i profilit të zbrazët lejon shiun të hyjë. Mbylleni ose jepni një kullim, ose mbyllni tubin.",
   "problems.src.constructability": "Ndërtueshmëria",
   "cons.prob.water-closed": "Elementi {member}: një profil i zbrazët i mbyllur në të dy skajet ka nevojë për ajrosje dhe vrimë kullimi, siç kërkojnë galvanizimi me zhytje të nxehtë dhe presioni nga ngrohja.",
@@ -3680,7 +3693,10 @@
   "rc.kind.slab": "Soletë",
   "rc.kind.wall": "Mur",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} shufra, {fails} probleme.",
+  "rc.ref": {
+    "one": "{name}: {bars} shufra, {n} problem.",
+    "other": "{name}: {bars} shufra, {n} probleme."
+  },
   "rc.ref.loose": "Shufra {bar}, shenja {mark}, e lexuar nga një skedar (në {host}).",
   "rc.props.loose": "Shufër e lexuar nga një skedar",
   "rc.add.title": "Shto sipas rrjetit",
@@ -4006,7 +4022,9 @@
   "rc.sheets.pdf-all": "Të gjitha fletët si PDF",
   "rc.sheets.pdf-title": "{name}: armimi",
   "rc.sheets.file": "armimi",
-  "rc.sheets.saved": "{n} fletë armimi u ruajtën si PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} fletë armimi u ruajtën si PDF."
+  },
   "rc.sheet.title": "armimi",
   "rc.sheet.sub": "{kind}, detajuar sipas {code}. Për kontroll nga një inxhinier.",
   "rc.sheet.view.elevation": "Fasadë {scale}",

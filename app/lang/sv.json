@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "modellen är tom",
   "app.bar.select-none": "Avmarkera (Esc)",
   "app.bar.select-none.why": "inget är markerat",
-  "app.bar.counts": "{parts} delar · {bolts} bultar · stål {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · stål {steel} kg",
+  "app.count.parts": {
+    "one": "{n} del",
+    "other": "{n} delar"
+  },
+  "app.count.bolts": {
+    "one": "{n} bult",
+    "other": "{n} bultar"
+  },
   "app.bar.counts.rebar": "· armering {rebar} kg",
   "app.tool.how.beam": "Klicka på två rutnätsskärningar för balken.",
   "app.tool.how.brace": "Klicka på stagets två ändar (i Fasad går det lätt).",
@@ -903,7 +911,9 @@
     "one": "{weld}.",
     "other": "{weld}, {n} ställen."
   },
-  "sheet.holes": "{n} hål Ø{d} i {mark}.",
+  "sheet.holes": {
+    "other": "{n} hål Ø{d} i {mark}."
+  },
   "sheet.holes.each": "{n} hål Ø{d} i varje {mark}.",
   "sheet.dims-from": "Mått från sammanställningens början (vänstra änden av framvyn).",
   "prof.source.param": "Parametrisk (från sina mått)",
@@ -1865,9 +1875,15 @@
   "nest.bars": "Stänger och deras kap",
   "nest.summary": "Sammanfattning",
   "nest.note": "Balkar, pelare, stag och stringers efter delmärkning, kapade ur stänger av varje profil och material: längsta bitarna först i första stången de ryms i, sedan köps varje stång som den kortaste lagerlängd som ger dess kapningar. Varje kapning tar sågspåret; varje stång förlorar kantbeskärningen. Ett restämne på minst behållningslängden går tillbaka till lager, kortare är spill. Plåtar kapas ur skiva och läggs ut nedan.",
-  "cons.prob.access": "Förbindelse {conn}: {n} bultar kan inte dras åt från {side}sidan: {part} är {free} mm från bulten och en hylsa behöver {need} mm.",
+  "cons.prob.access": {
+    "one": "Förbindelse {conn}: {n} bult kan inte dras åt från {side}sidan: {part} är {free} mm från bulten och en hylsa behöver {need} mm.",
+    "other": "Förbindelse {conn}: {n} bultar kan inte dras åt från {side}sidan: {part} är {free} mm från bulten och en hylsa behöver {need} mm."
+  },
   "cons.prob.bolts": "Förbindelse {conn}: bultar med {spacing} mm mellanrum sitter för nära för att en hylsa över en inte ska vidröra nästa ({need} mm behövs för bultar på {d} mm).",
-  "cons.prob.weld": "{n} förbindelser ({conns}): en kälsvets på {size} mm på material med {t} mm tjocklek ligger utanför {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} förbindelse ({conns}): en kälsvets på {size} mm på material med {t} mm tjocklek ligger utanför {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} förbindelser ({conns}): en kälsvets på {size} mm på material med {t} mm tjocklek ligger utanför {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Element {member}: en öppen övre ände på ett ihåligt tvärsnitt släpper in regn. Täck den, ge den avlopp eller stäng röret.",
   "problems.src.constructability": "Byggbarhet",
   "cons.prob.water-closed": "Element {member}: ett ihåligt tvärsnitt som är slutet i båda ändar behöver ventilations- och avtappningshål, vilket varmförzinkning och tryck vid uppvärmning kräver.",
@@ -3680,7 +3696,9 @@
   "rc.kind.slab": "Platta",
   "rc.kind.wall": "Vägg",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} armeringsjärn, {fails} problem.",
+  "rc.ref": {
+    "other": "{name}: {bars} armeringsjärn, {n} problem."
+  },
   "rc.ref.loose": "Armeringsjärn {bar}, postnummer {mark}, inläst från en fil (i {host}).",
   "rc.props.loose": "Armeringsjärn inläst från fil",
   "rc.add.title": "Lägg till efter rutnät",
@@ -4006,7 +4024,9 @@
   "rc.sheets.pdf-all": "Alla blad som PDF",
   "rc.sheets.pdf-title": "{name}: armering",
   "rc.sheets.file": "armering",
-  "rc.sheets.saved": "{n} armeringsblad sparades som PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} armeringsblad sparades som PDF."
+  },
   "rc.sheet.title": "armering",
   "rc.sheet.sub": "{kind}, dimensionerad enligt {code}. För kontroll av ingenjör.",
   "rc.sheet.view.elevation": "Fasad {scale}",

@@ -725,7 +725,17 @@
   "app.bar.select-all.why": "o modelo está vazio",
   "app.bar.select-none": "Limpar seleção (Esc)",
   "app.bar.select-none.why": "nada está selecionado",
-  "app.bar.counts": "{parts} peças · {bolts} parafusos · aço {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · aço {steel} kg",
+  "app.count.parts": {
+    "=0": "{n} peças",
+    "one": "{n} peça",
+    "other": "{n} peças"
+  },
+  "app.count.bolts": {
+    "=0": "{n} parafusos",
+    "one": "{n} parafuso",
+    "other": "{n} parafusos"
+  },
   "app.bar.counts.rebar": "· armadura {rebar} kg",
   "app.tool.how.beam": "Clique em duas interseções de eixos para a viga.",
   "app.tool.how.brace": "Clique nas duas extremidades do contraventamento (a Elevação facilita isso).",
@@ -904,7 +914,10 @@
     "one": "{weld}, {n} locais.",
     "other": "{weld}, {n} locais."
   },
-  "sheet.holes": "{n} furos Ø{d} em {mark}.",
+  "sheet.holes": {
+    "one": "{n} furo Ø{d} em {mark}.",
+    "other": "{n} furos Ø{d} em {mark}."
+  },
   "sheet.holes.each": "{n} furos Ø{d} em cada {mark}.",
   "sheet.dims-from": "Cotas a partir do início da montagem (a extremidade esquerda da vista frontal).",
   "prof.source.param": "Paramétrico (a partir das dimensões)",
@@ -1867,9 +1880,15 @@
   "nest.bars": "Barras e seus cortes",
   "nest.summary": "Resumo",
   "nest.note": "Vigas, pilares, contraventamentos e longarinas por marca de peça, cortados de barras de cada perfil e material: as peças mais longas primeiro, na primeira barra em que cabem; depois, cada barra comprada como o menor comprimento de estoque que comporta seus cortes. Cada corte consome a espessura do corte; cada barra perde o refugo de borda. Uma sobra de pelo menos o comprimento de reaproveitamento volta ao estoque; uma menor é sucata. As chapas são cortadas de folhas e dispostas abaixo.",
-  "cons.prob.access": "Ligação {conn}: {n} parafusos não podem ser apertados pelo lado da {side}: {part} está a {free} mm do parafuso e uma chave de caixa precisa de {need} mm.",
+  "cons.prob.access": {
+    "one": "Ligação {conn}: {n} parafuso não pode ser apertado pelo lado da {side}: {part} está a {free} mm do parafuso e uma chave de caixa precisa de {need} mm.",
+    "other": "Ligação {conn}: {n} parafusos não podem ser apertados pelo lado da {side}: {part} está a {free} mm do parafuso e uma chave de caixa precisa de {need} mm."
+  },
   "cons.prob.bolts": "Ligação {conn}: parafusos a {spacing} mm de distância estão próximos demais para que uma chave de caixa sobre um deles não encoste no seguinte (são necessários {need} mm para parafusos de {d} mm).",
-  "cons.prob.weld": "{n} ligações ({conns}): uma solda de filete de {size} mm em material de {t} mm está fora de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} ligação ({conns}): uma solda de filete de {size} mm em material de {t} mm está fora de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} ligações ({conns}): uma solda de filete de {size} mm em material de {t} mm está fora de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Barra {member}: a extremidade superior aberta de um perfil tubular deixa a chuva entrar. Tampe-a ou dê a ela um dreno, ou feche o tubo.",
   "problems.src.constructability": "Construtibilidade",
   "cons.prob.water-closed": "Barra {member}: um perfil tubular fechado nas duas extremidades precisa de um furo de ventilação e um de drenagem, como pedem a galvanização por imersão a quente e a pressão do aquecimento.",
@@ -3685,7 +3704,11 @@
   "rc.kind.slab": "Laje",
   "rc.kind.wall": "Parede",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} barras, {fails} problemas.",
+  "rc.ref": {
+    "=0": "{name}: {bars} barras, {n} problemas.",
+    "one": "{name}: {bars} barras, {n} problema.",
+    "other": "{name}: {bars} barras, {n} problemas."
+  },
   "rc.ref.loose": "Barra {bar}, marca {mark}, lida de um arquivo (em {host}).",
   "rc.props.loose": "Barra lida de um arquivo",
   "rc.add.title": "Adicionar por eixo",
@@ -4011,7 +4034,10 @@
   "rc.sheets.pdf-all": "Todas as folhas em PDF",
   "rc.sheets.pdf-title": "{name}: armadura",
   "rc.sheets.file": "armadura",
-  "rc.sheets.saved": "{n} folhas de armadura salvas em PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} folha de armadura salva em PDF.",
+    "other": "{n} folhas de armadura salvas em PDF."
+  },
   "rc.sheet.title": "armadura",
   "rc.sheet.sub": "{kind}, detalhado conforme {code}. Para verificação por um engenheiro.",
   "rc.sheet.view.elevation": "Elevação {scale}",

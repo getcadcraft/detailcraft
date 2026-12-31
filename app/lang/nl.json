@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "het model is leeg",
   "app.bar.select-none": "Niets selecteren (Esc)",
   "app.bar.select-none.why": "er is niets geselecteerd",
-  "app.bar.counts": "{parts} onderdelen · {bolts} bouten · staal {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · staal {steel} kg",
+  "app.count.parts": {
+    "one": "{n} onderdeel",
+    "other": "{n} onderdelen"
+  },
+  "app.count.bolts": {
+    "one": "{n} bout",
+    "other": "{n} bouten"
+  },
   "app.bar.counts.rebar": "· wapening {rebar} kg",
   "app.tool.how.beam": "Klik twee rasterkruisingen voor de ligger.",
   "app.tool.how.brace": "Klik de twee uiteinden van het verband (Gevel maakt dit makkelijk).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} plaatsen."
   },
-  "sheet.holes": "{n} gaten Ø{d} in {mark}.",
+  "sheet.holes": {
+    "one": "{n} gat Ø{d} in {mark}.",
+    "other": "{n} gaten Ø{d} in {mark}."
+  },
   "sheet.holes.each": "{n} gaten Ø{d} in elke {mark}.",
   "sheet.dims-from": "Maten vanaf het begin van de samenstelling (het linkeruiteinde van het vooraanzicht).",
   "prof.source.param": "Parametrisch (uit de maten)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Staven en hun sneden",
   "nest.summary": "Samenvatting",
   "nest.note": "Balken, kolommen, verbanden en trapbomen per onderdeelmerk, gesneden uit staven van elk profiel en materiaal: langste stukken eerst in de eerste staaf waarin ze passen, daarna wordt elke staaf ingekocht als de kortste voorraadlengte die de snedes opneemt. Elke snede neemt de zaagsnede; elke staaf verliest de eindafsnijding. Een restant van ten minste de bewaarlengte gaat terug naar voorraad, kortere is afval. Platen worden uit blad gesneden en hieronder ingedeeld.",
-  "cons.prob.access": "Verbinding {conn}: {n} bouten kunnen niet worden aangedraaid vanaf de {side}zijde: {part} zit {free} mm van de bout en een dopsleutel heeft {need} mm nodig.",
+  "cons.prob.access": {
+    "one": "Verbinding {conn}: {n} bout kan niet worden aangedraaid vanaf de {side}zijde: {part} zit {free} mm van de bout en een dopsleutel heeft {need} mm nodig.",
+    "other": "Verbinding {conn}: {n} bouten kunnen niet worden aangedraaid vanaf de {side}zijde: {part} zit {free} mm van de bout en een dopsleutel heeft {need} mm nodig."
+  },
   "cons.prob.bolts": "Verbinding {conn}: bouten op {spacing} mm afstand zitten te dicht op elkaar om met een dopsleutel over de ene de volgende niet te raken ({need} mm nodig voor bouten van {d} mm).",
-  "cons.prob.weld": "{n} verbindingen ({conns}): een hoeklas van {size} mm op materiaal van {t} mm valt buiten {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} verbinding ({conns}): een hoeklas van {size} mm op materiaal van {t} mm valt buiten {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} verbindingen ({conns}): een hoeklas van {size} mm op materiaal van {t} mm valt buiten {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Staaf {member}: een open bovenkant van een holle doorsnede laat regen binnenlopen. Sluit hem af, geef hem een afvoer of sluit de buis.",
   "problems.src.constructability": "Uitvoerbaarheid",
   "cons.prob.water-closed": "Staaf {member}: een holle doorsnede die aan beide uiteinden gesloten is, heeft een ontluchtings- en een afvoergat nodig, zoals thermisch verzinken en de druk door verwarming vragen.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Vloer",
   "rc.kind.wall": "Wand",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} staven, {fails} problemen.",
+  "rc.ref": {
+    "one": "{name}: {bars} staven, {n} probleem.",
+    "other": "{name}: {bars} staven, {n} problemen."
+  },
   "rc.ref.loose": "Staaf {bar}, merk {mark}, ingelezen uit een bestand (in {host}).",
   "rc.props.loose": "Staaf ingelezen uit een bestand",
   "rc.add.title": "Toevoegen via raster",
@@ -4006,7 +4026,10 @@
   "rc.sheets.pdf-all": "Alle bladen als PDF",
   "rc.sheets.pdf-title": "{name}: wapening",
   "rc.sheets.file": "wapening",
-  "rc.sheets.saved": "{n} wapeningsbladen opgeslagen als PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} wapeningsblad opgeslagen als PDF.",
+    "other": "{n} wapeningsbladen opgeslagen als PDF."
+  },
   "rc.sheet.title": "wapening",
   "rc.sheet.sub": "{kind}, gedetailleerd volgens {code}. Voor controle door een ingenieur.",
   "rc.sheet.view.elevation": "Gevel {scale}",

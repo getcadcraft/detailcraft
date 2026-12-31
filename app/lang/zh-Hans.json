@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "模型是空的",
   "app.bar.select-none": "取消选择（Esc）",
   "app.bar.select-none.why": "没有选择任何内容",
-  "app.bar.counts": "{parts}个零件 · {bolts}个螺栓 · 钢材{steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · 钢材{steel} kg",
+  "app.count.parts": {
+    "other": "{n}个零件"
+  },
+  "app.count.bolts": {
+    "other": "{n}个螺栓"
+  },
   "app.bar.counts.rebar": "· 钢筋{rebar} kg",
   "app.tool.how.beam": "点击两个轴线交点以放置梁。",
   "app.tool.how.brace": "点击支撑的两端（在立面中更方便）。",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}，共{n}处。"
   },
-  "sheet.holes": "{mark}上有{n}个孔 Ø{d}。",
+  "sheet.holes": {
+    "other": "{mark}上有{n}个孔 Ø{d}。"
+  },
   "sheet.holes.each": "每个{mark}上有{n}个孔 Ø{d}。",
   "sheet.dims-from": "尺寸从部件起点（正视图的左端）量起。",
   "prof.source.param": "参数化（按其尺寸）",
@@ -1807,9 +1815,13 @@
   "nest.bars": "棒材及其切割",
   "nest.summary": "汇总",
   "nest.note": "按构件编号下料的梁、柱、支撑和斜梁，依各型材和材质的原材料切割：最长的先排入首根能容纳它的原材料，然后按能容纳其切割件的最短库存长度购买每根原材料。每次切割损耗一个锯缝，每根原材料损失端部切除量。余料长度不小于保留长度的，退回库存；较短的为废料。钢板从板材上切割，排版见下文。",
-  "cons.prob.access": "连接{conn}：{n}个螺栓无法从{side}侧拧紧：{part}距螺栓{free} mm，而套筒需要{need} mm。",
+  "cons.prob.access": {
+    "other": "连接{conn}：{n}个螺栓无法从{side}侧拧紧：{part}距螺栓{free} mm，而套筒需要{need} mm。"
+  },
   "cons.prob.bolts": "连接{conn}：螺栓间距{spacing} mm过小，套在一个螺栓上的套筒会碰到相邻螺栓（{d} mm螺栓需要{need} mm）。",
-  "cons.prob.weld": "{n}个连接（{conns}）：{t} mm材料上的{size} mm角焊缝超出{limit} mm（AISC 360-16 {which}）。",
+  "cons.prob.weld": {
+    "other": "{n}个连接（{conns}）：{t} mm材料上的{size} mm角焊缝超出{limit} mm（AISC 360-16 {which}）。"
+  },
   "cons.prob.water": "构件{member}：空心截面敞开的上端会让雨水流入。请加盖或设排水孔，或封闭管口。",
   "problems.src.constructability": "可施工性",
   "cons.prob.water-closed": "构件{member}：两端封闭的空心截面需设置排气孔和排水孔，热浸镀锌和加热产生的压力均有此要求。",
@@ -3569,7 +3581,9 @@
   "rc.kind.slab": "板",
   "rc.kind.wall": "墙",
   "rc.label": "{kind}{n}",
-  "rc.ref": "{name}：{n}根钢筋，{fails}个问题。",
+  "rc.ref": {
+    "other": "{name}：{bars}根钢筋，{n}个问题。"
+  },
   "rc.ref.loose": "钢筋{bar}，编号{mark}，从文件读取（位于{host}）。",
   "rc.props.loose": "从文件读取的钢筋",
   "rc.add.title": "按轴线添加",
@@ -3894,7 +3908,9 @@
   "rc.sheets.pdf-all": "所有图纸导出为PDF",
   "rc.sheets.pdf-title": "{name}：钢筋",
   "rc.sheets.file": "钢筋",
-  "rc.sheets.saved": "已将{n}张钢筋图纸保存为PDF。",
+  "rc.sheets.saved": {
+    "other": "已将{n}张钢筋图纸保存为PDF。"
+  },
   "rc.sheet.title": "钢筋",
   "rc.sheet.sub": "{kind}，按{code}详图。仅供工程师校核。",
   "rc.sheet.view.elevation": "立面 {scale}",

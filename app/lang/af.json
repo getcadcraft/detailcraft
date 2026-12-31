@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "die model is leeg",
   "app.bar.select-none": "Kies niks (Esc)",
   "app.bar.select-none.why": "niks is gekies nie",
-  "app.bar.counts": "{parts} onderdele · {bolts} boute · staal {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · staal {steel} kg",
+  "app.count.parts": {
+    "one": "{n} onderdeel",
+    "other": "{n} onderdele"
+  },
+  "app.count.bolts": {
+    "one": "{n} bout",
+    "other": "{n} boute"
+  },
   "app.bar.counts.rebar": "· wapening {rebar} kg",
   "app.tool.how.beam": "Klik op twee roosterkruisings vir die balk.",
   "app.tool.how.brace": "Klik op die twee punte van die skoor (Aansig maak dit maklik).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} plekke."
   },
-  "sheet.holes": "{n} gate Ø{d} in {mark}.",
+  "sheet.holes": {
+    "one": "{n} gat Ø{d} in {mark}.",
+    "other": "{n} gate Ø{d} in {mark}."
+  },
   "sheet.holes.each": "{n} gate Ø{d} in elke {mark}.",
   "sheet.dims-from": "Afmetings vanaf die begin van die samestelling (die linkerkant van die vooraansig).",
   "prof.source.param": "Parametries (uit sy afmetings)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Stawe en hul snitte",
   "nest.summary": "Opsomming",
   "nest.note": "Balke, kolomme, skoordes en stringers volgens stukmerk, gesny uit stawe van elke profiel en materiaal: die langste stukke eerste in die eerste staaf waarin hulle pas, dan word elke staaf gekoop as die kortste voorraadlengte wat sy snitte neem. Elke snit neem die saagsnit; elke staaf verloor die eindtrim. 'n Afval van ten minste die behoudlengte gaan terug na voorraad; korter is skroot. Plate word uit blad gesny en hieronder uitgelê.",
-  "cons.prob.access": "Verbinding {conn}: {n} bouts kan nie van die {side}-kant vasgedraai word nie: {part} is {free} mm van die bout af, en 'n dop benodig {need} mm.",
+  "cons.prob.access": {
+    "one": "Verbinding {conn}: {n} bout kan nie van die {side}-kant vasgedraai word nie: {part} is {free} mm van die bout af, en 'n dop benodig {need} mm.",
+    "other": "Verbinding {conn}: {n} bouts kan nie van die {side}-kant vasgedraai word nie: {part} is {free} mm van die bout af, en 'n dop benodig {need} mm."
+  },
   "cons.prob.bolts": "Verbinding {conn}: bouts {spacing} mm uit mekaar is te naby vir 'n dop oor een sonder dat dit die volgende raak ({need} mm benodig vir {d} mm bouts).",
-  "cons.prob.weld": "{n} verbindings ({conns}): 'n {size} mm hoeklas op {t} mm materiaal is buite {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} verbinding ({conns}): 'n {size} mm hoeklas op {t} mm materiaal is buite {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} verbindings ({conns}): 'n {size} mm hoeklas op {t} mm materiaal is buite {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Lid {member}: 'n oop boonste einde van 'n holte profiel laat reën inloop. Sluit dit of gee dit 'n afloop, of sluit die buis.",
   "problems.src.constructability": "Konstrueerbaarheid",
   "cons.prob.water-closed": "Lid {member}: 'n holte profiel wat aan albei eindes toe is, het 'n ontlugting en 'n dreineergat nodig, soos warmdompel-galvanisering en druk van verhitting vereis.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Blad",
   "rc.kind.wall": "Muur",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} stawe, {fails} probleme.",
+  "rc.ref": {
+    "one": "{name}: {bars} stawe, {n} probleem.",
+    "other": "{name}: {bars} stawe, {n} probleme."
+  },
   "rc.ref.loose": "Staaf {bar}, merk {mark}, uit 'n lêer gelees (in {host}).",
   "rc.props.loose": "Staaf uit 'n lêer gelees",
   "rc.add.title": "Voeg by rooster",
@@ -3955,7 +3975,10 @@
   "rc.sheets.pdf-all": "Alle blaaie as PDF",
   "rc.sheets.pdf-title": "{name}: wapening",
   "rc.sheets.file": "wapening",
-  "rc.sheets.saved": "{n} wapeningsblaaie as PDF gestoor.",
+  "rc.sheets.saved": {
+    "one": "{n} wapeningsblad as PDF gestoor.",
+    "other": "{n} wapeningsblaaie as PDF gestoor."
+  },
   "rc.sheet.title": "wapening",
   "rc.sheet.sub": "{kind}, gedetailleer volgens {code}. Vir nagaan deur ’n ingenieur.",
   "rc.sheet.view.elevation": "Aansig {scale}",

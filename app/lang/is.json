@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "líkanið er tómt",
   "app.bar.select-none": "Velja ekkert (Esc)",
   "app.bar.select-none.why": "ekkert er valið",
-  "app.bar.counts": "{parts} hlutir · {bolts} boltar · stál {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · stál {steel} kg",
+  "app.count.parts": {
+    "other": "{n} hlutir"
+  },
+  "app.count.bolts": {
+    "other": "{n} boltar"
+  },
   "app.bar.counts.rebar": "· steypustyrktarjárn {rebar} kg",
   "app.tool.how.beam": "Smelltu á tvo skurðpunkta rista fyrir bitann.",
   "app.tool.how.brace": "Smelltu á báða enda skástífunnar (Útlit gerir þetta auðveldara).",
@@ -904,7 +910,9 @@
     "one": "{weld}, {n} staður.",
     "other": "{weld}, {n} staðir."
   },
-  "sheet.holes": "Gat: {n} stk. Ø{d} í {mark}.",
+  "sheet.holes": {
+    "other": "Gat: {n} stk. Ø{d} í {mark}."
+  },
   "sheet.holes.each": "Gat: {n} stk. Ø{d} í hverjum {mark}.",
   "sheet.dims-from": "Mál frá upphafi samsetningar (vinstri endi framsýnar).",
   "prof.source.param": "Parametrískt (út frá málum þess)",
@@ -1867,9 +1875,14 @@
   "nest.bars": "Stangir og skurðir þeirra",
   "nest.summary": "Samantekt",
   "nest.note": "Bitar, súlur, skástag og strengir eftir hlutamerki, skornir úr stöngum af hverju sniði og efni: lengstu bitarnir fyrst í fyrstu stöngina sem þeir passa í, svo er hver stöng keypt í stystu lengd á lager sem tekur skurðina. Hver skurður tekur sagarraufina; hver stöng tapar endaskurðinum. Afgangur sem er að minnsta kosti lengdin til geymslu fer aftur á lager, styttri er rusl. Plötur eru skornar úr blaði og lagðar út hér að neðan.",
-  "cons.prob.access": "Tenging {conn}: {n} boltar verða ekki hertir frá hlið {side}: {part} er {free} mm frá boltanum og innstunga þarf {need} mm.",
+  "cons.prob.access": {
+    "other": "Tenging {conn}: {n} boltar verða ekki hertir frá hlið {side}: {part} er {free} mm frá boltanum og innstunga þarf {need} mm."
+  },
   "cons.prob.bolts": "Tenging {conn}: boltar {spacing} mm á milli eru of þétt til að innstunga yfir einum snerti ekki þann næsta ({need} mm þarf fyrir {d} mm bolta).",
-  "cons.prob.weld": "{n} tengingar ({conns}): {size} mm hornsuða á {t} mm efni er utan {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} tenging ({conns}): {size} mm hornsuða á {t} mm efni er utan {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} tengingar ({conns}): {size} mm hornsuða á {t} mm efni er utan {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Hluti {member}: opinn efri endi á holsniði hleypir regni inn. Lokaðu honum eða gefðu honum frárennsli, eða lokaðu rörinu.",
   "problems.src.constructability": "Smíðanleiki",
   "cons.prob.water-closed": "Hluti {member}: holsnið sem er lokað í báða enda þarf loftop og frárennslisgat, eins og heitgalvanhúðun og þrýstingur frá hitun krefjast.",
@@ -3685,7 +3698,9 @@
   "rc.kind.slab": "Plata",
   "rc.kind.wall": "Veggur",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} stengur, {fails} vandamál.",
+  "rc.ref": {
+    "other": "{name}: {bars} stengur, {n} vandamál."
+  },
   "rc.ref.loose": "Stöng {bar}, merki {mark}, lesin úr skrá (í {host}).",
   "rc.props.loose": "Stöng lesin úr skrá",
   "rc.add.title": "Bæta við eftir ás",
@@ -4011,7 +4026,9 @@
   "rc.sheets.pdf-all": "Öll blöð sem PDF",
   "rc.sheets.pdf-title": "{name}: styrking",
   "rc.sheets.file": "styrking",
-  "rc.sheets.saved": "{n} styrkingarblöð vistuð sem PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} styrkingarblöð vistuð sem PDF."
+  },
   "rc.sheet.title": "styrking",
   "rc.sheet.sub": "{kind}, útfært samkvæmt {code}. Til yfirferðar verkfræðings.",
   "rc.sheet.view.elevation": "Útlit {scale}",

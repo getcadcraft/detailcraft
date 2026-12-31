@@ -749,7 +749,15 @@
   "app.bar.select-all.why": "modelul este gol",
   "app.bar.select-none": "Anularea selecției (Esc)",
   "app.bar.select-none.why": "nimic nu este selectat",
-  "app.bar.counts": "{parts} piese · {bolts} șuruburi · oțel {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · oțel {steel} kg",
+  "app.count.parts": {
+    "one": "{n} piesă",
+    "other": "{n} piese"
+  },
+  "app.count.bolts": {
+    "one": "{n} șurub",
+    "other": "{n} șuruburi"
+  },
   "app.bar.counts.rebar": "· armătură {rebar} kg",
   "app.tool.how.beam": "Faceți clic pe două intersecții de grilă pentru grindă.",
   "app.tool.how.brace": "Faceți clic pe cele două capete ale contravântuirii (Fațada face asta ușor).",
@@ -937,7 +945,10 @@
     "few": "{weld}, {n} locuri.",
     "other": "{weld}, {n} de locuri."
   },
-  "sheet.holes": "{n} găuri Ø{d} în {mark}.",
+  "sheet.holes": {
+    "one": "{n} gaură Ø{d} în {mark}.",
+    "other": "{n} găuri Ø{d} în {mark}."
+  },
   "sheet.holes.each": "{n} găuri Ø{d} în fiecare {mark}.",
   "sheet.dims-from": "Cotele pornesc de la începutul ansamblului (capătul din stânga al vederii din față).",
   "prof.source.param": "Parametric (din dimensiunile sale)",
@@ -1923,9 +1934,15 @@
   "nest.bars": "Bare și tăieturile lor",
   "nest.summary": "Rezumat",
   "nest.note": "Grinzi, stâlpi, contravântuiri și limoane după marca piesei, tăiate din bare de fiecare profil și material: cele mai lungi piese întâi în prima bară în care încap, apoi fiecare bară cumpărată ca cea mai scurtă lungime de stoc care îi acoperă tăieturile. Fiecare tăietură ia lățimea fierăstrăului; fiecare bară pierde rebutul de capăt. Un rest cel puțin de lungimea de păstrat merge înapoi în stoc, cel mai scurt este deșeu. Plăcile se taie din tablă și sunt așezate mai jos.",
-  "cons.prob.access": "Conexiunea {conn}: {n} șuruburi nu pot fi strânse din partea {side}: {part} este la {free} mm de șurub, iar o cheie tubulară are nevoie de {need} mm.",
+  "cons.prob.access": {
+    "one": "Conexiunea {conn}: {n} șurub nu poate fi strâns din partea {side}: {part} este la {free} mm de șurub, iar o cheie tubulară are nevoie de {need} mm.",
+    "other": "Conexiunea {conn}: {n} șuruburi nu pot fi strânse din partea {side}: {part} este la {free} mm de șurub, iar o cheie tubulară are nevoie de {need} mm."
+  },
   "cons.prob.bolts": "Conexiunea {conn}: șuruburile distanțate la {spacing} mm sunt prea apropiate pentru ca o cheie peste unul să nu atingă următorul ({need} mm necesari pentru șuruburi de {d} mm).",
-  "cons.prob.weld": "{n} conexiuni ({conns}): un cordon de sudură de colț de {size} mm pe material de {t} mm este în afara limitei de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} conexiune ({conns}): un cordon de sudură de colț de {size} mm pe material de {t} mm este în afara limitei de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} conexiuni ({conns}): un cordon de sudură de colț de {size} mm pe material de {t} mm este în afara limitei de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Bara {member}: capătul superior deschis al unei secțiuni goale lasă ploaia să intre. Închideți-l sau dați-i o scurgere, ori închideți tubul.",
   "problems.src.constructability": "Constructibilitate",
   "cons.prob.water-closed": "Bara {member}: o secțiune goală, închisă la ambele capete, are nevoie de un orificiu de aerisire și de o gaură de scurgere, așa cum cer zincarea la cald și presiunea de la încălzire.",
@@ -3791,7 +3808,10 @@
   "rc.kind.slab": "Planșeu",
   "rc.kind.wall": "Perete",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} bare, {fails} probleme.",
+  "rc.ref": {
+    "one": "{name}: {bars} bare, {n} problemă.",
+    "other": "{name}: {bars} bare, {n} probleme."
+  },
   "rc.ref.loose": "Bara {bar}, marca {mark}, citită dintr-un fișier (în {host}).",
   "rc.props.loose": "Bară citită dintr-un fișier",
   "rc.add.title": "Adăugare după grilă",
@@ -4118,7 +4138,10 @@
   "rc.sheets.pdf-all": "Toate planșele ca PDF",
   "rc.sheets.pdf-title": "{name}: armare",
   "rc.sheets.file": "armare",
-  "rc.sheets.saved": "{n} planșe de armare salvate ca PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} planșă de armare salvată ca PDF.",
+    "other": "{n} planșe de armare salvate ca PDF."
+  },
   "rc.sheet.title": "armare",
   "rc.sheet.sub": "{kind}, detaliat conform {code}. Pentru verificare de către un inginer.",
   "rc.sheet.view.elevation": "Elevație {scale}",

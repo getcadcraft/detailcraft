@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "il modello è vuoto",
   "app.bar.select-none": "Deseleziona tutto (Esc)",
   "app.bar.select-none.why": "nulla è selezionato",
-  "app.bar.counts": "{parts} parti · {bolts} bulloni · acciaio {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · acciaio {steel} kg",
+  "app.count.parts": {
+    "one": "{n} parte",
+    "other": "{n} parti"
+  },
+  "app.count.bolts": {
+    "one": "{n} bullone",
+    "other": "{n} bulloni"
+  },
   "app.bar.counts.rebar": "· armatura {rebar} kg",
   "app.tool.how.beam": "Fare clic su due intersezioni della griglia per la trave.",
   "app.tool.how.brace": "Fare clic sulle due estremità del controvento (il Prospetto lo rende facile).",
@@ -903,7 +911,10 @@
     "one": "{weld}.",
     "other": "{weld}, {n} posizioni."
   },
-  "sheet.holes": "{n} fori Ø{d} in {mark}.",
+  "sheet.holes": {
+    "one": "{n} foro Ø{d} in {mark}.",
+    "other": "{n} fori Ø{d} in {mark}."
+  },
   "sheet.holes.each": "{n} fori Ø{d} in ciascun {mark}.",
   "sheet.dims-from": "Quote dall'inizio dell'assieme (l'estremità sinistra della vista anteriore).",
   "prof.source.param": "Parametrico (dalle sue dimensioni)",
@@ -1865,9 +1876,15 @@
   "nest.bars": "Barre e relativi tagli",
   "nest.summary": "Riepilogo",
   "nest.note": "Travi, pilastri, controventi e cosciali per marca del pezzo, tagliati da barre di ogni profilo e materiale: i pezzi più lunghi per primi nella prima barra in cui entrano, poi ogni barra acquistata come la lunghezza di magazzino più corta che contiene i suoi tagli. Ogni taglio prende il kerf; ogni barra perde lo scarto di testa. Un resto almeno pari alla lunghezza di conservazione torna in magazzino; uno più corto è scarto. Le piastre sono tagliate dalla lamiera e disposte sotto.",
-  "cons.prob.access": "Unione {conn}: {n} bulloni non possono essere serrati dal lato {side}: {part} dista {free} mm dal bullone e una chiave a bussola richiede {need} mm.",
+  "cons.prob.access": {
+    "one": "Unione {conn}: {n} bullone non può essere serrato dal lato {side}: {part} dista {free} mm dal bullone e una chiave a bussola richiede {need} mm.",
+    "other": "Unione {conn}: {n} bulloni non possono essere serrati dal lato {side}: {part} dista {free} mm dal bullone e una chiave a bussola richiede {need} mm."
+  },
   "cons.prob.bolts": "Unione {conn}: bulloni a {spacing} mm di distanza sono troppo ravvicinati perché una bussola su uno non tocchi il successivo ({need} mm necessari per bulloni da {d} mm).",
-  "cons.prob.weld": "{n} unioni ({conns}): una saldatura d'angolo da {size} mm su materiale da {t} mm è fuori da {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} unione ({conns}): una saldatura d'angolo da {size} mm su materiale da {t} mm è fuori da {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} unioni ({conns}): una saldatura d'angolo da {size} mm su materiale da {t} mm è fuori da {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Asta {member}: l'estremità superiore aperta di una sezione cava lascia entrare la pioggia. Chiuderla con un tappo, prevedere uno scarico oppure chiudere il tubo.",
   "problems.src.constructability": "Costruibilità",
   "cons.prob.water-closed": "Asta {member}: una sezione cava chiusa a entrambe le estremità richiede un foro di sfiato e uno di scarico, come richiedono la zincatura a caldo e la pressione dovuta al riscaldamento.",
@@ -3680,7 +3697,10 @@
   "rc.kind.slab": "Solaio",
   "rc.kind.wall": "Muro",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} ferri, {fails} problemi.",
+  "rc.ref": {
+    "one": "{name}: {bars} ferri, {n} problema.",
+    "other": "{name}: {bars} ferri, {n} problemi."
+  },
   "rc.ref.loose": "Ferro {bar}, posizione {mark}, letto da un file (in {host}).",
   "rc.props.loose": "Ferro letto da un file",
   "rc.add.title": "Aggiungi per griglia",
@@ -4006,7 +4026,10 @@
   "rc.sheets.pdf-all": "Tutte le tavole in PDF",
   "rc.sheets.pdf-title": "{name}: armatura",
   "rc.sheets.file": "armatura",
-  "rc.sheets.saved": "{n} tavole di armatura salvate come PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} tavola di armatura salvata come PDF.",
+    "other": "{n} tavole di armatura salvate come PDF."
+  },
   "rc.sheet.title": "armatura",
   "rc.sheet.sub": "{kind}, dettagliato secondo {code}. Per la verifica da parte di un ingegnere.",
   "rc.sheet.view.elevation": "Prospetto {scale}",

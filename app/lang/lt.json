@@ -773,7 +773,15 @@
   "app.bar.select-all.why": "modelis tuščias",
   "app.bar.select-none": "Nieko nepasirinkti (Esc)",
   "app.bar.select-none.why": "nieko nepasirinkta",
-  "app.bar.counts": "{parts} detalių · {bolts} varžtų · plienas {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · plienas {steel} kg",
+  "app.count.parts": {
+    "one": "{n} detalė",
+    "other": "{n} detalių"
+  },
+  "app.count.bolts": {
+    "one": "{n} varžtas",
+    "other": "{n} varžtų"
+  },
   "app.bar.counts.rebar": "· armatūra {rebar} kg",
   "app.tool.how.beam": "Spustelėkite du tinklelio susikirtimo taškus sijai.",
   "app.tool.how.brace": "Spustelėkite dviejų įstrižinės galus (Fasadas tai palengvina).",
@@ -972,7 +980,10 @@
     "many": "{weld}, {n} vietos.",
     "other": "{weld}, {n} vietų."
   },
-  "sheet.holes": "{n} skylių Ø{d} elemente {mark}.",
+  "sheet.holes": {
+    "one": "{n} skylė Ø{d} elemente {mark}.",
+    "other": "{n} skylių Ø{d} elemente {mark}."
+  },
   "sheet.holes.each": "{n} skylių Ø{d} kiekviename elemente {mark}.",
   "sheet.dims-from": "Matmenys matuojami nuo surinkimo pradžios (kairiojo priekinio vaizdo galo).",
   "prof.source.param": "Parametrinis (pagal jo matmenis)",
@@ -1983,9 +1994,13 @@
   "nest.bars": "Strypai ir jų pjūviai",
   "nest.summary": "Santrauka",
   "nest.note": "Sijos, kolonos, tvirtinimo strypai ir laiptų kosūrai pjaunami pagal detalės žymenį iš kiekvieno profilio ir medžiagos strypų: ilgiausi gabalai – į pirmą strypą, kuriame jie telpa; tada kiekvienas strypas perkamas kaip trumpiausias sandėlio ilgis, tenkinantis jo pjūvius. Kiekvienas pjūvis atima pjūklo tarpą; kiekvienas strypas netenka galo nupjovimo. Liekana, ne trumpesnė už išsaugojimo ilgį, grąžinama į sandėlį; trumpesnė – laužas. Plokštės pjaunamos iš lakšto ir išdėstytos žemiau.",
-  "cons.prob.access": "Sujungimas {conn}: {n} varžtų negalima priveržti. Priveržimo pusė: {side}. {part} yra {free} mm nuo varžto, o raktui reikia {need} mm.",
+  "cons.prob.access": {
+    "other": "Sujungimas {conn}: {n} varžtų negalima priveržti. Priveržimo pusė: {side}. {part} yra {free} mm nuo varžto, o raktui reikia {need} mm."
+  },
   "cons.prob.bolts": "Sujungimas {conn}: varžtai, išdėstyti {spacing} mm atstumu, per arti – raktas, uždėtas ant vieno, liestų kitą. Reikia {need} mm {d} mm varžtams.",
-  "cons.prob.weld": "{n} sujungimų ({conns}): {size} mm kampinė siūlė ant {t} mm medžiagos neatitinka ribos {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "{n} sujungimų ({conns}): {size} mm kampinė siūlė ant {t} mm medžiagos neatitinka ribos {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Elementas {member}: atviras tuščiavidurio profilio viršutinis galas įleidžia lietų. Uždenkite jį, įrenkite nutekėjimą arba uždarykite vamzdį.",
   "problems.src.constructability": "Konstruojamumas",
   "cons.prob.water-closed": "Elementas {member}: tuščiavidurį profilį, uždarytą abiejuose galuose, reikia išleidimo angos ir nutekėjimo skylės, kaip reikalauja karštasis cinkavimas ir kaitinimo slėgis.",
@@ -3907,7 +3922,9 @@
   "rc.kind.slab": "Perdanga",
   "rc.kind.wall": "Siena",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: strypų {n}, problemų {fails}.",
+  "rc.ref": {
+    "other": "{name}: strypų {bars}, problemų {n}."
+  },
   "rc.ref.loose": "Strypas {bar}, žymė {mark}, nuskaitytas iš failo ({host}).",
   "rc.props.loose": "Strypas nuskaitytas iš failo",
   "rc.add.title": "Pridėti pagal ašis",
@@ -4235,7 +4252,9 @@
   "rc.sheets.pdf-all": "Visi lapai kaip PDF",
   "rc.sheets.pdf-title": "{name}: armatūra",
   "rc.sheets.file": "armatūra",
-  "rc.sheets.saved": "{n} armatūros brėžinių lapai įrašyti kaip PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} armatūros brėžinių lapai įrašyti kaip PDF."
+  },
   "rc.sheet.title": "armatūra",
   "rc.sheet.sub": "{kind}, detalizuota pagal {code}. Skirta inžinieriui patikrinti.",
   "rc.sheet.view.elevation": "Fasadas {scale}",

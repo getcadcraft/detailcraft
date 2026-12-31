@@ -725,7 +725,13 @@
   "app.bar.select-all.why": "ሞዴሉ ባዶ ነው",
   "app.bar.select-none": "ምንም አትምረጥ (Esc)",
   "app.bar.select-none.why": "ምንም አልተመረጠም",
-  "app.bar.counts": "{parts} ክፍሎች · {bolts} ብሎኖች · ብረት {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · ብረት {steel} kg",
+  "app.count.parts": {
+    "other": "{n} ክፍሎች"
+  },
+  "app.count.bolts": {
+    "other": "{n} ብሎኖች"
+  },
   "app.bar.counts.rebar": "· ሬባር {rebar} kg",
   "app.tool.how.beam": "ለጨረሩ ሁለት የፍርግርግ መገናኛ ነጥቦችን ይጫኑ።",
   "app.tool.how.brace": "የማሰሪያውን ሁለት ጫፎች ይጫኑ (ከፊት እይታ ቀላል ነው)።",
@@ -904,7 +910,10 @@
     "one": "{weld}፣ {n} ቦታዎች።",
     "other": "{weld}፣ {n} ቦታዎች።"
   },
-  "sheet.holes": "{n} ቀዳዳዎች Ø{d}፣ ምልክት {mark}።",
+  "sheet.holes": {
+    "one": "{n} ቀዳዳ Ø{d}፣ ምልክት {mark}።",
+    "other": "{n} ቀዳዳዎች Ø{d}፣ ምልክት {mark}።"
+  },
   "sheet.holes.each": "{n} ቀዳዳዎች Ø{d}፣ በእያንዳንዱ {mark}።",
   "sheet.dims-from": "ልኬቶች ከስብሰባው መጀመሪያ ይለካሉ (የፊት እይታው ግራ ጫፍ)።",
   "prof.source.param": "ፓራሜትሪክ (ከልኬቶቹ)",
@@ -1867,9 +1876,14 @@
   "nest.bars": "ባሮችና መቁረጦቻቸው",
   "nest.summary": "ማጠቃለያ",
   "nest.note": "ጨረሮች፣ ዓምዶች፣ ብሬሶችና ስትሪንጀሮች በክፍል ምልክት ከእያንዳንዱ ፕሮፋይልና ቁሳቁስ ዘንጎች ይቆረጣሉ፦ ረጃጅም ክፍሎች መጀመሪያ በሚገጥሙበት የመጀመሪያው ዘንግ፣ ከዚያም እያንዳንዱ ዘንግ ቁርጥራጮቹን የሚያስገባ አጭሩ የክምችት ርዝመት ይገዛል። እያንዳንዱ ቁርጥ የመጋዝ ስፋትን ይወስዳል፣ እያንዳንዱ ዘንግ የጫፍ መቁረጫ ያጣል። ቢያንስ የመቆያ ርዝመት ያለው ቀሪ ወደ ክምችት ይመለሳል፤ አጭሩ ቀሪ ቁርጥራጭ ነው። ሳህኖች ከሉህ ተቆርጠው ከታች ተዘርዝረዋል።",
-  "cons.prob.access": "ግንኙነት {conn}: {n} ብሎኖች ለማጥበቅ አይቻልም። ጎን: {side}። እንቅፋት: {part}፣ ከብሎኑ {free} mm ይርቃል፤ ሶኬቱ {need} mm ያስፈልገዋል።",
+  "cons.prob.access": {
+    "other": "ግንኙነት {conn}: {n} ብሎኖች ለማጥበቅ አይቻልም። ጎን: {side}። እንቅፋት: {part}፣ ከብሎኑ {free} mm ይርቃል፤ ሶኬቱ {need} mm ያስፈልገዋል።"
+  },
   "cons.prob.bolts": "ግንኙነት {conn}: ብሎኖች ርቀታቸው {spacing} mm ነው፣ ይህም ሶኬት ከአንዱ በላይ ሌላውን ሳይነካ ለማስገባት በጣም ቅርብ ነው ({d} mm ብሎኖች {need} mm ያስፈልጋቸዋል)።",
-  "cons.prob.weld": "{n} ግንኙነቶች ({conns}): ቁሳቁስ {t} mm ላይ ያለ {size} mm የፊሌት ብየዳ ገደብ ውጭ ነው። ገደብ: {limit} mm (AISC 360-16 {which})።",
+  "cons.prob.weld": {
+    "one": "{n} ግንኙነት ({conns}): ቁሳቁስ {t} mm ላይ ያለ {size} mm የፊሌት ብየዳ ገደብ ውጭ ነው። ገደብ: {limit} mm (AISC 360-16 {which})።",
+    "other": "{n} ግንኙነቶች ({conns}): ቁሳቁስ {t} mm ላይ ያለ {size} mm የፊሌት ብየዳ ገደብ ውጭ ነው። ገደብ: {limit} mm (AISC 360-16 {which})።"
+  },
   "cons.prob.water": "አባል {member}: ባዶ ክፍል ክፍት የላይኛ ጫፍ ዝናብ እንዲገባ ያደርጋል። ይሸፍኑት ወይም ፍሳሽ ይስጡት፣ ወይም ቱቦውን ይዝጉ።",
   "problems.src.constructability": "የግንባታ አመቺነት",
   "cons.prob.water-closed": "አባል {member}: በሁለቱም ጫፎቹ የተዘጋ ባዶ ክፍል ማስወጫና ፍሳሽ ቀዳዳ ያስፈልገዋል፤ ሙቅ-ጥምቀት ገላቫኒዚንግና ከማሞቅ የሚመጣ ግፊት እንደሚጠይቁ።",
@@ -3685,7 +3699,9 @@
   "rc.kind.slab": "ስላብ",
   "rc.kind.wall": "ግድግዳ",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} ብረቶች፣ {fails} ችግሮች።",
+  "rc.ref": {
+    "other": "{name}: {bars} ብረቶች፣ {n} ችግሮች።"
+  },
   "rc.ref.loose": "ብረት {bar}፣ ምልክት {mark}፣ ከፋይል የተነበበ (በ{host} ውስጥ)።",
   "rc.props.loose": "ከፋይል የተነበበ ብረት",
   "rc.add.title": "በግሪድ ጨምር",
@@ -3960,7 +3976,9 @@
   "rc.sheets.pdf-all": "ሁሉንም ሉሆች እንደ PDF",
   "rc.sheets.pdf-title": "{name}: ማጠናከሪያ",
   "rc.sheets.file": "ማጠናከሪያ",
-  "rc.sheets.saved": "{n} የማጠናከሪያ ሉሆች እንደ PDF ተቀምጠዋል።",
+  "rc.sheets.saved": {
+    "other": "{n} የማጠናከሪያ ሉሆች እንደ PDF ተቀምጠዋል።"
+  },
   "rc.sheet.title": "ማጠናከሪያ",
   "rc.sheet.sub": "{kind}፣ ዝርዝር ንድፍ፡ {code}። ለኢንጂነር ፍተሻ።",
   "rc.sheet.view.elevation": "ኤሌቬሽን {scale}",

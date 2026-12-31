@@ -749,7 +749,15 @@
   "app.bar.select-all.why": "modelis ir tukšs",
   "app.bar.select-none": "Neatlasīt neko (Esc)",
   "app.bar.select-none.why": "nekas nav atlasīts",
-  "app.bar.counts": "{parts} detaļas · {bolts} bultskrūves · tērauds {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · tērauds {steel} kg",
+  "app.count.parts": {
+    "one": "{n} detaļa",
+    "other": "{n} detaļas"
+  },
+  "app.count.bolts": {
+    "one": "{n} bultskrūve",
+    "other": "{n} bultskrūves"
+  },
   "app.bar.counts.rebar": "· armatūra {rebar} kg",
   "app.tool.how.beam": "Noklikšķiniet divus režģa krustpunktus sijai.",
   "app.tool.how.brace": "Noklikšķiniet abus sastiprinājuma galus (Fasāde to atvieglo).",
@@ -938,7 +946,10 @@
     "one": "{weld}, {n} vietā.",
     "other": "{weld}, {n} vietās."
   },
-  "sheet.holes": "{n} caurumi Ø{d} elementā {mark}.",
+  "sheet.holes": {
+    "one": "{n} caurums Ø{d} elementā {mark}.",
+    "other": "{n} caurumi Ø{d} elementā {mark}."
+  },
   "sheet.holes.each": "{n} caurumi Ø{d} katrā elementā {mark}.",
   "sheet.dims-from": "Izmēri no mezgla sākuma (priekšskata kreisais gals).",
   "prof.source.param": "Parametriskais (pēc tā izmēriem)",
@@ -1924,9 +1935,14 @@
   "nest.bars": "Stieņi un to griezumi",
   "nest.summary": "Kopsavilkums",
   "nest.note": "Sijas, kolonnas, saites un kāpņu balsti pēc detaļas marķa, griezti no katra profila un materiāla stieņiem: vispirms garākās detaļas pirmajā stienī, kurā tās ietilpst, tad katrs stienis pirkts kā īsākais krājuma garums, kas ietilpina tā griezumus. Katrs griezums patērē zāģa platumu; katrs stienis zaudē gala apgriešanu. Atlikums, kas vismaz vienāds ar paturēšanas garumu, atgriežas krājumā; īsāks ir atkritums. Plāksnes griež no loksnes un izkārto zemāk.",
-  "cons.prob.access": "Savienojums {conn}: {n} skrūvēm nevar pievilkt no puses {side}: {part} atrodas {free} mm attālumā no skrūves, bet uzgalim vajag {need} mm.",
+  "cons.prob.access": {
+    "other": "Savienojums {conn}: {n} skrūvēm nevar pievilkt no puses {side}: {part} atrodas {free} mm attālumā no skrūves, bet uzgalim vajag {need} mm."
+  },
   "cons.prob.bolts": "Savienojums {conn}: skrūves, kas atrodas {spacing} mm attālumā, ir pārāk tuvu, lai uzgalis virs vienas nepieskartos nākamajai ({need} mm vajadzīgi {d} mm skrūvēm).",
-  "cons.prob.weld": "{n} savienojumi ({conns}): {size} mm stūra metinājums uz {t} mm materiāla ir ārpus robežas {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} savienojums ({conns}): {size} mm stūra metinājums uz {t} mm materiāla ir ārpus robežas {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} savienojumi ({conns}): {size} mm stūra metinājums uz {t} mm materiāla ir ārpus robežas {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Elements {member}: dobā profila atvērtais augšējais gals ļauj lietum iekļūt. Aizveriet to, ierīkojiet nolaidi vai aiztaisiet cauruli.",
   "problems.src.constructability": "Konstruējamība",
   "cons.prob.water-closed": "Elements {member}: dobajam profilam, kas aizvērts abos galos, vajag ventilācijas un nolaides caurumu, kā to prasa karstā cinkošana un karsēšanas radītais spiediens.",
@@ -3795,7 +3811,10 @@
   "rc.kind.slab": "Pārsegums",
   "rc.kind.wall": "Siena",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: {n} stieņi, {fails} problēmas.",
+  "rc.ref": {
+    "one": "{name}: {bars} stieņi, {n} problēma.",
+    "other": "{name}: {bars} stieņi, {n} problēmas."
+  },
   "rc.ref.loose": "Stienis {bar}, marķējums {mark}, nolasīts no faila (vieta: {host}).",
   "rc.props.loose": "Stienis nolasīts no faila",
   "rc.add.title": "Pievienot pēc režģa",
@@ -4122,7 +4141,9 @@
   "rc.sheets.pdf-all": "Visas lapas kā PDF",
   "rc.sheets.pdf-title": "{name}: armēšana",
   "rc.sheets.file": "armēšana",
-  "rc.sheets.saved": "{n} armēšanas lapas saglabātas kā PDF.",
+  "rc.sheets.saved": {
+    "other": "{n} armēšanas lapas saglabātas kā PDF."
+  },
   "rc.sheet.title": "armēšana",
   "rc.sheet.sub": "{kind}, detalizēts pēc {code}. Pārbaudei inženierim.",
   "rc.sheet.view.elevation": "Fasāde {scale}",

@@ -701,7 +701,13 @@
   "app.bar.select-all.why": "모델이 비어 있음",
   "app.bar.select-none": "선택 해제 (Esc)",
   "app.bar.select-none.why": "선택된 것이 없음",
-  "app.bar.counts": "부품 {parts} · 볼트 {bolts} · 강재 {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · 강재 {steel} kg",
+  "app.count.parts": {
+    "other": "부품 {n}"
+  },
+  "app.count.bolts": {
+    "other": "볼트 {n}"
+  },
   "app.bar.counts.rebar": "· 철근 {rebar} kg",
   "app.tool.how.beam": "보는 축선 교점 두 개를 클릭하십시오.",
   "app.tool.how.brace": "브레이스의 두 끝을 클릭하십시오 (입면에서 쉽습니다).",
@@ -869,7 +875,9 @@
   "sheet.weld.note": {
     "other": "{weld}, {n}곳."
   },
-  "sheet.holes": "{mark}에 구멍 Ø{d} {n}개.",
+  "sheet.holes": {
+    "other": "{mark}에 구멍 Ø{d} {n}개."
+  },
   "sheet.holes.each": "각 {mark}에 구멍 Ø{d} {n}개.",
   "sheet.dims-from": "치수는 조립품의 시작점(정면도 왼쪽 끝)에서 잽니다.",
   "prof.source.param": "매개변수형 (치수에서 생성)",
@@ -1807,9 +1815,13 @@
   "nest.bars": "봉과 절단 내역",
   "nest.summary": "요약",
   "nest.note": "보, 기둥, 가새, 스트링거를 부재 표시별로 각 형강과 재질의 봉강에서 절단합니다: 가장 긴 조각부터 들어갈 수 있는 첫 봉강에 배치하고, 각 봉강은 절단 목록을 채울 수 있는 가장 짧은 규격 길이로 구입합니다. 각 절단은 톱날 폭을, 각 봉강은 끝 절단 여유를 소모합니다. 남은 조각이 보관 길이 이상이면 재고로 되돌리고, 더 짧으면 폐기합니다. 플레이트는 시트에서 잘라 아래에 배치합니다.",
-  "cons.prob.access": "접합 {conn}: 볼트 {n}개를 {side} 쪽에서 조일 수 없음. 방해하는 부품 {part}까지 볼트에서 {free} mm이며 소켓에는 {need} mm가 필요합니다.",
+  "cons.prob.access": {
+    "other": "접합 {conn}: 볼트 {n}개를 {side} 쪽에서 조일 수 없음. 방해하는 부품 {part}까지 볼트에서 {free} mm이며 소켓에는 {need} mm가 필요합니다."
+  },
   "cons.prob.bolts": "접합 {conn}: 볼트 간격 {spacing} mm는 소켓이 옆 볼트에 닿지 않기에 너무 좁습니다 (볼트 {d} mm에 {need} mm 필요).",
-  "cons.prob.weld": "접합 {n}개({conns}): 두께 {t} mm 재료의 {size} mm 필릿 용접이 {limit} mm 한계를 벗어납니다 (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "other": "접합 {n}개({conns}): 두께 {t} mm 재료의 {size} mm 필릿 용접이 {limit} mm 한계를 벗어납니다 (AISC 360-16 {which})."
+  },
   "cons.prob.water": "부재 {member}: 중공 단면의 열린 윗단으로 빗물이 들어갑니다. 덮개를 씌우거나 배수구를 내거나 관을 막으십시오.",
   "problems.src.constructability": "시공성",
   "cons.prob.water-closed": "부재 {member}: 양끝이 막힌 중공 단면에는 용융 아연 도금과 가열 시 압력에 대비해 통기구와 배수 구멍이 필요합니다.",
@@ -3569,7 +3581,9 @@
   "rc.kind.slab": "슬래브",
   "rc.kind.wall": "벽",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name}: 철근 {n}개, 문제 {fails}건.",
+  "rc.ref": {
+    "other": "{name}: 철근 {bars}개, 문제 {n}건."
+  },
   "rc.ref.loose": "철근 {bar}, 마크 {mark}, 파일에서 읽음 ({host} 안).",
   "rc.props.loose": "파일에서 읽은 철근",
   "rc.add.title": "축선으로 추가",
@@ -3894,7 +3908,9 @@
   "rc.sheets.pdf-all": "모든 시트를 PDF로",
   "rc.sheets.pdf-title": "{name}: 배근",
   "rc.sheets.file": "배근",
-  "rc.sheets.saved": "배근 시트 {n}장을 PDF로 저장했습니다.",
+  "rc.sheets.saved": {
+    "other": "배근 시트 {n}장을 PDF로 저장했습니다."
+  },
   "rc.sheet.title": "배근",
   "rc.sheet.sub": "{kind}, {code}에 맞춰 상세화했습니다. 엔지니어 검토용입니다.",
   "rc.sheet.view.elevation": "입면 {scale}",

@@ -725,7 +725,15 @@
   "app.bar.select-all.why": "le modèle est vide",
   "app.bar.select-none": "Ne rien sélectionner (Échap)",
   "app.bar.select-none.why": "rien n'est sélectionné",
-  "app.bar.counts": "{parts} pièces · {bolts} boulons · acier {steel} kg",
+  "app.bar.counts": "{parts} · {bolts} · acier {steel} kg",
+  "app.count.parts": {
+    "one": "{n} pièce",
+    "other": "{n} pièces"
+  },
+  "app.count.bolts": {
+    "one": "{n} boulon",
+    "other": "{n} boulons"
+  },
   "app.bar.counts.rebar": "· armatures {rebar} kg",
   "app.tool.how.beam": "Cliquez deux intersections de trames pour la poutre.",
   "app.tool.how.brace": "Cliquez les deux extrémités du contreventement (l'élévation facilite cela).",
@@ -904,7 +912,10 @@
     "one": "{weld}, {n} endroits.",
     "other": "{weld}, {n} endroits."
   },
-  "sheet.holes": "{n} trous Ø{d} dans {mark}.",
+  "sheet.holes": {
+    "one": "{n} trou Ø{d} dans {mark}.",
+    "other": "{n} trous Ø{d} dans {mark}."
+  },
   "sheet.holes.each": "{n} trous Ø{d} dans chaque {mark}.",
   "sheet.dims-from": "Cotes depuis le début de l'assemblage (l'extrémité gauche de la vue de face).",
   "prof.source.param": "Paramétrique (d'après ses dimensions)",
@@ -1867,9 +1878,15 @@
   "nest.bars": "Barres et leurs coupes",
   "nest.summary": "Récapitulatif",
   "nest.note": "Poutres, poteaux, contreventements et limons par repère de pièce, découpés dans des barres de chaque profilé et matériau : les pièces les plus longues d'abord dans la première barre où elles tiennent, puis chaque barre achetée à la longueur de stock la plus courte qui couvre ses coupes. Chaque coupe prend le trait de scie ; chaque barre perd la chute de rive. Une chute d'au moins la longueur de conservation retourne au stock ; plus courte, c'est de la ferraille. Les plaques sont découpées dans la tôle et disposées ci-dessous.",
-  "cons.prob.access": "Assemblage {conn} : {n} boulons ne peuvent pas être serrés du côté {side} : {part} est à {free} mm du boulon et une douille demande {need} mm.",
+  "cons.prob.access": {
+    "one": "Assemblage {conn} : {n} boulon ne peut pas être serré du côté {side} : {part} est à {free} mm du boulon et une douille demande {need} mm.",
+    "other": "Assemblage {conn} : {n} boulons ne peuvent pas être serrés du côté {side} : {part} est à {free} mm du boulon et une douille demande {need} mm."
+  },
   "cons.prob.bolts": "Assemblage {conn} : des boulons espacés de {spacing} mm sont trop rapprochés pour qu'une douille posée sur l'un ne touche pas le suivant ({need} mm nécessaires pour des boulons de {d} mm).",
-  "cons.prob.weld": "{n} assemblages ({conns}) : un cordon d'angle de {size} mm sur un matériau de {t} mm sort de la limite de {limit} mm (AISC 360-16 {which}).",
+  "cons.prob.weld": {
+    "one": "{n} assemblage ({conns}) : un cordon d'angle de {size} mm sur un matériau de {t} mm sort de la limite de {limit} mm (AISC 360-16 {which}).",
+    "other": "{n} assemblages ({conns}) : un cordon d'angle de {size} mm sur un matériau de {t} mm sort de la limite de {limit} mm (AISC 360-16 {which})."
+  },
   "cons.prob.water": "Barre {member} : l'extrémité supérieure ouverte d'un profil creux laisse entrer la pluie. Bouchez-la ou ménagez un drain, ou fermez le tube.",
   "problems.src.constructability": "Faisabilité de construction",
   "cons.prob.water-closed": "Barre {member} : un profil creux fermé aux deux bouts a besoin d'un évent et d'un trou de purge, comme l'exigent la galvanisation à chaud et la pression due à l'échauffement.",
@@ -3685,7 +3702,10 @@
   "rc.kind.slab": "Dalle",
   "rc.kind.wall": "Voile",
   "rc.label": "{kind} {n}",
-  "rc.ref": "{name} : {n} armatures, {fails} problèmes.",
+  "rc.ref": {
+    "one": "{name} : {bars} armatures, {n} problème.",
+    "other": "{name} : {bars} armatures, {n} problèmes."
+  },
   "rc.ref.loose": "Armature {bar}, repère {mark}, lue dans un fichier (dans {host}).",
   "rc.props.loose": "Armature lue dans un fichier",
   "rc.add.title": "Ajouter par trame",
@@ -4011,7 +4031,10 @@
   "rc.sheets.pdf-all": "Toutes les feuilles en PDF",
   "rc.sheets.pdf-title": "{name} : ferraillage",
   "rc.sheets.file": "ferraillage",
-  "rc.sheets.saved": "{n} feuilles de ferraillage enregistrées au format PDF.",
+  "rc.sheets.saved": {
+    "one": "{n} feuille de ferraillage enregistrée au format PDF.",
+    "other": "{n} feuilles de ferraillage enregistrées au format PDF."
+  },
   "rc.sheet.title": "ferraillage",
   "rc.sheet.sub": "{kind}, détaillé selon {code}. Pour vérification par un ingénieur.",
   "rc.sheet.view.elevation": "Élévation {scale}",
