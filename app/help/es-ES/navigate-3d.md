@@ -85,6 +85,12 @@ Los alzados solo existen sobre líneas de rejilla con letra. Para trabajar en un
 
 También puede seleccionar desde listas: haga clic en una marca de {{ui:Marcas de pieza}} a la izquierda, en una marca de pieza de la pestaña {{ui:Lista de materiales}}, o en {{ui:Seleccionar}} junto a una línea de {{ui:Problemas}}.
 
+## Ver a través del acero o del hormigón {#see-through}
+
+El botón del cuadrado en la barra de vistas, y la pestaña {{ui:Vista}} de la cinta, cambian cómo se dibujan el acero y el hormigón, cada uno por su lado: relleno, rayos X (transparente) o alambre. Funciona en 3D, Planta y Alzado. Lo seleccionado conserva su color en todas, y en alambre también puede hacer clic en las piezas.
+
+Solo cambia la vista, y este navegador la recuerda: el modelo, sus listas, planos y exportaciones quedan igual.
+
 ## Si la vista se ve mal
 
 - ¿Ha perdido el modelo? Elija el botón de ajustar.

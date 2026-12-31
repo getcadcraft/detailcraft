@@ -228,6 +228,18 @@ $__tools = [
         <input type="text" inputmode="decimal" id="dc-vdepth" class="dc-input" data-vdepth autocomplete="off" aria-label="<?= Lang::e('page.view.depth.title') ?>">
         <span class="dc-muted"><?= Lang::e('page.view.depth.unit') ?></span>
       </span>
+      <details class="dc-menu dc-look" data-look-menu><!-- view-look.js -->
+        <summary class="dc-vbtn btn-icon-cc" title="<?= Lang::e('page.view.look-menu') ?>"><i class="bi bi-square-half" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.look-menu') ?></span></summary>
+        <div class="dc-menu-list">
+          <button type="button" data-act="look:steel:fill" aria-pressed="false" title="<?= Lang::e('page.view.steel-fill') ?>"><i class="bi bi-square-fill" aria-hidden="true"></i><span><?= Lang::e('page.view.steel-fill') ?></span></button>
+          <button type="button" data-act="look:steel:xray" aria-pressed="false" title="<?= Lang::e('page.view.steel-xray') ?>"><i class="bi bi-square-half" aria-hidden="true"></i><span><?= Lang::e('page.view.steel-xray') ?></span></button>
+          <button type="button" data-act="look:steel:wire" aria-pressed="false" title="<?= Lang::e('page.view.steel-wire') ?>"><i class="bi bi-square" aria-hidden="true"></i><span><?= Lang::e('page.view.steel-wire') ?></span></button>
+          <hr>
+          <button type="button" data-act="look:concrete:fill" aria-pressed="false" title="<?= Lang::e('page.view.concrete-fill') ?>"><i class="bi bi-square-fill" aria-hidden="true"></i><span><?= Lang::e('page.view.concrete-fill') ?></span></button>
+          <button type="button" data-act="look:concrete:xray" aria-pressed="false" title="<?= Lang::e('page.view.concrete-xray') ?>"><i class="bi bi-square-half" aria-hidden="true"></i><span><?= Lang::e('page.view.concrete-xray') ?></span></button>
+          <button type="button" data-act="look:concrete:wire" aria-pressed="false" title="<?= Lang::e('page.view.concrete-wire') ?>"><i class="bi bi-square" aria-hidden="true"></i><span><?= Lang::e('page.view.concrete-wire') ?></span></button>
+        </div>
+      </details>
       <button type="button" class="dc-vbtn btn-icon-cc" data-act="fit" title="<?= Lang::e('page.view.fit.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden"><?= Lang::e('page.view.fit') ?></span></button>
     </div>
     <canvas class="dc-canvas" data-canvas aria-label="<?= Lang::e('page.stage.canvas') ?>"></canvas>

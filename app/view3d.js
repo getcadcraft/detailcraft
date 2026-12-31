@@ -38,6 +38,7 @@
  *     state); textures are kept by hash between rebuilds and let go when no picture uses them.
  * ref = { kind: 'member'|'conn'|'footing'|'stair'|'picture', id }.
  */
+import { applyLook } from './view-look.js';
 import { copeDepthAt, copeSloped } from './cope.js';
 import { tessellate as tessellateOutline } from './plate.js';
 import { bendPoint, turnAt, stations } from './curve.js';   // a member rolled to an arc
@@ -102,6 +103,7 @@ export class View3D {
     this.showBolts = true;
     this.barsMode = 'show';   // FX.1116: 'show' (the layer color), 'soft' (quiet gray, see-through) or 'hide' reinforcement bars and mesh in 3D
     this.hiddenPhases = new Set();
+    this.look = { steel: 'fill', concrete: 'fill' };   // view-look.js
     try { if (localStorage.getItem('detailcraft.nobatch') === '1') this.batchParts = false; } catch (e) { /* no storage: batched */ }   // a switch for telling a drawing problem from a batching one (0.10 PERF.36)
     this.hoverNode = null;
     this.pickables = [];
@@ -210,10 +212,13 @@ export class View3D {
     this.mats.hover = new THREE.MeshBasicMaterial({ color: new THREE.Color(this.colors.pick), depthTest: false, transparent: true, opacity: 0.9 });
     this.mats.pickLine = new THREE.LineBasicMaterial({ color: new THREE.Color(this.colors.pick) });
     this.mats.rubber = new THREE.LineDashedMaterial({ color: new THREE.Color(this.colors.pick), dashSize: 150, gapSize: 90, depthTest: false });
-    this.styleBars();
+    applyLook(this.mats, this.look); this.styleBars();
     if (this.clipPlanes) this.applyClipping();
     this.render();
   }
+
+  /** Filled, X-ray or wireframe, for steel and for concrete (view-look.js). */
+  setLook(look) { this.look = { ...look }; applyLook(this.mats, this.look); this.render(); }
 
   /** FX.1116: the bars' material by display mode (the bar lines and lap marks are made again from it). */
   styleBars() {

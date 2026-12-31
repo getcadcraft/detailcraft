@@ -77,6 +77,7 @@ import { handPoints, moveXf, transformRefs, ghostLines, manyPatchable, applyToMa
 import { selectionItems, windowSelect } from './winsel.js';
 import { similarRefs, sameRefs } from './select-like.js';
 import { recognizeJoints, applyJoints } from './recognize.js';
+import { cleanLook } from './view-look.js';
 import { mountSelectFilter } from './select-filter-ui.js';
 import { threeCubeOptions } from './viewcube-three.js';
 import { constructability } from './constructability.js';   // 0.8 EG.43: constructability checks in Problems
@@ -438,7 +439,7 @@ async function start(root) {
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
   const DIM_BOXES = new Map([['dcDimGroup', 'group'], ['dcDimHoles', 'holes'], ['dcDimEdges', 'edges'], ['dcDimHeights', 'heights'], ['dcDimOverall', 'overall']]);
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [] };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', lookSteel: 'fill', lookConcrete: 'fill', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [] };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -454,6 +455,7 @@ async function start(root) {
         if (typeof v.conns === 'boolean') out.conns = v.conns;
         if (typeof v.bolts === 'boolean') out.bolts = v.bolts;
         if (['show', 'soft', 'hide'].includes(v.bars3d)) out.bars3d = v.bars3d;   // FX.1116
+        out.lookSteel = cleanLook(v.lookSteel); out.lookConcrete = cleanLook(v.lookConcrete);
         if (['cube', 'axes', 'none'].includes(v.corner)) out.corner = v.corner;
         if (isPaperKey(v.paper)) out.paper = v.paper;
         if (['dc', 'ncs'].includes(v.cadLayers)) out.cadLayers = v.cadLayers;
@@ -492,6 +494,12 @@ async function start(root) {
     Object.assign(opts.footing.mat, { barX: eu ? 'H16' : FOOTING_DEFAULTS.mat.barX, barY: eu ? 'H16' : FOOTING_DEFAULTS.mat.barY });
     opts.footing.starters.bar = eu ? 'H20' : FOOTING_DEFAULTS.starters.bar;
     opts.footing.concrete = eu ? 'C30/37' : FOOTING_DEFAULTS.concrete;
+  }
+  /** The look of steel and concrete (view-look.js), in the view and in its menu. */
+  function syncLook() {
+    const { lookSteel: steel, lookConcrete: concrete } = ST.settings, v = ST.view;
+    for (const b of root.querySelectorAll('.dc-viewbar [data-look-menu] [data-act]')) b.setAttribute('aria-pressed', String(['look:steel:' + steel, 'look:concrete:' + concrete].includes(b.dataset.act)));
+    if (v && (v.look.steel !== steel || v.look.concrete !== concrete)) v.setLook({ steel, concrete });
   }
   function applyBolts() {
     if (!ST.view) return;
@@ -539,6 +547,7 @@ async function start(root) {
     persistSettings();
     if (k === 'steel') { applySteel(); if (ST.tool !== 'select') renderProps(); }
     if (k === 'bolts') applyBolts();
+    if (k === 'lookSteel' || k === 'lookConcrete') syncLook();
     if (k === 'corner') syncCorner();
     if (k === 'sheetUnits') { setSheetUnits(v); renderReport(); }
     syncSettingsForm();
@@ -550,6 +559,7 @@ async function start(root) {
     ST.settings = readSettings();
     if (ST.settings.steel !== prev.steel) { applySteel(); if (ST.tool !== 'select') renderProps(); }
     if (ST.settings.bolts !== prev.bolts || ST.settings.bars3d !== prev.bars3d) applyBolts();
+    syncLook();
     if (ST.settings.corner !== prev.corner) syncCorner();
     if (ST.settings.sheetUnits !== prev.sheetUnits) { setSheetUnits(ST.settings.sheetUnits); renderReport(); }
     syncSettingsForm();
@@ -587,7 +597,7 @@ async function start(root) {
       else if (t.name === 'dcBars3d') { setSetting('bars3d', ['show', 'soft', 'hide'].includes(t.value) ? t.value : 'show', tr('app.set.bars3d.' + t.value)); applyBolts(); }
       else if (t.name === 'dcBolts') setSetting('bolts', t.checked, tr(t.checked ? 'app.set.bolts.on' : 'app.set.bolts.off'));
     });
-    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); });
+    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncLook(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); });
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
   }
@@ -597,6 +607,7 @@ async function start(root) {
   });
   applySteel();
   if (ST.view) { ST.view.showBolts = ST.settings.bolts; ST.view.lasso = ST.settings.dragSel === 'lasso'; }
+  syncLook();
   syncSettingsForm();
 
   // ---- model → parts → marks; then redraw ----
@@ -682,7 +693,9 @@ async function start(root) {
   // on the controls themselves, not the bar: a workspace layout moves the 3D / Plan / Elevation picker into its info box (0.7 WS.13)
   root.querySelector('.dc-viewbar .dc-seg').addEventListener('click', (e) => { const v = e.target.closest('[data-view]'); if (v) setView(v.dataset.view); });
   root.querySelector('.dc-viewbar [data-act="fit"]').addEventListener('click', () => ST.view?.fit());
+  root.querySelector('.dc-viewbar [data-look-menu]').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; e.currentTarget.open = false; act(b.dataset.act); });
   function act(a) {
+    if (a.startsWith('look:')) { const [, what, look] = a.split(':'); setSetting(what === 'steel' ? 'lookSteel' : 'lookConcrete', cleanLook(look), tr('page.view.' + what + '-' + look)); return; }
     if (a.startsWith('tool:')) return setTool(a.slice(5));
     switch (a) {
       case 'new': return newModel();

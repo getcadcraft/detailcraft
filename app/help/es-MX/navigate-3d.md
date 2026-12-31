@@ -85,6 +85,12 @@ Las elevaciones solo existen en líneas de ejes con letra. Para trabajar en una 
 
 También puede seleccionar desde listas: haga clic en una marca en {{ui:Marcas de pieza}} a la izquierda, en una marca de pieza en la pestaña {{ui:Lista de materiales}}, o en {{ui:Seleccionar}} junto a una línea en {{ui:Problemas}}.
 
+## Ver a través del acero o del concreto {#see-through}
+
+El botón del cuadrado en la barra de vista, y la pestaña {{ui:Vista}} de la cinta, cambian cómo se dibujan el acero y el concreto, cada uno por su lado: relleno, rayos X (transparente) o alambre. Funciona en 3D, Planta y Elevación. Lo seleccionado conserva su color en todas, y en alambre también puede hacer clic en las piezas.
+
+Solo cambia la vista, y este navegador la recuerda: el modelo, sus listas, planos y exportaciones quedan igual.
+
 ## Si la vista se ve mal
 
 - ¿Perdió el modelo? Elija el botón {{ui:Ajustar}}.

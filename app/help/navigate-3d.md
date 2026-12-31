@@ -86,6 +86,12 @@ Elevations are only on lettered grid lines. To work on a line of numbered grids 
 
 You can also select from lists: click a mark in {{ui:Part marks}} on the left, a part mark in the {{ui:Bill of materials}} tab, or {{ui:Select}} beside a line in {{ui:Problems}}.
 
+## See through the steel or the concrete {#see-through}
+
+The square button in the view bar, and the {{ui:View}} tab of the ribbon, change how steel and concrete are drawn, each on its own: filled, X-ray (see-through) or wireframe. It works in 3D, Plan and Elevation. What is selected keeps its color in all of them, and in wireframe you can still click the pieces.
+
+Only the view changes, and this browser remembers it: the model, its lists, drawings and exports stay the same.
+
 ## If the view looks wrong
 
 - Lost the model? Choose the fit button.
