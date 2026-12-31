@@ -99,7 +99,7 @@ A model with a curved member can be opened only in a version of DetailCraft that
 
 ## The same member twice
 
-A member placed exactly where the same one already is (the same section between the same ends, also when you clicked the ends the other way round) is not refused: you may want to move it next. But both are counted in the weights, the lists and the exports. The status bar says "1 member now sits exactly on members already there", and {{ui:Problems}} lists the one that comes last in the model until one of the two is moved or deleted.
+A member placed exactly where the same one already is (the same section between the same ends, also when you clicked the ends the other way round) is not refused: you may want to move it next. But both are counted in the weights, the lists and the exports. After the Column, Beam, Brace and Plate tools, and after pasting, the status bar says "1 member now sits exactly on members already there". {{ui:Problems}} lists the one that comes last in the model until one of the two is moved or deleted, however it was placed.
 
 Only the same section in the same place is found this way. A member of another size, or one that covers only part of the other, is found by the [clash check](topic:clash-check) when you run it. Stairs and concrete members put twice in one place are not found.
 
