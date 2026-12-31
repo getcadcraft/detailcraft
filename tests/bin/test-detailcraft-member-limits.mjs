@@ -77,9 +77,12 @@ await part('a force that has no check', () => {
   // 0.5 kN.m is 11 MPa, 5.5 %, beside a beam bent to about a half
   const arm = check([mem('c', 'beam', 'W12X50', [0, 0, 0], [4000, 0, 0])], [{ type: 'node', at: [4000, 0, 0], F: [0, 0, -40e3, 0.5e6, 0, 0] }], [{ at: [0, 0, 0], fix: ALL }])[0];
   ok(arm.status === 'partial' && arm.partial.join() === 'torsion' && arm.util > 0.3, 'a small one beside bending: ' + arm.status + ' ' + arm.partial);
-  // W16x26: h / tw = 56.8 over 1.49 sqrt(E / Fy) = 35.9; IPE400 in S355: the web is class 4 in compression
-  const us = check([col('W16X26', 12000)], [down(12000, 16)])[0], eu = check([col('IPE400', 12000, { material: 'S355' })], [down(12000, 16)], [], EU)[0];
-  ok(us.util === null && us.why === 'slender-compression', 'W16x26: ' + us.util); ok(eu.util === null && eu.why === 'class-4', 'IPE400: ' + eu.util);
+  // HSS12x12x1/4: b / t = 48.5 over 1.40 sqrt(E / Fy) = 33.7; IPE400 in S355: the web is class 4 in compression
+  const us = check([col('HSS12X12X1/4', 12000)], [down(12000, 16)])[0], eu = check([col('IPE400', 12000, { material: 'S355' })], [down(12000, 16)], [], EU)[0];
+  ok(us.util === null && us.why === 'slender-compression', 'HSS12x12x1/4: ' + us.util); ok(eu.util === null && eu.why === 'class-4', 'IPE400: ' + eu.util);
+  // W16x26: h / tw = 56.8 over 35.9, a slender web, which E7 judges. Held at the top: KL/ry = 12000 / 28.4 = 423, Fe = 11.0, Fcr = 0.877 Fe = 9.7: at so low a stress the whole area works
+  // (56.8 under 35.9 sqrt(345 / 9.7) = 214), phi Pn = 0.9 x 9.7 x 4959 = 43 kN: 16 / 43 = 0.37
+  const thin = check([col('W16X26', 12000)], [down(12000, 16)], [top(12000)])[0]; ok(thin.status === 'ok', 'W16x26: ' + thin.status); near(row(thin, 'compression').capacity / 1e3, 43, 1, 'phi Pn of W16x26');
   for (const w of ['torsion', 'free-end-k', 'spliced-length']) ok(has('frame.des.why.' + w), 'words for ' + w);
 });
 
