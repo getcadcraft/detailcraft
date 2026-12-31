@@ -136,6 +136,18 @@
 <fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.office.legend') ?></legend>
   <div class="shell-row">
+    <span id="dc-set-logo"><?= Lang::e('set.office.logo') ?></span>
+    <span class="dc-set-lines" role="group" aria-labelledby="dc-set-logo" data-office-logo>
+      <img class="dc-set-logo" alt="" data-logo-shown hidden>
+      <span class="shell-env-row">
+        <button type="button" class="btn-line btn-sm-cc" data-logo-pick><i class="bi bi-image" aria-hidden="true"></i> <?= Lang::e('set.office.logo.pick') ?></button>
+        <button type="button" class="btn-line btn-sm-cc" data-logo-remove hidden><?= Lang::e('set.office.logo.remove') ?></button>
+        <input type="file" accept="image/png,image/jpeg" data-logo-file hidden>
+      </span>
+      <span class="shell-hint-text" data-logo-says role="status" aria-live="polite"></span>
+    </span>
+  </div>
+  <div class="shell-row">
     <label for="dc-set-office"><?= Lang::e('set.office.name') ?></label>
     <input type="text" id="dc-set-office" class="field-cc dc-set-text" name="dcOfficeFirm" maxlength="80" autocomplete="off">
   </div>
@@ -152,6 +164,7 @@
     <input type="text" id="dc-set-drawn" class="field-cc dc-set-text" name="dcOfficeDrawn" maxlength="40" autocomplete="off">
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.office.hint') ?></p>
+  <p class="shell-hint-text"><?= Lang::e('set.office.logo.hint') ?></p>
 </fieldset>
 <fieldset data-sec-group="output" class="shell-set">
   <legend><?= Lang::e('set.setup.legend') ?></legend>

@@ -10,7 +10,7 @@
  * DC-CENTER, DC-GRID, …), so the file plots like the PDF. Each dimension is a DIMENSION (rotated, 0° or 90°): its block holds the
  * lines, ticks and figure the PDF shows, so it looks the same, and its points are where the PDF puts it. A
  * dimension style per scale (DC-20 for a view at 1:20: DIMLFAC 20, ticks, the figure over the line) makes it measure the model length
- * when edited in CAD; the figure is kept as written where it is not that length.
+ * when edited in CAD; the figure is kept as written where it is not that length. A picture (the office's logo) is left out of both files.
  *
  *   sheetModel(sheet, { title, layers }) → a cc-dwg model (docs/DWG-LIB-SPEC.md) for dwg/write.js writeDwg(model, { version })
  *   sheetDxf(sheet, { title, layers })   → DXF R12 (AC1009) text: LINE / POLYLINE / CIRCLE / TEXT / DIMENSION, LTYPE / LAYER / STYLE / DIMSTYLE tables.
@@ -53,6 +53,7 @@ export function penOf(it) {
 export function layersOf(sheet, set = 'dc') {
   const out = new Map();
   for (const it of sheet.items) {
+    if (it.k === 'image') continue;
     const p = it.k === 'text' ? { name: 'DC-TEXT', w: 25, dash: null, lt: 'CONTINUOUS' } : penOf(it);
     if (!out.has(p.name)) out.set(p.name, p);
     else out.get(p.name).w = Math.max(out.get(p.name).w, p.w);
@@ -75,6 +76,7 @@ export function dimRec(dir, from, value, len) {
 export function dimsOf(sheet) {
   const loose = [], pieces = new Map();
   for (const it of sheet.items) {
+    if (it.k === 'image') continue;
     if (!it.dim) loose.push(it);
     else if (pieces.has(it.dim)) pieces.get(it.dim).push(it);
     else pieces.set(it.dim, [it]);
