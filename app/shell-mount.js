@@ -151,7 +151,7 @@ export function mountDetailShell(dc) {
     beforeSave() {
       const s = dc.model().state;
       for (const [k, api] of KEPT) { if (!window[api]) continue; const j = window[api].save(); if (j) s[k] = j; else delete s[k]; }   // a module that is not on the page: what the file has stays
-      if (!dc.live?.()) keep();   // in a live session what a save adds (the count of saves, the time) goes out with the next edit
+      if (!dc.live?.()) keep();   // in a live session the count of saves and the time are no edit of their own: nobody gets an undo step for a save
     },
   };
 }
