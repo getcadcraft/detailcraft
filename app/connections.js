@@ -171,13 +171,14 @@ export const gussetHides = (p, k, kind, onPlate) => {
 };
 /** The settings that size a connection's plates (PL<thickness>x<width>), and those of them where 0 says none or worked out. */
 const PLATE_T_KEYS = new Set(['tp', 'cstT', 'haunchTw', 'haunchTf', 'seatStT', 'fpT', 'stiffT', 'lugT', 'washerT', 'flangeT', 'webT', 'tubeT']);
-const PLATE_W_KEYS = new Set(['width', 'cstWidth', 'haunchD', 'haunchBf', 'fpW', 'stiffH', 'lugD', 'washerSize', 'webH', 'mWidth', 'tubeW']);
+const PLATE_W_KEYS = new Set(['width', 'length', 'lugW', 'cstWidth', 'haunchD', 'haunchBf', 'fpW', 'stiffH', 'lugD', 'washerSize', 'webH', 'mWidth', 'tubeW']);
 const PLATE_ZERO_KEYS = new Set(['cstWidth', 'haunchD', 'haunchBf', 'washerT', 'lugD', 'washerSize', 'webH', 'mWidth', 'tubeW']);
 /** Why `n` cannot be setting `k` of a plate, said with the field's name; null when it can, or when `k` sizes no plate. */
 export function plateSizeError(k, n) {
   const max = PLATE_T_KEYS.has(k) ? PL_MAX_T : PLATE_W_KEYS.has(k) ? PL_MAX_W : 0, zero = PLATE_ZERO_KEYS.has(k);
   if (!max || (n >= 1 && n <= max) || (zero && n === 0)) return null;
-  return t(zero ? 'model.err.plate-size-or-0' : 'model.err.plate-size', { name: PARAM_LABELS[k] || k, lo: 1, hi: max });
+  const name = (PARAM_LABELS[k] || k).replace(/ *\(mm\)$/, '');   // the message gives the unit after the range
+  return t(zero ? 'model.err.plate-size-or-0' : 'model.err.plate-size', { name, lo: 1, hi: max });
 }
 /** Numbers that may be under 0. */
 /** Settings that mean something only where the support is a girder. */

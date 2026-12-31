@@ -68,7 +68,7 @@ const SIZES = {
   sheartab: { tp: [500], width: [5000] },
   clipangle: { seatStT: [500] },
   moment: { tp: [500], width: [5000], fpT: [500], fpW: [5000] },
-  baseplate: { tp: [500], width: [5000], stiffT: [500], stiffH: [5000], lugT: [500], lugD: [5000, true], washerT: [500, true], washerSize: [5000, true] },
+  baseplate: { tp: [500], width: [5000], stiffT: [500], stiffH: [5000], length: [5000], lugT: [500], lugW: [5000], lugD: [5000, true], washerT: [500, true], washerSize: [5000, true] },
   splice: { flangeT: [500], webT: [500], webH: [5000, true] },
   mitre: { tp: [500], mWidth: [5000, true], stiffT: [500] },
   gusset: { tp: [500] },
@@ -84,7 +84,7 @@ for (const [name, keys] of Object.entries(SIZES)) {
     for (const v of [...(zero ? [] : [0]), 0.001, -5, max + 1, 20000]) {
       const was = JSON.stringify(m.state.connections);
       const said = refusal(() => m.change('set', (tx) => tx.updateConnection(id, { [k]: v })));
-      ok(said !== null && said.endsWith(' must be ' + range) && !said.includes('"'), `${name} ${k} = ${v} is refused with its range`, String(said));
+      ok(said !== null && said.endsWith(' must be ' + range) && !said.includes('"') && !said.includes('(mm)'), `${name} ${k} = ${v} is refused with its range`, String(said));
       ok(JSON.stringify(m.state.connections) === was, `${name} ${k} = ${v} changes nothing`);
     }
     for (const v of [...(zero ? [0] : []), 1, max]) {
