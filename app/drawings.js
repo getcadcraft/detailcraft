@@ -9,7 +9,8 @@
  *   rooms with the sheet (paper.k) and keep the dimension gaps and text sizes as they are, so a bigger sheet
  *   draws at a larger standard scale. The part list's columns are as wide as their contents.
  *   block (beside paper): 'corner' (the default) or 'side', the title block down the right side (sideblock.js); SHEET.w is then what is left of it.
- *   office (beside paper): the office's name, address lines and drawn by for the title blocks, as office.js keeps them.
+ *   office (beside paper): the office's name, address lines and drawn by for the title blocks, as office.js keeps them, and after them
+ *   the model's own fields (title-fields.js blockFields).
  *   sheet = { id, kind: 'plan'|'elevation'|'anchor'|'field'|'assembly', number, title, w, h, items, dims, labels, scale }
  *   The anchor bolt plan (0.4 D18) comes after the GA plans and elevations when the model has base plates.
  *
@@ -70,7 +71,7 @@ import { lenText, sizeText, tenthText, plateText, unitText, weightText, headText
 import { cellKey } from './cells.js';
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 import { holeSize, slotDir, slotForm, slotRing, wallOf } from './slot.js';
-import { officeWords, officeBox, OFFICE_BOX } from './office.js';   // the office's name, address lines and drawn by
+import { officeWords, officeBox, OFFICE_BOX, jobWords, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
 export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
@@ -487,7 +488,9 @@ function titleBlock(S, tb, office) {
   const box = office.name || office.address.length ? x1 - OFFICE_BOX : x1;   // the office's name and address take the right end of the rows
   S.rect(x0, y0, x1, y1, STYLE.thick);
   S.T(tb.title, x0 + 2, y1 - 6, 3.6, { bold: true });
-  if (tb.subtitle || tb.project) S.T([tb.subtitle, ...(tb.project || [])].filter(Boolean).join('   '), x0 + 2, y1 - 10.5, 2.2);   // tb.project: the project's name, client and drawn by (SC.7, SuperCad Studio's export set)
+  const under = [tb.subtitle, ...(tb.project || [])].filter(Boolean), job = jobWords(office, tb.project);   // tb.project: the project's name, client and drawn by (SC.7, SuperCad Studio's export set)
+  if (job.length) jobLines([...under, ...job], x1 - x0 - 4, [2.2, 1.8], 2).forEach(([s, h], i, all) => S.T(s, x0 + 2, all.length > 1 ? y1 - 9.2 - 2.6 * i : y1 - 10.5, h));
+  else if (tb.subtitle || tb.project) S.T(under.join('   '), x0 + 2, y1 - 10.5, 2.2);
   const rows = [[t('sheet.tb.drawing'), tb.number, t('sheet.tb.scale'), tb.scale], [t('sheet.tb.model'), tb.model, t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.date'), tb.date, t('sheet.tb.sheet'), tb.sheet]];
   S.P([[x0, y1 - 12.5], [x1, y1 - 12.5]], STYLE.thin);
   rows.forEach((r, i) => {
@@ -512,7 +515,7 @@ function titleBlock(S, tb, office) {
 /** The same down the right side, with the revisions, where the sheet stands in its approval, and boxes to sign. */
 function sideTitle(S, tb, log, hash, ptb, office) {
   const last = log[log.length - 1], status = !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
-  sideBlock(S, SHEET, { office, title: tb.title, sub: tb.subtitle, project: tb.project?.length ? tb.project : [tb.model], status, revs: log, sign: ptb?.drawnBy || '',
+  sideBlock(S, SHEET, { office, title: tb.title, sub: tb.subtitle, project: [...(tb.project?.length ? tb.project : [tb.model]), ...jobWords(office, tb.project)], status, revs: log, sign: ptb?.drawnBy || '',
     rows: [[t('sheet.tb.scale'), tb.scale], [t('sheet.tb.date'), tb.date], [t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.sheet'), tb.sheet]], number: [t('sheet.tb.drawing'), tb.number] });
 }
 

@@ -6,12 +6,17 @@
  *
  *   cleanFields(anything) → the well-formed fields that have a value
  *   withField(fields, key, label, value) → the fields with that one set, or left out when the value is empty
- *   officeWords(fields) → { name, address: [lines], drawnBy }: what a title block prints ('' and [] where nothing is set)
+ *   officeWords(fields) → { name, address: [lines], drawnBy, job: ['Client: …', …] }: what a title block prints ('' and [] where nothing
+ *     is set); job is the model's own fields, which title-fields.js adds to the list
  *   officeTyped(fields, box, value, t) → the fields after one of the settings boxes (OFFICE_BOXES) was typed in
  *   officeFill(fields, q, active)   the fields into those boxes (q(name) → the input), but not the one being typed in
  *   officeBox({ P, T }, [x0, y0, x1, y1], office)   the name and address, in a box at the right end of a corner title block
+ *   jobWords(office, project) → the model's own fields but those the project's line already says (its client)
+ *   jobLines(words, w, [h, low], h2) → [[text, height], …]: words side by side for a corner title block, no wider than w: on one line,
+ *     from height h down to low; else on two, from h2 down to 1.5 mm; at the very longest cut short
  */
-import { wrapText, safeWidth } from './sideblock.js';
+import { wrapText, safeWidth, fitText } from './sideblock.js';
+import { fieldText as text } from './title-fields.js';
 
 export const OFFICE_BOX = 48;   // how much of a corner title block's width that box takes
 /** The inputs of settings.inc: the field's key, and its label's string. */
@@ -24,8 +29,6 @@ export const OFFICE_BOXES = {
 };
 const ADDRESS = ['address1', 'address2', 'address3'];
 const KEY_RE = /^[a-z][a-z0-9_]{0,31}$/;   // a field's key in cc-office-standard
-// control and direction marks become spaces, as the office standard reads a value
-const text = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
 export function cleanFields(raw) {
   const out = [], seen = new Set();
@@ -45,8 +48,25 @@ export function withField(fields, key, label, value) {
 }
 
 export function officeWords(fields) {
-  const v = new Map(cleanFields(fields).map((f) => [f.key, f.value]));
-  return { name: v.get('firm') || '', address: ADDRESS.map((k) => v.get(k)).filter(Boolean), drawnBy: v.get('drawn') || '' };
+  const list = cleanFields(fields), v = new Map(list.map((f) => [f.key, f.value]));
+  const job = list.filter((f) => /^job\d$/.test(f.key)).map((f) => (f.label === f.key ? f.value : f.label + ': ' + f.value));   // cleanFields calls a field without a label by its key
+  return { name: v.get('firm') || '', address: ADDRESS.map((k) => v.get(k)).filter(Boolean), drawnBy: v.get('drawn') || '', job };
+}
+
+export function jobWords(office, project) {
+  const label = (s) => s.slice(0, s.indexOf(': ') + 1).toLowerCase(), said = (project || []).map(label);
+  return office.job.filter((s) => !label(s) || !said.includes(label(s)));
+}
+
+export function jobLines(words, w, [h, low], h2) {
+  const gap = '   ', all = words.join(gap), steps = (from, to) => Array.from({ length: Math.round((from - to) * 10) + 1 }, (_, i) => Math.round(from * 10 - i) / 10);
+  const pack = (k) => words.reduce((out, s) => { const last = out.pop(); return last === undefined ? [s] : safeWidth(last + gap + s, k) <= w ? [...out, last + gap + s] : [...out, last, s]; }, []);
+  const one = steps(h, low).find((k) => safeWidth(all, k) <= w);
+  if (one) return [[all, one]];
+  const two = steps(h2, 1.5).find((k) => { const l = pack(k); return l.length < 3 && l.every((s) => safeWidth(s, k) <= w); });
+  if (two) return pack(two).map((s) => [s, two]);
+  const [first, ...rest] = pack(1.5);
+  return [first, rest.join(gap)].filter(Boolean).map((s) => fitText(s, 1.5, w));
 }
 
 export function officeTyped(fields, box, value, t) {

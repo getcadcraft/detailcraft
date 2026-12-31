@@ -79,6 +79,7 @@ DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:
 | Bolt holes, bolts, welds and footings in the USD export | They are in the IFC, NC and BOM outputs; see [Export the steel model as USD](topic:usd) |
 | Bringing connections, footings, bent plates, slotted or rectangular holes and holes in round tubes in from an IFC file | {{ui:Import IFC}} brings in beams, columns, members, plates, grids, levels, round holes, copes, bolts and reinforcing bars, and its report lists what it left out |
 | Custom report layouts | The three CSV files |
+| A logo in the title block, a title block laid out by your office, a sheet template to give to a colleague | [Your office's name and address](topic:drawings#put-your-office-on-the-title-block), [fields of your own](topic:drawings#add-a-job-number-a-client-or-a-field-of-your-own), and the block in the corner or down the side |
 
 ## Panels
 

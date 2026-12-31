@@ -83,6 +83,18 @@ The part list of an assembly drawing gives the weight and the surface to paint o
 
 Type your office's name, up to three address lines and who draws under {{ui:Your office}} in [DetailCraft settings](topic:settings#your-office). General-arrangement, assembly and shop drawings then carry them. With the title block in the corner, the name and address take a box at its right end, and who drew goes beside the date (on a shop drawing with that box, at its foot). With the block down the side, the name and address head the strip and who drew goes in its {{ui:Drawn}} box. The block stays the same size, so long text is wrapped, written smaller or, at the very longest, cut short. With the boxes empty the sheets are as before. Filling them in does not make an issued sheet show as changed. The reinforcement drawings of concrete elements and the framing panel sheets do not carry them yet.
 
+## Add a job number, a client or a field of your own
+
+Open {{ui:Title block fields}} in the {{ui:Model}} panel, under the model's {{ui:Name}}. Each row is a label and its value. The first three labels are {{ui:Job no.}}, {{ui:Client}} and {{ui:Location}}: type a value beside the ones you want, type over a label to change it, or use the empty row for one more, such as "Contract" or "Your ref.". A model has room for six fields.
+
+Every general-arrangement, assembly and shop drawing of the model then prints them, for example "Job no.: 2417-A   Client: Sample Steel". A label without a value is not printed, and a value without a label is printed alone. With the title block in the corner they go under the sheet's title (on a shop drawing, at the foot of the block). With the block down the side they go under the model's name. The PDF, DWG and DXF files carry them all.
+
+- The values are saved in the model, so each job keeps its own. Changing one is one undo step.
+- The labels are kept in this browser and offered, empty, in your other models. Clear a label to drop it.
+- The block stays the same size, so many or long fields are written smaller, on two lines or, at the very longest, cut short. Look at a sheet before you send the set.
+- They do not make an issued sheet show as changed, so issue it again yourself if the new words matter. Like any change to the model, they give it a new model reference.
+- The reinforcement drawings of concrete elements and the framing panel sheets do not carry them yet. The KISS and NC files take their job number from the model's name.
+
 ## Put the title block down the side
 
 Under {{ui:Title block}} in [DetailCraft settings](topic:settings#drawings), choose {{ui:Down the right side}} for the layout of the U.S. National CAD Standard. The strip has, from the top: the project, the sheet's title, its status, its revisions, boxes to sign for who drew, checked and approved it, and the drawing number. The boxes for who checked and approved are always left blank for people to sign.
