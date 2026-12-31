@@ -14,7 +14,7 @@ const bi = process.argv.indexOf('--build');
 const APP = path.join(ROOT, 'public_html/assets/apps/detailcraft', bi >= 0 ? process.argv[bi + 1] : 'dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 (await load('i18n.js')).init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
-const Md = await load('model.js'), { build } = await load('build.js'), Cn = await load('connections.js'), Cl = await load('clash.js'), Dw = await load('drawings.js');
+const Md = await load('model.js'), { build } = await load('build.js'), Cn = await load('connections.js'), Cl = await load('clash.js'), Dw = await load('drawings.js'), Fd = await load('field-details.js'), Mk = await load('marks.js');
 let pass = 0, fail = 0;
 const ok = (c, m, extra = '') => { if (c) pass++; else { fail++; console.log('FAIL ' + m + (extra !== '' ? ' — ' + extra : '')); } };
 const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b} (tol ${tol})`);
@@ -96,6 +96,15 @@ for (const heavy of ['b', 'a']) for (const flip of [false, true]) {
 {
   const q = make({ position: 'top', positionB: 'middle' });
   ok(/not turned alike/.test(q.said) && faces(q.part('ft'))[0] < TOS + 25, 'top against centred: warned, the plates follow the first piece', q.said);
+}
+
+// ---- 5. the field detail lists every bolt length and every plate: with fillers there are more lines than five
+for (const position of ['top', 'bottom', 'middle']) for (const heavy of ['a', 'b']) {
+  const q = make({ position, heavy }), k = Mk.markParts(q.b);
+  const [g] = Fd.fieldTypes(q.m.state, q.b, k);
+  const text = Dw.drawingSet(q.m.state, q.b, k, {}).sheets.filter((s) => s.kind === 'field').flatMap((s) => s.items.filter((i) => i.k === 'text').map((i) => i.s));
+  const missing = [...new Set(g.plates.map((p) => k.partMark.get(p.id)))].filter((m) => !text.some((s) => s.includes('\u00d7 ' + m + '  ')));
+  ok(!missing.length && !text.includes('\u2026'), `${position}, heavy ${heavy}: the detail lists every plate`, missing.join(' '));
 }
 
 console.log(`${pass} passed, ${fail} failed`);
