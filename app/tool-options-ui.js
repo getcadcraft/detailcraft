@@ -19,6 +19,7 @@ export function mountToolOptions(ctx) {
   function toolOptions() {
     const out = [];
     if (ST.tool === 'bar') return ctx.barUi.options();   // MW.1513
+    if (ST.tool === 'wall' || ST.tool === 'slab') return ctx.rcPlace.options();
     if (ST.tool === 'shape') return ctx.plateUi.shapeOptions();   // FX.852
     if (ST.tool === 'bolt' || ST.tool === 'weld') return ctx.freeUi.options();   // FX.852
     if (ST.tool === 'taper') return [...ctx.plateUi.taperOptions(), addByGridForm()];

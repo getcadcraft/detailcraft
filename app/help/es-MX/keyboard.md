@@ -21,7 +21,7 @@ Estas acciones funcionan cuando el cursor no está en un campo de texto o de nú
 | {{key:F}} | {{ui:Zapata}} |
 | {{key:S}} | {{ui:Escalera}} |
 | {{key:M}} | Desplaza la selección al designar dos intersecciones de ejes ([Seleccionar por ventana, desplazar, girar, simetría y cambiar varios](topic:select-and-change)) |
-| {{key:Esc}} | Suelta la ventana de selección que se está arrastrando, o devuelve las piezas arrastradas a su sitio; cancela un desplazamiento, el primer punto de una viga, un contraviento o una placa, o un pegado; púlselo de nuevo para volver a {{ui:Seleccionar}}; en {{ui:Seleccionar}}, quita la selección. Con el menú {{ui:Más}} abierto, lo cierra |
+| {{key:Esc}} | Suelta la ventana de selección que se está arrastrando, o devuelve las piezas arrastradas a su sitio; cancela un desplazamiento, el primer punto de una viga, un contraviento, una placa o una losa de concreto, o un pegado; termina una cadena de muros de concreto; púlselo de nuevo para volver a {{ui:Seleccionar}}; en {{ui:Seleccionar}}, quita la selección. Con el menú {{ui:Más}} abierto, lo cierra |
 | {{key:Delete}} o {{key:Backspace}} | Elimina la selección (todo lo seleccionado, en un solo paso de deshacer) |
 
 ## Archivo y edición

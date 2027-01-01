@@ -41,6 +41,7 @@ export function mountPlace(ctx) {
       return;
     }
     if (ST.tool === 'bar') return ctx.barUi.click(n);   // MW.1513
+    if (ST.tool === 'wall' || ST.tool === 'slab') return ctx.rcPlace.click(n);
     if (ST.tool === 'shape') return ctx.plateUi.shapeClick(n);   // FX.852: a corner of the outline
     if (ST.tool === 'taper') return ctx.plateUi.placeTaper(n);
     if (ST.tool === 'bolt' || ST.tool === 'weld') return ctx.freeUi.click(n);   // FX.852: one bolt or one weld, anywhere on the plane

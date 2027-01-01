@@ -1,6 +1,6 @@
 ---
 title: Detallar vigas, pilares, losas y muros de hormigón armado
-summary: Añada vigas, pilares, losas y muros de hormigón por rejilla, asígneles barras, estribos y cercos, compruebe solapes y anclajes según ACI 318-19 o EN 1992-1-1, y genere planos de taller y tablas de doblado.
+summary: Dibuje muros y losas de hormigón pulsando en la vista, o añada vigas, pilares, losas y muros por rejilla, asígneles barras, estribos y cercos, compruebe solapes y anclajes según ACI 318-19 o EN 1992-1-1, y genere planos de taller y tablas de doblado.
 keywords: malla electrosoldada, paneles de malla, malla de alambre, malla, hormigón armado, armadura, refuerzo, viga, pilar, losa, muro, estribos, cercos, ganchos, solapes, empalme por solape, anclaje, longitud de anclaje, ld, ldh, lbd, recubrimiento, separación, refuerzos de hueco, huecos, parrillas, marcas de barra, tabla de doblado, lista de doblado, bbs, plano de taller, ACI 318, EN 1992, Eurocódigo 2, IfcReinforcingBar, importación IFC
 from: 4faa3ba3
 ---
@@ -14,6 +14,25 @@ DetailCraft detalla las barras que usted le da. No las diseña. Cada resultado d
 ## Abrir la pestaña Hormigón
 
 Elija la pestaña {{ui:Hormigón}} bajo la vista. En una disposición con cinta, {{ui:Hormigón}} está en la pestaña {{ui:Modelado}}, junto a {{ui:Zapata}}. Con la línea de comandos del estilo de dibujo, escriba {{cmd:CONCRETE}}.
+
+## Dibujar muros y losas en la vista
+
+Elija {{ui:Dibujar muros}} o {{ui:Dibujar una losa}} en la parte superior de la pestaña {{ui:Hormigón}}. Las mismas herramientas son {{ui:Muro de hormigón}} y {{ui:Losa de hormigón}} en {{ui:Colocar}} › {{ui:Más}} y en la pestaña {{ui:Modelado}} de una disposición con cinta. Con la línea de comandos del estilo de dibujo, escriba {{cmd:WALL}} o {{cmd:SLAB}}. Dibuje en la planta o en la vista 3D, no en un alzado.
+
+Todos los puntos caen en un nivel. En la planta es el nivel que se muestra; en 3D elíjalo a la derecha. Si pulsa cerca de una intersección de rejilla, se toma la intersección. En cualquier otro sitio, el punto se redondea al {{ui:Paso de captura (mm)}}.
+
+**Muros**
+
+1. A la derecha, indique {{ui:Desde la planta}}, el {{ui:Espesor (mm)}} y {{ui:Hasta}} dónde llega: {{ui:El siguiente nivel}}, un nivel, o {{ui:Una altura}} que usted escribe.
+2. Pulse donde empieza el eje del muro y después donde termina. Un contorno muestra el muro antes de pulsar.
+3. Siga pulsando: cada punto añade otro muro que empieza donde acabó el anterior. Pulse otra vez el primer punto para cerrar el recinto.
+4. Pulse {{key:Enter}} o elija {{ui:Terminar la cadena}} para terminar. {{key:Esc}} también termina la cadena; si la pulsa de nuevo, deja la herramienta.
+
+**Losas**
+
+Indique {{ui:Cara superior en la planta}} y el espesor, y pulse dos esquinas opuestas. {{key:Esc}} después del primer punto suelta esa esquina.
+
+Cada muro y cada losa es un paso de deshacer y recibe las mismas barras de partida que uno añadido por rejilla. Deshacer el último muro termina la cadena.
 
 ## Añadir un elemento por rejilla
 

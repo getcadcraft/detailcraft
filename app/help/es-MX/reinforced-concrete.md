@@ -1,6 +1,6 @@
 ---
 title: Detallar vigas, columnas, losas y muros de concreto reforzado
-summary: Agregue vigas, columnas, losas y muros de concreto por ejes, asigne estribos, amarres y barras, verifique traslapes y anclajes según ACI 318-19 o EN 1992-1-1, y genere planos de taller y tablas de doblado.
+summary: Dibuje muros y losas de concreto con clics, o agregue vigas, columnas, losas y muros por ejes, asigne estribos, amarres y barras, verifique traslapes y anclajes según ACI 318-19 o EN 1992-1-1, y genere planos de taller y tablas de doblado.
 keywords: malla electrosoldada, hojas de malla, malla de alambre, malla, concreto reforzado, varilla, armado, viga, columna, losa, muro, estribos, amarres, ligas, ganchos, traslapes, empalme por traslape, anclaje, longitud de desarrollo, ld, ldh, lbd, recubrimiento, separación, refuerzos de abertura, mallas, marcas de barra, tabla de doblado, bbs, plano de taller, ACI 318, EN 1992, Eurocódigo 2, IfcReinforcingBar, importación de IFC
 from: 4faa3ba3
 ---
@@ -14,6 +14,25 @@ DetailCraft detalla las barras que usted le indica. No las diseña. Todo resulta
 ## Abrir la pestaña Concreto
 
 Elija la pestaña {{ui:Concreto}} debajo de la vista. En una disposición de cinta, {{ui:Concreto}} está en la pestaña {{ui:Modelado}}, junto a {{ui:Zapata}}. Con la línea de comandos del estilo de dibujo, escriba {{cmd:CONCRETE}}.
+
+## Dibujar muros y losas en la vista
+
+Elija {{ui:Dibujar muros}} o {{ui:Dibujar una losa}} en la parte superior de la pestaña {{ui:Concreto}}. Las mismas herramientas son {{ui:Muro de concreto}} y {{ui:Losa de concreto}} en {{ui:Colocar}} › {{ui:Más}} y en la pestaña {{ui:Modelado}} de una disposición de cinta. Con la línea de comandos del estilo de dibujo, escriba {{cmd:WALL}} o {{cmd:SLAB}}. Dibuje en la planta o en la vista 3D, no en una elevación.
+
+Todos los clics caen en un nivel. En la planta es el nivel que se muestra; en 3D elíjalo a la derecha. Un clic cerca de una intersección de ejes toma la intersección. En cualquier otro lugar, el punto se redondea al {{ui:Paso de precisión (mm)}}.
+
+**Muros**
+
+1. A la derecha, indique {{ui:Desde el nivel}}, el {{ui:Espesor (mm)}} y {{ui:Hasta}} dónde llega: {{ui:El siguiente nivel hacia arriba}}, un nivel, o {{ui:Una altura}} que usted escribe.
+2. Haga clic donde empieza el eje del muro y después donde termina. Un contorno muestra el muro antes del clic.
+3. Siga haciendo clic: cada clic agrega otro muro que empieza donde terminó el anterior. Haga clic otra vez en el primer punto para cerrar el recinto.
+4. Presione {{key:Enter}} o elija {{ui:Terminar la cadena}} para terminar. {{key:Esc}} también termina la cadena; si la presiona de nuevo, deja la herramienta.
+
+**Losas**
+
+Indique {{ui:Arriba en el nivel}} y el espesor, y haga clic en dos esquinas opuestas. {{key:Esc}} después del primer clic suelta esa esquina.
+
+Cada muro y cada losa es un paso de deshacer y recibe las mismas barras de inicio que uno agregado por ejes. Deshacer el último muro termina la cadena.
 
 ## Agregar un elemento por ejes
 

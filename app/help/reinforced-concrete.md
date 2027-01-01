@@ -1,6 +1,6 @@
 ---
 title: Detail reinforced concrete beams, columns, slabs and walls
-summary: Add concrete beams, columns, slabs and walls by grid, give them bars, stirrups and ties, check laps and anchorage against ACI 318-19 or EN 1992-1-1, and make shop drawings and bar-bending sheets.
+summary: Draw concrete walls and slabs by clicking, or add beams, columns, slabs and walls by grid, give them bars, stirrups and ties, check laps and anchorage against ACI 318-19 or EN 1992-1-1, and make shop drawings and bar-bending sheets.
 section: tasks
 order: 91
 keywords: welded mesh, mesh sheets, wire mesh, fabric, reinforced concrete, rebar, reinforcement, beam, column, slab, wall, stirrups, ties, links, hooks, laps, lap splice, anchorage, development length, ld, ldh, lbd, cover, spacing, trimmers, openings, mats, bar marks, bending schedule, bar bending schedule, bbs, shop drawing, ACI 318, EN 1992, Eurocode 2, IfcReinforcingBar, IFC import
@@ -15,6 +15,25 @@ DetailCraft details the bars you give it. It does not design them. Every result 
 ## Open the Concrete tab
 
 Choose the {{ui:Concrete}} tab below the view. In a ribbon layout, {{ui:Concrete}} is in the {{ui:Modeling}} tab beside {{ui:Footing}}. With the drafting style's command line, type {{cmd:CONCRETE}}.
+
+## Draw walls and slabs in the view
+
+Choose {{ui:Draw walls}} or {{ui:Draw a slab}} at the top of the {{ui:Concrete}} tab. The same tools are {{ui:Concrete wall}} and {{ui:Concrete slab}} in {{ui:Place}} › {{ui:More}} and in the {{ui:Modeling}} tab of a ribbon layout. With the drafting style's command line, type {{cmd:WALL}} or {{cmd:SLAB}}. Draw in the plan or the 3D view, not in an elevation.
+
+Every click falls on one level. In the plan it is the level shown; in 3D choose it on the right. A click near a grid intersection takes the intersection. Anywhere else the point is rounded to the {{ui:Pick step (mm)}}.
+
+**Walls**
+
+1. On the right, set {{ui:From level}}, the {{ui:Thickness (mm)}} and {{ui:Up to}}: {{ui:The next level up}}, a level, or {{ui:A height}} you type.
+2. Click where the center line of the wall starts, then where it ends. An outline shows the wall before you click.
+3. Go on clicking: each click adds one more wall that starts where the last one ended. Click the first point again to close the ring.
+4. Press {{key:Enter}}, or choose {{ui:End the chain}}, to stop. {{key:Esc}} ends the chain too; pressed again it puts the tool away.
+
+**Slabs**
+
+Set {{ui:Top at level}} and the thickness, and click two opposite corners. {{key:Esc}} after the first click lets go of that corner.
+
+Each wall and each slab is one undo step and gets the same starting bars as one added by grid. Undoing the last wall ends the chain.
 
 ## Add an element by grid
 
