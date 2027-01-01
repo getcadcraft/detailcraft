@@ -40,6 +40,12 @@ const whole = (s) => ({ ...s, ...Object.fromEntries(OPTIONAL.map((k) => [k, s[k]
 const diffOf = (a, b) => CORE.diff(whole(a), whole(b));
 const applyTo = (s, ops) => { CORE.apply(s, ops); for (const k of OPTIONAL) if (s[k] && !s[k].length) delete s[k]; return s; };
 
+/** What a save writes into the drawing details: when, by whom and how many times, and their first date when they have none (shell-mount.js beforeSave). The next edit takes it
+ *  along to the others, but it is no part of what that edit changed: two people who have both saved did not change the same thing, and an undo leaves it as it is. */
+const STAMPS = new Set(['created', 'modified', 'modifiedBy', 'revision']);
+const isStamp = (op) => op?.o === 'put' && op.path?.length === 2 && op.path[0] === 'docinfo' && STAMPS.has(op.path[1]);
+const unstamped = (ops) => ops.filter((op) => !isStamp(op));
+
 /** Every id in the model, whatever it is of (members, holes, pictures, plant steel, concrete …): a letter and a number. */
 function eachId(v, see) {
   if (Array.isArray(v)) v.forEach((x) => eachId(x, see));
@@ -102,8 +108,9 @@ export function createLive(getModel) {
     get client() { return client; },
     onLocalChange(cb) { live.report = cb; if (!client) bound = null; },   // a new session starts on the model open now, not on the last one's
     apply(ops) { const good = ops.filter(pathOk); applyTo(M().state, good); for (const op of good) if (op.o === 'g') keepTexts(op.texts); adopt(); changed(); },
-    invert(ops) { return CORE.invert(M().state, ops); },
-    touched: (ops) => CORE.touched(ops),
+    invert(ops) { return CORE.invert(M().state, unstamped(ops)); },
+    /** An edit always names something: one that only takes a save along, or its undo (`stamps` on the mark), reads the details. */
+    touched(ops) { const out = CORE.touched(unstamped(ops)); return out.length || !ops.some((op) => isStamp(op) || op.stamps) ? out : [{ k: 'meta:docinfo', m: 'r' }]; },
     /** EG.41 (studio_PART_2; the adapter line from detail_PART_3): where a step landed. A DetailCraft model is one place, so the sheet is always ''
      *  (the model); the area is the plan extent (x, y in mm) of every member, footing, stair, connection or bolt group an op adds, changes or removes
      *  (an item that is gone, or a connection whose members are, is looked up as it is now; one that cannot be found is unbounded). A step with
@@ -162,7 +169,7 @@ export function createLive(getModel) {
       client = c;
       const m = bound = getModel();
       m.undoStack = []; m.redoStack = [];
-      claimIds();
+      claimIds(); adopt();   // what was put in outside an edit before the session (the details of a new model) is in every window's copy: it is no part of the first edit here
       c.on('welcome', () => claimIds());
       const orig = { change: m.change, undo: m.undo, redo: m.redo };
       m.change = function (label, fn) {
@@ -172,8 +179,8 @@ export function createLive(getModel) {
         if (client && top && top !== top0 && !top.live) {
           top.live = true;
           const a = JSON.parse(top.before), b = m.state;
-          const ops = diffOf(a, b);
-          if (ops.length) { const mark = { o: 'g', g: 's' + (++g) }, texts = textsOf(STEP_TEXT, ops); client.localChange({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...diffOf(b, a)] }); }
+          const ops = diffOf(a, b), back = unstamped(diffOf(b, a));
+          if (ops.length) { const mark = { o: 'g', g: 's' + (++g), ...(back.length ? {} : { stamps: 1 }) }, texts = textsOf(STEP_TEXT, ops); client.localChange({ label: label || '', ops: [{ ...mark, ...(texts.length ? { texts } : {}) }, ...ops], inverse: [mark, ...back] }); }
         }
         return r;
       };

@@ -28,6 +28,8 @@ Los punteros, los nombres y las selecciones existen solo durante la sesión: nun
 
 {{key:Mod+Z}} deshace su última edición y deja en paz las de los demás. Cuando alguien cambió lo mismo después, no se deshace nada y la barra de estado indica quién lo hizo.
 
+Guardar el archivo no cuenta como un cambio de ese tipo. Aunque varios hayan guardado, cada quien puede deshacer su propio acero, y **Último guardado**, **Último guardado por** y **Guardados** en **Propiedades del dibujo** se quedan como están.
+
 ## Unirse desde un navegador
 
 Un compañero de equipo sin Studio puede escanear la imagen bajo el código del anfitrión con un teléfono, una tableta o una computadora en la misma red. DetailCraft se abre en el navegador y se llena con el modelo del anfitrión cuando el anfitrión le permite entrar. Un enlace de invitación permite que alguien se una desde otra red: el anfitrión necesita un asiento del Plan Team Cloud para la aplicación, los demás se unen gratis, y el enlace solo funciona mientras la sesión del anfitrión esté abierta.
