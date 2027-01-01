@@ -29,7 +29,7 @@ if (window.ccPalette) palette(); else window.addEventListener('load', palette);
 window.ccFit = { check(force), measure(), ask(), reset() }     tests and the palette; reset() forgets "don't ask again"
  * Loaded by app-shell.inc for dev builds only. Strings: shell.fit.* (assets/lang/shell).
  */
-const FIT = Object.freeze({ share: 0.4, band: 0.45, minPx: 260, area: 0.2, settle: 1800, resize: 1200 });
+const FIT = Object.freeze({ share: 0.4, band: 0.45, minPx: 260, area: 0.2, settle: 1800, resize: 1200, again: 600 });
 const KEY = 'cc-fit';
 const T = (key, vars) => (typeof window.ccShellT === 'function' ? window.ccShellT(key, vars) : key);
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode */ } return null; };
@@ -193,15 +193,19 @@ function ask() {
 }
 
 let timer = 0;
-function check(force) {
+/** force = the person asked: the answer comes at once. first = the check that runs by itself: a tight window is measured again FIT.again ms later, and
+ * only then asked about (FX.882: a window being moved, restored or resized, or a canvas not laid out yet, has a size that is gone a moment later). */
+function check(force, first) {
   if (!force && (store(KEY) === 'never' || sess(KEY) === 'no')) return false;
   if (phone() || document.fullscreenElement || open()) return false;
   if (document.body.dataset.shellScreen === 'full' || document.body.dataset.shellScreen === 'autohide') return false;
   if (!measure().tight) return false;
+  if (first) { later(FIT.again, false); return false; }
+  clearTimeout(timer);   // asked now: a second reading still waiting does not ask again
   ask();
   return true;
 }
-const later = (ms) => { clearTimeout(timer); timer = setTimeout(() => check(false), ms); };
+const later = (ms, first = true) => { clearTimeout(timer); timer = setTimeout(() => check(false, first), ms); };
 
 /* ---- BK.35 (2026-11-11): "the most room for the drawing" as one command, with a way back ----
  * room(true)  = every tightening step at once, whether or not the window is short: one row of tools, the ribbon folded, icons without
