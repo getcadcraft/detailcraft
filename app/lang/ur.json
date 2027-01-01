@@ -913,7 +913,9 @@
   "sheet.holes": {
     "other": "{mark} میں {n} سوراخ Ø{d}۔"
   },
-  "sheet.holes.each": "ہر {mark} میں {n} سوراخ Ø{d}۔",
+  "sheet.holes.each": {
+    "other": "ہر {mark} میں {n} سوراخ Ø{d}۔"
+  },
   "sheet.dims-from": "ڈائمینشن اسمبلی کے شروع سے ہیں (سامنے کے منظر کا بایاں سرا)۔",
   "prof.source.param": "پیرامیٹرک (اس کے ڈائمینشن سے)",
   "prof.source.custom": "کسٹم پروفائل",
@@ -3925,8 +3927,12 @@
   "rc.chk.dap-deep": "کھچاؤ ({dn} mm) شہتیر ({h} mm) جتنا یا اس سے گہرا ہے۔",
   "rc.chk.dap-long": "نب ({ln} mm) شہتیر کے اسپین ({span} mm) کے لیے بہت لمبا ہے۔",
   "rc.chk.corbel-range": "بیئرنگ {z} mm پر والا کاربل ستون کی اونچائی ({zfrom} سے {zto} mm) سے باہر ہے۔",
-  "rc.chk.dap-check": "ڈیپڈ اینڈ {name}: اس کی {n} جانچیں ناکام ہیں۔ ڈیپڈ اینڈز ٹیب کھولیں۔",
-  "rc.chk.corbel-check": "کاربل {name}: اس کی {n} جانچیں ناکام ہیں۔ کاربلز ٹیب کھولیں۔",
+  "rc.chk.dap-check": {
+    "other": "{name}: اس کی {n} جانچیں ناکام ہیں۔ ڈیپڈ اینڈز ٹیب کھولیں۔"
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: اس کی {n} جانچیں ناکام ہیں۔ کاربلز ٹیب کھولیں۔"
+  },
   "rc.chk.placed-hit": "رکھی گئی تفصیل کی {n} بارز رکن کی اپنی بارز سے ٹکراتی ہیں۔ یہ منتقل نہیں کی گئیں۔",
   "rc.chk.placed-clear": "{name} کی بارز کے درمیان صاف فاصلہ {found} mm ہے؛ کم از کم {min} mm متوقع ہے۔",
   "rc.chk.seat-width": "اس کاربل پر شہتیر {bw} mm چوڑا ہے؛ بیئرنگ پیڈ صرف {bb} mm چوڑا ہے۔",
@@ -4072,12 +4078,16 @@
   "rc.lapdrag.layer.done": "{layer}: اب ہر بار کا لیپ {at} mm پر منتقل شدہ لیپ کے ساتھ ہے۔",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} بار {s} mm پر {length} mm میں نہیں سماتے (صرف {fit} سما سکتے ہیں)؛ اس کی بجائے لکھا ہوا وقفہ استعمال ہوا",
   "rc.chk.setout-no-gap": "{role}{zone}: خالی فاصلہ {g} mm، {length} mm میں دو {db} mm بار کے لیے جگہ نہیں چھوڑتا؛ اس کی بجائے لکھا ہوا وقفہ استعمال ہوا",
-  "rc.chk.setout-few": "{role}{zone}: {n} بار، درکار {min} سے کم ہیں؛ اس کی بجائے لکھا ہوا وقفہ استعمال ہوا",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} بار، درکار {min} سے کم ہیں؛ اس کی بجائے لکھا ہوا وقفہ استعمال ہوا"
+  },
   "rc.chk.setout-rule": "{role}{zone}: ترتیب کا قاعدہ پڑھا نہیں جا سکا؛ اس کی بجائے لکھا ہوا وقفہ استعمال ہوا",
   "rc.chk.setout-length": "{role}{zone}: بارز کے لیے جگہ نہیں؛ اس کی بجائے لکھا ہوا وقفہ استعمال ہوا",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm پر {n} بارز {length} mm میں فٹ نہیں ہوتیں (صرف {fit} فٹ ہوتی ہیں)؛ درج کردہ بارز کی تعداد برقرار ہے",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm کا صاف خلا {length} mm میں دو {db} mm بارز کے لیے جگہ نہیں چھوڑتا؛ درج کردہ بارز کی تعداد برقرار ہے",
-  "rc.chk.setout-beam-few": "{role}: {n} بارز درکار {min} سے کم ہیں؛ درج کردہ بارز کی تعداد برقرار ہے",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} بارز درکار {min} سے کم ہیں؛ درج کردہ بارز کی تعداد برقرار ہے"
+  },
   "rc.chk.setout-beam-length": "{role}: اسٹرپس کے درمیان قاعدے کے لیے جگہ نہیں؛ درج کردہ بارز کی تعداد برقرار ہے",
   "rc.chk.mesh-many": "میش، {layer}: ترتیب میں شیٹس کی گنجائش سے زیادہ؛ باقی نہیں بچھائی گئیں",
   "rc.chk.mesh-replaces": "میش، {layer}: میش اس لیئر کے بارز کی جگہ لیتا ہے، اس لیے وہاں کوئی بار نہیں بنایا گیا",
@@ -5172,7 +5182,9 @@
   "shopdwg.points": "بیرونی خاکے کے نقطے",
   "shopdwg.points.no": "نمبر",
   "shopdwg.points.r": "رداس",
-  "shopdwg.points.more": "مزید {n} نقطے: NC یا DXF فائل دیکھیں۔",
+  "shopdwg.points.more": {
+    "other": "مزید {n} نقطے: NC یا DXF فائل دیکھیں۔"
+  },
   "shopdwg.hole.at": "Ø{d}، X {x} پر، Y {y} پر",
   "shopdwg.area": "سطح کا رقبہ {area} m²، کٹنگ کنارہ {cut} mm",
   "shopdwg.origin": "X اور Y پلیٹ کے باکس کے نچلے بائیں کونے سے ناپے جاتے ہیں۔",

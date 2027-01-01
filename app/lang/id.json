@@ -878,7 +878,9 @@
   "sheet.holes": {
     "other": "{n} lubang Ø{d} di {mark}."
   },
-  "sheet.holes.each": "{n} lubang Ø{d} di setiap {mark}.",
+  "sheet.holes.each": {
+    "other": "{n} lubang Ø{d} di setiap {mark}."
+  },
   "sheet.dims-from": "Dimensi dari awal rakitan (ujung kiri tampak depan).",
   "prof.source.param": "Parametrik (dari dimensinya)",
   "prof.source.custom": "Profil kustom",
@@ -3812,8 +3814,12 @@
   "rc.chk.dap-deep": "Takikan ({dn} mm) sama dalam atau lebih dalam dari balok ({h} mm).",
   "rc.chk.dap-long": "Nib ({ln} mm) terlalu panjang untuk bentang balok ({span} mm).",
   "rc.chk.corbel-range": "Corbel dengan tumpuannya pada {z} mm berada di luar tinggi kolom ({zfrom} sampai {zto} mm).",
-  "rc.chk.dap-check": "Ujung dapped {name}: {n} pemeriksaannya gagal. Buka tab Ujung dapped.",
-  "rc.chk.corbel-check": "Corbel {name}: {n} pemeriksaannya gagal. Buka tab Corbel.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} pemeriksaannya gagal. Buka tab Ujung dapped."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} pemeriksaannya gagal. Buka tab Corbel."
+  },
   "rc.chk.placed-hit": "{n} tulangan dari detail yang ditempatkan menabrak tulangan elemen itu sendiri. Tulangan tidak dipindahkan.",
   "rc.chk.placed-clear": "Tulangan {name} berjarak {found} mm bersih; diharapkan minimal {min} mm.",
   "rc.chk.seat-width": "Balok pada corbel ini lebarnya {bw} mm; pelat tumpuannya hanya {bb} mm.",
@@ -3958,12 +3964,16 @@
   "rc.lapdrag.layer.done": "{layer}: semua tulangan kini disambung dengan sambungan dipindahkan ke {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} batang pada {s} mm tidak muat dalam {length} mm (hanya {fit} yang muat); jarak yang diketik digunakan sebagai gantinya",
   "rc.chk.setout-no-gap": "{role}{zone}: celah bersih {g} mm tidak menyisakan ruang untuk dua batang {db} mm dalam {length} mm; jarak yang diketik digunakan sebagai gantinya",
-  "rc.chk.setout-few": "{role}{zone}: {n} batang lebih sedikit dari {min} yang dibutuhkan; jarak yang diketik digunakan sebagai gantinya",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} batang lebih sedikit dari {min} yang dibutuhkan; jarak yang diketik digunakan sebagai gantinya"
+  },
   "rc.chk.setout-rule": "{role}{zone}: aturan pengaturan tidak dapat dibaca; jarak yang diketik digunakan sebagai gantinya",
   "rc.chk.setout-length": "{role}{zone}: tidak ada ruang untuk batang; jarak yang diketik digunakan sebagai gantinya",
   "rc.chk.setout-beam-no-fit": "{role}: {n} tulangan pada {s} mm tidak muat dalam {length} mm (hanya {fit} yang muat); jumlah tulangan yang diketik dipertahankan",
   "rc.chk.setout-beam-no-gap": "{role}: celah bersih {g} mm tidak menyisakan ruang untuk dua tulangan {db} mm dalam {length} mm; jumlah tulangan yang diketik dipertahankan",
-  "rc.chk.setout-beam-few": "{role}: {n} tulangan kurang dari {min} yang dibutuhkan; jumlah tulangan yang diketik dipertahankan",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} tulangan kurang dari {min} yang dibutuhkan; jumlah tulangan yang diketik dipertahankan"
+  },
   "rc.chk.setout-beam-length": "{role}: tidak ada ruang untuk aturan di antara sengkang; jumlah tulangan yang diketik dipertahankan",
   "rc.chk.mesh-many": "Mesh, {layer}: lebih banyak lembar daripada yang dapat ditampung tata letak; sisanya tidak dipasang",
   "rc.chk.mesh-replaces": "Mesh, {layer}: mesh menggantikan batang pada lapisan ini, sehingga tidak ada batang yang dibuat di sana",
@@ -5050,7 +5060,9 @@
   "shopdwg.points": "Titik garis tepi",
   "shopdwg.points.no": "No.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "{n} titik lagi: lihat file NC atau DXF.",
+  "shopdwg.points.more": {
+    "other": "{n} titik lagi: lihat file NC atau DXF."
+  },
   "shopdwg.hole.at": "Ø{d} di X {x}, Y {y}",
   "shopdwg.area": "Luas muka {area} m², tepi potong {cut} mm",
   "shopdwg.origin": "X dan Y dari sudut kiri bawah kotak pelat.",

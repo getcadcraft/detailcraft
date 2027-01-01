@@ -949,7 +949,10 @@
     "one": "{n} gaură Ø{d} în {mark}.",
     "other": "{n} găuri Ø{d} în {mark}."
   },
-  "sheet.holes.each": "{n} găuri Ø{d} în fiecare {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} gaură Ø{d} în fiecare {mark}.",
+    "other": "{n} găuri Ø{d} în fiecare {mark}."
+  },
   "sheet.dims-from": "Cotele pornesc de la începutul ansamblului (capătul din stânga al vederii din față).",
   "prof.source.param": "Parametric (din dimensiunile sale)",
   "prof.source.custom": "Profil personalizat",
@@ -4040,8 +4043,14 @@
   "rc.chk.dap-deep": "Crestătura ({dn} mm) are aceeași adâncime ca grinda ({h} mm) sau mai mare.",
   "rc.chk.dap-long": "Dintele ({ln} mm) este prea lung pentru deschiderea grinzii ({span} mm).",
   "rc.chk.corbel-range": "Consola cu reazemul la {z} mm este în afara înălțimii stâlpului ({zfrom} până la {zto} mm).",
-  "rc.chk.dap-check": "Capătul crestat {name}: {n} dintre verificările lui nu trec. Deschideți fila Capete crestate.",
-  "rc.chk.corbel-check": "Consola {name}: {n} dintre verificările ei nu trec. Deschideți fila Console.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} dintre verificările lui nu trece. Deschideți fila Capete crestate.",
+    "other": "{name}: {n} dintre verificările lui nu trec. Deschideți fila Capete crestate."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} dintre verificările ei nu trece. Deschideți fila Console.",
+    "other": "{name}: {n} dintre verificările ei nu trec. Deschideți fila Console."
+  },
   "rc.chk.placed-hit": "{n} bară/bare din detaliul plasat intră în barele proprii ale elementului. Nu sunt mutate.",
   "rc.chk.placed-clear": "Barele lui {name} sunt la {found} mm distanță liberă; se așteaptă cel puțin {min} mm.",
   "rc.chk.seat-width": "Grinda de pe această consolă are {bw} mm lățime; placa de reazem are doar {bb} mm.",
@@ -4189,12 +4198,18 @@
   "rc.lapdrag.layer.done": "{layer}: fiecare bară se suprapune acum, cu suprapunerea mutată la {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} bare la {s} mm nu încap în {length} mm (încap doar {fit}); se folosește în schimb distanța introdusă",
   "rc.chk.setout-no-gap": "{role}{zone}: un gol liber de {g} mm nu lasă loc pentru două bare de {db} mm în {length} mm; se folosește în schimb distanța introdusă",
-  "rc.chk.setout-few": "{role}{zone}: {n} bare sunt mai puține decât minimul de {min} necesar; se folosește în schimb distanța introdusă",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} bară este mai puțin decât minimul de {min} necesar; se folosește în schimb distanța introdusă",
+    "other": "{role}{zone}: {n} bare sunt mai puține decât minimul de {min} necesar; se folosește în schimb distanța introdusă"
+  },
   "rc.chk.setout-rule": "{role}{zone}: regula de stabilire nu a putut fi citită; se folosește în schimb distanța introdusă",
   "rc.chk.setout-length": "{role}{zone}: nu există loc pentru bare; se folosește în schimb distanța introdusă",
   "rc.chk.setout-beam-no-fit": "{role}: {n} bare la {s} mm nu încap în {length} mm (încap doar {fit}); numărul de bare introdus este păstrat",
   "rc.chk.setout-beam-no-gap": "{role}: un spațiu liber de {g} mm nu lasă loc pentru două bare de {db} mm în {length} mm; numărul de bare introdus este păstrat",
-  "rc.chk.setout-beam-few": "{role}: {n} bare sunt mai puține decât cele {min} necesare; numărul de bare introdus este păstrat",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} bară este mai puțin decât cele {min} necesare; numărul de bare introdus este păstrat",
+    "other": "{role}: {n} bare sunt mai puține decât cele {min} necesare; numărul de bare introdus este păstrat"
+  },
   "rc.chk.setout-beam-length": "{role}: nu există loc pentru regula dintre etrieri; numărul de bare introdus este păstrat",
   "rc.chk.mesh-many": "Plasă, {layer}: mai multe foi decât poate ține aranjarea; restul nu sunt așezate",
   "rc.chk.mesh-replaces": "Plasă, {layer}: plasa ține loc de barele acestui strat, deci acolo nu se fac bare",
@@ -5297,7 +5312,10 @@
   "shopdwg.points": "Puncte de contur",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Rază",
-  "shopdwg.points.more": "Încă {n} puncte: vedeți fișierul NC sau DXF.",
+  "shopdwg.points.more": {
+    "one": "Încă {n} punct: vedeți fișierul NC sau DXF.",
+    "other": "Încă {n} puncte: vedeți fișierul NC sau DXF."
+  },
   "shopdwg.hole.at": "Ø{d} la X {x}, Y {y}",
   "shopdwg.area": "Aria feței {area} m², muchie tăiată {cut} mm",
   "shopdwg.origin": "X și Y de la colțul din stânga jos al cutiei plăcii.",

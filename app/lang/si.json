@@ -913,7 +913,9 @@
   "sheet.holes": {
     "other": "{mark} හි සිදුරු {n} Ø{d}."
   },
-  "sheet.holes.each": "සිදුරු {n} Ø{d}, සෑම {mark} එකකම.",
+  "sheet.holes.each": {
+    "other": "සිදුරු {n} Ø{d}, සෑම {mark} එකකම."
+  },
   "sheet.dims-from": "මානයන් එකලසේ ආරම්භයේ සිට (ඉදිරි දර්ශනයේ වම් අගෙන්).",
   "prof.source.param": "පරාමිතික (එහි මානයන්ගෙන්)",
   "prof.source.custom": "රිසිකරණ පැතිකඩ",
@@ -3945,8 +3947,12 @@
   "rc.chk.dap-deep": "කැපුම ({dn} mm) කදම්භයේ ({h} mm) තරම් හෝ ගැඹුරින් වේ.",
   "rc.chk.dap-long": "නිබ් ({ln} mm) කදම්භයේ විස්තාරය ({span} mm) සඳහා දිග වැඩිය.",
   "rc.chk.corbel-range": "ආධාරකය {z} mm හි ඇති කෝබලය තීරුවේ උසින් පිටත ({zfrom} සිට {zto} mm).",
-  "rc.chk.dap-check": "කපන ලද කෙළවර {name}: එහි පරීක්ෂා {n} ක් අසමත්. කපන ලද කෙළවර ටැබය විවෘත කරන්න.",
-  "rc.chk.corbel-check": "කෝබල් {name}: එහි පරීක්ෂා {n} ක් අසමත්. කෝබල් ටැබය විවෘත කරන්න.",
+  "rc.chk.dap-check": {
+    "other": "{name}: එහි පරීක්ෂා {n} ක් අසමත්. කපන ලද කෙළවර ටැබය විවෘත කරන්න."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: එහි පරීක්ෂා {n} ක් අසමත්. කෝබල් ටැබය විවෘත කරන්න."
+  },
   "rc.chk.placed-hit": "ස්ථානගත කළ විස්තරයේ දණ්ඩු {n} කට සාමාජිකයේම දණ්ඩු හමු වේ. ඒවා චලනය නොකෙරේ.",
   "rc.chk.placed-clear": "{name} හි දණ්ඩු පැහැදිලිව mm {found} ක් දුරින් ඇත; අවම වශයෙන් mm {min} අපේක්ෂිතයි.",
   "rc.chk.seat-width": "මෙම කෝබලය මත කදම්භය {bw} mm පළලයි; ආධාරක පෑඩ් එක {bb} mm පමණි.",
@@ -4092,12 +4098,16 @@
   "rc.lapdrag.layer.done": "{layer}: සියලු දණ්ඩු දැන් mm {at} වෙත ගෙන ගිය අතිච්ඡාදනයෙන් අතිච්ඡාදනය වේ.",
   "rc.chk.setout-no-fit": "{role}{zone}: {s} mm ඉඩෙන් කම්බි {n} {length} mm තුළ ගැලපෙන්නේ නැත (ගැලපෙන්නේ {fit} පමණි); ටයිප් කළ පරතරය ඒ වෙනුවට භාවිත කෙරේ",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm පැහැදිලි හිඩැසකට {length} mm තුළ {db} mm කම්බි දෙකකට ඉඩක් නැත; ටයිප් කළ පරතරය ඒ වෙනුවට භාවිත කෙරේ",
-  "rc.chk.setout-few": "{role}{zone}: කම්බි {n} අවශ්‍ය {min} ට අඩුයි; ටයිප් කළ පරතරය ඒ වෙනුවට භාවිත කෙරේ",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: කම්බි {n} අවශ්‍ය {min} ට අඩුයි; ටයිප් කළ පරතරය ඒ වෙනුවට භාවිත කෙරේ"
+  },
   "rc.chk.setout-rule": "{role}{zone}: සකසන නීතිය කියවිය නොහැකි විය; ටයිප් කළ පරතරය ඒ වෙනුවට භාවිත කෙරේ",
   "rc.chk.setout-length": "{role}{zone}: කම්බි සඳහා ඉඩක් නැත; ටයිප් කළ පරතරය ඒ වෙනුවට භාවිත කෙරේ",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm හි දණ්ඩු {n} mm {length} තුළ නොගැළපේ (ගැළපෙන්නේ {fit} පමණි); ටයිප් කළ දණ්ඩු ගණන තබා ගනී.",
   "rc.chk.setout-beam-no-gap": "{role}: පැහැදිලි {g} mm පරතරයක් mm {length} තුළ {db} mm දණ්ඩු දෙකකට ඉඩ නොදේ; ටයිප් කළ දණ්ඩු ගණන තබා ගනී.",
-  "rc.chk.setout-beam-few": "{role}: දණ්ඩු {n} අවශ්‍ය {min} ට වඩා අඩුයි; ටයිප් කළ දණ්ඩු ගණන තබා ගනී.",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: දණ්ඩු {n} අවශ්‍ය {min} ට වඩා අඩුයි; ටයිප් කළ දණ්ඩු ගණන තබා ගනී."
+  },
   "rc.chk.setout-beam-length": "{role}: කොටු අතර රීතියට ඉඩක් නැත; ටයිප් කළ දණ්ඩු ගණන තබා ගනී.",
   "rc.chk.mesh-many": "දැලිස්, {layer}: පිරිසැලසුමට දැරිය හැකි ප්‍රමාණයට වඩා පත්‍ර ඇත; ඉතිරි ඒවා තබා නැත",
   "rc.chk.mesh-replaces": "දැලිස්, {layer}: දැලිස් මෙම ස්ථරයේ කම්බි වෙනුවට ඇත, එබැවින් එහි කම්බි නිර්මාණය නොවේ",
@@ -5193,7 +5203,9 @@
   "shopdwg.points": "ඉඟි ලක්ෂ්‍ය",
   "shopdwg.points.no": "අං.",
   "shopdwg.points.r": "අරය",
-  "shopdwg.points.more": "තව ලක්ෂ්‍ය {n}: NC හෝ DXF ගොනුව බලන්න.",
+  "shopdwg.points.more": {
+    "other": "තව ලක්ෂ්‍ය {n}: NC හෝ DXF ගොනුව බලන්න."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y} හි",
   "shopdwg.area": "මුහුණත් ප්‍රදේශය {area} m², කපන දාරය {cut} mm",
   "shopdwg.origin": "X සහ Y තහඩුවේ කොටුවේ පහළ වම් කොනෙන්.",

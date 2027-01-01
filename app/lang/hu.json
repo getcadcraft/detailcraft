@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "{n} furat Ø{d} itt: {mark}."
   },
-  "sheet.holes.each": "{n} furat Ø{d} minden {mark} alkatrészben.",
+  "sheet.holes.each": {
+    "other": "{n} furat Ø{d} minden {mark} alkatrészben."
+  },
   "sheet.dims-from": "A méretek az összeállítás elejétől mérve (az elölnézet bal vége).",
   "prof.source.param": "Paraméteres (a méreteiből)",
   "prof.source.custom": "Egyéni szelvény",
@@ -3923,8 +3925,12 @@
   "rc.chk.dap-deep": "A bemetszés ({dn} mm) ugyanolyan mély vagy mélyebb, mint a gerenda ({h} mm).",
   "rc.chk.dap-long": "A kiugrás ({ln} mm) túl hosszú a gerenda ({span} mm) támaszközéhez képest.",
   "rc.chk.corbel-range": "A konzol támaszfelülete {z} mm magasságban van, az oszlop magasságán ({zfrom}–{zto} mm) kívül.",
-  "rc.chk.dap-check": "Lépcsős vég {name}: ellenőrzéseinek {n} nem felel meg. Nyissa meg a Lépcsős végek lapot.",
-  "rc.chk.corbel-check": "Konzol {name}: ellenőrzéseinek {n} nem felel meg. Nyissa meg a Konzolok lapot.",
+  "rc.chk.dap-check": {
+    "other": "{name}: ellenőrzéseinek {n} nem felel meg. Nyissa meg a Lépcsős végek lapot."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: ellenőrzéseinek {n} nem felel meg. Nyissa meg a Konzolok lapot."
+  },
   "rc.chk.placed-hit": "Az elhelyezett részlet {n} rúdja a tag saját rúdjaiba ütközik. Ezeket nem mozgatjuk.",
   "rc.chk.placed-clear": "A(z) {name} rúdjai szabadon {found} mm-re vannak egymástól; legalább {min} mm szükséges.",
   "rc.chk.seat-width": "A konzolon lévő gerenda {bw} mm széles; a támaszpárna csak {bb} mm széles.",
@@ -4070,12 +4076,16 @@
   "rc.lapdrag.layer.done": "{layer}: minden rúd átfedése most {at} mm-es.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} rúd {s} mm-enként nem fér el {length} mm-en (csak {fit} fér); helyette a megadott távolság lesz használva",
   "rc.chk.setout-no-gap": "{role}{zone}: a {g} mm-es szabad hézag nem hagy helyet két {db} mm-es rúdnak {length} mm-en; helyette a megadott távolság lesz használva",
-  "rc.chk.setout-few": "{role}{zone}: {n} rúd kevesebb a szükséges {min} darabnál; helyette a megadott távolság lesz használva",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} rúd kevesebb a szükséges {min} darabnál; helyette a megadott távolság lesz használva"
+  },
   "rc.chk.setout-rule": "{role}{zone}: a kiosztási szabályt nem sikerült értelmezni; helyette a megadott távolság lesz használva",
   "rc.chk.setout-length": "{role}{zone}: nincs hely a rudaknak; helyette a megadott távolság lesz használva",
   "rc.chk.setout-beam-no-fit": "{role}: {n} rúd {s} mm-enként nem fér el a {length} mm-ben (csak {fit} fér el); a megadott rúdszám megmarad",
   "rc.chk.setout-beam-no-gap": "{role}: a {g} mm-es szabad hézag nem ad helyet két {db} mm-es rúdnak a {length} mm-ben; a megadott rúdszám megmarad",
-  "rc.chk.setout-beam-few": "{role}: {n} rúd kevesebb, mint a szükséges {min}; a megadott rúdszám megmarad",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} rúd kevesebb, mint a szükséges {min}; a megadott rúdszám megmarad"
+  },
   "rc.chk.setout-beam-length": "{role}: nincs hely a szabálynak a kengyelek között; a megadott rúdszám megmarad",
   "rc.chk.mesh-many": "Háló, {layer}: több lemez van, mint amennyit az elrendezés befogad; a többi nincs lefektetve",
   "rc.chk.mesh-replaces": "Háló, {layer}: a háló helyettesíti a réteg rúdjait, ezért ott nem készül rúd",
@@ -5173,7 +5183,9 @@
   "shopdwg.points": "Körvonal-pontok",
   "shopdwg.points.no": "Sz.",
   "shopdwg.points.r": "Sugár",
-  "shopdwg.points.more": "További {n} pont: lásd az NC- vagy DXF-fájlt.",
+  "shopdwg.points.more": {
+    "other": "További {n} pont: lásd az NC- vagy DXF-fájlt."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y} helyen",
   "shopdwg.area": "Felület területe {area} m², vágóél {cut} mm",
   "shopdwg.origin": "Az X és Y a lemez befoglaló téglalapjának bal alsó sarkától értendő.",

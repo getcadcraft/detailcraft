@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "{mark} da {n} ta teshik Ø{d}."
   },
-  "sheet.holes.each": "Har bir {mark} da {n} ta teshik Ø{d}.",
+  "sheet.holes.each": {
+    "other": "Har bir {mark} da {n} ta teshik Ø{d}."
+  },
   "sheet.dims-from": "Oʻlchamlar yigʻmaning boshlanishidan (old koʻrinishning chap uchidan) olingan.",
   "prof.source.param": "Parametrik (oʻlchamlaridan)",
   "prof.source.custom": "Maxsus profil",
@@ -3923,8 +3925,12 @@
   "rc.chk.dap-deep": "Qirqim ({dn} mm) balka ({h} mm) balandligi kabi yoki undan chuqur.",
   "rc.chk.dap-long": "Tishcha ({ln} mm) balka oraligʻi ({span} mm) uchun juda uzun.",
   "rc.chk.corbel-range": "Tayanch yuzasi {z} mm boʻlgan konsol ustun balandligidan tashqarida ({zfrom} dan {zto} mm gacha).",
-  "rc.chk.dap-check": "Qirqilgan uch {name}: tekshiruvlarning {n} tasi muvaffaqiyatsiz. Qirqilgan uchlar yorligʻini oching.",
-  "rc.chk.corbel-check": "Konsol {name}: tekshiruvlarning {n} tasi muvaffaqiyatsiz. Konsollar yorligʻini oching.",
+  "rc.chk.dap-check": {
+    "other": "{name}: tekshiruvlarning {n} tasi muvaffaqiyatsiz. Qirqilgan uchlar yorligʻini oching."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: tekshiruvlarning {n} tasi muvaffaqiyatsiz. Konsollar yorligʻini oching."
+  },
   "rc.chk.placed-hit": "Joylashtirilgan detalning {n} ta armaturasi elementning oʻz armaturasiga urilmoqda. Ular koʻchirilmaydi.",
   "rc.chk.placed-clear": "{name} armaturalari orasidagi toza masofa {found} mm; kamida {min} mm kutiladi.",
   "rc.chk.seat-width": "Bu konsolga tayangan balka {bw} mm kenglikda; tayanch yostigʻi esa atigi {bb} mm.",
@@ -4070,12 +4076,16 @@
   "rc.lapdrag.layer.done": "{layer}: barcha armaturalar endi {at} mm ga koʻchirilgan ulanish bilan ulanadi.",
   "rc.chk.setout-no-fit": "{role}{zone}: {length} mm da {n} ta armatura {s} mm oraliqda sigʻmaydi (faqat {fit} tasi sigʻadi); oʻrniga kiritilgan oraliq ishlatiladi",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm toza boʻshliq {length} mm da ikkita {db} mm armatura uchun joy qoldirmaydi; oʻrniga kiritilgan oraliq ishlatiladi",
-  "rc.chk.setout-few": "{role}{zone}: {n} ta armatura talab qilinadigan {min} tadan kam; oʻrniga kiritilgan oraliq ishlatiladi",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} ta armatura talab qilinadigan {min} tadan kam; oʻrniga kiritilgan oraliq ishlatiladi"
+  },
   "rc.chk.setout-rule": "{role}{zone}: qoʻyish qoidasini oʻqib boʻlmadi; oʻrniga kiritilgan oraliq ishlatiladi",
   "rc.chk.setout-length": "{role}{zone}: armatura uchun joy yoʻq; oʻrniga kiritilgan oraliq ishlatiladi",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm qadamli {n} ta armatura {length} mm ga sigʻmaydi (faqat {fit} tasi sigʻadi); kiritilgan armatura soni saqlanadi.",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm toza oraliq {length} mm ichida ikkita {db} mm armatura uchun joy qoldirmaydi; kiritilgan armatura soni saqlanadi.",
-  "rc.chk.setout-beam-few": "{role}: {n} ta armatura kerakli {min} tadan kam; kiritilgan armatura soni saqlanadi.",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} ta armatura kerakli {min} tadan kam; kiritilgan armatura soni saqlanadi."
+  },
   "rc.chk.setout-beam-length": "{role}: xomutlar orasida qoida uchun joy yoʻq; kiritilgan armatura soni saqlanadi.",
   "rc.chk.mesh-many": "Setka, {layer}: joylashuv sigʻdira oladiganidan koʻp list; qolganlari joylashtirilmaydi",
   "rc.chk.mesh-replaces": "Setka, {layer}: setka bu qatlam armaturasi oʻrnida turadi, shuning uchun u yerda armatura qilinmaydi",
@@ -5170,7 +5180,9 @@
   "shopdwg.points": "Kontur nuqtalari",
   "shopdwg.points.no": "№",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "Yana {n} ta nuqta: NC yoki DXF faylga qarang.",
+  "shopdwg.points.more": {
+    "other": "Yana {n} ta nuqta: NC yoki DXF faylga qarang."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y} da",
   "shopdwg.area": "Yuza maydoni {area} m², kesish qirrasi {cut} mm",
   "shopdwg.origin": "X va Y plastina qutisining chap pastki burchagidan.",

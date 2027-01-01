@@ -878,7 +878,9 @@
   "sheet.holes": {
     "other": "{mark} 上有 {n} 個 Ø{d} 孔。"
   },
-  "sheet.holes.each": "每個 {mark} 上有 {n} 個 Ø{d} 孔。",
+  "sheet.holes.each": {
+    "other": "每個 {mark} 上有 {n} 個 Ø{d} 孔。"
+  },
   "sheet.dims-from": "尺寸自組合件的起點（正視圖的左端）量起。",
   "prof.source.param": "參數化（依其尺寸）",
   "prof.source.custom": "自訂斷面",
@@ -3812,8 +3814,12 @@
   "rc.chk.dap-deep": "凹口（{dn} mm）與梁深（{h} mm）相等或更深。",
   "rc.chk.dap-long": "翼部（{ln} mm）相對於梁跨（{span} mm）過長。",
   "rc.chk.corbel-range": "承載位置於 {z} mm 的牛腿位於柱高（{zfrom} 至 {zto} mm）之外。",
-  "rc.chk.dap-check": "凹口端 {name}：其中{n}項檢核不通過。請開啟「凹口端」索引標籤。",
-  "rc.chk.corbel-check": "牛腿 {name}：其中{n}項檢核不通過。請開啟「牛腿」索引標籤。",
+  "rc.chk.dap-check": {
+    "other": "{name}：其中{n}項檢核不通過。請開啟「凹口端」索引標籤。"
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}：其中{n}項檢核不通過。請開啟「牛腿」索引標籤。"
+  },
   "rc.chk.placed-hit": "已放置細部中有{n}根鋼筋與構件本身的鋼筋相衝。不予移動。",
   "rc.chk.placed-clear": "{name} 的鋼筋淨距為 {found} mm；應至少為 {min} mm。",
   "rc.chk.seat-width": "此牛腿上的梁寬為 {bw} mm；承載墊僅寬 {bb} mm。",
@@ -3958,12 +3964,16 @@
   "rc.lapdrag.layer.done": "{layer}：所有鋼筋現以移至 {at} mm 的搭接相接。",
   "rc.chk.setout-no-fit": "{role}{zone}：{n} 根間距 {s} mm 的鋼筋放不進 {length} mm（僅能容納 {fit} 根）；改用所輸入的間距",
   "rc.chk.setout-no-gap": "{role}{zone}：淨距 {g} mm 在 {length} mm 內無法容納兩根 {db} mm 鋼筋；改用所輸入的間距",
-  "rc.chk.setout-few": "{role}{zone}：{n} 根少於所需的 {min} 根；改用所輸入的間距",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}：{n} 根少於所需的 {min} 根；改用所輸入的間距"
+  },
   "rc.chk.setout-rule": "{role}{zone}：無法讀取排列規則；改用所輸入的間距",
   "rc.chk.setout-length": "{role}{zone}：空間不足以排列鋼筋；改用所輸入的間距",
   "rc.chk.setout-beam-no-fit": "{role}：間距 {s} mm 的{n}根鋼筋無法放入 {length} mm（僅能容納{fit}根）；保留所輸入的根數。",
   "rc.chk.setout-beam-no-gap": "{role}：淨距 {g} mm 無法在 {length} mm 內容納兩根 {db} mm 鋼筋；保留所輸入的根數。",
-  "rc.chk.setout-beam-few": "{role}：{n}根少於所需的{min}根；保留所輸入的根數。",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}：{n}根少於所需的{min}根；保留所輸入的根數。"
+  },
   "rc.chk.setout-beam-length": "{role}：箍筋之間無足夠空間放置規定間距；保留所輸入的根數。",
   "rc.chk.mesh-many": "鋼網，{layer}：片數多於配置所能容納的數量；其餘未配置",
   "rc.chk.mesh-replaces": "鋼網，{layer}：鋼網代替此層鋼筋，因此此處不製作鋼筋",
@@ -5050,7 +5060,9 @@
   "shopdwg.points": "輪廓點",
   "shopdwg.points.no": "編號",
   "shopdwg.points.r": "半徑",
-  "shopdwg.points.more": "另有{n}個點：請見 NC 或 DXF 檔。",
+  "shopdwg.points.more": {
+    "other": "另有{n}個點：請見 NC 或 DXF 檔。"
+  },
   "shopdwg.hole.at": "Ø{d}，位於 X {x}、Y {y}",
   "shopdwg.area": "表面面積{area} m²，切割邊{cut} mm",
   "shopdwg.origin": "X 與 Y 從鈑件外框左下角起算。",

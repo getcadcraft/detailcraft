@@ -878,7 +878,9 @@
   "sheet.holes": {
     "other": "{mark}上有{n}个孔 Ø{d}。"
   },
-  "sheet.holes.each": "每个{mark}上有{n}个孔 Ø{d}。",
+  "sheet.holes.each": {
+    "other": "每个{mark}上有{n}个孔 Ø{d}。"
+  },
   "sheet.dims-from": "尺寸从部件起点（正视图的左端）量起。",
   "prof.source.param": "参数化（按其尺寸）",
   "prof.source.custom": "自定义截面",
@@ -3812,8 +3814,12 @@
   "rc.chk.dap-deep": "缺口（{dn} mm）与梁（{h} mm）一样深或更深。",
   "rc.chk.dap-long": "挑耳（{ln} mm）相对梁的跨度（{span} mm）过长。",
   "rc.chk.corbel-range": "支承面位于 {z} mm 处的牛腿超出柱高范围（{zfrom} 至 {zto} mm）。",
-  "rc.chk.dap-check": "缺口端 {name}：其中 {n} 项检查不通过。请打开“缺口端”选项卡。",
-  "rc.chk.corbel-check": "牛腿 {name}：其中 {n} 项检查不通过。请打开“牛腿”选项卡。",
+  "rc.chk.dap-check": {
+    "other": "{name}：其中 {n} 项检查不通过。请打开“缺口端”选项卡。"
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}：其中 {n} 项检查不通过。请打开“牛腿”选项卡。"
+  },
   "rc.chk.placed-hit": "已放置详图的 {n} 根钢筋与构件自身的钢筋相交。它们不会移动。",
   "rc.chk.placed-clear": "{name} 的钢筋净距为 {found} mm；应至少为 {min} mm。",
   "rc.chk.seat-width": "此牛腿上的梁宽为 {bw} mm；支承垫块仅宽 {bb} mm。",
@@ -3958,12 +3964,16 @@
   "rc.lapdrag.layer.done": "{layer}：所有钢筋的搭接均已移至 {at} mm。",
   "rc.chk.setout-no-fit": "{role}{zone}：{n} 根间距 {s} mm 的钢筋无法放入 {length} mm（仅能放下 {fit} 根）；改用输入的间距",
   "rc.chk.setout-no-gap": "{role}{zone}：{g} mm 的净距无法在 {length} mm 内容纳两根 {db} mm 钢筋；改用输入的间距",
-  "rc.chk.setout-few": "{role}{zone}：{n} 根钢筋少于所需的 {min} 根；改用输入的间距",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}：{n} 根钢筋少于所需的 {min} 根；改用输入的间距"
+  },
   "rc.chk.setout-rule": "{role}{zone}：无法读取排布规则；改用输入的间距",
   "rc.chk.setout-length": "{role}{zone}：没有放置钢筋的空间；改用输入的间距",
   "rc.chk.setout-beam-no-fit": "{role}：{n}根钢筋按{s} mm间距布置，无法放入{length} mm（仅能容纳{fit}根）；保留所输入的根数。",
   "rc.chk.setout-beam-no-gap": "{role}：{g} mm 的净距不足以在{length} mm内容纳两根{db} mm钢筋；保留所输入的根数。",
-  "rc.chk.setout-beam-few": "{role}：{n}根少于所需的{min}根；保留所输入的根数。",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}：{n}根少于所需的{min}根；保留所输入的根数。"
+  },
   "rc.chk.setout-beam-length": "{role}：箍筋之间没有放置该规则的空间；保留所输入的根数。",
   "rc.chk.mesh-many": "网片，{layer}：网片数量超过布置可容纳的数量；其余未布置",
   "rc.chk.mesh-replaces": "网片，{layer}：网片代替本层钢筋，因此该处不设钢筋",
@@ -5050,7 +5060,9 @@
   "shopdwg.points": "轮廓点",
   "shopdwg.points.no": "序号",
   "shopdwg.points.r": "半径",
-  "shopdwg.points.more": "另有{n}个点：请见NC或DXF文件。",
+  "shopdwg.points.more": {
+    "other": "另有{n}个点：请见NC或DXF文件。"
+  },
   "shopdwg.hole.at": "Ø{d}，X {x}，Y {y}",
   "shopdwg.area": "表面面积 {area} m²，切割边长 {cut} mm",
   "shopdwg.origin": "X和Y以钢板外接框左下角为原点。",

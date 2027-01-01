@@ -913,7 +913,9 @@
   "sheet.holes": {
     "other": "{mark}-এ {n}টি ছিদ্র Ø{d}।"
   },
-  "sheet.holes.each": "প্রতিটি {mark}-এ {n}টি ছিদ্র Ø{d}।",
+  "sheet.holes.each": {
+    "other": "প্রতিটি {mark}-এ {n}টি ছিদ্র Ø{d}।"
+  },
   "sheet.dims-from": "অ্যাসেম্বলির শুরু থেকে মাত্রা (সামনের দৃশ্যের বাম প্রান্ত)।",
   "prof.source.param": "প্যারামেট্রিক (মাত্রা থেকে)",
   "prof.source.custom": "কাস্টম প্রোফাইল",
@@ -4024,12 +4026,16 @@
   "rc.lapdrag.layer.done": "{layer}: প্রতিটি বার এখন {at} mm-এ সরানো ল্যাপ নিয়ে জোড়া লাগে।",
   "rc.chk.setout-no-fit": "{role}{zone}: {length} mm-এ {n}টি বার {s} mm ব্যবধানে বসে না (শুধু {fit}টি বসে); বদলে নির্দিষ্ট ব্যবধান ব্যবহার করা হয়েছে",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm ফাঁকা ব্যবধানে {length} mm-এ দুটি {db} mm বারের জায়গা নেই; বদলে নির্দিষ্ট ব্যবধান ব্যবহার করা হয়েছে",
-  "rc.chk.setout-few": "{role}{zone}: {n}টি বার, যা প্রয়োজনীয় {min}টির কম; বদলে নির্দিষ্ট ব্যবধান ব্যবহার করা হয়েছে",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n}টি বার, যা প্রয়োজনীয় {min}টির কম; বদলে নির্দিষ্ট ব্যবধান ব্যবহার করা হয়েছে"
+  },
   "rc.chk.setout-rule": "{role}{zone}: সাজানোর নিয়ম পড়া যায়নি; বদলে নির্দিষ্ট ব্যবধান ব্যবহার করা হয়েছে",
   "rc.chk.setout-length": "{role}{zone}: বারের জায়গা নেই; বদলে নির্দিষ্ট ব্যবধান ব্যবহার করা হয়েছে",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm ব্যবধানে {n}টি বার {length} mm-এ ধরে না (মাত্র {fit}টি ধরে); টাইপ করা বারের সংখ্যা রাখা হয়েছে",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm পরিষ্কার ফাঁক {length} mm-এ দুটি {db} mm বারের জায়গা দেয় না; টাইপ করা বারের সংখ্যা রাখা হয়েছে",
-  "rc.chk.setout-beam-few": "{role}: {n}টি বার প্রয়োজনীয় {min}-এর চেয়ে কম; টাইপ করা বারের সংখ্যা রাখা হয়েছে",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n}টি বার প্রয়োজনীয় {min}-এর চেয়ে কম; টাইপ করা বারের সংখ্যা রাখা হয়েছে"
+  },
   "rc.chk.setout-beam-length": "{role}: স্টিরাপের মাঝে নিয়মের জায়গা নেই; টাইপ করা বারের সংখ্যা রাখা হয়েছে",
   "rc.chk.mesh-many": "মেশ, {layer}: লেআউটে যতগুলো ধরে তার চেয়ে বেশি শিট; বাকিগুলো বসানো হয়নি",
   "rc.chk.mesh-replaces": "মেশ, {layer}: এই স্তরের বারের বদলে মেশ বসে, তাই সেখানে কোনো বার তৈরি হয়নি",
@@ -5125,7 +5131,9 @@
   "shopdwg.points": "রূপরেখার বিন্দু",
   "shopdwg.points.no": "নং।",
   "shopdwg.points.r": "ব্যাসার্ধ",
-  "shopdwg.points.more": "আরও {n}টি বিন্দু: NC বা DXF ফাইল দেখুন।",
+  "shopdwg.points.more": {
+    "other": "আরও {n}টি বিন্দু: NC বা DXF ফাইল দেখুন।"
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y}-এ",
   "shopdwg.area": "মুখের ক্ষেত্রফল {area} m², কাটা প্রান্ত {cut} mm",
   "shopdwg.origin": "X ও Y প্লেটের বাক্সের নিচের বাম কোণ থেকে।",

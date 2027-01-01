@@ -1456,7 +1456,10 @@
     "one": "{n} hole Ø{d} in {mark}.",
     "other": "{n} holes Ø{d} in {mark}."
   },
-  "sheet.holes.each": "{n} holes Ø{d} in each {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} hole Ø{d} in each {mark}.",
+    "other": "{n} holes Ø{d} in each {mark}."
+  },
   "sheet.off-steel": "{mark}: a hole or cope that is not on the steel is left out of this drawing.",
   "hole.slotted": "{d}x{l} slotted",
   "sheet.cope": "{mark}: cope {length} x {depth}, {side} at the {end}.",
@@ -4674,8 +4677,14 @@
   "rc.chk.dap-deep": "The notch ({dn} mm) is as deep as the beam ({h} mm) or deeper.",
   "rc.chk.dap-long": "The nib ({ln} mm) is too long for the beam's span ({span} mm).",
   "rc.chk.corbel-range": "The corbel with its bearing at {z} mm is outside the column's height ({zfrom} to {zto} mm).",
-  "rc.chk.dap-check": "Dapped end {name}: {n} of its checks fail. Open the Dapped ends tab.",
-  "rc.chk.corbel-check": "Corbel {name}: {n} of its checks fail. Open the Corbels tab.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} of its checks fails. Open the Dapped ends tab.",
+    "other": "{name}: {n} of its checks fail. Open the Dapped ends tab."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} of its checks fails. Open the Corbels tab.",
+    "other": "{name}: {n} of its checks fail. Open the Corbels tab."
+  },
   "rc.chk.placed-hit": "{n} bar(s) of the placed detail run into the member's own bars. They are not moved.",
   "rc.chk.placed-clear": "The bars of {name} are {found} mm apart in the clear; at least {min} mm is expected.",
   "rc.chk.seat-width": "The beam on this corbel is {bw} mm wide; the bearing pad is only {bb} mm wide.",
@@ -4824,12 +4833,18 @@
   "rc.lapdrag.layer.done": "{layer}: every bar now laps with the lap moved to {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} bars at {s} mm do not fit in {length} mm (only {fit} fit); the typed spacing is used instead",
   "rc.chk.setout-no-gap": "{role}{zone}: a clear gap of {g} mm leaves no room for two {db} mm bars in {length} mm; the typed spacing is used instead",
-  "rc.chk.setout-few": "{role}{zone}: {n} bars is fewer than the {min} needed; the typed spacing is used instead",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} bar is fewer than the {min} needed; the typed spacing is used instead",
+    "other": "{role}{zone}: {n} bars is fewer than the {min} needed; the typed spacing is used instead"
+  },
   "rc.chk.setout-rule": "{role}{zone}: the set-out rule could not be read; the typed spacing is used instead",
   "rc.chk.setout-length": "{role}{zone}: no room for the bars; the typed spacing is used instead",
   "rc.chk.setout-beam-no-fit": "{role}: {n} bars at {s} mm do not fit in {length} mm (only {fit} fit); the typed number of bars is kept",
   "rc.chk.setout-beam-no-gap": "{role}: a clear gap of {g} mm leaves no room for two {db} mm bars in {length} mm; the typed number of bars is kept",
-  "rc.chk.setout-beam-few": "{role}: {n} bars is fewer than the {min} needed; the typed number of bars is kept",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} bar is fewer than the {min} needed; the typed number of bars is kept",
+    "other": "{role}: {n} bars is fewer than the {min} needed; the typed number of bars is kept"
+  },
   "rc.chk.setout-beam-length": "{role}: no room for the rule between the stirrups; the typed number of bars is kept",
   "rc.chk.mesh-many": "Mesh, {layer}: more sheets than the layout can hold; the rest are not laid",
   "rc.chk.mesh-replaces": "Mesh, {layer}: the mesh stands in for the bars of this layer, so no bars are made there",
@@ -5954,7 +5969,10 @@
   "shopdwg.points": "Outline points",
   "shopdwg.points.no": "No.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "{n} more points: see the NC or DXF file.",
+  "shopdwg.points.more": {
+    "one": "{n} more point: see the NC or DXF file.",
+    "other": "{n} more points: see the NC or DXF file."
+  },
   "shopdwg.hole.at": "Ø{d} at X {x}, Y {y}",
   "shopdwg.area": "Face area {area} m², cut edge {cut} mm",
   "shopdwg.origin": "X and Y from the lower left corner of the plate's box.",

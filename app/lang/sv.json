@@ -914,7 +914,9 @@
   "sheet.holes": {
     "other": "{n} hål Ø{d} i {mark}."
   },
-  "sheet.holes.each": "{n} hål Ø{d} i varje {mark}.",
+  "sheet.holes.each": {
+    "other": "{n} hål Ø{d} i varje {mark}."
+  },
   "sheet.dims-from": "Mått från sammanställningens början (vänstra änden av framvyn).",
   "prof.source.param": "Parametrisk (från sina mått)",
   "prof.source.custom": "Egen profil",
@@ -3927,8 +3929,12 @@
   "rc.chk.dap-deep": "Urtaget ({dn} mm) är lika djupt som balken ({h} mm) eller djupare.",
   "rc.chk.dap-long": "Konsolen ({ln} mm) är för lång för balkens spann ({span} mm).",
   "rc.chk.corbel-range": "Konsolen med upplag på {z} mm ligger utanför pelarens höjd ({zfrom} till {zto} mm).",
-  "rc.chk.dap-check": "Urtagen ände {name}: {n} av dess kontroller underkänns. Öppna fliken Urtagna ändar.",
-  "rc.chk.corbel-check": "Konsol {name}: {n} av dess kontroller underkänns. Öppna fliken Konsoler.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} av dess kontroller underkänns. Öppna fliken Urtagna ändar."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} av dess kontroller underkänns. Öppna fliken Konsoler."
+  },
   "rc.chk.placed-hit": "{n} järn i den placerade detaljen går in i elementets egna järn. De flyttas inte.",
   "rc.chk.placed-clear": "Järnen i {name} ligger {found} mm från varandra i det fria; minst {min} mm förväntas.",
   "rc.chk.seat-width": "Balken på denna konsol är {bw} mm bred; upplagsdynan är bara {bb} mm bred.",
@@ -4077,12 +4083,17 @@
   "rc.lapdrag.layer.done": "{layer}: alla järn skarvas nu med skarven flyttad till {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} stänger vid {s} mm ryms inte i {length} mm (bara {fit} ryms); det angivna avståndet används i stället",
   "rc.chk.setout-no-gap": "{role}{zone}: ett fritt mellanrum på {g} mm lämnar inget utrymme för två stänger på {db} mm i {length} mm; det angivna avståndet används i stället",
-  "rc.chk.setout-few": "{role}{zone}: {n} stänger är färre än de {min} som behövs; det angivna avståndet används i stället",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} stång är färre än de {min} som behövs; det angivna avståndet används i stället",
+    "other": "{role}{zone}: {n} stänger är färre än de {min} som behövs; det angivna avståndet används i stället"
+  },
   "rc.chk.setout-rule": "{role}{zone}: fördelningsregeln kunde inte läsas; det angivna avståndet används i stället",
   "rc.chk.setout-length": "{role}{zone}: inget utrymme för stängerna; det angivna avståndet används i stället",
   "rc.chk.setout-beam-no-fit": "{role}: {n} järn med {s} mm avstånd ryms inte i {length} mm (bara {fit} ryms); det angivna antalet järn behålls",
   "rc.chk.setout-beam-no-gap": "{role}: ett fritt gap på {g} mm ger inte plats för två {db} mm järn i {length} mm; det angivna antalet järn behålls",
-  "rc.chk.setout-beam-few": "{role}: {n} järn är färre än de {min} som behövs; det angivna antalet järn behålls",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} järn är färre än de {min} som behövs; det angivna antalet järn behålls"
+  },
   "rc.chk.setout-beam-length": "{role}: ingen plats för regeln mellan byglarna; det angivna antalet järn behålls",
   "rc.chk.mesh-many": "Nät, {layer}: fler plattor än layouten rymmer; resten läggs inte",
   "rc.chk.mesh-replaces": "Nät, {layer}: nätet ersätter stängerna i det här lagret, så inga stänger görs där",
@@ -5177,7 +5188,10 @@
   "shopdwg.points": "Konturpunkter",
   "shopdwg.points.no": "Nr",
   "shopdwg.points.r": "Radie",
-  "shopdwg.points.more": "{n} punkter till: se NC- eller DXF-filen.",
+  "shopdwg.points.more": {
+    "one": "{n} punkt till: se NC- eller DXF-filen.",
+    "other": "{n} punkter till: se NC- eller DXF-filen."
+  },
   "shopdwg.hole.at": "Ø{d} vid X {x}, Y {y}",
   "shopdwg.area": "Ytarea {area} m², skärkant {cut} mm",
   "shopdwg.origin": "X och Y från plåtens nedre vänstra hörn i dess box.",

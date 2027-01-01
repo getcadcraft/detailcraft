@@ -949,7 +949,9 @@
   "sheet.holes": {
     "other": "{n} rupa Ø{d} u {mark}."
   },
-  "sheet.holes.each": "{n} rupa Ø{d} u svakom elementu {mark}.",
+  "sheet.holes.each": {
+    "other": "{n} rupa Ø{d} u svakom elementu {mark}."
+  },
   "sheet.dims-from": "Kote se mjere od početka sklopa (lijevog kraja prednjeg pogleda).",
   "prof.source.param": "Parametarski (prema dimenzijama)",
   "prof.source.custom": "Prilagođeni profil",
@@ -4141,12 +4143,18 @@
   "rc.lapdrag.layer.done": "{layer}: sve šipke sada imaju preklop pomjeren na {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} šipki na {s} mm ne stane u {length} mm (stane samo {fit}); umjesto toga koristi se upisani razmak",
   "rc.chk.setout-no-gap": "{role}{zone}: slobodni razmak od {g} mm ne ostavlja mjesta za dvije šipke od {db} mm u {length} mm; umjesto toga koristi se upisani razmak",
-  "rc.chk.setout-few": "{role}{zone}: {n} šipki je manje od potrebnih {min}; umjesto toga koristi se upisani razmak",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} šipka je manje od potrebnih {min}; umjesto toga koristi se upisani razmak",
+    "other": "{role}{zone}: {n} šipki je manje od potrebnih {min}; umjesto toga koristi se upisani razmak"
+  },
   "rc.chk.setout-rule": "{role}{zone}: pravilo rasporeda nije moglo biti pročitano; umjesto toga koristi se upisani razmak",
   "rc.chk.setout-length": "{role}{zone}: nema mjesta za šipke; umjesto toga koristi se upisani razmak",
   "rc.chk.setout-beam-no-fit": "{role}: {n} šipki na {s} mm ne stane u {length} mm (stane samo {fit}); upisan broj šipki je zadržan",
   "rc.chk.setout-beam-no-gap": "{role}: čist razmak od {g} mm ne ostavlja mjesta za dvije šipke od {db} mm u {length} mm; upisan broj šipki je zadržan",
-  "rc.chk.setout-beam-few": "{role}: {n} šipki je manje od potrebnih {min}; upisan broj šipki je zadržan",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} šipka je manje od potrebnih {min}; upisan broj šipki je zadržan",
+    "other": "{role}: {n} šipki je manje od potrebnih {min}; upisan broj šipki je zadržan"
+  },
   "rc.chk.setout-beam-length": "{role}: nema mjesta za pravilo između uzengija; upisan broj šipki je zadržan",
   "rc.chk.mesh-many": "Mreža, {layer}: više listova nego što raspored može primiti; ostali nisu položeni",
   "rc.chk.mesh-replaces": "Mreža, {layer}: mreža zamjenjuje šipke ovog sloja, pa se ovdje ne prave šipke",
@@ -5250,7 +5258,10 @@
   "shopdwg.points": "Tačke obrisa",
   "shopdwg.points.no": "Br.",
   "shopdwg.points.r": "Poluprečnik",
-  "shopdwg.points.more": "Još {n} tačaka: vidi NC ili DXF datoteku.",
+  "shopdwg.points.more": {
+    "one": "Još {n} tačka: vidi NC ili DXF datoteku.",
+    "other": "Još {n} tačaka: vidi NC ili DXF datoteku."
+  },
   "shopdwg.hole.at": "Ø{d} na X {x}, Y {y}",
   "shopdwg.area": "Površina lica {area} m², rezna ivica {cut} mm",
   "shopdwg.origin": "X i Y od donjeg lijevog ugla okvira lima.",

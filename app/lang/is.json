@@ -913,7 +913,9 @@
   "sheet.holes": {
     "other": "Gat: {n} stk. Ø{d} í {mark}."
   },
-  "sheet.holes.each": "Gat: {n} stk. Ø{d} í hverjum {mark}.",
+  "sheet.holes.each": {
+    "other": "Gat: {n} stk. Ø{d} í hverjum {mark}."
+  },
   "sheet.dims-from": "Mál frá upphafi samsetningar (vinstri endi framsýnar).",
   "prof.source.param": "Parametrískt (út frá málum þess)",
   "prof.source.custom": "Sérsniðið snið",
@@ -3929,8 +3931,12 @@
   "rc.chk.dap-deep": "Skurðurinn ({dn} mm) er jafn djúpur bitanum ({h} mm) eða dýpri.",
   "rc.chk.dap-long": "Tanginn ({ln} mm) er of langur fyrir spann bitans ({span} mm).",
   "rc.chk.corbel-range": "Konsólan með undirlögn í {z} mm er utan hæðar súlunnar ({zfrom} til {zto} mm).",
-  "rc.chk.dap-check": "Útskorinn endi {name}: {n} af athugunum hans falla. Opnaðu flipann Útskornir endar.",
-  "rc.chk.corbel-check": "Konsóla {name}: {n} af athugunum hennar falla. Opnaðu flipann Konsólur.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} af athugunum hans falla. Opnaðu flipann Útskornir endar."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} af athugunum hennar falla. Opnaðu flipann Konsólur."
+  },
   "rc.chk.placed-hit": "{n} stöng/stangir í settu smáatriði rekast á eigin stangir hlutans. Þær eru ekki færðar.",
   "rc.chk.placed-clear": "Stangir {name} eru {found} mm frá hvor annarri í lausu; að minnsta kosti {min} mm er krafist.",
   "rc.chk.seat-width": "Bitinn á þessari konsólu er {bw} mm breiður; undirlagspúðinn er aðeins {bb} mm breiður.",
@@ -4076,12 +4082,16 @@
   "rc.lapdrag.layer.done": "{layer}: allar stangir skarast nú með skörun færðri í {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} stangir með {s} mm bili passa ekki í {length} mm (aðeins {fit} passa); slegna bilið er notað í staðinn",
   "rc.chk.setout-no-gap": "{role}{zone}: frjálst bil {g} mm skilur ekkert pláss fyrir tvær {db} mm stangir í {length} mm; slegna bilið er notað í staðinn",
-  "rc.chk.setout-few": "{role}{zone}: {n} stangir eru færri en {min} sem þarf; slegna bilið er notað í staðinn",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} stangir eru færri en {min} sem þarf; slegna bilið er notað í staðinn"
+  },
   "rc.chk.setout-rule": "{role}{zone}: ekki var hægt að lesa reglu um röðun; slegna bilið er notað í staðinn",
   "rc.chk.setout-length": "{role}{zone}: ekkert pláss fyrir stangirnar; slegna bilið er notað í staðinn",
   "rc.chk.setout-beam-no-fit": "{role}: {n} stangir með {s} mm bili passa ekki í {length} mm (aðeins {fit} passa); slegni fjöldi stanga er varðveittur",
   "rc.chk.setout-beam-no-gap": "{role}: tómt bil upp á {g} mm skilur ekkert rými fyrir tvær {db} mm stangir í {length} mm; slegni fjöldi stanga er varðveittur",
-  "rc.chk.setout-beam-few": "{role}: {n} stangir eru færri en {min} sem þarf; slegni fjöldi stanga er varðveittur",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} stangir eru færri en {min} sem þarf; slegni fjöldi stanga er varðveittur"
+  },
   "rc.chk.setout-beam-length": "{role}: ekkert rými fyrir regluna milli bandanna; slegni fjöldi stanga er varðveittur",
   "rc.chk.mesh-many": "Net, {layer}: fleiri blöð en uppsetningin rúmar; afgangurinn er ekki lagður",
   "rc.chk.mesh-replaces": "Net, {layer}: netið kemur í stað stanganna í þessu lagi, svo þar eru engar stangir gerðar",
@@ -5177,7 +5187,9 @@
   "shopdwg.points": "Punktar útlínu",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Radíus",
-  "shopdwg.points.more": "{n} punktar til viðbótar: sjá NC- eða DXF-skrána.",
+  "shopdwg.points.more": {
+    "other": "{n} punktar til viðbótar: sjá NC- eða DXF-skrána."
+  },
   "shopdwg.hole.at": "Ø{d} við X {x}, Y {y}",
   "shopdwg.area": "Flatarmál flatar {area} m², skurðbrún {cut} mm",
   "shopdwg.origin": "X og Y frá neðra vinstra horni kassa plötunnar.",

@@ -915,7 +915,10 @@
     "one": "{n} foro Ø{d} in {mark}.",
     "other": "{n} fori Ø{d} in {mark}."
   },
-  "sheet.holes.each": "{n} fori Ø{d} in ciascun {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} foro Ø{d} in ciascun {mark}.",
+    "other": "{n} fori Ø{d} in ciascun {mark}."
+  },
   "sheet.dims-from": "Quote dall'inizio dell'assieme (l'estremità sinistra della vista anteriore).",
   "prof.source.param": "Parametrico (dalle sue dimensioni)",
   "prof.source.custom": "Profilo personalizzato",
@@ -3929,8 +3932,14 @@
   "rc.chk.dap-deep": "L'intaglio ({dn} mm) è alto quanto la trave ({h} mm) o più.",
   "rc.chk.dap-long": "Il dente ({ln} mm) è troppo lungo per la luce della trave ({span} mm).",
   "rc.chk.corbel-range": "La mensola con appoggio a {z} mm è fuori dall'altezza del pilastro ({zfrom} a {zto} mm).",
-  "rc.chk.dap-check": "Testata ribassata {name}: {n} delle sue verifiche non sono superate. Aprire la scheda Testate ribassate.",
-  "rc.chk.corbel-check": "Mensola {name}: {n} delle sue verifiche non sono superate. Aprire la scheda Mensole.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} delle sue verifiche non è superata. Aprire la scheda Testate ribassate.",
+    "other": "{name}: {n} delle sue verifiche non sono superate. Aprire la scheda Testate ribassate."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} delle sue verifiche non è superata. Aprire la scheda Mensole.",
+    "other": "{name}: {n} delle sue verifiche non sono superate. Aprire la scheda Mensole."
+  },
   "rc.chk.placed-hit": "{n} barra/e del dettaglio posizionato entrano nelle barre dell'elemento stesso. Non vengono spostate.",
   "rc.chk.placed-clear": "Le barre di {name} distano {found} mm libere; ne sono attesi almeno {min} mm.",
   "rc.chk.seat-width": "La trave su questa mensola è larga {bw} mm; il cuscinetto d'appoggio è largo solo {bb} mm.",
@@ -4077,12 +4086,18 @@
   "rc.lapdrag.layer.done": "{layer}: ogni barra ora si sovrappone con la sovrapposizione spostata a {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} ferri a {s} mm non entrano in {length} mm (ne entrano solo {fit}); si usa l'interasse digitato",
   "rc.chk.setout-no-gap": "{role}{zone}: uno spazio libero di {g} mm non lascia posto per due ferri di {db} mm in {length} mm; si usa l'interasse digitato",
-  "rc.chk.setout-few": "{role}{zone}: {n} ferri sono meno dei {min} necessari; si usa l'interasse digitato",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} ferro è meno dei {min} necessari; si usa l'interasse digitato",
+    "other": "{role}{zone}: {n} ferri sono meno dei {min} necessari; si usa l'interasse digitato"
+  },
   "rc.chk.setout-rule": "{role}{zone}: la regola di tracciamento non è stata letta; si usa l'interasse digitato",
   "rc.chk.setout-length": "{role}{zone}: non c'è spazio per i ferri; si usa l'interasse digitato",
   "rc.chk.setout-beam-no-fit": "{role}: {n} barre a {s} mm non entrano in {length} mm (ne entrano solo {fit}); il numero digitato di barre è mantenuto",
   "rc.chk.setout-beam-no-gap": "{role}: un vuoto libero di {g} mm non lascia spazio per due barre da {db} mm in {length} mm; il numero digitato di barre è mantenuto",
-  "rc.chk.setout-beam-few": "{role}: {n} barre sono meno delle {min} necessarie; il numero digitato di barre è mantenuto",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} barra è meno delle {min} necessarie; il numero digitato di barre è mantenuto",
+    "other": "{role}: {n} barre sono meno delle {min} necessarie; il numero digitato di barre è mantenuto"
+  },
   "rc.chk.setout-beam-length": "{role}: non c'è spazio per la regola tra le staffe; il numero digitato di barre è mantenuto",
   "rc.chk.mesh-many": "Mesh, {layer}: più pannelli di quanti il disegno ne possa contenere; i restanti non sono posati",
   "rc.chk.mesh-replaces": "Mesh, {layer}: la mesh sostituisce i ferri di questo strato, quindi non vengono creati ferri lì",
@@ -5177,7 +5192,10 @@
   "shopdwg.points": "Punti del contorno",
   "shopdwg.points.no": "N.",
   "shopdwg.points.r": "Raggio",
-  "shopdwg.points.more": "altri {n} punti: vedere il file NC o DXF.",
+  "shopdwg.points.more": {
+    "one": "altro {n} punto: vedere il file NC o DXF.",
+    "other": "altri {n} punti: vedere il file NC o DXF."
+  },
   "shopdwg.hole.at": "Ø{d} in X {x}, Y {y}",
   "shopdwg.area": "Area della faccia {area} m², spigolo di taglio {cut} mm",
   "shopdwg.origin": "X e Y dall'angolo in basso a sinistra del riquadro della piastra.",
