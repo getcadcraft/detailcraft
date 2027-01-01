@@ -53,6 +53,8 @@ import { shopRefusal } from './shop.js';
 import { cleanFields, officeTyped, officeFill, OFFICE_BOXES } from './office.js';   // the office's name, address lines and drawn by (title blocks)
 import { cleanLabels, blockFields } from './title-fields.js';   // the model's own title block fields
 import { mountTitleFields } from './title-fields-ui.js';
+import { mountProfileEdit } from './profile-edit-ui.js';
+import { sameProfile } from './profiles.js';
 import { toPdf } from './pdf.js';
 import { sampleModel } from './sample.js';
 import { PAPER_KEYS, paperLabel, DEFAULT_PAPER, isPaperKey, customKey, paperOf } from './paper.js';
@@ -173,17 +175,18 @@ async function start(root) {
   ST.mine = readMine();
   const writeMine = () => { try { localStorage.setItem(MY_KEY, JSON.stringify(ST.mine)); return true; } catch { print(tr('app.mine.nosave')); return false; } };
   const freshState = () => { const s = starterState(tr('app.model.untitled')); s.profiles = ST.mine.map((p) => ({ ...p })); return s; };
-  /** Keeps a profile in My profiles; false (and a message) when another one already has its name. */
-  function keepProfile(p) {
+  const isKept = (p) => ST.mine.some((x) => sameProfile(x, p));
+  /** Keeps a profile in My profiles, in the place of `was` when the list has that one; false (and a message) when another one already has its name. */
+  function keepProfile(p, was = null) {
     const r = cleanCustom(p);
     if (!r.ok) { print(r.error); return false; }
-    const old = ST.mine.find((x) => x.name.toUpperCase() === r.profile.name.toUpperCase());
+    const rest = was ? ST.mine.filter((x) => !sameProfile(x, was)) : ST.mine, old = rest.find((x) => x.name.toUpperCase() === r.profile.name.toUpperCase());
     if (old) {
       if (JSON.stringify(old) === JSON.stringify(r.profile)) return true;
       print(tr('app.mine.taken', { name: r.profile.name })); return false;
     }
-    if (ST.mine.length >= 200) { print(tr('app.mine.full')); return false; }
-    ST.mine = [...ST.mine, r.profile];
+    if (rest.length >= 200) { print(tr('app.mine.full')); return false; }
+    ST.mine = [...rest, r.profile];
     return writeMine();
   }
 
@@ -1048,10 +1051,10 @@ async function start(root) {
     if (!ui.levelForm.contains(focused)) renderLevels(s.levels);
     if (!ui.phases.contains(focused)) renderPhases();
     syncViewSelects();
-    const kept = (p) => ST.mine.some((x) => x.name.toUpperCase() === p.name.toUpperCase());
+    ST.profileEdit?.render();
     ui.customList.replaceChildren(...s.profiles.map((p) => el('li', {}, el('span', { className: 'dc-ellip' }, p.name + ' · ' + kindName(p.kind)),
-      kept(p) ? el('span', { className: 'dc-muted' }, tr('app.mine.kept'))
-        : el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => { if (keepProfile(p)) { print(tr('app.mine.added', { name: p.name })); refresh(); } } }, tr('app.mine.keep')))));
+      isKept(p) ? el('span', { className: 'dc-muted' }, tr('app.mine.kept'))
+        : el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => { if (keepProfile(p)) { print(tr('app.mine.added', { name: p.name })); refresh(); } } }, tr('app.mine.keep')), ST.profileEdit?.row(p))));
     ui.myList.replaceChildren(...ST.mine.map((p) => el('li', {}, el('span', { className: 'dc-ellip' }, p.name + ' · ' + kindName(p.kind)),
       el('span', { className: 'dc-row' },
         s.profiles.some((x) => x.name.toUpperCase() === p.name.toUpperCase()) ? '' : el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => { if (edit(tr('app.undo.add-profile', { name: p.name }), (tx) => tx.addProfile(p))) print(tr('app.mine.used', { name: p.name })); } }, tr('app.mine.use')),
@@ -1175,12 +1178,15 @@ async function start(root) {
     e.preventDefault();
     const p = { name: ui.pname.value, kind: ui.pkind.value };
     for (const i of ui.pdims.querySelectorAll('[data-pdim]')) p[i.dataset.pdim] = i.value === '' ? NaN : Number(i.value);
+    if (ST.profileEdit.save(p)) return;
     if (edit(tr('app.undo.add-profile', { name: p.name }), (tx) => tx.addProfile(p))) {
       const name = p.name.trim();
       print(tr('app.profile.added', { name }) + (ui.pkeep.checked && keepProfile(p) ? ' ' + tr('app.mine.added', { name }) : ''));
       ui.pname.value = ''; refresh();
     }
   });
+  ST.profileEdit = mountProfileEdit({ ui, model: () => ST.model, edit, print, renderDims: renderProfileDims, redraw: () => renderLeft(), kept: isKept, keep: keepProfile, select: (refs) => { setTool('select'); setSelection(refs); },
+    tools: () => [...['beam', 'column', 'brace'].map((k) => [opts[k], { profile: STEEL[ST.settings.steel][k][0] }]), [opts.stair, STAIR_DEFAULTS], [opts.steelStair, genDefaults()]] });
 
   // ---- properties panel ----
 

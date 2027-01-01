@@ -3,7 +3,7 @@ title: Place plates and add custom profiles
 summary: Place loose plates by thickness and width, and define your own I, channel, angle, tube or flat bar sections.
 section: tasks
 order: 50
-keywords: plate, flat, custom profile, user profile, parametric, section, shape, cross section, pl
+keywords: plate, flat, custom profile, user profile, edit profile, change profile, rename profile, remove profile, wrong size, parametric, section, shape, cross section, pl
 ---
 
 ## Place a plate
@@ -68,7 +68,21 @@ DetailCraft checks that the shape can exist. You will see messages such as "The 
 - Custom flat bars behave as plates.
 - Custom channels and tubes take holes; angles and round tubes do not yet.
 
-You cannot edit or remove a custom profile from a model once it is added (use {{key:Mod+Z}} straight away if you made a mistake). Give a corrected one a new name.
+### Change or remove a custom profile
+
+The model's own profiles are listed under the form, each with its buttons.
+
+- {{ui:Edit}} puts the name and the sizes back in the form. Correct them and choose {{ui:Save changes}}, or {{ui:Cancel}} to leave the profile as it was. It is one undo step.
+- Every member, stair and plant steel record with that profile follows at once, also when you give it another name. Weights, cuts and connections are worked out again, and {{ui:Problems}} lists what no longer fits.
+- The sizes are checked as for a new profile. The shape can be changed only while nothing uses the profile; otherwise add a new profile and give it to the members.
+- Drawings you have issued show as changed, with revision clouds round the parts that have the profile. Marks that were issued stay with their parts.
+- {{ui:Select}}, there when something uses the profile, selects the members and stairs that do. Plant steel is named by its number (w5, for example): open it from {{ui:Place}} › {{ui:Plant steel}}.
+- {{ui:Remove}} takes out a profile that nothing uses. For any other, the status bar says how many members, stairs and plant steel records use it, and it stays.
+- The profile of a locked member, or of a part welded to one, does not change until you unlock it.
+- With {{ui:Keep in My profiles}} ticked when you save, the corrected profile also takes the place of the old one in My profiles. Other models keep the one they have.
+- Members copied before you gave their profile another name bring the old profile along when you paste them.
+- A framing panel makes profiles of its own (TIM… and LGS…). If you change the sizes of one, the panel is not placed again until you give your changed profile another name.
+- In a live session, when two people change the same profile at once, or one removes or renames it while the other places a member with it, the second edit is taken back and that person is told.
 
 ## Keep a profile for new models
 

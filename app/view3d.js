@@ -732,8 +732,9 @@ export class View3D {
   partEntry(p) {
     if (!this.geoCache) this.geoCache = new Map();
     const pr = p.profile, loops = pr.loops;
-    // the profile is told apart by its name and its measured shape (a model's own profile may share a catalog name): width, depth, area and the outline's size
-    const key = pr.name + '|' + pr.width + '|' + pr.depth + '|' + pr.area + '|' + loops.length + '|' + loops.reduce((n, l) => n + l.length, 0) + '|' + Math.round(p.length * 1000)
+    // the profile is told apart by its name and its measured shape (a model's own profile may share a catalog name, and its sizes can change): width, depth, area, flange
+    // (a web and a flange that change places can leave the area as it was) and the outline's size
+    const key = pr.name + '|' + pr.width + '|' + pr.depth + '|' + pr.area + '|' + (pr.tf || 0) + '|' + loops.length + '|' + loops.reduce((n, l) => n + l.length, 0) + '|' + Math.round(p.length * 1000)
       + '|' + (p.cuts.length ? JSON.stringify(p.cuts) : '') + '|' + (p.endCuts ? JSON.stringify(p.endCuts) : '') + (p.outline ? '|' + JSON.stringify(p.outline) : '') + (p.curve ? '|c' + JSON.stringify(p.curve) : '') + (p.bends ? '|f' + JSON.stringify(p.bends.list) : '');
     let ent = this.geoCache.get(key);
     if (!ent) {

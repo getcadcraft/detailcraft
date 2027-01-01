@@ -20,7 +20,6 @@ DetailCraft es una versión temprana. Esta página enumera lo que todavía no ha
 | Con un corte en boca de pescado: la perforación en el tubo de apoyo, un bisel, un archivo NC, la forma del corte en el archivo IFC, un tubo redondo sobre uno rectangular | El corte en boca de pescado y su plantilla a tamaño real ([Extremos cortados a plomo, en ángulo o para apoyar en un tubo](topic:end-cuts#saddle-cut-on-a-round-tube)) |
 | Placas dobladas en la revisión de choques; doblar una placa con contorno propio; dobleces a lo largo | Doblar una placa rectangular a lo ancho en {{ui:Propiedades}} ([Doblar una placa](topic:plates-and-profiles#bend-a-plate)) |
 | Planos y listas en pies y pulgadas; ejes, niveles y perfiles personalizados escritos en pies y pulgadas | Van en milímetros (25.4 por pulgada). Casi todas las demás longitudes se pueden escribir en pies y pulgadas ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)) |
-| Editar o quitar un perfil personalizado | Agregue un perfil corregido con un nombre nuevo |
 
 ## Escaleras
 

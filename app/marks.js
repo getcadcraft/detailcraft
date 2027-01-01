@@ -33,6 +33,7 @@ import { claimKept, printOf, footingForm } from './kept-marks.js';
 import { t } from './i18n.js';
 import { lenText, sizeText, plateText, weightText, headText } from './sheet-units.js';   // detailcraft#46
 import { straight, cutLength, alongPart } from './curve.js';
+import { sizesSaid } from './profiles.js';
 
 const PART_PREFIX = { beam: 'b', column: 'c', brace: 'br', stringer: 'st', plate: 'p', angle: 'a', hr: 'hr', ld: 'ld' };   // 0.13 FX.745: hr guard rails, ld ladders (a part's `markAs`)
 const ASM_PREFIX = { beam: 'B', column: 'C', brace: 'BR', stringer: 'ST', plate: 'P', angle: 'A', hr: 'HR', ld: 'LD' };
@@ -181,7 +182,7 @@ function partSig(p, v, tol) {
   const holes = q.holes.map((h) => turnHole(h, v, L)).map((h) => [h.face, r(h.x, tol), r(h.y, tol), r(h.d, 0.1), ...coneForm(h.cone), ...slotForm(h, (v) => r(v, tol))]).sort(cmpArr);
   const cuts = q.cuts.map((c) => turnCut(c, v)).map((c) => [c.kind, c.end, c.side, r(c.length, tol), r(c.depth, tol), ...(c.r > 0 ? [r(c.r, tol)] : []), ...(c.depthIn > 0 ? ['i', r(c.depthIn, tol)] : [])]).sort(cmpArr);
   const ends = endTrims(q, v, tol), preps = turnPreps(p, v);
-  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(preps.length ? [{ preps }] : []), ...weldCuts(p, v), ...(mt(p) !== p.type ? [mt(p)] : []), ...(p.curve ? [{ roll: turnRoll(p, v, tol) }] : []), ...(p.bends ? [{ bends: turnBends(p, v, tol) }] : [])]);
+  return JSON.stringify([p.type === 'plate' ? 'plate' : p.type, p.profileName.toUpperCase(), p.material.toUpperCase(), r(L, tol), holes, cuts, ...(ends ? [ends] : []), ...(preps.length ? [{ preps }] : []), ...weldCuts(p, v), ...(mt(p) !== p.type ? [mt(p)] : []), ...(p.curve ? [{ roll: turnRoll(p, v, tol) }] : []), ...(p.bends ? [{ bends: turnBends(p, v, tol) }] : []), ...sizesSaid(p.profile)]);
 }
 /**
  * The turns (named as turnHole, turnCut and turnPoint take them) that lay part p on part q, a piece with the same mark. Both go by way of the
@@ -269,7 +270,7 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     // 0.11 PERF.36: a part's own form depends on these fields only; found again by their text after an edit elsewhere
     const had = PART_SIG.get(p);
     if (had && had.tol === tol) { ownSig.set(p.id, had.best); sigOf.set(p.id, phased ? (p.phase || 1) + '|' + had.best : had.best); continue; }
-    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d, ...(h.cone ? [h.cone] : []), ...slotForm(h)]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : []), ...(p.curve ? [p.curve] : []), ...(p.bends ? [{ bends: p.bends.bends.map((q) => [q.at, q.angle, q.r]) }] : []), ...(p.preps?.length ? [{ preps: p.preps }] : []), ...weldCuts(p)]);
+    const fp = JSON.stringify([p.type, p.profileName, p.profile.kind, p.profile.width, p.profile.depth, p.material, p.length, p.holes.map((h) => [h.face, h.x, h.y, h.d, ...(h.cone ? [h.cone] : []), ...slotForm(h)]), p.cuts, p.endCuts || 0, tol, mt(p), ...(p.outline ? [p.outline] : []), ...(p.curve ? [p.curve] : []), ...(p.bends ? [{ bends: p.bends.bends.map((q) => [q.at, q.angle, q.r]) }] : []), ...(p.preps?.length ? [{ preps: p.preps }] : []), ...weldCuts(p), ...sizesSaid(p.profile)]);
     let best = SIG_CACHE.get(fp);
     if (best === undefined) {
       best = null;

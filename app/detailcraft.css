@@ -102,6 +102,8 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-list, .dc-marks { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .875rem; }
 .dc-list li, .dc-marks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; padding: .2rem 0; border-top: var(--pen-1) solid var(--grid); }
 .dc-list li:first-child, .dc-marks li:first-child { border-top: 0; }
+.dc-list li > .dc-own { grid-column: 1 / -1; margin-top: 0; }   /* the buttons of one of the model's own profiles */
+[data-profile-cancel][hidden] { display: none; }   /* over the display of a button */
 .dc-marks button { font: inherit; text-align: left; background: none; border: 0; padding: .05rem 0; color: var(--ink); cursor: pointer; display: flex; gap: .6rem; min-width: 0; }
 .dc-marks button:hover .dc-mk, .dc-marks button:focus-visible .dc-mk { text-decoration: underline; }
 .dc-marks button:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 1px; }

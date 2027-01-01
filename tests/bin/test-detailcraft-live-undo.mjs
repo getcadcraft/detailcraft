@@ -119,6 +119,24 @@ const prof = (w, i = 0) => w.m.state.members[i].profile, alike = (...ws) => ws.e
   a.m.redo(); go(); a.m.redo(); go();
   ok(b.m.state.members.length === n + 1 && prof(b, n) === 'W18X35' && !a.skipped.length && alike(a, b), 'and both come again', [b.m.state.members.length, a.skipped]);
 }
+for (const ownOk of [false, true]) {   // one of the model's own profiles is one thing: the first to change, rename or remove it is not written over, and the other is told
+  const own = (sizes = {}) => ({ name: 'WB 400', kind: 'I', d: 400, bf: 180, tw: 8, tf: 12, r: 0, ...sizes }), to = (sizes) => (w) => w.m.change('profile', (tx) => tx.updateProfile('WB 400', own(sizes)));
+  const gone = (w) => w.m.change('remove', (tx) => tx.removeProfile('WB 400')), has = (w) => w.m.state.profiles.map((p) => [p.name, p.bf, p.tf].join(' ')).join();
+  for (const [what, used, one, two, end] of [
+    ['two sizes', 1, to({ tf: 16 }), to({ bf: 200 }), 'WB 400 180 16'], ['the same size', 1, to({ tf: 16 }), to({ tf: 20 }), 'WB 400 180 16'],
+    ['a size, then a name', 1, to({ tf: 16 }), to({ name: 'B' }), 'WB 400 180 16'], ['a name, then a size', 1, to({ name: 'B' }), to({ tf: 16 }), 'B 180 12'], ['two names', 0, to({ name: 'A' }), to({ name: 'B' }), 'A 180 12'],
+    ['a size, then removed', 0, to({ tf: 16 }), gone, 'WB 400 180 16'], ['removed, then a size', 0, gone, to({ tf: 16 }), ''],
+  ]) {
+    const { people: [a, b, c], go } = session(['Ana', 'Ben', 'Cy'], ownOk), told = []; b.client.on('refused', (r) => told.push(r.reason + ' ' + r.byName));
+    a.m.change('add', (tx) => { tx.addProfile(own()); if (used) tx.updateMember(a.m.state.members[0].id, { profile: 'WB 400' }); }); go();
+    one(a); two(b); go();
+    ok(has(c) === end && told.length === 1 && / Ana$/.test(told[0]) && alike(a, b, c) && (!used || prof(c) === end.slice(0, -7)), 'a profile changed by two people at once: ' + what, [has(c), told, prof(c)]);
+  }
+  const { people: [a, b], go } = session(['Ana', 'Ben'], ownOk), seen = [];   // one after the other nothing stands in the way, and undo goes through it all
+  for (const [w, fn] of [[a, (x) => x.m.change('add', (tx) => tx.addProfile(own()))], [b, to({ tf: 16 })], [a, to({ bf: 200, tf: 16 })], [a, to({ bf: 220, tf: 16 })]]) { fn(w); go(); }
+  for (const x of ['undo', 'undo', 'redo', 'redo']) { a.m[x](); go(); seen.push(has(b)); }
+  ok(seen.join('|') === 'WB 400 200 16|WB 400 180 16|WB 400 200 16|WB 400 220 16' && !a.skipped.length && alike(a, b), 'changed in turn: all of it goes in, and my own can be undone and done again', seen);
+}
 {   // changed twice, deleted, and everything undone and done again
   const { people: [a, b], go } = session(['Ana', 'Ben']), id = a.m.state.members[1].id, end = () => b.m.state.members.find((m) => m.id === id)?.end[0] ?? 0, seen = [];
   for (const x of [7000, 8000, 9000]) { a.m.change('move', (tx) => { tx.updateMember(id, { end: [x, 3000, 4000] }); }); go(); }

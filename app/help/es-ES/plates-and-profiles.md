@@ -67,7 +67,21 @@ DetailCraft comprueba que la forma pueda existir. Verá mensajes como «El alma 
 - Las pletinas a medida se comportan como placas.
 - Los perfiles en U y los tubos a medida reciben agujeros; las cantoneras y los tubos redondos todavía no.
 
-No puede editar ni quitar un perfil a medida de un modelo una vez añadido (use {{key:Mod+Z}} enseguida si se equivocó). Dé un nombre nuevo a un perfil corregido.
+### Cambiar o quitar un perfil a medida
+
+Los perfiles propios del modelo aparecen bajo el formulario, cada uno con sus botones.
+
+- {{ui:Editar}} devuelve el nombre y las medidas al formulario. Corríjalos y elija {{ui:Guardar cambios}}, o {{ui:Cancelar}} para dejar el perfil como estaba. Es un solo paso de deshacer.
+- Cada elemento, escalera y registro de estructura de planta con ese perfil lo sigue al momento, también si le da otro nombre. Los pesos, cortes y uniones se calculan de nuevo, y {{ui:Problemas}} indica lo que ya no encaja.
+- Las medidas se comprueban como en un perfil nuevo. La forma solo se puede cambiar mientras nada use el perfil; si no, añada un perfil nuevo y déselo a los elementos.
+- Los planos ya emitidos aparecen como cambiados, con nubes de revisión alrededor de las piezas que tienen el perfil. Las marcas emitidas se quedan con sus piezas.
+- {{ui:Seleccionar}}, presente cuando algo usa el perfil, selecciona los elementos y las escaleras que lo usan. La estructura de planta se nombra por su número (w5, por ejemplo): ábrala desde {{ui:Colocar}} › {{ui:Estructura de planta}}.
+- {{ui:Quitar}} saca un perfil que nada usa. Con cualquier otro, la barra de estado indica cuántos elementos, escaleras y registros de estructura de planta lo usan, y se queda.
+- El perfil de un elemento bloqueado, o de una pieza soldada a uno, no cambia hasta que lo desbloquee.
+- Con {{ui:Guardar en Mis perfiles}} marcado al guardar, el perfil corregido ocupa también el lugar del anterior en Mis perfiles. Los demás modelos conservan el que tienen.
+- Los elementos copiados antes de dar otro nombre a su perfil traen consigo el perfil antiguo al pegarlos.
+- Un panel de entramado hace perfiles propios (TIM… y LGS…). Si cambia las medidas de uno, el panel no se coloca de nuevo hasta que dé otro nombre a su perfil cambiado.
+- En una sesión en vivo, si dos personas cambian a la vez el mismo perfil, o una lo quita o le cambia el nombre mientras la otra coloca un elemento con él, la segunda edición se retira y se avisa a esa persona.
 
 ## Guardar un perfil para modelos nuevos
 
