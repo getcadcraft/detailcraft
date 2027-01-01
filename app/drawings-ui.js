@@ -23,11 +23,13 @@ export function mountDrawings(ctx) {
   const { ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm } = ctx;
 
   function makeDrawings(paper = ctx.settings.paper, titleBlock = null) { return drawingSet(ctx.model.state, ctx.built, ctx.marks, { date: (titleBlock?.use && titleBlock.date) || localDay(), paper, block: ctx.settings.block, asmDims: ctx.settings.asmDims, dims: ctx.settings.dims, titleBlock, office: ctx.settings.office }); }
+  /** What a PDF had to do without: letters its font lacks, a logo that could not be read. */
+  const lacks = ({ missing, lost }) => (missing ? ' ' + tr('app.pdf.missing', { n: missing }) : '') + (lost ? ' ' + tr('app.pdf.no-logo') : '');
   /** The whole set as one PDF and its download: the drawings dialog's "all sheets" button, and the export set's entry (exportSet). */
   async function saveSetPdf(set) {
-    const { bytes, missing } = await toPdf(set.sheets, { title: tr('app.dwg.pdf-title', { name: ctx.model.state.name }) });
-    download(safeName() + ' ' + tr('app.dwg.file') + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
-    print(tr('app.dwg.saved.pdf', { n: set.sheets.length, ref: set.ref }) + (missing ? ' ' + tr('app.pdf.missing', { n: missing }) : ''));
+    const pdf = await toPdf(set.sheets, { title: tr('app.dwg.pdf-title', { name: ctx.model.state.name }) });
+    download(safeName() + ' ' + tr('app.dwg.file') + '.pdf', new Blob([pdf.bytes], { type: 'application/pdf' }));
+    print(tr('app.dwg.saved.pdf', { n: set.sheets.length, ref: set.ref }) + lacks(pdf));
   }
   /**
    * The export set's entry (SuperCad Studio's Finalize and export, SC.7): the Output menu's writers run with options instead of the drawings dialog; the files
@@ -112,12 +114,12 @@ export function mountDrawings(ctx) {
   syncFormat();
   let dwgWriter = null;
   async function cadFiles(sheets) {
-    const f = ui.dwgFormat.value, layers = ctx.settings.cadLayers;
+    const f = ui.dwgFormat.value, layers = ctx.settings.cadLayers, noLogo = sheets.some((sh) => sh.items.some((it) => it.k === 'image')) ? [tr('dwg.note.logo')] : [];
     const name = (sh) => safeName() + ' ' + sh.number + (f === 'dxf' ? '.dxf' : '.dwg');
     if (f === 'dxf') {
       let fills = 0;
       const files = sheets.map((sh) => { const r = sheetDxf(sh, { title: sh.title, layers }); fills += r.notes.reduce((t, n) => t + n.n, 0); return { name: name(sh), data: latin1(r.text) }; });
-      return { files, notes: fills ? [tr('dxf.note.fills', { n: fills })] : [] };
+      return { files, notes: [...(fills ? [tr('dxf.note.fills', { n: fills })] : []), ...noLogo] };
     }
     if (!dwgWriter) {
       try { dwgWriter = await import('./dwg/write.js'); }
@@ -125,7 +127,7 @@ export function mountDrawings(ctx) {
     }
     const version = f.slice(4), notes = [];
     const files = sheets.map((sh) => { const r = dwgWriter.writeDwg(sheetModel(sh, { title: sh.title, layers }), { version, created: clockAsUtc() }); notes.push(...r.report.notes); return { name: name(sh), data: r.bytes }; });
-    return { files, notes };
+    return { files, notes: [...notes, ...noLogo] };
   }
   const latin1 = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0) & 255);
   async function saveCad(sheets, all) {
@@ -145,9 +147,9 @@ export function mountDrawings(ctx) {
     if (!ctx.dwgSet) return;
     const sh = ctx.dwgSet.sheets[Number(ui.dwgSheet.value)];
     if (ui.dwgFormat.value !== 'pdf') return saveCad([sh], false);
-    const { bytes } = await toPdf(sh, { title: sh.number + ' ' + sh.title });
+    const { bytes, lost } = await toPdf(sh, { title: sh.number + ' ' + sh.title });
     download(safeName() + ' ' + sh.number + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
-    print(tr('app.dwg.saved.sheet', { number: sh.number }));
+    print(tr('app.dwg.saved.sheet', { number: sh.number }) + lacks({ lost }));
   });
 
   // ---- shop drawing dialog ----
@@ -222,6 +224,13 @@ export function mountDrawings(ctx) {
     if (shopSheets && fillShop(null, Number(ui.shopSheet.value) || 0)) drawShop();
   });
   function drawShop() { if (shopList) shopAdj.shown(); }
+  let logo = { src: '', image: null };
+  /** The office's logo as the canvas draws it; null while the browser still reads it, and then the canvas is painted again. */
+  function imageOf(src, again) {
+    if (logo.src !== src) { logo = { src, image: new Image() }; logo.image.src = src; }
+    if (!logo.image.complete) logo.image.addEventListener('load', again, { once: true });
+    return logo.image.complete && logo.image.naturalWidth ? logo.image : null;
+  }
   /** Paints a display list (pdf.js items, mm, y up) on a canvas, white paper, black ink. */
   function drawList(c, list, hl = null) {
     if (!list) return;
@@ -232,6 +241,7 @@ export function mountDrawings(ctx) {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
     const ox = (c.width - list.w * k) / 2, oy = (c.height + list.h * k) / 2;
     c._map = { k, ox, oy, dpr };   // paper mm ↔ canvas pixels, for clicks on the sheet
+    c._shown = [list, hl];
     ctx.setTransform(k, 0, 0, -k, ox, oy);
     ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const it of list.items) {
@@ -248,6 +258,13 @@ export function mountDrawings(ctx) {
         ctx.font = (it.bold ? '700 ' : '400 ') + it.h + 'px Helvetica, Arial, sans-serif';   // i18n-ignore (CSS font)
         ctx.textAlign = it.align || 'left'; ctx.textBaseline = 'alphabetic';
         ctx.fillText(it.s, 0, 0);
+        ctx.restore();
+      } else if (it.k === 'image') {
+        const im = imageOf(it.src, () => { if (c.isConnected) drawList(c, ...c._shown); });
+        if (!im) continue;
+        ctx.save();
+        ctx.translate(it.x, it.y + it.h); ctx.scale(1, -1); ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(im, 0, 0, it.w, it.h);
         ctx.restore();
       }
     }
@@ -375,15 +392,15 @@ export function mountDrawings(ctx) {
   }
   ui.shopPdf.addEventListener('click', async () => {
     if (!shopList) return;
-    const { bytes, missing } = await toPdf(shopList, { title: tr('app.shop.title', { mark: shopMark }) });
-    download(safeName() + ' ' + shopMark + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
-    print(tr('app.shop.saved', { mark: shopMark }) + (missing ? ' ' + tr('app.pdf.missing', { n: missing }) : ''));
+    const pdf = await toPdf(shopList, { title: tr('app.shop.title', { mark: shopMark }) });
+    download(safeName() + ' ' + shopMark + '.pdf', new Blob([pdf.bytes], { type: 'application/pdf' }));
+    print(tr('app.shop.saved', { mark: shopMark }) + lacks(pdf));
   });
   ui.shopAll.addEventListener('click', async () => {
     if (!shopSheets) return;
-    const { bytes, missing } = await toPdf(shopSheets, { title: tr('app.shop.set-title', { name: ctx.model.state.name }) });
-    download(safeName() + ' ' + tr('app.shop.file') + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
-    print(tr('app.shop.saved.all', { n: shopSheets.length }) + (missing ? ' ' + tr('app.pdf.missing', { n: missing }) : ''));
+    const pdf = await toPdf(shopSheets, { title: tr('app.shop.set-title', { name: ctx.model.state.name }) });
+    download(safeName() + ' ' + tr('app.shop.file') + '.pdf', new Blob([pdf.bytes], { type: 'application/pdf' }));
+    print(tr('app.shop.saved.all', { n: shopSheets.length }) + lacks(pdf));
   });
   ui.shopClose.addEventListener('click', () => ui.shop.close());
   ui.shop.addEventListener('close', () => { shopSheets = null; shopList = null; restoreFocus(); });

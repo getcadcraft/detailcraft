@@ -2,9 +2,9 @@
 /**
  * sideblock.js — the title block down the right side of the sheet, as the U.S. National CAD Standard has it. No DOM. Paper mm.
  *
- *   sideBlock({ P, T }, sheet, o)   draws it in sheet's strip (withStrip)
+ *   sideBlock({ P, T, I }, sheet, o)   draws it in sheet's strip (withStrip)
  *     o = { office, title, sub, project: [lines], status, revs: [{ rev, date, note }] (latest last), sign, rows: [[label, value]], number: [label, value] }
- *         office { name, address: [lines], drawnBy } of the office that draws (office.js); left out or empty = none
+ *         office { name, address: [lines], drawnBy, logo } of the office that draws (office.js, logo.js); left out or empty = none
  *         sign   who drew it ('' = the office's drawnBy, or left blank), beside boxes for who checked and approved it
  *         revs   left out = no revision table
  * From the top: office, project, title, status, revisions; from the bottom: the drawing number, the rows two by two, the signatures.
@@ -12,6 +12,7 @@
 import { ftin } from './sheet-units.js';   // detailcraft#46
 import { t } from './i18n.js';
 import { textWidth } from './pdf.js';
+import { fitLogo } from './logo.js';
 
 /**
  * The sheet with room on its right for a title block down the side: `w` is what is left for the drawing, `strip`
@@ -67,7 +68,7 @@ export function fitText(s, h, room, bold = false) {
   return [str, k];
 }
 
-export function sideBlock({ P, T }, sheet, o) {
+export function sideBlock({ P, T, I }, sheet, o) {
   const x0 = sheet.w - 10, x1 = sheet.w + sheet.strip - 10, y0 = 10, y1 = sheet.h - 10, w = x1 - x0, mid = (x0 + x1) / 2, thin = { w: 0.18 };
   const line = (y, st = thin) => P([[x0, y], [x1, y]], st), label = (s, x, y) => T(s, x + 1.5, y - 2.8, 1.8);
   const fitted = (s, x, y, room, h, bold = false) => { let k = h; while (k > 1.5 && textWidth(s, k, bold) > room) k -= 0.1; T(s, x, y, k, { bold }); };   // a long value is written smaller, not over its neighbor
@@ -94,7 +95,11 @@ export function sideBlock({ P, T }, sheet, o) {
   // from the top
   let top = y1 - 5;
   const put = (lines, h, bold) => { for (const s of lines) { if (top - h < y + 8) return; T(s, x0 + 2, top - h * 0.7, h, { bold }); top -= h * 1.5; } };
-  if (o.office?.name || o.office?.address.length) {
+  if (o.office?.logo) {   // at most a tenth of what the words have, so it pushes nothing off a low sheet
+    const [lw, lh] = fitLogo(o.office.logo, w - 4, Math.min(18, (y1 - y) / 10));
+    I(o.office.logo, x0 + 2, y1 - 2 - lh, lw, lh); top = y1 - 4 - lh;
+  }
+  if (o.office?.logo || o.office?.name || o.office?.address.length) {
     put(wrapText(o.office.name, 3.2, (w - 4) / 1.1, true, safeWidth), 3.2, true);
     for (const s of o.office.address) put(wrapText(s, 2.2, w - 4, false, safeWidth), 2.2, false);
     top -= 1; line(top); top -= 4;

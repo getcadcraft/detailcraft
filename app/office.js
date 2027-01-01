@@ -6,17 +6,19 @@
  *
  *   cleanFields(anything) → the well-formed fields that have a value
  *   withField(fields, key, label, value) → the fields with that one set, or left out when the value is empty
- *   officeWords(fields) → { name, address: [lines], drawnBy, job: ['Client: …', …] }: what a title block prints ('' and [] where nothing
- *     is set); job is the model's own fields, which title-fields.js adds to the list
+ *   officeWords(fields) → { name, address: [lines], drawnBy, job: ['Client: …', …], logo }: what a title block prints ('' and [] where nothing
+ *     is set); job is the model's own fields, which title-fields.js adds to the list; logo is { src, w, h } or null, which logo.js adds
  *   officeTyped(fields, box, value, t) → the fields after one of the settings boxes (OFFICE_BOXES) was typed in
  *   officeFill(fields, q, active)   the fields into those boxes (q(name) → the input), but not the one being typed in
- *   officeBox({ P, T }, [x0, y0, x1, y1], office)   the name and address, in a box at the right end of a corner title block
+ *   officeBox({ P, T, I }, [x0, y0, x1, y1], office)   the logo (office.logo, logo.js), the name and the address, in a box at the right end of
+ *     a corner title block; hasOffice(office) → is there anything to put in it
  *   jobWords(office, project) → the model's own fields but those the project's line already says (its client)
  *   jobLines(words, w, [h, low], h2) → [[text, height], …]: words side by side for a corner title block, no wider than w: on one line,
  *     from height h down to low; else on two, from h2 down to 1.5 mm; at the very longest cut short
  */
 import { wrapText, safeWidth, fitText } from './sideblock.js';
 import { fieldText as text } from './title-fields.js';
+import { cleanLogo, fitLogo } from './logo.js';
 
 export const OFFICE_BOX = 48;   // how much of a corner title block's width that box takes
 /** The inputs of settings.inc: the field's key, and its label's string. */
@@ -50,7 +52,7 @@ export function withField(fields, key, label, value) {
 export function officeWords(fields) {
   const list = cleanFields(fields), v = new Map(list.map((f) => [f.key, f.value]));
   const job = list.filter((f) => /^job\d$/.test(f.key)).map((f) => (f.label === f.key ? f.value : f.label + ': ' + f.value));   // cleanFields calls a field without a label by its key
-  return { name: v.get('firm') || '', address: ADDRESS.map((k) => v.get(k)).filter(Boolean), drawnBy: v.get('drawn') || '', job };
+  return { name: v.get('firm') || '', address: ADDRESS.map((k) => v.get(k)).filter(Boolean), drawnBy: v.get('drawn') || '', job, logo: cleanLogo(Array.isArray(fields) ? fields.find((f) => f?.key === 'logo')?.value : null) };
 }
 
 export function jobWords(office, project) {
@@ -81,14 +83,20 @@ export function officeFill(fields, q, active) {
   }
 }
 
-export function officeBox({ P, T }, [x0, y0, x1, y1], office) {
+export const hasOffice = (office) => !!(office.logo || office.name || office.address.length);
+
+export function officeBox({ P, T, I }, [x0, y0, x1, y1], office) {
   P([[x0, y0], [x0, y1]], { w: 0.18 });
   const paras = [[office.name, 2.8, true], ...office.address.map((s) => [s, 1.9, false])];
   const wrap = (k) => paras.flatMap(([s, h, bold]) => wrapText(s, h * k, (x1 - x0 - 3) / (bold ? 1.1 : 1), bold, safeWidth).map((line) => [line, h * k, bold]));
   const tall = (lines) => lines.reduce((sum, [, h]) => sum + h * 1.45, 0);
-  let k = 1, lines = wrap(k);
-  while (k > 0.5 && tall(lines) > y1 - y0 - 1) { k -= 0.05; lines = wrap(k); }   // long words for a small box: all of it, written smaller
-  let y = y1 - 0.5;
+  let k = 1, lines = wrap(k), room = y1 - y0 - 1, pic = [0, 0], y = y1 - 0.5;
+  const logo = (high) => { pic = office.logo && high > 0 ? fitLogo(office.logo, x1 - x0 - 3, high) : [0, 0]; room = y1 - y0 - 1 - (pic[1] && pic[1] + 1); };
+  if (office.logo) logo(lines.length ? Math.max(9, Math.min(16, room - tall(lines) - 1)) : room - 2);   // what the words leave of the height, 9 to 16 mm
+  while (k > 0.5 && tall(lines) > room) { k -= 0.05; lines = wrap(k); }   // long words for a small box: all of it, written smaller
+  if (pic[1] && tall(lines) > room) logo(room + pic[1] - tall(lines));   // the very longest: the logo gives way, not the words
+  if (pic[1] && lines.length) { I(office.logo, x0 + 1.5, y1 - 1 - pic[1], ...pic); y -= pic[1] + 1; }
+  else if (pic[1]) I(office.logo, (x0 + x1 - pic[0]) / 2, (y0 + y1 - pic[1]) / 2, ...pic);
   for (const [s, h, bold] of lines) {
     y -= h * 1.45;
     if (y < y0 - 0.1) break;   // never out of its box

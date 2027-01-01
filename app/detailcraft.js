@@ -12,7 +12,7 @@
  * Paste in place keeps the coordinates, Duplicate pastes at the Settings offset. Each is one undo step.
  * Settings › DetailCraft (settings.inc; localStorage "detailcraft.settings"): steel for new members (US / EN),
  * the duplicate/paste offset, copy connections with members, show bolts in 3D; the office's name, address lines and drawn by,
- * kept as { key, label, value } fields (office.js) and printed in the title block of drawings and shop drawings.
+ * kept as { key, label, value } fields (office.js) and printed in the title block of drawings and shop drawings, and its logo (logo.js).
  * Select and change (0.4 D1): a drag in Plan / Elevation (Shift+drag in 3D) draws a selection window (winsel.js: to the
  * right = wholly inside, to the left = touching; Shift adds); Properties of a selection has "Change on all of them" (one
  * property on many members, transform.js applyToMany) and "Move, rotate, mirror" (transform.js; by offset, by picking two
@@ -51,6 +51,8 @@ import { writeIfc, guidFor } from './ifc.js';
 import { mountIds } from './ids-ui.js';   // 0.7.1 71.25: Output › Check against IDS… (cc-ids in ./ids/)
 import { shopRefusal } from './shop.js';
 import { cleanFields, officeTyped, officeFill, OFFICE_BOXES } from './office.js';   // the office's name, address lines and drawn by (title blocks)
+import { LOGO_KEY, logoField } from './logo.js';   // and its logo
+import { mountLogo } from './logo-ui.js';
 import { cleanLabels, blockFields } from './title-fields.js';   // the model's own title block fields
 import { mountTitleFields } from './title-fields-ui.js';
 import { mountProfileEdit } from './profile-edit-ui.js';
@@ -533,6 +535,7 @@ async function start(root) {
     const sz = paperOf(ST.settings.paper);   // the custom size boxes start from the sheet chosen
     for (const [n, v] of [['dcPaperW', sz.w], ['dcPaperH', sz.h]]) if (q(n)) q(n).value = String(Math.round(v));
     officeFill(ST.settings.office, q, document.activeElement);
+    ST.logoForm?.refresh();
     ST.sheetSetup?.refresh();
   }
   /** A sheet-size list (Settings, the Drawings and Shop drawing dialogs): the standard sheets, a custom size when it is the one chosen,
@@ -605,10 +608,11 @@ async function start(root) {
     settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); ST.titleForm?.render(); });
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
+    ST.logoForm = mountLogo({ dlg: settingsDlg, print: (s) => print(s) });
     ST.sheetSetup = mountSheetSetup({ dlg: settingsDlg, settings: () => ST.settings, take: takeSettings, download: (...a) => download(...a), print: (s) => print(s) });
   }
   window.addEventListener('storage', (e) => {
-    if (e.key === SET_KEY) reloadSettings();
+    if (e.key === SET_KEY || e.key === LOGO_KEY) reloadSettings();
     if (e.key === CLIP_KEY || e.key === null) renderBar();
   });
   applySteel();
@@ -1633,7 +1637,7 @@ async function start(root) {
   ST.dwgSet = null;
   const { makeDrawings, exportSet, openDrawings, openShop, drawList } = mountDrawings({
     ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm,
-    get settings() { return { ...ST.settings, office: blockFields(ST.settings.office, ST.model.state.titleFields) }; },   // the office's fields and the model's, for the title blocks
+    get settings() { return { ...ST.settings, office: blockFields(ST.settings.office, ST.model.state.titleFields).concat(logoField()) }; },   // the office's fields, the model's and the logo, for the title blocks
     get model() { return ST.model; },
     get built() { return ST.built; },
     get marks() { return ST.marks; },

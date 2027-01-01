@@ -71,7 +71,8 @@ import { lenText, sizeText, tenthText, plateText, unitText, weightText, headText
 import { cellKey } from './cells.js';
 import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an elevation, each side of its grid line
 import { holeSize, slotDir, slotForm, slotRing, wallOf } from './slot.js';
-import { officeWords, officeBox, OFFICE_BOX, jobWords, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
+import { officeWords, officeBox, hasOffice, OFFICE_BOX, jobWords, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
+import { logoItem } from './logo.js';   // and its logo
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
 export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
@@ -112,6 +113,7 @@ export function sheetBuilder() {
     P(pts, o = {}) { if (pts.length >= 2) items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) }); },
     T(s, x, y, h = 2.5, o = {}) { items.push({ k: 'text', s: unitText(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRow ? { dimRow: o.dimRow } : {}) }); },
     C(c, r, o = {}) { items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null, fill: !!o.fill }); },
+    I(picture, x, y, w, h) { items.push(logoItem(picture, x, y, w, h)); },   // the office's logo, from its lower left corner
     rect(x0, y0, x1, y1, o = {}) { S.P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { ...o, closed: true }); },
     /** Horizontal dimension from paper x1 to x2, dimension line at paper y, extension lines from `from`. */
     dimH(x1, x2, y, from, value, view, out = 0, avoid = null) {
@@ -485,7 +487,7 @@ function frameOfSheet(S) { S.rect(10, 10, SHEET.w - 10, SHEET.h - 10, STYLE.thic
 
 function titleBlock(S, tb, office) {
   const x0 = SHEET.w - 170, y0 = 10, x1 = SHEET.w - 10, y1 = 52, mid = SHEET.w - 90;
-  const box = office.name || office.address.length ? x1 - OFFICE_BOX : x1;   // the office's name and address take the right end of the rows
+  const box = hasOffice(office) ? x1 - OFFICE_BOX : x1;   // the office's logo, name and address take the right end of the rows
   S.rect(x0, y0, x1, y1, STYLE.thick);
   S.T(tb.title, x0 + 2, y1 - 6, 3.6, { bold: true });
   const under = [tb.subtitle, ...(tb.project || [])].filter(Boolean), job = jobWords(office, tb.project);   // tb.project: the project's name, client and drawn by (SC.7, SuperCad Studio's export set)

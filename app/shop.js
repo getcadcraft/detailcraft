@@ -4,7 +4,7 @@
  * paper.js; mm, y up) for pdf.js and the in-page preview. No DOM.
  *
  *   info.block 'side' puts the title block down the right side (sideblock.js).
- *   info.office: the office's name, address lines and drawn by for the title block, as office.js keeps them, and the model's own fields.
+ *   info.office: the office's name, address lines and drawn by for the title block, as office.js keeps them, the model's own fields and the logo.
  *   shopDrawing(part, info) → { w, h, paper, items, dims, scale, refused? }
  * The layout comes from the sheet (A3: length room 265, depth 60, section at 372, 205): rooms grow with paper.k,
  * text sizes and dimension gaps stay.
@@ -30,7 +30,8 @@ import { tracker, applyEdits, sigOf } from './dim-adjust.js';
 import { t } from './i18n.js';
 import { rowH, rowV } from './dimrows.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
-import { officeWords, officeBox, OFFICE_BOX, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
+import { officeWords, officeBox, hasOffice, OFFICE_BOX, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
+import { logoItem } from './logo.js';   // and its logo
 import { holeSize, slotDir, slotReach, slotRing, wallOf } from './slot.js';
 import { steelRefusal } from './on-steel.js';
 import { endX } from './geom.js';
@@ -113,6 +114,7 @@ function drawPart(part, info) {
   const P = (pts, o = {}) => items.push({ k: 'path', pts, w: o.w ?? 0.35, dash: o.dash || null, closed: !!o.closed, fill: !!o.fill, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRec ? { dimRec: o.dimRec } : {}) });
   const T = (s, x, y, h = 2.5, o = {}) => items.push({ k: 'text', s: unitText(s), x, y, h, align: o.align || 'left', rot: o.rot || 0, bold: !!o.bold, ...(o.dim ? { dim: o.dim } : {}), ...(o.dimRow ? { dimRow: o.dimRow } : {}) });
   const C = (c, r, o = {}) => items.push({ k: 'circle', c, r, w: o.w ?? 0.3, dash: o.dash || null });
+  const I = imagesOf(items);
   /** A hole seen face on, at scale s about its middle (the length can have another scale than the depth); returns its half width and height. */
   const hole = (c, h, r, s, st = { w: 0.3 }) => {
     if (!h.slot) { C(c, r, st); return [r, r]; }
@@ -177,7 +179,7 @@ function drawPart(part, info) {
   // a shaped plate (FX.852) is drawn at one scale, to its true outline
   if (part.outline) {
     const n = Math.max(pickScale(L, Math.max(120, SHEET.w - 150 - 55 * k)), pickScale(H, roomH));
-    return shapedDrawing(part, info, { hole, SHEET, k, items, dims, track, P, T, C, dimH, dimV, uniq, X0, n, thin, center });
+    return shapedDrawing(part, info, { hole, SHEET, k, items, dims, track, P, T, C, I, dimH, dimV, uniq, X0, n, thin, center });
   }
   track.frame('part', ex, ey, [ex(0), ey(-H / 2), ex(L), ey(H / 2)]);   // for dimensions added on the sheet (dim-adjust.js)
   const viewName = isPlate ? t('shopdwg.view.plate') : t('shopdwg.view.elevation');
@@ -378,7 +380,7 @@ function drawPart(part, info) {
 
   // hashed before the title block, so the date, the sheet count and the revision never count as a change (issues.js)
   const hash = contentHash(items);
-  titleBlock(part, info, { SHEET, P, T, thin });
+  titleBlock(part, info, { SHEET, P, T, I, thin });
   return { w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items, dims, hash, groups: track.groups, frames: track.frames, scale: { length: nx, depth: ny } };
 }
 
@@ -412,8 +414,10 @@ export function asmText(asm, room = 86, h = 3) {
   return say(k);
 }
 
+const imagesOf = (items) => (picture, x, y, w, h) => items.push(logoItem(picture, x, y, w, h));   // the office's logo, from its lower left corner
+
 /** The title block, sheet heading and sheet number of a part's drawing. */
-function titleBlock(part, info, { SHEET, P, T, thin }) {
+function titleBlock(part, info, { SHEET, P, T, I, thin }) {
   const L = part.length, office = officeWords(info.office);
   const rows = [
     [t('shopdwg.tb.part-mark'), info.rev ? t('dwg.rev.number', { number: info.mark || '', rev: info.rev }) : info.mark || '', t('shopdwg.tb.assembly'), asmText(info.asmMark)],
@@ -426,18 +430,18 @@ function titleBlock(part, info, { SHEET, P, T, thin }) {
   const no = (info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + paperName(SHEET.key);
   if (SHEET.strip) {   // down the right side (sideblock.js): the mark at its foot, the model at its head
     const cells = [...rows.slice(0, 4).flatMap(([a, b, c, d]) => [[a, b], [c, d]]).slice(1), rows[4].slice(2), [t('sheet.tb.sheet'), no]];
-    sideBlock({ P, T }, SHEET, { office, title: t('shopdwg.title', { mark: info.mark || '' }), project: [...(info.model ? [info.model] : []), ...office.job], sign: '', rows: cells, number: rows[0].slice(0, 2) });
-  } else foot = cornerBlock(rows, office, { SHEET, P, T, thin });
+    sideBlock({ P, T, I }, SHEET, { office, title: t('shopdwg.title', { mark: info.mark || '' }), project: [...(info.model ? [info.model] : []), ...office.job], sign: '', rows: cells, number: rows[0].slice(0, 2) });
+  } else foot = cornerBlock(rows, office, { SHEET, P, T, I, thin });
   T(t('shopdwg.title', { mark: info.mark || '' }), 30, SHEET.h - 22, 5, { bold: true });
   T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: plateText(part.profileName), length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
   if (!SHEET.strip) T(no, SHEET.w - 12, foot, 1.9, { align: 'right' });
 }
 
 /** The rows in a box in the lower right corner, and under them the model's own fields. Returns how high the words at its foot stand. */
-function cornerBlock(rows, office, { SHEET, P, T, thin }) {
+function cornerBlock(rows, office, { SHEET, P, T, I, thin }) {
   const tb = [SHEET.w - 190, 10, SHEET.w - 10, 64];
-  // the office's name and address: at the right end of the rows under the assembly list, which keeps its whole width
-  const box = office.name || office.address.length ? tb[2] - OFFICE_BOX : tb[2];
+  // the office's logo, name and address: at the right end of the rows under the assembly list, which keeps its whole width
+  const box = hasOffice(office) ? tb[2] - OFFICE_BOX : tb[2];
   const last = tb[3] - 9 - (rows.length - 1) * 9;   // the row of the model and the date
   const job = office.job.length ? jobLines(office.job, tb[2] - tb[0] - 4, [1.8, 1.5], 1.5) : [], foot = job.length > 1 ? 11.2 : 12.5;
   P([[tb[0], tb[1]], [tb[2], tb[1]], [tb[2], tb[3]], [tb[0], tb[3]]], { w: 0.5, closed: true });
@@ -452,7 +456,7 @@ function cornerBlock(rows, office, { SHEET, P, T, thin }) {
   P([[tb[0] + 90, job.length ? last - 2.2 : tb[1]], [tb[0] + 90, tb[3]]], thin);
   // who drew it: at the foot of the office's box, level with the date; with no box, beside the date
   const at = box < tb[2] ? box : tb[0] + 111, drawnTop = last + 6.8;
-  if (box < tb[2]) officeBox({ P, T }, [box, office.drawnBy ? drawnTop : last - 2.2, tb[2], tb[3] - 11.2], office);
+  if (box < tb[2]) officeBox({ P, T, I }, [box, office.drawnBy ? drawnTop : last - 2.2, tb[2], tb[3] - 11.2], office);
   if (office.drawnBy) {
     const [value, h] = fitText(office.drawnBy, 3, tb[2] - at - 3);
     P([[at, last - 2.2], [at, drawnTop]], thin);
@@ -623,7 +627,7 @@ export function saddleSheets(part, info = {}) {
       P([[30, 70], [130, 70]], { w: 0.5 }); for (const x of [30, 130]) P([[x, 68], [x, 72]], { w: 0.5 });
       T(t('shopdwg.tpl.check'), 30, 64, 2.3);
       const tb0 = items.length, name = (info.mark || '') + ' T' + (out.length + 1);
-      titleBlock(part, { ...info, mark: name, sheet: null }, { SHEET, P, T, thin });
+      titleBlock(part, { ...info, mark: name, sheet: null }, { SHEET, P, T, I: imagesOf(items), thin });
       out.push({ w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items, dims: [], scale: { length: 1, depth: 1 }, hash: contentHash(items.slice(0, tb0)), template: { end, page: k + 1, pages, from: a0, to: a1 }, name });
     }
   }

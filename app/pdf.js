@@ -3,11 +3,13 @@
  * pdf.js — a vector PDF 1.4 (one or more pages) written by hand, adapted from the CadCraft drafting app's
  * plot.js (assemble + WinAnsi text). No DOM, no library.
  *
- *   toPdf(list | [list, …], { title }) → { bytes: Uint8Array, missing }   one page per list
+ *   toPdf(list | [list, …], { title }) → { bytes: Uint8Array, missing, lost }   one page per list; lost = pictures that could not be read
  * list = { w, h (mm), items: [
  *   { k: 'path', pts: [[x,y]…], closed, w (pen mm), dash: [on, off] | null, fill: bool },
  *   { k: 'circle', c: [x,y], r, w, dash },
- *   { k: 'text', x, y, s, h (font size mm), align: left|center|right, rot (rad), bold } ] }  y up, mm.
+ *   { k: 'text', x, y, s, h (font size mm), align: left|center|right, rot (rad), bold },
+ *   { k: 'image', src (a data URL, logo.js), x, y, w, h: its lower left corner and its size } ] }  y up, mm.
+ * A picture is in the file once, however many pages show it (picture-pdf.js).
  * Text is Helvetica (WinAnsiEncoding) while every text fits Windows-1252. When a text needs more (Cyrillic, Greek, Polish, Czech, Turkish ...)
  * the PDF embeds Liberation Sans (Regular and Bold, SIL OFL 1.1; report/pdf-font.js) as a subset Type 0 / CIDFontType2 font with a ToUnicode
  * map, so the text stays selectable and searchable; a character the font lacks still prints "?" and is counted in `missing`. If the font
@@ -17,6 +19,8 @@
 import { CP1252, SUBST, advance } from './font.js';
 import { t } from './i18n.js';
 import { readTtf, FontUse, fontObjects } from './report/pdf-font.js';
+import { imageObjects, drawOps } from './picture-pdf.js';
+import { logoPicture } from './logo.js';
 
 const K = 72 / 25.4;
 
@@ -71,7 +75,7 @@ export function winAnsi(s) {
 /** Text width in mm at size h (Helvetica; bold is drawn ~5% wider). */
 export function textWidth(s, h, bold = false) { return advance(String(s)) / 1000 * h * (bold ? 1.05 : 1); }
 
-export function contentStream(list, fonts = null) {
+export function contentStream(list, fonts = null, pictures = null) {
   const out = [];
   let missing = 0;
   out.push(num(K) + ' 0 0 ' + num(K) + ' 0 0 cm', '1 J 1 j 0 0 0 RG 0 0 0 rg');
@@ -105,6 +109,9 @@ export function contentStream(list, fonts = null) {
       const c = Math.cos(it.rot || 0), s = Math.sin(it.rot || 0);
       const x = it.x + dx * c, y = it.y + dx * s;
       out.push('BT /' + (use ? (it.bold ? 'F4' : 'F3') : it.bold ? 'F2' : 'F1') + ' 1 Tf ' + [h * c, h * s, -h * s, h * c, x, y].map(num).join(' ') + ' Tm ' + (use ? '<' + enc.hex + '>' : '(' + enc.str + ')') + ' Tj ET');   // i18n-ignore (PDF operators)
+    } else if (it.k === 'image') {
+      const im = pictures?.get(it.src);
+      if (im) out.push(drawOps({ im: im.key, cm: [it.w, 0, 0, it.h, it.x, it.y] }));
     }
   }
   return { text: out.join('\n') + '\n', missing };
@@ -136,22 +143,31 @@ export async function toPdf(lists, { title = t('pdf.title'), compress = true } =
       fonts = { regular, bold };
     } catch { fonts = null; }   // no font: Helvetica, "?" counted, as before
   }
+  const pictures = new Map();
+  let lost = 0;
+  for (const l of all) for (const { k, src } of l.items) {
+    if (k !== 'image' || pictures.has(src)) continue;
+    const picture = await logoPicture(src);
+    pictures.set(src, picture && { key: 'Im' + (pictures.size + 1), picture });
+    if (!picture) lost++;
+  }
   for (const list of all) {
-    const cs = contentStream(list, fonts);
+    const cs = contentStream(list, fonts, pictures);
     missing += cs.missing;
     const raw = new TextEncoder().encode(cs.text);
     const packed = compress ? await deflate(raw) : null;
-    pages.push({ w: list.w, h: list.h, content: packed || raw, flate: !!packed });
+    pages.push({ w: list.w, h: list.h, content: packed || raw, flate: !!packed, images: [...new Set(list.items.filter((it) => it.k === 'image').map((it) => pictures.get(it.src)))].filter(Boolean) });
   }
-  let embed = [];
+  let embed = [], first = 6 + 2 * pages.length;
   if (fonts) {
-    let first = 6 + 2 * pages.length;
     const add = async (key, use) => { if (!use.order.length) return; const o = await fontObjects(use, first, compress ? deflate : null); first += o.objects.length; embed.push({ key, n: o.objects[0].n, objects: o.objects }); };
     await add('F3', fonts.regular);
     if (fonts.bold !== fonts.regular) await add('F4', fonts.bold);
     else if (embed.length) embed.push({ key: 'F4', n: embed[0].n, objects: [] });   // bold prints in the regular face
   }
-  return { bytes: assemble(pages, title, embed), missing, embedded: embed.length > 0 };
+  const images = [...pictures.values()].filter(Boolean);
+  for (const im of images) { im.n = first; im.objs = imageObjects(im.picture, first).objs; first += im.objs.length; }
+  return { bytes: assemble(pages, title, embed, images), missing, embedded: embed.length > 0, lost };
 }
 
 /** A PDF text string: a plain literal when it fits Windows-1252, else UTF-16BE with a byte order mark. */
@@ -163,8 +179,8 @@ function pdfText(s) {
   return '<' + h.toUpperCase() + '>';
 }
 
-/** Objects: 1 catalog, 2 pages, 3 Helvetica, 4 Helvetica-Bold, 5 info, then a page + its content per page. */
-function assemble(pages, title, embed = []) {
+/** Objects: 1 catalog, 2 pages, 3 Helvetica, 4 Helvetica-Bold, 5 info, then a page + its content per page, the embedded fonts, the pictures. */
+function assemble(pages, title, embed = [], images = []) {
   const enc = new TextEncoder();
   const parts = [], offsets = [];
   let size = 0;
@@ -183,11 +199,12 @@ function assemble(pages, title, embed = []) {
   obj(5, '<< /Title ' + pdfText(title) + ' /Producer (DetailCraft) /Creator (DetailCraft) /CreationDate (' + date + ') >>');
   pages.forEach((pg, i) => {
     const n = pageObj(i);
-    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pt(pg.w) + ' ' + pt(pg.h) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R' + embed.map((e) => ' /' + e.key + ' ' + e.n + ' 0 R').join('') + ' >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pt(pg.w) + ' ' + pt(pg.h) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R' + embed.map((e) => ' /' + e.key + ' ' + e.n + ' 0 R').join('') + ' >>' + (pg.images.length ? ' /XObject <<' + pg.images.map((im) => ' /' + im.key + ' ' + im.n + ' 0 R').join('') + ' >>' : '') + ' >> /Contents ' + (n + 1) + ' 0 R >>');
     obj(n + 1, ['<< /Length ' + pg.content.length + (pg.flate ? ' /Filter /FlateDecode' : '') + ' >>\nstream\n', pg.content, '\nendstream']);
   });
   for (const e of embed) for (const o of e.objects) obj(o.n, o.parts);
-  const count = 6 + 2 * pages.length + embed.reduce((n, e) => n + e.objects.length, 0);
+  for (const im of images) im.objs.forEach((o, i) => obj(im.n + i, ['<< ' + o.dict + ' /Length ' + o.data.length + ' >>\nstream\n', o.data, '\nendstream']));
+  const count = offsets.length;
   const xref = size;
   push('xref\n0 ' + count + '\n0000000000 65535 f \n' + offsets.slice(1).map((o) => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
   push('trailer\n<< /Size ' + count + ' /Root 1 0 R /Info 5 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');

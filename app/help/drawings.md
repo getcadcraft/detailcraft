@@ -83,6 +83,12 @@ The part list of an assembly drawing gives the weight and the surface to paint o
 
 Type your office's name, up to three address lines and who draws under {{ui:Your office}} in [DetailCraft settings](topic:settings#your-office). General-arrangement, assembly and shop drawings then carry them. With the title block in the corner, the name and address take a box at its right end, and who drew goes beside the date (on a shop drawing with that box, at its foot). With the block down the side, the name and address head the strip and who drew goes in its {{ui:Drawn}} box. The block stays the same size, so long text is wrapped, written smaller or, at the very longest, cut short. With the boxes empty the sheets are as before. Filling them in does not make an issued sheet show as changed. The reinforcement drawings of concrete elements and the framing panel sheets do not carry them yet.
 
+Your logo goes with them: choose a PNG or JPEG picture beside {{ui:Logo}} in the same settings. It stands above the name and address, in the box at the block's right end or at the head of the strip down the side. Without a name and address it has that box to itself.
+
+- It keeps its own proportions and never covers a word or a line. A wide logo prints larger than a tall one, because in the corner it shares a box 48 mm wide with the words: they are written smaller when both do not fit.
+- It is in the previews and the PDF files. A DWG or DXF file has no picture: the name and address are there, and the logo's place is empty.
+- Like the words, it does not make an issued sheet show as changed, so issue the sheet again yourself if it matters.
+
 ## Add a job number, a client or a field of your own
 
 Open {{ui:Title block fields}} in the {{ui:Model}} panel, under the model's {{ui:Name}}. Each row is a label and its value. The first three labels are {{ui:Job no.}}, {{ui:Client}} and {{ui:Location}}: type a value beside the ones you want, type over a label to change it, or use the empty row for one more, such as "Contract" or "Your ref.". A model has room for six fields.

@@ -58,6 +58,8 @@
 .dc-set-xyz input:focus { outline: var(--pen-2) solid var(--action); outline-offset: 0; border-color: var(--action); }
 .dc-set-lines { display: grid; gap: .25rem; }
 .dc-set-text { width: 100%; min-width: 0; box-sizing: border-box; }
+.dc-set-logo { justify-self: start; max-width: 100%; max-height: 5rem; padding: .35rem; background: #fff; border: var(--pen-1) solid var(--line); }   /* white, as the paper is */
+.dc-set-logo[hidden] { display: none; }
 [data-sheet-setup] [hidden] { display: none; }   /* over the display of a row and of a button */
 
 body.app-shell .sp-tab { bottom: 15rem; }

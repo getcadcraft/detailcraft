@@ -3,7 +3,7 @@ title: DetailCraft settings
 summary: Start new members as US or European shapes, set how far Duplicate moves a copy, choose whether copies bring their connections, and show or hide bolts in the 3D view.
 section: reference
 order: 5
-keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by, sheet set-up, save settings, load settings, export settings, import settings, share settings, colleague, office standard
+keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by, logo, sheet set-up, save settings, load settings, export settings, import settings, share settings, colleague, office standard
 ---
 
 Open {{ui:Settings}} with the gear in the app bar or {{key:Mod+,}}. The first tab, {{ui:DetailCraft}}, holds the settings that belong to this app; {{ui:General}} holds the ones every CadCraft app shares (theme, toolbar, panels). DetailCraft's settings exist only in the app: you change them here, they take effect at once, and this browser remembers them. They are not saved in your model file.
@@ -40,7 +40,7 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 
 ## Reset
 
-{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty), along with the {{ui:General}} ones.
+{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty and its logo removed), along with the {{ui:General}} ones.
 
 ## Drawings
 
@@ -56,6 +56,12 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 
 **Office name**, **Address** (three lines) and **Drawn by**: printed in the title block of general-arrangement, assembly and shop drawings. Fill in the ones you want; the others are left out. See [General-arrangement and assembly drawings](topic:drawings#put-your-office-on-the-title-block). A job number, a client and other words of one job are not settings: they go into the model ([Add a job number, a client or a field of your own](topic:drawings#add-a-job-number-a-client-or-a-field-of-your-own)).
 
+**Logo**: a PNG or JPEG picture for the same title blocks. Choose {{ui:Choose a logo…}}, and look at the picture that then shows: that is what prints. {{ui:Remove the logo}} takes it away.
+
+- The file may have 5 MB, and the picture 6000 pixels a side. A picture larger than a title block needs (1000 pixels a side) is made smaller, and one with very much detail smaller still, so that it takes little room in the browser. An SVG or another kind of file is refused with a message, and the logo you had stays.
+- A PNG may be transparent: the paper shows through.
+- It is kept in this browser and is never sent anywhere. It is not in the model, so a colleague who opens your model prints their own logo or none.
+
 ## Give your sheet set-up to a colleague
 
 {{ui:Sheet set-up file}} puts the settings about your sheets in one small file, so that an office does not type them again on every computer.
@@ -69,6 +75,7 @@ In the file are the sheet size, the place of the title block, all the settings o
 Not in the file:
 
 - **Drawn by**. Each person types their own, and loading a file leaves it alone.
+- The **logo**. Send the picture along, and your colleague chooses it once.
 - Anything about the open model: its name, its parts, its sheet issues or the dimensions you moved on one drawing.
 - The other settings of this page, such as the steel of new members, the 3D view, KISS and NC files, and the stock lengths of the cut list.
 
