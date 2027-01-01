@@ -45,5 +45,6 @@ A rule set that is not here is not guessed: the stair then follows the plain 600
 ## Good to know
 
 - This is a starting point, not a design. Nothing is checked for strength or deflection; the rule set only limits the shape.
-- Stringer ends against the floors are cut square and not detailed; landing posts stand to the floor below and have no base plates.
+- {{ui:Stringer ends cut to the floors}}, ticked to start, cuts a stringer's foot level on the lower floor and its top plumb at the edge of the upper one; not ticked, the ends are square. A stringer with cut ends gets no NC file: send its shop drawing. How a stringer is fixed to the floors is not detailed.
+- Landing posts stand to the floor below. {{ui:Base plates under the landing posts}}, ticked to start, puts a plate with four anchor holes under each; the anchors, the plate's thickness and the floor are not checked.
 - Placing the stair as one element in BimCraft is not wired yet.

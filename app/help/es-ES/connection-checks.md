@@ -26,15 +26,18 @@ En una cartela de cortante, la tabla empieza por la resistencia del grupo de tor
 | Chapa de testa, solo cortante | cortante del alma de la viga, tornillos a cortante, aplastamiento en la placa y en el pilar, soldaduras del alma |
 | Placa base | hormigón bajo la placa, y con momento el perfil en T y el hormigón juntos; al levantarse, las barras de anclaje a tracción y la flexión de la placa; cortante en la base por rozamiento y por las barras |
 | Cartela con angular o pletina atornillados | tornillos, aplastamiento en la diagonal y en la cartela, sección bruta y neta de la diagonal, la soldadura al apoyo como una fuerza repartida en su longitud |
+| Cartela con un tubo ranurado sobre ella y soldado | sección bruta y neta del tubo, las soldaduras a lo largo de sus ranuras y la soldadura al apoyo, cada una como una fuerza repartida en su longitud; no la propia cartela |
 
 ### Qué no se comprueba
 
 - Una chapa de testa que transmite momento (necesita el método de componentes). Dice "no comprobado".
+- El ángulo de una viga que llega sesgada o con pendiente a su apoyo. Su cartela de cortante o chapa de testa se calcula como si la viga llegara a escuadra y a nivel, y la tabla no lo indica: haga que su ingeniero compruebe esa unión.
+- Una cartela de cortante en el alma de otra viga. Dice "no comprobado".
 - [Chapas de ala](topic:flange-plates), empalmes e ingletes. Dicen "no comprobado".
 - Tornillos pretensados, uniones largas, chapas de relleno, agujeros sobredimensionados y alargados, efecto palanca, y el pilar o la viga a los que se hace la unión.
 - Al levantarse, la soldadura del pilar a la placa base, el agarre de las barras de anclaje en el hormigón, y las barras a tracción y cortante a la vez.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
-- Un tubo ranurado sobre una cartela, o atornillado a ella con una chapa en su extremo.
+- Un tubo atornillado a su cartela con una chapa en su extremo. Dice "no comprobado".
 - Una unión con un diámetro de tornillo o de barra de 0, un agujero más pequeño que su tornillo o su barra, dos de ellos más juntos que el diámetro de uno o de su agujero, o una soldadura sin tamaño (0 o PENDIENTE); y una unión que no se pudo formar. Dice "no comprobado" y nombra lo que no se comprobó; una fila por encima de 1 sigue sin cumplir.
 
 ## Valores EN

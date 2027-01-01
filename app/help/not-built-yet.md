@@ -13,10 +13,10 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 | Not yet | Instead, today |
 |---|---|
 | Mirroring in a sloped plane; picking a rotation's line with the pointer; arrays along a path or in two directions at once | Mirror works in plan, rotate in plan or about a line you type; an array makes copies in a line or turning in plan ([Array a selection](topic:select-and-change#array-a-selection)): array the first row, then array the whole row ([Select by window, move, rotate, mirror, change many](topic:select-and-change)) |
-| Points off the grid while clicking | Place on the grid, then type the end coordinates |
-| Elevations along numbered grid lines; saved views; work planes | Use {{ui:3D}}, or {{ui:Add by grid}} |
-| Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real in every export |
-| Rounded or angled copes, other cuts and fittings | Square copes on I-shapes only |
+| Points off the grid while you click a member or a footing into place | Place on the grid, then type the coordinates. The corners of a [drawn plate](topic:shaped-plates), and [single bolts and spot welds](topic:single-bolts-and-welds), can be clicked off the grid |
+| In the view: elevations along numbered grid lines, saved views, work planes | Use {{ui:3D}}, or {{ui:Add by grid}}. The [drawings](topic:drawings) have elevations along numbered grid lines too |
+| Holes drawn as real cuts in the 3D view | Holes show as dark plugs; they are real holes in the shop drawings, the NC files and the IFC export |
+| Curved members in the clash check, the analysis and the IFC and USD files; connections that follow the arc | Roll a member in {{ui:Properties}}: it is drawn on its arc and made from its developed length ([Curve a member](topic:place-members#curve-a-member-rolled)); check its connections by hand |
 | Copes at an angle in plan, copes on angles and round tubes, other cuts and fittings | Copes on I-shapes, channels and rectangular tubes, level or cut at an angle in depth, square or with a radius at the inside corner ([Add holes and copes](topic:holes-and-copes#add-a-cope)) |
 | With a saddle cut: the hole in the supporting tube, a bevel, an NC file, the fish-mouth shape in the IFC file, a round tube on a rectangular one | The saddle cut and its full-size template ([Ends cut plumb, at an angle or to sit on a tube](topic:end-cuts#saddle-cut-on-a-round-tube)) |
 | Bent plates in the clash check; bending a plate with an outline of its own; folds along the length | Bend a rectangular plate across its width in {{ui:Properties}} ([Bend a plate](topic:plates-and-profiles#bend-a-plate)) |
@@ -27,31 +27,31 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 
 | Not yet | Instead, today |
 |---|---|
-| Handrails, landings, toe plates, grating treads, spiral and dog-leg stairs | Straight flights only; see [Stairs](topic:stairs) |
-| Stringer end cuts against the floors | Square-cut stringers; cut them in your shop software |
+| Spiral and dog-leg stairs, toe plates on a stair | The [steel stair generator](topic:steel-stair) makes straight stairs with landings, handrails and chequer plate, folded or grating treads; the plain [stair](topic:stairs) is one flight with plate treads |
+| Stringer ends cut to the floors: on the plain stair, and in an NC file | The [steel stair generator](topic:steel-stair) cuts them, level at the foot and plumb at the top, and its shop drawing shows the cut. The plain stair's stringers are square; cut them in your shop software |
 
 ## Connections
 
-DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:brace-gussets)); a bolted splice between two pieces of one I-shape (see [Splices](topic:splices)); a miter between two I-shapes meeting at an angle, cut only or with bolted end plates (see [Miter joints](topic:mitres)); a flush or extended bolted end plate from a level, upright I-shape beam to an I-shape column flange or web; a shear tab from a beam (square, skewed or sloped) to a column flange or web; [clip angles](topic:clip-angles) from a square, level beam to a column flange or web; [flange plates](topic:flange-plates) with a shear tab, a moment connection from an upright I-shape beam square in plan to an I-shape column flange or web; and a column base plate with four anchor rods.
+DetailCraft builds nine connections: a brace gusset (see [Brace gussets](topic:brace-gussets)); a bolted splice between two pieces of one I-shape, or of two sizes of one depth series (see [Splices](topic:splices)); a miter between two I-shapes meeting at an angle, cut only or with bolted end plates (see [Miter joints](topic:mitres)); a flush or extended bolted end plate from a level, upright I-shape beam, square or at an angle in plan, to an I-shape column flange or web; a shear tab from a beam (square, skewed or sloped) to a column flange or web, or to the web of another beam; [clip angles](topic:clip-angles) from a square, level beam to a column flange or web, or to the web of another beam; [flange plates](topic:flange-plates) with a shear tab, a moment connection from an upright I-shape beam square in plan to an I-shape column flange or web; a [purlin cleat](topic:purlin-cleats) that holds a tube or channel purlin on the beam it crosses; and a column base plate with four anchor rods.
 
 | Not yet | Instead, today |
 |---|---|
-| Skewed or sloped end plates | Use [shear tabs](topic:shear-tabs), which take skewed and sloped beams |
+| End plates on a beam that slopes | Use [shear tabs](topic:shear-tabs), which take sloped beams. A level beam that meets the column at an angle in plan can have an [end plate](topic:end-plates) |
 | Clip angles on a beam skewed to its support, or on a sloped beam that needs a cope; a seat on a sloped beam or on a girder's web | [Shear tabs](topic:shear-tabs) for a skew; detail the rest by hand |
 | Splices between sections of different depth series; corner gussets welded to beam and column, chamfered gussets | Detail them in other software, or add plates and holes by hand as loose parts; see [Splices](topic:splices), [Brace gussets](topic:brace-gussets) |
 | Chamfered or tapered base stiffeners; grout holes; the footing pocket for a shear lug | Rectangular stiffeners; see [Base plates](topic:base-plates) |
 | Haunches other than under a [bolted end plate](topic:end-plates); welded miters with a butt weld; stiffeners at a miter in line with the other member's flanges | A [miter](topic:mitres) with end plates and web stiffeners, or a plain miter cut; add other plates by hand as loose parts |
-| Connection design checks (strength) | Check connections with your engineer's calculations; DetailCraft only warns about edge distance and spacing |
+| A strength check of connections to AISC 360; to EN 1993-1-8, of end plates that carry moment, clip angles, flange plates, purlin cleats, splices, miters, a tube bolted to its gusset, a shear tab with slotted holes or on another beam, and the effect of a beam at an angle or on a slope | Check those with your engineer's calculations; DetailCraft warns about their edge distances and spacing. Shear tabs, end plates in shear, base plates, and gussets with a bolted angle or flat bar or with a tube slotted over them, have a [check to EN 1993-1-8](topic:connection-checks), which takes every beam as square and level; the weld all round a member where it meets another has [its own check](topic:weld-checks) to either code; an engineer reviews it all |
 | Slotted holes in end plates, base plates, splices and gussets | Round holes there. Shear tabs, [clip angles](topic:clip-angles), seats, [purlin cleats](topic:purlin-cleats) and a member's own holes can be slotted |
 
 ## Analysis
 
 | Not yet | Instead, today |
 |---|---|
-| Design checks beyond steel I-shapes and tubes: angles, channels, welded shapes to the Eurocode or with stiffeners, unequal flanges or a depth that changes, slender parts in bending, slender tube walls, class 4 parts, torsion, connections; concrete: sway slenderness, torsion, seismic detailing, slabs and walls | The {{ui:Analysis}} tab checks steel I-shapes and tubes to AISC 360 or EN 1993-1-1 ([Check steel members to a design code](topic:design-checks)); the rest it leaves marked "not checked"; an engineer reviews it all |
-| Buckling analysis, vibration | Second order is P-Delta only (elastic); no buckling analysis (modal, response spectrum, time history and pushover are in the Analysis tab) |
+| Design checks beyond steel I-shapes and tubes: angles, channels, welded shapes to the Eurocode or with stiffeners, unequal flanges or a depth that changes, slender parts in bending, slender tube walls, class 4 parts, torsion; concrete: sway slenderness, torsion, seismic detailing, slabs and walls | The {{ui:Analysis}} tab checks steel I-shapes and tubes to AISC 360 or EN 1993-1-1 ([Check steel members to a design code](topic:design-checks)); the rest it leaves marked "not checked"; an engineer reviews it all |
+| Buckling analysis; a check of floor vibration from walking or machines | Second order is P-Delta only (elastic). Natural frequencies, response spectrum, time history and pushover are in the {{ui:Analysis}} tab ([Analyze the frame](topic:frame-analysis)) |
 | Design checks that an engineer has reviewed | They are an aid until then: check two or three members by hand or in your engineer's own software before you rely on them |
-| Floor, wind and snow loads made for you from areas | Put loads on members by hand, in kN/m or kN |
+| Floor and snow loads made for you from areas; wind on roofs and cladding, and on a flexible building | Put those loads on members by hand, in kN/m or kN. The {{ui:Analysis}} tab makes the wind forces on the floors of an enclosed, rigid building to ASCE 7 ([Wind, seismic site and ASCE 7 combinations](topic:wind-seismic-combinations)) |
 | Member offsets, eccentric joints, tension-only braces, plates and footings in the frame | Members are analyzed on their work lines; braces carry tension and compression |
 
 ## Rebar
@@ -92,7 +92,7 @@ DetailCraft builds eight connections: a brace gusset (see [Brace gussets](topic:
 | Not yet | Instead, today |
 |---|---|
 | Cloud saving and sync between computers | Save `.detailcraft` files and share them like any file. Cloud saving is not available yet |
-| Other people's cursors and "is editing" labels in a TeamWork session; grids, levels and phases merged item by item | Edits still merge (grids, levels and phases go whole, the later change wins); see [Detail one structure together, live](topic:work-live) |
+| Grids, levels and phases merged item by item in a TeamWork session | They go whole, the later change wins; other edits merge, and you see where the others point and what they have selected. See [Detail one structure together, live](topic:work-live) |
 | Invite links to a TeamWork session over the internet | Join with a short code on the same network |
 
 ## Platforms

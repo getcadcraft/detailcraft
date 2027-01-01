@@ -8,7 +8,7 @@ from: 2c32f05e
 Después de ejecutar el análisis, el bloque {{ui:Revisiones de diseño}} de la pestaña {{ui:Análisis}} convierte sus fuerzas en un veredicto para cada miembro de acero: qué parte de su capacidad usa la combinación más desfavorable.
 
 :::warning
-Es una **ayuda hasta que un ingeniero lo haya revisado**. Usa solo fuerzas de primer orden (sin efectos de segundo orden), no revisa torsión, partes esbeltas a flexión, tubos de pared esbelta, partes de clase 4 ni conexiones, y deja fuera lo que no puede revisar y lo indica. No sustituye la revisión de un ingeniero, y sus resultados no son un sello.
+Es una **ayuda hasta que un ingeniero lo haya revisado**. Usa fuerzas de primer orden salvo que marque Segundo orden (P-Delta) en el análisis, no revisa torsión, partes esbeltas a flexión, tubos de pared esbelta, partes de clase 4 ni conexiones, y deja fuera lo que no puede revisar y lo indica. No sustituye la revisión de un ingeniero, y sus resultados no son un sello.
 :::
 
 ## Elegir un código
@@ -51,7 +51,7 @@ También muestra **no revisado** cuando su fuerza principal no tiene revisión a
 
 Un miembro aparece como *cumple, revisión parcial*, con la razón, cuando esa fuerza es menor: torsión de más de 1 % de la resistencia de fluencia a cortante, cualquier compresión en un tubo o una sección así, compresión con un extremo libre y K menor que 2, de más de 1 % de la resistencia al pandeo con K = 2. También el que termina en una unión donde la pieza siguiente sigue en línea y nada sujeta la unión en una dirección: su longitud de pandeo real es mayor que la usada. El porcentaje y el color del miembro son de lo que se revisó.
 
-Las soldaduras en las uniones tienen [su propia revisión](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante combinado con flexión, conexiones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de concreto y las cargas sísmicas tienen [sus propias revisiones](topic:concrete-and-seismic). Vea [Aún no disponible](topic:not-built-yet).
+Las soldaduras en las uniones tienen [su propia revisión](topic:weld-checks). Algunas conexiones tienen [una revisión según EN 1993-1-8](topic:connection-checks). Tampoco están incluidos: torsión, pandeo por cortante combinado con flexión, revisión de conexiones atornilladas según AISC 360, fatiga, incendio y detallado sísmico. Los miembros de concreto y las cargas sísmicas tienen [sus propias revisiones](topic:concrete-and-seismic). Vea [Aún no disponible](topic:not-built-yet).
 
 ## El informe
 

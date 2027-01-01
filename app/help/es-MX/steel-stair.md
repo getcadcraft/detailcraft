@@ -44,5 +44,6 @@ Un conjunto de reglas que no aparece aquí no se supone: la escalera sigue enton
 ## Conviene saber
 
 - Esto es un punto de partida, no un diseño. Nada se verifica por resistencia ni por deflexión; el conjunto de reglas solo limita la forma.
-- Los extremos de las zancas contra los pisos se cortan a escuadra y no se detallan; los postes de descanso llegan hasta el piso inferior y no tienen placas base.
+- {{ui:Extremos de la zanca cortados a los pisos}}, marcado al empezar, corta el pie de la zanca a nivel sobre el piso inferior y su extremo superior a plomo en el borde del piso de arriba; sin marcar, los extremos van a escuadra. Una zanca con los extremos cortados no tiene archivo NC: envíe su plano de taller. La fijación de las zancas a los pisos no se detalla.
+- Los postes de descanso llegan hasta el piso inferior. {{ui:Placas base bajo los postes del descanso}}, marcado al empezar, pone bajo cada uno una placa con cuatro perforaciones de anclaje; los anclajes, el espesor de la placa y el piso no se revisan.
 - Colocar la escalera como un solo elemento en BimCraft todavía no está conectado.

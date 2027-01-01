@@ -9,16 +9,16 @@ keywords: end plate, endplate, moment connection, bolted connection, joint, bolt
 An end plate connection welds a plate to the beam end and bolts it to the column flange or web. DetailCraft places the plate, cuts the beam back, drills matching holes in the plate and the column flange, adds the bolts and the weld, and checks edge distances and spacing.
 
 :::warning
-DetailCraft does not design connections. The settings are starting values for you to change; nothing checks strength. The edge and spacing warnings follow AISC 360-22 where AISC applies and EN 1993-1-8 Table 3.3 otherwise (see [Troubleshooting](topic:troubleshooting)).
+DetailCraft does not design connections. The settings are starting values for you to change; strength is looked at only in the separate [check to EN 1993-1-8](topic:connection-checks), only for shear and as if the beam met the column square. The edge and spacing warnings follow AISC 360-22 where AISC applies and EN 1993-1-8 Table 3.3 otherwise (see [Troubleshooting](topic:troubleshooting)).
 :::
 
 ## What it can connect
 
 - A **level** beam (both ends at the same height), upright (rotation 0), with an I-shape profile.
-- Into the **flange** or the **web** of a **vertical** I-shape column, square to it.
+- Into the **flange** or the **web** of a **vertical** I-shape column, square to it or at an angle in plan. At an angle the plate lies flat on the flange or the web, whichever the beam is nearer to square to, and the beam's end is cut to the plate.
 - The beam end must sit on the column's line, between the column's bottom and top.
 
-Skewed or sloped beams and non-I sections are refused with a reason: use [shear tabs](topic:shear-tabs) for those; for a simple bolted joint to a square beam, see [Clip angles](topic:clip-angles). On a web the plate and the beam flanges must fit between the column flanges; DetailCraft warns when they do not.
+Sloped beams and non-I sections are refused with a reason. For a sloped beam or a channel use [shear tabs](topic:shear-tabs); for a simple bolted joint to a square beam, see [Clip angles](topic:clip-angles). On a web the plate and the beam flanges must fit between the column flanges; DetailCraft warns when they do not.
 
 :::tip
 At rotation 0 a column's flanges face along the numbered grid direction (x). A beam running from A to B meets the web, and gets an end plate on the web.
@@ -28,13 +28,12 @@ At rotation 0 a column's flanges face along the numbered grid direction (x). A b
 
 1. Choose {{ui:Select}} ({{key:V}}) and click the beam.
 2. Choose {{ui:End plates}} in the {{ui:Connect}} group, or {{ui:Add end plates}} in the {{ui:Properties}} panel.
-3. Every free end of the beam that meets a column flange or web square gets a plate. The status bar says "2 end plates added. Select one to change its plate, bolts and weld; Similar copies it to joints like it."
+3. Every free end of the beam that meets a column flange or web gets a plate. The status bar says "2 end plates added. Select one to change its plate, bolts and weld; Similar copies it to joints like it."
 4. The first new end plate is selected and its settings are in the {{ui:Properties}} panel.
 
 If nothing happens, read the status bar:
 
 - "This beam does not end on a column line. End plates go where a beam end meets a vertical column."
-- "This beam meets a column at an angle or slopes: end plates are built for square, level joints. Use Shear tabs."
 - "Both ends already have connections."
 
 ## Change the plate, bolts and weld

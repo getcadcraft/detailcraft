@@ -8,7 +8,7 @@ from: aeb042a9
 Los bloques {{ui:Miembros de hormigón}} y {{ui:Cargas sísmicas}} de la pestaña {{ui:Análisis}} comprueban vigas y pilares de hormigón armado, y generan las fuerzas horizontales de un terremoto sobre los forjados de un pórtico. Ambos siguen la ejecución de la pestaña {{ui:Análisis}} y se guardan con el modelo.
 
 :::warning
-Los resultados son **para que los compruebe un ingeniero**: una ayuda hasta que alguien los haya revisado. Las comprobaciones de hormigón usan fuerzas de primer orden, salvo que un pilar de un pórtico que usted llame no desplazable se calcula para su momento amplificado; no hay amplificación por desplazamiento, ni cálculo de torsión, ni detallado sísmico (capítulo 18 de ACI), ni detallado de cercos. Las cargas sísmicas no tienen en cuenta el factor de redundancia, el efecto sísmico vertical, la amplificación torsional ni los efectos P-delta. Las cargas de viento todavía no están construidas.
+Los resultados son **para que los compruebe un ingeniero**: una ayuda hasta que alguien los haya revisado. Las comprobaciones de hormigón usan fuerzas de primer orden, salvo que un pilar de un pórtico que usted llame no desplazable se calcula para su momento amplificado; no hay amplificación por desplazamiento, ni cálculo de torsión, ni detallado sísmico (capítulo 18 de ACI), ni detallado de cercos. Las cargas sísmicas no tienen en cuenta el factor de redundancia, el efecto sísmico vertical, la amplificación torsional ni los efectos P-delta. Las cargas de viento tienen [su propio bloque](topic:wind-seismic-combinations).
 :::
 
 ## Dibujar los miembros

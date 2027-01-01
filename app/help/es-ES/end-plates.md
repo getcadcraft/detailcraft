@@ -8,16 +8,16 @@ from: 21e028b2
 Una unión con chapa de testa suelda una placa al extremo de la viga y la atornilla al ala o al alma del pilar. DetailCraft coloca la placa, corta la viga hacia atrás, taladra agujeros coincidentes en la placa y en el ala del pilar, añade los tornillos y la soldadura, y comprueba las distancias a borde y las separaciones.
 
 :::warning
-DetailCraft no calcula uniones. Los ajustes son valores de partida para que los cambie; nada comprueba la resistencia. Los avisos de borde y separación usan los mínimos de EN 1993-1-8 Tabla 3.3, que pueden diferir de las reglas con las que usted trabaja.
+DetailCraft no calcula uniones. Los ajustes son valores de partida para que los cambie; la resistencia solo se mira en una [comprobación según EN 1993-1-8](topic:connection-checks) aparte, solo a cortante y como si la viga llegara al pilar a escuadra. Los avisos de borde y separación usan los mínimos de EN 1993-1-8 Tabla 3.3, que pueden diferir de las reglas con las que usted trabaja.
 :::
 
 ## Qué puede unir
 
 - Una viga **horizontal** (ambos extremos a la misma altura), vertical (rotación 0), con perfil doble T.
-- Al **ala** o al **alma** de un pilar de perfil doble T **vertical**, a escuadra.
+- Al **ala** o al **alma** de un pilar de perfil doble T **vertical**, a escuadra o con un ángulo en planta. Con un ángulo, la placa se apoya plana en el ala o en el alma, la cara respecto a la que la viga esté más cerca de la escuadra, y el extremo de la viga se corta según la placa.
 - El extremo de la viga debe situarse sobre la línea del pilar, entre la base y la cabeza del pilar.
 
-Las vigas oblicuas o inclinadas y las secciones que no son doble T se rechazan con un motivo: use [chapas de cortante](topic:shear-tabs) para esos casos. En un alma, la placa y las alas de la viga deben caber entre las alas del pilar; DetailCraft avisa cuando no caben.
+Las vigas con pendiente y las secciones que no son doble T se rechazan con un motivo. Para una viga con pendiente o de perfil en U use [chapas de cortante](topic:shear-tabs). En un alma, la placa y las alas de la viga deben caber entre las alas del pilar; DetailCraft avisa cuando no caben.
 
 :::tip
 Con rotación 0, las alas de un pilar miran en la dirección numerada de la rejilla (x). Una viga que va de A a B llega al alma y recibe una chapa de testa en el alma.
@@ -27,13 +27,12 @@ Con rotación 0, las alas de un pilar miran en la dirección numerada de la reji
 
 1. Elija {{ui:Seleccionar}} ({{key:V}}) y haga clic en la viga.
 2. Elija {{ui:Chapas de testa}} en el grupo {{ui:Conectar}}, o {{ui:Añadir chapas de testa}} en el panel {{ui:Propiedades}}.
-3. Cada extremo libre de la viga que llega a un ala o alma de pilar a escuadra recibe una placa. La barra de estado dice "2 chapas de testa añadidas. Seleccione una para cambiar su placa, tornillos y soldadura; Similares la copia a juntas como ella."
+3. Cada extremo libre de la viga que llega a un ala o alma de pilar recibe una placa. La barra de estado dice "2 chapas de testa añadidas. Seleccione una para cambiar su placa, tornillos y soldadura; Similares la copia a juntas como ella."
 4. La primera chapa de testa nueva queda seleccionada y sus ajustes aparecen en el panel {{ui:Propiedades}}.
 
 Si no ocurre nada, lea la barra de estado:
 
 - "Esta viga no termina sobre una línea de pilar. Las chapas de testa van donde el extremo de una viga llega a un pilar vertical."
-- "Esta viga llega a un pilar en ángulo o tiene pendiente: las chapas de testa se construyen para uniones a escuadra y horizontales. Use Chapas de cortante."
 - "Ambos extremos ya tienen uniones."
 
 ## Cambiar la placa, los tornillos y la soldadura

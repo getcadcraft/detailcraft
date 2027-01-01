@@ -44,5 +44,6 @@ Un conjunto de normas que no esté aquí no se adivina: la escalera entonces sig
 ## Conviene saber
 
 - Es un punto de partida, no un diseño. Nada se comprueba a resistencia ni a flecha; el conjunto de normas solo limita la forma.
-- Los extremos de las zancas contra los forjados se cortan a escuadra y no se detallan; los postes de descansillo se apoyan en el forjado inferior y no tienen placas de base.
+- {{ui:Extremos de las zancas cortados a los forjados}}, marcado al empezar, corta el pie de la zanca a nivel sobre el forjado inferior y su extremo superior a plomo en el borde del forjado de arriba; sin marcar, los extremos van a escuadra. Una zanca con los extremos cortados no tiene archivo NC: envíe su plano de taller. La fijación de las zancas a los forjados no se detalla.
+- Los postes de descansillo se apoyan en el forjado inferior. {{ui:Placas base bajo los pilares del descansillo}}, marcado al empezar, pone bajo cada uno una placa con cuatro agujeros de anclaje; los anclajes, el espesor de la placa y el forjado no se comprueban.
 - Colocar la escalera como un único elemento en BimCraft todavía no está conectado.

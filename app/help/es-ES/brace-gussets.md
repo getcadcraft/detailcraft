@@ -50,4 +50,4 @@ El tubo debe ir junto a la placa, con una pared a escuadra con ella: con dos cha
 - La ranura de un tubo no se corta en el modelo; la [comprobación de interferencias](topic:clash-check) deja la diagonal y su cartela sin tocar.
 - La cartela no se suelda a una viga con la que toque. Las cartelas soldadas a la vez a viga y pilar, las esquinas biseladas y la disposición en punto de trabajo de una unión Uniform Force Method aún no están hechas.
 - Un archivo con un tubo atornillado se abre en una versión anterior de DetailCraft como un tubo ranurado sobre su cartela y soldado; el que está atornillado a una placa que ya existía no se construye en ella.
-- DetailCraft no diseña la cartela ni los tornillos (sin comprobaciones de resistencia); los avisos son de separación y ajuste.
+- DetailCraft no diseña la cartela ni los tornillos; los avisos son de separación y ajuste. Un angular o una pletina atornillados a su cartela, o un tubo ranurado sobre ella, tienen una [comprobación según EN 1993-1-8](topic:connection-checks) aparte.

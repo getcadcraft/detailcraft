@@ -27,15 +27,18 @@ For a shear tab the table starts with the bolt group resistance VRd: the number 
 | End plate, shear only | shear of the beam web, bolts in shear, bearing on the plate and on the column, the web welds |
 | Base plate | concrete in bearing, and with a moment the T-stub and the concrete together; in uplift, the anchor rods in tension and the bending of the plate; base shear by friction and the rods |
 | Gusset with a bolted angle or flat bar | bolts, bearing on the brace and the gusset, gross and net section of the brace, the weld to the support as a force over its length |
+| Gusset with a tube slotted over it and welded | gross and net section of the tube, the welds along its slots and the weld to the support, each as a force over its length; not the gusset plate itself |
 
 ### What is not checked
 
 - An end plate that carries moment (it needs the component method). It says "not checked".
+- The angle of a beam that meets its support on a skew or a slope. Its shear tab or end plate is worked out as if the beam were square and level, and the table does not say so: have your engineer check that joint.
+- A shear tab on the web of another beam. It says "not checked".
 - [Flange plates](topic:flange-plates), splices and miters. They say "not checked".
 - Preloaded bolts, long joints, packing, oversized holes, slotted holes (a shear tab with them is not checked), prying, and the column or beam the connection is made to.
 - In uplift, the weld of the column to the base plate, how the anchor rods hold in the concrete, and the rods in tension and shear at once.
 - A single angle bolted through one leg loses strength by its eccentricity; that reduction is not built.
-- A tube slotted over a gusset, or bolted to it through a plate in its end.
+- A tube bolted to its gusset through a plate in its end. It says "not checked".
 - A joint with a bolt or rod diameter of 0, a hole smaller than its bolt or rod, two of them closer together than the diameter of one or its hole, or a weld with no size (0 or PENDING); and a joint that could not be made at all. It says "not checked" and names what was not checked; a row over 1 still fails.
 
 ## EN values
