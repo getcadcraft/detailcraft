@@ -2122,6 +2122,12 @@
     "one": "Seleccionada 1 cosa que cruza la valla.",
     "other": "Seleccionadas {n} cosas que cruza la valla."
   },
+  "set.order.legend": "Orden de los comandos",
+  "set.order.classic": "Clásico",
+  "set.order.work": "Por flujo de trabajo",
+  "set.order.hint": "Dónde está cada comando en la barra de herramientas, las cintas y las pestañas de informes. Los comandos y sus teclas son los mismos en los dos. Una barra que usted ordenó se queda como la ordenó.",
+  "app.set.order.classic": "Los comandos están en el orden clásico.",
+  "app.set.order.work": "Los comandos están ahora por flujo de trabajo.",
   "set.drag.legend": "Arrastre para seleccionar",
   "set.drag.rect": "Rectángulo",
   "set.drag.lasso": "Lazo",

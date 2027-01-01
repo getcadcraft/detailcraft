@@ -94,6 +94,15 @@ Sheets are made again with the new settings, so sheets you have already issued c
 
 **Write the part mark and the outlines of welded plates** (off at the start): each NC file also carries its part mark and, on an I-shape, where each plate welded to it sits, for a machine that scribes or prints them. See [Send NC files to the shop](topic:nc-export#markings-for-the-machine).
 
+## Order of the commands
+
+Where each command is in the toolbar, in the ribbons and in the report tabs. The commands, their keys and the words you type are the same in both orders, and your model, your selection and the tool in use stay as they are.
+
+- {{ui:Classic}} (the start, and after a reset of the settings): the order DetailCraft has always had.
+- {{ui:By workflow}}: the order of the work. The toolbar goes from {{ui:File}} and {{ui:Place}} to {{ui:Connect}}, {{ui:Edit}} and {{ui:Output}}, with columns before beams and drawings before exports. {{ui:Steel ribbon}} opens with a {{ui:Home}} tab that has the most used tools for modeling, detailing, changing and drawing side by side; the rest of each group is under its arrow. The report tabs go from the model to the connections, the concrete, the checks and the lists.
+
+A toolbar you arranged yourself, and a menu style of your own, stay as you made them in both orders. To see the toolbar in the order you choose here, put it back with {{ui:Reset the toolbar}} in its right-click menu.
+
 ## Dragging to select
 
 **Rectangle** (as before) or **Lasso**: a freehand line, with {{key:Space}} switching between inside, touching and fence while you drag. See [Select with a window](topic:select-and-change#select-with-a-window).

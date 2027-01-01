@@ -24,6 +24,8 @@ import { panelLayout } from '/assets/js/app-input.js';
 import { t as tr } from './i18n.js';
 import { createViewports } from './viewports-detailcraft.js';   // 0.12 FX.306
 import { connKind } from './connections.js';
+import { order, toolboxInOrder } from './command-order.js';
+import { ribbonId } from './input-detailcraft.js';
 
 const MAP = { open: 'file.open', save: 'file.save', undo: 'edit.undo', redo: 'edit.redo', select: 'place.select', clear: 'edit.select-none', fit: 'view.fit' };
 const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, then the tools
@@ -70,7 +72,7 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     const style = ribbonStyle(); if (!style) return [];
     const sid = String(style.id || 'ribbon').replace(/[^a-z0-9-]/gi, '');
     return (style.tabs || []).map((tab, ti) => ({
-      tab: sid + '-' + ti, label: tx(tab.label),
+      tab: sid + '-' + ribbonId(style, ti), label: tx(tab.label),
       groups: (tab.panels || []).map((pn, pi) => {
         const large = [], stacks = [], rest = []; let stack = null;
         for (const it of panelLayout(pn)) {
@@ -83,7 +85,7 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
         // FX.750: the rest of a split and the panel's own `more` list sit under the group's arrow, so the ribbon carries every command
         const shown = new Set([...large, ...stacks.flat()]);
         const more = [...new Set([...rest, ...(pn.more || []).flatMap((x) => (typeof x === 'string' ? [x] : Array.isArray(x?.split) ? x.split : x?.id ? [x.id] : []))])].filter((id) => byId.has(id) && !shown.has(id));
-        return { id: sid + '-' + ti + '-' + pi, label: tx(pn.label), large, stacks, ...(more.length ? { more } : {}) };
+        return { id: sid + '-' + ribbonId(style, ti, pi), label: tx(pn.label), large, stacks, ...(more.length ? { more } : {}) };
       }).filter((g) => g.large.length || g.stacks.length || g.more?.length),
     })).filter((t) => t.groups.length);
   }
@@ -220,12 +222,12 @@ export async function mountDetailcraftWorkspace({ root, dc }) {
     actions: Object.keys(MAP),
     hide: ['.dc-viewbar'],
     fill: '.dc-canvas',
-    ribbon,
+    ribbon, ribbonKey: order,
     rowsMore: true,   // FX.750
     // FX.750: the registry's other commands of a group are the group's More list (Edit › Paste in place, Connect › Gusset …)
     toolbox: () => {
-      const listed = new Set(TOOLBOX.flatMap(([, tools]) => tools));
-      return TOOLBOX.map(([g, tools]) => ({ id: g, label: tr('page.group.' + g), tools: tools.filter((id) => byId.has(id)),
+      const box = toolboxInOrder(TOOLBOX), listed = new Set(box.flatMap(([, tools]) => tools));
+      return box.map(([g, tools]) => ({ id: g, label: tr('page.group.' + g), tools: tools.filter((id) => byId.has(id)),
         more: I.commands.filter((c) => c.group === g && !listed.has(c.id)).map((c) => c.id) }));
     },
     tool(id, block) { const t = base.tool(id, block); return { ...t, label: label(MAP[id] || id) }; },

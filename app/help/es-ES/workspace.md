@@ -17,7 +17,7 @@ La barra fina de la parte superior pertenece al sitio de CadCraft, no al modelo.
 
 ## La barra de herramientas
 
-La barra de herramientas tiene cinco grupos. Pase el ratón sobre un botón para ver qué hace y su tecla.
+La barra de herramientas tiene cinco grupos. Su orden se elige en los ajustes: consulte [Orden de los comandos](topic:settings#order-of-the-commands). Pase el ratón sobre un botón para ver qué hace y su tecla.
 
 | Grupo | Botones | Qué hacen |
 |---|---|---|

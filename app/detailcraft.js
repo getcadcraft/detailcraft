@@ -126,6 +126,8 @@ import { mountConnAdd } from './conn-add-ui.js';
 import { mountPlace } from './place-ui.js';
 import { mountFreeUi } from './free-ui.js';   // FX.852: single bolts and single welds placed freely
 import { mountPlateUi } from './plate-ui.js';   // FX.852: plates by their outline, the tapered beam, welded assemblies
+import { cleanOrder } from './command-order.js';   // Classic or By workflow
+import { mountCommandOrder } from './command-order-ui.js';
 import { mountReportsSplitter } from './reports-splitter.js';   // 0.15 FX.1115
 import { mountPlant } from './plant-ui.js';   // 0.13 FX.745: Place > Plant steel
 
@@ -158,6 +160,7 @@ async function start(root) {
     dwgOneLabel: $('[data-dwg-one-label]'), dwgAllLabel: $('[data-dwg-all-label]'),
     issueStatus: $('[data-issue-status]'), issueNote: $('[data-issue-note]'), issueOne: $('[data-issue-one]'), issueAll: $('[data-issue-all]'),
   };
+  const showOrder = mountCommandOrder({ root, changed: () => ST.workspace?.refresh() });   // here: the shell reads the toolbar as soon as start() waits for something
   // 0.11 PERF.78 (perf-finish-11 r2): the Properties panel section for each kind of selected thing (was an else-if chain in renderProps; same
   // order of work, same nodes). Each entry sets the panel head and pushes its rows into `body`.
   // Declared up here (it only names closure bindings inside the entries) so renderProps can run at any point of the start-up.
@@ -446,7 +449,7 @@ async function start(root) {
   // ---- settings (Settings › DetailCraft, settings.inc; conveniences for this viewer, kept in this browser) ----
   const SET_KEY = 'detailcraft.settings';
   const DIM_BOXES = new Map([['dcDimGroup', 'group'], ['dcDimHoles', 'holes'], ['dcDimEdges', 'edges'], ['dcDimHeights', 'heights'], ['dcDimOverall', 'overall']]);
-  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [], titleLabels: null };
+  const SET_DEFAULTS = { steel: 'us', offset: [6000, 0, 0], conns: true, bolts: true, bars3d: 'show', corner: 'cube', paper: DEFAULT_PAPER, block: 'corner', asmDims: 'all', dims: { ...DIM_DEFAULTS }, cadLayers: 'dc', kiss: 'auto', ncMarks: false, barNames: 'imperial', shapeCodes: 'dc', dragSel: 'rect', order: 'classic', nest: { stock: [6000, 12000], kerf: 3, trim: 0, keep: 500, sheet: [3000, 1500] }, office: [], titleLabels: null };
   const STEEL = {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
@@ -472,6 +475,7 @@ async function start(root) {
         if (typeof v.ncMarks === 'boolean') out.ncMarks = v.ncMarks;
         if (v.sheetUnits === 'ftin') out.sheetUnits = 'ftin';
         if (['rect', 'lasso'].includes(v.dragSel)) out.dragSel = v.dragSel;
+        out.order = cleanOrder(v.order);
         if (v.nest && typeof v.nest === 'object') {
           const st = (Array.isArray(v.nest.stock) ? v.nest.stock : []).map(Number).filter((x) => x >= 100 && x <= 30000).slice(0, 8);
           const nb = (x, lo, hi, d) => (Number.isFinite(Number(x)) && Number(x) >= lo && Number(x) <= hi ? Number(x) : d);
@@ -521,6 +525,7 @@ async function start(root) {
     settingsDlg.querySelectorAll('input[name="dcCorner"]').forEach((r) => { r.checked = r.value === ST.settings.corner; });
     settingsDlg.querySelectorAll('input[name="dcKiss"]').forEach((r) => { r.checked = r.value === ST.settings.kiss; });
     settingsDlg.querySelectorAll('input[name="dcDragSel"]').forEach((r) => { r.checked = r.value === ST.settings.dragSel; });
+    settingsDlg.querySelectorAll('input[name="dcOrder"]').forEach((r) => { r.checked = r.value === ST.settings.order; });
     settingsDlg.querySelectorAll('input[name="dcBarNames"]').forEach((r) => { r.checked = r.value === ST.settings.barNames; });
     settingsDlg.querySelectorAll('input[name="dcShapeCodes"]').forEach((r) => { r.checked = r.value === ST.settings.shapeCodes; });
     if (q('dcBlock')) q('dcBlock').value = ST.settings.block;
@@ -551,6 +556,7 @@ async function start(root) {
     if (k === 'steel') { applySteel(); if (ST.tool !== 'select') renderProps(); }
     if (k === 'bolts') applyBolts();
     if (k === 'corner') syncCorner();
+    if (k === 'order') showOrder(v);
     if (k === 'sheetUnits') { setSheetUnits(v); renderReport(); }
     syncSettingsForm();
     if (say) print(say);
@@ -569,6 +575,7 @@ async function start(root) {
     if (ST.settings.steel !== prev.steel) { applySteel(); if (ST.tool !== 'select') renderProps(); }
     if (ST.settings.bolts !== prev.bolts || ST.settings.bars3d !== prev.bars3d) applyBolts();
     if (ST.settings.corner !== prev.corner) syncCorner();
+    showOrder(ST.settings.order);
     if (ST.settings.sheetUnits !== prev.sheetUnits) { setSheetUnits(ST.settings.sheetUnits); renderReport(); }
     syncSettingsForm();
   }
@@ -589,6 +596,7 @@ async function start(root) {
       else if (t.name === 'dcBarNames') { setSetting('barNames', t.value === 'metric' ? 'metric' : 'imperial'); renderProps(); renderReport(); }
       else if (t.name === 'dcShapeCodes') { setSetting('shapeCodes', ['dc', 'aci', 'bs8666'].includes(t.value) ? t.value : 'dc'); renderReport(); }
       else if (t.name === 'dcDragSel') { setSetting('dragSel', t.value === 'lasso' ? 'lasso' : 'rect'); if (ST.view) ST.view.lasso = ST.settings.dragSel === 'lasso'; }
+      else if (t.name === 'dcOrder') setSetting('order', cleanOrder(t.value), tr('app.set.order.' + cleanOrder(t.value)));
       else if (t.name === 'dcBlock') setSetting('block', t.value === 'side' ? 'side' : 'corner');
       else if (t.name === 'dcAsmDims') setSetting('asmDims', t.value === 'plates' ? 'plates' : 'all');
       else if (t.name === 'dcDimStyle') setSetting('dims', cleanDims({ ...ST.settings.dims, style: t.value }));
@@ -605,7 +613,7 @@ async function start(root) {
       else if (t.name === 'dcBars3d') { setSetting('bars3d', ['show', 'soft', 'hide'].includes(t.value) ? t.value : 'show', tr('app.set.bars3d.' + t.value)); applyBolts(); }
       else if (t.name === 'dcBolts') setSetting('bolts', t.checked, tr(t.checked ? 'app.set.bolts.on' : 'app.set.bolts.off'));
     });
-    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); ST.titleForm?.render(); });
+    settingsDlg.addEventListener('cc-settings-reset', () => { ST.settings = freshSettings(); persistSettings(); applySteel(); applyBolts(); syncCorner(); showOrder(ST.settings.order); if (ST.tool !== 'select') renderProps(); syncSettingsForm(); ST.titleForm?.render(); });
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
     ST.logoForm = mountLogo({ dlg: settingsDlg, print: (s) => print(s) });

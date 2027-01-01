@@ -15,9 +15,12 @@
  * STYLES: DetailCraft (today's toolbar), Drafting classic (a small ribbon and a command line of typed words: DetailCraft has
  * no command line of its own), Steel ribbon (tabs the way steel detailing programs arrange them: Modeling, Detailing, Edit,
  * Drawings, Fabrication, View). Named for a way of working, never for a product.
+ *
+ * The tabs of both ribbons are there in two orders of the same commands (command-order.js): classic, in STYLES below, and by workflow, in WORK.
  */
 
 import { setMouse } from './input-mouse.js';
+import { order } from './command-order.js';
 
 const C = (id, group, icon, sel, more = {}) => ({ id, group, icon, sel, label: 'input.cmd.' + id, defKeys: [], ...more });
 const T = (act) => `.dc-tool-row > [data-act="${act}"]`;   // a toolbar button (not its menu's copy)
@@ -113,7 +116,7 @@ const CTRL_KEYS = Object.fromEntries(Object.entries(DEFAULT_KEYS).filter(([, k])
 const m = (label, items) => ({ label: 'input.m.' + label, items });
 // A panel is [name, items, more?]: items are ids or { id, size: 'lg' | 'sm' } / { split: [ids] } (0.7 RIBBON-COMPACT, docs/apps/app-input.md); `more` = the group's extra tools (its arrow).
 const tab = (label, panels) => ({ label: 'input.m.' + label, panels: panels.map(([l, items, more]) => ({ label: 'input.m.' + l, items, ...(more ? { more } : {}) })) });
-const sm = (id) => ({ id, size: 'sm' });
+const sm = (id) => ({ id, size: 'sm' }), lg = (id) => ({ id, size: 'lg' });
 
 const FILE_MENU = ['file.new', 'file.open', 'file.import', 'file.sample', '-', 'file.save', 'file.save-older', 'file.close', '-', 'app.settings', 'app.palette', 'app.help', 'app.about'];
 
@@ -173,6 +176,40 @@ export const STYLES = {
     mouse: { wheel: 1, zoomSpeed: 1, pan2d: ['middle'], orbit3d: { left: 'orbit', middle: 'pan', right: 'none' } },
   },
 };
+/** By workflow. The Steel ribbon opens with Home: modeling, detailing, changing and drawing side by side, what is used most in sight and the rest of each under its arrow; every tool is in its
+ *  own tab too. The tabs and groups that are already in the order of the work are the same ones as in classic, so a command added to one of those is in both orders. */
+const CLASSIC = { drafting: STYLES.drafting.tabs, steel: STYLES.steel.tabs };
+const groupsOf = (t, ...names) => names.map((n) => t.panels.find((p) => p.label === 'input.m.' + n));
+const [dHome, dView, dOutput] = CLASSIC.drafting, [sModeling, ...sRest] = CLASSIC.steel;
+const WORK = {
+  drafting: [
+    { ...dHome, panels: [...tab('home', [['draw', ['place.column', 'place.beam', 'place.brace', 'place.plate', 'place.bolt', 'place.weld', 'place.shape', 'place.taper', 'place.footing', 'place.concrete', 'place.stair', 'place.plant']]]).panels, ...groupsOf(dHome, 'connections', 'modify', 'clipboard')] },
+    { ...dOutput, panels: groupsOf(dOutput, 'plot', 'reports', 'export') },
+    dView,
+  ],
+  steel: [
+    tab('home', [
+      ['modeling', [lg('place.column'), lg('place.beam'), lg('place.plate'), sm('place.brace'), sm('place.footing'), sm('place.bolt')], ['place.weld', 'place.shape', 'place.taper', 'place.concrete', 'place.stair', 'place.plant']],
+      ['detailing', [lg('connect.baseplate'), lg('connect.endplates'), sm('connect.sheartabs'), sm('connect.clipangles'), sm('connect.gusset')], ['connect.moments', 'connect.splice', 'connect.purlins', 'connect.mitre', 'connect.similar']],
+      ['modify', [lg('place.select'), lg('edit.move'), lg('edit.duplicate'), sm('edit.copy'), sm('edit.paste'), sm('edit.delete')], ['edit.cut', 'edit.paste-in-place', 'edit.select-similar', 'edit.select-filter', 'edit.lock', 'edit.unlock']],
+      ['drawings', [lg('output.drawings'), lg('output.shop'), sm('output.bom'), sm('output.nc'), sm('output.ifc')], ['output.rc-sheets', 'output.bending', 'output.weldlist', 'output.report']],
+    ]),
+    { ...sModeling, panels: [...groupsOf(sModeling, 'select'), ...tab('modeling', [['members', [lg('place.column'), lg('place.beam'), sm('place.brace'), sm('place.plate')]]]).panels, ...groupsOf(sModeling, 'plates', 'concrete', 'stairs')] },
+    ...sRest,
+  ],
+};
+/** Puts an order in force in this file's styles, or in the ones the page holds (window.ccInput), which the shell reads at every drawing. A person's own style is a copy and stays as it is. */
+export function setOrder(which, styles = STYLES) { for (const s of ['drafting', 'steel']) styles[s].tabs = (which === 'work' ? WORK : CLASSIC)[s]; }
+setOrder(order());
+
+/** What a tab of a ribbon, or a group of it, is called in a layout a person changed (workspace-detailcraft.js): its place in classic, in both orders, so what they hid or moved stays that
+ *  one; its name when classic has none. */
+export function ribbonId(style, ti, pi) {
+  const tabs = CLASSIC[style.id]; if (!tabs) return pi === undefined ? String(ti) : ti + '-' + pi;
+  const at = (list, x, i) => { const n = list ? list.findIndex((y) => y.label === x.label) : i; return n < 0 ? x.label.slice(8) : n; };
+  const t = style.tabs[ti], n = at(tabs, t, ti);
+  return pi === undefined ? String(n) : n + '-' + at(tabs[n]?.panels, t.panels[pi], pi);
+}
 export const STYLE_ORDER = ['detailcraft', 'drafting', 'steel'];
 
 /** IP.4: each style's family ("use this style in every app"). No menu-bar style: that family keeps DetailCraft's own. */

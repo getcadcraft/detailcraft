@@ -58,6 +58,15 @@ Lo que se muestra en la esquina de la vista 3D: **Cubo de vistas** (el inicial; 
 
 **Escribir la marca de pieza y los contornos de las placas soldadas** (desactivado al inicio): cada archivo NC lleva además su marca de pieza y, en un perfil I, dónde va cada placa soldada a él, para una máquina que los trace o imprima. Vea [Enviar archivos NC al taller](topic:nc-export#markings-for-the-machine).
 
+## Orden de los comandos {#order-of-the-commands}
+
+Dónde está cada comando en la barra de herramientas, en las cintas y en las pestañas de informes. Los comandos, sus teclas y las palabras que escribe son los mismos en los dos órdenes, y su modelo, su selección y la herramienta en uso se quedan como están.
+
+- {{ui:Clásico}} (el inicial, y el que queda al restablecer la configuración): el orden que DetailCraft siempre ha tenido.
+- {{ui:Por flujo de trabajo}}: el orden del trabajo. La barra va de {{ui:Archivo}} y {{ui:Colocar}} a {{ui:Conectar}}, {{ui:Edición}} y {{ui:Salida}}, con las columnas antes que las vigas y los planos antes que las exportaciones. {{ui:Cinta de acero}} abre con una pestaña {{ui:Inicio}} que tiene juntas las herramientas más usadas para modelar, detallar, modificar y hacer planos; el resto de cada grupo está en su flecha. Las pestañas de informes van del modelo a las conexiones, el concreto, las revisiones y las listas.
+
+Una barra que usted acomodó y un estilo de menú propio se quedan como los hizo en los dos órdenes. Para ver la barra en el orden que elige aquí, regrésela a su orden original con el menú de su botón derecho.
+
 ## Arrastrar para seleccionar
 
 **Rectángulo** (como antes) o **Lazo**: una línea a mano alzada, con {{key:Space}} para alternar entre dentro, tocando y borde mientras arrastra. Vea [Seleccionar con una ventana](topic:select-and-change#select-with-a-window).

@@ -2,6 +2,8 @@
   "@locale": "en",
   "@name": "English",
   "@context": {
+    "set.order.legend": "a setting: where each command is in the toolbar, the ribbons and the report tabs",
+    "set.order.work": "one of two values of the setting; the other is Classic. The commands stand in the order of the work: model, connect, edit, output",
     "issues.kind.change": "Issues panel, records table: change orders",
     "issues.status.change.open": "Issues panel: status of a change order",
     "issues.status.change.approved": "Issues panel: status of a change order",
@@ -2567,6 +2569,12 @@
     "one": "Selected 1 thing the fence crosses.",
     "other": "Selected {n} things the fence crosses."
   },
+  "set.order.legend": "Order of the commands",
+  "set.order.classic": "Classic",
+  "set.order.work": "By workflow",
+  "set.order.hint": "Where each command is in the toolbar, the ribbons and the report tabs. The commands and their keys are the same in both. A toolbar you arranged yourself stays as you arranged it.",
+  "app.set.order.classic": "The commands are in the classic order.",
+  "app.set.order.work": "The commands are now by workflow.",
   "set.drag.legend": "Dragging to select",
   "set.drag.rect": "Rectangle",
   "set.drag.lasso": "Lasso",
