@@ -67,7 +67,9 @@ Un número sin unidad se lee como antes. La longitud se guarda en milímetros, y
 
 ## Desplazar, girar o aplicar simetría
 
-Seleccione miembros y zapatas (también sirve uno solo) y luego use **Desplazar, girar, simetría** en el panel {{ui:Propiedades}}. Las conexiones no se mueven por sí solas: siguen a sus miembros. Si mueve una viga pero no su columna, la barra de estado indica cuántas conexiones unen ahora un miembro movido con uno que se quedó, y [Problemas](topic:troubleshooting) dice si ya no encajan.
+Seleccione miembros, zapatas y miembros de concreto (también sirve uno solo) y luego use **Desplazar, girar, simetría** en el panel {{ui:Propiedades}}. Las conexiones no se mueven por sí solas: siguen a sus miembros. Si mueve una viga pero no su columna, la barra de estado indica cuántas conexiones unen ahora un miembro movido con uno que se quedó, y [Problemas](topic:troubleshooting) dice si ya no encajan.
+
+Una viga, columna, losa o muro de concreto lleva consigo sus vanos, barras, ménsulas, extremos rebajados y las barras colocadas a mano en él, y va junto con el acero en un solo paso. El concreto solo se desplaza y se gira en planta: al aplicar simetría, o al girar alrededor de una línea que no es vertical, se queda donde está y la barra de estado dice cuántos se quedaron. Las barras leídas de un archivo se quedan donde están cuando el concreto se desplaza. {{ui:Seleccionar todo}} y la ventana no toman el concreto: agréguelo con {{key:Shift}}+clic.
 
 - **Desplazar:** escriba x, y y z en milímetros y elija {{ui:Desplazar}}. O elija {{ui:Precisar dos puntos}} (o presione {{key:M}}): haga clic en la intersección de rejilla de origen y luego en la de destino. Un contorno discontinuo sigue al puntero.
 - **Girar en planta:** escriba el ángulo (en sentido antihorario, visto desde arriba) y elija alrededor de qué girar: el centro de la selección o una intersección de rejilla. Las columnas giran con el marco.
@@ -97,4 +99,4 @@ Bloquee los miembros que ya terminó, para que nada los cambie por error mientra
    - **Girando en planta:** escriba el ángulo entre copias y elija alrededor de qué giran: el centro de la selección o una intersección de rejilla. Todas las copias juntas deben girar menos de una vuelta completa; 3 copias a 90° hacen cuatro en anillo con el original.
 3. Elija {{ui:Hacer copias}}.
 
-Las copias quedan seleccionadas, y {{key:Ctrl}}+{{key:Z}} las quita todas en un solo paso. Sus conexiones las acompañan cuando {{ui:Copiar placas de extremo y placas base con sus miembros}} está activado en [configuración de DetailCraft](topic:settings), y las copias de las mismas piezas reciben las mismas marcas.
+Las copias quedan seleccionadas, y {{key:Ctrl}}+{{key:Z}} las quita todas en un solo paso. Sus conexiones las acompañan cuando {{ui:Copiar placas de extremo y placas base con sus miembros}} está activado en [configuración de DetailCraft](topic:settings), y las copias de las mismas piezas reciben las mismas marcas. Los miembros de concreto se repiten con todo lo que llevan. Un modelo guarda como máximo 50 ménsulas y 50 extremos rebajados: si las copias pasan de ahí, no se hace ninguna.

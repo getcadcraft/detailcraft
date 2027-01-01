@@ -44,6 +44,7 @@ Lo que se copia:
 - Cada miembro completo: perfil, material, extremos, posición, rotación, nombre, agujeros y recortes. También se copia el perfil personalizado que use.
 - Lo que está fijo a una placa copiada: los pernos colocados a través de ella, sus soldaduras de punto y las soldaduras en sus bordes. Lo traen todos los comandos que hacen una copia: {{ui:Pegar}}, {{ui:Duplicar}}, un arreglo y el movimiento, giro o simetría que conservan el original. Un perno suelto que no está fijo a una placa copiada se queda donde está. Las soldaduras de punto en una placa creada por una conexión o una escalera no se copian; la barra de estado indica cuántas se omitieron.
 - Cada cimentación completa: tamaño, concreto, malla inferior y barras de arranque.
+- Cada miembro de concreto completo: barras, vanos, ménsulas, extremos rebajados y las barras colocadas a mano en él, seleccionadas o no.
 - Placas de extremo y placas base, pero solo cuando se copian todos los miembros que une una conexión: la placa de extremo de una viga necesita la viga y su columna. La barra de estado indica cuántas conexiones se dejaron fuera. Para dejar conexiones fuera a propósito, desactive **Copiar placas de extremo y placas base con sus miembros** en la [configuración de DetailCraft](topic:settings).
 
 Una conexión por sí sola no se puede copiar; seleccione sus miembros en su lugar. Para dar a otras uniones la misma conexión, use {{ui:Similares}} (vea [Placas de extremo](topic:end-plates#copy-it-to-every-similar-joint)).

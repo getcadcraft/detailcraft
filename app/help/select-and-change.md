@@ -83,7 +83,9 @@ A number with no unit is read as before. The length is kept in millimeters, and 
 
 ## Move, rotate or mirror
 
-Select members and footings (a single one works too), then use **Move, rotate, mirror** in the {{ui:Properties}} panel. Connections are not moved on their own: they follow their members. If you move a beam but not its column, the status bar says how many connections now join a moved member to one that stayed, and [Problems](topic:troubleshooting) says if they no longer fit.
+Select members, footings and concrete members (a single one works too), then use **Move, rotate, mirror** in the {{ui:Properties}} panel. Connections are not moved on their own: they follow their members. If you move a beam but not its column, the status bar says how many connections now join a moved member to one that stayed, and [Problems](topic:troubleshooting) says if they no longer fit.
+
+A concrete beam, column, slab or wall takes its openings, bars, corbels, dapped ends and the bars placed on it by hand with it, and goes together with the steel in one step. Concrete is moved and turned in plan only: when you mirror, or rotate about a line that is not vertical, it stays where it is and the status bar says how many stayed. Bars read from a file stay where they are when concrete moves. {{ui:Select all}} and a window do not pick concrete: {{key:Shift}}+click it to add it.
 
 - **Move:** type x, y and z in millimeters and choose {{ui:Move}}. Or choose {{ui:Pick two points}} (or press {{key:M}}): click the grid intersection to move from, then the one to move to. A dashed outline follows the pointer.
 - **Rotate in plan:** type the angle (counter-clockwise, seen from above) and choose what to turn about: the selection's middle, or a grid intersection. Columns turn with the frame.
@@ -113,4 +115,4 @@ Lock the members you are done with, so that nothing changes them by mistake whil
    - **Turning in plan:** type the angle between copies and choose what they turn about: the selection's middle or a grid intersection. All the copies together must turn less than a full circle; 3 copies at 90° make four in a ring with the original.
 3. Choose {{ui:Make copies}}.
 
-The copies are selected afterwards, and {{key:Ctrl}}+{{key:Z}} takes them all back in one step. Their connections come along when {{ui:Copy end plates and base plates with their members}} is on in [DetailCraft settings](topic:settings), and copies of the same parts get the same part marks.
+The copies are selected afterwards, and {{key:Ctrl}}+{{key:Z}} takes them all back in one step. Their connections come along when {{ui:Copy end plates and base plates with their members}} is on in [DetailCraft settings](topic:settings), and copies of the same parts get the same part marks. Concrete members are repeated with everything on them. A model keeps at most 50 corbels and 50 dapped ends: when the copies would go over it, none is made.

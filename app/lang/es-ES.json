@@ -68,8 +68,8 @@
   "xf.mirror.line": "En la línea de rejilla",
   "xf.mirror.grid": "Rejilla {label}",
   "xf.mirror.go": "Simetría",
-  "xf.note": "Las conexiones siguen a sus elementos. Girar en planta lo hace alrededor de una vertical y la simetría es en un plano vertical, así que los niveles siguen nivelados; girar alrededor de una línea solo gira acero. Una pieza simétrica es el mismo perfil dado la vuelta: los taladros y las cortes van con ella.",
-  "xf.none": "Seleccione elementos o zapatas para mover, girar o hacer simetría (las conexiones siguen a sus elementos).",
+  "xf.note": "Las conexiones siguen a sus elementos. Girar en planta lo hace alrededor de una vertical y la simetría es en un plano vertical, así que los niveles siguen nivelados; girar alrededor de una línea solo gira acero. Una pieza simétrica es el mismo perfil dado la vuelta: los taladros y las cortes van con ella. El hormigón solo se mueve y se gira en planta.",
+  "xf.none": "Seleccione elementos de acero o de hormigón, o zapatas, para mover, girar o hacer simetría (las conexiones siguen a sus elementos).",
   "xf.bad.offset": "El desplazamiento son tres números en milímetros (hasta 1.000.000).",
   "xf.bad.angle": "El ángulo es un número de grados.",
   "xf.undo.move": "Mover",
@@ -1139,6 +1139,7 @@
   "clip.err.damaged": "El portapapeles está dañado ({what}).",
   "clip.err.too-many": "El portapapeles contiene demasiados {what}.",
   "clip.err.welds": "No se ha copiado nada: con las soldaduras de estas chapas el modelo superaría su límite ({edge} soldaduras en bordes de chapa, {spot} soldaduras puntuales).",
+  "clip.err.placed": "No se ha copiado nada: el modelo superaría su límite ({n} ménsulas y {n} extremos rebajados).",
   "clip.err.empty": "El portapapeles está vacío.",
   "clip.err.offset": "El desplazamiento de pegado necesita x, y y z en milímetros.",
   "clip.spots-left": {
@@ -6068,6 +6069,10 @@
   "xf.note.upright": {
     "one": "1 zapata o escalera se ha quedado en su sitio: no puede inclinarse.",
     "other": "{n} zapatas y escaleras se han quedado en su sitio: no pueden inclinarse."
+  },
+  "xf.note.concrete": {
+    "one": "{n} elemento de hormigón se ha quedado en su sitio: el hormigón se mueve y se gira en planta; no se le aplica simetría ni se inclina.",
+    "other": "{n} elementos de hormigón se han quedado en su sitio: el hormigón se mueve y se gira en planta; no se le aplica simetría ni se inclina."
   },
   "model.err.locked": {
     "one": "Sin cambios: cambiaría una pieza o unión bloqueada. Desbloquéela primero (Edición › Más › Desbloquear).",

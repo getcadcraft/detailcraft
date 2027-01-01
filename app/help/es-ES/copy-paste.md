@@ -44,6 +44,7 @@ Lo que se copia:
 - Cada miembro completo: perfil, material, extremos, posición, rotación, nombre, agujeros y recortes. También se copia cualquier perfil personalizado que use.
 - Lo que está fijado a una chapa copiada: los tornillos colocados a través de ella, sus soldaduras puntuales y las soldaduras en sus bordes. Lo traen todas las órdenes que hacen una copia: {{ui:Pegar}}, {{ui:Duplicar}}, una matriz y el movimiento, el giro o la simetría que conservan el original. Un tornillo suelto que no está fijado a una chapa copiada se queda donde está. Las soldaduras puntuales en una chapa creada por una unión o una escalera no se copian; la barra de estado indica cuántas se han dejado fuera.
 - Cada zapata completa: dimensiones, hormigón, armadura inferior y barras de arranque.
+- Cada elemento de hormigón completo: barras, huecos, ménsulas, extremos rebajados y las barras colocadas a mano en él, seleccionadas o no.
 - Chapas de testa y placas base, pero solo cuando se copian todos los miembros que une una unión: la chapa de testa de una viga necesita la viga y su pilar. La barra de estado indica cuántas uniones se han dejado fuera. Para dejar uniones fuera a propósito, desmarque **Copiar chapas de testa y placas base con sus miembros** en los [ajustes de DetailCraft](topic:settings).
 
 Una unión por sí sola no se puede copiar; seleccione en su lugar sus miembros. Para dar a otras juntas la misma unión, use {{ui:Similares}} (véase [Chapas de testa](topic:end-plates#copy-it-to-every-similar-joint)).

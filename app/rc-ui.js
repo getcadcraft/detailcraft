@@ -242,7 +242,7 @@ export function mountRc(app) {
     }
     const out = [el('div', { className: 'dc-props', dataset: { rcProps: e.id } }, ...rows)];
     if (e.kind === 'slab' || e.kind === 'wall') out.push(...openingsBlock(e), ...meshBlock(e, it));
-    out.push(...lapPlanBlock(e), ...lapsBlock(it), ...checksBlock(it), ...barsBlock(it));
+    out.push(...lapPlanBlock(e), ...lapsBlock(it), ...checksBlock(it), ...barsBlock(it), ...(app.xfBlock ? app.xfBlock([{ kind: 'rc', id: e.id }]) : []));
     out.push(el('div', { className: 'dc-actions' },
       el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcSheet: e.id }, onclick: () => openSheets(e.id) }, t('rc.sheet.one')),
       el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: () => app.deleteSelection() }, t('app.btn.delete'))));
