@@ -169,7 +169,7 @@ Uygulama çubuğundaki {{ui:Çevrimdışı için kaydet}} düğmesi, çevrimdı�
 
 ## Kaydedilmemiş çalışma
 
-Tarayıcı sayfadan ayrılıp ayrılmayacağınızı sorarsa DetailCraft'ın kaydedilmemiş değişiklikleri vardır. Sayfada kalmayı seçin, sonra {{key:Mod+S}} tuşuna basın. Sekme kapandıktan sonra DetailCraft bir modeli geri getiremez.
+Tarayıcı sayfadan ayrılıp ayrılmayacağınızı sorarsa DetailCraft'ın kaydedilmemiş değişiklikleri vardır. Sayfada kalmayı seçin, sonra {{key:Mod+S}} tuşuna basın. Kaydetmediğiniz değişiklikler varken DetailCraft bu tarayıcıda bir kopya tutar. Kaydetmeden önce sekme ya da tarayıcı kapanırsa, DetailCraft'ı bir sonraki açışınızda **Çalışmanızı kurtarın?** diye sorar: kopyayı kurtarın ya da bırakın. Bkz. [Çalışmanızı kurtarın](common:recover).
 
 ## Hâlâ çözemediniz mi
 

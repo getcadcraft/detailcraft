@@ -169,7 +169,7 @@ Oflaynda boʻlsangiz va tugmada {{ui:Offline ready}} yozilmagan boʻlsa, sahifan
 
 ## Saqlanmagan ishlar
 
-Brauzer sahifadan chiqishni soʻrasa, DetailCraft da saqlanmagan oʻzgarishlar bor. Qolishni tanlang, soʻng {{key:Mod+S}} ni bosing. Yorliq yopilgandan keyin DetailCraft modelni tiklay olmaydi.
+Brauzer sahifadan chiqishni soʻrasa, DetailCraft da saqlanmagan oʻzgarishlar bor. Qolishni tanlang, soʻng {{key:Mod+S}} ni bosing. Model saqlanmagan oʻzgarishlarga ega boʻlganda, DetailCraft nusxasini shu brauzerda saqlaydi. Agar yorliq yoki brauzer saqlashdan oldin toʻxtasa, DetailCraft keyingi ochilganda **Ishingizni tiklaysizmi?** deb soʻraydi: nusxani tiklang yoki qoldiring. Qarang: [Ishingizni tiklash](common:recover).
 
 ## Hali ham hal boʻlmadi
 

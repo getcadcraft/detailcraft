@@ -169,7 +169,7 @@ Se estiver offline e o botão não mostrar {{ui:Pronto para offline}}, não reca
 
 ## Trabalho não guardado
 
-Se o navegador perguntar se quer sair da página, o DetailCraft tem alterações não guardadas. Escolha ficar na página e prima {{key:Mod+S}}. O DetailCraft não consegue recuperar um modelo depois de o separador ser fechado.
+Se o navegador perguntar se quer sair da página, o DetailCraft tem alterações não guardadas. Escolha ficar na página e prima {{key:Mod+S}}. Enquanto o modelo tiver alterações que não guardou, o DetailCraft mantém uma cópia neste navegador. Se o separador ou o navegador parar antes de guardar, na próxima vez que abrir o DetailCraft ele pergunta **Recuperar o seu trabalho?**: recupere a cópia ou descarte-a. Ver [Recuperar o seu trabalho](common:recover).
 
 ## Ainda sem solução
 

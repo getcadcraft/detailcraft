@@ -169,7 +169,7 @@ Dacă sunteți offline și butonul nu arată {{ui:Pregătit pentru offline}}, nu
 
 ## Lucru nesalvat
 
-Dacă browserul întreabă dacă să părăsiți pagina, DetailCraft are modificări nesalvate. Alegeți să rămâneți, apoi apăsați {{key:Mod+S}}. DetailCraft nu poate recupera un model după ce fila a fost închisă.
+Dacă browserul întreabă dacă să părăsiți pagina, DetailCraft are modificări nesalvate. Alegeți să rămâneți, apoi apăsați {{key:Mod+S}}. Cât timp modelul are modificări nesalvate, DetailCraft păstrează o copie în acest browser. Dacă fila sau browserul se închide înainte să salvați, la următoarea deschidere DetailCraft întreabă **Recuperarea lucrării?**: recuperați copia sau o renunțați. Vedeți [Recuperarea lucrării](common:recover).
 
 ## Încă blocat
 

@@ -169,7 +169,7 @@ Hvis du er frakoblet og knappen ikke viser {{ui:Klar frakoblet}}, ikke last side
 
 ## Ulagret arbeid
 
-Hvis nettleseren spør om du vil forlate siden, har DetailCraft ulagrede endringer. Velg å bli, og trykk deretter {{key:Mod+S}}. DetailCraft kan ikke gjenopprette en modell etter at fanen er lukket.
+Hvis nettleseren spør om du vil forlate siden, har DetailCraft ulagrede endringer. Velg å bli, og trykk deretter {{key:Mod+S}}. Mens modellen har endringer du ikke har lagret, beholder DetailCraft en kopi i denne nettleseren. Hvis fanen eller nettleseren stopper før du lagrer, spør DetailCraft neste gang du åpner den: **Gjenopprett arbeidet ditt?** Gjenopprett kopien, eller la den være. Se [Gjenopprett arbeidet ditt](common:recover).
 
 ## Fortsatt problemer
 

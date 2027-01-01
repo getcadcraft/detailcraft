@@ -169,7 +169,7 @@ Jos olet offline-tilassa etkä painike näytä {{ui:Offline valmis}}, älä lata
 
 ## Tallentamattomat työt
 
-Jos selain kysyy, poistutaanko sivulta, mallissa on tallentamattomia muutoksia. Valitse jää sivulle ja paina sitten {{key:Mod+S}}. DetailCraft ei voi palauttaa mallia sen jälkeen, kun välilehti on suljettu.
+Jos selain kysyy, poistutaanko sivulta, mallissa on tallentamattomia muutoksia. Valitse jää sivulle ja paina sitten {{key:Mod+S}}. Kun mallissa on tallentamattomia muutoksia, DetailCraft säilyttää kopion tähän selaimeen. Jos välilehti tai selain pysähtyy ennen tallennusta, seuraavalla avauskerralla DetailCraft kysyy **Palautetaanko työ?**: palauta kopio tai hylkää se. Katso [Työn palauttaminen](common:recover).
 
 ## Yhä ongelmia
 

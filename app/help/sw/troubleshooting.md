@@ -169,7 +169,7 @@ Ukiwa nje ya mtandao na kitufe hakisomi {{ui:Tayari kwa matumizi ya nje ya mtand
 
 ## Kazi ambayo haijahifadhiwa
 
-Kivinjari kikiuliza kama utaondoka kwenye ukurasa, DetailCraft ina mabadiliko ambayo hayajahifadhiwa. Chagua kubaki, kisha bonyeza {{key:Mod+S}}. DetailCraft haiwezi kurejesha modeli baada ya kichupo kufungwa.
+Kivinjari kikiuliza kama utaondoka kwenye ukurasa, DetailCraft ina mabadiliko ambayo hayajahifadhiwa. Chagua kubaki, kisha bonyeza {{key:Mod+S}}. Wakati modeli ina mabadiliko ambayo hujahifadhi, DetailCraft huweka nakala kwenye kivinjari hiki. Kichupo au kivinjari kikisimama kabla hujahifadhi, mara ijayo ukifungua DetailCraft itauliza **Recover your work?**: rejesha nakala, au iache. Angalia [Rejesha kazi yako](common:recover).
 
 ## Bado umekwama
 

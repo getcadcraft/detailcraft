@@ -169,7 +169,7 @@ Jika Anda offline dan tombolnya tidak menampilkan {{ui:Siap offline}}, jangan mu
 
 ## Pekerjaan yang belum disimpan
 
-Jika peramban menanyakan apakah Anda ingin meninggalkan halaman, DetailCraft memiliki perubahan yang belum disimpan. Pilih untuk tetap di halaman, lalu tekan {{key:Mod+S}}. DetailCraft tidak dapat memulihkan model setelah tab ditutup.
+Jika peramban menanyakan apakah Anda ingin meninggalkan halaman, DetailCraft memiliki perubahan yang belum disimpan. Pilih untuk tetap di halaman, lalu tekan {{key:Mod+S}}. Selama model memiliki perubahan yang belum Anda simpan, DetailCraft menyimpan salinan di peramban ini. Jika tab atau peramban berhenti sebelum Anda menyimpan, saat Anda membuka DetailCraft berikutnya, aplikasi akan bertanya **Pulihkan pekerjaan Anda?**: pulihkan salinan itu, atau biarkan. Lihat [Pulihkan pekerjaan Anda](common:recover).
 
 ## Masih bermasalah
 

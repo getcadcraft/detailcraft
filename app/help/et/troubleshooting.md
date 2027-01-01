@@ -169,7 +169,7 @@ Kui oled võrguühenduseta ja nupp ei näita {{ui:Valmis ka võrguta}}, ära laa
 
 ## Salvestamata töö
 
-Kui brauser küsib, kas lahkuda lehelt, on DetailCraft'il salvestamata muudatusi. Vali jäämine ja vajuta {{key:Mod+S}}. DetailCraft ei saa mudelit taastada pärast vahekaardi sulgemist.
+Kui brauser küsib, kas lahkuda lehelt, on DetailCraft'il salvestamata muudatusi. Vali jäämine ja vajuta {{key:Mod+S}}. Kui mudelis on salvestamata muudatusi, hoiab DetailCraft selle koopiat selles brauseris. Kui vaheleht või brauser lõpetab enne salvestamist, küsib DetailCraft järgmisel avamisel **Kas taastan su töö?**: taasta koopia või loobu sellest. Vt [Töö taastamine](common:recover).
 
 ## Ikka jääb tõkkesse
 

@@ -169,7 +169,7 @@ Ja esat bezsaistē un poga nerāda {{ui:Gatavs darbam bezsaistē}}, nepārlādē
 
 ## Nesaglabāts darbs
 
-Ja pārlūkprogramma jautā, vai atstāt lapu, DetailCraft ir nesaglabātas izmaiņas. Izvēlieties palikt un tad nospiediet {{key:Mod+S}}. DetailCraft nevar atjaunot modeli pēc cilnes aizvēršanas.
+Ja pārlūkprogramma jautā, vai atstāt lapu, DetailCraft ir nesaglabātas izmaiņas. Izvēlieties palikt un tad nospiediet {{key:Mod+S}}. Kamēr modelim ir nesaglabātas izmaiņas, DetailCraft šajā pārlūkā glabā kopiju. Ja cilne vai pārlūks pārtrauc darbu pirms saglabāšanas, nākamreiz, kad atverat DetailCraft, tas jautā **Atgūt jūsu darbu?**: atjaunot kopiju vai to atmest. Skatiet [Atgūt jūsu darbu](common:recover).
 
 ## Joprojām iestrēdzis
 

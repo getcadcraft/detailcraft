@@ -169,7 +169,7 @@ Ak ste offline a tlačidlo nehovorí {{ui:Pripravené offline}}, nenačítavajte
 
 ## Neuložená práca
 
-Ak prehliadač pýta, či chcete opustiť stránku, DetailCraft má neuložené zmeny. Zvoľte zostať a stlačte {{key:Mod+S}}. Po zatvorení karty DetailCraft model nedokáže obnoviť.
+Ak prehliadač pýta, či chcete opustiť stránku, DetailCraft má neuložené zmeny. Zvoľte zostať a stlačte {{key:Mod+S}}. Kým má model zmeny, ktoré ste neuložili, DetailCraft drží kópiu v tomto prehliadači. Ak sa karta alebo prehliadač zastaví skôr, než uložíte, pri ďalšom otvorení DetailCraft sa opýta **Obnoviť vašu prácu?**: obnovte kópiu, alebo ju zahoďte. Pozri [Obnovenie práce](common:recover).
 
 ## Stále to nejde
 

@@ -169,7 +169,7 @@ Kung offline ka at hindi nakasaad sa button ang {{ui:Offline ready}}, huwag i-re
 
 ## Hindi pa nai-save na trabaho
 
-Kung magtanong ang browser kung aalis sa pahina, may hindi pa nai-save na pagbabago ang DetailCraft. Piliin ang manatili, saka pindutin ang {{key:Mod+S}}. Hindi na maibabalik ng DetailCraft ang model pagkatapos maisara ang tab.
+Kung magtanong ang browser kung aalis sa pahina, may hindi pa nai-save na pagbabago ang DetailCraft. Piliin ang manatili, saka pindutin ang {{key:Mod+S}}. Habang may pagbabagong hindi mo pa na-save ang model, nagtatabi ang DetailCraft ng kopya sa browser na ito. Kung magsara ang tab o ang browser bago ka mag-save, sa susunod mong pagbukas ng DetailCraft ay magtatanong ito ng **Ibalik ang iyong trabaho?**: ibalik ang kopya, o pabayaan. Tingnan ang [Ibalik ang iyong trabaho](common:recover).
 
 ## Hindi pa rin malutas
 

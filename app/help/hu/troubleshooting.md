@@ -169,7 +169,7 @@ Ha offline van, és a gomb nem jelzi, hogy {{ui:Offline ready}}, ne töltse újr
 
 ## Nem mentett munka
 
-Ha a böngésző rákérdez, hogy el akar-e hagyni az oldalt, a DetailCraftban nem mentett módosítások vannak. Válassza a maradást, majd nyomja meg a {{key:Mod+S}} billentyűt. A DetailCraft a lap bezárása után nem tudja helyreállítani a modellt.
+Ha a böngésző rákérdez, hogy el akar-e hagyni az oldalt, a DetailCraftban nem mentett módosítások vannak. Válassza a maradást, majd nyomja meg a {{key:Mod+S}} billentyűt. Amíg a modellen olyan módosítások vannak, amelyeket nem mentett, a DetailCraft másolatot tart ebben a böngészőben. Ha a lap vagy a böngésző a mentés előtt leáll, a DetailCraft a következő megnyitásakor megkérdezi: **Helyreállítja a munkáját?** Állítsa helyre a másolatot, vagy engedje el. Lásd: [Munka helyreállítása](common:recover).
 
 ## Még mindig nem sikerül
 

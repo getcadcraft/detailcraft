@@ -132,6 +132,16 @@ Sea cual sea la norma de cálculo, DetailCraft también avisa de lo que ningún 
 | La longitud debe estar entre 300–50000 mm. | Las zapatas tienen límites de tamaño: longitud y anchura de 300 a 50000, profundidad de 150 a 10000 |
 | Giro (°): escriba un número de -360 a 360. | El mensaje empieza con el nombre de la casilla y da su intervalo. {{ui:Centro x}} y {{ui:Centro y}} admiten de -10000000 a 10000000 mm; {{ui:Cota superior z}}, de -1000000 a 1000000 mm |
 
+## Se rechaza una escalera, un perfil personalizado o un recubrimiento
+
+No se cambia ni se añade nada. El mensaje indica la casilla en la que escribió.
+
+| Mensaje | Qué hacer |
+|---|---|
+| Contrahuella máxima permitida: escriba un número de 100 a 300. | Cada número de una escalera tiene su intervalo: el mensaje empieza con el nombre de la casilla y lo indica. El generador de escaleras de acero tiene sus propios intervalos |
+| "Canto d (mm)" debe ser un número positivo de milímetros. / Canto d (mm): escriba un número mayor que 0, hasta 5000. | Una dimensión de un perfil personalizado está vacía, es 0 o pasa de 5000 mm. Solo el radio de acuerdo puede ser 0 |
+| Recubrimiento, inferior (mm): escriba un número de 5 a 150. | Las losas y los muros de hormigón admiten un recubrimiento de 5 a 150 mm; las vigas y los pilares, de 10 a 150 mm |
+
 ## Las rejillas y los niveles se rechazan
 
 | Mensaje | Qué hacer |
@@ -194,7 +204,7 @@ Si no tiene conexión y el botón no muestra {{ui:Offline ready}}, no recargue n
 
 ## Trabajo sin guardar
 
-Si el navegador pregunta si quiere salir de la página, DetailCraft tiene cambios sin guardar. Elija quedarse y después pulse {{key:Mod+S}}. DetailCraft no puede recuperar un modelo después de cerrar la pestaña.
+Si el navegador pregunta si quiere salir de la página, DetailCraft tiene cambios sin guardar. Elija quedarse y después pulse {{key:Mod+S}}. Mientras el modelo tenga cambios sin guardar, DetailCraft guarda una copia en este navegador. Si la pestaña o el navegador se cierran antes de guardar, la próxima vez que abra DetailCraft le preguntará **¿Recuperar su trabajo?**: recupere la copia o descártela. Consulte [Recuperar su trabajo](common:recover).
 
 ## Sigue sin funcionar
 

@@ -169,7 +169,7 @@ Si estás sin conexión y el botón no dice {{ui:Listo para usar sin conexión}}
 
 ## Trabajo sin guardar
 
-Si el navegador pregunta si querés salir de la página, DetailCraft tiene cambios sin guardar. Elegí quedarte y después presioná {{key:Mod+S}}. DetailCraft no puede recuperar un modelo después de cerrar la pestaña.
+Si el navegador pregunta si querés salir de la página, DetailCraft tiene cambios sin guardar. Elegí quedarte y después presioná {{key:Mod+S}}. Modelo-pe nde ndoguardái mba'e oĩ jave, DetailCraft navegador-pe copia oñongatu. Pestaña térã navegador oñemboguejy ndejeguardái mboyve, pe próxima jey DetailCraft ojepe'a jave ohendáta **¿Recuperar ne trabajo?**: copia ojuhu térã ohejávo. Ver [Recuperar ne trabajo](common:recover).
 
 ## Todavía no se resuelve
 

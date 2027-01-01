@@ -169,7 +169,7 @@ Ef þú ert án nettengingar og hnappurinn sýnir ekki {{ui:Tilbúið án netten
 
 ## Óvistuð vinna
 
-Ef vafrinn spyr hvort þú viljir yfirgefa síðuna, eru óvistaðar breytingar í DetailCraft. Veldu að vera áfram og ýttu síðan á {{key:Mod+S}}. DetailCraft getur ekki endurheimt líkan eftir að flipanum hefur verið lokað.
+Ef vafrinn spyr hvort þú viljir yfirgefa síðuna, eru óvistaðar breytingar í DetailCraft. Veldu að vera áfram og ýttu síðan á {{key:Mod+S}}. Á meðan líkanið hefur breytingar sem þú hefur ekki vistað geymir DetailCraft afrit í þessum vafra. Ef flipinn eða vafrinn hættir áður en þú vistar spyr DetailCraft næst þegar þú opnar það **Endurheimta vinnuna þína?**: endurheimtu afritið eða slepptu því. Sjá [Endurheimta vinnuna þína](common:recover).
 
 ## Enn fastur
 

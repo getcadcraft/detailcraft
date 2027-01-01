@@ -169,7 +169,7 @@ Jika anda luar talian dan butang tidak menunjukkan {{ui:Offline ready}}, jangan 
 
 ## Kerja belum disimpan
 
-Jika pelayar bertanya sama ada hendak meninggalkan halaman, DetailCraft mempunyai perubahan yang belum disimpan. Pilih untuk kekal, kemudian tekan {{key:Mod+S}}. DetailCraft tidak dapat memulihkan model selepas tab ditutup.
+Jika pelayar bertanya sama ada hendak meninggalkan halaman, DetailCraft mempunyai perubahan yang belum disimpan. Pilih untuk kekal, kemudian tekan {{key:Mod+S}}. Selagi model mempunyai perubahan yang belum anda simpan, DetailCraft menyimpan satu salinan dalam pelayar ini. Jika tab atau pelayar berhenti sebelum anda menyimpan, kali seterusnya anda membuka DetailCraft ia bertanya **Pulihkan kerja anda?**: pulihkan salinan itu, atau lepaskannya. Lihat [Pulihkan kerja anda](common:recover).
 
 ## Masih buntu
 

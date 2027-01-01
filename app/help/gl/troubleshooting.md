@@ -169,7 +169,7 @@ Se está sen conexión e o botón non indica {{ui:Listo sen conexión}}, non rec
 
 ## Traballo sen gardar
 
-Se o navegador pregunta se quere saír da páxina, DetailCraft ten cambios sen gardar. Escolla quedarse e logo prema {{key:Mod+S}}. DetailCraft non pode recuperar un modelo despois de pechar a pestana.
+Se o navegador pregunta se quere saír da páxina, DetailCraft ten cambios sen gardar. Escolla quedarse e logo prema {{key:Mod+S}}. Mentres o modelo teña cambios sen gardar, DetailCraft conserva unha copia neste navegador. Se a pestana ou o navegador se pechan antes de gardar, a seguinte vez que abra DetailCraft preguntará **Recuperar o seu traballo?**: recupere a copia ou deixe que se perda. Consulte [Recuperar o traballo](common:recover).
 
 ## Aínda sen solución
 

@@ -169,7 +169,7 @@ Se você estiver offline e o botão não mostrar {{ui:Pronto para uso off-line}}
 
 ## Trabalho não salvo
 
-Se o navegador perguntar se você quer sair da página, o DetailCraft tem alterações não salvas. Escolha ficar, depois pressione {{key:Mod+S}}. O DetailCraft não consegue recuperar um modelo depois que a aba é fechada.
+Se o navegador perguntar se você quer sair da página, o DetailCraft tem alterações não salvas. Escolha ficar, depois pressione {{key:Mod+S}}. Enquanto o modelo tiver alterações não salvas, o DetailCraft mantém uma cópia neste navegador. Se a guia ou o navegador forem fechados antes de você salvar, na próxima vez que abrir o DetailCraft ele pergunta **Recuperar seu trabalho?**: recupere a cópia ou descarte-a. Veja [Recuperar seu trabalho](common:recover).
 
 ## Ainda com problemas
 

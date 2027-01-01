@@ -169,7 +169,7 @@ Haddii aad khadka ka baxsan tahay oo badhanku aanu akhrin {{ui:Offline ready}}, 
 
 ## Shaqada aan la kaydin
 
-Haddii browser-ku weydiiyo inaad bogga ka baxdo, DetailCraft wuxuu leeyahay isbeddello aan la kaydin. Dooro inaad joogto, kadibna riix {{key:Mod+S}}. DetailCraft ma soo celin karo moodeel kadib markii tab-ka la xiro.
+Haddii browser-ku weydiiyo inaad bogga ka baxdo, DetailCraft wuxuu leeyahay isbeddello aan la kaydin. Dooro inaad joogto, kadibna riix {{key:Mod+S}}. Intaad moodeelka isbeddel aan kaydin ku jirto, DetailCraft wuxuu nuqul ku hayaa browser-kan. Haddii tab-ka ama browser-ku joojo kahor intaadan kaydin, marka xiga ee aad furto DetailCraft wuxuu weydiinayaa **Soo celi shaqadaada?**: soo celi nuqulka, ama iska daa. Eeg [Soo celi shaqadaada](common:recover).
 
 ## Weli waa dhib
 

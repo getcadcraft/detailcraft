@@ -169,7 +169,7 @@ Om du är offline och knappen inte visar {{ui:Redo för offline}}, ladda inte om
 
 ## Osparat arbete
 
-Om webbläsaren frågar om du vill lämna sidan har DetailCraft osparade ändringar. Välj att stanna och tryck sedan på {{key:Mod+S}}. DetailCraft kan inte återställa en modell efter att fliken har stängts.
+Om webbläsaren frågar om du vill lämna sidan har DetailCraft osparade ändringar. Välj att stanna och tryck sedan på {{key:Mod+S}}. Medan modellen har ändringar som du inte har sparat, behåller DetailCraft en kopia i den här webbläsaren. Om fliken eller webbläsaren stannar innan du sparar, frågar DetailCraft nästa gång du öppnar den **Återställ ditt arbete?**: återställ kopian eller släpp den. Se [Återställ ditt arbete](common:recover).
 
 ## Fortfarande fast
 

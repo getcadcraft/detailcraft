@@ -169,7 +169,7 @@ Ako ste izvan mreže i gumb ne piše {{ui:Spremno za offline}}, nemojte ponovno 
 
 ## Nespremljene promjene
 
-Ako preglednik pita želite li napustiti stranicu, DetailCraft ima nespremljene promjene. Odaberite ostanak, zatim pritisnite {{key:Mod+S}}. DetailCraft ne može oporaviti model nakon što je kartica zatvorena.
+Ako preglednik pita želite li napustiti stranicu, DetailCraft ima nespremljene promjene. Odaberite ostanak, zatim pritisnite {{key:Mod+S}}. Dok model ima promjene koje niste spremili, DetailCraft čuva kopiju u ovom pregledniku. Ako se kartica ili preglednik zaustave prije spremanja, sljedeći put kad otvorite DetailCraft pita **Oporavite svoj rad?**: oporavite kopiju ili je odbacite. Vidi [Oporavak rada](common:recover).
 
 ## Još uvijek nije riješeno
 

@@ -41,7 +41,7 @@ Select the element (in the view, or its name in the {{ui:Concrete}} tab). The {{
 | Slab | Thickness, size, top, covers; bottom mat and top mat each way (size and spacing) or welded mesh sheets in either layer; U-bars round the edges; trimmer bars; openings |
 | Wall | Thickness, cover, one or two layers, horizontal and vertical bars (or welded mesh sheets on the near or far face), U-bars at the ends, vertical bars lapped above or not, trimmer bars, openings |
 
-Each change is one undo step. A change that cannot be built is refused and the status bar says why, for example "The opening does not fit inside the element with its cover." For the rotation of a column, the top of a slab and the place and size of an opening, a number outside the range is refused with the name of its box and the range, for example "Width (mm): enter a number from 50 to 100000."
+Each change is one undo step. A change that cannot be built is refused and the status bar says why, for example "The opening does not fit inside the element with its cover." For the rotation of a column, the top of a slab, the cover of a slab or a wall and the place and size of an opening, a number outside the range is refused with the name of its box and the range, for example "Width (mm): enter a number from 50 to 100000."
 
 Stirrups and ties are closed, with both hooks at one corner; the closer spacing covers at least the end zone length you type. A beam's bars run into a concrete column at its ends to the column's far face less cover; where no column is there, give the {{ui:Support length at the start (mm)}} and at the end.
 

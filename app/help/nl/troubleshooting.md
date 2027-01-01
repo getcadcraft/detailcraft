@@ -169,7 +169,7 @@ Als u offline bent en de knop niet {{ui:Klaar voor offline gebruik}} zegt, laad 
 
 ## Niet-opgeslagen werk
 
-Als de browser vraagt of u de pagina wilt verlaten, heeft DetailCraft niet-opgeslagen wijzigingen. Kies om op de pagina te blijven en druk daarna op {{key:Mod+S}}. DetailCraft kan een model niet herstellen nadat het tabblad is gesloten.
+Als de browser vraagt of u de pagina wilt verlaten, heeft DetailCraft niet-opgeslagen wijzigingen. Kies om op de pagina te blijven en druk daarna op {{key:Mod+S}}. Zolang het model wijzigingen heeft die u niet heeft opgeslagen, bewaart DetailCraft een kopie in deze browser. Als het tabblad of de browser stopt voordat u opslaat, vraagt DetailCraft de volgende keer dat u het opent **Uw werk herstellen?**: herstel de kopie, of laat hem vallen. Zie [Uw werk herstellen](common:recover).
 
 ## Nog steeds vast
 

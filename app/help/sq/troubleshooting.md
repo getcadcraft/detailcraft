@@ -169,7 +169,7 @@ Nëse je jashtë linje dhe butoni nuk thotë {{ui:Gati jashtë linje}}, mos e ri
 
 ## Punë e paruajtur
 
-Nëse shfletuesi pyet nëse të lësh faqen, DetailCraft ka ndryshime të paruajtura. Zgjidh të qëndrosh, pastaj shtyp {{key:Mod+S}}. DetailCraft nuk mund ta rikthejë një model pasi skeda të jetë mbyllur.
+Nëse shfletuesi pyet nëse të lësh faqen, DetailCraft ka ndryshime të paruajtura. Zgjidh të qëndrosh, pastaj shtyp {{key:Mod+S}}. Ndërsa modeli ka ndryshime që nuk i ke ruajtur, DetailCraft mban një kopje në këtë shfletues. Nëse skeda ose shfletuesi ndalon përpara se të ruash, herën tjetër që hap DetailCraft pyet **Rikthe punën tënde?**: rikthe kopjen, ose lëre të shkojë. Shih [Rikthe punën tënde](common:recover).
 
 ## Ende i bllokuar
 

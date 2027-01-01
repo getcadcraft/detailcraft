@@ -88,6 +88,16 @@ export const CUSTOM_KINDS = {
   CHS: ['D', 't'],
   FLAT: ['b', 't'],
 };
+/** The box of each size in the Custom profile form (a language key), and the largest size (mm). */
+export const DIM_BOX = { d: 'app.dim.depth', bf: 'app.dim.flange-width', tw: 'app.dim.web', tf: 'app.dim.flange', r: 'app.dim.fillet', b: 'app.dim.width', t: 'app.dim.thickness', h: 'app.dim.height', D: 'app.dim.diameter' };
+const DIM_MAX = 5000;
+/** Why `v` cannot be size `k` of a custom profile, by the name of its box; null when it can. A fillet radius can be 0. */
+function dimError(k, v) {
+  const name = t(DIM_BOX[k]), hi = DIM_MAX;
+  if (k === 'r') return v >= 0 && v <= hi ? null : t('rc.err.range', { name, lo: 0, hi });
+  if (!(v > 0)) return t('prof.err.size', { name });
+  return v <= hi ? null : t('prof.err.size-max', { name, hi });
+}
 
 /**
  * Checks a custom profile definition (untrusted: from a file or a form). Returns { ok, profile | error }.
@@ -103,7 +113,8 @@ export function cleanCustom(c, { saved = false } = {}) {
   const p = { name, kind, family: 'custom', source: 'custom' };
   for (const k of CUSTOM_KINDS[kind]) {
     const v = Number(c[k]);
-    if (!Number.isFinite(v) || v < 0 || v > 5000 || (k !== 'r' && v === 0)) return { ok: false, error: t('prof.err.size', { name: k }) };
+    const error = dimError(k, v);
+    if (error) return { ok: false, error };
     p[k] = v;
   }
   if (kind === 'I' || kind === 'C') {

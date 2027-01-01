@@ -169,7 +169,7 @@ As jy vanlyn is en die knoppie nie {{ui:Vanlyn gereed}} lees nie, moenie herlaai
 
 ## Ongestoorde werk
 
-As die blaaier vra of jy die bladsy wil verlaat, het DetailCraft ongestoorde veranderinge. Kies om te bly, en druk dan {{key:Mod+S}}. DetailCraft kan ’n model nie herstel nadat die oortjie gesluit is nie.
+As die blaaier vra of jy die bladsy wil verlaat, het DetailCraft ongestoorde veranderinge. Kies om te bly, en druk dan {{key:Mod+S}}. Terwyl die model veranderinge het wat jy nog nie gestoor het nie, hou DetailCraft ’n afskrif in hierdie blaaier. As die oortjie of die blaaier stop voordat jy stoor, vra DetailCraft die volgende keer as jy dit oopmaak **Herstel jou werk?**: herstel die afskrif, of laat dit vaar. Sien [Herstel jou werk](common:recover).
 
 ## Nog vas
 
