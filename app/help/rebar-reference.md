@@ -3,7 +3,7 @@ title: Rebar reference
 summary: Bar sizes, hook dimensions, shape codes, cut lengths and the bending schedule columns DetailCraft uses.
 section: reference
 order: 50
-keywords: rebar, bar sizes, hooks, bend diameter, shape codes, cut length, bending schedule, bar list, astm a615, aci 318
+keywords: rebar, bar sizes, hooks, bend diameter, shape codes, cut length, bending schedule, bar list, astm a615, aci 318, csa g30.18, csa a23.3, canadian bars, metric bars, 10M, 15M, 20M, 25M, 30M, 35M
 ---
 
 ## Bar sizes
@@ -39,9 +39,35 @@ In [DetailCraft settings](topic:settings) ({{ui:Rebar}}), **ASTM bar names** can
 
 The mass is the nominal section times 7850 kg/m³. The radius and end projection are the minimums of BS 8666:2020 (its table of minimum dimensions; the former diameter is 2r). Footings in BS bars get hook legs of P and cut lengths by the BS 8666 formulas below. Choosing European steel in settings starts new footings with H16 mats and H20 starter bars in C30/37 concrete.
 
+### Canadian metric bars (CSA G30.18)
+
+| Bar | Diameter (mm) | kg/m | Area (mm²) | Bend diameter of a hook (mm) | Bend diameter of a stirrup or tie (mm) | 90° hook leg, out to out (mm) |
+|---|---|---|---|---|---|---|
+| 10M | 11.3 | 0.785 | 100 | 70 | 45 | 180 |
+| 15M | 16.0 | 1.570 | 200 | 100 | 65 | 260 |
+| 20M | 19.5 | 2.355 | 300 | 120 | 120 | 310 |
+| 25M | 25.2 | 3.925 | 500 | 150 | 150 | 400 |
+| 30M | 29.9 | 5.495 | 700 | 250 | 250 | 510 |
+| 35M | 35.7 | 7.850 | 1000 | 300 | 300 | 610 |
+
+You find these sizes in every list of bar sizes of footings, concrete elements and bars placed by hand, after the BS bars. Bar marks start with the size: 15MF1, 20MB2. 10M is not the US #10 written in soft metric: that bar is 9.5 mm.
+
+Diameters, masses and areas are the nominal ones. The bends and hook legs are those of the Canadian standard hooks as the Ontario Ministry of Transportation prints them in its standard drawing SS112-1 (March 2022). The bend diameters are those of grade 400R. Those of grades 400W and 500W are the same or smaller, so a bar bent to these suits either grade.
+
+What is checked, and what is not:
+
+- DetailCraft does not check to CSA A23.3. Its lap and development lengths, cover, spacing and least steel are not in the app. The drawing of a concrete element with these bars says so.
+- The checks of the design code you chose, ACI 318-19 or EN 1992-1-1, are made with the bar's own diameter and area.
+- They take the strength of the bar's grade: 400 MPa, or 500 MPa when 500 or more is set. A lower strength is taken as typed. With 420 MPa set, the checks of a concrete element take 400 and {{ui:Problems}} says so; the table of a footing's checks names the strength it took. Set 400, because the drawings print the strength that is set.
+- A hooked anchorage is never passed. The code's hook length is for its own hook, and these bars have the Canadian one. Where a footing's bar is long enough without its hook, it passes as a straight bar.
+
+Dapped ends and corbels take ASTM bars only. Sizes 45M and 55M are not in the lists.
+
+A model with Canadian bars cannot be opened by an older DetailCraft, which says so.
+
 ## Hooks
 
-ASTM bars: standard 90° hooks from ACI 318-19 Table 25.3.1: inside bend diameter 6 db for #3 to #8 and 8 db for #9 to #11, with a straight extension of 12 db past the bend. The hook leg, measured out to out, is half the bend diameter + db + 12 db.
+Canadian bars: the hooks in the table above. ASTM bars: standard 90° hooks from ACI 318-19 Table 25.3.1: inside bend diameter 6 db for #3 to #8 and 8 db for #9 to #11, with a straight extension of 12 db past the bend. The hook leg, measured out to out, is half the bend diameter + db + 12 db.
 
 If a mat bar's hook does not fit in the footing depth inside the cover, DetailCraft shortens the leg to fit and lists a warning.
 
@@ -73,7 +99,7 @@ With BS 8666 or ACI 315 codes the schedule's A, B and C columns follow that stan
 
 ## Cut length
 
-For BS 4449 bars the cut length is the BS 8666 formula of the bar's shape code (above). For ASTM bars it is the exact length of the bar's centerline: the straight parts plus the bends as arcs at half the bend diameter plus half the bar diameter. It is not worked out from a table of bend deductions, so it can differ by a few millimeters from a schedule that uses one.
+For BS 4449 bars the cut length is the BS 8666 formula of the bar's shape code (above). For ASTM and Canadian bars it is the exact length of the bar's centerline: the straight parts plus the bends as arcs at half the bend diameter plus half the bar diameter. It is not worked out from a table of bend deductions, so it can differ by a few millimeters from a schedule that uses one.
 
 ## Layout
 
@@ -99,6 +125,6 @@ A bar longer than the stock length is cut into pieces that lap. The lap length i
 
 The {{ui:Bending schedule}} tab and its CSV have these columns: Bar mark, Size, Shape, A (mm), B (mm), C (mm), Count, Cut length (mm), Total length (m), Volume (dm³), kg/m, Weight each (kg), Total weight (kg), Used for.
 
-The volume column and the totals per bar size are in the lab build. Volume is the steel volume of all the bars of a mark: the bar's area (from the bar table, or π d²/4 for a size read from a file that the table does not have) times the total length. 1 dm³ is one liter, or 0.001 m³. For BS 4449 bars, volume times 7850 kg/m³ is the weight; ASTM weights and areas are the published nominal figures, so the two differ slightly.
+The volume column and the totals per bar size are in the lab build. Volume is the steel volume of all the bars of a mark: the bar's area (from the bar table, or π d²/4 for a size read from a file that the table does not have) times the total length. 1 dm³ is one liter, or 0.001 m³. For BS 4449 and Canadian bars, volume times 7850 kg/m³ is the weight; ASTM weights and areas are the published nominal figures, so the two differ slightly.
 
 After the bars comes one total line for each bar size, smallest first, with its count, total length, volume and weight, and then the grand total, which is the sum of those lines. Each line is rounded as it is written, so the grand total can differ by 0.1 kg from the rebar weight shown in Properties. The printed bar-bending sheet shows the same volume column and totals. End fittings are listed in their own rows and are not in the totals.

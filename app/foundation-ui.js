@@ -53,7 +53,7 @@ export function mountFoundation(app) {
       if (!r) continue;
       const label = app.label(f.id);
       for (const c of r.checks) {
-        if (c.status !== 'fail' && !['liftoff', 'strength-low', 'strength-uplift', 'concrete'].includes(c.id)) continue;
+        if (c.status !== 'fail' && !['liftoff', 'strength-low', 'strength-uplift', 'concrete'].includes(c.id) && c.vars?.by !== 'hook-csa') continue;
         out.push({ id: 'fnd:' + c.id + ':' + f.id + (c.vars?.n ? ':' + c.vars.n : ''), code: 'fnd.' + base(c.id), severity: c.status === 'fail' ? 'error' : 'warning', msg: { key: keyOf(c), vars: c.vars },
           text: label + ': ' + textOf(c) + ' (' + c.clause + ')', about: [{ kind: 'footing', id: f.id, label }], source: { kind: 'engine', name: 'detailcraft.foundation' }, clause: c.clause,
           ...(Number.isFinite(c.ratio) && c.capacity ? { req: { op: '<=', value: Math.round(c.capacity * 100) / 100, unit: c.unit }, found: { value: Math.round(c.demand * 100) / 100, unit: c.unit } } : {}) });

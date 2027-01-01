@@ -101,6 +101,8 @@ Not covered: cranks and couplers in the bars of concrete elements, welded splice
 
 **EN 1992-1-1**: anchorage 8.4.4 with fbd from 8.4.2 (good or poor bond), laps 8.7.3 with α6 for every bar lapped at one section. γc, γs and αct start at the recommended values; set your national annex's.
 
+**Canadian bars** (10M to 35M): laps and straight anchorage by the code above with the bar's own diameter and the strength of its grade. Hooked anchorage and CSA A23.3 are not checked: see [Canadian metric bars](topic:rebar-reference#canadian-metric-bars-csa-g30-18).
+
 ## Bars placed by hand, and sets along a path
 
 Choose {{ui:Place bar}} in the {{ui:Concrete}} tab. In the panel on the right pick the bar size and the shape, type its legs (the drawing names them as the bar schedule's columns do; see [Rebar reference](topic:rebar-reference#shapes)) and the clear cover.
@@ -225,7 +227,7 @@ The sheets are made from the model each time, and again after every change while
 
 ## Bars from an IFC file
 
-{{ui:File}} › {{ui:Import IFC}} now reads IfcReinforcingBar: the swept disk along its center line comes back as straight legs and bends, with its diameter, its mark and the element that holds it. The bars are kept as they were read (they are not turned into a beam's or a slab's rules), shown in the view, listed in the bending schedule and written out again with the IFC export. The import report says how many bars were read, of which sizes, in how many elements, and what was left out and why. Bars whose legs are equal but whose bends are not get different marks, and the schedule gives the angle of each bend of a bar with no standard shape (a minus sign: it bends back the other way).
+{{ui:File}} › {{ui:Import IFC}} now reads IfcReinforcingBar: the swept disk along its center line comes back as straight legs and bends, with its diameter, its mark and the element that holds it. The bars are kept as they were read (they are not turned into a beam's or a slab's rules), shown in the view, listed in the bending schedule and written out again with the IFC export. The import report says how many bars were read, of which sizes, in how many elements, and what was left out and why. A 16 mm bar is read as H16, or as 15M when its name in the file says 15M. Bars whose legs are equal but whose bends are not get different marks, and the schedule gives the angle of each bend of a bar with no standard shape (a minus sign: it bends back the other way).
 
 A beam, column, slab or wall of that file that holds bars or whose material is concrete is not taken for steel; the report says so. DetailCraft's own IFC export carries each concrete element's definition, so it comes back as itself, and its bars are made again from it.
 

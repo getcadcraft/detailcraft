@@ -30,9 +30,9 @@
  * Openings: bars crossing one (within cover) stop at cover from its edge; trimmers each side carry half the area cut, in the same
  * layer, an anchorage length past each corner — DetailCraft's starting rule, not a code clause (said in the check list as a note).
  */
-import { develop, hookDevelop, lap as lapLen, roundUp, fctm, ACI, EC2 } from './anchorage.js';
+import { develop, hookDevelop, lap as lapLen, roundUp, fctm, barFy, ACI, EC2 } from './anchorage.js';
 import { cleanLapPlan, lapShare, planRun, lapMarks, layerKey, lapShareAt, runPieces } from './laps.js';   // 0.14 MW.501, MW.1410
-import { bend, hookTail, outDims, cutLength, closedTie } from './bars.js';
+import { bend, hookTail, outDims, cutLength, closedTie, CSA_HOOKS } from './bars.js';
 import { cleanCrossTies, placeCrossTies, crossTieChecks } from './crossties.js';   // RC.3
 import { cleanRule, setOut } from './setout.js';   // 0.14 MW.586
 import { placedBody, placedBars, dapLimits } from './placed.js';   // MW.1506: dapped ends and corbels placed on members
@@ -384,7 +384,7 @@ export function elementBars(el, ctx) {
     if (f) { f.n++; f.bars.push(index); } else laps.push({ ...base, at: r1(c), n: 1, bars: [index] });
   };
   const withShare = (req, share, aci) => (share < 100 && aci ? { ...req, terms: { ...req.terms, '% lapped': r1(share) } } : req);
-  const hookLegOut = (b) => (b.set === 'bs' ? b.P : b.bendD / 2 + b.db + 12 * b.db);   // ACI 318-19 Table 25.3.1 / BS 8666:2020 P, out to out
+  const hookLegOut = (b) => b.P ?? b.bendD / 2 + b.db + 12 * b.db;   // ACI 318-19 Table 25.3.1 / BS 8666:2020 P / the Canadian hook, out to out
   if (el.kind === 'beam') {
     const F = beamFrame(el), { ex, ey, ez, L } = F;
     const st = bars.get(el.stir.bar), c = el.cover;
@@ -727,6 +727,13 @@ export function checkElement(el, res, ctx) {
   const B = (n) => bars.get(n);
   if (el.bars === 'imported') return [note('imported', 'imported', '')];
   const cl = (a, e) => (aci ? ACI + ' ' + a : EC2 + ' ' + e);
+  // Canadian bars (CSA G30.18): the code's checks with the bar's own size and the strength of its grade; CSA A23.3 itself is not checked
+  const isCsa = (n) => B(n)?.set === 'csa', csa = res.groups.find((g) => isCsa(g.bar)), fyOf = (n) => barFy(B(n), S.fy);
+  if (csa) {
+    const fy = fyOf(csa.bar);
+    out.push(note('csa', 'csa', '', { code: aci ? ACI : EC2, fy }));
+    if (fy !== S.fy) out.push({ id: 'csa-fy', code: 'csa-fy', clause: 'CSA G30.18', status: 'fail', severity: 'warning', vars: { fy: S.fy, use: fy } });
+  }
   (res.body.issues || []).forEach((q, i) => out.push({ id: 'placed:' + q.code + ':' + i, code: q.code, clause: '', status: 'fail', severity: 'warning', vars: q.vars }));   // MW.1506
   // laps and anchorage, every code
   res.laps.forEach((l, i) => {
@@ -744,8 +751,9 @@ export function checkElement(el, res, ctx) {
   res.anchors.forEach((a) => {
     const id = 'anchor:' + a.role + ':' + a.end;
     if (a.provided === null) out.push(note(id, 'anchor-unknown', a.clause, { role: a.role, end: a.end, need: r1(a.req) }));
+    else if (a.hooked && isCsa(a.bar) && a.provided >= a.req - 1e-6) out.push(note(id, 'anchor-csa', a.clause, { role: a.role, end: a.end, need: r1(a.req), have: r1(a.provided) }));   // the code's length is for its own hook
     else out.push(mk(id, a.hooked ? 'anchor-hook' : 'anchor', a.clause, a.provided, a.req, '>=', 'mm', { role: a.role, end: a.end, bar: a.bar }));
-    if (a.legShort) out.push({ id: id + ':leg', code: 'hook-room', clause: ACI + ' Table 25.3.1', status: 'fail', severity: 'warning', vars: { role: a.role, bar: a.bar } });
+    if (a.legShort) out.push({ id: id + ':leg', code: 'hook-room', clause: isCsa(a.bar) ? CSA_HOOKS : ACI + ' Table 25.3.1', status: 'fail', severity: 'warning', vars: { role: a.role, bar: a.bar } });
   });
   if (el.kind === 'beam') {
     const st = B(el.stir.bar), info = res.info, d = info.d;
@@ -760,7 +768,7 @@ export function checkElement(el, res, ctx) {
     out.push(mk('stir-s', 'stir-s', cl('9.7.6.2.2', '9.2.2 (6) (9.6N)'), el.stir.rule ? info.trueS.mid || el.stir.s : el.stir.s, smax, '<=', 'mm', { zone: 'middle' }));
     out.push(mk('stir-s-end', 'stir-s', cl('9.7.6.2.2', '9.2.2 (6) (9.6N)'), el.stir.ends.rule ? info.trueS.ends || el.stir.ends.s : el.stir.ends.s, smax, '<=', 'mm', { zone: 'ends' }));
     const As = (info.bot?.n || el.bot.n) * B(el.bot.bar).area;
-    const asMin = aci ? Math.max(0.25 * Math.sqrt(S.fc) / S.fy, 1.4 / S.fy) * el.w * d : Math.max(0.26 * fctm(S.fc) / S.fy, 0.0013) * el.w * d;
+    const fyBot = fyOf(el.bot.bar), asMin = aci ? Math.max(0.25 * Math.sqrt(S.fc) / fyBot, 1.4 / fyBot) * el.w * d : Math.max(0.26 * fctm(S.fc) / fyBot, 0.0013) * el.w * d;
     out.push(mk('as-min', 'as-min', cl('9.6.1.2', '9.2.1.1 (1) (9.1N)'), As, asMin, '>=', 'mm²', { role: 'bot' }));
     if (!aci) { const tot = As + (info.top?.n || el.top.n) * B(el.top.bar).area; out.push(mk('as-max', 'as-max', EC2 + ' 9.2.1.1 (3)', tot, 0.04 * el.w * el.h, '<=', 'mm²', {})); }
     if (aci && el.h > 900 && el.skin.n === 0) out.push({ id: 'skin', code: 'skin', clause: ACI + ' 9.7.2.3', status: 'fail', severity: 'warning', vars: { h: el.h } });
@@ -848,10 +856,10 @@ export function checkElement(el, res, ctx) {
         else {
           const L0 = info.layers.find((x) => x.face === 0)?.dirs[dir], M0 = meshL.find((x) => x.face === 0);
           const db0 = L0 ? B(L0.bar).db : M0 ? (M0.type.outer === 'L' ? M0.type.dL : M0.type.dC) : 10, dd = t - el.cover.bot - db0 / 2;
-          out.push(mk('rho:' + dir, 'as-min', EC2 + ' 9.3.1.1 (1), 9.2.1.1 (9.1N)', L0 ? B(L0.bar).area * 1000 / L0.spacing : meshAs(dir, 0), Math.max(0.26 * fctm(S.fc) / S.fy, 0.0013) * 1000 * dd, '>=', 'mm²', { dir }));
+          out.push(mk('rho:' + dir, 'as-min', EC2 + ' 9.3.1.1 (1), 9.2.1.1 (9.1N)', L0 ? B(L0.bar).area * 1000 / L0.spacing : meshAs(dir, 0), Math.max(0.26 * fctm(S.fc) / (L0 ? fyOf(L0.bar) : S.fy), 0.0013) * 1000 * dd, '>=', 'mm²', { dir }));
         }
       } else if (aci) {
-        const small = (info.layers[0] ? B(info.layers[0].dirs[dir].bar).db : Math.max(...meshL.map((x) => Math.max(x.type.dL, x.type.dC)))) <= 16 + 1e-6 && S.fy >= 420;
+        const small = (info.layers[0] ? B(info.layers[0].dirs[dir].bar).db : Math.max(...meshL.map((x) => Math.max(x.type.dL, x.type.dC)))) <= 16 + 1e-6 && (info.layers[0] ? fyOf(info.layers[0].dirs[dir].bar) : S.fy) >= 420;
         const rho = dir === 'v' ? (small ? 0.0012 : 0.0015) : (small ? 0.0020 : 0.0025);
         out.push(mk('rho:' + dir, 'rho-min', ACI + ' 11.6.1', As / (1000 * t) * 100, rho * 100, '>=', 'pct', { dir }));
       } else if (dir === 'v') out.push(mk('rho:v', 'rho-min', EC2 + ' 9.6.2 (1)', As / (1000 * t) * 100, 0.2, '>=', 'pct', { dir }));

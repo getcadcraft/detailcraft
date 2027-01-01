@@ -9,13 +9,14 @@
  *   segments(pts, rc)                 → [{ k:'L', a, b } | { k:'A', a, m, b, c, r, angle }]   tangent points and mid-arc points
  *   centerLength(pts, rc)             → exact centre-line length (straight legs shortened at each bend + the arcs)
  *   outDims(shape, pts, bar, rc)      → out-to-out schedule dimensions { A, B, C } (as rebar.js measures footing bars)
- *   cutLength(shape, pts, bar)        → ASTM bars: the centre line; BS bars with shapes S / L / U: BS 8666:2020 shape codes 00 / 11 / 21
+ *   cutLength(shape, pts, bar)        → ASTM and Canadian bars: the centre line; BS bars with shapes S / L / U: BS 8666:2020 shape codes 00 / 11 / 21
  *   tessellate(pts, rc, seg)          → world polyline for drawing (arcs in `seg` pieces)
  *
  * Bends. Main bars with a standard hook use the bar's own bendD (rebar.js: ACI 318-19 Table 25.3.1, BS 8666:2020 minimum radius).
  * Stirrups and ties (kind 'tie'): ACI 318-19 Table 25.3.2, inside bend diameter 4·db for No. 10 through No. 16 and 6·db for No. 19
  * through No. 25; BS 4449 bars use BS 8666:2020's minimum scheduling radius (bendD) as for any other bar; EN 1992-1-1 Table 8.1N
- * (φm,min 4φ for φ ≤ 16, 7φ above) is no larger than BS 8666's for 8–16 mm.
+ * (φm,min 4φ for φ ≤ 16, 7φ above) is no larger than BS 8666's for 8–16 mm. Canadian bars (CSA G30.18) use the bend diameters of the
+ * Canadian standard hooks for both (bendD and tieD, rebar.js).
  * Hook tails: ACI 318-19 Table 25.3.2 (stirrups, ties): 90° → greater of 6·db and 75 mm (No. 10–16), 12·db (No. 19–25); 135° →
  * greater of 6·db and 75 mm; 180° → greater of 4·db and 65 mm. ACI 318-19 Table 25.3.1 (main bars): 90° → 12·db, 180° → greater of
  * 4·db and 65 mm. EN 1992-1-1 Figure 8.5 (links): taken as 10φ ≥ 70 mm for a 90°–135° bend and 5φ ≥ 50 mm for 150° and more — the
@@ -34,8 +35,11 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const len = (a) => Math.hypot(a[0], a[1], a[2]);
 const norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
+/** Where the bends and hooks of Canadian bars are read (rebar.js). */
+export const CSA_HOOKS = 'MTO SS112-1';
 /** The bend a bar takes: kind 'main' (hooks of main bars) or 'tie' (stirrups, ties, links). */
 export function bend(bar, kind = 'main') {
+  if (bar.set === 'csa') { const D = kind === 'tie' ? bar.tieD : bar.bendD; return { D, rc: D / 2 + bar.db / 2, clause: CSA_HOOKS }; }
   if (kind === 'tie' && bar.set !== 'bs') {
     const D = (bar.db <= 16 + 1e-6 ? 4 : 6) * bar.db;
     return { D, rc: D / 2 + bar.db / 2, clause: 'ACI 318-19 Table 25.3.2' };

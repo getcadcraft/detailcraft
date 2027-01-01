@@ -15,6 +15,12 @@
  * general, at least 5d straight), as printed in Stainless UK's BS 8666:2020 shape code chart. A hook leg is P, out-to-out.
  * ASTM bars can be named by their soft-metric A615M designations (#3 = #10 … #11 = #36, as ACI 315-99 Table 1 lists).
  *
+ * Canadian metric bars: CSA G30.18 10M–35M. Nominal diameter, mass and area, and the bends and 90° hooks of a standard hook, each read in two
+ * free public sources that agree: mass and area in Russel Metals' product table of CSA G30.18 bars and Wikipedia's "Rebar" (Canadian sizes);
+ * diameters in aSa's "Canadian Standard Bar Hooks" (irebar.com) and Wikipedia; bends and hook legs in the Ontario Ministry of Transportation's
+ * structural standard drawing SS112-1 (March 2022) and aSa's page. The bend diameter is that of grade 400R: the one of 400W and 500W is the
+ * same or smaller, so a bar bent to it suits either. A hook leg is the drawing's "A or G", out to out: 12·db past the bend, rounded to 10 mm.
+ *
  * Shapes (stored as DetailCraft's codes):
  *   S  straight                         A
  *   L  one 90° bend                     A (main leg) + B (hook leg), out-to-out
@@ -23,7 +29,7 @@
  *   BS 8666:2020  S → 00 (L = A), L → 11 (L = A + B − 0.5r − d), U → 21 (A, B, C with B the middle: L = A + B + C − r − 2d)
  *   ACI 315-99 Fig. 10  U with standard hooks both ends → Type 2 (A, B, G); a straight bar and a one-hook bar have no type
  *                       number in that figure and print without one
- * Cut length: ASTM bars = the bar's exact centerline (straight parts + arcs at radius D/2 + db/2); BS bars = the
+ * Cut length: ASTM and Canadian bars = the bar's exact centerline (straight parts + arcs at radius D/2 + db/2); BS bars = the
  * BS 8666 formula above (what a bending schedule to that standard gives the bender).
  */
 import { tw } from './curved-words.js';   // MW.1656
@@ -56,8 +62,22 @@ for (const [d, r, P] of BS8666) {
   const area = Math.PI * d * d / 4;
   BARS.set('H' + d, Object.freeze({ name: 'H' + d, num: d, db: d, mass: area * 7850 * 1e-6, area, bendD: 2 * r, r, P, set: 'bs', markPre: 'H' + d, metric: 'H' + d }));
 }
-export const BAR_SETS = { astm: [...BARS.values()].filter((b) => b.set === 'astm').map((b) => b.name), bs: [...BARS.values()].filter((b) => b.set === 'bs').map((b) => b.name) };
-/** A bar's name as shown: ASTM bars as #5 or (soft metric) #16; BS bars as H16. */
+// CSA G30.18: [designation, nominal diameter mm, nominal mass kg/m, nominal area mm², least bend diameter of a hook (400R), of a stirrup or tie, 90° hook leg]
+const G3018 = [
+  ['10M', 11.3, 0.785, 100, 70, 45, 180],
+  ['15M', 16.0, 1.570, 200, 100, 65, 260],
+  ['20M', 19.5, 2.355, 300, 120, 120, 310],
+  ['25M', 25.2, 3.925, 500, 150, 150, 400],
+  ['30M', 29.9, 5.495, 700, 250, 250, 510],
+  ['35M', 35.7, 7.850, 1000, 300, 300, 610],
+];
+export const BAR_SOURCE_CSA = 'CSA G30.18';
+for (const [n, db, mass, area, bendD, tieD, P] of G3018) {
+  BARS.set(n, Object.freeze({ name: n, num: parseInt(n, 10), db, mass, area, bendD, tieD, P, grades: Object.freeze([400, 500]), set: 'csa', markPre: n, metric: n }));
+}
+const namesOf = (set) => [...BARS.values()].filter((b) => b.set === set).map((b) => b.name);
+export const BAR_SETS = { astm: namesOf('astm'), bs: namesOf('bs'), csa: namesOf('csa') };
+/** A bar's name as shown: ASTM bars as #5 or (soft metric) #16; BS bars as H16; Canadian bars as 15M. */
 export const barLabel = (name, naming = 'imperial') => { const b = BARS.get(name); return b && naming === 'metric' ? b.metric : name; };
 /** A shape's code in a schedule: 'dc' (S / L / U), 'aci' (ACI 315-99 Fig. 10), 'bs8666'. */
 export function shapeCode(shape, standard = 'dc') {
@@ -148,8 +168,8 @@ export function layout(w, s) {
   const n = Math.max(2, Math.ceil(w / s - 1e-9) + 1);
   return { n, spacing: w / (n - 1) };
 }
-/** Out-to-out length of a standard 90° hook leg: ACI 318-19 Table 25.3.1 D/2 + db + 12·db; BS 8666 the end projection P. */
-export function hookLeg(b) { return b.set === 'bs' ? b.P : b.bendD / 2 + b.db + 12 * b.db; }
+/** Out-to-out length of a standard 90° hook leg: ACI 318-19 Table 25.3.1 D/2 + db + 12·db; BS 8666 the end projection P; Canadian bars the hook "A or G". */
+export function hookLeg(b) { return b.P ?? b.bendD / 2 + b.db + 12 * b.db; }
 
 /** Centerline cut length of a shape with out-to-out dims. */
 export function cutLength(shape, dims, b) {

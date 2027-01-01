@@ -64,7 +64,7 @@ DetailCraft construye siete conexiones: una cartela de diagonal (consulte [Carte
 | Barras de esquina en huecos, armadura de punzonamiento, armado sísmico (ACI 318-19 capítulo 18) | Refuerzos (trimmers) a cada lado de un hueco; compruebe el resto usted mismo |
 | Leer los archivos propios de un programa de cálculo estructural | Exporte IFC desde él: sus IfcReinforcingBar entran como barras ([Barras de un archivo IFC](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Códigos de forma distintos de recta, un doblez y en U; tipos de ACI 315 para barras rectas y con un gancho | Las tres formas se imprimen como BS 8666 00, 11, 21 o ACI tipo 2; consulte [Referencia de armaduras](topic:rebar-reference) |
-| Barras métricas distintas de BS 4449 H8–H40 (p. ej., CSA 10M–35M) | Nombres métricos blandos ASTM #10–#36, o barras BS |
+| Comprobaciones de la armadura según CSA A23.3; barras canadienses 45M y 55M | [Barras canadienses 10M–35M](topic:rebar-reference#canadian-metric-bars-csa-g30-18), comprobadas según ACI 318-19 o EN 1992-1-1; compruebe usted CSA A23.3 |
 
 ## Planos y exportaciones
 

@@ -9,7 +9,8 @@
  *   cleanLoose(b, bars)  → loose bar | null        (untrusted, from a saved model)
  *   looseGroups(list)    → groups (elements.js shape) for the schedule, the view and the IFC writer
  *   classify(pts)        → 'S' | 'L' | 'U' | 'T' | 'T90' | 'K'
- *   barFor(db, bars)     → the bar size of the table within 0.6 mm of a diameter, or null
+ *   barFor(db, bars, name) → the bar size of the table within 0.6 mm of a diameter, or null. A Canadian bar only at its own diameter (30M is
+ *                          29.9 mm, and a 30 mm bar is not one); 15M and H16 are both 16 mm: H16, unless the bar's name in the file says 15M
  *   bendKey(pts)         → [{ a, d }] each bend's angle and how far its plane is turned from the one before (to half a degree): tells apart
  *                          bars whose legs are the same and whose bends are not
  *   loose bar = { id, bar, db, pts: [[x,y,z]…] (leg vertices, mm), rc (centre-line bend radius, 0 = sharp), radii? (one per inner corner
@@ -34,10 +35,12 @@ const len = (a) => Math.hypot(a[0], a[1], a[2]);
 const norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const r3 = (v) => Math.round(v * 1000) / 1000 + 0;
 
-export function barFor(db, bars) {
+export function barFor(db, bars, name = '') {
   let best = null, d = 0.6;
-  for (const b of bars.values()) { const e = Math.abs(b.db - db); if (e <= d) { best = b; d = e; } }
-  return best;
+  const own = [];
+  for (const b of bars.values()) { const e = Math.abs(b.db - db); if (b.set === 'csa') { if (e <= 0.05) own.push(b); } else if (e <= d) { best = b; d = e; } }
+  const said = own.find((b) => new RegExp('(^|[^A-Za-z0-9])' + b.name + '(?![A-Za-z0-9])').test(name));
+  return said || own.find((b) => Math.abs(b.db - db) < d) || best;
 }
 
 /** The angle of each bend (degrees) of a vertex polyline. */
