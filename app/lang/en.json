@@ -1536,8 +1536,8 @@
   "clip.err.empty": "The clipboard is empty.",
   "clip.err.offset": "The paste offset needs x, y and z in millimeters.",
   "clip.spots-left": {
-    "one": "{n} spot weld was left out: it is on the plate of a connection.",
-    "other": "{n} spot welds were left out: they are on plates of connections."
+    "one": "{n} spot weld was left out: it is on a plate that a connection or a stair makes.",
+    "other": "{n} spot welds were left out: they are on plates that connections or stairs make."
   },
   "nc.refusal": "DSTV export covers I-shapes and plates; {profile} ({kind}) is not written yet.",
   "nc.kind.c": "channel",

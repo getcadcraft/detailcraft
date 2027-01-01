@@ -1120,8 +1120,8 @@
   "clip.err.empty": "El portapapeles está vacío.",
   "clip.err.offset": "El desfase de pegado necesita x, y y z en milímetros.",
   "clip.spots-left": {
-    "one": "{n} soldadura de punto omitida: está en la placa de una conexión.",
-    "other": "{n} soldaduras de punto omitidas: están en placas de conexiones."
+    "one": "{n} soldadura de punto omitida: está en una placa creada por una conexión o una escalera.",
+    "other": "{n} soldaduras de punto omitidas: están en placas creadas por conexiones o escaleras."
   },
   "nc.refusal": "La exportación DSTV cubre secciones I y placas; {profile} ({kind}) aún no se escribe.",
   "nc.kind.c": "canal",

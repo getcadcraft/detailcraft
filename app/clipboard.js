@@ -6,7 +6,7 @@
  *       refs = [{ kind: 'member'|'conn'|'footing', id }]. Members are copied whole (profile, material, ends,
  *       rotation, position, name, holes, copes), with any custom profile they use; footings whole (mat and
  *       starter bars). The bolts, spot welds and edge welds tied to a copied plate (their `on`) come along; a loose bolt
- *       on no copied plate stays, and a spot weld on a connection's own plate is counted in `counts.spotsLeft`.
+ *       on no copied plate stays, and a spot weld on a plate that a connection or a stair makes is counted in `counts.spotsLeft`.
  *       A connection comes along (when `connections` is on) only if every member it joins is copied — `counts.leftOut` says how many did not. `clip.base` = the lowest corner of everything copied
  *       (min x, min y, min z): Paste puts that point on the grid intersection that is clicked.
  *   readClip(obj) → clip — the clipboard as read back from localStorage is untrusted (another tab, an old
@@ -56,8 +56,8 @@ export function copyClip(state, refs, { connections = true } = {}) {
   const touches = (c) => membersOf(c).some((id) => mIds.has(id)) || cIds.has(c.id);
   const conns = connections ? state.connections.filter(inSet) : [];
   const leftOut = state.connections.filter((c) => touches(c) && !conns.includes(c)).length;
-  const tied = tiedTo(state, mIds), nOf = (k) => tied[k]?.length || 0, joints = new Set(conns.map((c) => c.id));
-  const spotsLeft = (state.spotWelds || []).filter((w) => w.on.includes('.') && joints.has(w.on.slice(0, w.on.indexOf('.')))).length;
+  const tied = tiedTo(state, mIds), nOf = (k) => tied[k]?.length || 0, makers = new Set([...conns.map((c) => c.id), ...sIds]);
+  const spotsLeft = (state.spotWelds || []).filter((w) => w.on?.includes('.') && makers.has(w.on.slice(0, w.on.indexOf('.')))).length;
   const used = new Set([...members.map((m) => m.profile.toUpperCase()), ...stairs.flatMap((x) => ['stringer', 'railSection', 'postSection2', 'balusterBar', 'postSection', 'crossSection'].map((k) => String(x[k] || '').toUpperCase()))]);
   const profiles = state.profiles.filter((p) => used.has(p.name.toUpperCase()));
   const pts = [...members.flatMap((m) => [m.start, m.end]), ...footings.map((f) => [f.x, f.y, f.top]), ...stairs.map((x) => [x.x, x.y, x.z]), ...rc.flatMap(rcPoints), ...hand.flatMap((b) => (b.set ? b.set.path : [b.frame.o]))];

@@ -43,7 +43,7 @@ To change a property on all of them at once, see [Change a property on many memb
 What comes along:
 
 - Each member whole: profile, material, ends, position, rotation, name, holes and copes. A custom profile it uses is copied too.
-- What is fixed to a copied plate: bolts placed through it, spot welds on it and welds along its edges. Every command that makes a copy brings them: {{ui:Paste}}, {{ui:Duplicate}}, an array, and a move, rotation or mirror that keeps the original. A loose bolt that is not fixed to a copied plate stays where it is. Spot welds on the plate of a connection are not copied; the status bar says how many were left out.
+- What is fixed to a copied plate: bolts placed through it, spot welds on it and welds along its edges. Every command that makes a copy brings them: {{ui:Paste}}, {{ui:Duplicate}}, an array, and a move, rotation or mirror that keeps the original. A loose bolt that is not fixed to a copied plate stays where it is. Spot welds on a plate that a connection or a stair makes are not copied; the status bar says how many were left out.
 - Each footing whole: size, concrete, bottom mat and starter bars.
 - End plates and base plates, but only when every member a connection joins is copied: a beam's end plate needs the beam and its column. The status bar says how many connections were left out. To leave connections out on purpose, clear **Copy end plates and base plates with their members** in [DetailCraft settings](topic:settings).
 
@@ -81,7 +81,7 @@ While pasting, the {{ui:Properties}} panel shows what is on the clipboard and tw
 ## Cut and delete
 
 - {{ui:Cut}} ({{key:Mod+X}}) copies the selection, then deletes it, with the bolts and welds fixed to its plates. Paste it where it belongs.
-- {{ui:Delete}} ({{key:Delete}} or {{key:Backspace}}) deletes the selection. Deleting a member deletes its connections too.
+- {{ui:Delete}} ({{key:Delete}} or {{key:Backspace}}) deletes the selection. Deleting a member deletes its connections too. Bolts placed through a deleted plate and spot welds on it stay in the model.
 
 ## Marks after a paste
 

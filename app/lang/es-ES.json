@@ -1120,8 +1120,8 @@
   "clip.err.empty": "El portapapeles está vacío.",
   "clip.err.offset": "El desplazamiento de pegado necesita x, y y z en milímetros.",
   "clip.spots-left": {
-    "one": "{n} soldadura puntual dejada fuera: está en la chapa de una unión.",
-    "other": "{n} soldaduras puntuales dejadas fuera: están en chapas de uniones."
+    "one": "{n} soldadura puntual dejada fuera: está en una chapa creada por una unión o una escalera.",
+    "other": "{n} soldaduras puntuales dejadas fuera: están en chapas creadas por uniones o escaleras."
   },
   "nc.refusal": "La exportación DSTV cubre perfiles en I y placas; {profile} ({kind}) todavía no se escribe.",
   "nc.kind.c": "perfil en U",

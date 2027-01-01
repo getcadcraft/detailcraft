@@ -125,7 +125,13 @@ await part('a spot weld on a connection\'s own plate', () => {
   m.change('spot', (tx) => tx.addSpotWelds([{ p: plate.frame.o, on: plate.id }]));
   const c = Cb.copyClip(m.state, refs);
   eq([c.counts.connections, c.counts.welds, c.counts.spotsLeft], [1, 0, 1], 'it is not in the copy, and counted');
-  eq(Cb.spotsLeftText(c.counts), '1 spot weld was left out: it is on the plate of a connection.', 'and said');
+  eq(Cb.spotsLeftText(c.counts), '1 spot weld was left out: it is on a plate that a connection or a stair makes.', 'and said');
+  // the same for a tread of a stair
+  let st; m.change('stair', (tx) => { st = tx.addStair({ x: 9000, y: 0, z: 0 }); });
+  const tread = build(m.state).parts.find((p) => p.stair === st && p.type === 'plate');
+  m.change('spot', (tx) => tx.addSpotWelds([{ p: tread.frame.o, on: tread.id }]));
+  eq(Cb.copyClip(m.state, [{ kind: 'stair', id: st }]).counts.spotsLeft, 1, 'a spot weld on a stair\'s tread is counted too');
+  ok(Cb.copyClip({ ...m.state, spotWelds: [{ id: 'q1', p: [0, 0, 0] }] }, refs).counts.spotsLeft === 0, 'a spot weld on nothing at all does no harm');
 });
 
 await part('the clipboard is not trusted', () => {
