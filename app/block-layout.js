@@ -48,6 +48,8 @@ export const kindsOf = (key) => KINDS[key];
 export const kindName = (k) => t(ALL[k][0]);
 /** The letters that a cell of this kind takes from the office: a fixed text, or which field; 0 for the others. */
 export const wordsOf = (k) => ({ text: TEXT_LENGTH, field: LABEL_LENGTH })[k] || 0;
+/** Those letters as a cell keeps them: a field's label without the colon that is printed after it. */
+export const cellWords = (k, s) => fieldText(k === 'field' ? String(s ?? '').replace(/[\s:]+$/, '') : s, wordsOf(k));
 const SIGN = ['checked', 'approved', 'signdate'];   // a box to fill in by hand: nothing but its label says what it is for
 /** Can a cell of this kind do with or without a label? */
 export const labelChoice = (k) => ALL[k].length > 1 && !SIGN.includes(k);
@@ -101,7 +103,7 @@ export function cleanRows(raw, key) {
     const cells = [];
     for (const c of r.cells) {
       if (!KINDS[key].includes(c?.k) || !Number.isFinite(c.w)) return null;
-      const s = wordsOf(c.k) && typeof c.s === 'string' ? fieldText(c.s, wordsOf(c.k)) : '';
+      const s = wordsOf(c.k) && typeof c.s === 'string' ? cellWords(c.k, c.s) : '';
       cells.push({ k: c.k, w: Math.round(c.w), ...(s ? { s } : {}), ...(c.label === false && labelChoice(c.k) ? { label: false } : {}) });
     }
     rows.push({ h: Math.round(r.h * 10) / 10, cells });
@@ -126,7 +128,8 @@ function content(c, rows, office, f) {
     case 'number': case 'mark': return one(f[c.k], 5.5, true);
     case 'project': return f.project?.length ? { ways: [f.project.map((s, i) => [s, i ? 2.2 : 3.2, !i])] } : one(f.model, 3.2, true);   // without a project: the model's name, and its label says so
     case 'fields': { const job = others(rows, f.fields); return { ways: [job.map((s) => [s, 2.2]), [[job.join('; '), 2.2]]] }; }
-    case 'field': { const s = fieldOf(f.fields, c.s); return { label: c.label === false ? '' : c.s, ways: [[[s ? s.slice(c.s.length + 2) : '', 2.6]]] }; }
+    case 'field': { const s = fieldOf([...(f.project || []), ...f.fields], c.s);   // a project names its own client: f.fields leaves that one out
+      return { label: c.label === false ? '' : c.s, ways: [[[s ? s.slice(c.s.length + 2) : '', 2.6]]] }; }
     case 'office': return { ways: [[...firm, ...address]], pic: office.logo };
     case 'logo': return { ways: [[]], pic: office.logo };
     case 'firm': return { ways: [firm] };

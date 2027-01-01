@@ -40,7 +40,7 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 
 ## Reset
 
-{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty and its logo removed, the standard title block), along with the {{ui:General}} ones.
+{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty and its logo removed, the standard title block again and the rows of your own layout gone), along with the {{ui:General}} ones.
 
 ## Drawings
 

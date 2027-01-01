@@ -16,7 +16,7 @@ import { localDay } from './local-date.js';
 import { paperOf } from './paper.js';
 import { withStrip } from './sideblock.js';
 import { officeWords } from './office.js';
-import { LOW, CELLS, MAX_ROWS, ROOM, KEYS, kindsOf, kindName, wordsOf, labelChoice, standardRows, cleanRows, refusal, missing, unprinted, heightOf, sampleBlock } from './block-layout.js';
+import { LOW, CELLS, MAX_ROWS, ROOM, KEYS, kindsOf, kindName, wordsOf, cellWords, labelChoice, standardRows, cleanRows, refusal, missing, unprinted, heightOf, sampleBlock } from './block-layout.js';
 
 export function mountBlockLayout({ dlg, settings, office, model, labels, set, paint, print }) {
   const box = dlg.querySelector('[data-block-layout]');
@@ -79,7 +79,7 @@ export function mountBlockLayout({ dlg, settings, office, model, labels, set, pa
     const at = { n: i + 1, m: j + 1 }, cell = (rows) => rows[i].cells[j];
     const k = el('select', { className: 'select-cc', 'aria-label': tr('set.layout.cell.k', at), onchange: () => change((rows) => { const c = cell(rows); rows[i].cells[j] = { k: k.value, w: c.w }; }, () => (wordsOf(k.value) ? s : null)) });
     const w = number(i, tr('set.layout.cell.w', at), 1, 100, 1, (r) => r.cells[j].w, (r, v) => { r.cells[j].w = Math.round(v) || 1; });
-    const s = el('input', { type: 'text', className: 'field-cc dc-set-text', autocomplete: 'off', 'aria-label': tr('set.layout.cell.s', at), onchange: () => change((rows) => { cell(rows).s = s.value.trim(); }) });
+    const s = el('input', { type: 'text', className: 'field-cc dc-set-text', autocomplete: 'off', 'aria-label': tr('set.layout.cell.s', at), onchange: () => change((rows) => { const c = cell(rows); c.s = cellWords(c.k, s.value); }) });
     const label = el('input', { type: 'checkbox', 'aria-label': tr('set.layout.cell.label.n', at), onchange: () => change((rows) => { if (label.checked) delete cell(rows).label; else cell(rows).label = false; }) });
     const labeled = el('label', { className: 'shell-check' }, label, ' ' + tr('set.layout.cell.label'));
     const drop = button(icon('x-lg'), () => change((rows) => rows[i].cells.splice(j, 1), () => nodes[i].add), { title: tr('set.layout.cell.drop', at), 'aria-label': tr('set.layout.cell.drop', at) });

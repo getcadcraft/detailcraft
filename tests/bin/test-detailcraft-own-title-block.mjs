@@ -103,6 +103,8 @@ await part('the rows of an office', async () => {
   // a project of SuperCad Studio's export set, and feet and inches
   const project = { use: true, project: 'Sample Tower', client: 'Sample Steel', drawnBy: 'ABC', labels: { client: 'Client', drawn_by: 'Drawn by' } }, set = words(split(Dw.drawingSet(state, b, k, { date: '2026-12-21', paper: 'A3', titleBlock: project, office: [...OFFICE, own()] }).sheets[0], boxOf('ga', 'A3', 'corner'))[1]);
   ok(['Sample Tower', 'ABC', 'Job no.: 2417-A'].every((s) => set.includes(s)) && set.filter((s) => s.includes('Sample Steel')).length === 1 && !set.includes('QXZ') && !set.includes('Model'), 'a project\'s name, client and who drew', set.join(' | '));
+  const client = words(split(Dw.drawingSet(state, b, k, { date: '2026-12-21', paper: 'A3', titleBlock: { ...project, client: 'Another Client' }, office: [...OFFICE, own({ gaCorner: [R(19, ['field', 100, { s: 'Client' }]), R(19, ['number'])] })] }).sheets[0], boxOf('ga', 'A3', 'corner'))[1]);
+  ok(client.includes('Another Client') && !client.includes('Sample Steel'), 'a cell for the client has the project\'s own, as the standard block', client.join(' | '));
   const { setSheetUnits } = await load('sheet-units.js'); setSheetUnits('ftin');
   const feet = words(split(KINDS[1][1]({ paper: 'A3', office: [...OFFICE, own()] })[0], boxOf('shop', 'A3', 'corner'))[1]); setSheetUnits('mm');
   ok(feet.some((s) => /^\d+'-.*"$/.test(s)) && feet.some((s) => s.endsWith(' lb')) && feet.some((s) => s.includes('feet and inches')) && !feet.some((s) => /\bmm\b/.test(s)), 'feet and inches', feet.join(' | '));
@@ -128,6 +130,7 @@ await part('what is refused', () => {
   for (const [what, raw] of Object.entries(bad)) same(Bl.cleanRows(raw, 'gaCorner'), null, what);
   same(Bl.cleanLayouts({ gaCorner: good, shopCorner: good, __proto__: { gaSide: good }, other: good }).shopCorner, undefined, 'a layout that is wrong is left out, the others stay');
   same(Bl.cleanRows([R(8, ['text', 100, { s: 'a\u202eb\u0000c' + 'x'.repeat(200), extra: 1 }])], 'gaSide')[0].cells[0], { k: 'text', w: 100, s: 'a b c' + 'x'.repeat(75) }, 'words without control marks and no longer than their box');
+  same([Bl.cleanRows([R(8, ['field', 100, { s: ' Client : ' }])], 'gaSide')[0].cells[0].s, Bl.cleanRows([R(8, ['field', 100, { s: ' : ' }])], 'gaSide')], ['Client', null], 'a field is found with a colon typed after its label');
   same([Bl.missing([R(8, ['date'])], 'gaSide'), Bl.unprinted([R(8, ['field', 100, { s: 'Client' }])], ['Job no.: 1', 'Client: x']), Bl.unprinted([R(8, ['fields'])], ['Job no.: 1'])], [['number', 'revs', 'scale', 'title'], ['Job no.: 1'], []], 'what a layout leaves out');
   ok(Bl.KEYS.every((key) => Bl.kindsOf(key).every((x) => Bl.kindName(x).length > 2)) && !I18n.missing().length, 'every kind of cell has its name', I18n.missing().join());
   // the line at the foot has room in every language

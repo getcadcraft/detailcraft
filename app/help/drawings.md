@@ -117,7 +117,7 @@ An office with a title block of its own can have the same rows here. Under {{ui:
 4. {{ui:Joined to the cell above}} makes one tall cell of two or more. The cell above must have the same place and width in its row.
 5. {{ui:Label}} prints the small name over the words, such as "Scale". In a row lower than 6.5 mm it stands before them.
 
-Every general-arrangement, assembly and shop drawing then prints it, in the previews and in the PDF, DWG and DXF files. Good to know:
+Every general-arrangement, assembly and shop drawing then prints it, in the previews and in the PDF, DWG and DXF files. The logo is the exception: DWG and DXF files leave its cell without a picture. Good to know:
 
 - The block takes exactly the room of the standard one, so no drawing moves or gets another scale for it. In the corner the rows have 38 mm together on general-arrangement and assembly drawings and 50 mm on shop drawings; down the side they have 180 mm, which every sheet with a strip has. Room you leave over goes to the revision table, else to a row with nothing in it, else it stays empty above the last row.
 - Rows that are too high, or a joined cell with nothing to join, are not squeezed in: a message says what is wrong, and your drawings keep the rows from before until it is right. {{ui:Undo}} goes back one change at a time until you close Settings.
