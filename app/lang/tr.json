@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "{mark} içinde {n} delik Ø{d}."
   },
-  "sheet.holes.each": "Her {mark} içinde {n} delik Ø{d}.",
+  "sheet.holes.each": {
+    "other": "Her {mark} içinde {n} delik Ø{d}."
+  },
   "sheet.dims-from": "Ölçüler montajın başlangıcından (ön görünüşün sol ucu) alınır.",
   "prof.source.param": "Parametrik (boyutlarından)",
   "prof.source.custom": "Özel profil",
@@ -3923,8 +3925,12 @@
   "rc.chk.dap-deep": "Çentik ({dn} mm), kirişin ({h} mm) derinliği kadar veya daha derin.",
   "rc.chk.dap-long": "Çıkıntı ({ln} mm), kirişin açıklığına ({span} mm) göre çok uzun.",
   "rc.chk.corbel-range": "Oturma yüksekliği {z} mm olan konsol, kolonun yüksekliği dışında ({zfrom} ile {zto} mm arası).",
-  "rc.chk.dap-check": "Çentikli uç {name}: denetimlerinin {n} tanesi başarısız. Çentikli uçlar sekmesini açın.",
-  "rc.chk.corbel-check": "Konsol {name}: denetimlerinin {n} tanesi başarısız. Konsollar sekmesini açın.",
+  "rc.chk.dap-check": {
+    "other": "{name}: denetimlerinin {n} tanesi başarısız. Çentikli uçlar sekmesini açın."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: denetimlerinin {n} tanesi başarısız. Konsollar sekmesini açın."
+  },
   "rc.chk.placed-hit": "Yerleştirilen detayın {n} donatısı elemanın kendi donatılarına çarpıyor. Taşınmadılar.",
   "rc.chk.placed-clear": "{name} donatıları aralarında {found} mm boşlukla duruyor; en az {min} mm beklenir.",
   "rc.chk.seat-width": "Bu konsoldaki kirişin genişliği {bw} mm; oturma pedi yalnızca {bb} mm genişliğinde.",
@@ -4070,12 +4076,16 @@
   "rc.lapdrag.layer.done": "{layer}: artık her donatı, bindirmesi {at} mm'ye taşınmış şekilde bindirir.",
   "rc.chk.setout-no-fit": "{role}{zone}: {s} mm aralıklı {n} donatı, {length} mm içine sığmıyor (yalnızca {fit} sığar); bunun yerine yazılan aralık kullanıldı",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm açıklık, {length} mm içinde iki {db} mm donatıya yer bırakmıyor; bunun yerine yazılan aralık kullanıldı",
-  "rc.chk.setout-few": "{role}{zone}: {n} donatı, gereken en az {min} adetten az; bunun yerine yazılan aralık kullanıldı.",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} donatı, gereken en az {min} adetten az; bunun yerine yazılan aralık kullanıldı."
+  },
   "rc.chk.setout-rule": "{role}{zone}: dağıtım kuralı okunamadı; bunun yerine yazılan aralık kullanıldı.",
   "rc.chk.setout-length": "{role}{zone}: donatılar için yer yok; bunun yerine yazılan aralık kullanıldı.",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm aralıklı {n} donatı, {length} mm içine sığmıyor (yalnızca {fit} tanesi sığar); yazılan donatı sayısı korunur",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm'lik açık boşluk, {length} mm içinde iki adet {db} mm donatıya yer bırakmıyor; yazılan donatı sayısı korunur",
-  "rc.chk.setout-beam-few": "{role}: {n} donatı, gereken {min} adetten az; yazılan donatı sayısı korunur",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} donatı, gereken {min} adetten az; yazılan donatı sayısı korunur"
+  },
   "rc.chk.setout-beam-length": "{role}: etriyeler arasında kuralın uygulanacağı yer yok; yazılan donatı sayısı korunur",
   "rc.chk.mesh-many": "Örgü, {layer}: düzen taşıyabileceğinden fazla levha var; kalanlar serilmedi",
   "rc.chk.mesh-replaces": "Örgü, {layer}: örgü bu katmanın donatılarının yerini tutuyor, bu yüzden burada donatı yapılmıyor",
@@ -5170,7 +5180,9 @@
   "shopdwg.points": "Dış hat noktaları",
   "shopdwg.points.no": "No.",
   "shopdwg.points.r": "Yarıçap",
-  "shopdwg.points.more": "{n} nokta daha: NC veya DXF dosyasına bakın.",
+  "shopdwg.points.more": {
+    "other": "{n} nokta daha: NC veya DXF dosyasına bakın."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y}",
   "shopdwg.area": "Yüzey alanı {area} m², kesim kenarı {cut} mm",
   "shopdwg.origin": "X ve Y, levhanın kutusunun sol alt köşesinden ölçülür.",

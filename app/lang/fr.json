@@ -916,7 +916,10 @@
     "one": "{n} trou Ø{d} dans {mark}.",
     "other": "{n} trous Ø{d} dans {mark}."
   },
-  "sheet.holes.each": "{n} trous Ø{d} dans chaque {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} trou Ø{d} dans chaque {mark}.",
+    "other": "{n} trous Ø{d} dans chaque {mark}."
+  },
   "sheet.dims-from": "Cotes depuis le début de l'assemblage (l'extrémité gauche de la vue de face).",
   "prof.source.param": "Paramétrique (d'après ses dimensions)",
   "prof.source.custom": "Profil personnalisé",
@@ -3934,8 +3937,14 @@
   "rc.chk.dap-deep": "L'entaille ({dn} mm) est aussi profonde que la poutre ({h} mm) ou plus.",
   "rc.chk.dap-long": "Le bec ({ln} mm) est trop long pour la portée de la poutre ({span} mm).",
   "rc.chk.corbel-range": "La console dont l'appui est à {z} mm est en dehors de la hauteur du poteau ({zfrom} à {zto} mm).",
-  "rc.chk.dap-check": "About entaillé {name} : {n} de ses vérifications échouent. Ouvrez l'onglet Abouts entaillés.",
-  "rc.chk.corbel-check": "Console {name} : {n} de ses vérifications échouent. Ouvrez l'onglet Consoles.",
+  "rc.chk.dap-check": {
+    "one": "{name} : {n} de ses vérifications échoue. Ouvrez l'onglet Abouts entaillés.",
+    "other": "{name} : {n} de ses vérifications échouent. Ouvrez l'onglet Abouts entaillés."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name} : {n} de ses vérifications échoue. Ouvrez l'onglet Consoles.",
+    "other": "{name} : {n} de ses vérifications échouent. Ouvrez l'onglet Consoles."
+  },
   "rc.chk.placed-hit": "{n} barre(s) du détail placé rencontrent les armatures propres de l'élément. Elles ne sont pas déplacées.",
   "rc.chk.placed-clear": "Les barres de {name} sont distantes de {found} mm entre elles, libres ; au moins {min} mm sont attendus.",
   "rc.chk.seat-width": "La poutre sur cette console mesure {bw} mm de large ; le coussinet d'appui ne fait que {bb} mm de large.",
@@ -4082,12 +4091,18 @@
   "rc.lapdrag.layer.done": "{layer} : toutes les barres se recouvrent désormais, le recouvrement déplacé à {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone} : {n} barres à {s} mm ne tiennent pas dans {length} mm (seules {fit} tiennent) ; l'entraxe saisi est utilisé à la place",
   "rc.chk.setout-no-gap": "{role}{zone} : un espace libre de {g} mm ne laisse pas de place pour deux barres de {db} mm dans {length} mm ; l'entraxe saisi est utilisé à la place",
-  "rc.chk.setout-few": "{role}{zone} : {n} barres, c'est moins que les {min} requises ; l'entraxe saisi est utilisé à la place",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone} : {n} barre, c'est moins que les {min} requises ; l'entraxe saisi est utilisé à la place",
+    "other": "{role}{zone} : {n} barres, c'est moins que les {min} requises ; l'entraxe saisi est utilisé à la place"
+  },
   "rc.chk.setout-rule": "{role}{zone} : la règle de répartition n'a pas pu être lue ; l'entraxe saisi est utilisé à la place",
   "rc.chk.setout-length": "{role}{zone} : pas de place pour les barres ; l'entraxe saisi est utilisé à la place",
   "rc.chk.setout-beam-no-fit": "{role} : {n} barres espacées de {s} mm ne tiennent pas dans {length} mm (seules {fit} tiennent) ; le nombre saisi de barres est conservé",
   "rc.chk.setout-beam-no-gap": "{role} : un espace libre de {g} mm ne laisse pas de place pour deux barres de {db} mm dans {length} mm ; le nombre saisi de barres est conservé",
-  "rc.chk.setout-beam-few": "{role} : {n} barres, c'est moins que les {min} nécessaires ; le nombre saisi de barres est conservé",
+  "rc.chk.setout-beam-few": {
+    "one": "{role} : {n} barre, c'est moins que les {min} nécessaires ; le nombre saisi de barres est conservé",
+    "other": "{role} : {n} barres, c'est moins que les {min} nécessaires ; le nombre saisi de barres est conservé"
+  },
   "rc.chk.setout-beam-length": "{role} : pas de place pour la règle entre les étriers ; le nombre saisi de barres est conservé",
   "rc.chk.mesh-many": "Treillis, {layer} : plus de panneaux que la disposition ne peut en contenir ; les autres ne sont pas posés",
   "rc.chk.mesh-replaces": "Treillis, {layer} : le treillis remplace les barres de cette nappe, donc aucune barre n'est créée ici",
@@ -5183,7 +5198,10 @@
   "shopdwg.points": "Points du contour",
   "shopdwg.points.no": "N°",
   "shopdwg.points.r": "Rayon",
-  "shopdwg.points.more": "{n} autres points : voir le fichier NC ou DXF.",
+  "shopdwg.points.more": {
+    "one": "{n} autre point : voir le fichier NC ou DXF.",
+    "other": "{n} autres points : voir le fichier NC ou DXF."
+  },
   "shopdwg.hole.at": "Ø{d} en X {x}, Y {y}",
   "shopdwg.area": "Aire de la face {area} m², arête de coupe {cut} mm",
   "shopdwg.origin": "X et Y depuis le coin inférieur gauche de la boîte de la platine.",

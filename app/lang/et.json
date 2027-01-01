@@ -915,7 +915,10 @@
     "one": "{n} auk Ø{d}, detail {mark}.",
     "other": "{n} auku Ø{d}, detail {mark}."
   },
-  "sheet.holes.each": "{n} auku Ø{d} igas {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} auk Ø{d} igas {mark}.",
+    "other": "{n} auku Ø{d} igas {mark}."
+  },
   "sheet.dims-from": "Mõõdud koosti algusest (eestvaate vasak ots).",
   "prof.source.param": "Parameetriline (mõõtmete järgi)",
   "prof.source.custom": "Kohandatud profiil",
@@ -4024,12 +4027,18 @@
   "rc.lapdrag.layer.done": "{layer}: kõik varrased ülekattuvad nüüd, ülekate on liigutatud kohta {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} vart {s} mm vahega ei mahu {length} mm sisse (mahub ainult {fit}); kasutatakse sisestatud vahet",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm vaba vahe ei jäta ruumi kahele {db} mm vardale {length} mm sees; kasutatakse sisestatud vahet",
-  "rc.chk.setout-few": "{role}{zone}: {n} vart on vähem kui vajalik {min}; kasutatakse sisestatud vahet",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} varras on vähem kui vajalik {min}; kasutatakse sisestatud vahet",
+    "other": "{role}{zone}: {n} vart on vähem kui vajalik {min}; kasutatakse sisestatud vahet"
+  },
   "rc.chk.setout-rule": "{role}{zone}: paigutusreeglit ei õnnestunud lugeda; kasutatakse sisestatud vahet",
   "rc.chk.setout-length": "{role}{zone}: vardale ei ole ruumi; kasutatakse sisestatud vahet",
   "rc.chk.setout-beam-no-fit": "{role}: {n} varrast sammuga {s} mm ei mahu {length} mm sisse (mahub ainult {fit}); sisestatud varraste arv jääb alles",
   "rc.chk.setout-beam-no-gap": "{role}: selge vahe {g} mm ei jäta ruumi kahele {db} mm vardale {length} mm sees; sisestatud varraste arv jääb alles",
-  "rc.chk.setout-beam-few": "{role}: {n} varrast on vähem kui vajalik {min}; sisestatud varraste arv jääb alles",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} varras on vähem kui vajalik {min}; sisestatud varraste arv jääb alles",
+    "other": "{role}: {n} varrast on vähem kui vajalik {min}; sisestatud varraste arv jääb alles"
+  },
   "rc.chk.setout-beam-length": "{role}: sidemete vahel pole reegli jaoks ruumi; sisestatud varraste arv jääb alles",
   "rc.chk.mesh-many": "Võrk, {layer}: rohkem plaate, kui paigutus mahutab; ülejäänuid ei laotud",
   "rc.chk.mesh-replaces": "Võrk, {layer}: võrk asendab selle kihi vardad, seega siia vardaid ei tehta",
@@ -5124,7 +5133,10 @@
   "shopdwg.points": "Piirjoone punktid",
   "shopdwg.points.no": "Nr",
   "shopdwg.points.r": "Raadius",
-  "shopdwg.points.more": "Veel {n} punkti: vt NC- või DXF-faili.",
+  "shopdwg.points.more": {
+    "one": "Veel {n} punkt: vt NC- või DXF-faili.",
+    "other": "Veel {n} punkti: vt NC- või DXF-faili."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y}",
   "shopdwg.area": "Pinnapindala {area} m², lõikeserv {cut} mm",
   "shopdwg.origin": "X ja Y on mõõdetud plaadi karbi vasakust alumisest nurgast.",

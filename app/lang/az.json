@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "{mark} detalında {n} deşik Ø{d}."
   },
-  "sheet.holes.each": "Hər {mark} detalında {n} deşik Ø{d}.",
+  "sheet.holes.each": {
+    "other": "Hər {mark} detalında {n} deşik Ø{d}."
+  },
   "sheet.dims-from": "Ölçülər yığımın başlanğıcından ölçülür (ön görünüşün sol ucundan).",
   "prof.source.param": "Parametrik (ölçülərindən)",
   "prof.source.custom": "Xüsusi profil",
@@ -4019,12 +4021,16 @@
   "rc.lapdrag.layer.done": "{layer}: hər çubuq indi ulaması {at} mm-ə köçürülmüş halda ulanır.",
   "rc.chk.setout-no-fit": "{role}{zone}: {length} mm-də {n} çubuq {s} mm addımla yerləşmir (yalnız {fit} yerləşir); onun əvəzinə yazılmış addım istifadə olunur",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm təmiz boşluq {length} mm-də iki {db} mm çubuq üçün yer qoymur; onun əvəzinə yazılmış addım istifadə olunur",
-  "rc.chk.setout-few": "{role}{zone}: {n} çubuq tələb olunan {min}-dən azdır; onun əvəzinə yazılmış addım istifadə olunur",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} çubuq tələb olunan {min}-dən azdır; onun əvəzinə yazılmış addım istifadə olunur"
+  },
   "rc.chk.setout-rule": "{role}{zone}: bölgü qaydası oxuna bilmədi; onun əvəzinə yazılmış addım istifadə olunur",
   "rc.chk.setout-length": "{role}{zone}: çubuqlar üçün yer yoxdur; onun əvəzinə yazılmış addım istifadə olunur",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm addımla {n} çubuq {length} mm-ə sığmır (yalnız {fit} sığır); yazılmış çubuq sayı saxlanılır",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm təmiz boşluq {length} mm-də iki {db} mm çubuq üçün yer qoymur; yazılmış çubuq sayı saxlanılır",
-  "rc.chk.setout-beam-few": "{role}: {n} çubuq tələb olunan {min}-dan azdır; yazılmış çubuq sayı saxlanılır",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} çubuq tələb olunan {min}-dan azdır; yazılmış çubuq sayı saxlanılır"
+  },
   "rc.chk.setout-beam-length": "{role}: bağlar arasında qayda üçün yer yoxdur; yazılmış çubuq sayı saxlanılır",
   "rc.chk.mesh-many": "Mesh, {layer}: plan bu qədər vərəqi tutmur; qalanları yerləşdirilmir",
   "rc.chk.mesh-replaces": "Mesh, {layer}: mesh bu qatın çubuqlarının yerini tutur, ona görə orada çubuq hazırlanmır",
@@ -5119,7 +5125,9 @@
   "shopdwg.points": "Kontur nöqtələri",
   "shopdwg.points.no": "No.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "Daha {n} nöqtə: NC və ya DXF faylına baxın.",
+  "shopdwg.points.more": {
+    "other": "Daha {n} nöqtə: NC və ya DXF faylına baxın."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y} nöqtəsində",
   "shopdwg.area": "Üz sahəsi {area} m², kəsim kənarı {cut} mm",
   "shopdwg.origin": "X və Y lövhənin sərhəd qutusunun sol aşağı küncündən hesablanır.",

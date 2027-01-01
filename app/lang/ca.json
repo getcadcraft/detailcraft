@@ -915,7 +915,10 @@
     "one": "{n} forat Ø{d} a {mark}.",
     "other": "{n} forats Ø{d} a {mark}."
   },
-  "sheet.holes.each": "{n} forats Ø{d} a cadascun de {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} forat Ø{d} a cadascun de {mark}.",
+    "other": "{n} forats Ø{d} a cadascun de {mark}."
+  },
   "sheet.dims-from": "Cotes des de l'inici del conjunt (l'extrem esquerre de la vista de davant).",
   "prof.source.param": "Paramètric (segons les seves dimensions)",
   "prof.source.custom": "Perfil personalitzat",
@@ -4026,12 +4029,18 @@
   "rc.lapdrag.layer.done": "{layer}: totes les barres ara es solapen amb el solapament mogut a {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} barres a {s} mm no hi caben en {length} mm (només hi caben {fit}); s'utilitza l'espaiat escrit",
   "rc.chk.setout-no-gap": "{role}{zone}: una separació lliure de {g} mm no deixa espai per a dues barres de {db} mm en {length} mm; s'utilitza l'espaiat escrit",
-  "rc.chk.setout-few": "{role}{zone}: {n} barres són menys de les {min} necessàries; s'utilitza l'espaiat escrit",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} barra és menys de les {min} necessàries; s'utilitza l'espaiat escrit",
+    "other": "{role}{zone}: {n} barres són menys de les {min} necessàries; s'utilitza l'espaiat escrit"
+  },
   "rc.chk.setout-rule": "{role}{zone}: no s'ha pogut llegir la regla de distribució; s'utilitza l'espaiat escrit",
   "rc.chk.setout-length": "{role}{zone}: no hi ha lloc per a les barres; s'utilitza l'espaiat escrit",
   "rc.chk.setout-beam-no-fit": "{role}: {n} barres a {s} mm no hi caben en {length} mm (només hi caben {fit}); es manté el nombre de barres escrit",
   "rc.chk.setout-beam-no-gap": "{role}: una separació lliure de {g} mm no deixa espai per a dues barres de {db} mm en {length} mm; es manté el nombre de barres escrit",
-  "rc.chk.setout-beam-few": "{role}: {n} barres són menys de les {min} necessàries; es manté el nombre de barres escrit",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} barra és menys de les {min} necessàries; es manté el nombre de barres escrit",
+    "other": "{role}: {n} barres són menys de les {min} necessàries; es manté el nombre de barres escrit"
+  },
   "rc.chk.setout-beam-length": "{role}: no hi ha espai per a la regla entre els estreps; es manté el nombre de barres escrit",
   "rc.chk.mesh-many": "Malla, {layer}: hi ha més fulls dels que pot contenir la disposició; la resta no es col·loca",
   "rc.chk.mesh-replaces": "Malla, {layer}: la malla substitueix les barres d'aquesta capa, per això no s'hi fan barres",
@@ -5126,7 +5135,10 @@
   "shopdwg.points": "Punts del contorn",
   "shopdwg.points.no": "Núm.",
   "shopdwg.points.r": "Radi",
-  "shopdwg.points.more": "{n} punts més: consulteu el fitxer NC o DXF.",
+  "shopdwg.points.more": {
+    "one": "{n} punt més: consulteu el fitxer NC o DXF.",
+    "other": "{n} punts més: consulteu el fitxer NC o DXF."
+  },
   "shopdwg.hole.at": "Ø{d} a X {x}, Y {y}",
   "shopdwg.area": "Àrea de la cara {area} m², aresta de tall {cut} mm",
   "shopdwg.origin": "X i Y des de la cantonada inferior esquerra del quadre de la placa.",

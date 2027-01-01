@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "Matundu {n} ya Ø{d} kwenye {mark}."
   },
-  "sheet.holes.each": "Matundu {n} ya Ø{d} kwenye kila {mark}.",
+  "sheet.holes.each": {
+    "other": "Matundu {n} ya Ø{d} kwenye kila {mark}."
+  },
   "sheet.dims-from": "Vipimo vinatokana na mwanzo wa mkusanyiko (ncha ya kushoto ya mwonekano wa mbele).",
   "prof.source.param": "Parametriki (kutoka vipimo vyake)",
   "prof.source.custom": "Wasifu maalum",
@@ -3923,8 +3925,12 @@
   "rc.chk.dap-deep": "Mkato ({dn} mm) una kina sawa na boriti ({h} mm) au zaidi.",
   "rc.chk.dap-long": "Ukingo ({ln} mm) ni mrefu mno kwa urefu wa boriti ({span} mm).",
   "rc.chk.corbel-range": "Kikoo chenye mguso wake kwenye {z} mm kiko nje ya urefu wa nguzo ({zfrom} hadi {zto} mm).",
-  "rc.chk.dap-check": "Mwisho uliokatwa {name}: {n} kati ya ukaguzi wake umeshindwa. Fungua kichupo cha Miisho iliyokatwa.",
-  "rc.chk.corbel-check": "Kikoo {name}: {n} kati ya ukaguzi wake umeshindwa. Fungua kichupo cha Vikoo.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} kati ya ukaguzi wake umeshindwa. Fungua kichupo cha Miisho iliyokatwa."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} kati ya ukaguzi wake umeshindwa. Fungua kichupo cha Vikoo."
+  },
   "rc.chk.placed-hit": "Baa {n} za kipengele kilichowekwa zinagongana na baa za kipengele chenyewe. Hazijahamishwa.",
   "rc.chk.placed-clear": "Baa za {name} ziko umbali wa {found} mm kwa uwazi; angalau {min} mm inatarajiwa.",
   "rc.chk.seat-width": "Boriti kwenye kikoo hiki ina upana wa {bw} mm; pedi ya kubebea ina upana wa {bb} mm tu.",
@@ -4070,12 +4076,16 @@
   "rc.lapdrag.layer.done": "{layer}: kila baa sasa inaingiliana, na mwingiliano umehamishwa hadi {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: baa {n} kwa {s} mm hazitoshi kwenye {length} mm ({fit} tu ndizo zinazotoshea); umbali ulioandikwa unatumika badala yake",
   "rc.chk.setout-no-gap": "{role}{zone}: pengo wazi la {g} mm haliachi nafasi ya baa mbili za {db} mm kwenye {length} mm; umbali ulioandikwa unatumika badala yake",
-  "rc.chk.setout-few": "{role}{zone}: baa {n} ni chache kuliko {min} zinazohitajika; umbali ulioandikwa unatumika badala yake",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: baa {n} ni chache kuliko {min} zinazohitajika; umbali ulioandikwa unatumika badala yake"
+  },
   "rc.chk.setout-rule": "{role}{zone}: kanuni ya kupanga haikuweza kusomwa; umbali ulioandikwa unatumika badala yake",
   "rc.chk.setout-length": "{role}{zone}: hakuna nafasi ya baa; umbali ulioandikwa unatumika badala yake",
   "rc.chk.setout-beam-no-fit": "{role}: baa {n} kwa {s} mm hazitoshi katika {length} mm (ni {fit} tu zinazotoshea); idadi uliyoandika imehifadhiwa",
   "rc.chk.setout-beam-no-gap": "{role}: pengo wazi la {g} mm halina nafasi ya baa mbili za {db} mm katika {length} mm; idadi uliyoandika imehifadhiwa",
-  "rc.chk.setout-beam-few": "{role}: baa {n} ni chache kuliko {min} zinazohitajika; idadi uliyoandika imehifadhiwa",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: baa {n} ni chache kuliko {min} zinazohitajika; idadi uliyoandika imehifadhiwa"
+  },
   "rc.chk.setout-beam-length": "{role}: hakuna nafasi ya kanuni kati ya vifungo; idadi uliyoandika imehifadhiwa",
   "rc.chk.mesh-many": "Mesh, {layer}: karatasi nyingi kuliko mpangilio unavyoweza kubeba; zilizobaki hazijawekwa",
   "rc.chk.mesh-replaces": "Mesh, {layer}: mesh inachukua nafasi ya baa za safu hii, kwa hiyo hakuna baa zinazotengenezwa hapo",
@@ -5170,7 +5180,9 @@
   "shopdwg.points": "Nukta za muhtasari",
   "shopdwg.points.no": "Na.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "Nukta {n} zaidi: angalia faili ya NC au DXF.",
+  "shopdwg.points.more": {
+    "other": "Nukta {n} zaidi: angalia faili ya NC au DXF."
+  },
   "shopdwg.hole.at": "Ø{d} kwenye X {x}, Y {y}",
   "shopdwg.area": "Eneo la uso {area} m², ukingo wa kukata {cut} mm",
   "shopdwg.origin": "X na Y kutoka kona ya chini kushoto ya kisanduku cha bamba.",

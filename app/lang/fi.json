@@ -915,7 +915,10 @@
     "one": "{n} reikä Ø{d} osassa {mark}.",
     "other": "{n} reikää Ø{d} osassa {mark}."
   },
-  "sheet.holes.each": "{n} reikää Ø{d} jokaisessa osassa {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} reikä Ø{d} jokaisessa osassa {mark}.",
+    "other": "{n} reikää Ø{d} jokaisessa osassa {mark}."
+  },
   "sheet.dims-from": "Mitat kokoonpanon alusta (etukuvan vasemmasta päästä).",
   "prof.source.param": "Parametrinen (mitoistaan)",
   "prof.source.custom": "Oma profiili",
@@ -3928,8 +3931,12 @@
   "rc.chk.dap-deep": "Lovi ({dn} mm) on yhtä syvä kuin palkki ({h} mm) tai syvempi.",
   "rc.chk.dap-long": "Nokka ({ln} mm) on liian pitkä palkin jänneväliin ({span} mm) nähden.",
   "rc.chk.corbel-range": "Konsoli, jonka tuenta on {z} mm korkeudella, on pilarin korkeuden ({zfrom}–{zto} mm) ulkopuolella.",
-  "rc.chk.dap-check": "Lovettu pää {name}: {n} sen tarkistuksista hylätään. Avaa Lovetut päät -välilehti.",
-  "rc.chk.corbel-check": "Konsoli {name}: {n} sen tarkistuksista hylätään. Avaa Konsolit-välilehti.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} sen tarkistuksista hylätään. Avaa Lovetut päät -välilehti."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} sen tarkistuksista hylätään. Avaa Konsolit-välilehti."
+  },
   "rc.chk.placed-hit": "{n} sijoitetun yksityiskohdan tanko osuu kappaleen omiin tankoihin. Niitä ei siirretä.",
   "rc.chk.placed-clear": "{name} tangot ovat vapaasti {found} mm:n päässä toisistaan; vähintään {min} mm odotetaan.",
   "rc.chk.seat-width": "Tämän konsolin palkki on {bw} mm leveä; tukilaatta on vain {bb} mm leveä.",
@@ -4076,12 +4083,18 @@
   "rc.lapdrag.layer.done": "{layer}: kaikki tangot limittyvät nyt siirretyllä limityksellä kohdassa {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} tankoa välillä {s} mm ei mahdu tilaan {length} mm (mahtuu vain {fit}); kirjoitettua väliä käytetään sen sijaan",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm:n vapaa rako ei jätä tilaa kahdelle {db} mm tangolle pituudella {length} mm; kirjoitettua väliä käytetään sen sijaan",
-  "rc.chk.setout-few": "{role}{zone}: {n} tankoa on vähemmän kuin tarvittavat {min}; kirjoitettua väliä käytetään sen sijaan",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} tanko on vähemmän kuin tarvittavat {min}; kirjoitettua väliä käytetään sen sijaan",
+    "other": "{role}{zone}: {n} tankoa on vähemmän kuin tarvittavat {min}; kirjoitettua väliä käytetään sen sijaan"
+  },
   "rc.chk.setout-rule": "{role}{zone}: jaottelusääntöä ei voitu lukea; kirjoitettua väliä käytetään sen sijaan",
   "rc.chk.setout-length": "{role}{zone}: tangoille ei ole tilaa; kirjoitettua väliä käytetään sen sijaan",
   "rc.chk.setout-beam-no-fit": "{role}: {n} tankoa välillä {s} mm eivät mahdu {length} mm:iin (mahtuu vain {fit}); kirjoitettu tankomäärä säilytetään",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm:n vapaa väli ei jätä tilaa kahdelle {db} mm tangolle {length} mm:iin; kirjoitettu tankomäärä säilytetään",
-  "rc.chk.setout-beam-few": "{role}: {n} tankoa on vähemmän kuin tarvittavat {min}; kirjoitettu tankomäärä säilytetään",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} tanko on vähemmän kuin tarvittavat {min}; kirjoitettu tankomäärä säilytetään",
+    "other": "{role}: {n} tankoa on vähemmän kuin tarvittavat {min}; kirjoitettu tankomäärä säilytetään"
+  },
   "rc.chk.setout-beam-length": "{role}: sidosten välissä ei ole tilaa säännölle; kirjoitettu tankomäärä säilytetään",
   "rc.chk.mesh-many": "Verkko, {layer}: levyjä on enemmän kuin asettelu mahtuu; loput jätetään asettamatta",
   "rc.chk.mesh-replaces": "Verkko, {layer}: verkko korvaa tämän tason tangot, joten tankoja ei tehdä siihen",
@@ -5176,7 +5189,10 @@
   "shopdwg.points": "Ääriviivan pisteet",
   "shopdwg.points.no": "Nro",
   "shopdwg.points.r": "Säde",
-  "shopdwg.points.more": "{n} pistettä lisää: katso NC- tai DXF-tiedosto.",
+  "shopdwg.points.more": {
+    "one": "{n} piste lisää: katso NC- tai DXF-tiedosto.",
+    "other": "{n} pistettä lisää: katso NC- tai DXF-tiedosto."
+  },
   "shopdwg.hole.at": "Ø{d} kohdassa X {x}, Y {y}",
   "shopdwg.area": "Pinnan ala {area} m², leikkausreuna {cut} mm",
   "shopdwg.origin": "X ja Y levyn laatikon vasemmasta alakulmasta.",

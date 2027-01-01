@@ -915,7 +915,10 @@
     "one": "{n} gat Ø{d} in {mark}.",
     "other": "{n} gaten Ø{d} in {mark}."
   },
-  "sheet.holes.each": "{n} gaten Ø{d} in elke {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} gat Ø{d} in elke {mark}.",
+    "other": "{n} gaten Ø{d} in elke {mark}."
+  },
   "sheet.dims-from": "Maten vanaf het begin van de samenstelling (het linkeruiteinde van het vooraanzicht).",
   "prof.source.param": "Parametrisch (uit de maten)",
   "prof.source.custom": "Eigen profiel",
@@ -3929,8 +3932,12 @@
   "rc.chk.dap-deep": "De inspringing ({dn} mm) is even diep als de balk ({h} mm) of dieper.",
   "rc.chk.dap-long": "De neus ({ln} mm) is te lang voor de overspanning van de balk ({span} mm).",
   "rc.chk.corbel-range": "De console met zijn oplegging op {z} mm ligt buiten de hoogte van de kolom ({zfrom} tot {zto} mm).",
-  "rc.chk.dap-check": "Uitgespaard uiteinde {name}: {n} van de controles faalt. Open het tabblad Uitgespaarde uiteinden.",
-  "rc.chk.corbel-check": "Console {name}: {n} van de controles faalt. Open het tabblad Consoles.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} van de controles faalt. Open het tabblad Uitgespaarde uiteinden."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} van de controles faalt. Open het tabblad Consoles."
+  },
   "rc.chk.placed-hit": "{n} staaf(en) van het geplaatste detail lopen in de eigen staven van het onderdeel. Ze worden niet verplaatst.",
   "rc.chk.placed-clear": "De staven van {name} staan {found} mm uit elkaar in de vrije ruimte; minstens {min} mm is verwacht.",
   "rc.chk.seat-width": "De balk op deze console is {bw} mm breed; het oplegkussen is slechts {bb} mm breed.",
@@ -4077,12 +4084,18 @@
   "rc.lapdrag.layer.done": "{layer}: elke staaf overlapt nu met de overlap verplaatst naar {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} staven op {s} mm passen niet in {length} mm (er passen er maar {fit}); de ingetypte afstand wordt gebruikt",
   "rc.chk.setout-no-gap": "{role}{zone}: een vrije opening van {g} mm laat geen ruimte voor twee staven van {db} mm in {length} mm; de ingetypte afstand wordt gebruikt",
-  "rc.chk.setout-few": "{role}{zone}: {n} staven is minder dan de {min} die nodig zijn; de ingetypte afstand wordt gebruikt",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} staaf is minder dan de {min} die nodig zijn; de ingetypte afstand wordt gebruikt",
+    "other": "{role}{zone}: {n} staven is minder dan de {min} die nodig zijn; de ingetypte afstand wordt gebruikt"
+  },
   "rc.chk.setout-rule": "{role}{zone}: de uitzetregel kon niet worden gelezen; de ingetypte afstand wordt gebruikt",
   "rc.chk.setout-length": "{role}{zone}: geen ruimte voor de staven; de ingetypte afstand wordt gebruikt",
   "rc.chk.setout-beam-no-fit": "{role}: {n} staven op {s} mm passen niet in {length} mm (er passen er slechts {fit}); het getypte aantal staven blijft behouden",
   "rc.chk.setout-beam-no-gap": "{role}: een vrije ruimte van {g} mm laat geen plaats voor twee staven van {db} mm in {length} mm; het getypte aantal staven blijft behouden",
-  "rc.chk.setout-beam-few": "{role}: {n} staven is minder dan de {min} die nodig zijn; het getypte aantal staven blijft behouden",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} staaf is minder dan de {min} die nodig zijn; het getypte aantal staven blijft behouden",
+    "other": "{role}: {n} staven is minder dan de {min} die nodig zijn; het getypte aantal staven blijft behouden"
+  },
   "rc.chk.setout-beam-length": "{role}: geen ruimte voor de regel tussen de beugels; het getypte aantal staven blijft behouden",
   "rc.chk.mesh-many": "Mesh, {layer}: meer meshplaten dan de indeling kan bevatten; de rest wordt niet gelegd",
   "rc.chk.mesh-replaces": "Mesh, {layer}: de mesh vervangt de staven van deze laag, dus worden er daar geen staven gemaakt",
@@ -5177,7 +5190,9 @@
   "shopdwg.points": "Omtrekpunten",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "{n} meer punten: zie het NC- of DXF-bestand.",
+  "shopdwg.points.more": {
+    "other": "{n} meer punten: zie het NC- of DXF-bestand."
+  },
   "shopdwg.hole.at": "Ø{d} bij X {x}, Y {y}",
   "shopdwg.area": "Vlakoppervlakte {area} m², snijrand {cut} mm",
   "shopdwg.origin": "X en Y vanaf de linkeronderhoek van de begrenzingsdoos van de plaat.",

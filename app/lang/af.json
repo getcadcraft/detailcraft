@@ -915,7 +915,10 @@
     "one": "{n} gat Ø{d} in {mark}.",
     "other": "{n} gate Ø{d} in {mark}."
   },
-  "sheet.holes.each": "{n} gate Ø{d} in elke {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} gat Ø{d} in elke {mark}.",
+    "other": "{n} gate Ø{d} in elke {mark}."
+  },
   "sheet.dims-from": "Afmetings vanaf die begin van die samestelling (die linkerkant van die vooraansig).",
   "prof.source.param": "Parametries (uit sy afmetings)",
   "prof.source.custom": "Pasgemaakte profiel",
@@ -4029,12 +4032,18 @@
   "rc.lapdrag.layer.done": "{layer}: elke staaf oorlap nou met die oorlap na {at} mm geskuif.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} stawe teen {s} mm pas nie in {length} mm nie (slegs {fit} pas); die getikte afstand word eerder gebruik",
   "rc.chk.setout-no-gap": "{role}{zone}: 'n vrye gaping van {g} mm laat geen ruimte vir twee {db} mm-stawe in {length} mm nie; die getikte afstand word eerder gebruik",
-  "rc.chk.setout-few": "{role}{zone}: {n} stawe is minder as die {min} wat nodig is; die getikte afstand word eerder gebruik",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} staaf is minder as die {min} wat nodig is; die getikte afstand word eerder gebruik",
+    "other": "{role}{zone}: {n} stawe is minder as die {min} wat nodig is; die getikte afstand word eerder gebruik"
+  },
   "rc.chk.setout-rule": "{role}{zone}: die uitlegreël kon nie gelees word nie; die getikte afstand word eerder gebruik",
   "rc.chk.setout-length": "{role}{zone}: geen ruimte vir die stawe nie; die getikte afstand word eerder gebruik",
   "rc.chk.setout-beam-no-fit": "{role}: {n} stawe by {s} mm pas nie in {length} mm nie (slegs {fit} pas); die getal stawe wat getik is, word behou",
   "rc.chk.setout-beam-no-gap": "{role}: 'n vrye opening van {g} mm laat geen ruimte vir twee stawe van {db} mm in {length} mm nie; die getal stawe wat getik is, word behou",
-  "rc.chk.setout-beam-few": "{role}: {n} stawe is minder as die {min} wat nodig is; die getal stawe wat getik is, word behou",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} staaf is minder as die {min} wat nodig is; die getal stawe wat getik is, word behou",
+    "other": "{role}: {n} stawe is minder as die {min} wat nodig is; die getal stawe wat getik is, word behou"
+  },
   "rc.chk.setout-beam-length": "{role}: geen ruimte vir die reël tussen die beugels nie; die getal stawe wat getik is, word behou",
   "rc.chk.mesh-many": "Gaas, {layer}: meer blaaie as die uitleg kan hou; die res word nie gelê nie",
   "rc.chk.mesh-replaces": "Gaas, {layer}: die gaas staan in plaas van die stawe van hierdie laag, so daar word geen stawe daar gemaak nie",
@@ -5129,7 +5138,9 @@
   "shopdwg.points": "Buitelynpunte",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "{n} meer punte: sien die NC- of DXF-lêer.",
+  "shopdwg.points.more": {
+    "other": "{n} meer punte: sien die NC- of DXF-lêer."
+  },
   "shopdwg.hole.at": "Ø{d} by X {x}, Y {y}",
   "shopdwg.area": "Oppervlakte van vlak {area} m², snykant {cut} mm",
   "shopdwg.origin": "X en Y vanaf die linkeronderhoek van die plaat se boks.",

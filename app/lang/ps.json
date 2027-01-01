@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "{n} سوري Ø{d} په {mark} کې."
   },
-  "sheet.holes.each": "{n} سوري Ø{d} په هر {mark} کې.",
+  "sheet.holes.each": {
+    "other": "{n} سوري Ø{d} په هر {mark} کې."
+  },
   "sheet.dims-from": "اندازې د اسمبلۍ له پیل څخه دي (د مخ لید کیڼ پای).",
   "prof.source.param": "پارامتریک (د هغې له اندازو)",
   "prof.source.custom": "دودیز پروفایل",
@@ -3923,8 +3925,12 @@
   "rc.chk.dap-deep": "کنډ ({dn} mm) د ګاډر ({h} mm) په اندازه یا ژور دی.",
   "rc.chk.dap-long": "غاړه ({ln} mm) د ګاډر د ځای ({span} mm) لپاره ډیره اوږده ده.",
   "rc.chk.corbel-range": "کنسول چې تکیه یې {z} mm ده، د ستون د لوړوالي ({zfrom} تر {zto} mm) څخه بهر دی.",
-  "rc.chk.dap-check": "کنډل شوی پای {name}: د هغې {n} کنترولونه ناکام دي. د کنډل شوو پایونو ټب پرانیزئ.",
-  "rc.chk.corbel-check": "کنسول {name}: د هغې {n} کنترولونه ناکام دي. د کنسولونو ټب پرانیزئ.",
+  "rc.chk.dap-check": {
+    "other": "{name}: د هغې {n} کنترولونه ناکام دي. د کنډل شوو پایونو ټب پرانیزئ."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: د هغې {n} کنترولونه ناکام دي. د کنسولونو ټب پرانیزئ."
+  },
   "rc.chk.placed-hit": "{n} میله د ځای شوي تفصیل د غړي د خپلو میلو سره ټکر کوي. دوی نه خوځول کیږي.",
   "rc.chk.placed-clear": "د {name} میلې په پاکه توګه {found} mm وتړل شوې؛ لږ تر لږه {min} mm تمه کیږي.",
   "rc.chk.seat-width": "پر دې کنسول ګاډر {bw} mm پلن دی؛ د تکیې بالښت یوازې {bb} mm پلن دی.",
@@ -4070,12 +4076,16 @@
   "rc.lapdrag.layer.done": "{layer}: اوس هرې میلې لپ په {at} mm خوځول شوی لپ لري.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} میلګې په {s} mm د {length} mm ځای کې نه ځای کېږي (یوازې {fit} ځای کېږي)؛ ټایپ شوی واټن پرځای کارول کېږي",
   "rc.chk.setout-no-gap": "{role}{zone}: د {g} mm خالي درز د {length} mm په ساحه کې د دوو {db} mm میلګو لپاره ځای نه پرېږدي؛ ټایپ شوی واټن پرځای کارول کېږي",
-  "rc.chk.setout-few": "{role}{zone}: {n} میلګې له اړین {min} څخه کمې دي؛ ټایپ شوی واټن پرځای کارول کېږي",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} میلګې له اړین {min} څخه کمې دي؛ ټایپ شوی واټن پرځای کارول کېږي"
+  },
   "rc.chk.setout-rule": "{role}{zone}: د ټاکلو قاعده نه شوه لوستل کېدای؛ ټایپ شوی واټن پرځای کارول کېږي",
   "rc.chk.setout-length": "{role}{zone}: د میلګو لپاره ځای نشته؛ ټایپ شوی واټن پرځای کارول کېږي",
   "rc.chk.setout-beam-no-fit": "{role}: {n} میلې په {s} mm د {length} mm کې نه ځای کیږي (یوازې {fit} ځای کیږي)؛ ولیکل شوې شمیره ساتل کیږي",
   "rc.chk.setout-beam-no-gap": "{role}: د {g} mm پاک واټن د {length} mm کې د دوو {db} mm میلو لپاره ځای نه پریږدي؛ ولیکل شوې شمیره ساتل کیږي",
-  "rc.chk.setout-beam-few": "{role}: {n} میلې د اړتیا وړ {min} څخه لږ دي؛ ولیکل شوې شمیره ساتل کیږي",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} میلې د اړتیا وړ {min} څخه لږ دي؛ ولیکل شوې شمیره ساتل کیږي"
+  },
   "rc.chk.setout-beam-length": "{role}: د تړونکو ترمنځ د قاعدې لپاره ځای نشته؛ ولیکل شوې شمیره ساتل کیږي",
   "rc.chk.mesh-many": "مېش، {layer}: له هغه ډېرې پاڼې چې ترتیب یې ونیسي؛ پاتې نه ایښودل کېږي",
   "rc.chk.mesh-replaces": "مېش، {layer}: مېش د دې پرت د میلګو پر ځای ولاړ دی، نو هلته میلګې نه جوړېږي",
@@ -5173,7 +5183,9 @@
   "shopdwg.points": "بهرنۍ ټکي",
   "shopdwg.points.no": "شمېره",
   "shopdwg.points.r": "شعاع",
-  "shopdwg.points.more": "{n} نور ټکي: د NC یا DXF فایل وګورئ.",
+  "shopdwg.points.more": {
+    "other": "{n} نور ټکي: د NC یا DXF فایل وګورئ."
+  },
   "shopdwg.hole.at": "Ø{d} په X {x}، Y {y}",
   "shopdwg.area": "د مخ ساحه {area} m²، د پرې کیدونکې کندې {cut} mm",
   "shopdwg.origin": "X او Y د پلېټ د بکس ښکته کیڼ کونج څخه دي.",

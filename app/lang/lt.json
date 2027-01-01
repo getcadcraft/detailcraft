@@ -984,7 +984,10 @@
     "one": "{n} skylė Ø{d} elemente {mark}.",
     "other": "{n} skylių Ø{d} elemente {mark}."
   },
-  "sheet.holes.each": "{n} skylių Ø{d} kiekviename elemente {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} skylė Ø{d} kiekviename elemente {mark}.",
+    "other": "{n} skylių Ø{d} kiekviename elemente {mark}."
+  },
   "sheet.dims-from": "Matmenys matuojami nuo surinkimo pradžios (kairiojo priekinio vaizdo galo).",
   "prof.source.param": "Parametrinis (pagal jo matmenis)",
   "prof.source.custom": "Pasirinktinis profilis",
@@ -4153,8 +4156,12 @@
   "rc.chk.dap-deep": "Įpjova ({dn} mm) yra tokia pat gili kaip sija ({h} mm) arba gilesnė.",
   "rc.chk.dap-long": "Atbraila ({ln} mm) per ilga sijos tarpatramiui ({span} mm).",
   "rc.chk.corbel-range": "Konsolė, kurios atrama yra {z} mm aukštyje, yra už kolonos aukščio ribų ({zfrom}–{zto} mm).",
-  "rc.chk.dap-check": "Įpjautas galas {name}: {n} jo patikrinimų neatitinka. Atidarykite skirtuką Įpjauti galai.",
-  "rc.chk.corbel-check": "Konsolė {name}: {n} jos patikrinimų neatitinka. Atidarykite skirtuką Konsolės.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} jo patikrinimų neatitinka. Atidarykite skirtuką Įpjauti galai."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} jos patikrinimų neatitinka. Atidarykite skirtuką Konsolės."
+  },
   "rc.chk.placed-hit": "{n} įdėtos detalės strypų susikerta su elemento paties strypais. Jie nekeliami.",
   "rc.chk.placed-clear": "{name} strypai yra {found} mm atstumu tarp šviesių angų; tikėtasi bent {min} mm.",
   "rc.chk.seat-width": "Sija šioje konsolėje yra {bw} mm pločio; atramos tarpiklis tik {bb} mm pločio.",
@@ -4302,12 +4309,16 @@
   "rc.lapdrag.layer.done": "{layer}: visi strypai dabar persidengia, persidengimas perkeltas į {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} strypai po {s} mm netelpa į {length} mm (telpa tik {fit}); vietoj to naudojamas įvestas žingsnis",
   "rc.chk.setout-no-gap": "{role}{zone}: {g} mm laisvas tarpas nepalieka vietos dviem {db} mm strypams {length} mm ilgyje; vietoj to naudojamas įvestas žingsnis",
-  "rc.chk.setout-few": "{role}{zone}: strypų {n} yra mažiau nei reikia ({min}); vietoj to naudojamas įvestas žingsnis",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: strypų {n} yra mažiau nei reikia ({min}); vietoj to naudojamas įvestas žingsnis"
+  },
   "rc.chk.setout-rule": "{role}{zone}: išdėstymo taisyklės nepavyko nuskaityti; vietoj to naudojamas įvestas žingsnis",
   "rc.chk.setout-length": "{role}{zone}: strypams vietos nėra; vietoj to naudojamas įvestas žingsnis",
   "rc.chk.setout-beam-no-fit": "{role}: {n} strypų po {s} mm netelpa į {length} mm (telpa tik {fit}); įvestas strypų skaičius paliekamas",
   "rc.chk.setout-beam-no-gap": "{role}: {g} mm laisvas tarpas nepalieka vietos dviems {db} mm strypams {length} mm; įvestas strypų skaičius paliekamas",
-  "rc.chk.setout-beam-few": "{role}: {n} strypų yra mažiau nei reikia ({min}); įvestas strypų skaičius paliekamas",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} strypų yra mažiau nei reikia ({min}); įvestas strypų skaičius paliekamas"
+  },
   "rc.chk.setout-beam-length": "{role}: tarp kilpų nėra vietos taisyklei; įvestas strypų skaičius paliekamas",
   "rc.chk.mesh-many": "Tinklas, {layer}: lakštų daugiau, nei telpa išdėstyme; likusieji nedėliojami",
   "rc.chk.mesh-replaces": "Tinklas, {layer}: tinklas pakeičia šio sluoksnio strypus, todėl čia strypai negaminami",
@@ -5419,7 +5430,10 @@
   "shopdwg.points": "Kontūro taškai",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Spindulys",
-  "shopdwg.points.more": "Dar {n} taškų: žr. NC arba DXF failą.",
+  "shopdwg.points.more": {
+    "one": "Dar {n} taškas: žr. NC arba DXF failą.",
+    "other": "Dar {n} taškų: žr. NC arba DXF failą."
+  },
   "shopdwg.hole.at": "Ø{d} ties X {x}, Y {y}",
   "shopdwg.area": "Paviršiaus plotas {area} m², pjovimo kraštas {cut} mm",
   "shopdwg.origin": "X ir Y matuojami nuo apatinio kairiojo plokštės dėžės kampo.",

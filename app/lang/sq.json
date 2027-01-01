@@ -913,7 +913,10 @@
     "one": "{n} vrimë Ø{d} në {mark}.",
     "other": "{n} vrima Ø{d} në {mark}."
   },
-  "sheet.holes.each": "{n} vrima Ø{d} në secilën {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} vrimë Ø{d} në secilën {mark}.",
+    "other": "{n} vrima Ø{d} në secilën {mark}."
+  },
   "sheet.dims-from": "Dimensionet nga fillimi i montimit (skaji i majtë i pamjes së përparme).",
   "prof.source.param": "Parametrik (nga dimensionet e tij)",
   "prof.source.custom": "Profil i personalizuar",
@@ -3925,8 +3928,14 @@
   "rc.chk.dap-deep": "Prerja ({dn} mm) është po aq e thellë sa trari ({h} mm) ose më e thellë.",
   "rc.chk.dap-long": "Buza ({ln} mm) është shumë e gjatë për deschën e trarit ({span} mm).",
   "rc.chk.corbel-range": "Konsola me mbështetjen në {z} mm është jashtë lartësisë së kolonës ({zfrom} deri {zto} mm).",
-  "rc.chk.dap-check": "Skaji me prerje {name}: {n} nga kontrollet e tij dështojnë. Hapni skedën Skajet me prerje.",
-  "rc.chk.corbel-check": "Konsola {name}: {n} nga kontrollet e saj dështojnë. Hapni skedën Konsolat.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} nga kontrollet e tij dështon. Hapni skedën Skajet me prerje.",
+    "other": "{name}: {n} nga kontrollet e tij dështojnë. Hapni skedën Skajet me prerje."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} nga kontrollet e saj dështon. Hapni skedën Konsolat.",
+    "other": "{name}: {n} nga kontrollet e saj dështojnë. Hapni skedën Konsolat."
+  },
   "rc.chk.placed-hit": "{n} shufër(a) e detajit të vendosur përplasen me shufrat e vetë elementit. Ato nuk zhvendosen.",
   "rc.chk.placed-clear": "Shufrat e {name} janë {found} mm larg njëra-tjetrës në hapësirë të lirë; pritet të paktën {min} mm.",
   "rc.chk.seat-width": "Trari në këtë konsolë është {bw} mm i gjerë; pllaka e mbështetjes është vetëm {bb} mm e gjerë.",
@@ -4072,12 +4081,16 @@
   "rc.lapdrag.layer.done": "{layer}: çdo shufër tani mbivendoset, me mbivendosjen e zhvendosur në {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} shufra me {s} mm nuk futen në {length} mm (vetëm {fit} futen); përdoret hapësira e shkruar",
   "rc.chk.setout-no-gap": "{role}{zone}: një hapësirë e lirë {g} mm nuk lë vend për dy shufra {db} mm në {length} mm; përdoret hapësira e shkruar",
-  "rc.chk.setout-few": "{role}{zone}: {n} shufra janë më pak se {min} e nevojshme; përdoret hapësira e shkruar",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} shufra janë më pak se {min} e nevojshme; përdoret hapësira e shkruar"
+  },
   "rc.chk.setout-rule": "{role}{zone}: rregulli i shpërndarjes nuk u lexua; përdoret hapësira e shkruar",
   "rc.chk.setout-length": "{role}{zone}: nuk ka vend për shufrat; përdoret hapësira e shkruar",
   "rc.chk.setout-beam-no-fit": "{role}: {n} shufra me {s} mm nuk futen në {length} mm (vetëm {fit} futen); numri i shkruar i shufrave mbahet",
   "rc.chk.setout-beam-no-gap": "{role}: një hapësirë e lirë prej {g} mm nuk lë vend për dy shufra {db} mm në {length} mm; numri i shkruar i shufrave mbahet",
-  "rc.chk.setout-beam-few": "{role}: {n} shufra janë më pak se {min} e nevojshme; numri i shkruar i shufrave mbahet",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} shufra janë më pak se {min} e nevojshme; numri i shkruar i shufrave mbahet"
+  },
   "rc.chk.setout-beam-length": "{role}: nuk ka vend për rregullin midis etrierëve; numri i shkruar i shufrave mbahet",
   "rc.chk.mesh-many": "Rrjetë, {layer}: më shumë fletë se sa mund të mbajë skema; pjesa tjetër nuk shtrohet",
   "rc.chk.mesh-replaces": "Rrjetë, {layer}: rrjeta zëvendëson shufrat e kësaj shtrese, prandaj nuk bëhen shufra këtu",
@@ -5172,7 +5185,9 @@
   "shopdwg.points": "Pikat e konturit",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Rreze",
-  "shopdwg.points.more": "{n} pika të tjera: shih skedarin NC ose DXF.",
+  "shopdwg.points.more": {
+    "other": "{n} pika të tjera: shih skedarin NC ose DXF."
+  },
   "shopdwg.hole.at": "Ø{d} te X {x}, Y {y}",
   "shopdwg.area": "Sipërfaqja e faqes {area} m², skaji i prerë {cut} mm",
   "shopdwg.origin": "X dhe Y nga qoshja e poshtme majtas e kutisë së pllakës.",

@@ -948,7 +948,9 @@
   "sheet.holes": {
     "other": "Otvory Ø{d} v {mark}: {n}."
   },
-  "sheet.holes.each": "Otvory Ø{d} v každém {mark}: {n}.",
+  "sheet.holes.each": {
+    "other": "Otvory Ø{d} v každém {mark}: {n}."
+  },
   "sheet.dims-from": "Kóty od začátku sestavy (levý konec pohledu zepředu).",
   "prof.source.param": "Parametrický (podle svých rozměrů)",
   "prof.source.custom": "Vlastní profil",
@@ -4132,12 +4134,18 @@
   "rc.lapdrag.layer.done": "{layer}: všechny pruty se nyní přeplátovávají s přeplátováním posunutým na {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} prutů po {s} mm se do {length} mm nevejde (vejde se jen {fit}); použije se zadaná rozteč",
   "rc.chk.setout-no-gap": "{role}{zone}: volná mezera {g} mm nenechá místo pro dva pruty o průměru {db} mm na {length} mm; použije se zadaná rozteč",
-  "rc.chk.setout-few": "{role}{zone}: {n} prutů je méně než potřebných {min}; použije se zadaná rozteč",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} prut je méně než potřebných {min}; použije se zadaná rozteč",
+    "other": "{role}{zone}: {n} prutů je méně než potřebných {min}; použije se zadaná rozteč"
+  },
   "rc.chk.setout-rule": "{role}{zone}: pravidlo rozmístění nebylo možné přečíst; použije se zadaná rozteč",
   "rc.chk.setout-length": "{role}{zone}: pro pruty není místo; použije se zadaná rozteč",
   "rc.chk.setout-beam-no-fit": "{role}: {n} prutů po {s} mm se nevejde do {length} mm (vejde se jen {fit}); zadaný počet prutů je zachován",
   "rc.chk.setout-beam-no-gap": "{role}: volná mezera {g} mm nenechá místo pro dva pruty o průměru {db} mm na {length} mm; zadaný počet prutů je zachován",
-  "rc.chk.setout-beam-few": "{role}: {n} prutů je méně než potřebné minimum {min}; zadaný počet prutů je zachován",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} prut je méně než potřebné minimum {min}; zadaný počet prutů je zachován",
+    "other": "{role}: {n} prutů je méně než potřebné minimum {min}; zadaný počet prutů je zachován"
+  },
   "rc.chk.setout-beam-length": "{role}: není místo pro pravidlo mezi třmínky; zadaný počet prutů je zachován",
   "rc.chk.mesh-many": "Síť, {layer}: tabulí je víc, než se do rozvržení vejde; zbytek se nepoloží",
   "rc.chk.mesh-replaces": "Síť, {layer}: síť nahrazuje pruty této vrstvy, takže se zde žádné pruty nevytvoří",
@@ -5240,7 +5248,9 @@
   "shopdwg.points": "Body obrysu",
   "shopdwg.points.no": "Č.",
   "shopdwg.points.r": "Poloměr",
-  "shopdwg.points.more": "Dalších bodů: {n}, viz soubor NC nebo DXF.",
+  "shopdwg.points.more": {
+    "other": "Dalších bodů: {n}, viz soubor NC nebo DXF."
+  },
   "shopdwg.hole.at": "Ø{d} při X {x}, Y {y}",
   "shopdwg.area": "Plocha čela {area} m², řezaná hrana {cut} mm",
   "shopdwg.origin": "X a Y od levého dolního rohu ohraničujícího boxu plechu.",

@@ -878,7 +878,9 @@
   "sheet.holes": {
     "other": "{n} lubang Ø{d} dalam {mark}."
   },
-  "sheet.holes.each": "{n} lubang Ø{d} dalam setiap {mark}.",
+  "sheet.holes.each": {
+    "other": "{n} lubang Ø{d} dalam setiap {mark}."
+  },
   "sheet.dims-from": "Dimensi dari permulaan himpunan (hujung kiri pandangan hadapan).",
   "prof.source.param": "Berparameter (daripada dimensinya)",
   "prof.source.custom": "Profil tersuai",
@@ -3814,8 +3816,12 @@
   "rc.chk.dap-deep": "Takuk ({dn} mm) sama dalam atau lebih dalam daripada rasuk ({h} mm).",
   "rc.chk.dap-long": "Bibir ({ln} mm) terlalu panjang untuk rentang rasuk ({span} mm).",
   "rc.chk.corbel-range": "Korbel dengan galasnya pada {z} mm berada di luar ketinggian tiang ({zfrom} hingga {zto} mm).",
-  "rc.chk.dap-check": "Hujung takuk {name}: {n} daripada semakannya gagal. Buka tab Hujung takuk.",
-  "rc.chk.corbel-check": "Korbel {name}: {n} daripada semakannya gagal. Buka tab Korbel.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} daripada semakannya gagal. Buka tab Hujung takuk."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} daripada semakannya gagal. Buka tab Korbel."
+  },
   "rc.chk.placed-hit": "{n} bar perincian yang diletakkan memasuki bar ahli itu sendiri. Ia tidak dialihkan.",
   "rc.chk.placed-clear": "Bar {name} berjarak {found} mm secara bersih; sekurang-kurangnya {min} mm dijangka.",
   "rc.chk.seat-width": "Rasuk pada korbel ini lebarnya {bw} mm; pad galas hanya {bb} mm lebar.",
@@ -3960,12 +3966,16 @@
   "rc.lapdrag.layer.done": "{layer}: setiap bar kini bersambat dengan sambatan dialihkan ke {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} bar pada {s} mm tidak muat dalam {length} mm (hanya {fit} muat); jarak yang ditaip digunakan sebagai gantinya",
   "rc.chk.setout-no-gap": "{role}{zone}: jurang lapang {g} mm tidak memberi ruang untuk dua bar {db} mm dalam {length} mm; jarak yang ditaip digunakan sebagai gantinya",
-  "rc.chk.setout-few": "{role}{zone}: {n} bar kurang daripada {min} yang diperlukan; jarak yang ditaip digunakan sebagai gantinya",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} bar kurang daripada {min} yang diperlukan; jarak yang ditaip digunakan sebagai gantinya"
+  },
   "rc.chk.setout-rule": "{role}{zone}: peraturan penetapan tidak dapat dibaca; jarak yang ditaip digunakan sebagai gantinya",
   "rc.chk.setout-length": "{role}{zone}: tiada ruang untuk bar; jarak yang ditaip digunakan sebagai gantinya",
   "rc.chk.setout-beam-no-fit": "{role}: {n} bar pada {s} mm tidak muat dalam {length} mm (hanya {fit} muat); bilangan bar yang ditaip dikekalkan",
   "rc.chk.setout-beam-no-gap": "{role}: jurang bersih {g} mm tidak memberi ruang untuk dua bar {db} mm dalam {length} mm; bilangan bar yang ditaip dikekalkan",
-  "rc.chk.setout-beam-few": "{role}: {n} bar kurang daripada {min} yang diperlukan; bilangan bar yang ditaip dikekalkan",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} bar kurang daripada {min} yang diperlukan; bilangan bar yang ditaip dikekalkan"
+  },
   "rc.chk.setout-beam-length": "{role}: tiada ruang untuk peraturan antara sengkang; bilangan bar yang ditaip dikekalkan",
   "rc.chk.mesh-many": "Jaringan, {layer}: lebih banyak helaian daripada yang dapat dimuatkan oleh susun atur; selebihnya tidak diletakkan",
   "rc.chk.mesh-replaces": "Jaringan, {layer}: jaringan menggantikan bar bagi lapisan ini, jadi tiada bar dibuat di sana",
@@ -5052,7 +5062,9 @@
   "shopdwg.points": "Titik garis luar",
   "shopdwg.points.no": "Bil.",
   "shopdwg.points.r": "Jejari",
-  "shopdwg.points.more": "{n} lagi titik: lihat fail NC atau DXF.",
+  "shopdwg.points.more": {
+    "other": "{n} lagi titik: lihat fail NC atau DXF."
+  },
   "shopdwg.hole.at": "Ø{d} di X {x}, Y {y}",
   "shopdwg.area": "Luas muka {area} m², tepi potong {cut} mm",
   "shopdwg.origin": "X dan Y dari bucu kiri bawah kotak plat.",

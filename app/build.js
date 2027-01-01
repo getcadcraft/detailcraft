@@ -353,11 +353,11 @@ export function build(state, opts = {}) {
         : p.profile.mass * cutLength(p) / 1000;        // gross: holes and copes are not deducted; a rolled part by its developed length
     }
     for (const h of p.holes) if (h.x < -0.5 || h.x > p.length + 0.5) problems.push({ ref: p.member || p.conn || p.stair, text: t('build.err.hole-off', { part: partCalled(p) }) });
-    if (p.member && p.holes.some((h) => !h.conn && missesSteel(p.profile, h))) problems.push({ ref: p.member, text: t('build.err.hole-face', { part: p.role + ' ' + (p.name || ''), profile: p.profileName }) });
+    if (p.member && p.holes.some((h) => !h.conn && missesSteel(p.profile, h))) problems.push({ ref: p.member, text: t('build.err.hole-face', { part: partCalled(p), profile: p.profileName }) });
     // typed there: no drawing or file is made of the part; put there by a connection or a stair: made, and listed (on-steel.js)
     const off = offSteel(p).filter((h) => h.x >= -0.5 && h.x <= p.length + 0.5), unfit = unfitCopes(p);   // a hole whose middle is past an end is named above
     for (const [list, key] of [[off, 'build.err.hole-steel'], [unfit, 'build.err.cope-fit']]) {
-      for (const own of [false, true]) if (list.some((x) => typed(p, x) !== own)) problems.push({ ref: p.member || p.conn || p.stair, text: t(key + (own ? '-own' : ''), { part: p.role + ' ' + (p.name || '') }) });
+      for (const own of [false, true]) if (list.some((x) => typed(p, x) !== own)) problems.push({ ref: p.member || p.conn || p.stair, text: t(key + (own ? '-own' : ''), { part: partCalled(p) }) });
     }
   }
   const footSeen = cache ? new Map() : null;

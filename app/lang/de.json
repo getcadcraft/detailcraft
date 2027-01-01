@@ -915,7 +915,10 @@
     "one": "{n} Bohrung Ø{d} in {mark}.",
     "other": "{n} Bohrungen Ø{d} in {mark}."
   },
-  "sheet.holes.each": "{n} Bohrungen Ø{d} in jeder {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} Bohrung Ø{d} in jeder {mark}.",
+    "other": "{n} Bohrungen Ø{d} in jeder {mark}."
+  },
   "sheet.dims-from": "Maße ab Anfang der Baugruppe (linkes Ende der Vorderansicht).",
   "prof.source.param": "Parametrisch (aus seinen Maßen)",
   "prof.source.custom": "Eigenes Profil",
@@ -4026,12 +4029,18 @@
   "rc.lapdrag.layer.done": "{layer}: Alle Stäbe übergreifen jetzt mit der auf {at} mm verschobenen Übergreifung.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} Stäbe bei {s} mm passen nicht in {length} mm (nur {fit} passen); stattdessen wird der eingegebene Abstand verwendet",
   "rc.chk.setout-no-gap": "{role}{zone}: ein lichter Abstand von {g} mm lässt keinen Platz für zwei Stäbe mit {db} mm in {length} mm; stattdessen wird der eingegebene Abstand verwendet",
-  "rc.chk.setout-few": "{role}{zone}: {n} Stäbe sind weniger als die benötigten {min}; stattdessen wird der eingegebene Abstand verwendet",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} Stab ist weniger als die benötigten {min}; stattdessen wird der eingegebene Abstand verwendet",
+    "other": "{role}{zone}: {n} Stäbe sind weniger als die benötigten {min}; stattdessen wird der eingegebene Abstand verwendet"
+  },
   "rc.chk.setout-rule": "{role}{zone}: die Einteilungsregel konnte nicht gelesen werden; stattdessen wird der eingegebene Abstand verwendet",
   "rc.chk.setout-length": "{role}{zone}: kein Platz für die Stäbe; stattdessen wird der eingegebene Abstand verwendet",
   "rc.chk.setout-beam-no-fit": "{role}: {n} Stäbe im Abstand {s} mm passen nicht in {length} mm (nur {fit} passen); die eingegebene Stabanzahl bleibt erhalten",
   "rc.chk.setout-beam-no-gap": "{role}: ein lichter Abstand von {g} mm lässt keinen Platz für zwei Stäbe mit {db} mm in {length} mm; die eingegebene Stabanzahl bleibt erhalten",
-  "rc.chk.setout-beam-few": "{role}: {n} Stäbe sind weniger als die nötigen {min}; die eingegebene Stabanzahl bleibt erhalten",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} Stab ist weniger als die nötigen {min}; die eingegebene Stabanzahl bleibt erhalten",
+    "other": "{role}: {n} Stäbe sind weniger als die nötigen {min}; die eingegebene Stabanzahl bleibt erhalten"
+  },
   "rc.chk.setout-beam-length": "{role}: kein Platz für die Regel zwischen den Bügeln; die eingegebene Stabanzahl bleibt erhalten",
   "rc.chk.mesh-many": "Matte, {layer}: mehr Matten, als die Anordnung fassen kann; die übrigen werden nicht verlegt",
   "rc.chk.mesh-replaces": "Matte, {layer}: die Matte ersetzt die Stäbe dieser Lage, daher werden dort keine Stäbe erzeugt",
@@ -5126,7 +5135,10 @@
   "shopdwg.points": "Umrisspunkte",
   "shopdwg.points.no": "Nr.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "{n} weitere Punkte: siehe NC- oder DXF-Datei.",
+  "shopdwg.points.more": {
+    "one": "{n} weiterer Punkt: siehe NC- oder DXF-Datei.",
+    "other": "{n} weitere Punkte: siehe NC- oder DXF-Datei."
+  },
   "shopdwg.hole.at": "Ø{d} bei X {x}, Y {y}",
   "shopdwg.area": "Stirnfläche {area} m², Schnittkante {cut} mm",
   "shopdwg.origin": "X und Y ab der unteren linken Ecke des Begrenzungsrechtecks der Platte.",

@@ -949,7 +949,10 @@
     "one": "חור אחד Ø{d} ב-{mark}.",
     "other": "{n} חורים Ø{d} ב-{mark}."
   },
-  "sheet.holes.each": "{n} חורים Ø{d} בכל {mark}.",
+  "sheet.holes.each": {
+    "one": "חור אחד Ø{d} בכל {mark}.",
+    "other": "{n} חורים Ø{d} בכל {mark}."
+  },
   "sheet.dims-from": "המידות נמדדות מתחילת ההרכבה (הקצה השמאלי של מבט החזית).",
   "prof.source.param": "פרמטרי (לפי מידותיו)",
   "prof.source.custom": "פרופיל מותאם אישית",
@@ -4046,8 +4049,14 @@
   "rc.chk.dap-deep": "החיתוך ({dn} mm) שווה לגובה הקורה ({h} mm) או עמוק ממנו.",
   "rc.chk.dap-long": "השפה ({ln} mm) ארוכה מדי לגבי מרחק הקורה ({span} mm).",
   "rc.chk.corbel-range": "הזיז שההישענות שלו ב-{z} mm נמצא מחוץ לגובה העמוד ({zfrom} עד {zto} mm).",
-  "rc.chk.dap-check": "קצה מדורג {name}: {n} מהבדיקות שלו נכשלות. פתחו את הלשונית קצוות מדורגים.",
-  "rc.chk.corbel-check": "זיז {name}: {n} מהבדיקות שלו נכשלות. פתחו את הלשונית זיזים.",
+  "rc.chk.dap-check": {
+    "one": "{name}: אחת מהבדיקות שלו נכשלת. פתחו את הלשונית קצוות מדורגים.",
+    "other": "{name}: {n} מהבדיקות שלו נכשלות. פתחו את הלשונית קצוות מדורגים."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: אחת מהבדיקות שלו נכשלת. פתחו את הלשונית זיזים.",
+    "other": "{name}: {n} מהבדיקות שלו נכשלות. פתחו את הלשונית זיזים."
+  },
   "rc.chk.placed-hit": "{n} מוט(ות) של הפרט שהונח נתקלים במוטות של האלמנט עצמו. הם לא זזים.",
   "rc.chk.placed-clear": "המוטות של {name} במרחק {found} mm זה מזה בין הפנים; נדרשים לפחות {min} mm.",
   "rc.chk.seat-width": "הקורה על הזיז הזה רחבה {bw} mm; לוח ההישענות רחב רק {bb} mm.",
@@ -4194,12 +4203,16 @@
   "rc.lapdrag.layer.done": "{layer}: כל המוטות חופפים כעת עם החפיפה שהוזזה ל-{at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} מוטות במרווח {s} mm אינם נכנסים ב-{length} mm (נכנסים רק {fit}); במקום זה נעשה שימוש במרווח שהוקלד",
   "rc.chk.setout-no-gap": "{role}{zone}: מרווח נקי של {g} mm אינו משאיר מקום לשני מוטות בקוטר {db} mm ב-{length} mm; במקום זה נעשה שימוש במרווח שהוקלד",
-  "rc.chk.setout-few": "{role}{zone}: {n} מוטות הם פחות מה-{min} הנדרשים; במקום זה נעשה שימוש במרווח שהוקלד",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} מוטות הם פחות מה-{min} הנדרשים; במקום זה נעשה שימוש במרווח שהוקלד"
+  },
   "rc.chk.setout-rule": "{role}{zone}: לא ניתן היה לקרוא את כלל הפיזור; במקום זה נעשה שימוש במרווח שהוקלד",
   "rc.chk.setout-length": "{role}{zone}: אין מקום למוטות; במקום זה נעשה שימוש במרווח שהוקלד",
   "rc.chk.setout-beam-no-fit": "{role}: {n} מוטות במרווח {s} mm לא נכנסים ב-{length} mm (נכנסים רק {fit}); מספר המוטות שהוקלד נשמר",
   "rc.chk.setout-beam-no-gap": "{role}: רווח פנוי של {g} mm לא משאיר מקום לשני מוטות של {db} mm ב-{length} mm; מספר המוטות שהוקלד נשמר",
-  "rc.chk.setout-beam-few": "{role}: {n} מוטות זה פחות מ-{min} הנדרשים; מספר המוטות שהוקלד נשמר",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} מוטות זה פחות מ-{min} הנדרשים; מספר המוטות שהוקלד נשמר"
+  },
   "rc.chk.setout-beam-length": "{role}: אין מקום לכלל בין הענפים; מספר המוטות שהוקלד נשמר",
   "rc.chk.mesh-many": "רשת, {layer}: יותר יריעות ממה שהפריסה יכולה להכיל; השאר לא הונחו",
   "rc.chk.mesh-replaces": "רשת, {layer}: הרשת מחליפה את המוטות של שכבה זו, ולכן לא נוצרים בה מוטות",
@@ -5302,7 +5315,9 @@
   "shopdwg.points": "נקודות מתאר",
   "shopdwg.points.no": "מס'",
   "shopdwg.points.r": "רדיוס",
-  "shopdwg.points.more": "עוד {n} נקודות: ראו את קובץ ה-NC או ה-DXF.",
+  "shopdwg.points.more": {
+    "other": "עוד {n} נקודות: ראו את קובץ ה-NC או ה-DXF."
+  },
   "shopdwg.hole.at": "Ø{d} ב-X {x}, Y {y}",
   "shopdwg.area": "שטח פנים {area} m², קצה חיתוך {cut} mm",
   "shopdwg.origin": "X ו-Y מפינה שמאל-תחתונה של תיבת הפלטה.",

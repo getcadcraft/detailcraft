@@ -918,7 +918,10 @@
     "one": "{n} furo Ø{d} em {mark}.",
     "other": "{n} furos Ø{d} em {mark}."
   },
-  "sheet.holes.each": "{n} furos Ø{d} em cada {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} furo Ø{d} em cada {mark}.",
+    "other": "{n} furos Ø{d} em cada {mark}."
+  },
   "sheet.dims-from": "Cotas a partir do início da montagem (a extremidade esquerda da vista frontal).",
   "prof.source.param": "Paramétrico (a partir das dimensões)",
   "prof.source.custom": "Perfil personalizado",
@@ -3937,8 +3940,14 @@
   "rc.chk.dap-deep": "O entalhe ({dn} mm) tem a mesma altura da viga ({h} mm) ou mais.",
   "rc.chk.dap-long": "O dente ({ln} mm) é longo demais para o vão da viga ({span} mm).",
   "rc.chk.corbel-range": "O consolo com apoio em {z} mm está fora da altura do pilar ({zfrom} a {zto} mm).",
-  "rc.chk.dap-check": "Extremidade entalhada {name}: {n} de suas verificações não atende(m). Abra a guia Extremidades entalhadas.",
-  "rc.chk.corbel-check": "Consolo {name}: {n} de suas verificações não atende(m). Abra a guia Consolos.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} de suas verificações não atende. Abra a guia Extremidades entalhadas.",
+    "other": "{name}: {n} de suas verificações não atendem. Abra a guia Extremidades entalhadas."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} de suas verificações não atende. Abra a guia Consolos.",
+    "other": "{name}: {n} de suas verificações não atendem. Abra a guia Consolos."
+  },
   "rc.chk.placed-hit": "{n} barra(s) do detalhe posicionado encontra(m) as barras do próprio elemento. Elas não são movidas.",
   "rc.chk.placed-clear": "As barras de {name} estão a {found} mm de distância livre; é esperado pelo menos {min} mm.",
   "rc.chk.seat-width": "A viga deste consolo tem {bw} mm de largura; a chapa de apoio tem apenas {bb} mm.",
@@ -4085,12 +4094,18 @@
   "rc.lapdrag.layer.done": "{layer}: todas as barras agora transpassam com o transpasse movido para {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} barras a {s} mm não cabem em {length} mm (só cabem {fit}); o espaçamento digitado é usado no lugar",
   "rc.chk.setout-no-gap": "{role}{zone}: um vão livre de {g} mm não deixa espaço para duas barras de {db} mm em {length} mm; o espaçamento digitado é usado no lugar",
-  "rc.chk.setout-few": "{role}{zone}: {n} barras é menos que as {min} necessárias; o espaçamento digitado é usado no lugar",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} barra é menos que as {min} necessárias; o espaçamento digitado é usado no lugar",
+    "other": "{role}{zone}: {n} barras é menos que as {min} necessárias; o espaçamento digitado é usado no lugar"
+  },
   "rc.chk.setout-rule": "{role}{zone}: a regra de distribuição não pôde ser lida; o espaçamento digitado é usado no lugar",
   "rc.chk.setout-length": "{role}{zone}: não há espaço para as barras; o espaçamento digitado é usado no lugar",
   "rc.chk.setout-beam-no-fit": "{role}: {n} barras a {s} mm não cabem em {length} mm (só cabem {fit}); a quantidade digitada de barras foi mantida",
   "rc.chk.setout-beam-no-gap": "{role}: uma folga livre de {g} mm não deixa espaço para duas barras de {db} mm em {length} mm; a quantidade digitada de barras foi mantida",
-  "rc.chk.setout-beam-few": "{role}: {n} barras são menos que as {min} necessárias; a quantidade digitada de barras foi mantida",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} barra é menos que as {min} necessárias; a quantidade digitada de barras foi mantida",
+    "other": "{role}: {n} barras são menos que as {min} necessárias; a quantidade digitada de barras foi mantida"
+  },
   "rc.chk.setout-beam-length": "{role}: não há espaço para a regra entre os estribos; a quantidade digitada de barras foi mantida",
   "rc.chk.mesh-many": "Malha, {layer}: há mais folhas do que o arranjo comporta; as restantes não são colocadas",
   "rc.chk.mesh-replaces": "Malha, {layer}: a malha substitui as barras desta camada, por isso nenhuma barra é feita aqui",
@@ -5186,7 +5201,10 @@
   "shopdwg.points": "Pontos do contorno",
   "shopdwg.points.no": "Nº",
   "shopdwg.points.r": "Raio",
-  "shopdwg.points.more": "Mais {n} pontos: veja o arquivo NC ou DXF.",
+  "shopdwg.points.more": {
+    "one": "Mais {n} ponto: veja o arquivo NC ou DXF.",
+    "other": "Mais {n} pontos: veja o arquivo NC ou DXF."
+  },
   "shopdwg.hole.at": "Ø{d} em X {x}, Y {y}",
   "shopdwg.area": "Área da face {area} m², aresta de corte {cut} mm",
   "shopdwg.origin": "X e Y a partir do canto inferior esquerdo da caixa da chapa.",

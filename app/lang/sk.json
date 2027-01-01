@@ -946,7 +946,10 @@
     "one": "{n} otvor Ø{d} v {mark}.",
     "other": "{n} otvorov Ø{d} v {mark}."
   },
-  "sheet.holes.each": "{n} otvorov Ø{d} v každom {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} otvor Ø{d} v každom {mark}.",
+    "other": "{n} otvorov Ø{d} v každom {mark}."
+  },
   "sheet.dims-from": "Kóty od začiatku zostavy (ľavý koniec pohľadu spredu).",
   "prof.source.param": "Parametrický (z jeho rozmerov)",
   "prof.source.custom": "Vlastný profil",
@@ -4034,8 +4037,12 @@
   "rc.chk.dap-deep": "Zárez ({dn} mm) je rovnako hlboký ako nosník ({h} mm) alebo hlbší.",
   "rc.chk.dap-long": "Päta ({ln} mm) je príliš dlhá pre rozpätie nosníka ({span} mm).",
   "rc.chk.corbel-range": "Konzola s uložením vo výške {z} mm je mimo výšky stĺpa ({zfrom} až {zto} mm).",
-  "rc.chk.dap-check": "Zárez na konci {name}: {n} z jeho kontrol nevyhovuje. Otvorte kartu Zárezy na koncoch.",
-  "rc.chk.corbel-check": "Konzola {name}: {n} z jej kontrol nevyhovuje. Otvorte kartu Konzoly.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} z jeho kontrol nevyhovuje. Otvorte kartu Zárezy na koncoch."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} z jej kontrol nevyhovuje. Otvorte kartu Konzoly."
+  },
   "rc.chk.placed-hit": "{n} výstuží umiestneného detailu zasahuje do vlastných výstuží prvku. Neboli presunuté.",
   "rc.chk.placed-clear": "Výstuže prvku {name} sú vo svetle {found} mm od seba; očakáva sa aspoň {min} mm.",
   "rc.chk.seat-width": "Nosník na tejto konzole je {bw} mm široký; uložiaca podložka má len {bb} mm.",
@@ -4182,12 +4189,16 @@
   "rc.lapdrag.layer.done": "{layer}: všetky výstuže sa teraz prekladajú s preložkou presunutou na {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} prútov po {s} mm sa nezmestí do {length} mm (zmestí sa len {fit}); namiesto toho sa použije zadaný rozstup",
   "rc.chk.setout-no-gap": "{role}{zone}: voľná medzera {g} mm nenechá miesto pre dva prúty s priemerom {db} mm na {length} mm; namiesto toho sa použije zadaný rozstup",
-  "rc.chk.setout-few": "{role}{zone}: počet prútov {n} je menej než potrebné minimum {min}; namiesto toho sa použije zadaný rozstup",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: počet prútov {n} je menej než potrebné minimum {min}; namiesto toho sa použije zadaný rozstup"
+  },
   "rc.chk.setout-rule": "{role}{zone}: pravidlo rozmiestnenia sa nepodarilo prečítať; namiesto toho sa použije zadaný rozstup",
   "rc.chk.setout-length": "{role}{zone}: pre prúty nie je miesto; namiesto toho sa použije zadaný rozstup",
   "rc.chk.setout-beam-no-fit": "{role}: {n} výstuží po {s} mm sa nezmestí do {length} mm (zmestia sa iba {fit}); zadaný počet výstuží je zachovaný",
   "rc.chk.setout-beam-no-gap": "{role}: voľná medzera {g} mm nenechá miesto pre dve výstuže {db} mm na {length} mm; zadaný počet výstuží je zachovaný",
-  "rc.chk.setout-beam-few": "{role}: {n} výstuží je menej ako potrebných {min}; zadaný počet výstuží je zachovaný",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} výstuží je menej ako potrebných {min}; zadaný počet výstuží je zachovaný"
+  },
   "rc.chk.setout-beam-length": "{role}: nie je miesto pre pravidlo medzi strmeňmi; zadaný počet výstuží je zachovaný",
   "rc.chk.mesh-many": "Sieť, {layer}: viac plátov, než sa zmestí do rozloženia; zvyšok sa nekladie",
   "rc.chk.mesh-replaces": "Sieť, {layer}: sieť nahrádza prúty tejto vrstvy, takže tu nevzniknú žiadne prúty",
@@ -5290,7 +5301,9 @@
   "shopdwg.points": "Body obrysu",
   "shopdwg.points.no": "Č.",
   "shopdwg.points.r": "Polomer",
-  "shopdwg.points.more": "Ďalšie body ({n}): pozrite si súbor NC alebo DXF.",
+  "shopdwg.points.more": {
+    "other": "Ďalšie body ({n}): pozrite si súbor NC alebo DXF."
+  },
   "shopdwg.hole.at": "Ø{d} pri X {x}, Y {y}",
   "shopdwg.area": "Plocha čela {area} m², rezaná hrana {cut} mm",
   "shopdwg.origin": "X a Y od ľavého dolného rohu rámu plechu.",

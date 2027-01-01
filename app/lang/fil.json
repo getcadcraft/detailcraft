@@ -913,7 +913,9 @@
   "sheet.holes": {
     "other": "{n} butas na Ø{d} sa {mark}."
   },
-  "sheet.holes.each": "{n} butas na Ø{d} sa bawat {mark}.",
+  "sheet.holes.each": {
+    "other": "{n} butas na Ø{d} sa bawat {mark}."
+  },
   "sheet.dims-from": "Mga dimensyon mula sa simula ng assembly (ang kaliwang dulo ng front view).",
   "prof.source.param": "Parametric (mula sa mga dimensyon nito)",
   "prof.source.custom": "Custom profile",
@@ -3928,8 +3930,12 @@
   "rc.chk.dap-deep": "Ang notch ({dn} mm) ay kasing lalim ng beam ({h} mm) o mas malalim.",
   "rc.chk.dap-long": "Masyadong mahaba ang nib ({ln} mm) para sa span ng beam ({span} mm).",
   "rc.chk.corbel-range": "Ang corbel na may bearing sa {z} mm ay nasa labas ng taas ng column ({zfrom} hanggang {zto} mm).",
-  "rc.chk.dap-check": "Dapped end {name}: {n} sa mga check nito ang bigo. Buksan ang tab na Dapped ends.",
-  "rc.chk.corbel-check": "Corbel {name}: {n} sa mga check nito ang bigo. Buksan ang tab na Corbels.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} sa mga check nito ang bigo. Buksan ang tab na Dapped ends."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} sa mga check nito ang bigo. Buksan ang tab na Corbels."
+  },
   "rc.chk.placed-hit": "{n} bar ng nailagay na detalye ang tumatama sa sariling bar ng member. Hindi ito inilipat.",
   "rc.chk.placed-clear": "Ang mga bar ng {name} ay {found} mm ang layo sa isa’t isa sa malinaw na espasyo; inaasahan ang hindi bababa sa {min} mm.",
   "rc.chk.seat-width": "Ang beam sa corbel na ito ay {bw} mm ang lapad; {bb} mm lang ang lapad ng bearing pad.",
@@ -4075,12 +4081,16 @@
   "rc.lapdrag.layer.done": "{layer}: bawat bar ay may lap na ngayon na inilipat sa {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: ang {n} bar sa {s} mm ay hindi kasya sa {length} mm (kasya lang ang {fit}); ang tinype na agwat ang ginamit",
   "rc.chk.setout-no-gap": "{role}{zone}: ang malinaw na puwang na {g} mm ay walang iniiwang lugar para sa dalawang bar na {db} mm sa {length} mm; ang tinype na agwat ang ginamit",
-  "rc.chk.setout-few": "{role}{zone}: ang {n} bar ay mas kaunti sa kailangang {min}; ang tinype na agwat ang ginamit",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: ang {n} bar ay mas kaunti sa kailangang {min}; ang tinype na agwat ang ginamit"
+  },
   "rc.chk.setout-rule": "{role}{zone}: hindi mabasa ang set-out rule; ang tinype na agwat ang ginamit",
   "rc.chk.setout-length": "{role}{zone}: walang lugar para sa mga bar; ang tinype na agwat ang ginamit",
   "rc.chk.setout-beam-no-fit": "{role}: ang {n} bar sa {s} mm ay hindi kasya sa {length} mm ({fit} lang ang kasya); pinananatili ang tinype na bilang ng bar",
   "rc.chk.setout-beam-no-gap": "{role}: ang malinaw na puwang na {g} mm ay walang espasyo para sa dalawang {db} mm na bar sa {length} mm; pinananatili ang tinype na bilang ng bar",
-  "rc.chk.setout-beam-few": "{role}: ang {n} bar ay kulang sa {min} na kailangan; pinananatili ang tinype na bilang ng bar",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: ang {n} bar ay kulang sa {min} na kailangan; pinananatili ang tinype na bilang ng bar"
+  },
   "rc.chk.setout-beam-length": "{role}: walang espasyo para sa rule sa pagitan ng stirrup; pinananatili ang tinype na bilang ng bar",
   "rc.chk.mesh-many": "Mesh, {layer}: mas maraming sheet kaysa kayang ilagay ng layout; ang natira ay hindi nailatag",
   "rc.chk.mesh-replaces": "Mesh, {layer}: ang mesh ang pumapalit sa mga bar ng layer na ito, kaya walang bar na ginawa roon",
@@ -5176,7 +5186,9 @@
   "shopdwg.points": "Mga punto ng outline",
   "shopdwg.points.no": "Blg.",
   "shopdwg.points.r": "Radius",
-  "shopdwg.points.more": "{n} pang punto: tingnan ang NC o DXF file.",
+  "shopdwg.points.more": {
+    "other": "{n} pang punto: tingnan ang NC o DXF file."
+  },
   "shopdwg.hole.at": "Ø{d} sa X {x}, Y {y}",
   "shopdwg.area": "Lawak ng mukha {area} m², cut edge {cut} mm",
   "shopdwg.origin": "X at Y mula sa kaliwang ibabang sulok ng kahon ng plato.",

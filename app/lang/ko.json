@@ -878,7 +878,9 @@
   "sheet.holes": {
     "other": "{mark}에 구멍 Ø{d} {n}개."
   },
-  "sheet.holes.each": "각 {mark}에 구멍 Ø{d} {n}개.",
+  "sheet.holes.each": {
+    "other": "각 {mark}에 구멍 Ø{d} {n}개."
+  },
   "sheet.dims-from": "치수는 조립품의 시작점(정면도 왼쪽 끝)에서 잽니다.",
   "prof.source.param": "매개변수형 (치수에서 생성)",
   "prof.source.custom": "사용자 단면",
@@ -3812,8 +3814,12 @@
   "rc.chk.dap-deep": "턱({dn} mm)이 보({h} mm)와 같거나 더 깊습니다.",
   "rc.chk.dap-long": "턱({ln} mm)이 보 스팬({span} mm)에 비해 너무 깁니다.",
   "rc.chk.corbel-range": "지압면이 {z} mm 높이에 있는 코벨이 기둥 높이({zfrom}~{zto} mm) 범위를 벗어났습니다.",
-  "rc.chk.dap-check": "단차 끝단 {name}: 검토 항목 {n}개가 실패했습니다. 단차 끝단 탭을 여십시오.",
-  "rc.chk.corbel-check": "코벨 {name}: 검토 항목 {n}개가 실패했습니다. 코벨 탭을 여십시오.",
+  "rc.chk.dap-check": {
+    "other": "{name}: 검토 항목 {n}개가 실패했습니다. 단차 끝단 탭을 여십시오."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: 검토 항목 {n}개가 실패했습니다. 코벨 탭을 여십시오."
+  },
   "rc.chk.placed-hit": "배치된 상세의 철근 {n}개가 부재 자체 철근과 겹칩니다. 위치는 옮기지 않았습니다.",
   "rc.chk.placed-clear": "{name}의 철근 순간격은 {found} mm입니다. 최소 {min} mm 이상이어야 합니다.",
   "rc.chk.seat-width": "이 코벨 위 보의 폭은 {bw} mm, 지압 패드는 {bb} mm뿐입니다.",
@@ -3958,12 +3964,16 @@
   "rc.lapdrag.layer.done": "{layer}: 모든 철근의 이음을 {at} mm로 옮겼습니다.",
   "rc.chk.setout-no-fit": "{role}{zone}: 간격 {s} mm의 철근 {n}개가 {length} mm에 들어가지 않음(들어갈 수 있는 개수 {fit}개). 입력한 간격을 대신 사용",
   "rc.chk.setout-no-gap": "{role}{zone}: 순간격 {g} mm로는 {length} mm 안에 지름 {db} mm 철근 두 개를 넣을 공간이 없음. 입력한 간격을 대신 사용",
-  "rc.chk.setout-few": "{role}{zone}: 철근 {n}개는 필요한 {min}개보다 적음. 입력한 간격을 대신 사용",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: 철근 {n}개는 필요한 {min}개보다 적음. 입력한 간격을 대신 사용"
+  },
   "rc.chk.setout-rule": "{role}{zone}: 배치 기준을 읽을 수 없음. 입력한 간격을 대신 사용",
   "rc.chk.setout-length": "{role}{zone}: 철근을 넣을 공간이 없음. 입력한 간격을 대신 사용",
   "rc.chk.setout-beam-no-fit": "{role}: 간격 {s} mm의 철근 {n}개가 {length} mm에 들어가지 않습니다 (최대 {fit}개만 들어감). 입력한 철근 개수를 유지합니다.",
   "rc.chk.setout-beam-no-gap": "{role}: 간격 {g} mm로는 {length} mm 안에 {db} mm 철근 두 개를 넣을 공간이 없습니다. 입력한 철근 개수를 유지합니다.",
-  "rc.chk.setout-beam-few": "{role}: 철근 {n}개는 필요한 {min}개보다 적습니다. 입력한 철근 개수를 유지합니다.",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: 철근 {n}개는 필요한 {min}개보다 적습니다. 입력한 철근 개수를 유지합니다."
+  },
   "rc.chk.setout-beam-length": "{role}: 스터럽 사이에 규칙을 적용할 공간이 없습니다. 입력한 철근 개수를 유지합니다.",
   "rc.chk.mesh-many": "메시, {layer}: 배치 가능한 수보다 많은 시트가 있어 나머지는 배치하지 않음",
   "rc.chk.mesh-replaces": "메시, {layer}: 메시가 이 층의 철근을 대신하므로 이 층에는 철근을 만들지 않음",
@@ -5050,7 +5060,9 @@
   "shopdwg.points": "외곽선 점",
   "shopdwg.points.no": "번호",
   "shopdwg.points.r": "반지름",
-  "shopdwg.points.more": "점 {n}개 더: NC 또는 DXF 파일을 참고하십시오.",
+  "shopdwg.points.more": {
+    "other": "점 {n}개 더: NC 또는 DXF 파일을 참고하십시오."
+  },
   "shopdwg.hole.at": "Ø{d}, X {x}, Y {y}",
   "shopdwg.area": "면적 {area} m², 절단 모서리 {cut} mm",
   "shopdwg.origin": "X, Y 기준은 플레이트 상자의 왼쪽 아래 모서리입니다.",

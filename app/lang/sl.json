@@ -981,7 +981,9 @@
   "sheet.holes": {
     "other": "Izvrtine: {n} × Ø{d} v {mark}."
   },
-  "sheet.holes.each": "Izvrtine: {n} × Ø{d} v vsakem {mark}.",
+  "sheet.holes.each": {
+    "other": "Izvrtine: {n} × Ø{d} v vsakem {mark}."
+  },
   "sheet.dims-from": "Mere od začetka sestava (levi konec pogleda od spredaj).",
   "prof.source.param": "Parametrični (iz svojih mer)",
   "prof.source.custom": "Profil po meri",
@@ -4150,8 +4152,12 @@
   "rc.chk.dap-deep": "Zarez ({dn} mm) je enako globok kot greda ({h} mm) ali globlji.",
   "rc.chk.dap-long": "Nos ({ln} mm) je predolg za raspon grede ({span} mm).",
   "rc.chk.corbel-range": "Konzola z ležiščem pri {z} mm je zunaj višine stebra ({zfrom} do {zto} mm).",
-  "rc.chk.dap-check": "Zarezani konec {name}: neizpolnjenih preverb: {n}. Odprite zavihek Zarezani konci.",
-  "rc.chk.corbel-check": "Konzola {name}: neizpolnjenih preverb: {n}. Odprite zavihek Konzole.",
+  "rc.chk.dap-check": {
+    "other": "{name}: neizpolnjenih preverb: {n}. Odprite zavihek Zarezani konci."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: neizpolnjenih preverb: {n}. Odprite zavihek Konzole."
+  },
   "rc.chk.placed-hit": "Palice postavljenega detajla zadenejo ob lastne palice elementa: {n}. Niso premaknjene.",
   "rc.chk.placed-clear": "Palice {name} so med seboj oddaljene {found} mm v svetlem; pričakovano je vsaj {min} mm.",
   "rc.chk.seat-width": "Greda na tej konzoli je široka {bw} mm; ležiščna podloga je široka le {bb} mm.",
@@ -4304,12 +4310,16 @@
   "rc.lapdrag.layer.done": "{layer}: vse palice se zdaj prepletajo, preplat je premaknjen na {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: palic: {n} pri {s} mm ne gre v {length} mm (gre samo {fit}); namesto tega je uporabljen vpisani razmik",
   "rc.chk.setout-no-gap": "{role}{zone}: prosta vrzel {g} mm ne pusti prostora za dve palici premera {db} mm v {length} mm; namesto tega je uporabljen vpisani razmik",
-  "rc.chk.setout-few": "{role}{zone}: palic je {n}, kar je manj od potrebnih {min}; namesto tega je uporabljen vpisani razmik",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: palic je {n}, kar je manj od potrebnih {min}; namesto tega je uporabljen vpisani razmik"
+  },
   "rc.chk.setout-rule": "{role}{zone}: pravila za razporeditev ni bilo mogoče prebrati; namesto tega je uporabljen vpisani razmik",
   "rc.chk.setout-length": "{role}{zone}: za palice ni prostora; namesto tega je uporabljen vpisani razmik",
   "rc.chk.setout-beam-no-fit": "{role}: pri razmiku {s} mm vpisano število palic ({n}) ne gre v {length} mm (prilega se le {fit}); vpisano število je ohranjeno",
   "rc.chk.setout-beam-no-gap": "{role}: prosta vrzel {g} mm ne pusti prostora za dve palici {db} mm v {length} mm; vpisano število palic je ohranjeno",
-  "rc.chk.setout-beam-few": "{role}: vpisanih palic je {n}, kar je manj od potrebnih {min}; vpisano število palic je ohranjeno",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: vpisanih palic je {n}, kar je manj od potrebnih {min}; vpisano število palic je ohranjeno"
+  },
   "rc.chk.setout-beam-length": "{role}: med stremeni ni prostora za pravilo; vpisano število palic je ohranjeno",
   "rc.chk.mesh-many": "Mreža, {layer}: plošč je več, kot jih razporeditev lahko sprejme; preostale niso položene",
   "rc.chk.mesh-replaces": "Mreža, {layer}: mreža nadomešča palice te plasti, zato tukaj palice niso narejene",
@@ -5426,7 +5436,10 @@
   "shopdwg.points": "Točke obrisa",
   "shopdwg.points.no": "Št.",
   "shopdwg.points.r": "Polmer",
-  "shopdwg.points.more": "Še {n} točk: glejte datoteko NC ali DXF.",
+  "shopdwg.points.more": {
+    "one": "Še {n} točka: glejte datoteko NC ali DXF.",
+    "other": "Še {n} točk: glejte datoteko NC ali DXF."
+  },
   "shopdwg.hole.at": "Ø{d} pri X {x}, Y {y}",
   "shopdwg.area": "Površina ploskve {area} m², rezani rob {cut} mm",
   "shopdwg.origin": "X in Y od spodnjega levega kota škatle plošče.",

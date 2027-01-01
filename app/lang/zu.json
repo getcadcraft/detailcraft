@@ -916,7 +916,9 @@
   "sheet.holes": {
     "other": "Izimbobo {n} Ø{d}: {mark}."
   },
-  "sheet.holes.each": "Izimbobo {n} Ø{d} kuyo ngayinye: {mark}.",
+  "sheet.holes.each": {
+    "other": "Izimbobo {n} Ø{d} kuyo ngayinye: {mark}."
+  },
   "sheet.dims-from": "Izilinganiso zisuka ekuqaleni kwenhlanganisela (isiphetho sangakwesobunxele sokubuka phambili).",
   "prof.source.param": "Parametric (kusuka ezilinganisweni zayo)",
   "prof.source.custom": "Iphrofayili yezifiso",
@@ -3982,8 +3984,12 @@
   "rc.chk.dap-deep": "Inotshi ({dn} mm) ijulile njengebhimu ({h} mm) noma ijulile kakhulu.",
   "rc.chk.dap-long": "I-nib ({ln} mm) inde kakhulu kubude besikhala sebhimu ({span} mm).",
   "rc.chk.corbel-range": "I-corbel nesiseko sayo: {z} mm, iphandle kobude besikhala ({zfrom} kuya {zto} mm).",
-  "rc.chk.dap-check": "Isiphetho esinqunyiwe {name}: {n} kwezihlolo zaso ziyehluleka. Vula ithebhu Izipheletho ezinqunyiwe.",
-  "rc.chk.corbel-check": "Corbel {name}: {n} kwezihlolo zayo ziyehluleka. Vula ithebhu ye-Corbels.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} kwezihlolo zaso ziyehluleka. Vula ithebhu Izipheletho ezinqunyiwe."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} kwezihlolo zayo ziyehluleka. Vula ithebhu ye-Corbels."
+  },
   "rc.chk.placed-hit": "{n} yezinti zesakhiwo esibekiwe zihlangana nezinti zesakhiwo ngokwaso. Azinyakazisiwe.",
   "rc.chk.placed-clear": "Izinti ze-{name}: ukuhlukana okungenani {min} mm kulindelekile, kodwa kutholakale: {found} mm.",
   "rc.chk.seat-width": "Ibhimu kule-corbel linobubanzi {bw} mm; ipedi lokuhlala linobubanzi {bb} mm kuphela.",
@@ -4129,12 +4135,16 @@
   "rc.lapdrag.layer.done": "{layer}: zonke izinti sezihlangana manje nokuhlangana kuhanjiswe: {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: izindonga {n} ngebanga {s} mm azilingani ngobude {length} mm (kwanele {fit} kuphela); kusetshenziswa ibanga elibhalwe",
   "rc.chk.setout-no-gap": "{role}{zone}: ibanga elicacile {g} mm alishiyi indawo yezindonga ezimbili, ububanzi {db} mm, ngobude {length} mm; kusetshenziswa ibanga elibhalwe",
-  "rc.chk.setout-few": "{role}{zone}: izindonga {n} zincane kunezidingekayo {min}; kusetshenziswa ibanga elibhalwe",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: izindonga {n} zincane kunezidingekayo {min}; kusetshenziswa ibanga elibhalwe"
+  },
   "rc.chk.setout-rule": "{role}{zone}: umthetho wokulinganisa awufundeki; kusetshenziswa ibanga elibhalwe",
   "rc.chk.setout-length": "{role}{zone}: akukho ndawo yezindonga; kusetshenziswa ibanga elibhalwe",
   "rc.chk.setout-beam-no-fit": "{role}: izinti {n} ezibekwe {s} mm azingeni kobubanzi {length} mm (kuphela {fit} ziyangena); inani lezinti elibhalwe ligcinwe",
   "rc.chk.setout-beam-no-gap": "{role}: igebe elicacile elingu-{g} mm alinasikhala sezinti ezimbili zobukhulu {db} mm kobubanzi {length} mm; inani lezinti elibhalwe ligcinwe",
-  "rc.chk.setout-beam-few": "{role}: izinti {n} ziyangaphansi kwezidingekayo {min}; inani lezinti elibhalwe ligcinwe",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: izinti {n} ziyangaphansi kwezidingekayo {min}; inani lezinti elibhalwe ligcinwe"
+  },
   "rc.chk.setout-beam-length": "{role}: alikho indawo yomthetho phakathi kwezibopho; inani lezinti elibhalwe ligcinwe",
   "rc.chk.mesh-many": "Imeshi, {layer}: amashidi amaningi kunalokho isakhiwo singawabamba; okunye akubekwanga",
   "rc.chk.mesh-replaces": "Imeshi, {layer}: imeshi ithatha indawo yezindonga zalolu ungqimba, ngakho azikho izindonga ezenziwe lapho",
@@ -5237,7 +5247,9 @@
   "shopdwg.points": "Amaphoyinti womugqa wangaphandle",
   "shopdwg.points.no": "No.",
   "shopdwg.points.r": "Iradiyasi",
-  "shopdwg.points.more": "Amanye amaphoyinti {n}: bheka ifayela le-NC noma le-DXF.",
+  "shopdwg.points.more": {
+    "other": "Amanye amaphoyinti {n}: bheka ifayela le-NC noma le-DXF."
+  },
   "shopdwg.hole.at": "Ø{d} ku-X {x}, Y {y}",
   "shopdwg.area": "Indawo yobuso {area} m², umphetho owusikwayo {cut} mm",
   "shopdwg.origin": "I-X ne-Y kusukela ekhoneni elingezansi kwesobunxele lebhokisi lepuleti.",

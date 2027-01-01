@@ -912,7 +912,9 @@
   "sheet.holes": {
     "other": "{n} god Ø{d} ee {mark}."
   },
-  "sheet.holes.each": "{n} god Ø{d} ee {mark} kasta.",
+  "sheet.holes.each": {
+    "other": "{n} god Ø{d} ee {mark} kasta."
+  },
   "sheet.dims-from": "Cabbirada waxay ka bilaabmaan bilowga isku-dhiska (dhamaadka bidix ee muuqaalka hore).",
   "prof.source.param": "Parametric (ka soo baxa cabbirradiisa)",
   "prof.source.custom": "Profayl gaar ah",
@@ -3923,8 +3925,12 @@
   "rc.chk.dap-deep": "Goynta ({dn} mm) way le'eg tahay biimka ({h} mm) ama way ka qoto dheer tahay.",
   "rc.chk.dap-long": "Nib-ka ({ln} mm) wuu dheer yahay dherer xoogga biimka ({span} mm).",
   "rc.chk.corbel-range": "Corbel-ka oo sahankiisu yahay {z} mm wuxuu ka baxsan yahay dherka tiirka ({zfrom} ilaa {zto} mm).",
-  "rc.chk.dap-check": "Dhamaadka dapped {name}: {n} hubintiisa ayaa fashilmay. Fur tab-ka Dhamaadyada dapped.",
-  "rc.chk.corbel-check": "Corbel {name}: {n} hubintiisa ayaa fashilmay. Fur tab-ka Corbels.",
+  "rc.chk.dap-check": {
+    "other": "{name}: {n} hubintiisa ayaa fashilmay. Fur tab-ka Dhamaadyada dapped."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: {n} hubintiisa ayaa fashilmay. Fur tab-ka Corbels."
+  },
   "rc.chk.placed-hit": "{n} xadhig oo ka mid ah faahfaahinta la dhigay ayaa ku dhacaya xadhigyada xubinta laftiisa. Looma dhaqaajin.",
   "rc.chk.placed-clear": "Xadhigyada {name} waxay u fogyihiin {found} mm marka la eego; ugu yaraan {min} mm ayaa la filayaa.",
   "rc.chk.seat-width": "Biimka corbel-kan ku yaal ballaadhkiisu waa {bw} mm; pad-ka sahanka waa {bb} mm oo keliya.",
@@ -4070,12 +4076,16 @@
   "rc.lapdrag.layer.done": "{layer}: xadhig kasta hadda wuu lapka, lapka oo loo dhaqaajiyay {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} bir {s} mm ma mahan karaan {length} mm (kaliya {fit} ayaa mahan kara); fogaanta la qoray ayaa halkeeda la isticmaalaa",
   "rc.chk.setout-no-gap": "{role}{zone}: furitaanka {g} mm ma siinayo meel laba bir {db} mm ah {length} mm gudihiisa; fogaanta la qoray ayaa halkeeda la isticmaalaa",
-  "rc.chk.setout-few": "{role}{zone}: {n} bir ayaa ka yar tirada {min} ee loo baahan; fogaanta la qoray ayaa halkeeda la isticmaalaa",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n} bir ayaa ka yar tirada {min} ee loo baahan; fogaanta la qoray ayaa halkeeda la isticmaalaa"
+  },
   "rc.chk.setout-rule": "{role}{zone}: xeerka qaabeynta lama akhrin karin; fogaanta la qoray ayaa halkeeda la isticmaalaa",
   "rc.chk.setout-length": "{role}{zone}: birayaasha meel uma jirto; fogaanta la qoray ayaa halkeeda la isticmaalaa",
   "rc.chk.setout-beam-no-fit": "{role}: {n} xadhig oo {s} mm u dhexeeya ma galaan {length} mm (kaliya {fit} ayaa galaya); tirada aad qortay waa la hayaa",
   "rc.chk.setout-beam-no-gap": "{role}: meel bannaan oo {g} mm ah ma siinayso meel ay ku jiraan labo xadhig {db} mm ah oo {length} mm ku jira; tirada aad qortay waa la hayaa",
-  "rc.chk.setout-beam-few": "{role}: {n} xadhig way ka yar yihiin {min} ee loo baahan yahay; tirada aad qortay waa la hayaa",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} xadhig way ka yar yihiin {min} ee loo baahan yahay; tirada aad qortay waa la hayaa"
+  },
   "rc.chk.setout-beam-length": "{role}: meel uma jirto xeerka u dhexeeya xidhaha; tirada aad qortay waa la hayaa",
   "rc.chk.mesh-many": "Shabaq, {layer}: xaashi ka badan intii qaabaynta ku mahan karta; intii kale lama dhigin",
   "rc.chk.mesh-replaces": "Shabaq, {layer}: shabaqu wuxuu meeshii birayaasha lakabkan ku jiray ka qaadaa, sidaas darteed birayaal lama dhigo halkaas",
@@ -5170,7 +5180,9 @@
   "shopdwg.points": "Dhibcaha qaabka dibadda",
   "shopdwg.points.no": "Lam.",
   "shopdwg.points.r": "Shucaac",
-  "shopdwg.points.more": "{n} dhibic oo dheeraad ah: eeg faylka NC ama DXF.",
+  "shopdwg.points.more": {
+    "other": "{n} dhibic oo dheeraad ah: eeg faylka NC ama DXF."
+  },
   "shopdwg.hole.at": "Ø{d} ee X {x}, Y {y}",
   "shopdwg.area": "Balaadhinta wejiga {area} m², geesta goynta {cut} mm",
   "shopdwg.origin": "X iyo Y waxay ka bilaabmaan geeska hoose ee bidix ee sanduuqa saxanka.",

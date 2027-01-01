@@ -914,7 +914,10 @@
     "one": "{n} ቀዳዳ Ø{d}፣ ምልክት {mark}።",
     "other": "{n} ቀዳዳዎች Ø{d}፣ ምልክት {mark}።"
   },
-  "sheet.holes.each": "{n} ቀዳዳዎች Ø{d}፣ በእያንዳንዱ {mark}።",
+  "sheet.holes.each": {
+    "one": "{n} ቀዳዳ Ø{d}፣ በእያንዳንዱ {mark}።",
+    "other": "{n} ቀዳዳዎች Ø{d}፣ በእያንዳንዱ {mark}።"
+  },
   "sheet.dims-from": "ልኬቶች ከስብሰባው መጀመሪያ ይለካሉ (የፊት እይታው ግራ ጫፍ)።",
   "prof.source.param": "ፓራሜትሪክ (ከልኬቶቹ)",
   "prof.source.custom": "ብጁ ፕሮፋይል",
@@ -4026,12 +4029,16 @@
   "rc.lapdrag.layer.done": "{layer}፡ ሁሉም ዘንጎች አሁን መደራረቡ ወደ {at} mm በተንቀሳቀሰ ይደራረባሉ።",
   "rc.chk.setout-no-fit": "{role}{zone}፦ ርዝመቱ {length} mm ሲሆን {n} ዘንጎች ርቀታቸው {s} mm ሆነው አይገቡም ({fit} ብቻ ይገባሉ)፤ ይልቁንስ የተጻፈው ርቀት ጥቅም ላይ ይውላል",
   "rc.chk.setout-no-gap": "{role}{zone}፦ ግልጽ ክፍተት {g} mm፣ ርዝመቱ {length} mm ውስጥ ለሁለት ዘንጎች ({db} mm) ቦታ አይተውም፤ ይልቁንስ የተጻፈው ርቀት ጥቅም ላይ ይውላል",
-  "rc.chk.setout-few": "{role}{zone}፦ {n} ዘንጎች ከሚያስፈልገው {min} ያነሱ ናቸው፤ ይልቁንስ የተጻፈው ርቀት ጥቅም ላይ ይውላል",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}፦ {n} ዘንጎች ከሚያስፈልገው {min} ያነሱ ናቸው፤ ይልቁንስ የተጻፈው ርቀት ጥቅም ላይ ይውላል"
+  },
   "rc.chk.setout-rule": "{role}{zone}፦ የክፍፍሉ ህግ ሊነበብ አልቻለም፤ ይልቁንስ የተጻፈው ርቀት ጥቅም ላይ ይውላል",
   "rc.chk.setout-length": "{role}{zone}፦ ለዘንጎቹ ቦታ የለም፤ ይልቁንስ የተጻፈው ርቀት ጥቅም ላይ ይውላል",
   "rc.chk.setout-beam-no-fit": "{role}: {n} ዘንጎች፣ ክፍተት {s} mm፣ ስፋት {length} mm፤ የሚገጥሙት {fit} ብቻ። የተተየበው የዘንጎች ቁጥር ይቆያል",
   "rc.chk.setout-beam-no-gap": "{role}: ክፍት ክፍተት {g} mm፣ ስፋት {length} mm፣ ለሁለት {db} mm ዘንጎች ቦታ አይተውም፤ የተተየበው የዘንጎች ቁጥር ይቆያል",
-  "rc.chk.setout-beam-few": "{role}: {n} ዘንጎች ከሚያስፈልገው {min} ያነሱ ናቸው፤ የተተየበው የዘንጎች ቁጥር ይቆያል",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} ዘንጎች ከሚያስፈልገው {min} ያነሱ ናቸው፤ የተተየበው የዘንጎች ቁጥር ይቆያል"
+  },
   "rc.chk.setout-beam-length": "{role}: በማሰሪያዎቹ መካከል ለደንቡ ቦታ የለም፤ የተተየበው የዘንጎች ቁጥር ይቆያል",
   "rc.chk.mesh-many": "ሜሽ፣ {layer}፦ አቀማመጡ ከሚይዘው በላይ ብዙ ሉሆች አሉ፤ ቀሪዎቹ አልተዘረጉም",
   "rc.chk.mesh-replaces": "ሜሽ፣ {layer}፦ ሜሹ ለዚህ ንብርብር ዘንጎች ቦታ ይቆማል፤ ስለዚህ እዚያ ምንም ዘንግ አልተሠራም",
@@ -5127,7 +5134,9 @@
   "shopdwg.points": "የውጫዊ ቅርጽ ነጥቦች",
   "shopdwg.points.no": "ቁ.",
   "shopdwg.points.r": "ራዲየስ",
-  "shopdwg.points.more": "ተጨማሪ {n} ነጥቦች: የNC ወይም DXF ፋይሉን ይመልከቱ።",
+  "shopdwg.points.more": {
+    "other": "ተጨማሪ {n} ነጥቦች: የNC ወይም DXF ፋይሉን ይመልከቱ።"
+  },
   "shopdwg.hole.at": "Ø{d} በ X {x}፣ Y {y}",
   "shopdwg.area": "የፊት ስፋት {area} m²፣ የመቁረጫ ጠርዝ {cut} mm",
   "shopdwg.origin": "X እና Y ከፕሌቱ ሳጥን ግራ ታች ጥግ ይለካሉ።",

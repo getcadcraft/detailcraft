@@ -878,7 +878,9 @@
   "sheet.holes": {
     "other": "{mark} に孔 {n}個 (Ø{d})。"
   },
-  "sheet.holes.each": "{mark} のそれぞれに孔 {n}個 (Ø{d})。",
+  "sheet.holes.each": {
+    "other": "{mark} のそれぞれに孔 {n}個 (Ø{d})。"
+  },
   "sheet.dims-from": "寸法は、アセンブリの始端 (正面図の左端) から測ったものです。",
   "prof.source.param": "パラメトリック (寸法から作成)",
   "prof.source.custom": "カスタム断面",
@@ -3816,8 +3818,12 @@
   "rc.chk.dap-deep": "切欠き（{dn} mm）が梁（{h} mm）の深さと同じかそれ以上です。",
   "rc.chk.dap-long": "持ち出し部（{ln} mm）が梁のスパン（{span} mm）に対して長すぎます。",
   "rc.chk.corbel-range": "支圧位置 {z} mm の持ち送りが、柱の高さの範囲（{zfrom} から {zto} mm）の外にあります。",
-  "rc.chk.dap-check": "段欠き端部 {name}: 検討のうち {n} 件が不合格です。段欠き端部タブを開いてください。",
-  "rc.chk.corbel-check": "持ち送り {name}: 検討のうち {n} 件が不合格です。持ち送りタブを開いてください。",
+  "rc.chk.dap-check": {
+    "other": "{name}: 検討のうち {n} 件が不合格です。段欠き端部タブを開いてください。"
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: 検討のうち {n} 件が不合格です。持ち送りタブを開いてください。"
+  },
   "rc.chk.placed-hit": "配置された詳細の鉄筋 {n} 本が、部材自体の鉄筋と干渉しています。位置は変更されません。",
   "rc.chk.placed-clear": "{name} の鉄筋の純間隔は {found} mm です。少なくとも {min} mm が必要です。",
   "rc.chk.seat-width": "この持ち送りに載る梁の幅は {bw} mm ですが、支承パッドの幅は {bb} mm しかありません。",
@@ -3966,12 +3972,16 @@
   "rc.lapdrag.layer.done": "{layer}: すべての鉄筋の重ね継手が {at} mm に移動しました。",
   "rc.chk.setout-no-fit": "{role}{zone}: {n}本、{s}mm間隔は{length}mmに収まりません（収まるのは{fit}本のみ）。入力した間隔を使用します",
   "rc.chk.setout-no-gap": "{role}{zone}: あき{g}mmでは、{length}mmの中に{db}mmの鉄筋2本を入れる空間がありません。入力した間隔を使用します",
-  "rc.chk.setout-few": "{role}{zone}: {n}本は必要な{min}本より少なくなっています。入力した間隔を使用します",
+  "rc.chk.setout-few": {
+    "other": "{role}{zone}: {n}本は必要な{min}本より少なくなっています。入力した間隔を使用します"
+  },
   "rc.chk.setout-rule": "{role}{zone}: 割付方法を読み取れませんでした。入力した間隔を使用します",
   "rc.chk.setout-length": "{role}{zone}: 鉄筋を配置する空間がありません。入力した間隔を使用します",
   "rc.chk.setout-beam-no-fit": "{role}: {s} mm 間隔の {n} 本は {length} mm に収まりません（収まるのは {fit} 本のみ）。入力した本数を維持します。",
   "rc.chk.setout-beam-no-gap": "{role}: 純間隔 {g} mm では、{length} mm の中に直径 {db} mm の鉄筋を2本入れる余地がありません。入力した本数を維持します。",
-  "rc.chk.setout-beam-few": "{role}: {n} 本では必要な {min} 本に足りません。入力した本数を維持します。",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: {n} 本では必要な {min} 本に足りません。入力した本数を維持します。"
+  },
   "rc.chk.setout-beam-length": "{role}: 帯筋の間に規定の余地がありません。入力した本数を維持します。",
   "rc.chk.mesh-many": "メッシュ、{layer}: 配置できる数を超えるシートがあるため、残りは配置されません",
   "rc.chk.mesh-replaces": "メッシュ、{layer}: メッシュがこの層の鉄筋の代わりになるため、この層には鉄筋を作成しません",
@@ -5058,7 +5068,9 @@
   "shopdwg.points": "輪郭の点",
   "shopdwg.points.no": "番号",
   "shopdwg.points.r": "半径",
-  "shopdwg.points.more": "他{n}点: NCファイルまたはDXFファイルを参照してください。",
+  "shopdwg.points.more": {
+    "other": "他{n}点: NCファイルまたはDXFファイルを参照してください。"
+  },
   "shopdwg.hole.at": "Ø{d}、X {x}、Y {y}",
   "shopdwg.area": "面の面積 {area} m²、切断縁 {cut} mm",
   "shopdwg.origin": "XとYは板のボックスの左下隅からの値です。",

@@ -983,7 +983,10 @@
     "one": "{n} otwór Ø{d} w {mark}.",
     "other": "{n} otworów Ø{d} w {mark}."
   },
-  "sheet.holes.each": "{n} otworów Ø{d} w każdym {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} otwór Ø{d} w każdym {mark}.",
+    "other": "{n} otworów Ø{d} w każdym {mark}."
+  },
   "sheet.dims-from": "Wymiary od początku zespołu (lewego końca widoku z przodu).",
   "prof.source.param": "Parametryczny (z wymiarów)",
   "prof.source.custom": "Profil niestandardowy",
@@ -4148,8 +4151,12 @@
   "rc.chk.dap-deep": "Wycięcie ({dn} mm) jest tak samo głębokie jak belka ({h} mm) lub głębsze.",
   "rc.chk.dap-long": "Ząb ({ln} mm) jest za długi jak na rozpiętość belki ({span} mm).",
   "rc.chk.corbel-range": "Wspornik z oparciem na {z} mm leży poza wysokością słupa ({zfrom} do {zto} mm).",
-  "rc.chk.dap-check": "Wycięty koniec {name}: niespełnione sprawdzenia: {n}. Otwórz kartę Wycięte końce.",
-  "rc.chk.corbel-check": "Wspornik {name}: niespełnione sprawdzenia: {n}. Otwórz kartę Wsporniki.",
+  "rc.chk.dap-check": {
+    "other": "{name}: niespełnione sprawdzenia: {n}. Otwórz kartę Wycięte końce."
+  },
+  "rc.chk.corbel-check": {
+    "other": "{name}: niespełnione sprawdzenia: {n}. Otwórz kartę Wsporniki."
+  },
   "rc.chk.placed-hit": "Liczba prętów umieszczonego detalu, które wchodzą w pręty samego elementu: {n}. Nie zostały przesunięte.",
   "rc.chk.placed-clear": "Pręty {name} są w świetle oddalone o {found} mm; oczekiwane jest co najmniej {min} mm.",
   "rc.chk.seat-width": "Belka na tym wsporniku ma szerokość {bw} mm; podkładka oparcia ma tylko {bb} mm.",
@@ -4297,12 +4304,17 @@
   "rc.lapdrag.layer.done": "{layer}: każdy pręt ma teraz zakład przesunięty na {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} prętów co {s} mm nie mieści się w {length} mm (mieści się tylko {fit}); zamiast tego użyto wpisanego rozstawu",
   "rc.chk.setout-no-gap": "{role}{zone}: wolna szczelina {g} mm nie zostawia miejsca na dwa pręty {db} mm na długości {length} mm; zamiast tego użyto wpisanego rozstawu",
-  "rc.chk.setout-few": "{role}{zone}: {n} prętów to mniej niż wymagane {min}; zamiast tego użyto wpisanego rozstawu",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} pręt to mniej niż wymagane {min}; zamiast tego użyto wpisanego rozstawu",
+    "other": "{role}{zone}: {n} prętów to mniej niż wymagane {min}; zamiast tego użyto wpisanego rozstawu"
+  },
   "rc.chk.setout-rule": "{role}{zone}: nie udało się odczytać reguły rozmieszczenia; zamiast tego użyto wpisanego rozstawu",
   "rc.chk.setout-length": "{role}{zone}: brak miejsca na pręty; zamiast tego użyto wpisanego rozstawu",
   "rc.chk.setout-beam-no-fit": "{role}: liczba prętów {n} co {s} mm nie mieści się w {length} mm (mieści się tylko {fit}); wpisana liczba prętów zostaje.",
   "rc.chk.setout-beam-no-gap": "{role}: wolny odstęp {g} mm nie zostawia miejsca na dwa pręty {db} mm w {length} mm; wpisana liczba prętów zostaje.",
-  "rc.chk.setout-beam-few": "{role}: liczba prętów {n} jest mniejsza niż wymagane minimum {min}; wpisana liczba prętów zostaje.",
+  "rc.chk.setout-beam-few": {
+    "other": "{role}: liczba prętów {n} jest mniejsza niż wymagane minimum {min}; wpisana liczba prętów zostaje."
+  },
   "rc.chk.setout-beam-length": "{role}: brak miejsca na regułę między strzemionami; wpisana liczba prętów zostaje.",
   "rc.chk.mesh-many": "Siatka, {layer}: więcej arkuszy, niż układ może pomieścić; reszty nie ułożono",
   "rc.chk.mesh-replaces": "Siatka, {layer}: siatka zastępuje pręty tej warstwy, więc nie wykonuje się tam prętów",
@@ -5413,7 +5425,9 @@
   "shopdwg.points": "Punkty obrysu",
   "shopdwg.points.no": "Nr",
   "shopdwg.points.r": "Promień",
-  "shopdwg.points.more": "Kolejne punkty: {n}. Zobacz plik NC lub DXF.",
+  "shopdwg.points.more": {
+    "other": "Kolejne punkty: {n}. Zobacz plik NC lub DXF."
+  },
   "shopdwg.hole.at": "Ø{d} przy X {x}, Y {y}",
   "shopdwg.area": "Pole powierzchni {area} m², krawędź cięcia {cut} mm",
   "shopdwg.origin": "X i Y od lewego dolnego narożnika prostokąta płyty.",

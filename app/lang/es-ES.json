@@ -1050,7 +1050,10 @@
     "one": "{n} agujero Ø{d} en {mark}.",
     "other": "{n} agujeros Ø{d} en {mark}."
   },
-  "sheet.holes.each": "{n} agujeros Ø{d} en cada {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} agujero Ø{d} en cada {mark}.",
+    "other": "{n} agujeros Ø{d} en cada {mark}."
+  },
   "sheet.off-steel": "{mark}: un taladro o corte que no está sobre el acero se omite en este plano.",
   "sheet.dims-from": "Cotas desde el inicio del conjunto (el extremo izquierdo de la vista de frente).",
   "prof.source.param": "Paramétrico (a partir de sus cotas)",
@@ -4233,8 +4236,14 @@
   "rc.chk.dap-deep": "El rebaje ({dn} mm) tiene la misma altura que la viga ({h} mm) o más.",
   "rc.chk.dap-long": "El talón ({ln} mm) es demasiado largo para la luz de la viga ({span} mm).",
   "rc.chk.corbel-range": "La ménsula con su apoyo a {z} mm está fuera de la altura del pilar ({zfrom} a {zto} mm).",
-  "rc.chk.dap-check": "Extremo rebajado {name}: {n} de sus comprobaciones no cumplen. Abra la pestaña Extremos rebajados.",
-  "rc.chk.corbel-check": "Ménsula {name}: {n} de sus comprobaciones no cumplen. Abra la pestaña Ménsulas.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} de sus comprobaciones no cumple. Abra la pestaña Extremos rebajados.",
+    "other": "{name}: {n} de sus comprobaciones no cumplen. Abra la pestaña Extremos rebajados."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} de sus comprobaciones no cumple. Abra la pestaña Ménsulas.",
+    "other": "{name}: {n} de sus comprobaciones no cumplen. Abra la pestaña Ménsulas."
+  },
   "rc.chk.placed-hit": "{n} barra(s) del detalle colocado chocan con las barras propias del elemento. No se mueven.",
   "rc.chk.placed-clear": "Las barras de {name} están a {found} mm libres; se espera al menos {min} mm.",
   "rc.chk.seat-width": "La viga de esta ménsula tiene {bw} mm de ancho; la almohadilla de apoyo solo tiene {bb} mm.",
@@ -4382,12 +4391,18 @@
   "rc.lapdrag.layer.done": "{layer}: todas las barras solapan ahora con el solape movido a {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} barras a {s} mm no caben en {length} mm (solo caben {fit}); se usa la separación escrita",
   "rc.chk.setout-no-gap": "{role}{zone}: una separación libre de {g} mm no deja sitio para dos barras de {db} mm en {length} mm; se usa la separación escrita",
-  "rc.chk.setout-few": "{role}{zone}: {n} barras son menos de las {min} necesarias; se usa la separación escrita",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} barra es menos de las {min} necesarias; se usa la separación escrita",
+    "other": "{role}{zone}: {n} barras son menos de las {min} necesarias; se usa la separación escrita"
+  },
   "rc.chk.setout-rule": "{role}{zone}: no se pudo leer la regla de distribución; se usa la separación escrita",
   "rc.chk.setout-length": "{role}{zone}: no hay sitio para las barras; se usa la separación escrita",
   "rc.chk.setout-beam-no-fit": "{role}: {n} barras a {s} mm no caben en {length} mm (solo caben {fit}); se mantiene el número de barras escrito.",
   "rc.chk.setout-beam-no-gap": "{role}: una separación libre de {g} mm no deja sitio para dos barras de {db} mm en {length} mm; se mantiene el número de barras escrito.",
-  "rc.chk.setout-beam-few": "{role}: {n} barras es menos de las {min} necesarias; se mantiene el número de barras escrito.",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} barra es menos de las {min} necesarias; se mantiene el número de barras escrito.",
+    "other": "{role}: {n} barras es menos de las {min} necesarias; se mantiene el número de barras escrito."
+  },
   "rc.chk.setout-beam-length": "{role}: no hay sitio para la regla entre los cercos; se mantiene el número de barras escrito.",
   "rc.chk.mesh-many": "Malla, {layer}: hay más paneles de los que cabe en la disposición; el resto no se coloca",
   "rc.chk.mesh-replaces": "Malla, {layer}: la malla sustituye a las barras de esta capa, así que no se hacen barras allí",
@@ -5511,7 +5526,10 @@
   "shopdwg.points": "Puntos del contorno",
   "shopdwg.points.no": "Nº",
   "shopdwg.points.r": "Radio",
-  "shopdwg.points.more": "{n} puntos más: vea el archivo NC o DXF.",
+  "shopdwg.points.more": {
+    "one": "{n} punto más: vea el archivo NC o DXF.",
+    "other": "{n} puntos más: vea el archivo NC o DXF."
+  },
   "shopdwg.hole.at": "Ø{d} en X {x}, Y {y}",
   "shopdwg.area": "Superficie de cara {area} m², borde de corte {cut} mm",
   "shopdwg.origin": "X e Y desde la esquina inferior izquierda de la caja de la chapa.",

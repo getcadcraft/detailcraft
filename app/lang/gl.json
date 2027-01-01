@@ -915,7 +915,10 @@
     "one": "{n} furado Ø{d} en {mark}.",
     "other": "{n} furados Ø{d} en {mark}."
   },
-  "sheet.holes.each": "{n} furados Ø{d} en cada {mark}.",
+  "sheet.holes.each": {
+    "one": "{n} furado Ø{d} en cada {mark}.",
+    "other": "{n} furados Ø{d} en cada {mark}."
+  },
   "sheet.dims-from": "Cotas desde o inicio do conxunto (o extremo esquerdo da vista frontal).",
   "prof.source.param": "Paramétrico (segundo as súas dimensións)",
   "prof.source.custom": "Perfil personalizado",
@@ -3929,8 +3932,14 @@
   "rc.chk.dap-deep": "O rebaixo ({dn} mm) é tan fondo como a viga ({h} mm) ou máis.",
   "rc.chk.dap-long": "O dente ({ln} mm) é demasiado longo para o ván da viga ({span} mm).",
   "rc.chk.corbel-range": "A ménsula con apoio a {z} mm está fóra da altura do piar ({zfrom} a {zto} mm).",
-  "rc.chk.dap-check": "Extremo rebaixado {name}: {n} das súas comprobacións non cumpren. Abra a lapela Extremos rebaixados.",
-  "rc.chk.corbel-check": "Ménsula {name}: {n} das súas comprobacións non cumpren. Abra a lapela Ménsulas.",
+  "rc.chk.dap-check": {
+    "one": "{name}: {n} das súas comprobacións non cumpre. Abra a lapela Extremos rebaixados.",
+    "other": "{name}: {n} das súas comprobacións non cumpren. Abra a lapela Extremos rebaixados."
+  },
+  "rc.chk.corbel-check": {
+    "one": "{name}: {n} das súas comprobacións non cumpre. Abra a lapela Ménsulas.",
+    "other": "{name}: {n} das súas comprobacións non cumpren. Abra a lapela Ménsulas."
+  },
   "rc.chk.placed-hit": "{n} barra(s) do detalle colocado chocan coas barras propias da peza. Non se moven.",
   "rc.chk.placed-clear": "As barras de {name} están a {found} mm de distancia libre; espérase polo menos {min} mm.",
   "rc.chk.seat-width": "A viga desta ménsula ten {bw} mm de ancho; a almofada de apoio só ten {bb} mm.",
@@ -4077,12 +4086,18 @@
   "rc.lapdrag.layer.done": "{layer}: todas as barras solapan agora, co solape movido a {at} mm.",
   "rc.chk.setout-no-fit": "{role}{zone}: {n} barras a {s} mm non caben en {length} mm (só caben {fit}); úsase o espazamento escrito",
   "rc.chk.setout-no-gap": "{role}{zone}: un espazo libre de {g} mm non deixa sitio para dúas barras de {db} mm en {length} mm; úsase o espazamento escrito",
-  "rc.chk.setout-few": "{role}{zone}: {n} barras son menos das {min} necesarias; úsase o espazamento escrito",
+  "rc.chk.setout-few": {
+    "one": "{role}{zone}: {n} barra é menos das {min} necesarias; úsase o espazamento escrito",
+    "other": "{role}{zone}: {n} barras son menos das {min} necesarias; úsase o espazamento escrito"
+  },
   "rc.chk.setout-rule": "{role}{zone}: a regra de distribución non se puido ler; úsase o espazamento escrito",
   "rc.chk.setout-length": "{role}{zone}: non hai sitio para as barras; úsase o espazamento escrito",
   "rc.chk.setout-beam-no-fit": "{role}: {n} barras a {s} mm non caben en {length} mm (só caben {fit}); mantense o número escrito de barras",
   "rc.chk.setout-beam-no-gap": "{role}: unha separación libre de {g} mm non deixa espazo para dúas barras de {db} mm en {length} mm; mantense o número escrito de barras",
-  "rc.chk.setout-beam-few": "{role}: {n} barras é menos das {min} necesarias; mantense o número escrito de barras",
+  "rc.chk.setout-beam-few": {
+    "one": "{role}: {n} barra é menos das {min} necesarias; mantense o número escrito de barras",
+    "other": "{role}: {n} barras é menos das {min} necesarias; mantense o número escrito de barras"
+  },
   "rc.chk.setout-beam-length": "{role}: non hai espazo para a regra entre os estribos; mantense o número escrito de barras",
   "rc.chk.mesh-many": "Malla, {layer}: hai máis follas das que cabe no deseño; o resto non se colocan",
   "rc.chk.mesh-replaces": "Malla, {layer}: a malla substitúe as barras desta capa, polo que non se fan barras aí",
@@ -5177,7 +5192,10 @@
   "shopdwg.points": "Puntos do contorno",
   "shopdwg.points.no": "Nº.",
   "shopdwg.points.r": "Raio",
-  "shopdwg.points.more": "{n} puntos máis: vexa o ficheiro NC ou DXF.",
+  "shopdwg.points.more": {
+    "one": "{n} punto máis: vexa o ficheiro NC ou DXF.",
+    "other": "{n} puntos máis: vexa o ficheiro NC ou DXF."
+  },
   "shopdwg.hole.at": "Ø{d} en X {x}, Y {y}",
   "shopdwg.area": "Superficie da cara {area} m², bordo de corte {cut} mm",
   "shopdwg.origin": "X e Y desde a esquina inferior esquerda da caixa da placa.",
