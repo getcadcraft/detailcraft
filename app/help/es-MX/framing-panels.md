@@ -35,6 +35,8 @@ Bajo cada panel, indique dónde va (x, y, z en milímetros y el ángulo) y pulse
 
 {{ui:Hojas PDF}} guarda una página A3 para cada panel: el panel a escala con cada pieza marcada, las dimensiones generales, la lista de cortes y una franja de título. Una lista de cortes larga sigue en más páginas.
 
+La lista de cortes está arriba, en hasta tres columnas una al lado de otra, y el panel se dibuja debajo tan grande como lo permite el espacio. Las soleras y la cumbrera llevan su marca al lado; las demás piezas la llevan adentro, cuando cabe a esa escala. Los postes cortos y los cabios solo tienen su marca en la lista.
+
 Problemas en el panel {{ui:Problemas}}: una abertura demasiado cerca del extremo de un muro o de otra, un dintel que no cabe bajo las soleras superiores, una pieza más larga que el material más largo.
 
 El panel {{ui:Problemas}} también enumera **Interfaces (LOD 350)** para paneles de muro y muros de concreto: una abertura que pasa del extremo o de la parte superior de su muro, dos aberturas que se traslapan, y una abertura de muro de concreto de más de 1000 mm sin barra de refuerzo de la abertura. Son recomendaciones, las mismas reglas que ejecuta la auditoría de BimCraft; el ancho es el valor inicial de CadCraft, no una norma.

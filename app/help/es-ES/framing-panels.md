@@ -35,6 +35,8 @@ Bajo cada panel, indique dónde va (x, y, z en milímetros y el ángulo) y pulse
 
 {{ui:Hojas PDF}} guarda una página A3 por cada panel: el panel a escala con cada pieza marcada, las dimensiones totales, la lista de cortes y una franja de título. Una lista de cortes larga sigue en más páginas.
 
+La lista de cortes está arriba, en hasta tres columnas una al lado de otra, y el panel se dibuja debajo tan grande como permite el espacio. Las soleras y la cumbrera llevan su marca al lado; las demás piezas la llevan dentro, cuando cabe a esa escala. Los pies derechos cortos y los pares solo tienen su marca en la lista.
+
 Problemas en el panel {{ui:Problemas}}: un hueco demasiado cerca del extremo de un muro o de otro hueco, un dintel que no cabe bajo las soleras superiores, una pieza más larga que el material más largo disponible.
 
 El panel {{ui:Problemas}} también enumera **Interfaces (LOD 350)** para paneles de muro y muros de hormigón: un hueco que se sale del extremo o de la parte superior de su muro, dos huecos que se solapan, y un hueco en un muro de hormigón de más de 1000 mm de ancho sin barra de refuerzo de borde del hueco. Son recomendaciones, con las mismas reglas que ejecuta la auditoría de BimCraft; la anchura es el valor inicial de CadCraft, no una norma.
