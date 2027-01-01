@@ -38,8 +38,6 @@ import { mirrorPreps } from './prep.js';   // FX.1153
 import { mirrorEdgeWeld } from './edge-weld.js';   // FX.1358
 import { clean as plantClean } from './plantsteel/plantsteel.js';
 import { solve as stairSolve } from './steelstair/steelstair.js';
-import { BARS } from './rebar.js';
-import { layout } from './rc/handbars.js';
 import { whoGoes, movedRc, rcLines, rcPoints } from './rc-move.js';
 
 const R = Math.PI / 180;
@@ -178,19 +176,6 @@ function plantMoves(state, refs, xf) {
  * Moves / rotates / mirrors every member and footing in refs, inside a model.change (tx). Connections in refs are
  * ignored (they follow their members); connections joining a moved and a staying member are counted.
  */
-/**
- * A set's path is kept to 0.001 mm, so a turned one may come out a hair longer or shorter than a whole number of spacings, and a bar
- * more or less would be laid: its last point moves by a hair until there are as many as before.
- */
-function sameBars(b, out) {
-  const bar = BARS.get(b.bar), was = layout(b, bar), path = out.set.path.map((p) => p.map((v) => Math.round(v * 1000) / 1000 + 0)), [q, end] = path.slice(-2), d = sub(end, q), l = Math.hypot(...d);
-  for (const hair of was.ok ? [0, -0.002, 0.002, -0.004, 0.004] : []) {
-    const set = { ...out.set, path: [...path.slice(0, -1), end.map((v, i) => Math.round((v + d[i] / l * hair) * 1000) / 1000 + 0)] }, now = layout({ ...b, ...out, set }, bar);
-    if (now.ok && now.info.n === was.info.n) return { ...out, set };
-  }
-  return out;
-}
-
 /** MW.1513: the frame (and set path) of a placed bar through a transform. */
 export function movedHand(b, xf) {
   const p = (q) => cleanPt(applyPt(xf, q)), d = (v) => applyDir(xf, v);
@@ -198,8 +183,7 @@ export function movedHand(b, xf) {
   const mirrored = xf.det < 0 && !b.set && b.shape === 'K' && b.pts.some((q) => q.length === 3);
   // MW.1656: a crank square to the bar's plane is along that third direction too
   const cranks = xf.det < 0 && !b.set && b.cranks?.some((c) => Math.abs(c.side) === 2) ? { cranks: b.cranks.map((c) => (Math.abs(c.side) === 2 ? { ...c, side: -c.side } : c)) } : {};
-  const out = { ...cranks, ...(mirrored ? { pts: b.pts.map((q) => [q[0], q[1], -q[2] + 0]) } : {}), frame: { o: p(b.frame.o), x: d(b.frame.x), y: d(b.frame.y) }, ...(b.set ? { set: { ...b.set, path: b.set.path.map(p), side: xf.det < 0 ? -b.set.side : b.set.side } } : {}) };
-  return b.set ? sameBars(b, out) : out;
+  return { ...cranks, ...(mirrored ? { pts: b.pts.map((q) => [q[0], q[1], -q[2] + 0]) } : {}), frame: { o: p(b.frame.o), x: d(b.frame.x), y: d(b.frame.y) }, ...(b.set ? { set: { ...b.set, path: b.set.path.map(p), side: xf.det < 0 ? -b.set.side : b.set.side } } : {}) };
 }
 
 export function transformRefs(tx, state, refs, xf) {

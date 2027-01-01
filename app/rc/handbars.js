@@ -20,7 +20,7 @@
  */
 import { bend, outDims, cutLength, closedTie, segments, legs, radiusAt, attachHooks, hookAdd, centerLength } from './bars.js';
 import { cleanEnds, cleanCranks, crankLine, tableTail, hookWays, FIT_SIZES } from './barends.js';   // MW.1656
-import { setOut } from './setout.js';
+import { setOut, HAIR } from './setout.js';
 import { lapBar, besidePiece, pointAt, acrossAt, planeNormal, setShare, LAP_ARC_DIAMETERS } from './barlaps.js';   // MW.1514: laps of a placed bar
 import { lapMarks } from './laps.js';
 
@@ -259,8 +259,8 @@ export function layout(rec, bar) {
   const { path, rule, startOff, endOff, side } = rec.set;
   const dirs = [], cum = [0];
   for (let i = 1; i < path.length; i++) { const d = sub(path[i], path[i - 1]); dirs.push(norm(d)); cum.push(cum[i - 1] + len(d)); }
-  const total = cum[cum.length - 1], length = total - startOff - endOff;
-  if (length < 0) return bad('offsets', { length: Math.round(total) });
+  const total = cum[cum.length - 1], length = Math.max(0, total - startOff - endOff);
+  if (total - startOff - endOff < -HAIR) return bad('offsets', { length: Math.round(total) });
   // the frame's x and y carried along the legs
   const square = (v, t) => sub(v, mul(t, dot(v, t)));
   let x0 = square(f.x, dirs[0]);
@@ -294,12 +294,12 @@ export function layout(rec, bar) {
     st = rule.stations.map((v) => { const s = Math.min(total, v), corner = corners.find((c) => Math.abs(s - c.at) < 0.5) || null; return { s: corner ? corner.at : s, corner }; });
     out = { spacing: st.length > 1 ? Math.min(...gaps(st)) : 0 };
   } else if (rule.kind === 'max') {
-    let n = Math.max(2, Math.ceil(length / rule.s - 1e-9) + 1);
+    let n = Math.max(2, Math.ceil((length - HAIR) / rule.s) + 1);
     for (let k = 0; ; k++) {
       if (n > MAX_SET_BARS) return bad('count', { max: MAX_SET_BARS });
       out = setOut({ k: 'fixed', n }, { length });
       st = stations(out);
-      if (k >= 50 || Math.max(...gaps(st)) <= rule.s + 1e-6) break;
+      if (k >= 50 || Math.max(...gaps(st)) <= rule.s + HAIR) break;
       n++;
     }
   } else {

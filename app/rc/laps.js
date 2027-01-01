@@ -27,6 +27,8 @@
  * Lengths are compared with a stated tolerance of TOL (0.5 mm) so a lap that touches a zone's edge is not refused for rounding.
  */
 
+import { HAIR } from './setout.js';
+
 export const LAP_MODES = Object.freeze(['equal', 'stagger', 'at']);
 export const LAP_DRAWS = Object.freeze(['side', 'ticks', 'mark']);
 export const TOL = 0.5;
@@ -111,7 +113,7 @@ export function planRun(o) {
   const { x0, x1, stock, lapL, h0 = 0, h1 = 0, plan, index = 0, n = 1, role = 'all', pieces } = o;
   const zones = plan.free.filter((z) => z.role === 'all' || z.role === role);
   const total = x1 - x0 + h0 + h1, issues = [];
-  if (total <= stock + 1e-6 || lapL >= stock - 1) return { pieces: [{ s: x0, e: x1, first: true, last: true }], centres: [], issues };
+  if (total <= stock + HAIR || lapL >= stock - 1) return { pieces: [{ s: x0, e: x1, first: true, last: true }], centres: [], issues };
   let cs = [];
   const own = barPlaces(plan, role, index);   // MW.1410: places given to this bar or its layer; no stagger shift for those
   if (own || plan.mode === 'at') {
@@ -137,7 +139,7 @@ export function planRun(o) {
     const prevStart = j === 0 ? x0 : cs[j - 1] - lapL / 2, nextEnd = j + 1 < cs.length ? cs[j + 1] + lapL / 2 : x1;
     const a = c + lapL / 2 - prevStart + (j === 0 ? h0 : 0), b = nextEnd - (c - lapL / 2) + (j + 1 === cs.length ? h1 : 0);
     // the piece after this lap runs from c − L/2 to the next lap's end; the piece before runs up to c + L/2
-    return a <= stock + 1e-6 && b <= stock + 1e-6;
+    return a <= stock + HAIR && b <= stock + HAIR;
   };
   if (zones.length) {
     for (let j = 0; j < cs.length; j++) {
@@ -150,7 +152,7 @@ export function planRun(o) {
     }
   }
   const ps = build(x0, x1, cs, lapL);
-  ps.forEach((p) => { if (pieceLen(p, h0, h1) > stock + 1e-6) issues.push({ code: 'lap-long', at: r1(p.e), len: r1(pieceLen(p, h0, h1)), stock }); });
+  ps.forEach((p) => { if (pieceLen(p, h0, h1) > stock + HAIR) issues.push({ code: 'lap-long', at: r1(p.e), len: r1(pieceLen(p, h0, h1)), stock }); });
   return { pieces: ps, centres: cs, issues };
 }
 

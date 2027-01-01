@@ -9,7 +9,6 @@
 import { applyPt, cleanPt, norm360 } from './transform.js';
 
 const R = Math.PI / 180;
-const HAIR = 4e-6;   // mm: more than the rounding of a turned wall can take off its length
 
 export function whoGoes(state, refs, xf) {
   if (xf.kind === 'move' || xf.kind === 'rotate' || (xf.kind === 'rotate3' && Math.abs(Math.abs(xf.axis[2]) - 1) <= 1e-9)) return { go: refs, stay: [] };
@@ -23,10 +22,8 @@ export function movedRc(el, xf, turn) {
   if (el.kind === 'beam') return { a: p(el.a), b: p(el.b) };
   if (el.kind === 'slab') { const [x, y, z] = p([el.x, el.y, el.z]); return { x, y, z, ...rot }; }
   if (el.kind === 'column') { const [x, y, z0] = p([el.x, el.y, el.z0]); return { x, y, z0, z1: p([el.x, el.y, el.z1])[2], ...rot }; }
-  const [ax, ay, z0] = p([...el.a, el.z0]), [bx, by, z1] = p([...el.b, el.z1]), a = [ax, ay], b = [bx, by];
-  // an opening may reach right to the cover: a wall that came out a hair shorter would be refused for it
-  const long = Math.hypot(el.b[0] - el.a[0], el.b[1] - el.a[1]), now = Math.hypot(bx - ax, by - ay);
-  return { a, b: now < long ? b.map((v, i) => v + (v - a[i]) / now * HAIR) : b, z0, z1 };
+  const [ax, ay, z0] = p([...el.a, el.z0]), [bx, by, z1] = p([...el.b, el.z1]);
+  return { a: [ax, ay], b: [bx, by], z0, z1 };
 }
 
 /** The corners of a column's section or a slab, in plan, at height z. */

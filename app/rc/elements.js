@@ -34,7 +34,7 @@ import { develop, hookDevelop, lap as lapLen, roundUp, fctm, ACI, EC2 } from './
 import { cleanLapPlan, lapShare, planRun, lapMarks, layerKey, lapShareAt, runPieces } from './laps.js';   // 0.14 MW.501, MW.1410
 import { bend, hookTail, outDims, cutLength, closedTie } from './bars.js';
 import { cleanCrossTies, placeCrossTies, crossTieChecks } from './crossties.js';   // RC.3
-import { cleanRule, setOut } from './setout.js';   // 0.14 MW.586
+import { cleanRule, setOut, HAIR } from './setout.js';   // 0.14 MW.586
 import { placedBody, placedBars, dapLimits } from './placed.js';   // MW.1506: dapped ends and corbels placed on members
 import { cleanMeshLayers, layMesh, assignMarks, MESH_LAYERS, FACE_OF } from './mesh.js';
 
@@ -180,7 +180,7 @@ export function cleanElement(e, bars) {
     for (const o of (Array.isArray(e.open) ? e.open : []).slice(0, 50)) {
       const r = cleanOpening(o, WALL_OPENING, 'rc.open.wall.'); if (!r.ok) return r;
       const { at, sill, w: ow, h: oh } = r.open;
-      if (at < c || at + ow > Lw - c || sill + oh > H - c) return bad('opening-fit');
+      if (at < c || at + ow > Lw - c + HAIR || sill + oh > H - c + HAIR) return bad('opening-fit');
       open.push({ at, sill, w: ow, h: oh });
     }
     const ends = { on: e.ends?.on === undefined ? D.ends.on : !!e.ends.on, bar: bars.has(String(e.ends?.bar)) ? String(e.ends.bar) : D.ends.bar };
@@ -226,7 +226,7 @@ function pruneLapBars(el, lp, bars) {
 }
 
 /** Bar centres evenly over a width w, spacing no more than s (at least 2). */
-export function layout(w, s) { const n = Math.max(2, Math.ceil(w / s - 1e-9) + 1); return { n, spacing: w / (n - 1) }; }
+export function layout(w, s) { const n = Math.max(2, Math.ceil((w - HAIR) / s) + 1); return { n, spacing: w / (n - 1) }; }
 /** A mat's bars over a width w by the spec's rule (MW.586); a refused rule falls back to the typed spacing and is noted. */
 function matLayout(w, spec, db, issues, role) {
   if (!spec.rule) { const l = layout(w, spec.s); return { ...l, pos: Array.from({ length: l.n }, (_, i) => i * l.spacing) }; }
@@ -246,13 +246,13 @@ export function stations(x0, x1, zl, es, s, rules = {}, db = 0, issues = null) {
   if (x1 < x0) return [];
   const span = x1 - x0;
   if (rules.ends || rules.mid) return stationsByRule(x0, x1, zl, es, s, rules, db, issues);
-  if (span <= 2 * zl) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
+  if (span <= 2 * zl + HAIR) { const n = Math.max(2, Math.ceil((span - HAIR) / es) + 1); return spread(x0, x1, n); }
   const nEnd = endSteps(zl, es);
-  if ((2 * nEnd + 1) * es >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }   // the two end zones meet, or leave less than one step
+  if ((2 * nEnd + 1) * es >= span - HAIR) { const n = Math.max(2, Math.ceil((span - HAIR) / es) + 1); return spread(x0, x1, n); }   // the two end zones meet, or leave less than one step
   const a = [], b = [];
   for (let i = 0; i <= nEnd; i++) { a.push(x0 + i * es); b.push(x1 - i * es); }
   const m0 = a[a.length - 1], m1 = b[b.length - 1];
-  const gap = m1 - m0, nm = Math.ceil(gap / s - 1e-9);
+  const gap = m1 - m0, nm = Math.ceil((gap - HAIR) / s);
   const mid = [];
   for (let i = 1; i < nm; i++) mid.push(m0 + gap * i / nm);
   return [...a, ...mid, ...b.reverse()];
@@ -278,24 +278,24 @@ function stationsByRule(x0, x1, zl, es, s, rules, db, issues) {
     if (issues) issues.push({ where, code: r.code, vars: r.vars });
     return setOut(null, { length, s: sp, db, min });
   };
-  if (span <= 2 * zl) { const r = by(rules.ends, span, es, 2, 'ends'); return r.pos.map((p) => x0 + p); }
+  if (span <= 2 * zl + HAIR) { const r = by(rules.ends, span, es, 2, 'ends'); return r.pos.map((p) => x0 + p); }
   const ep = rules.ends ? by(rules.ends, zl, es, 1, 'ends').pos : Array.from({ length: endSteps(zl, es) + 1 }, (_, i) => i * es);   // no end rule: the usual steps
   const least = rules.ends ? Math.min(es, db + 25) : es;   // a gap between the zones under this has no two stirrups on one another
-  if (2 * ep[ep.length - 1] + least >= span - 1e-6) { const n = Math.max(2, Math.ceil(span / es - 1e-9) + 1); return spread(x0, x1, n); }
+  if (2 * ep[ep.length - 1] + least >= span - HAIR) { const n = Math.max(2, Math.ceil((span - HAIR) / es) + 1); return spread(x0, x1, n); }
   const a = ep.map((p) => x0 + p), b = ep.map((p) => x1 - p);
   const m0 = a[a.length - 1], m1 = b[b.length - 1], gap = m1 - m0;
   const mid = [];
   if (rules.mid) { const r = by(rules.mid, gap, s, 2, 'middle'); const on = Math.max(db, 1e-6); for (const p of r.pos) if (p >= on && p <= gap - on) mid.push(m0 + p); }   // a place on the end zones' first or last stirrup is that one
-  else { const nm = Math.ceil(gap / s - 1e-9); for (let i = 1; i < nm; i++) mid.push(m0 + gap * i / nm); }
+  else { const nm = Math.ceil((gap - HAIR) / s); for (let i = 1; i < nm; i++) mid.push(m0 + gap * i / nm); }
   return [...a, ...mid, ...b.reverse()];
 }
 
 /** Splits a run [x0, x1] (plus hook legs h0, h1 at its ends, out to out) into pieces no longer than stock, lapped by lapL. */
 export function pieces(x0, x1, stock, lapL, h0 = 0, h1 = 0) {
   const run = x1 - x0, total = run + h0 + h1;
-  if (total <= stock + 1e-6 || lapL >= stock - 1) return [{ s: x0, e: x1, first: true, last: true }];
+  if (total <= stock + HAIR || lapL >= stock - 1) return [{ s: x0, e: x1, first: true, last: true }];
   let k = 2;
-  while (k < 200 && (total + (k - 1) * lapL) / k > stock + 1e-6) k++;
+  while (k < 200 && (total + (k - 1) * lapL) / k > stock + HAIR) k++;
   const step = (run + (k - 1) * lapL) / k;   // each piece's straight length (the end pieces then add their hook legs)
   const out = [];
   for (let i = 0; i < k; i++) { const s = x0 + i * (step - lapL); out.push({ s, e: i === k - 1 ? x1 : s + step, first: i === 0, last: i === k - 1 }); }
@@ -435,7 +435,7 @@ export function elementBars(el, ctx) {
         if (!r.centres.length) return;
         r.pieces = runPieces(lx0, lx1, r.centres, perBar[bi].map((q) => q.use));
         r.issues = r.issues.filter((q) => q.code !== 'lap-long');
-        for (const p of r.pieces) { const len = p.e - p.s + (p.first ? hkLen : 0) + (p.last ? hkLen : 0); if (len > S.stock + 1e-6) r.issues.push({ code: 'lap-long', at: r1(p.e), len: r1(len), stock: S.stock }); }
+        for (const p of r.pieces) { const len = p.e - p.s + (p.first ? hkLen : 0) + (p.last ? hkLen : 0); if (len > S.stock + HAIR) r.issues.push({ code: 'lap-long', at: r1(p.e), len: r1(len), stock: S.stock }); }
       });
       runs.forEach((r) => noteIssues(r.issues, role));
       const kMax = Math.max(...runs.map((r) => r.pieces.length));
@@ -619,13 +619,13 @@ function panelBars(el, ctx, C, laps, info, W) {
         opens.forEach((op, i) => {
           const [a0, b0, a1, b1] = dir === 'u' ? op : [op[1], op[0], op[3], op[2]];   // along-start, across-start, along-end, across-end
           const m = ly.cover + b.db / 2;
-          if (q <= b0 - m || q >= b1 + m) return;
+          if (q <= b0 - m + HAIR || q >= b1 + m - HAIR) return;
           cutN.set(i, (cutN.get(i) || 0) + 1);
           const next = [];
           for (const [s, e] of runs) {
             if (e <= a0 - ly.cover || s >= a1 + ly.cover) { next.push([s, e]); continue; }
-            if (a0 - ly.cover - s > 100) next.push([s, a0 - ly.cover]);
-            if (e - (a1 + ly.cover) > 100) next.push([a1 + ly.cover, e]);
+            if (a0 - ly.cover - s > 100 + HAIR) next.push([s, a0 - ly.cover]);
+            if (e - (a1 + ly.cover) > 100 + HAIR) next.push([a1 + ly.cover, e]);
           }
           runs = next;
         });
@@ -664,7 +664,7 @@ function panelBars(el, ctx, C, laps, info, W) {
         const placed = [0, 0];   // where the opening goes down to a wall's foot (a door) there is no concrete, and nothing is asked for
         for (const side of [-1, 1]) for (let j = 0; j < nt; j++) {
           const q = side < 0 ? b0 - ly.cover - tb.db / 2 - j * step : b1 + ly.cover + tb.db / 2 + j * step;
-          if (q - tb.db / 2 < ce - 1e-6 || q + tb.db / 2 > across - ce + 1e-6) continue;   // no room before the edge's cover: counted below
+          if (q - tb.db / 2 < ce - HAIR || q + tb.db / 2 > across - ce + HAIR) continue;   // no room before the edge's cover: counted below
           placed[side < 0 ? 0 : 1]++;
           const pts = dir === 'u' ? [P(s, q, n), P(e, q, n)] : [P(q, s, n), P(q, e, n)];   // in the same layer as the bars it replaces
           C.add('trim-' + dir, el.trim.bar, 'S', pts, bend(tb, 'main').rc);

@@ -13,7 +13,8 @@
  *   length = distance between the first and last bar centres (mm); s the typed spacing; min the fewest bars allowed (mats 2).
  *   Refusal codes: 'rule' (unreadable), 'length' (negative length), 'few' (fewer than min), 'no-fit', 'no-gap' (gap does not fit two bars).
  */
-const EPS = 1e-9;
+/** mm: lengths closer than this are the same. Ends are kept to 1e-6 mm, and a set's path to 0.001, so a member turned in plan comes out a hair longer or shorter. */
+export const HAIR = 0.01;
 const KEYS = ['fixed', 'max', 'nAt', 'clear'];
 
 export function cleanRule(x) {
@@ -31,16 +32,16 @@ export function setOut(rule, { length, s, db = 0, min = 1 } = {}) {
   let n;
   if (r.k === 'max') {
     if (!(s > 0)) return { ok: false, code: 'rule', vars: {} };
-    n = Math.max(min, 2, Math.ceil(length / s - EPS) + 1);
+    n = Math.max(min, 2, Math.ceil((length - HAIR) / s) + 1);
   } else if (r.k === 'fixed') n = r.n;
   else if (r.k === 'nAt') {
     if (!(s > 0)) return { ok: false, code: 'rule', vars: {} };
-    if ((r.n - 1) * s > length + 1e-6) return { ok: false, code: 'no-fit', vars: { n: r.n, s, length, fit: Math.floor(length / s + 1e-9) + 1 } };
+    if ((r.n - 1) * s > length + HAIR) return { ok: false, code: 'no-fit', vars: { n: r.n, s, length, fit: Math.floor((length + HAIR) / s) + 1 } };
     if (r.n < min) return { ok: false, code: 'few', vars: { n: r.n, min } };
     return { ok: true, n: r.n, spacing: r.n > 1 ? s : 0, pos: Array.from({ length: r.n }, (_, i) => i * s), rule: r };
   } else {
     const pitch = r.g + db;
-    n = pitch > 0 ? Math.floor(length / pitch + 1e-9) + 1 : 2;
+    n = pitch > 0 ? Math.floor((length + HAIR) / pitch) + 1 : 2;
     if (n < 2 && min >= 2) return { ok: false, code: 'no-gap', vars: { g: r.g, db, length } };
   }
   if (n < min) return { ok: false, code: 'few', vars: { n, min } };

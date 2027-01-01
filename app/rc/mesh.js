@@ -21,7 +21,7 @@
 const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
 const text = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f‪-‮⁦-⁩]/g, '').trim().slice(0, max);
 const bad = (code, vars = {}) => ({ ok: false, code, vars });
-const EPS = 1e-6;
+import { HAIR as EPS } from './setout.js';
 
 export const STEEL_DENSITY = 7850;   // kg/m³
 export const MESH_LAYERS = { slab: ['bottom', 'top'], wall: ['near', 'far'] };

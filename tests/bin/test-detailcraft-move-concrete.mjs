@@ -68,6 +68,31 @@ await part('at every angle', () => {
   eq(no.slice(0, 4), [], 'never refused, no bar more or less');
 });
 
+await part('lengths that are a whole number of spacings', () => {
+  // ends are kept to 0.000001 mm and a set's path to 0.001, so a turned length may come out a hair longer: no bar, lap or sheet more for it
+  const turned = (why, make, xfs) => {
+    const no = [];
+    for (const [name, xf] of xfs) {
+      const m = make(), was = bars(m), plain = meshes(m), err = thrown(() => go(m, [...rcRefs(m), ...(m.state.rc.placed || []).map((b) => ({ kind: 'rchand', id: b.id }))], xf)), d = err ? 0 : off(was, bars(m), xf);
+      if (err || !(d < 0.03) || meshes(m) !== plain) no.push([name, err || d, was.length, bars(m).length]);
+    }
+    eq(no.slice(0, 3), [], why + ' (' + no.length + ' of ' + xfs.length + ')');
+  };
+  const meshes = (m) => JSON.stringify(Rd.rcBuild(m.state).items.flatMap((i) => i.res.info.mesh || []).map((l) => [l.pieces.length, l.dropped]));
+  const every = Array.from({ length: 119 }, (_, i) => [3 * i + 1, X.rotateXf([1234.5, 777.7], 3 * i + 1)]), line = (kind, l, o = {}) => ({ kind, ...(kind === 'beam' ? { a: [0, 0, 3000], b: [l, 0, 3000] } : { a: [0, 0], b: [l, 0], z0: 0, z1: 3000 }), ...o });
+  const n = (l) => Rd.rcBuild(modelOf(line('beam', l)).state).items[0].res.groups.find((g) => g.role === 'stir').count;
+  eq([n(6100), n(6101)], [35, 36], 'by hand: 50 off each end, 10 steps of 125 in each end zone and 3500 = 14 of 250 between them, 2 x 11 + 13; and one more for 1 mm more');
+  for (const l of [6100, 6350]) turned('beam ' + l, () => modelOf(line('beam', l)), every);
+  for (const l of [3000, 6000]) turned('beam ' + l + ' between two columns', () => modelOf(line('beam', l), ...[0, l].map((x) => ({ kind: 'column', x, y: 0, z0: 0, z1: 3000, w: 400, d: 400 }))), every);
+  const stock = 12000 + 2 * 40 + 2 * 9.525; turned('bars of just the stock length are not lapped', () => modelOf(line('beam', stock, { ends: { top: 'straight', bot: 'straight' } })), every);
+  turned('a wall with 100 left beside its opening', () => modelOf(line('wall', 6000, { open: [{ at: 800, sill: 900, w: 5050, h: 1000 }] })), every);
+  for (const s of [200, 250, 300]) for (const path of [[[0, 0, 0], [4000, 0, 0], [4000, 2400, 0]], [[0, 0, 0], [3000, 0, 0], [3000, 2100, 0]], [[0, 0, 0], [0, 1600, 0], [3200, 1600, 0], [3200, 0, 0]]]) {
+    turned('a set on a path with corners, at ' + s + ', ' + path.length + ' points', () => { const m = modelOf(); m.change('set', (tx) => tx.addPlaced(SET({ set: { ...SET().set, path, rule: { kind: 'max', s } } }))); return m; }, every);
+  }
+  turned('two sheets of mesh that just fill a wall', () => modelOf(line('wall', 2 * 4800 - 250 + 2 * 25, { cover: 25, mesh: { near: { type: { length: 4800 }, lapEnd: 250 } } })), every);
+  const top = modelOf(KINDS.wall).state.rc.elements[0].cover; turned('an opening up to the cover, moved up', () => modelOf({ ...KINDS.wall, open: [{ at: 800, sill: 900, w: 1000, h: 3000 - top - 900 }] }), [0.1, 0.7, 304.8, 1234.567].map((z) => [z, X.moveXf(0, 0, z)]));
+});
+
 /** A steel beam, a footing, a concrete beam with a dapped end and a bar on it, a column with two corbels, and a bar on no concrete. */
 function site() {
   const m = new Md.Model(Md.starterState('Site')), id = {};
