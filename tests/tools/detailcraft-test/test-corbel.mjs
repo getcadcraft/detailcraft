@@ -60,9 +60,16 @@ r = K.checkCorbel({ ...base, Nuc: 20 });
 ok(near(r.figures.Nuc, 60, 1e-9) && get(r, 'nuc-raised')?.vars.typed === 20 && get(r, 'nuc-raised').vars.used === 60, 'Nuc 20 raised to 60 and said so');
 r = K.checkCorbel({ ...base, Nuc: 20, prevented: true });
 ok(near(r.figures.Nuc, 20, 1e-9) && !get(r, 'nuc-raised') && near(r.figures.An, 20000 / (0.75 * 420), 1e-9), 'tension prevented: Nuc 20 as typed (An = 63.5)');
-// hardened surface
+// hardened, roughened surface: 300,000 / (0.75·420·1.0) = 952.4. The greatest shear has one limit for normal-weight concrete, cast with the column or not
+// (16.5.2.4): 0.75 × min(0.2·35 = 7, 3.3 + 0.08·35 = 6.1, 11) × 400 × 450 / 1000 = 823.5 kN
 r = K.checkCorbel({ ...base, surface: 'hardened' });
-ok(near(r.figures.Avf, 952.4, 0.05) && get(r, 'shear-max').status === 'note', 'hardened: μ 1.0, Avf = 952.4, shear limit a note');
+ok(near(r.figures.mu, 1, 1e-9) && near(r.figures.Avf, 952.4, 0.05), 'hardened: μ 1.0, Avf = 952.4 (' + r.figures.Avf + ')');
+ok(get(r, 'shear-max').status === 'ok' && near(get(r, 'shear-max').capacity, 823.5, 1e-9), 'hardened: shear limit 823.5, 300 passes (' + get(r, 'shear-max').status + ', ' + get(r, 'shear-max').capacity + ')');
+// Vu 850, Nuc 170 with bars for it: Avf = 850,000 / 315 = 2,698.4, An = 170,000 / 315 = 539.7, Asc = (2/3)·2,698.4 + 539.7 = 2,338.6 under 5 No. 25 (2,548);
+// Ah = 0.5(2,338.6 − 539.7) = 899.5 under 4 No. 13 ties (1,032); bearing 870.2. Only the concrete at the face is too small: 850 / 823.5 = 1.032
+r = K.checkCorbel({ ...base, surface: 'hardened', Vu: 850, Nuc: 170, mainN: 5, mainBar: '#8', tieN: 4, tieBar: '#4' });
+ok(near(r.figures.Asc, 2338.6, 0.05) && near(r.figures.Ah, 899.5, 0.05), 'hardened, Vu 850: Asc 2,338.6, Ah 899.5 (' + r.figures.Asc + ', ' + r.figures.Ah + ')');
+ok(r.checks.filter((c) => c.status === 'fail').map((c) => c.id).join() === 'shear-max' && near(get(r, 'shear-max').ratio, 1.032, 5e-4), 'hardened, Vu 850: enough steel, and the shear limit alone fails it (' + get(r, 'shear-max').status + ')');
 r = K.checkCorbel({ ...base, lambda: 0.75 });
 ok(get(r, 'shear-max').status === 'note' && near(r.figures.mu, 1.05, 1e-9), 'lightweight: limit a note, μ = 1.4λ');
 // d from h, cover, bar
