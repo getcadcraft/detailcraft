@@ -42,6 +42,7 @@ Para cambiar una propiedad en todos a la vez, vea [Cambiar una propiedad en much
 Lo que se copia:
 
 - Cada miembro completo: perfil, material, extremos, posición, rotación, nombre, agujeros y recortes. También se copia el perfil personalizado que use.
+- Lo que está fijo a una placa copiada: los pernos colocados a través de ella, sus soldaduras de punto y las soldaduras en sus bordes. Lo traen todos los comandos que hacen una copia: {{ui:Pegar}}, {{ui:Duplicar}}, un arreglo y el movimiento, giro o simetría que conservan el original. Un perno suelto que no está fijo a una placa copiada se queda donde está. Las soldaduras de punto en la placa de una conexión no se copian; la barra de estado indica cuántas se omitieron.
 - Cada cimentación completa: tamaño, concreto, malla inferior y barras de arranque.
 - Placas de extremo y placas base, pero solo cuando se copian todos los miembros que une una conexión: la placa de extremo de una viga necesita la viga y su columna. La barra de estado indica cuántas conexiones se dejaron fuera. Para dejar conexiones fuera a propósito, desactive **Copiar placas de extremo y placas base con sus miembros** en la [configuración de DetailCraft](topic:settings).
 
@@ -78,7 +79,7 @@ Mientras pega, el panel {{ui:Propiedades}} muestra lo que hay en el portapapeles
 
 ## Cortar y eliminar
 
-- {{ui:Cortar}} ({{key:Mod+X}}) copia la selección y luego la elimina. Péguela donde corresponda.
+- {{ui:Cortar}} ({{key:Mod+X}}) copia la selección y luego la elimina, con los pernos y las soldaduras fijos a sus placas. Péguela donde corresponda.
 - {{ui:Eliminar}} ({{key:Delete}} o {{key:Backspace}}) elimina la selección. Al eliminar un miembro, también se eliminan sus conexiones.
 
 ## Marcas después de pegar
@@ -88,7 +89,7 @@ Las marcas de pieza y de ensamble nunca se guardan; DetailCraft las vuelve a num
 - Una copia que es la misma pieza que su original (mismo perfil, grado, longitud de corte, agujeros y recortes) comparte la marca del original, y el conteo en {{ui:Marcas de pieza}} y en la lista de materiales aumenta.
 - Una copia que resulta diferente recibe una marca propia. Una viga pegada sin sus placas de extremo, por ejemplo, no se recorta, así que es otra pieza. Las marcas se vuelven a numerar en todo el modelo, de modo que los números de otras piezas también pueden cambiar.
 
-A cada miembro, agujero, recorte, conexión y cimentación pegados se le asigna un identificador nuevo, así que nada del modelo se comparte entre una copia y su original.
+A cada miembro, agujero, recorte, perno, soldadura, conexión y cimentación pegados se le asigna un identificador nuevo, así que nada del modelo se comparte entre una copia y su original.
 
 ## Si el portapapeles se rechaza
 

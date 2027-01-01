@@ -972,11 +972,11 @@ async function start(root) {
   /** A member type's name (beam, column, brace, plate), capitalized. */
   const typeName = (t) => (hasKey('app.type.' + t) ? tr('app.type.' + t) : cap(t));
 
-  function deleteRefs(refs, label) {
+  function deleteRefs(refs, label, before = null) {   // before(tx): what Cut takes away with them, in the same step
     const ids = (k) => refs.filter((r) => r.kind === k).map((r) => r.id);
     const ms = ids('member'), cs = ids('conn'), fs = ids('footing'), ss = ids('stair'), ps = ids('picture'), rs = ids('rc'), xs = ids('rcbar'), hs = ids('rchand');
     const hostedOn = [...(ST.model.state.dappedEnds || []), ...(ST.model.state.corbels || [])].filter((x) => rs.includes(x.host?.el)).length;   // MW.1506
-    const ok = edit(label, (tx) => { tx.removeConnections(cs); tx.removeMembers(ms); tx.removeFootings(fs); tx.removeStairs(ss); tx.removePictures(ps); tx.removeRc(rs); if (xs.length) tx.removeLoose(xs); tx.removePlaced(hs); });
+    const ok = edit(label, (tx) => { before?.(tx); tx.removeConnections(cs); tx.removeMembers(ms); tx.removeFootings(fs); tx.removeStairs(ss); tx.removePictures(ps); tx.removeRc(rs); if (xs.length) tx.removeLoose(xs); tx.removePlaced(hs); });
     setSelection([]);
     if (ok && hostedOn) print(tr('rc.place.kept', { n: hostedOn }));
     return ok;

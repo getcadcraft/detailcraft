@@ -8,7 +8,7 @@ import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { moveXf, selectionCenter, rotateXf, rotateAxisXf, mirrorXf, transformRefs } from './transform.js';
 import { pointAt } from './model.js';
-import { copyClip, readClip, pasteInto } from './clipboard.js';
+import { copyClip, readClip, pasteInto, spotsLeftText } from './clipboard.js';
 import { arrayXfs, arrayInto, ARRAY_MAX_PARTS } from './array.js';
 
 export function mountXf(ctx) {
@@ -142,7 +142,7 @@ export function mountXf(ctx) {
       if (!r) return;
       setSelection(r.refs);
       const what = whatText(r.members / xfs.length, r.footings / xfs.length);
-      print(tr('xf.done.array.' + kind, { n: xfs.length, what, x: mm(d[0]), y: mm(d[1]), z: mm(d[2]), deg: String(deg), about: about || tr('xf.rotate.middle.short') }) + ' ' + tr('xf.undo.hint'));
+      print(tr('xf.done.array.' + kind, { n: xfs.length, what, x: mm(d[0]), y: mm(d[1]), z: mm(d[2]), deg: String(deg), about: about || tr('xf.rotate.middle.short') }) + (c.counts.spotsLeft ? ' ' + spotsLeftText(c.counts) : '') + ' ' + tr('xf.undo.hint'));
     });
     return f;
   }
@@ -150,11 +150,12 @@ export function mountXf(ctx) {
   /** One undo step: the refs (or a copy of them, with keep) through xf; the result selected and said. */
   function runXf(refs, xf, keep, how) {
     const s = ctx.model.state;
-    let r = null;
+    let r = null, left = '';
     if (keep) {
       const c = copyClip(s, refs, { connections: ctx.settings.conns });
       if (!c) { print(tr('xf.none')); return; }
       const clip = readClip(c.clip);
+      left = spotsLeftText(c.counts);
       r = edit(tr('xf.undo.' + how.kind + '.copy'), (tx) => { const p = pasteInto(tx, clip, [0, 0, 0]); const x = transformRefs(tx, tx.s, p.refs, xf); return { ...x, refs: p.refs }; });
     } else {
       r = edit(tr('xf.undo.' + how.kind), (tx) => ({ ...transformRefs(tx, tx.s, refs, xf), refs }));
@@ -163,7 +164,7 @@ export function mountXf(ctx) {
     setSelection(r.refs);
     const what = whatText(r.members, r.footings, r.hand);
     const fills = { what, x: mm(how.d?.[0] ?? 0), y: mm(how.d?.[1] ?? 0), z: mm(how.d?.[2] ?? 0), deg: String(how.deg ?? ''), about: how.about || '', line: how.line || '' };
-    print(tr('xf.done.' + how.kind + (keep ? '.copy' : ''), fills) + r.notes.map((n) => ' ' + tr(n.key, { n: n.n })).join('') + ' ' + tr('xf.undo.hint'));
+    print(tr('xf.done.' + how.kind + (keep ? '.copy' : ''), fills) + (left ? ' ' + left : '') + r.notes.map((n) => ' ' + tr(n.key, { n: n.n })).join('') + ' ' + tr('xf.undo.hint'));
   }
   const whatText = (members, footings, hand) => [hand ? tr('what.hand', { n: hand }) : '', members ? tr('what.members', { n: members }) : '', footings ? tr('what.footings', { n: footings }) : ''].filter(Boolean).join(tr('what.and'));
 

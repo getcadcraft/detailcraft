@@ -42,6 +42,7 @@ Para cambiar una propiedad en todos a la vez, consulte [Cambiar una propiedad en
 Lo que se copia:
 
 - Cada miembro completo: perfil, material, extremos, posición, rotación, nombre, agujeros y recortes. También se copia cualquier perfil personalizado que use.
+- Lo que está fijado a una chapa copiada: los tornillos colocados a través de ella, sus soldaduras puntuales y las soldaduras en sus bordes. Lo traen todas las órdenes que hacen una copia: {{ui:Pegar}}, {{ui:Duplicar}}, una matriz y el movimiento, el giro o la simetría que conservan el original. Un tornillo suelto que no está fijado a una chapa copiada se queda donde está. Las soldaduras puntuales en la chapa de una unión no se copian; la barra de estado indica cuántas se han dejado fuera.
 - Cada zapata completa: dimensiones, hormigón, armadura inferior y barras de arranque.
 - Chapas de testa y placas base, pero solo cuando se copian todos los miembros que une una unión: la chapa de testa de una viga necesita la viga y su pilar. La barra de estado indica cuántas uniones se han dejado fuera. Para dejar uniones fuera a propósito, desmarque **Copiar chapas de testa y placas base con sus miembros** en los [ajustes de DetailCraft](topic:settings).
 
@@ -78,7 +79,7 @@ Mientras pega, el panel {{ui:Propiedades}} muestra lo que hay en el portapapeles
 
 ## Cortar y borrar
 
-- {{ui:Cortar}} ({{key:Mod+X}}) copia la selección y luego la borra. Péguela donde corresponda.
+- {{ui:Cortar}} ({{key:Mod+X}}) copia la selección y luego la borra, con los tornillos y las soldaduras fijados a sus chapas. Péguela donde corresponda.
 - {{ui:Borrar}} ({{key:Delete}} o {{key:Backspace}}) borra la selección. Borrar un miembro borra también sus uniones.
 
 ## Marcas después de pegar
@@ -88,7 +89,7 @@ Las marcas de pieza y de conjunto nunca se guardan; DetailCraft las vuelve a num
 - Una copia que es la misma pieza que su original (mismo perfil, calidad, longitud de corte, agujeros y recortes) comparte la marca del original, y el recuento en {{ui:Marcas de pieza}} y en la lista de materiales aumenta.
 - Una copia que resulta distinta recibe una marca propia. Una viga pegada sin sus chapas de testa, por ejemplo, no se corta, así que es una pieza diferente. Las marcas se vuelven a numerar en todo el modelo, de modo que también pueden cambiar los números de otras piezas.
 
-Cada miembro, agujero, recorte, unión y zapata pegados recibe un nuevo identificador, de modo que nada del modelo se comparte nunca entre una copia y su original.
+Cada miembro, agujero, recorte, tornillo, soldadura, unión y zapata pegados recibe un nuevo identificador, de modo que nada del modelo se comparte nunca entre una copia y su original.
 
 ## Si se rechaza el portapapeles
 

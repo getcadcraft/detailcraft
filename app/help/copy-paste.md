@@ -43,6 +43,7 @@ To change a property on all of them at once, see [Change a property on many memb
 What comes along:
 
 - Each member whole: profile, material, ends, position, rotation, name, holes and copes. A custom profile it uses is copied too.
+- What is fixed to a copied plate: bolts placed through it, spot welds on it and welds along its edges. Every command that makes a copy brings them: {{ui:Paste}}, {{ui:Duplicate}}, an array, and a move, rotation or mirror that keeps the original. A loose bolt that is not fixed to a copied plate stays where it is. Spot welds on the plate of a connection are not copied; the status bar says how many were left out.
 - Each footing whole: size, concrete, bottom mat and starter bars.
 - End plates and base plates, but only when every member a connection joins is copied: a beam's end plate needs the beam and its column. The status bar says how many connections were left out. To leave connections out on purpose, clear **Copy end plates and base plates with their members** in [DetailCraft settings](topic:settings).
 
@@ -79,7 +80,7 @@ While pasting, the {{ui:Properties}} panel shows what is on the clipboard and tw
 
 ## Cut and delete
 
-- {{ui:Cut}} ({{key:Mod+X}}) copies the selection, then deletes it. Paste it where it belongs.
+- {{ui:Cut}} ({{key:Mod+X}}) copies the selection, then deletes it, with the bolts and welds fixed to its plates. Paste it where it belongs.
 - {{ui:Delete}} ({{key:Delete}} or {{key:Backspace}}) deletes the selection. Deleting a member deletes its connections too.
 
 ## Marks after a paste
@@ -89,7 +90,7 @@ Part and assembly marks are never stored; DetailCraft numbers them again from th
 - A copy that is the same piece as its original (same profile, grade, cut length, holes and copes) shares the original's mark, and the count in {{ui:Part marks}} and the bill of materials goes up.
 - A copy that ends up different gets a mark of its own. A beam pasted without its end plates, for example, is not cut back, so it is a different piece. Marks are numbered again across the whole model, so other parts' numbers can change too.
 
-Every pasted member, hole, cope, connection and footing gets a new id, so nothing in the model is ever shared between a copy and its original.
+Every pasted member, hole, cope, bolt, weld, connection and footing gets a new id, so nothing in the model is ever shared between a copy and its original.
 
 ## If the clipboard is refused
 
