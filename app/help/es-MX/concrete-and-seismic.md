@@ -8,7 +8,7 @@ from: aeb042a9
 Los bloques {{ui:Miembros de concreto}} y {{ui:Cargas sísmicas}} de la pestaña {{ui:Análisis}} revisan vigas y columnas de concreto reforzado, y generan las fuerzas laterales de un sismo sobre los pisos de un marco. Ambos siguen la ejecución de la pestaña {{ui:Análisis}} y se guardan con el modelo.
 
 :::warning
-Los resultados son **para la revisión de un ingeniero**: una ayuda hasta que alguien la haya revisado. Las revisiones de concreto usan fuerzas de primer orden, excepto que una columna en un marco que usted llama sin desplazamiento se diseña para su momento amplificado, sin amplificación por desplazamiento, sin diseño a torsión, sin detallado sísmico (capítulo 18 de ACI) y sin detallado de amarres. Las cargas sísmicas excluyen el factor de redundancia, el efecto sísmico vertical, la amplificación torsional y los efectos P-delta. Las cargas de viento todavía no están construidas.
+Los resultados son **para la revisión de un ingeniero**: una ayuda hasta que alguien la haya revisado. Las revisiones de concreto usan fuerzas de primer orden, excepto que una columna en un marco que usted llama sin desplazamiento se diseña para su momento amplificado, sin amplificación por desplazamiento, sin diseño a torsión, sin detallado sísmico (capítulo 18 de ACI) y sin detallado de amarres. Las cargas sísmicas excluyen el factor de redundancia, el efecto sísmico vertical, la amplificación torsional y los efectos P-delta. Las cargas de viento tienen [su propio bloque](topic:wind-seismic-combinations).
 :::
 
 ## Dibuje los miembros

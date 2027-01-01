@@ -9,7 +9,7 @@ keywords: concrete, reinforced concrete, ACI 318, ACI 318-19, rebar, beam, colum
 The {{ui:Concrete members}} and {{ui:Seismic loads}} blocks in the {{ui:Analysis}} tab check reinforced concrete beams and columns, and make the sideways forces of an earthquake on the floors of a frame. Both follow the {{ui:Analysis}} tab's run and are saved with the model.
 
 :::warning
-The results are **for checking by an engineer**: an aid until one has reviewed it. Concrete checks use first-order forces, except that a column in a frame you call non-sway is designed for its magnified moment, with no sway magnification, no torsion design, no seismic detailing (ACI chapter 18) and no tie detailing. The seismic loads leave out the redundancy factor, the vertical seismic effect, torsional amplification and P-delta effects. Wind loads are not built yet.
+The results are **for checking by an engineer**: an aid until one has reviewed it. Concrete checks use first-order forces, except that a column in a frame you call non-sway is designed for its magnified moment, with no sway magnification, no torsion design, no seismic detailing (ACI chapter 18) and no tie detailing. The seismic loads leave out the redundancy factor, the vertical seismic effect, torsional amplification and P-delta effects. Wind loads have [a block of their own](topic:wind-seismic-combinations).
 :::
 
 ## Draw the members

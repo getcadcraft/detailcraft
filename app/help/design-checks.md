@@ -9,7 +9,7 @@ keywords: design, design check, steel design, utilisation, utilization, capacity
 After you run the analysis, the {{ui:Design checks}} block in the {{ui:Analysis}} tab turns its forces into a verdict for every steel member: how much of its capacity the worst combination uses.
 
 :::warning
-It is an **aid until an engineer has reviewed it**. It uses first-order forces only (no second-order effects), checks no torsion, no slender parts in bending, no slender tube walls, no class 4 parts and no connections, and it leaves out what it cannot check and says so. It does not replace an engineer's check, and its results are not a stamp.
+It is an **aid until an engineer has reviewed it**. It uses first-order forces unless you tick Second order (P-Delta) in the analysis, checks no torsion, no slender parts in bending, no slender tube walls, no class 4 parts and no connections, and it leaves out what it cannot check and says so. It does not replace an engineer's check, and its results are not a stamp.
 :::
 
 ## Choose a code
@@ -52,7 +52,7 @@ It also shows **not checked** when its main force has no check here:
 
 A member reads *passes, partly checked*, with the reason, when such a force is smaller: torsion over 1 % of the shear yield strength, any compression in such a tube or section, compression with a free end and K below 2, over 1 % of the buckling strength with K = 2. So does one that ends at a joint where the next piece goes on in line and nothing holds the joint in one direction: its true buckling length is longer than the one used. The percentage and the color of the member are of what was checked.
 
-The welds at the joints have [their own check](topic:weld-checks). Also not built: second-order effects, torsion, shear buckling together with bending, bolted connections, fatigue, fire and seismic detailing. Concrete members and seismic loads have [their own checks](topic:concrete-and-seismic). See [Not built yet](topic:not-built-yet).
+The welds at the joints have [their own check](topic:weld-checks). Some connections have [a check to EN 1993-1-8](topic:connection-checks). Also not built: torsion, shear buckling together with bending, a check of bolted connections to AISC 360, fatigue, fire and seismic detailing. Concrete members and seismic loads have [their own checks](topic:concrete-and-seismic). See [Not built yet](topic:not-built-yet).
 
 ## The report
 

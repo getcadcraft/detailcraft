@@ -44,5 +44,5 @@ Select a tab (click it, or a bolt) to see and change its settings. {{ui:Apply to
 
 - The tab is part of the column's assembly (welded in the shop); the beam's assembly has its holes only.
 - A skewed or sloped beam is cut further back than a square one so its nearest corner keeps the gap. DetailCraft cuts beams square: the fabricator cuts the end to suit. The tab's edge at the column is drawn square too.
-- DetailCraft does not check strength. Edge distance and pitch warnings follow AISC 360-22 where AISC applies and EN 1993-1-8 Table 3.3 otherwise (see [Troubleshooting](topic:troubleshooting)); they also say when the tab is deeper than the beam web between its fillets, or the bolts sit too close to the beam's cut end.
+- DetailCraft does not check strength by itself; there is a separate [check to EN 1993-1-8](topic:connection-checks), for an engineer to review; it takes a skewed or sloped beam as square and level. Edge distance and pitch warnings follow AISC 360-22 where AISC applies and EN 1993-1-8 Table 3.3 otherwise (see [Troubleshooting](topic:troubleshooting)); they also say when the tab is deeper than the beam web between its fillets, or the bolts sit too close to the beam's cut end.
 - The [clash check](topic:clash-check) leaves a tab and the members it joins out: they are meant to meet.

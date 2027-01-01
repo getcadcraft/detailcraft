@@ -51,4 +51,4 @@ The tube has to run beside the plate, with a wall square to it: with two 12 mm p
 - A tube's slot is not cut in the model; the [clash check](topic:clash-check) leaves the brace and its gusset alone.
 - The gusset is not welded to a beam it touches, and corner gussets welded to both beam and column, chamfered corners and the work-point layout of a Uniform Force Method connection are not made yet.
 - A file with a bolted tube opens in an older version of DetailCraft as a tube slotted over its gusset and welded; one bolted to a plate that was already there is not made in it.
-- DetailCraft does not design the gusset or the bolts (no strength checks); the warnings are spacing and fit.
+- DetailCraft does not design the gusset or the bolts; the warnings are spacing and fit. An angle or flat bar bolted to its gusset, or a tube slotted over it, has a separate [check to EN 1993-1-8](topic:connection-checks).

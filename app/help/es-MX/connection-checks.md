@@ -26,15 +26,18 @@ En una placa de cortante, la tabla empieza por la resistencia del grupo de perno
 | Placa de extremo, solo cortante | cortante del alma de la viga, pernos a cortante, aplastamiento en la placa y en la columna, soldaduras del alma |
 | Placa base | concreto bajo la placa, y con momento la sección en T y el concreto juntos; al levantarse, las anclas a tensión y la flexión de la placa; cortante en la base por fricción y por las anclas |
 | Placa de nudo con angular o pletina atornillados | pernos, aplastamiento en la diagonal y en la placa de nudo, sección bruta y neta de la diagonal, la soldadura al soporte como una fuerza repartida en su longitud |
+| Placa de nudo con un tubo ranurado sobre ella y soldado | sección bruta y neta del tubo, las soldaduras a lo largo de sus ranuras y la soldadura al apoyo, cada una como una fuerza repartida en su longitud; no la propia placa de nudo |
 
 ### Qué no se revisa
 
 - Una placa de extremo que transmite momento (necesita el método de componentes). Dice "no revisado".
+- El ángulo de una viga que llega sesgada o con pendiente a su apoyo. Su placa de cortante o placa de extremo se calcula como si la viga llegara a escuadra y a nivel, y la tabla no lo indica: haga que su ingeniero revise esa conexión.
+- Una placa de cortante en el alma de otra viga. Dice "no revisado".
 - [Placas de patín](topic:flange-plates), empalmes e ingletes. Dicen "no revisado".
 - Pernos pretensados, conexiones largas, placas de relleno, agujeros sobredimensionados y alargados, efecto palanca, y la columna o la viga a la que se hace la conexión.
 - Al levantarse, la soldadura de la columna a la placa base, el agarre de las anclas en el concreto, y las anclas a tensión y cortante a la vez.
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
-- Un tubo ranurado sobre una placa de nudo, o atornillado a ella con una placa en su extremo.
+- Un tubo atornillado a su placa de nudo con una placa en su extremo. Dice "no revisado".
 - Una conexión con un diámetro de perno o de ancla de 0, un agujero más pequeño que su perno o su ancla, dos de ellos más juntos que el diámetro de uno o de su agujero, o una soldadura sin tamaño (0 o PENDIENTE); y una conexión que no se pudo formar. Dice "no revisado" y nombra lo que no se revisó; una fila por encima de 1 sigue sin pasar.
 
 ## Valores EN

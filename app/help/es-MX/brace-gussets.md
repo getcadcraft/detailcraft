@@ -50,4 +50,4 @@ El tubo debe correr junto a la placa, con una pared a escuadra con ella: con dos
 - La ranura de un tubo no se corta en el modelo; la [verificación de interferencias](topic:clash-check) deja fuera el contraviento y su placa de nudo.
 - Todavía no se generan placas de nudo soldadas a la vez a viga y columna, esquinas con chaflán ni la disposición por punto de trabajo de una conexión Uniform Force Method. La placa de nudo no se suelda a una viga con la que toca.
 - Un archivo con un tubo atornillado se abre en una versión anterior de DetailCraft como un tubo ranurado sobre su placa de nudo y soldado; el que está atornillado a una placa que ya existía no se construye en ella.
-- DetailCraft no diseña la placa de nudo ni los pernos (no hay verificaciones de resistencia); las advertencias son de separación y de ajuste.
+- DetailCraft no diseña la placa de nudo ni los pernos; las advertencias son de separación y de ajuste. Un ángulo o una solera atornillados a su placa de nudo, o un tubo ranurado sobre ella, tienen una [revisión según EN 1993-1-8](topic:connection-checks) aparte.

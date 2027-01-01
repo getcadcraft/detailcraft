@@ -9,7 +9,7 @@ keywords: base plate, baseplate, anchor rods, anchor bolts, holding down bolts, 
 A base plate connection puts a plate under the column, cuts the column short by the plate thickness, welds the two together, and adds four anchor rods through holes in the plate.
 
 :::warning
-The sizes are starting values, not a design. DetailCraft does not check bearing, rod strength or embedment.
+The sizes are starting values, not a design. Bearing and the strength of the rods are looked at only in the separate [check to EN 1993-1-8](topic:connection-checks); embedment is not checked.
 :::
 
 ## Add a base plate

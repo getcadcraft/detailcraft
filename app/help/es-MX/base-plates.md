@@ -8,7 +8,7 @@ from: 1e5cdf81
 Una conexión de placa base coloca una placa bajo la columna, acorta la columna en el espesor de la placa, la suelda a ella y agrega cuatro varillas de anclaje que atraviesan los agujeros de la placa.
 
 :::warning
-Las medidas son valores iniciales, no un diseño. DetailCraft no verifica el aplastamiento, la resistencia de las varillas ni la profundidad de empotramiento.
+Las medidas son valores iniciales, no un diseño. El aplastamiento y la resistencia de las varillas solo se ven en una [revisión según EN 1993-1-8](topic:connection-checks) aparte; la profundidad de empotramiento no se revisa.
 :::
 
 ## Agregar una placa base

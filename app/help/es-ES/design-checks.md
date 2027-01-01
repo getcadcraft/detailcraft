@@ -8,7 +8,7 @@ from: 2c32f05e
 Después de ejecutar el análisis, el bloque {{ui:Design checks}} de la pestaña {{ui:Analysis}} convierte sus esfuerzos en un veredicto para cada miembro de acero: qué parte de su capacidad utiliza la combinación más desfavorable.
 
 :::warning
-Es una **ayuda hasta que un ingeniero la haya revisado**. Usa solo esfuerzos de primer orden (sin efectos de segundo orden), no comprueba la torsión, las partes esbeltas a flexión, los tubos de pared esbelta, las partes de clase 4 ni las uniones, y deja fuera lo que no puede comprobar, indicándolo. No sustituye la comprobación de un ingeniero, y sus resultados no son un sello de conformidad.
+Es una **ayuda hasta que un ingeniero la haya revisado**. Usa esfuerzos de primer orden salvo que marque Segundo orden (P-Delta) en el análisis, no comprueba la torsión, las partes esbeltas a flexión, los tubos de pared esbelta, las partes de clase 4 ni las uniones, y deja fuera lo que no puede comprobar, indicándolo. No sustituye la comprobación de un ingeniero, y sus resultados no son un sello de conformidad.
 :::
 
 ## Elija una norma
@@ -51,7 +51,7 @@ También muestra **no comprobado** cuando su esfuerzo principal no tiene comprob
 
 Un miembro aparece como *cumple, comprobado parcialmente*, con el motivo, cuando ese esfuerzo es menor: torsión de más del 1 % de la resistencia de fluencia a cortante, cualquier compresión en un tubo o una sección así, compresión con un extremo libre y K menor que 2, de más del 1 % de la resistencia a pandeo con K = 2. También el que termina en una unión donde la pieza siguiente sigue en línea y nada sujeta la unión en una dirección: su longitud de pandeo real es mayor que la usada. El porcentaje y el color del miembro son de lo que se comprobó.
 
-Las soldaduras de los nudos tienen [su propia comprobación](topic:weld-checks). Tampoco están incluidos: efectos de segundo orden, torsión, pandeo por cortante junto con flexión, uniones atornilladas, fatiga, incendio y detallado sísmico. Los miembros de hormigón y las cargas sísmicas tienen [sus propias comprobaciones](topic:concrete-and-seismic). Véase [Aún no incluido](topic:not-built-yet).
+Las soldaduras de los nudos tienen [su propia comprobación](topic:weld-checks). Algunas uniones tienen [una comprobación según EN 1993-1-8](topic:connection-checks). Tampoco están incluidos: torsión, pandeo por cortante junto con flexión, comprobación de uniones atornilladas según AISC 360, fatiga, incendio y detallado sísmico. Los miembros de hormigón y las cargas sísmicas tienen [sus propias comprobaciones](topic:concrete-and-seismic). Véase [Aún no incluido](topic:not-built-yet).
 
 ## El informe
 

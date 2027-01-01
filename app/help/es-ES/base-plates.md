@@ -8,7 +8,7 @@ from: 1e5cdf81
 Una unión con placa de base coloca una placa bajo el pilar, acorta el pilar en el espesor de la placa, suelda ambos entre sí y añade cuatro barras de anclaje que atraviesan orificios de la placa.
 
 :::warning
-Las dimensiones son valores de partida, no un diseño. DetailCraft no comprueba la resistencia al aplastamiento, la resistencia de las barras ni el empotramiento.
+Las dimensiones son valores de partida, no un diseño. El aplastamiento y la resistencia de las barras solo se miran en una [comprobación según EN 1993-1-8](topic:connection-checks) aparte; el empotramiento no se comprueba.
 :::
 
 ## Añadir una placa de base

@@ -8,16 +8,16 @@ from: 21e028b2
 Una conexión con placa de extremo suelda una placa al extremo de la viga y la atornilla al ala o alma de la columna. DetailCraft coloca la placa, recorta la viga, taladra agujeros coincidentes en la placa y en el ala de la columna, agrega los pernos y la soldadura, y revisa las distancias a borde y la separación.
 
 :::warning
-DetailCraft no diseña conexiones. La configuración son valores iniciales para que usted los cambie; nada revisa la resistencia. Las advertencias de borde y separación usan los mínimos de la Tabla 3.3 de EN 1993-1-8, que pueden diferir de las reglas con las que usted trabaja.
+DetailCraft no diseña conexiones. La configuración son valores iniciales para que usted los cambie; la resistencia solo se ve en una [revisión según EN 1993-1-8](topic:connection-checks) aparte, solo a cortante y como si la viga llegara a la columna a escuadra. Las advertencias de borde y separación usan los mínimos de la Tabla 3.3 de EN 1993-1-8, que pueden diferir de las reglas con las que usted trabaja.
 :::
 
 ## Qué puede conectar
 
 - Una viga **a nivel** (ambos extremos a la misma altura), vertical (rotación 0), con perfil en I.
-- Hacia el **ala** o el **alma** de una columna en I **vertical**, a escuadra.
+- Hacia el **ala** o el **alma** de una columna en I **vertical**, a escuadra o con un ángulo en planta. Con un ángulo, la placa se apoya plana en el ala o en el alma, la cara respecto a la que la viga esté más cerca de la escuadra, y el extremo de la viga se corta según la placa.
 - El extremo de la viga debe estar sobre la línea de la columna, entre la base y la parte superior de la columna.
 
-Las vigas sesgadas o inclinadas y las secciones que no son en I se rechazan con un motivo: para ellas use [placas de cortante](topic:shear-tabs). En un alma, la placa y las alas de la viga deben caber entre las alas de la columna; DetailCraft advierte cuando no caben.
+Las vigas con pendiente y las secciones que no son en I se rechazan con un motivo. Para una viga con pendiente o de canal use [placas de cortante](topic:shear-tabs). En un alma, la placa y las alas de la viga deben caber entre las alas de la columna; DetailCraft advierte cuando no caben.
 
 :::tip
 Con rotación 0, las alas de una columna miran en la dirección de los ejes numerados (x). Una viga que va de A a B llega al alma y recibe una placa de extremo en el alma.
@@ -27,13 +27,12 @@ Con rotación 0, las alas de una columna miran en la dirección de los ejes nume
 
 1. Elija {{ui:Seleccionar}} ({{key:V}}) y haga clic en la viga.
 2. Elija {{ui:Placas de extremo}} en el grupo {{ui:Conectar}}, o {{ui:Agregar placas de extremo}} en el panel {{ui:Propiedades}}.
-3. Cada extremo libre de la viga que llega a un ala o alma de columna a escuadra recibe una placa. La barra de estado dice "2 placas de extremo agregadas. Seleccione una para cambiar su placa, pernos y soldadura; Similares la copia a uniones como ella."
+3. Cada extremo libre de la viga que llega a un ala o alma de columna recibe una placa. La barra de estado dice "2 placas de extremo agregadas. Seleccione una para cambiar su placa, pernos y soldadura; Similares la copia a uniones como ella."
 4. La primera placa de extremo nueva queda seleccionada y su configuración aparece en el panel {{ui:Propiedades}}.
 
 Si no pasa nada, lea la barra de estado:
 
 - "Esta viga no termina en una línea de columna. Las placas de extremo van donde el extremo de una viga llega a una columna vertical."
-- "Esta viga llega a una columna en ángulo o tiene pendiente: las placas de extremo se construyen para uniones a escuadra y a nivel. Use Placas de cortante."
 - "Ambos extremos ya tienen conexiones."
 
 ## Cambiar la placa, los pernos y la soldadura
