@@ -5316,6 +5316,7 @@
   "frame.joint.note.notchecked.axial": "Sin revisar: esta viga lleva además una fuerza axial, y aquí solo se revisa su cortante.",
   "frame.joint.note.notchecked.boltsize": "Sin revisar: los pernos o las anclas. Su diámetro no es el de un perno ni el de un ancla.",
   "frame.joint.note.notchecked.hole": "Sin revisar: los pernos o las anclas en sus agujeros, que son demasiado pequeños.",
+  "frame.joint.note.notchecked.membershort": "Sin revisar: las soldaduras y los pernos en un miembro demasiado corto para sus conexiones. Vea Problemas.",
   "frame.joint.note.notchecked.oneplace": "Sin revisar: pernos o anclas más juntos que el diámetro de un perno o de su agujero.",
   "frame.joint.note.notchecked.notbuilt": "Sin revisar: esta conexión no se pudo formar. Vea Problemas.",
   "frame.joint.note.notchecked.weldsize": "Sin revisar: una soldadura que no tiene tamaño.",

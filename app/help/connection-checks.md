@@ -37,6 +37,7 @@ For a shear tab the table starts with the bolt group resistance VRd: the number 
 - A single angle bolted through one leg loses strength by its eccentricity; that reduction is not built.
 - A tube slotted over a gusset, or bolted to it through a plate in its end.
 - A joint with a bolt or rod diameter of 0, a hole smaller than its bolt or rod, two of them closer together than the diameter of one or its hole, or a weld with no size (0 or PENDING); and a joint that could not be made at all. It says "not checked" and names what was not checked; a row over 1 still fails.
+- A joint at the end of a member that is [too short for its connections](topic:troubleshooting#this-member-is-too-short-for-its-connections), when its own welds, bolts or plates are among those that have no room; and every joint of a member of which nothing is left. It says "not checked" and why; a row over 1 still fails. The member's other joints are checked as before.
 
 ## EN values
 
