@@ -37,6 +37,8 @@ Para una placa: la cara de la placa con sus agujeros, y su borde como sección. 
 
 La escala se elige de una lista (de 1:1 a 1:200) para que la pieza quepa en la hoja. Una pieza larga y poco profunda quedaría demasiado fina para leerse a una sola escala, así que cuando el canto saldría con menos de 30 mm en papel, el canto se dibuja a una escala mayor que la longitud. El título de la vista lo indica, por ejemplo "longitud 1:20, canto 1:5 (no a una sola escala; mandan las cotas)". Lea siempre las medidas en las cotas, no midiendo la hoja.
 
+En una hoja pequeña como A4, las vistas y notas de algunas piezas llegarían hasta el cajetín de la esquina. Entonces se dibujan más juntas: la planta del ala superior (o la lista de bordes de una placa biselada) sube, la planta toma una escala menor cuando hace falta, y las notas largas siguen al lado o debajo. El título de la vista dice la escala a la que está dibujada. Los planos sin nada en medio quedan como están, y también aquel en el que usted movió u ocultó la cota que estorbaba. Una pieza con muchísimas cotas puede necesitar más sitio del que tiene una hoja pequeña: elija para ella una hoja mayor, o revise su plano antes de emitirlo.
+
 ## Conviene saber
 
 - La cantidad es el número de piezas con esa marca en el modelo. Las marcas pueden renumerarse tras un cambio; véase [Comprobar marcas y la lista de materiales](topic:marks-and-bom).
