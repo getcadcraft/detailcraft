@@ -46,6 +46,8 @@ For a plate: the plate face with its holes, and its edge as the section. A [bent
 
 The scale is picked from a list (1:1 up to 1:200) so the part fits the sheet. A long, shallow part would be too thin to read at one scale, so when the depth would come out under 30 mm on paper the depth is drawn at a larger scale than the length. The view title then says so, for example "length 1:20, depth 1:5 (not to one scale; dimensions govern)". Always read sizes from the dimensions, not by measuring the sheet.
 
+On a small sheet such as A4, the views and notes would reach down to the title block in the corner for some parts. They are then drawn closer together: the top flange plan (or a beveled plate's list of edges) moves up, the plan gets a smaller scale when it has to, and long notes run on beside or below. The view title says the scale it is drawn at. Drawings with nothing in the way stay as they are, and so does one where you moved or hid the dimension that was in the way. A part with very many dimensions can need more room than a small sheet has: choose a larger sheet for it, or look its drawing over before you issue it.
+
 ## Things to know
 
 - The quantity is the number of parts with that mark in the model. Marks can renumber after a change; see [Check marks and the bill of materials](topic:marks-and-bom).

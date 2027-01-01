@@ -43,6 +43,8 @@ import { lenText, sizeText, tenthText, plateText, unitText, weightText, weightUn
 import { tessellate, radiusOf, outlineArea, outlinePerimeter } from './plate.js';
 import { sideLoop } from './bend.js';   // a bent plate is drawn flat, with its bend lines and its side
 import { edgeMarks, coneMarks, coneLines, prepBlock, prepBlockHeight, endBevelRows } from './prep-draw.js';   // FX.1153/FX.1154
+import { wrapText } from './sideblock.js';
+import { lowOf, onCorner, underFrame, besideCorner, CORNER_TOP } from './corner-clear.js';   // nothing of the drawing on the title block in the corner
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200];
 const pickScale = (size, room) => SCALES.find((n) => size / n <= room) || SCALES[SCALES.length - 1];
@@ -69,14 +71,37 @@ export function offSteelMarks(built, marks) {
 
 export function shopDrawing(part0, info = {}) {
   if (info.dims) return withDims(info.dims, () => shopDrawing(part0, { ...info, dims: null }));   // the set's dimension style (dim-style.js)
-  const r = drawPart(straight(part0), info);
+  const r = clearDrawing(straight(part0), info);
   if (r.refused) return r;
   const { groups, frames, ...sheet } = r, ed = applyEdits(sheet, groups, info.edits || [], frames);   // dimensions moved or hidden on the sheet (dim-adjust.js)
   // a sheet with a dimension moved, hidden or added shows as changed: its hash covers the edits that applied
   const hash = ed.items === sheet.items ? sheet.hash : contentHash([{ k: 'text', s: sheet.hash + JSON.stringify((info.edits || []).filter((e) => !ed.adjust.lost.includes(e.key))), x: 0, y: 0, h: 0 }]);
   return { ...sheet, items: ed.items, dims: ed.dims, adjust: ed.adjust, hash };
 }
+/**
+ * The drawing with nothing standing on the title block in the corner. Where something does, the views are drawn again closer together, then the
+ * flange's plan at smaller scales, until it is clear; where no step clears it, the one with the least on the block or under the sheet's frame. A
+ * sheet with nothing in the way stays as it is, and so does one whose dimensions were moved or hidden out of the way by hand. A step that would
+ * lose a dimension added on the sheet is not taken.
+ */
+function clearDrawing(part, info) {
+  const sheet = withStrip(paperOf(info.paper), info.block), edits = info.edits || [], moved = edits.filter((e) => !e.add);
+  let best = null, least = Infinity, gone = [];
+  for (let tight = 0, more = true; more; tight++) {
+    const lay = { tight, more: false, end: 0, broken: false }, r = drawPart(part, { ...info, lay });
+    if (r.refused) return r;
+    const items = r.items.slice(0, lay.end), on = onCorner(items, sheet), n = on + underFrame(items);
+    const lost = edits.length ? applyEdits({ items }, r.groups, edits, r.frames).adjust.lost : [];
+    if (!tight) gone = lost;
+    if (n < least && lost.every((q) => gone.includes(q))) { best = r; least = n; }
+    const clear = tight || lay.broken ? !n : !on;   // broken notes take more lines: they must not push the last ones off the sheet
+    more = !clear && lay.more && !(!tight && moved.length && !onCorner(applyEdits({ items }, r.groups, moved, r.frames).items, sheet));
+  }
+  return best;
+}
+/** info.lay (clearDrawing): its tight is 0 for the sheet as it always was, from 1 up closer together. Sets lay.end, how many items the drawing has before its title block, lay.more, whether a next step can help, and lay.broken, whether a note was broken into lines. */
 function drawPart(part, info) {
+  const { lay } = info;
   const refused = shopRefusal(part);
   if (refused) return { refused };
   const SHEET = withStrip(paperOf(info.paper), info.block), k = SHEET.k;
@@ -141,7 +166,14 @@ function drawPart(part, info) {
   let ny = nx;
   if (H / nx < 30 * Math.min(k, 1)) ny = pickScale(H, Math.min(60 * k, roomH));
   const sx = 1 / nx, sy = 1 / ny;
-  const ex = (x) => X0 + x * sx, ey = (y) => Y0 + (y + H / 2) * sy;
+  // closer together (clearDrawing): the elevation hangs under the sheet heading, the flange's plan right under its dimensions, at one standard scale
+  // after the other down to 5 mm deep
+  const slant = !isPlate && ['start', 'end'].some((e) => Math.abs(part.endCuts?.[e]?.ku || 0) > 1e-3);   // an end cut seen from above only
+  const planAt = flangeHoles.length || slant ? Math.min(ny, pickScale(p.width, 40 * k)) : Infinity, plans = SCALES.filter((n) => n === planAt || (n > planAt && p.width / n >= 5));
+  const saddled = (end) => (p.kind === 'CHS' && part.endCuts?.[end]?.saddle ? end : null), sads = ['start', 'end'].filter(saddled);
+  lay.more = lay.tight < (plans.length || 1);
+  const Yb = lay.tight ? Math.max(Y0, SHEET.h - 52 - H * sy) : Y0;
+  const ex = (x) => X0 + x * sx, ey = (y) => Yb + (y + H / 2) * sy;
   // a shaped plate (FX.852) is drawn at one scale, to its true outline
   if (part.outline) {
     const n = Math.max(pickScale(L, Math.max(120, SHEET.w - 150 - 55 * k)), pickScale(H, roomH));
@@ -160,7 +192,6 @@ function drawPart(part, info) {
   // a mitre's ends (0.7.1 71.20) where the cut face crosses the web's plane; square ends at 0 and L
   // a plate is seen on its face, its width up the sheet (a stair's flat-bar stringer)
   // a round tube cut to sit on another (saddle.js): its end as the elevation sees it, the farther out of the near and the far wall
-  const saddled = (end) => (p.kind === 'CHS' && part.endCuts?.[end]?.saddle ? end : null);
   const sil = (end, v) => { const u = Math.sqrt(Math.max(0, h2 * h2 - v * v)), a = endX(part, end, u, v), b = endX(part, end, -u, v); return end === 'start' ? Math.min(a, b) : Math.max(a, b); };
   const silPts = (end) => Array.from({ length: 23 }, (_, i) => -h2 + (i + 1) * H / 24).map((v) => [sil(end, v), v]);
   const xs0 = (v) => (isPlate ? endX(part, 'start', v, 0) : saddled('start') ? sil('start', v) : endX(part, 'start', 0, v)), xs1 = (v) => (isPlate ? endX(part, 'end', v, 0) : saddled('end') ? sil('end', v) : endX(part, 'end', 0, v));
@@ -231,12 +262,11 @@ function drawPart(part, info) {
     const x0 = end === 'start' ? 0 : L, off = Math.abs(x(v) - x0); if (off < 0.5) continue;
     const y = v > 0 ? ey(h2) + 5 : ey(-h2) - 4.5; dimH(Math.min(ex(x0), ex(x(v))), Math.max(ex(x0), ex(x(v))), y, v > 0 ? ey(h2) + 1 : ey(-h2) - 1, off);
   }
-  const slant = !isPlate && ['start', 'end'].some((e) => Math.abs(part.endCuts?.[e]?.ku || 0) > 1e-3);   // seen from above only
 
   // top flange plan (members with flange holes, or an end cut across the flanges)
   if (flangeHoles.length || slant) {
-    const bf = p.width, nf = pickScale(bf, 40 * k), sf = Math.max(sy, 1 / nf);
-    const Y1 = Y0 - 80 * k;
+    const bf = p.width, nf = pickScale(bf, 40 * k), sf = lay.tight ? 1 / plans[lay.tight - 1] : Math.max(sy, 1 / nf);
+    const Y1 = lay.tight ? lowOf(items.slice(1)) - 8.5 - bf * sf : Y0 - 80 * k;
     const fy = (u) => Y1 + (u + bf / 2) * sf;
     T(t(p.kind === 'L' ? 'shopdwg.view.leg-flat' : 'shopdwg.view.top-flange', { scale: ratio(Math.round(1 / sf * 100) / 100) }), X0, fy(bf / 2) + 5, 2.6, { bold: true });
     const a = cope('start', 'top'), b = cope('end', 'top');
@@ -258,9 +288,9 @@ function drawPart(part, info) {
     for (const [face, vals] of same ? [['both', top]] : [['top', top], ['bottom', bottom]]) {
       if (vals.length < 3) continue;
       const line = under - far(under === fy(-bf / 2) ? 7 : 5), from = under === fy(-bf / 2) ? under - 1 : line + 1.5;
-      // on a short sheet the row is down at the title block (to 64 mm): running positions only where a figure has no room
+      // on a short sheet the row is down at the title block (to 64 mm), or was before the views moved together: running positions only where a figure has no room
       track.begin('part', 'h', from, 'r' + sigOf(vals));   // the row's name moves with it
-      under = rowH(draw('h'), { vals, at: ex, line, from, ord: !SHEET.strip && line < 70 ? 'need' : 'always', ...endsX });
+      under = rowH(draw('h'), { vals, at: ex, line, from, ord: !SHEET.strip && line - Y1 + Y0 - 80 * k < 70 ? 'need' : 'always', ...endsX });
       if (!same) T(t('shopdwg.row.' + face), ex(0) - 3, line - 4, 1.9, { align: 'right' });
       track.end();
     }
@@ -305,29 +335,31 @@ function drawPart(part, info) {
   }
 
   // hole schedule
+  const deck = lowOf(items.slice(1)), closer = lay.tight && sads.length && !plans.length, listed = isPlate && prepBlockHeight(part) > 0;   // closer: a tube's template from right under the views down to the title block's top, the notes under it
   const groups = new Map();
   for (const h of part.holes) { const k = (isPlate ? 'plate' : h.face === 'web' ? 'web' + (h.wall || '') : h.face) + '|' + holeSize(h); groups.set(k, (groups.get(k) || 0) + 1); }
-  let ly = Math.min(72, Y0 - 103 * k, under - 5);
+  let ly = closer ? CORNER_TOP - 4 : Math.min(72, lay.tight && !listed ? deck - 5 : Y0 - 103 * k, under - 5);
   T(t('shopdwg.holes'), 30, ly, 2.8, { bold: true });
+  // a line of them, broken where it would run into the title block
+  const note = (s, step, h = 2.5, o = {}) => { ly -= step; besideCorner(s, h, ly, SHEET, o.bold).forEach((line, i) => { if (i) { ly -= h + 0.8; lay.broken = true; } T(line, 30, ly, h, o); }); };
   if (!groups.size) { ly -= 4.5; T(t('shopdwg.holes.none'), 30, ly, 2.5); }
   for (const [k, n] of groups) { ly -= 4.5; const [where, d] = k.split('|'); const at = p.kind === 'L' ? HOLES_IN_LEG[where] : HOLES_IN_TUBE[where] || HOLES_IN[where]; T(at ? t(at, { n, d: sizeText(d) }) : n + ' x Ø' + sizeText(d) + ' ' + where, 30, ly, 2.5); }
   for (const line of coneLines(part)) { ly -= 4.2; T(line, 30, ly, 2.3); }   // FX.1154: cone holes counted
-  for (const q of offNotes(part.holes.length > 0)) { ly -= 4.2; T(t(q), 30, ly, 2.3); }   // what the set's dimension style leaves out
-  if (info.weld) { ly -= 6; T(t('shopdwg.weld', { weld: info.weld }), 30, ly, 2.5); }
-  for (const line of info.weldLines || []) { ly -= 4.5; T(line, 30, ly, 2.5); }
-  if (isPlate && prepBlockHeight(part)) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: 14 });   // FX.1153 + FX.1154
-  for (const row of endBevelRows(part)) { ly -= 4.5; T(row, 30, ly, 2.5); }   // the flanges a groove weld has beveled
-  for (const line of endCutNotes(part)) { ly -= 4.5; T(line, 30, ly, 2.5); }
+  for (const q of offNotes(part.holes.length > 0)) note(t(q), 4.2, 2.3);   // what the set's dimension style leaves out
+  if (info.weld) note(t('shopdwg.weld', { weld: info.weld }), 6);
+  for (const line of info.weldLines || []) note(line, 4.5);
+  if (listed) prepBlock({ part, mark: info.mark, T, P, x: 110, y: Math.min(lay.tight ? deck - 4 : Math.min(72, Y0 - 103 * k) + 30, 68 + prepBlockHeight(part)), minY: lay.tight ? 68 : 14 });   // FX.1153 + FX.1154
+  for (const row of endBevelRows(part)) note(row, 4.5);   // the flanges a groove weld has beveled
+  for (const line of endCutNotes(part)) note(line, 4.5);
   const pitch = Math.max(3, Math.min(4.5, (ly - 12) / (bendList.length || 1)));   // many bends on a small sheet: closer lines
-  for (const line of bendNotes(bendList)) { ly -= pitch; T(line, 30, ly, 2.5, { bold: true }); }
+  for (const line of bendNotes(bendList)) note(line, pitch, 2.5, { bold: true });
 
   // a saddle cut (saddle.js): what it sits on, and its template, the cut unrolled round the outside of the tube with its ordinates
-  const sads = ['start', 'end'].filter(saddled);
   sads.forEach((end, i) => {
     const c = part.endCuts[end].saddle.cut, rows = unroll(part, end, 72), far = Math.max(...rows.map((r) => r.back));
-    ly -= 4.5; T(t('shopdwg.saddle.note', { end: t('shopdwg.end.' + end), d: sadSize(c.d), angle: String(Math.round(c.angle * 10) / 10), offset: fmtLen(Math.abs(c.offset)), gap: fmtLen(c.gap), back: fmtLen(far) }), 30, ly, 2.5);
+    note(t('shopdwg.saddle.note', { end: t('shopdwg.end.' + end), d: sadSize(c.d), angle: String(Math.round(c.angle * 10) / 10), offset: fmtLen(Math.abs(c.offset)), gap: fmtLen(c.gap), back: fmtLen(far) }), 4.5);
     // side by side under the elevation, each as large as a standard scale lets it be
-    const band = 68 * k, top = Y0 - 32 * k, hc = band - 21, W = (SHEET.w - 60) / sads.length - 12, C = Math.PI * p.depth;
+    const top = closer ? deck - 1 : Y0 - 32 * k, band = closer ? top - CORNER_TOP : 68 * k, hc = band - 21, W = (SHEET.w - 60) / sads.length - 12, C = Math.PI * p.depth;
     const n = Math.max(pickScale(C, W), pickScale(far, Math.max(6, hc))), sc = 1 / n, x0 = 30 + i * (W + 12), yb = top - 5 - hc, X = (a) => x0 + a * sc, Y = (b) => yb + b * sc;
     T(t('shopdwg.saddle.title', { end: t('shopdwg.end.' + end), scale: ratio(n) }) + (n === 1 ? ' ' + t('shopdwg.saddle.wrap') : ''), x0, top - 2.6, 2.6, { bold: true });
     if (flangeHoles.length) return;   // the flange's own view is there: the ordinates in the table say it all
@@ -339,9 +371,10 @@ function drawPart(part, info) {
     for (let q = 0; q < 3; q++) T(tab.slice(q * 8, q * 8 + 8).map(cell).join('    '), x0, yb - 7.5 - q * 3.6, 2.1);
   });
   // how to read the template, in lines short enough to stay clear of the title block
-  if (sads.length) for (const line of t(ftin() ? 'shopdwg.saddle.how-ftin' : 'shopdwg.saddle.how').match(/.{1,120}(\s+|$)/g) || []) { ly -= 4.2; T(line.trim(), 30, ly, 2.5); }
+  if (sads.length) for (const line of t(ftin() ? 'shopdwg.saddle.how-ftin' : 'shopdwg.saddle.how').match(/.{1,120}(\s+|$)/g) || []) note(line.trim(), 4.2);
 
   if (part.rolled) for (const line of rollNotes(part.rolled, SHEET.w - 190 - 34)) { ly -= 4.2; T(line, 30, ly, 2.5, { bold: true }); }
+  lay.end = items.length;
 
   // hashed before the title block, so the date, the sheet count and the revision never count as a change (issues.js)
   const hash = contentHash(items);
@@ -510,21 +543,34 @@ function shapedDrawing(part, info, g) {
   dimH(CX - w / 2 * ss, CX + w / 2 * ss, CY - tk / 2 * ss - 8, CY - tk / 2 * ss - 1, w);
   T('t = ' + fmt1(tk), CX, CY - tk / 2 * ss - 15, 2.4, { align: 'center' });
 
-  let ny = yChain - 20;
-  const nx0 = Math.max(30 + cols * block + 8, SHEET.w - 185);
-  T(t('shopdwg.holes'), nx0, ny, 2.8, { bold: true });
+  // closer together (clearDrawing): the notes go on beside where they would stand on the title block, from the top again, and the list of beveled
+  // edges and countersinks goes under the section, above them
+  const { lay } = info, closer = lay.tight > 0, listed = prepBlockHeight(part) > 0, ends = [];
+  if (listed) prepBlock({ part, mark: info.mark, T: (str, x, y, h) => ends.push(x + textWidth(str, h)), P: () => {}, x: 0, y: 0, minY: -1000 });   // how wide the list is
+  const listAt = [SHEET.w - 13 - Math.max(0, ...ends), CY - tk / 2 * ss - 21];
+  lay.more = !closer && (!listed || listAt[0] > xEnd + 3);   // clear of the face's own dimensions
+  let ny = closer && listed ? Math.min(yChain - 20, listAt[1] - 3 - Math.min(30, prepBlockHeight(part))) : yChain - 20, nx = Math.max(30 + cols * block + 8, SHEET.w - 185), wide = 0;
+  const nyTop = ny;
+  /** A line of the notes, `step` under the last one. */
+  const note = (str, step, h = 2.5, o = {}) => {
+    ny -= step;
+    if (closer && ny < CORNER_TOP + 0.5 && nx + wide + 46 < SHEET.w) { nx += wide + 6; ny = nyTop; wide = 0; }
+    (closer ? wrapText(str, h, SHEET.w - 12 - nx, o.bold) : [str]).forEach((line, i) => { if (i) ny -= h + 0.8; T(line, nx, ny, h, o); wide = Math.max(wide, textWidth(line, h, o.bold)); });
+  };
+  note(t('shopdwg.holes'), 0, 2.8, { bold: true });
   const groups = new Map();
   for (const h of part.holes) groups.set(holeSize(h), (groups.get(holeSize(h)) || 0) + 1);
-  if (!groups.size) { ny -= 4.5; T(t('shopdwg.holes.none'), nx0, ny, 2.5); }
-  for (const [d, count] of groups) { ny -= 4.5; T(t('shopdwg.holes.plate', { n: count, d: sizeText(d) }), nx0, ny, 2.5); }
-  for (const h of part.holes.slice(0, 8)) { ny -= 3.8; T(t('shopdwg.hole.at', { d: holeSize(h, fmt1), x: fmt1(h.x), y: fmt1(h.y + w / 2) }), nx0, ny, 2.2); }
-  if (info.weld) { ny -= 6; T(t('shopdwg.weld', { weld: info.weld }), nx0, ny, 2.5); }
-  for (const line of info.weldLines || []) { ny -= 4.5; T(line, nx0, ny, 2.5); }
-  ny -= 6; T(t('shopdwg.area', { area: (outlineArea(o) / 1e6).toFixed(4), cut: lenText(outlinePerimeter(o)) }), nx0, ny, 2.4);
-  ny -= 4.5; T(t('shopdwg.origin'), nx0, ny, 2.2);
-  for (const line of coneLines(part)) { ny -= 4.2; T(line, nx0, ny, 2.2); }   // FX.1154
-  for (const q of offNotes(part.holes.length > 0)) { ny -= 4.2; T(t(q), nx0, ny, 2.2); }
-  prepBlock({ part, mark: info.mark, T, P, x: nx0, y: ny - 6, minY: 68 });   // FX.1153 + FX.1154
+  if (!groups.size) note(t('shopdwg.holes.none'), 4.5);
+  for (const [d, count] of groups) note(t('shopdwg.holes.plate', { n: count, d: sizeText(d) }), 4.5);
+  for (const h of part.holes.slice(0, 8)) note(t('shopdwg.hole.at', { d: holeSize(h, fmt1), x: fmt1(h.x), y: fmt1(h.y + w / 2) }), 3.8, 2.2);
+  if (info.weld) note(t('shopdwg.weld', { weld: info.weld }), 6);
+  for (const line of info.weldLines || []) note(line, 4.5);
+  note(t('shopdwg.area', { area: (outlineArea(o) / 1e6).toFixed(4), cut: lenText(outlinePerimeter(o)) }), 6, 2.4);
+  note(t('shopdwg.origin'), 4.5, 2.2);
+  for (const line of coneLines(part)) note(line, 4.2, 2.2);   // FX.1154
+  for (const q of offNotes(part.holes.length > 0)) note(t(q), 4.2, 2.2);
+  prepBlock({ part, mark: info.mark, T, P, ...(closer ? { x: listAt[0], y: listAt[1], minY: nyTop + 7 } : { x: nx, y: ny - 6, minY: 68 }) });   // FX.1153 + FX.1154
+  lay.end = items.length;
 
   const hash = contentHash(items);
   titleBlock(part, info, g);
