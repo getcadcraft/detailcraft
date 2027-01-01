@@ -147,8 +147,8 @@ export function checkOne(state, conn, built, forces, na = null) {
   if (conn.type === 'baseplate') f.NEd = -f.NEd;
   const r = checkConnection(j.desc, f, NA);
   r.notes.push(...(j.note || []).map((k) => 'info.' + k));
-  // a bolt, hole or weld that cannot be made (bolt-fit.js), or a joint that is not there at all, as Problems lists it: the rows above did not check it, so it is no pass; a row over 1 still fails
-  const open = new Set((built?.problems || []).filter((q) => q.misfit && q.ref === conn.id).map((q) => 'notChecked.' + q.misfit));
+  // a bolt, hole or weld that cannot be made (bolt-fit.js), a joint that is not there at all, or one with no room on its member (`joints`: short-member.js), as Problems lists it: the rows above did not check it, so it is no pass; a row over 1 still fails
+  const open = new Set((built?.problems || []).filter((q) => q.misfit && (q.ref === conn.id || q.joints?.includes(conn.id))).map((q) => 'notChecked.' + q.misfit));
   r.notes.push(...open);
   if (open.size && r.ok) r.checked = false;
   r.type = conn.type;

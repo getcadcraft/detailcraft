@@ -5789,6 +5789,7 @@
   "frame.joint.note.notchecked.axial": "Not checked: this beam also carries an axial force, and only its shear is checked here.",
   "frame.joint.note.notchecked.boltsize": "Not checked: the bolts or rods. Their diameter is not the size of a bolt or rod.",
   "frame.joint.note.notchecked.hole": "Not checked: the bolts or rods in their holes, which are too small for them.",
+  "frame.joint.note.notchecked.membershort": "Not checked: the welds and bolts on a member that is too short for its connections. See Problems.",
   "frame.joint.note.notchecked.oneplace": "Not checked: bolts or rods closer together than the diameter of one or its hole.",
   "frame.joint.note.notchecked.notbuilt": "Not checked: this connection could not be made. See Problems.",
   "frame.joint.note.notchecked.weldsize": "Not checked: a weld that has no size.",

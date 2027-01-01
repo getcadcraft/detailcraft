@@ -96,6 +96,8 @@ A warning. The connections leave some of the member, but less than they need alo
 
 What the two ends need on the same face of the member is added together. The message speaks of the "shortest side" when an end is cut at an angle, because the weld runs all round it.
 
+The joints that have no room are not passed by the check to EN 1993-1-8: they read "not checked" ([What is not checked](topic:connection-checks#what-is-not-checked)).
+
 Check the member's {{ui:Ends (x, y, z mm)}} first: one wrong number there is the usual cause. Otherwise use a smaller plate, weld or bolt group, or another connection.
 
 Not looked at: plates of the two ends that run into each other ([Check for clashes](topic:clash-check) finds them), room for a wrench or a torch ([Constructability checks](topic:constructability)), anchor rods, a miter without plates, a purlin's cleat, what the connections of other members need of this one, and strength. A member without this message has not been checked for any of these.

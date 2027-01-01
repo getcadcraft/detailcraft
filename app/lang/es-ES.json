@@ -5314,6 +5314,7 @@
   "frame.joint.note.notchecked.axial": "Sin comprobar: esta viga lleva además un esfuerzo axil, y aquí solo se comprueba su cortante.",
   "frame.joint.note.notchecked.boltsize": "Sin comprobar: los tornillos o las barras. Su diámetro no es el de un tornillo ni el de una barra.",
   "frame.joint.note.notchecked.hole": "Sin comprobar: los tornillos o las barras en sus agujeros, que son demasiado pequeños.",
+  "frame.joint.note.notchecked.membershort": "Sin comprobar: las soldaduras y los tornillos en un elemento demasiado corto para sus conexiones. Vea Problemas.",
   "frame.joint.note.notchecked.oneplace": "Sin comprobar: tornillos o barras más juntos que el diámetro de un tornillo o de su agujero.",
   "frame.joint.note.notchecked.notbuilt": "Sin comprobar: esta unión no se pudo formar. Vea Problemas.",
   "frame.joint.note.notchecked.weldsize": "Sin comprobar: una soldadura que no tiene tamaño.",

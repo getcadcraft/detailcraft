@@ -232,7 +232,7 @@ export function build(state, opts = {}) {
       if (end === 'start') a = Math.min(...xs); else b = Math.max(...xs);
       faces[end] = F;
     }
-    if (b - a < 1) { problems.push({ ref: id, text: t('build.err.cut-to-nothing'), hard: true }); continue; }
+    if (b - a < 1) { problems.push({ ref: id, text: t('build.err.cut-to-nothing'), hard: true, misfit: 'memberShort', joints: state.connections.filter((c) => membersOf(c).includes(id)).map((c) => c.id) }); continue; }   // joints: what joint-check.js does not pass
     const o = add(d.frame.o, mul(d.frame.x, a));
     const f = { ...d.frame, o, len: b - a };
     const face = (F) => (F ? { x0: F.c - a, ku: F.ku, kv: F.kv, ...(F.saddle ? { saddle: { ...F.saddle, P: [F.saddle.P[0] - a, F.saddle.P[1], F.saddle.P[2]] } } : {}) } : null);

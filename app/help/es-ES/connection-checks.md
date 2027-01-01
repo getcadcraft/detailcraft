@@ -39,6 +39,7 @@ En una cartela de cortante, la tabla empieza por la resistencia del grupo de tor
 - Un solo angular atornillado por un ala pierde resistencia por su excentricidad; esa reducción no está incorporada.
 - Un tubo atornillado a su cartela con una chapa en su extremo. Dice "no comprobado".
 - Una unión con un diámetro de tornillo o de barra de 0, un agujero más pequeño que su tornillo o su barra, dos de ellos más juntos que el diámetro de uno o de su agujero, o una soldadura sin tamaño (0 o PENDIENTE); y una unión que no se pudo formar. Dice "no comprobado" y nombra lo que no se comprobó; una fila por encima de 1 sigue sin cumplir.
+- Una unión en el extremo de un elemento [demasiado corto para sus conexiones](topic:troubleshooting#this-member-is-too-short-for-its-connections), cuando sus propias soldaduras, tornillos o chapas están entre lo que no tiene sitio; y todas las uniones de un elemento del que no queda nada. Dice "no comprobado" y por qué; una fila por encima de 1 sigue sin cumplir. Las demás uniones del elemento se comprueban como antes.
 
 ## Valores EN
 
