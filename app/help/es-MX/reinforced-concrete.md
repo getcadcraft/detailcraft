@@ -32,7 +32,7 @@ Todos los clics caen en un nivel. En la planta es el nivel que se muestra; en 3D
 
 Indique {{ui:Arriba en el nivel}} y el espesor, y haga clic en dos esquinas opuestas. {{key:Esc}} después del primer clic suelta esa esquina.
 
-Cada muro y cada losa es un paso de deshacer y recibe las mismas barras de inicio que uno agregado por ejes. Deshacer el último muro termina la cadena.
+Cada muro y cada losa es un paso de deshacer y recibe las mismas barras de inicio que uno agregado por ejes. Deshacer el último muro termina la cadena. También la termina un cambio de niveles que daría otra altura al siguiente muro; si solo cambia el nombre del nivel, la cadena sigue.
 
 ## Agregar un elemento por ejes
 

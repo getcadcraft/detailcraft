@@ -32,7 +32,7 @@ Todos los puntos caen en un nivel. En la planta es el nivel que se muestra; en 3
 
 Indique {{ui:Cara superior en la planta}} y el espesor, y pulse dos esquinas opuestas. {{key:Esc}} después del primer punto suelta esa esquina.
 
-Cada muro y cada losa es un paso de deshacer y recibe las mismas barras de partida que uno añadido por rejilla. Deshacer el último muro termina la cadena.
+Cada muro y cada losa es un paso de deshacer y recibe las mismas barras de partida que uno añadido por rejilla. Deshacer el último muro termina la cadena. También la termina un cambio de niveles que daría otra altura al siguiente muro; si solo cambia el nombre del nivel, la cadena sigue.
 
 ## Añadir un elemento por rejilla
 

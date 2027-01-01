@@ -6385,6 +6385,7 @@
   "rc.draw.end-chain": "Terminar la cadena",
   "rc.draw.corner": "Ahora haga clic en la esquina opuesta de la losa (Esc cancela).",
   "rc.draw.by-grid": "Para agregarlo por ejes y niveles, use la pestaña Concreto.",
+  "rc.draw.levels": "Los niveles cambiaron, así que se soltó el punto que tenía. Revise el nivel a la derecha y haga clic otra vez.",
   "rc.draw.to.height": "Una altura",
   "rc.draw.height": "Altura (mm)",
   "rc.draw.err.short": "Un muro debe medir al menos {min} mm de largo.",

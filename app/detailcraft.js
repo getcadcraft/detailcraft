@@ -839,7 +839,8 @@ async function start(root) {
     if (t === 'move') { print(tr('xf.move.from')); return; }
     if (t === 'select') { print(tr('tool.select.how')); return; }
     if (t === 'bar') return;   // MW.1513: bar-ui.js says how
-    const how = ['beam', 'brace', 'plate', 'column', 'footing', 'stair', 'select', 'paste', 'shape', 'taper', 'bolt', 'weld', 'wall', 'slab'].includes(t) ? tr('app.tool.how.' + t) : '';
+    if (t === 'wall' || t === 'slab') { print(rcPlace.how()); return; }
+    const how = ['beam', 'brace', 'plate', 'column', 'footing', 'stair', 'select', 'paste', 'shape', 'taper', 'bolt', 'weld'].includes(t) ? tr('app.tool.how.' + t) : '';
     print(how || '');
   }
 

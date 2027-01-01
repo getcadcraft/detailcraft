@@ -6383,6 +6383,7 @@
   "rc.draw.end-chain": "Terminar la cadena",
   "rc.draw.corner": "Ahora pulse la esquina opuesta de la losa (Esc cancela).",
   "rc.draw.by-grid": "Para añadirlo por líneas de rejilla y niveles, use la pestaña Hormigón.",
+  "rc.draw.levels": "Los niveles han cambiado, así que se ha soltado el punto que tenía. Revise el nivel a la derecha y vuelva a pulsar.",
   "rc.draw.to.height": "Una altura",
   "rc.draw.height": "Altura (mm)",
   "rc.draw.err.short": "Un muro debe medir al menos {min} mm de largo.",

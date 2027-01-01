@@ -5,8 +5,11 @@
  * a plane: a grid intersection when one is near, else a point rounded to the pick step. Walls go in a chain: each starts where the last one ended. Each wall
  * and each slab is one undo step, with the same starting bars as one added by grid. The first point in hand is ST.pending, as for a beam.
  *
+ * The levels may change while a tool is on (the levels form, an undo, another person): a renamed level is followed by its height. When the wall or the
+ * slab in hand would then come at other heights, the point is let go and the status line says so.
+ *
  *   toolStarted()  viewChanged()  refreshed()   a tool was chosen; the view or its level changed; the model changed (an edit, an undo, another file)
- *   click(n)  hover(n)  key(e) → true when used  options() → the right-hand panel
+ *   click(n)  hover(n)  key(e) → true when used  options() → the right-hand panel  how() → what to do now, for the status line
  */
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
@@ -22,12 +25,26 @@ export function mountRcPlace(ctx) {
   let on = '';                 // the name of the level drawn on
   let first = null, last = null, count = 0;   // the chain: its first point, the id of its last wall, how many it has
   const mine = () => ST.tool === 'wall' || ST.tool === 'slab', wall = () => ST.tool === 'wall';
-  const levels = () => ST.model.state.levels, level = () => levels().find((l) => l.name === on) || levels()[0];
+  let seen = [], moved = false;   // the levels as they were last; they changed under the point in hand
+  const levels = () => ST.model.state.levels, elevation = () => ST.viewMode === 'elevation';
+  const named = (list, name) => list.find((l) => l.name === name) || list[0];
+  /** The level l as it is now: by its name, or renamed, by its height. Undefined when it is gone. */
+  const still = (l) => l && (levels().find((x) => x.name === l.name) || levels().find((x) => x.z === l.z));
+  /** The level drawn on. */
+  function level() {
+    if (levels() !== seen) {
+      const at = (list) => { const L = named(list, on); return JSON.stringify(L && (wall() ? spanOf(list, L, opts.wall) : L.z)); };
+      const was = at(seen), up = seen.find((l) => l.name === opts.wall.to);
+      on = still(named(seen, on))?.name || ''; if (up) opts.wall.to = still(up)?.name || '';
+      seen = levels(); if (ST.pending && at(seen) !== was) moved = true;
+    }
+    return named(seen, on);
+  }
   const why = (r) => tr('rc.draw.err.' + r.why, r.vars || {});
 
   /** What a click at b would make of the point in hand. */
   function made(b) {
-    const a = ST.pending.p, L = level();
+    const L = level(), a = ST.pending.p;
     if (!wall()) return slabFrom(a, b, opts.slab.t, L.z);
     const S = spanOf(levels(), L, opts.wall);
     return S.why ? S : wallFrom(a, b, opts.wall.t, S);
@@ -48,16 +65,16 @@ export function mountRcPlace(ctx) {
   /** The view picks on the level, and shows the point in hand there. */
   function aim() {
     const v = ST.view, L = level(); if (!v || !mine()) return;
-    v.free = L && ST.viewMode !== 'elevation' ? { n: [0, 0, 1], p: [0, 0, L.z], step: opts.shape.step } : null;
+    v.free = L && !elevation() ? { n: [0, 0, 1], p: [0, 0, L.z], step: opts.shape.step } : null;
     v.sketch = ST.pending && L ? [[ST.pending.p[0], ST.pending.p[1], L.z]] : [];
     v.updateHover(); hover(v.hoverNode); v.drawOverlay();
   }
-  function drop() { ST.pending = first = last = null; count = 0; }
+  function drop() { ST.pending = first = last = null; count = 0; moved = false; }
   function stop(text) { drop(); aim(); ctx.renderProps(); print(text); }
   const endChain = () => stop(tr(last ? 'rc.draw.chain-end' : 'app.place.cancelled'));
 
   function click(n) {
-    if (ST.viewMode === 'elevation' || !level()) { print(tr('rc.draw.err.elev')); return; }
+    if (elevation() || !level()) { print(tr('rc.draw.err.elev')); return; }
     if (!ST.pending) {
       const S = wall() ? spanOf(levels(), level(), opts.wall) : {}; if (S.why) { print(why(S)); return; }
       ST.pending = { p: [...n.p] }; first = ST.pending.p;
@@ -72,17 +89,24 @@ export function mountRcPlace(ctx) {
     aim(); print(tr('rc.draw.next'));
   }
 
-  function toLevel(name) { on = name; drop(); print(tr('app.tool.how.' + ST.tool)); }
-  const planLevel = () => (ST.viewMode === 'plan' && ST.view?.modeOpts.level?.name) || '';
-  function toolStarted() { drop(); if (planLevel()) on = planLevel(); aim(); }
+  let side = false;   // the view was an elevation
+  const how = () => tr(elevation() ? 'rc.draw.err.elev' : !ST.pending ? 'app.tool.how.' + ST.tool : wall() ? 'rc.draw.first' : 'rc.draw.corner');
+  function toLevel(name) { on = name; drop(); print(how()); }
+  const planLevel = () => (ST.viewMode === 'plan' && ST.view?.modeOpts.level) || null;
+  /** A plan whose level was moved or taken away goes to the level drawn on. */
+  function samePlan() { const P = planLevel(), L = level(); if (P && L && P.z !== L.z) ctx.showPlan(L.name); }
+  function toolStarted() { drop(); if (!mine()) return; level(); on = still(planLevel())?.name || on; samePlan(); side = elevation(); aim(); }
   function viewChanged() {
     if (!mine()) return;
-    const to = planLevel(); if (to && to !== level()?.name) toLevel(to);
-    aim(); ctx.renderProps();
+    level(); const to = still(planLevel())?.name; if (to && to !== level().name) toLevel(to);
+    else if (side || elevation()) print(how());
+    side = elevation(); aim(); ctx.renderProps();
   }
   function refreshed() {
     if (!mine()) return;
     if (!ST.pending) drop();   // another file
+    samePlan();
+    if (moved) { stop(tr('rc.draw.levels')); setTimeout(() => print(tr('rc.draw.levels')), 0); return; }   // again after the edit has said that it is done
     if (last && !ST.model.state.rc?.elements.some((x) => x.id === last)) { endChain(); return; }   // its last wall was undone
     aim();
   }
@@ -109,5 +133,5 @@ export function mountRcPlace(ctx) {
     return [p, ...end, el('p', { className: 'dc-note' }, tr('rc.draw.by-grid'))];
   }
 
-  return { toolStarted, viewChanged, refreshed, click, hover, key, options };
+  return { toolStarted, viewChanged, refreshed, click, hover, key, options, how };
 }

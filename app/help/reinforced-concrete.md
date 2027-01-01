@@ -33,7 +33,7 @@ Every click falls on one level. In the plan it is the level shown; in 3D choose 
 
 Set {{ui:Top at level}} and the thickness, and click two opposite corners. {{key:Esc}} after the first click lets go of that corner.
 
-Each wall and each slab is one undo step and gets the same starting bars as one added by grid. Undoing the last wall ends the chain.
+Each wall and each slab is one undo step and gets the same starting bars as one added by grid. Undoing the last wall ends the chain. So does a change of the levels that would give the next wall another height; a level that is only renamed is followed.
 
 ## Add an element by grid
 
