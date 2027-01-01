@@ -4,10 +4,10 @@
  *
  *   mountCommandOrder({ root, changed }) → show(order)   the other order, at once; changed() is told after it
  * start() (detailcraft.js) mounts it before it waits for anything, so the shell finds the toolbar already in order. In Classic nothing is touched.
- * A toolbar the person arranged on the screen (the shell's app-settings.js) stays as they arranged it, in both orders.
+ * The groups and rows of a toolbar the person arranged on the screen (the shell's app-settings.js) stay as they arranged them, in both orders; its More menus, which nobody can arrange, follow.
  */
 import { TOOLBAR, REPORTS, order, setNow, inOrder } from './command-order.js';
-import { STORE, setOrder } from './input-detailcraft.js';
+import { STORE, setOrder, tabsFrom } from './input-detailcraft.js';
 
 const ARRANGED = 'cc-app-settings:detailcraft', RESET = 'cc-layout-reset';   // the shell's own keys: how a person arranged the toolbar, and "reset the layout" asked in another window
 
@@ -30,12 +30,12 @@ export function mountCommandOrder({ root, changed }) {
       if (want.some((c, i) => c !== now[i])) b.box.append(...want);
     }
   }
-  /** The tabs of the built-in ribbons, and the person stays on the tab they were on. */
+  /** The tabs of the built-in ribbons (a person's own style with no tabs shows them too), and the person stays on the tab they were on. */
   function ribbons() {
-    const I = window.ccInput, now = I?.current(), tabs = now?.builtin && now.tabs, was = tabs && tabs[I.state.tab]?.label;
+    const I = window.ccInput, now = I?.current(), from = now && tabsFrom(now, I.state.custom), tabs = from && now.tabs, was = tabs && tabs[I.state.tab]?.label;
     setOrder(order(), I?.styles);
     if (tabs) {
-      const next = I.styles[now.id].tabs, tab = I.state.tab = was ? Math.max(0, next.findIndex((t) => t.label === was)) : next.length;   // no label: the shell's Add-ons tab, after the others
+      const next = I.styles[from].tabs, tab = I.state.tab = was ? Math.max(0, next.findIndex((t) => t.label === was)) : next.length;   // no label: the shell's Add-ons tab, after the others
       try { localStorage.setItem(STORE, JSON.stringify({ ...JSON.parse(localStorage.getItem(STORE)), tab })); } catch { /* this visit only */ }
     }
     const mark = document.createComment(''); tools.append(mark); mark.remove();   // the shell draws its ribbon again when something comes to the toolbar

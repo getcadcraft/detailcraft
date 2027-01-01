@@ -65,7 +65,11 @@ Dónde está cada comando en la barra de herramientas, en las cintas y en las pe
 - {{ui:Clásico}} (el inicial, y el que queda al restablecer los ajustes): el orden que DetailCraft siempre ha tenido.
 - {{ui:Por flujo de trabajo}}: el orden del trabajo. La barra va de {{ui:Archivo}} y {{ui:Colocar}} a {{ui:Conectar}}, {{ui:Editar}} y {{ui:Salida}}, con los pilares antes que las vigas y los planos antes que las exportaciones. {{ui:Cinta de acero}} abre con una pestaña {{ui:Inicio}} que tiene juntas las herramientas más usadas para modelar, detallar, modificar y hacer planos; el resto de cada grupo está en su flecha. Las pestañas de informes van del modelo a las uniones, el hormigón, las comprobaciones y las listas.
 
-Una barra que usted ordenó y un estilo de menú propio se quedan como los hizo en los dos órdenes. Para ver la barra en el orden que elige aquí, devuélvala a su orden original con el menú de su botón derecho.
+Lo que usted ordenó se queda como lo hizo, en los dos órdenes:
+
+- Los grupos y las filas de una barra de herramientas que usted ordenó. Solo sus menús {{ui:Más}} siguen el orden. Para verla toda en el orden que elige aquí, elija {{ui:Restablecer la barra de herramientas}} en el menú de su botón derecho.
+- Las pestañas, los grupos y las herramientas en la cinta de una disposición, una vez que ha cambiado esa cinta. Para verla en el orden que elige aquí, haga clic derecho en una de sus herramientas y elija {{ui:Restablecer este bloque}}; sus cambios en esa cinta se pierden.
+- Un estilo de menú propio con sus propias pestañas de cinta. Uno que solo cambia teclas o el ratón sigue el orden, porque muestra las pestañas del estilo del que partió.
 
 ## Arrastre para seleccionar
 

@@ -3,7 +3,7 @@
 /**
  * test-detailcraft-command-order.mjs: the two orders of the commands, Classic and By workflow (command-order.js, command-order-ui.js, input-detailcraft.js, workspace-detailcraft.js).
  * Every button, report tab and command is in both orders, so a new one that is left out fails here by its name; who never chose has the page exactly as it comes; the switch there and back on a
- * small stand-in for the page; a toolbar the person arranged, an add-on's button, and a changed ribbon stay. No browser.
+ * small stand-in for the page; a toolbar the person arranged, an add-on's button, and a changed ribbon stay; the program really uses it, at each place that has to. No browser.
  *   node bin/test-detailcraft-command-order.mjs [--build dev]
  */
 import path from 'node:path';
@@ -69,9 +69,10 @@ await part('the toolbox of the layouts', () => {
 await part('inOrder', () => { eq(O.inOrder(['x', 'b', 'y', 'a', 'c'], ['a', 'b', 'gone', 'c']), ['x', 'a', 'y', 'b', 'c'], 'what is not named keeps its place'); eq(O.inOrder([], ['a']), [], 'nothing'); });
 
 // ---- the page's side, on a small stand-in ----
+let redrawn = 0;   // how often something came to the toolbar for the shell to draw its ribbon again
 class El {
   constructor(tag, data = {}, kids = []) { this.tag = tag; this.dataset = data; this.children = []; this.parent = null; this.moves = 0; this.append(...kids); this.moves = 0; }
-  append(...kids) { this.moves++; for (const k of kids) { k.remove(); k.parent = this; this.children.push(k); } }
+  append(...kids) { this.moves++; for (const k of kids) { if (k.tag === 'comment') redrawn++; k.remove(); k.parent = this; this.children.push(k); } }
   remove() { if (this.parent) { const l = this.parent.children; l.splice(l.indexOf(this), 1); this.parent = null; } }
   all() { return this.children.flatMap((c) => [c, ...c.all()]); }
   closest() { for (let e = this; e; e = e.parent) if (e.tag === 'group') return e; return null; }
@@ -107,24 +108,48 @@ await part('there and back', async () => {
   show('work');
   eq(p.tools.children.slice(0, 5).map((g) => g.children[1].children[0].dataset.act), ['new', 'tool:select', 'baseplate', 'undo', 'drawings'], 'the groups'); eq(p.tools.children[5].tag, 'input', 'the file box stays');
   eq(p.acts(1), [...O.TOOLBAR.place.row, 'details'], 'Place, and More is still the last'); eq(p.tabs.children.map((b) => b.dataset.tab), O.REPORTS, 'the report tabs'); same(p.look(), was, 'the same buttons');
-  eq([ui.state.tab, JSON.parse(store.get(I.STORE))], [3, { style: 'steel', tab: 3 }], 'still on Edit, which is one further'); eq(told, 1, 'told once'); show('work'); eq(told, 1, 'the same order again: nothing');
+  eq([ui.state.tab, JSON.parse(store.get(I.STORE))], [3, { style: 'steel', tab: 3 }], 'still on Edit, which is one further'); eq([told, redrawn], [1, 1], 'told once, and the shell draws its ribbon again once'); show('work'); eq(told, 1, 'the same order again: nothing');
   ok(!p.look().includes('comment'), 'no trace left');
   p.tools.children[1].children[1].append(button('addon')); show('classic'); eq(p.look().filter((k) => k !== 'addon'), was, 'classic again, as it was'); eq(p.acts(2).at(-1), 'addon', "an add-on's button keeps its place"); eq(ui.state.tab, 2, 'and the tab');
   ui.state.tab = 6; show('work'); eq(ui.state.tab, 7, 'the Add-ons tab, after the others'); ui.state.tab = 0; show('classic'); eq(ui.state.tab, 0, 'from Home to the first');
   // the shell's reset puts back the order of the start; this one comes after it
-  show('work'); const good = p.look(), g = p.tools.children[1]; g.remove(); p.tools.append(g); ok(p.look().join() !== good.join(), 'out of order'); heard.click({ target: { closest: () => true } }); await later(); eq(p.acts(1), [...O.TOOLBAR.place.row, 'details', 'addon'], 'put right after a reset'); show('classic');
+  show('work'); const good = p.look(), upset = () => { const g = p.tools.children[1]; g.remove(); p.tools.append(g); ok(p.look().join() !== good.join(), 'out of order'); };
+  for (const reset of ['[data-tb-order-reset]', '[data-layout-reset]', '[data-settings-reset]', '.shell-arrange-bar [data-a="reset"]', '[data-tb-menu]']) { upset(); heard.click({ target: { closest: (s) => s.split(', ').includes(reset) } }); await later(); eq(p.look(), good, 'put right after ' + reset); }
+  upset(); const bad = p.look(); heard.click({ target: { closest: () => null } }); heard.storage({ key: 'other' }); await later(); eq(p.look(), bad, 'another click, another key: nothing'); heard.storage({ key: 'cc-layout-reset' }); await later(); eq(p.look(), good, 'put right after a reset asked in another window'); show('classic');
+});
+
+await part("a menu style of a person's own", () => {
+  const p = page(), show = mountCommandOrder({ root: p.root, changed() {} }), styles = structuredClone(I.STYLES), names = (s) => s.tabs.map((t) => t.label.slice(8));
+  const ui = window.ccInput = { styles, state: { tab: 2, custom: [] }, current() { const c = ui.state.custom[0]; return { ...structuredClone(styles[c.base] || {}), ...c, builtin: false }; } };
+  ui.state.custom = [{ id: 'my-1', base: 'steel', keys: { 'place.beam': ['Q'] } }]; eq(I.tabsFrom(ui.current(), ui.state.custom), 'steel', 'only keys: the tabs of the style under it');
+  show('work'); eq([names(ui.current())[ui.state.tab], ui.state.tab], ['edit', 3], 'they follow, still on Edit'); eq(I.ribbonId(ui.current(), 0, undefined, 'steel'), 'home', 'Home has its own name there too'); show('classic'); eq([names(ui.current())[0], ui.state.tab], ['modeling', 2], 'and back');
+  ui.state.custom = [{ id: 'my-2', base: 'steel', tabs: structuredClone(I.STYLES.steel.tabs) }]; const was = JSON.stringify(ui.current().tabs); eq(I.tabsFrom(ui.current(), ui.state.custom), null, 'tabs of its own');
+  show('work'); eq([JSON.stringify(ui.current().tabs) === was, ui.state.tab], [true, 2], 'they stay, and the person too'); show('classic'); eq(I.tabsFrom(styles.drafting), 'drafting', 'a built-in one: itself'); delete window.ccInput;
 });
 
 await part('a toolbar the person arranged', () => {
   store.set('cc-app-settings:detailcraft', '{"order":{"groups":[],"rows":{}}}');
   const p = page(), show = mountCommandOrder({ root: p.root, changed() {} }), row = p.acts(2); show('work');
-  eq(p.acts(2), row, 'stays as it is'); eq(p.tabs.children[1].dataset.tab, O.REPORTS[1], 'the report tabs follow'); show('classic'); store.clear();
+  eq(p.acts(2), row, 'stays as it is'); eq(p.tools.children[2].all().find((e) => e.tag === 'dc-menu-list').children.map((b) => b.dataset.act), O.TOOLBAR.place.more, 'its More menu follows'); eq(p.tabs.children[1].dataset.tab, O.REPORTS[1], 'the report tabs follow'); show('classic'); store.clear();
 });
 
 await part('the setting', () => {
   const set = read('settings.inc'), main = read('detailcraft.js');
   eq([...set.matchAll(/name="dcOrder" value="(\w+)"/g)].map((m) => m[1]), ['classic', 'work'], 'two choices'); ok(main.includes("order: 'classic'"), 'classic is the start');
   for (const l of ['en', 'es-MX', 'es-ES']) { const w = JSON.parse(read('lang/' + l + '.json')); eq(['set.order.legend', 'set.order.classic', 'set.order.work', 'set.order.hint', 'app.set.order.classic', 'app.set.order.work'].filter((k) => !w[k]), [], 'the words in ' + l); }
+});
+
+await part('the program uses it', async () => {
+  // who chose By workflow: the ribbons stand so from the start
+  O.setNow('work'); eq([(await load('input-detailcraft.js?work')).STYLES.steel.tabs[0].label, I.STYLES.steel.tabs[0].label], ['input.m.home', 'input.m.modeling'], 'the ribbons at the start'); O.setNow('classic');
+  // detailcraft.js and workspace-detailcraft.js need the whole page, so here they are read: each place that has to know the order
+  const code = (f) => read(f).split('\n').map((l) => l.replace(/(^|\s)\/\/.*$/, '')).join('\n').replace(/\s+/g, ' ').replace(/\/\*.*?\*\//g, ''), has = (text, piece, what) => ok(text.includes(piece), what, 'not there: ' + piece);
+  const main = code('detailcraft.js'), ws = code('workspace-detailcraft.js'), body = (from, to) => { const i = main.indexOf(from), j = main.indexOf(to, i); ok(i >= 0 && j > i, 'found in detailcraft.js: ' + from); return main.slice(i, j); };
+  const mount = main.indexOf('const showOrder = mountCommandOrder({ root, changed: () => ST.workspace?.refresh() });'), start = main.indexOf('async function start(root) {');
+  ok(start >= 0 && mount > start && !/\bawait\b/.test(main.slice(start, mount)), 'mounted in start(), before it waits for anything'); has(main, 'out.order = cleanOrder(v.order);', 'the kept choice is read');
+  has(body('function setSetting(', ' function '), "if (k === 'order') showOrder(v);", 'a choice shows at once'); has(body('function reloadSettings(', 'syncSettingsForm(); }'), 'showOrder(ST.settings.order);', 'a choice made in another window'); has(body("addEventListener('cc-settings-reset'", '});'), 'showOrder(ST.settings.order);', 'the reset of the settings');
+  has(main, "else if (t.name === 'dcOrder') setSetting('order', cleanOrder(t.value)", 'the two choices of the settings'); has(main, 'input[name="dcOrder"]\').forEach((r) => { r.checked = r.value === ST.settings.order; })', 'the settings say which one it is');
+  has(ws, 'const box = toolboxInOrder(TOOLBOX)', 'the toolbox of the layouts'); has(ws, 'ribbon, ribbonKey: order,', 'their ribbon is drawn again'); has(ws, 'from = tabsFrom(style, I.state?.custom), name = (ti, pi) => sid + \'-\' + ribbonId(style, ti, pi, from);', 'the names of its tabs and groups'); has(ws, 'tab: name(ti),', 'a tab'); has(ws, 'id: name(ti, pi),', 'a group');
 });
 
 console.log(`${pass} passed, ${fail} failed`);

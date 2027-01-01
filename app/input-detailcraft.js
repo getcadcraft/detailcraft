@@ -198,14 +198,17 @@ const WORK = {
     ...sRest,
   ],
 };
-/** Puts an order in force in this file's styles, or in the ones the page holds (window.ccInput), which the shell reads at every drawing. A person's own style is a copy and stays as it is. */
+/** Puts an order in force in this file's styles, or in the ones the page holds (window.ccInput), which the shell reads at every drawing. A person's own style with tabs is a copy and stays as it is. */
 export function setOrder(which, styles = STYLES) { for (const s of ['drafting', 'steel']) styles[s].tabs = (which === 'work' ? WORK : CLASSIC)[s]; }
 setOrder(order());
 
+/** The id of the built-in style whose tabs `style` shows (window.ccInput.current()): itself, or the one it started from when it is a person's own with no tabs, as an imported set of keys; null: it has its own. */
+export const tabsFrom = (style, custom) => (style.builtin ? style.id : custom?.find((c) => c.id === style.id)?.tabs ? null : style.base || null);
+
 /** What a tab of a ribbon, or a group of it, is called in a layout a person changed (workspace-detailcraft.js): its place in classic, in both orders, so what they hid or moved stays that
- *  one; its name when classic has none. */
-export function ribbonId(style, ti, pi) {
-  const tabs = CLASSIC[style.id]; if (!tabs) return pi === undefined ? String(ti) : ti + '-' + pi;
+ *  one; its name when classic has none. `from`: tabsFrom(style). */
+export function ribbonId(style, ti, pi, from = style.id) {
+  const tabs = CLASSIC[from]; if (!tabs) return pi === undefined ? String(ti) : ti + '-' + pi;
   const at = (list, x, i) => { const n = list ? list.findIndex((y) => y.label === x.label) : i; return n < 0 ? x.label.slice(8) : n; };
   const t = style.tabs[ti], n = at(tabs, t, ti);
   return pi === undefined ? String(n) : n + '-' + at(tabs[n]?.panels, t.panels[pi], pi);
