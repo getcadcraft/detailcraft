@@ -32,6 +32,7 @@ import { rowH, rowV } from './dimrows.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
 import { officeWords, officeBox, hasOffice, OFFICE_BOX, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
 import { logoItem } from './logo.js';   // and its logo
+import { ownBlock } from './block-layout.js';   // and its own title block
 import { holeSize, slotDir, slotReach, slotRing, wallOf } from './slot.js';
 import { steelRefusal } from './on-steel.js';
 import { endX } from './geom.js';
@@ -395,13 +396,16 @@ function titleBlock(part, info, { SHEET, P, T, I, thin }) {
   ];
   let foot = 12.5;   // how high the words at the block's foot stand
   const no = (info.sheet ? t('shopdwg.sheet-of', { n: info.sheet, of: info.sheets }) + '   ' : '') + paperName(SHEET.key);
-  if (SHEET.strip) {   // down the right side (sideblock.js): the mark at its foot, the model at its head
+  if (office.layout) {
+    const [[, mark,, assembly], [, profile,, material], [, length,, quantity], [, each,, total], [, model,, date]] = rows;
+    ownBlock({ P, T, I }, SHEET, 'shop', office, { title: t('shopdwg.title', { mark: info.mark || '' }), mark, assembly, profile, material, length, quantity, each, total, model, date, sheet: no, fields: office.job, drawn: office.drawnBy });
+  } else if (SHEET.strip) {   // down the right side (sideblock.js): the mark at its foot, the model at its head
     const cells = [...rows.slice(0, 4).flatMap(([a, b, c, d]) => [[a, b], [c, d]]).slice(1), rows[4].slice(2), [t('sheet.tb.sheet'), no]];
     sideBlock({ P, T, I }, SHEET, { office, title: t('shopdwg.title', { mark: info.mark || '' }), project: [...(info.model ? [info.model] : []), ...office.job], sign: '', rows: cells, number: rows[0].slice(0, 2) });
   } else foot = cornerBlock(rows, office, { SHEET, P, T, I, thin });
   T(t('shopdwg.title', { mark: info.mark || '' }), 30, SHEET.h - 22, 5, { bold: true });
   T(t(info.count > 1 ? 'shopdwg.sub.off' : 'shopdwg.sub', { role: part.role, profile: plateText(part.profileName), length: fmtLen(L), count: info.count }), 30, SHEET.h - 29, 3);
-  if (!SHEET.strip) T(no, SHEET.w - 12, foot, 1.9, { align: 'right' });
+  if (!SHEET.strip && !office.layout) T(no, SHEET.w - 12, foot, 1.9, { align: 'right' });
 }
 
 /** The rows in a box in the lower right corner, and under them the model's own fields. Returns how high the words at its foot stand. */

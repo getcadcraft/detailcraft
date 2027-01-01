@@ -107,6 +107,28 @@ Under {{ui:Title block}} in [DetailCraft settings](topic:settings#drawings), cho
 
 The status is the description of the sheet's last issue, for example "For approval" or "Issued for fabrication". A sheet never issued says so, and so does one that has changed since. Part drawings have no issues, so their strip has no status or revisions. Sheets less than 400 mm wide (such as A4) have no room for the strip and keep the block in the corner, and so do the drawings of concrete elements. The drawing has less width, so a long assembly may get a smaller scale, and sheets already issued show as changed.
 
+## Lay out the title block yourself
+
+An office with a title block of its own can have the same rows here. Under {{ui:Title block content}} in [DetailCraft settings](topic:settings#drawings), choose {{ui:Your own layout}}. It starts as a copy of the standard block, with a preview over it, so you change what you want and leave the rest.
+
+1. Under {{ui:Layout of}}, choose general-arrangement and assembly drawings, or shop drawings. Each has a layout of its own, because a shop drawing names a part, its material and how many to make. The block in the corner and the block down the side each have their own too: you see the one for the place chosen under {{ui:Title block}}.
+2. The rows go from the top down. Type a row's height in mm, move it with the arrows, take it out, or choose {{ui:Add a row}} and {{ui:Add a cell}}. A row has one to four cells.
+3. For each cell choose what it holds: the drawing title, the number with its revision, the scale, the sheet number, the date, the model's name, your logo, office name and address, one of the model's [title block fields](#add-a-job-number-a-client-or-a-field-of-your-own) or all the others together, boxes to sign, the sheet's status, the revision table (down the side), words of your own, or nothing. Type how many parts of the row's width it takes: 2 and 1 make one cell twice as wide as the other, and so do 50 and 25.
+4. {{ui:Joined to the cell above}} makes one tall cell of two or more. The cell above must have the same place and width in its row.
+5. {{ui:Label}} prints the small name over the words, such as "Scale". In a row lower than 6.5 mm it stands before them.
+
+Every general-arrangement, assembly and shop drawing then prints it, in the previews and in the PDF, DWG and DXF files. Good to know:
+
+- The block takes exactly the room of the standard one, so no drawing moves or gets another scale for it. In the corner the rows have 38 mm together on general-arrangement and assembly drawings and 50 mm on shop drawings; down the side they have 180 mm, which every sheet with a strip has. Room you leave over goes to the revision table, else to a row with nothing in it, else it stays empty above the last row.
+- Rows that are too high, or a joined cell with nothing to join, are not squeezed in: a message says what is wrong, and your drawings keep the rows from before until it is right. {{ui:Undo}} goes back one change at a time until you close Settings.
+- If a layout leaves out what people look for, such as the drawing number with its revision or the scale, Settings says so. So it does for a field of the open model that is not printed. You can still use it.
+- Long words are wrapped and written smaller, down to 1.5 mm. What still does not fit is cut short and ends in "…". Look at a sheet before you send the set.
+- With the block in the corner, the revision table stays beside it. The line at the foot that names DetailCraft and the units is always there.
+- A new layout does not make an issued sheet show as changed, as with your office's other words. Issue it again yourself if it matters.
+- {{ui:Start again from the standard block}} puts the standard rows back, and {{ui:Standard}} under {{ui:Title block content}} prints the standard block again and keeps your rows for later.
+- It is kept in this browser. Give it to a colleague with the [sheet set-up file](topic:settings#give-your-sheet-set-up-to-a-colleague).
+- The reinforcement drawings of concrete elements and the framing panel sheets keep their own title block.
+
 ## Feet and inches
 
 {{ui:Units on the drawings and lists}} in [DetailCraft settings](topic:settings#drawings) is {{ui:Millimeters}} to start. Choose {{ui:Feet and inches (to 1/16 in.)}} and every length on the part, assembly, plan, elevation, stair, anchor and field sheets is written to the nearest 1/16 in.: under a foot in inches (5 5/8"), from a foot in feet and inches (14'-9 3/16"). Weld sizes, hole diameters and plate sizes (PL3/8"x5 9/16") follow, and weights are in pounds. The material list, the cut list and the plate list, on screen and as CSV, follow the same choice.

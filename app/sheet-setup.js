@@ -13,12 +13,13 @@
  *   withoutSetup(settings, changes) → settings as they were before those changes; what was set by hand since stays
  *
  * The office's name and address are one setting here: half of one office's address over half of another's would print an address that
- * does not exist. A file without them leaves the ones that are there.
+ * does not exist. A file without them leaves the ones that are there. So is each layout of a title block (block-layout.js): all its rows.
  */
 import { t as tr } from './i18n.js';
 import { DEFAULT_PAPER, isPaperKey, paperLabel } from './paper.js';
 import { DIM_HEIGHTS, DIM_STYLES, cleanDims } from './dim-style.js';
 import { OFFICE_BOXES, cleanFields, withField } from './office.js';
+import { KEYS, cleanRows, kindName } from './block-layout.js';
 
 export const SETUP_BYTES = 65536;   // the largest file that is read
 const FORMAT = 'detailcraft-sheet-setup', VERSION = 1;
@@ -45,9 +46,20 @@ const choice = (key, label, words) => ({
 const dim = (key, say, read, word) => ({ key: 'dims.' + key, say, get: (s) => cleanDims(s.dims)[key], put: (s, v) => ({ ...s, dims: cleanDims({ ...s.dims, [key]: v }) }), read: (v) => (read(v) ? v : undefined), word });
 const onOff = (key, say) => dim(key, say, (v) => typeof v === 'boolean', (v) => tr(v ? 'set.setup.on' : 'set.setup.off'));
 
+/** One layout of a title block: its rows, or 'standard' for the rows of the standard block. */
+const layout = (key) => ({
+  key: 'blockRows.' + key, say: () => tr('set.layout.label') + ' (' + tr(key.startsWith('ga') ? 'set.layout.of.ga' : 'set.layout.of.shop') + '; ' + tr(key.endsWith('Side') ? 'set.block.side' : 'set.block.corner') + ')',
+  get: (s) => s.blockRows?.[key] ?? 'standard', read: (v) => (v === 'standard' ? v : cleanRows(v, key) ?? undefined),
+  put: (s, v) => { const { [key]: was, ...rest } = s.blockRows || {}; return { ...s, blockRows: v === 'standard' ? rest : { ...rest, [key]: v } }; },
+  word: (v) => (v === 'standard' ? tr('set.layout.standard') : v.map((r) => r.cells.filter((c) => c.k !== 'up').map((c) => c.s || kindName(c.k)).join(', ')).join(' / ')),
+});
+const PARTS = ['dims', 'blockRows'];   // settings of several parts, each one a row of its own here
+
 const ROWS = [
   { key: 'paper', say: () => tr('set.paper.label'), get: (s) => s.paper ?? DEFAULT_PAPER, put: (s, v) => ({ ...s, paper: v }), read: (v) => (typeof v === 'string' && isPaperKey(v) ? v : undefined), word: paperLabel },
   choice('block', 'set.block.label', [['corner', 'set.block.corner'], ['side', 'set.block.side']]),
+  choice('blockLayout', 'set.layout.label', [['standard', 'set.layout.standard'], ['own', 'set.layout.own']]),
+  ...KEYS.map(layout),
   choice('asmDims', 'set.asm-dims.label', [['all', 'set.asm-dims.all'], ['plates', 'set.asm-dims.plates']]),
   choice('sheetUnits', 'set.sheet-units.label', [['mm', 'set.sheet-units.mm'], ['ftin', 'set.sheet-units.ftin']]),
   choice('cadLayers', 'dwg.layers.label', [['dc', 'dwg.layers.dc'], ['ncs', 'dwg.layers.ncs']]),
@@ -65,7 +77,8 @@ const rowOf = (key) => ROWS.find((r) => r.key === key);
 
 export function setupText(settings) {
   const out = {};
-  for (const r of ROWS) if (!r.key.startsWith('dims.') && r.key !== 'office') out[r.key] = r.get(settings);
+  for (const r of ROWS) if (!r.key.includes('.') && r.key !== 'office') out[r.key] = r.get(settings);
+  out.blockRows = Object.fromEntries(KEYS.map((key) => [key, rowOf('blockRows.' + key).get(settings)]));
   out.dims = cleanDims(settings.dims);
   out.office = cleanFields(settings.office).filter((f) => OFFICE.some(([key]) => key === f.key));
   return JSON.stringify({ format: FORMAT, version: VERSION, settings: out }, null, 1) + '\n';
@@ -77,7 +90,7 @@ export function readSetup(text) {
   if (!isObject(file) || file.format !== FORMAT || !Number.isInteger(file.version) || file.version < 1) throw new Error('not');
   if (file.version > VERSION) throw new Error('newer');
   if (!isObject(file.settings)) throw new Error('not');
-  const entries = Object.entries(file.settings).flatMap(([k, v]) => (k === 'dims' && isObject(v) ? Object.entries(v).map(([d, x]) => ['dims.' + d, x]) : [[k, v]]));
+  const entries = Object.entries(file.settings).flatMap(([k, v]) => (PARTS.includes(k) && isObject(v) ? Object.entries(v).map(([d, x]) => [k + '.' + d, x]) : [[k, v]]));
   const take = new Map(), bad = [];
   let unknown = Object.keys(file).length - 3;
   for (const [key, v] of entries) {

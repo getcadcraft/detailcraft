@@ -7,6 +7,7 @@
  *         office { name, address: [lines], drawnBy, logo } of the office that draws (office.js, logo.js); left out or empty = none
  *         sign   who drew it ('' = the office's drawnBy, or left blank), beside boxes for who checked and approved it
  *         revs   left out = no revision table
+ *   revTable({ P, T }, x0, x1, top, low, revs)   the revision table from top down, latest first: those that fit above low
  * From the top: office, project, title, status, revisions; from the bottom: the drawing number, the rows two by two, the signatures.
  */
 import { ftin } from './sheet-units.js';   // detailcraft#46
@@ -68,6 +69,20 @@ export function fitText(s, h, room, bold = false) {
   return [str, k];
 }
 
+export function revTable({ P, T }, x0, x1, head, low, revs) {
+  const c1 = x0 + 9, c2 = x0 + 26, line = (y) => P([[x0, y], [x1, y]], { w: 0.18 });
+  let top = head - 4.6;
+  for (const [s, x] of [[t('dwg.rev.rev'), x0], [t('dwg.rev.date'), c1], [t('dwg.rev.desc'), c2]]) T(s, x + 1.5, top + 1.4, 1.8, { bold: true });
+  line(top);
+  for (const r of [...revs].reverse()) {
+    const note = wrapText(r.note, 1.9, x1 - c2 - 3), h = Math.max(1, note.length) * 2.9 + 1.8;
+    if (top - h < low) break;
+    T(r.rev, x0 + 1.5, top - 3.3, 2.1, { bold: true }); T(r.date, c1 + 1, top - 3.3, 1.8); note.forEach((s, i) => T(s, c2 + 1.5, top - 3.3 - 2.9 * i, 1.9));
+    top -= h; line(top);
+  }
+  for (const x of [c1, c2]) P([[x, head], [x, top]], { w: 0.18 });
+}
+
 export function sideBlock({ P, T, I }, sheet, o) {
   const x0 = sheet.w - 10, x1 = sheet.w + sheet.strip - 10, y0 = 10, y1 = sheet.h - 10, w = x1 - x0, mid = (x0 + x1) / 2, thin = { w: 0.18 };
   const line = (y, st = thin) => P([[x0, y], [x1, y]], st), label = (s, x, y) => T(s, x + 1.5, y - 2.8, 1.8);
@@ -110,17 +125,5 @@ export function sideBlock({ P, T, I }, sheet, o) {
   if (o.sub) put(wrapText(o.sub, 2.2, w - 4), 2.2, false);
   top -= 1; line(top);
   if (o.status) { label(t('sheet.side.status'), x0, top); top -= 4.5; put(wrapText(o.status, 2.6, w - 4, true), 2.6, true); top -= 1; line(top); }
-  if (o.revs) {
-    const c1 = x0 + 9, c2 = x0 + 26, head = top;
-    top -= 4.6;
-    for (const [s, x] of [[t('dwg.rev.rev'), x0], [t('dwg.rev.date'), c1], [t('dwg.rev.desc'), c2]]) T(s, x + 1.5, top + 1.4, 1.8, { bold: true });
-    line(top);
-    for (const r of [...o.revs].reverse()) {
-      const note = wrapText(r.note, 1.9, x1 - c2 - 3), h = Math.max(1, note.length) * 2.9 + 1.8;
-      if (top - h < y + 2) break;
-      T(r.rev, x0 + 1.5, top - 3.3, 2.1, { bold: true }); T(r.date, c1 + 1, top - 3.3, 1.8); note.forEach((s, i) => T(s, c2 + 1.5, top - 3.3 - 2.9 * i, 1.9));
-      top -= h; line(top);
-    }
-    for (const x of [c1, c2]) P([[x, head], [x, top]], thin);
-  }
+  if (o.revs) revTable({ P, T }, x0, x1, top, y + 2, o.revs);
 }
