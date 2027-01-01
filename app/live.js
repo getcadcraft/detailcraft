@@ -22,6 +22,8 @@ import { pngSize } from './areaclip.js';
 import { idsHash } from './ids/record.js';
 import { attachPresence, threeView, pointsBox } from './live-presence.js';
 import { threeFollow } from './live-follow.js';   // 0.9 ED.1: follow a view (the camera)
+import { cleanCustom } from './profiles.js';
+import { lostProfiles, oneEach } from './profile-edit.js';
 
 export const SCHEMA = 1;
 export const ID_BLOCK = 1e6;
@@ -45,6 +47,7 @@ function eachId(v, see) {
   if (Array.isArray(v)) v.forEach((x) => eachId(x, see));
   else if (v && typeof v === 'object') { if (typeof v.id === 'string' && /^[a-z]\d+$/.test(v.id)) see(v.id); for (const k in v) if (typeof v[k] === 'object') eachId(v[k], see); }
 }
+CORE.touched = oneEach(CORE.touched);   // two people who change one of the model's own profiles at once (profile-edit.js)
 
 /** Texts the state only names by hash (the pictures' PNGs, the IDS): how much of them goes along with one edit (1 MB at most, its own words taken off) and with a snapshot (one frame). */
 const STEP_TEXT = 600 * 1024, SNAPSHOT_TEXT = 12 * 1024 * 1024;
@@ -135,7 +138,8 @@ export function createLive(getModel) {
       return { sheet: '', box: unbounded ? null : [box[0], box[1], box[2], box[3]], cur: [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2] };
     },
     sheetLabel() { return t('live.where.model'); },
-    /** The host's checks: every member a connection, bolt group or stair names is in the model once the edit is in. */
+    /** The host's checks: every member a connection, bolt group or stair names is in the model once the edit is in, and so is every profile the edit
+     *  leaves in use (one person removes or renames a profile while another places a member with it); a profile two people changed at once can still be made. */
     validate(ops) {
       if (!Array.isArray(ops) || !ops.every(pathOk)) return 'invalid';
       let s;
@@ -143,6 +147,8 @@ export function createLive(getModel) {
       const ids = new Set((s.members || []).map((m) => m.id));
       const bad = (v) => (typeof v === 'string' && /^m\d+$/.test(v) ? !ids.has(v) : Array.isArray(v) ? v.some(bad) : v && typeof v === 'object' ? Object.values(v).some(bad) : false);
       for (const k of ['connections', 'bolts', 'stairs', 'footings']) for (const x of s[k] || []) if (bad({ ...x, id: undefined })) return 'invalid';
+      if (ops.some((op) => op.path?.[0] === 'profiles') && !(s.profiles || []).every((p) => cleanCustom(p, { saved: true }).ok)) return 'invalid';
+      if (ops.some((op) => ['profiles', 'members', 'stairs', 'plant'].includes(op.path?.[0]))) { const before = lostProfiles(M().state); for (const name of lostProfiles(s)) if (!before.has(name)) return 'invalid'; }
       return null;
     },
     /** `lean`: without the pictures' PNGs and the IDS text (a class room's copy has a small limit). An older window reads only `state`. */

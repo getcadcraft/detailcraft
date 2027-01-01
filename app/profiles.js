@@ -113,6 +113,7 @@ export function cleanCustom(c, { saved = false } = {}) {
   }
   const dn = Number(c.density);   // 0.8 round 3: a profile of another material (a placed timber panel, EG.6) says its density in kg/m³
   if (c.density !== undefined && Number.isFinite(dn) && dn >= 100 && dn <= 8000) p.density = dn;
+  if (saved && Number.isInteger(c.rev) && c.rev > 0) p.rev = c.rev;   // sizesSaid, below
   if (kind === 'L' && p.t >= p.b) return { ok: false, error: t('prof.err.leg') };
   if (kind === 'RHS') { if (2 * p.t >= Math.min(p.h, p.b)) return { ok: false, error: t('prof.err.wall') }; p.ro = 2 * p.t; p.ri = p.t; }
   if (kind === 'CHS' && 2 * p.t >= p.D) return { ok: false, error: t('prof.err.wall') };
@@ -129,6 +130,20 @@ export function cleanLibrary(raw) {
   }
   return out;
 }
+
+const DIMS = [...new Set(Object.values(CUSTOM_KINDS).flat())];
+const sizesOf = (p) => DIMS.map((k) => p[k] ?? 0);
+/** Two custom profiles of one shape and the same sizes, whatever they are called. */
+export const sameSizes = (a, b) => a.kind === b.kind && String(sizesOf(a)) === String(sizesOf(b));
+/** The same profile altogether: its name, its sizes and what it is made of. */
+export const sameProfile = (a, b) => a.name.toUpperCase() === b.name.toUpperCase() && sameSizes(a, b) && (a.density || 0) === (b.density || 0);
+/**
+ * What the print of a part (marks.js, drawings.js partPrints) says of its profile besides the name: nothing for a catalog size, a plate or a
+ * custom profile that is as it came, so what was issued stays as it was; the sizes of one that has a `rev`. The model counts there how often a
+ * profile was changed, and starts at 1 for one added once drawings were issued (Tx.updateProfile, Tx.addProfile): from then on the name alone does
+ * not tell which sizes were drawn.
+ */
+export const sizesSaid = (p) => (p.rev ? [{ sizes: sizesOf(p) }] : []);
 
 /** Resolves a profile name against the catalog, plates and the model's custom profiles. Null if unknown. */
 export function getProfile(name, custom = []) {

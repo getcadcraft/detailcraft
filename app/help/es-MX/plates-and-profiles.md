@@ -67,7 +67,21 @@ DetailCraft verifica que la forma pueda existir. Verá mensajes como "El alma y 
 - Las solera personalizadas se comportan como placas.
 - Los canales y tubos personalizados reciben perforaciones; los ángulos y los tubos redondos todavía no.
 
-Una vez agregado, no puede editar ni quitar un perfil personalizado de un modelo (use {{key:Mod+Z}} de inmediato si cometió un error). Dé un nombre nuevo al perfil corregido.
+### Cambiar o quitar un perfil personalizado
+
+Los perfiles propios del modelo aparecen debajo del formulario, cada uno con sus botones.
+
+- {{ui:Editar}} devuelve el nombre y las medidas al formulario. Corríjalos y elija {{ui:Guardar cambios}}, o {{ui:Cancelar}} para dejar el perfil como estaba. Es un solo paso de deshacer.
+- Cada miembro, escalera y registro de acero de planta con ese perfil lo sigue al momento, también si le da otro nombre. Los pesos, cortes y conexiones se calculan de nuevo, y {{ui:Problemas}} indica lo que ya no encaja.
+- Las medidas se revisan como en un perfil nuevo. La forma solo se puede cambiar mientras nada use el perfil; si no, agregue un perfil nuevo y asígnelo a los miembros.
+- Los planos ya emitidos aparecen como cambiados, con nubes de revisión alrededor de las piezas que tienen el perfil. Las marcas emitidas se quedan con sus piezas.
+- {{ui:Seleccionar}}, presente cuando algo usa el perfil, selecciona los miembros y las escaleras que lo usan. El acero de planta se nombra por su número (w5, por ejemplo): ábralo desde {{ui:Colocar}} › {{ui:Acero de planta}}.
+- {{ui:Quitar}} saca un perfil que nada usa. Con cualquier otro, la barra de estado indica cuántos miembros, escaleras y registros de acero de planta lo usan, y se queda.
+- El perfil de un miembro bloqueado, o de una pieza soldada a uno, no cambia hasta que lo desbloquee.
+- Con {{ui:Guardar en Mis perfiles}} marcado al guardar, el perfil corregido ocupa también el lugar del anterior en Mis perfiles. Los demás modelos conservan el que tienen.
+- Los miembros copiados antes de dar otro nombre a su perfil traen consigo el perfil anterior al pegarlos.
+- Un panel de armazón hace perfiles propios (TIM… y LGS…). Si cambia las medidas de uno, el panel no se coloca de nuevo hasta que dé otro nombre a su perfil cambiado.
+- En una sesión en vivo, si dos personas cambian a la vez el mismo perfil, o una lo quita o le cambia el nombre mientras la otra coloca un miembro con él, la segunda edición se retira y se le avisa a esa persona.
 
 ## Guardar un perfil para modelos nuevos
 

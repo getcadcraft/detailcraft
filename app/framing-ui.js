@@ -61,7 +61,7 @@ export function mountFraming(app) {
     if (!r.members.length) { app.print(t('frm.place.none')); return; }
     const done = app.edit(t('frm.undo.place'), (tx) => {
       tx.removeMembers(tx.s.members.filter((m) => m.panel && m.panel === p.id).map((m) => m.id));
-      for (const pr of r.profiles) { try { tx.addProfile(pr); } catch (e) { /* the same size placed before */ } }
+      for (const pr of r.profiles) tx.shareProfile(pr);
       for (const m of r.members) tx.addMember(m);
     });
     if (done !== null) { app.print(t('frm.placed', { n: r.members.length, name: nameOf(p, i) })); app.rerender(); }

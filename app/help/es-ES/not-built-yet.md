@@ -22,7 +22,6 @@ DetailCraft es una versión temprana. Esta página indica lo que todavía no hac
 | Placas plegadas en la comprobación de colisiones; plegar una placa con contorno propio; plegados a lo largo | Plegar una placa rectangular a lo ancho en {{ui:Propiedades}} ([Plegar una placa](topic:plates-and-profiles#bend-a-plate)) |
 | Agujeros que añada en cantoneras y tubos redondos | Los agujeros de cantonera solo proceden de las [cartelas de diagonal](topic:brace-gussets) |
 | Planos y listas en pies y pulgadas; rejillas, niveles y perfiles a medida escritos en pies y pulgadas | Van en milímetros (25.4 por pulgada). Casi todas las demás longitudes se pueden escribir en pies y pulgadas ([Longitudes en pies y pulgadas](topic:select-and-change#lengths-in-feet-and-inches)) |
-| Editar o quitar un perfil a medida | Añada un perfil corregido con un nombre nuevo |
 
 ## Escaleras
 

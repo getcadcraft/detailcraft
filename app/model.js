@@ -39,7 +39,7 @@
  *           or platform makes REAL members, each tagged `gen: '<plant id>:<key>'` (a member's own id stays m<n>: a file reload renumbers any other
  *           form of id, which would orphan its connections); a guard, a ladder and a platform's deck are parts build.js makes from the record.
  *           Optional: an older build drops the key and the `gen` tags (same file version)
- *   profiles: [custom parametric profiles]
+ *   profiles: [custom parametric profiles]   (profiles.js cleanCustom; rev: how often one was changed here, see sizesSaid there)
  *   phases: [{ n, name }]            (0.4 D13, format version 2) phase numbers 1–999; name '' = "Phase n"
  *   issues: [{ sheet, number, rev, date, note, hash, parts? }]   drawing issue log (0.4 D17, issues.js; parts 0.4 D19)
  *   keptMarks: [{ id, m, p, s, ids }]   marks that stay as issued (kept-marks.js); optional (absent = none; an older build drops the key, same file version)
@@ -94,7 +94,8 @@ import { cleanSheetType } from './rc/mesh.js';   // 0.9 RC.1: reinforced concret
 import { cleanSlot } from './slot.js';
 import { t } from './i18n.js';
 import { cleanTemplate, withTemplate, MAX_TEMPLATES } from './conn-templates.js';   // 0.14 MW.502: connection templates kept in the project
-import { badPlateSizes } from './profiles.js';
+import { badPlateSizes, sameProfile, sameSizes } from './profiles.js';
+import { profileKey, profileUsers, usersText, eachSection } from './profile-edit.js';
 import { cleanOutline, fitOutline, isRectangle } from './plate.js';
 import { cleanEdgeWeld, MAX_EDGE_WELDS } from './edge-weld.js';   // FX.1358   // FX.852: plates with any outline
 import { cleanWeldQc, cleanSpot, cleanTreatments, CLASSES, MAX_SPOTS } from './weld-list.js';   // MW.659: execution class, treatment, spot welds
@@ -1120,7 +1121,46 @@ class Tx {
     const r = cleanCustom(p);
     if (!r.ok) throw new Error(r.error);
     if (this._s.profiles.some((x) => x.name.toUpperCase() === r.profile.name.toUpperCase())) throw new Error(t('model.err.profile-taken', { name: r.profile.name }));
+    if (this._s.issues?.length || this._s.keptMarks?.length) r.profile.rev = 1;   // the name may have been another section's on a drawing that was issued (profiles.js sizesSaid)
     this._s.profiles.push(r.profile);
+  }
+  /** A profile that comes along with something placed (a framing panel): added, or the model's own of that name when the sizes are the same. */
+  shareProfile(p) {
+    const own = this._s.profiles.find((x) => profileKey(x.name) === profileKey(p.name));
+    if (!own) this.addProfile(p); else if (!sameSizes(own, p)) throw new Error(t('model.err.profile-other', { name: own.name }));
+  }
+  _profileAt(name) {
+    const i = this._s.profiles.findIndex((x) => profileKey(x.name) === profileKey(name));
+    if (i < 0) throw new Error(t('model.err.profile-gone', { name }));
+    return i;
+  }
+  /**
+   * Changes a profile of the model's own: its sizes, its name, or both. Every member, stair and plant steel record that has it follows; its shape
+   * stays as long as anything does. Returns { profile, users } (users: see profileUsers; undefined when nothing has it), or null when nothing changed.
+   */
+  updateProfile(name, p) {
+    const list = this._s.profiles, i = this._profileAt(name), was = list[i], r = cleanCustom({ density: was.density, ...p }, { saved: profileKey(p.name) === profileKey(was.name) });
+    if (!r.ok) throw new Error(r.error);
+    const next = r.profile, key = profileKey(was.name), users = profileUsers(this._s).get(key);
+    if (list.some((x, n) => n !== i && profileKey(x.name) === profileKey(next.name))) throw new Error(t('model.err.profile-taken', { name: next.name }));
+    if (users && next.kind !== was.kind) throw new Error(t('model.err.profile-shape', { name: was.name, what: usersText(users) }));
+    if (next.name === was.name && sameProfile(next, was)) return null;
+    next.rev = (was.rev || 0) + 1;   // the prints of its parts say their sizes from now on (profiles.js sizesSaid)
+    const members = (users?.members || []).map((id) => this._mem(id)), tied = new Map(members.filter((m) => m.type === 'plate' && this.hasTied(m.id)).map((m) => [m, tiedFrame(m, list)]));
+    list[i] = next;
+    for (const m of members) {
+      m.profile = next.name;
+      checkMember({ ...m }, list);   // a bent plate whose bends no longer fit: refused, as when its thickness is typed
+      if (tied.has(m)) this.carryTied(m.id, tied.get(m), tiedFrame(m, list));
+    }
+    for (const x of [...(this._s.stairs || []), ...(this._s.plant || []).map((w) => w.rec)]) eachSection(x, (rec, k) => { if (profileKey(rec[k]) === key) rec[k] = next.name; });
+    return { profile: next, users };
+  }
+  /** Takes a profile nothing uses out of the model. */
+  removeProfile(name) {
+    const i = this._profileAt(name), own = this._s.profiles[i], users = profileUsers(this._s).get(profileKey(own.name));
+    if (users) throw new Error(t('model.err.profile-used', { name: own.name, what: usersText(users) }));
+    this._s.profiles.splice(i, 1);
   }
 }
 

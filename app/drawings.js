@@ -42,7 +42,7 @@
  */
 import { textWidth } from './pdf.js';
 import { frame, toWorld, toLocal, dot, add, sub, mul, len, endX, norm, cross } from './geom.js';
-import { faceThickness, getProfile } from './profiles.js';
+import { faceThickness, getProfile, sizesSaid } from './profiles.js';
 import { stairGeometry } from './stair.js';   // 0.10 SU.1814c: the stair sheet reads the generator's layout
 import { crc32 } from './zip.js';
 import { cloudBase, contentHash } from './issues.js';
@@ -1603,6 +1603,7 @@ export function partPrints(built, marks) {
   for (const w of built.welds) if (countedBefore(w)) for (const id of w.between) said.set(id, [...(said.get(id) || []), [w.kind, w.size, w.groove || 0, w.zone ?? null]]);
   for (const p of built.parts) {
     const body = [p.profileName, p.material, p.start.map(r), p.end.map(r), r(p.rotation || 0), r(p.voff || 0), r(p.length), ...(p.bends ? [p.bends.bends.map((q) => [r(q.at), r(q.angle), r(q.r)])] : [])];
+    body.push(...sizesSaid(p.profile));
     if (p.curve) body.push({ curve: [p.curve.axis, r(p.curve.R), r(p.curve.dev), Math.sign(p.curve.rise)] });   // said only where a part is rolled: older prints stay good
     // said only where a part has them, so the prints of every other part stay as they were issued
     if (p.outline) body.push({ outline: [p.outline.pts, ...(p.outline.inner || [])].map((l) => l.map((q) => [r(q[0]), r(q[1]), Math.round((q[2] || 0) * 1e4)])) });

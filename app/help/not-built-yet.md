@@ -21,7 +21,6 @@ DetailCraft is an early build. This page lists what it does not do yet, so you c
 | With a saddle cut: the hole in the supporting tube, a bevel, an NC file, the fish-mouth shape in the IFC file, a round tube on a rectangular one | The saddle cut and its full-size template ([Ends cut plumb, at an angle or to sit on a tube](topic:end-cuts#saddle-cut-on-a-round-tube)) |
 | Bent plates in the clash check; bending a plate with an outline of its own; folds along the length | Bend a rectangular plate across its width in {{ui:Properties}} ([Bend a plate](topic:plates-and-profiles#bend-a-plate)) |
 | The phase report, the weld list, paint areas and the NC, IFC and KISS files in feet and inches; grids, levels and custom profiles typed in feet and inches | Drawings, the material list, the cut list and the plate list can be in feet and inches, with weights in pounds ([Feet and inches](topic:drawings#feet-and-inches)); the rest is in millimeters (25.4 per inch). Most other lengths can be typed in feet and inches ([Lengths in feet and inches](topic:select-and-change#lengths-in-feet-and-inches)) |
-| Editing or removing a custom profile | Add a corrected profile under a new name |
 
 ## Stairs
 
