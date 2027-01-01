@@ -60,6 +60,7 @@ What is checked, and what is not:
 - The checks of the design code you chose, ACI 318-19 or EN 1992-1-1, are made with the bar's own diameter and area.
 - They take the strength of the bar's grade: 400 MPa, or 500 MPa when 500 or more is set. A lower strength is taken as typed. With 420 MPa set, the checks of a concrete element take 400 and {{ui:Problems}} says so; the table of a footing's checks names the strength it took. Set 400, because the drawings print the strength that is set.
 - A hooked anchorage is never passed. The code's hook length is for its own hook, and these bars have the Canadian one. Where a footing's bar is long enough without its hook, it passes as a straight bar.
+- The straight ends of the hooks of stirrups and ties come from the design code you chose, and those of a hook put on a bar placed by hand from ACI 318-19. They are not Canadian figures.
 
 Dapped ends and corbels take ASTM bars only. Sizes 45M and 55M are not in the lists.
 

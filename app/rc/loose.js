@@ -250,7 +250,8 @@ export function cleanLoose(b, bars) {
   const db = Number(b.db), rc = Number(b.rc) || 0;
   if (!(db > 3 && db < 80) || rc < 0 || rc > 2000) return null;
   const tx = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f‪-‮⁦-⁩]/g, '').trim().slice(0, n);
-  const size = bars.has(String(b.bar)) ? String(b.bar) : barFor(db, bars)?.name || null;
+  // a file saved before the table had the Canadian sizes keeps its bars as they were: an 11.3 mm bar stored as Ø11.3 does not turn into a 10M on opening
+  const size = bars.has(String(b.bar)) ? String(b.bar) : barFor(db, { values: () => [...bars.values()].filter((x) => x.set !== 'csa') })?.name || null;
   const out = { pts, db, rc, bar: size, mark: tx(b.mark, 20) };
   if (Array.isArray(b.radii) && b.radii.length === pts.length - 2 && b.radii.every((v) => typeof v === 'number' && v >= 0 && v <= 1e6)) out.radii = b.radii.slice();   // MW.1645
   if (b.host && typeof b.host === 'object') out.host = { guid: tx(b.host.guid, 22), cls: tx(b.host.cls, 40), name: tx(b.host.name, 60) };

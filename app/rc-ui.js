@@ -484,7 +484,7 @@ export function mountRc(app) {
     lapped.forEach((groups, i) => {
       const info = groups[0].lapInfo, a = info.bars[0];
       out.push(placedSheet({ name: (sch.byElement.get('placed') || []).find((m) => m.group === groups[0])?.mark.replace(/[a-z]+$/, '') || groups[0].mark, info, groups, marks: sch.byElement.get('placed') || [], n: items.length + i + 1, total,
-        notes: [t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }), t('rc.hand.lap.sheet', { len: a.L, d: s.lapClear ?? 5, n: groups[0].info.n }), ...(info.bars[0].line.bends.some((b) => b.wide) ? [tw('rc.sheet.arc', { d: s.lapArc ?? 20 })] : [])] }, base));
+        notes: [t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }), t('rc.hand.lap.sheet', { len: a.L, d: s.lapClear ?? 5, n: groups[0].info.n }), ...(info.bars[0].line.bends.some((b) => b.wide) ? [tw('rc.sheet.arc', { d: s.lapArc ?? 20 })] : []), ...(BARS.get(groups[0].bar)?.set === 'csa' ? [t('rc.sheet.note.csa')] : [])] }, base));
     });
     out.push(...bendingSheets(rows, { ...base, first: items.length + lapped.length, total, codesName: '', fittings: fittingsOf(sch, only), ...(only && items[0] ? { sub: t('rc.sheet.bbs.sub.one', { name: rb.labels.get(only) }) } : {}) }));
     return out;

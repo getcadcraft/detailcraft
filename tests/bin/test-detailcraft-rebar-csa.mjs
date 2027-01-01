@@ -101,6 +101,11 @@ await part('the file', () => {
   ok(Md.VERSION_CSA > Md.VERSION_CUT && ver(withFooting()) === Md.VERSION_CSA && ver(rc({ ...us, skin: { bar: '10M', n: 0 } })) === Md.VERSION_CSA, 'one Canadian bar raises it, so an older build refuses the file');
   const back = Md.readModel(withFooting().toJSON()).state.footings[0];
   ok(back.mat.barX === '20M' && back.starters.bar === '15M', 'saved and opened: the same bars', back.mat);
+  // bars read from an IFC file before the table had these sizes: they were stored as Ø11.3 and Ø29.9, and stay so
+  const was = JSON.parse(new Md.Model(Md.starterState('CA')).toJSON()), bar = (b, db) => ({ id: 'x' + db, bar: b, db, rc: 0, mark: '', pts: [[0, 0, 0], [1000, 0, 0]] });
+  was.rc = { settings: {}, elements: [], loose: [bar('Ø11.3', 11.3), bar('Ø29.9', 29.9), bar('#6', 19.5), bar('10M', 11.3)] };
+  const old2 = Md.readModel(JSON.stringify(was)).state.rc.loose.map((b) => b.bar).join();
+  ok(old2 === 'Ø11.3,Ø29.9,#6,10M', 'bars of an older file keep the size they were saved with', old2);
 });
 
 await part('IFC', async () => {

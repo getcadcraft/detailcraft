@@ -59,6 +59,7 @@ Qué se comprueba y qué no:
 - Las comprobaciones de la norma elegida, ACI 318-19 o EN 1992-1-1, se hacen con el diámetro y el área propios de la barra.
 - Toman la resistencia del grado de la barra: 400 MPa, o 500 MPa cuando están puestos 500 o más. Una resistencia menor se toma tal como se escribió. Con 420 MPa puestos, las comprobaciones de un elemento de hormigón toman 400 y {{ui:Problemas}} lo dice; la tabla de comprobaciones de una zapata nombra la resistencia que tomó. Ponga 400, porque los planos imprimen la resistencia que está puesta.
 - Un anclaje con gancho nunca se da por bueno. La longitud de gancho de la norma es para su propio gancho, y estas barras llevan el canadiense. Donde la barra de una zapata es bastante larga sin su gancho, pasa como barra recta.
+- Los tramos rectos de los ganchos de estribos y cercos son los de la norma elegida, y los de un gancho puesto en una barra colocada a mano, los de ACI 318-19. No son valores canadienses.
 
 Los extremos rebajados y las ménsulas solo admiten barras ASTM. Los tamaños 45M y 55M no están en las listas.
 
