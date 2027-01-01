@@ -834,6 +834,10 @@
     "one": "{n} tornillo",
     "other": "{n} tornillos"
   },
+  "app.count.welds": {
+    "one": "{n} soldadura",
+    "other": "{n} soldaduras"
+  },
   "app.bar.counts.rebar": "· armadura {rebar} kg",
   "app.tool.how.beam": "Pulse dos intersecciones de rejilla para la viga.",
   "app.tool.how.brace": "Pulse los dos extremos de la diagonal (Alzado lo facilita).",
@@ -1112,8 +1116,13 @@
   "clip.err.base": "El punto base del portapapeles no es un punto del modelo.",
   "clip.err.damaged": "El portapapeles está dañado ({what}).",
   "clip.err.too-many": "El portapapeles contiene demasiados {what}.",
+  "clip.err.welds": "No se ha copiado nada: con las soldaduras de estas chapas el modelo superaría su límite ({edge} soldaduras en bordes de chapa, {spot} soldaduras puntuales).",
   "clip.err.empty": "El portapapeles está vacío.",
   "clip.err.offset": "El desplazamiento de pegado necesita x, y y z en milímetros.",
+  "clip.spots-left": {
+    "one": "{n} soldadura puntual dejada fuera: está en una chapa creada por una unión o una escalera.",
+    "other": "{n} soldaduras puntuales dejadas fuera: están en chapas creadas por uniones o escaleras."
+  },
   "nc.refusal": "La exportación DSTV cubre perfiles en I y placas; {profile} ({kind}) todavía no se escribe.",
   "nc.kind.c": "perfil en U",
   "nc.kind.l": "cantonera",

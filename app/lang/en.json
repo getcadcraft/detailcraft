@@ -1246,6 +1246,10 @@
     "one": "{n} bolt",
     "other": "{n} bolts"
   },
+  "app.count.welds": {
+    "one": "{n} weld",
+    "other": "{n} welds"
+  },
   "app.bar.counts.rebar": "· rebar {rebar} kg",
   "app.tool.how.beam": "Click two grid intersections for the beam.",
   "app.tool.how.brace": "Click the two ends of the brace (Elevation makes this easy).",
@@ -1528,8 +1532,13 @@
   "clip.err.base": "The clipboard's base point is not a point in the model.",
   "clip.err.damaged": "The clipboard is damaged ({what}).",
   "clip.err.too-many": "The clipboard holds too many {what}.",
+  "clip.err.welds": "Nothing was copied: with the welds on these plates the model would go over its limit ({edge} welds along plate edges, {spot} spot welds).",
   "clip.err.empty": "The clipboard is empty.",
   "clip.err.offset": "The paste offset needs x, y and z in millimeters.",
+  "clip.spots-left": {
+    "one": "{n} spot weld was left out: it is on a plate that a connection or a stair makes.",
+    "other": "{n} spot welds were left out: they are on plates that connections or stairs make."
+  },
   "nc.refusal": "DSTV export covers I-shapes and plates; {profile} ({kind}) is not written yet.",
   "nc.kind.c": "channel",
   "nc.kind.l": "angle",

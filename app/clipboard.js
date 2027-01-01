@@ -5,8 +5,9 @@
  *   copyClip(state, refs, { connections }) → { clip, counts } | null
  *       refs = [{ kind: 'member'|'conn'|'footing', id }]. Members are copied whole (profile, material, ends,
  *       rotation, position, name, holes, copes), with any custom profile they use; footings whole (mat and
- *       starter bars). A connection comes along (when `connections` is on) only if every member it joins is
- *       copied — `counts.leftOut` says how many did not. `clip.base` = the lowest corner of everything copied
+ *       starter bars). The bolts, spot welds and edge welds tied to a copied plate (their `on`) come along; a loose bolt
+ *       on no copied plate stays, and a spot weld on a plate that a connection or a stair makes is counted in `counts.spotsLeft`.
+ *       A connection comes along (when `connections` is on) only if every member it joins is copied — `counts.leftOut` says how many did not. `clip.base` = the lowest corner of everything copied
  *       (min x, min y, min z): Paste puts that point on the grid intersection that is clicked.
  *   readClip(obj) → clip — the clipboard as read back from localStorage is untrusted (another tab, an old
  *       version, someone's hand): format and version checked, then the members, connections, footings and
@@ -14,8 +15,11 @@
  *       Throws a plain message.
  *   pasteInto(tx, clip, offset) → { refs, profilesKept } — inside model.change(): new ids for everything
  *       (members, holes, copes, connections, footings), connections re-pointed at the new members, every point
- *       moved by `offset`. Part and assembly marks are not stored: marks.js numbers them again from the model,
+ *       moved by `offset`, tied bolts and welds on the copy's own plate (more welds than a model holds: an error).
+ *       Part and assembly marks are not stored: marks.js numbers them again from the model,
  *       so a copy identical to its original shares its mark (same piece) and a changed one gets the next number.
+ *   cutTied(tx, ids) — Cut: the bolts and spot welds tied to the members that are cut go too (they are in the clip).
+ *   spotsLeftText(counts) — the sentence about spot welds that were left out, or ''.
  *   clipSegments(clip) → [[a, b]] relative to the base (the ghost that follows the pointer while pasting).
  * Stored as JSON in localStorage "detailcraft.clipboard" by the page, so another tab can paste it.
  */
@@ -24,11 +28,16 @@ import { t } from './i18n.js';
 import { membersOf } from './connections.js';
 import { stairOutline } from './transform.js';
 import { add3 as add } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
+import { MAX_SPOTS } from './weld-list.js';
+import { MAX_EDGE_WELDS } from './edge-weld.js';
 
 export const CLIP_FORMAT = 'detailcraft-clip';
 export const CLIP_VERSION = 1;
 export const CLIP_KEY = 'detailcraft.clipboard';
-const MAX = { hand: 20000, members: 20000, connections: 20000, footings: 5000, stairs: 2000, profiles: 500 };
+const MAX = { hand: 20000, members: 20000, connections: 20000, footings: 5000, stairs: 2000, profiles: 500, bolts: 200000, spotWelds: MAX_SPOTS, edgeWelds: MAX_EDGE_WELDS };
+const TIED = ['bolts', 'spotWelds', 'edgeWelds'];   // FX.1358: lists of their own whose records name the plate they are on
+/** The records of those lists that are on one of these members; a list with none is left out. */
+const tiedTo = (from, ids) => Object.fromEntries(TIED.map((k) => [k, (from[k] || []).filter((x) => ids.has(x.on))]).filter(([, list]) => list.length));
 
 const copy = (o) => JSON.parse(JSON.stringify(o));
 
@@ -47,6 +56,8 @@ export function copyClip(state, refs, { connections = true } = {}) {
   const touches = (c) => membersOf(c).some((id) => mIds.has(id)) || cIds.has(c.id);
   const conns = connections ? state.connections.filter(inSet) : [];
   const leftOut = state.connections.filter((c) => touches(c) && !conns.includes(c)).length;
+  const tied = tiedTo(state, mIds), nOf = (k) => tied[k]?.length || 0, makers = new Set([...conns.map((c) => c.id), ...sIds]);
+  const spotsLeft = (state.spotWelds || []).filter((w) => w.on?.includes('.') && makers.has(w.on.slice(0, w.on.indexOf('.')))).length;
   const used = new Set([...members.map((m) => m.profile.toUpperCase()), ...stairs.flatMap((x) => ['stringer', 'railSection', 'postSection2', 'balusterBar', 'postSection', 'crossSection'].map((k) => String(x[k] || '').toUpperCase()))]);
   const profiles = state.profiles.filter((p) => used.has(p.name.toUpperCase()));
   const pts = [...members.flatMap((m) => [m.start, m.end]), ...footings.map((f) => [f.x, f.y, f.top]), ...stairs.map((x) => [x.x, x.y, x.z]), ...rc.flatMap(rcPoints), ...hand.flatMap((b) => (b.set ? b.set.path : [b.frame.o]))];
@@ -56,10 +67,11 @@ export function copyClip(state, refs, { connections = true } = {}) {
     source: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
     from: state.name, base,
     members: copy(members), connections: copy(conns), footings: copy(footings), stairs: copy(stairs), profiles: copy(profiles),
+    ...copy(tied),
     ...(rc.length ? { rc: copy(rc), dappedEnds: copy(dappedEnds), corbels: copy(corbels) } : {}),
     ...(hand.length ? { hand: copy(hand) } : {}),
   };
-  return { clip, counts: { members: members.length, connections: conns.length, footings: footings.length, stairs: stairs.length, rc: rc.length, hand: hand.length, leftOut } };
+  return { clip, counts: { members: members.length, bolts: nOf('bolts'), welds: nOf('spotWelds') + nOf('edgeWelds'), spotsLeft, connections: conns.length, footings: footings.length, stairs: stairs.length, rc: rc.length, hand: hand.length, leftOut } };
 }
 
 /** The corner points of a concrete member (for the clip's base and ghost). */
@@ -95,6 +107,7 @@ export function readClip(obj) {
   const { state, warnings } = readModel({
     format: 'detailcraft', version: 1, name: 'Clipboard', grids: { x: [], y: [] }, levels: [{ name: 'Clipboard', z: 0 }],
     members: list('members'), connections: list('connections'), footings: list('footings'), stairs: list('stairs'), profiles: list('profiles'), seq: 1,
+    bolts: list('bolts'), spotWelds: list('spotWelds'), edgeWelds: list('edgeWelds'),
     ...(list('rc').length || list('hand').length ? { rc: { elements: list('rc'), placed: list('hand') }, dappedEnds: list('dappedEnds'), corbels: list('corbels') } : {}),
   });
   const rc = state.rc?.elements || [], hand = state.rc?.placed || [];
@@ -104,6 +117,7 @@ export function readClip(obj) {
     source: String(j.source ?? '').replace(/[^\w-]/g, '').slice(0, 40),
     from: String(j.from ?? '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80),
     base, members: state.members, connections: state.connections, footings: state.footings, stairs: state.stairs, profiles: state.profiles, warnings,
+    ...tiedTo(state, new Set(state.members.map((m) => m.id))),
     ...(rc.length ? { rc, dappedEnds: state.dappedEnds || [], corbels: state.corbels || [] } : {}),
     ...(hand.length ? { hand } : {}),
   };
@@ -112,6 +126,7 @@ export function readClip(obj) {
 export function pasteInto(tx, clip, offset = [0, 0, 0]) {
   const off = offset.map(Number);
   if (off.length !== 3 || off.some((n) => !Number.isFinite(n))) throw new Error(t('clip.err.offset'));
+  if (['spotWelds', 'edgeWelds'].some((k) => clip[k]?.length && (tx.s[k]?.length || 0) + clip[k].length > MAX[k])) throw new Error(t('clip.err.welds', { edge: MAX_EDGE_WELDS, spot: MAX_SPOTS }));   // the model would leave the rest out
   let profilesKept = 0;
   for (const p of clip.profiles) {
     if (tx.s.profiles.some((x) => x.name.toUpperCase() === p.name.toUpperCase())) profilesKept++;   // the model's own profile of that name wins
@@ -128,6 +143,10 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
   }
   // FX.852: welded-on parts go to the copy of their main part; one copied without it comes in loose
   for (const m of clip.members) if (m.attach && ids.has(m.attach)) tx.setAttach([ids.get(m.id)], ids.get(m.attach), m.weld || 0);
+  const tied = tiedTo(clip, ids);
+  for (const b of tied.bolts || []) { tx.ensurePhase(b.phase); tx.addBolt({ ...b, on: ids.get(b.on), head: add(b.head, off) }); }
+  if (tied.spotWelds) tx.addSpotWelds(tied.spotWelds.map((w) => ({ ...w, on: ids.get(w.on), p: add(w.p, off) })));
+  for (const w of tied.edgeWelds || []) tx.addEdgeWeld({ ...w, on: ids.get(w.on) });
   for (const c of clip.connections) {
     if (!membersOf(c).every((m) => ids.has(m))) continue;
     const id = c.type === 'splice' ? tx.addConnection({ type: 'splice', a: ids.get(c.a), aEnd: c.aEnd, b: ids.get(c.b), params: c.params })
@@ -175,6 +194,15 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
   }
   return { refs, profilesKept };
 }
+
+/** Inside model.change, before the members go: a plain delete leaves their bolts and spot welds standing, after Cut they would then be there twice. */
+export function cutTied(tx, ids) {
+  const { bolts, spotWelds } = tiedTo(tx.s, new Set(ids));
+  if (bolts) tx.removeBolts(bolts.map((b) => b.id));
+  if (spotWelds) tx.removeSpotWelds(spotWelds.map((w) => w.id));
+}
+
+export const spotsLeftText = (counts) => (counts.spotsLeft ? t('clip.spots-left', { n: counts.spotsLeft }) : '');
 
 /** Lines to draw for the ghost: member axes, and each footing's top outline (relative to the base). */
 export function clipSegments(clip) {

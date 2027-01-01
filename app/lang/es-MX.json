@@ -834,6 +834,10 @@
     "one": "{n} perno",
     "other": "{n} pernos"
   },
+  "app.count.welds": {
+    "one": "{n} soldadura",
+    "other": "{n} soldaduras"
+  },
   "app.bar.counts.rebar": "· varilla {rebar} kg",
   "app.tool.how.beam": "Haga clic en dos intersecciones de ejes para la viga.",
   "app.tool.how.brace": "Haga clic en los dos extremos del contraviento (en Elevación es más fácil).",
@@ -1112,8 +1116,13 @@
   "clip.err.base": "El punto base del portapapeles no es un punto del modelo.",
   "clip.err.damaged": "El portapapeles está dañado ({what}).",
   "clip.err.too-many": "El portapapeles contiene demasiados {what}.",
+  "clip.err.welds": "No se copió nada: con las soldaduras de estas placas el modelo pasaría su límite ({edge} soldaduras en bordes de placa, {spot} soldaduras de punto).",
   "clip.err.empty": "El portapapeles está vacío.",
   "clip.err.offset": "El desfase de pegado necesita x, y y z en milímetros.",
+  "clip.spots-left": {
+    "one": "{n} soldadura de punto omitida: está en una placa creada por una conexión o una escalera.",
+    "other": "{n} soldaduras de punto omitidas: están en placas creadas por conexiones o escaleras."
+  },
   "nc.refusal": "La exportación DSTV cubre secciones I y placas; {profile} ({kind}) aún no se escribe.",
   "nc.kind.c": "canal",
   "nc.kind.l": "ángulo",
