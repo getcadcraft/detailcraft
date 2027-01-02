@@ -58,6 +58,19 @@ Lo que se muestra en la esquina de la vista 3D: **Cubo de vistas** (el inicial; 
 
 **Escribir la marca de pieza y los contornos de las placas soldadas** (desactivado al inicio): cada archivo NC lleva además su marca de pieza y, en un perfil I, dónde va cada placa soldada a él, para una máquina que los trace o imprima. Vea [Enviar archivos NC al taller](topic:nc-export#markings-for-the-machine).
 
+## Orden de los comandos {#order-of-the-commands}
+
+Dónde está cada comando en la barra de herramientas, en las cintas y en las pestañas de informes. Los comandos, sus teclas y las palabras que escribe son los mismos en los dos órdenes, y su modelo, su selección y la herramienta en uso se quedan como están.
+
+- {{ui:Clásico}} (el inicial, y el que queda al restablecer la configuración): el orden que DetailCraft siempre ha tenido.
+- {{ui:Por flujo de trabajo}}: el orden del trabajo. La barra va de {{ui:Archivo}} y {{ui:Colocar}} a {{ui:Conectar}}, {{ui:Edición}} y {{ui:Salida}}, con las columnas antes que las vigas y los planos antes que las exportaciones. {{ui:Cinta de acero}} abre con una pestaña {{ui:Inicio}} que tiene juntas las herramientas más usadas para modelar, detallar, modificar y hacer planos; el resto de cada grupo está en su flecha. Las pestañas de informes van del modelo a las conexiones, el concreto, las revisiones y las listas.
+
+Lo que usted acomodó se queda como lo hizo, en los dos órdenes:
+
+- Los grupos y las filas de una barra de herramientas que usted acomodó. Solo sus menús {{ui:Más}} siguen el orden. Para verla toda en el orden que elige aquí, elija {{ui:Restablecer la barra de herramientas}} en el menú de su botón derecho.
+- Las pestañas, los grupos y las herramientas en la cinta de una disposición, una vez que cambió esa cinta. Para verla en el orden que elige aquí, haga clic derecho en una de sus herramientas y elija {{ui:Restablecer este bloque}}; sus cambios a esa cinta se pierden.
+- Un estilo de menú propio con sus propias pestañas de cinta. Uno que solo cambia teclas o el mouse sigue el orden, porque muestra las pestañas del estilo del que partió.
+
 ## Arrastrar para seleccionar
 
 **Rectángulo** (como antes) o **Lazo**: una línea a mano alzada, con {{key:Space}} para alternar entre dentro, tocando y borde mientras arrastra. Vea [Seleccionar con una ventana](topic:select-and-change#select-with-a-window).

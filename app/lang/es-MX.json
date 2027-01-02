@@ -2123,6 +2123,12 @@
     "one": "Se seleccionó 1 elemento que cruza el borde.",
     "other": "Se seleccionaron {n} elementos que cruza el borde."
   },
+  "set.order.legend": "Orden de los comandos",
+  "set.order.classic": "Clásico",
+  "set.order.work": "Por flujo de trabajo",
+  "set.order.hint": "Dónde está cada comando en la barra de herramientas, las cintas y las pestañas de informes. Los comandos y sus teclas son los mismos en los dos. Una barra de herramientas, o la cinta de una disposición, que usted acomodó se queda como la acomodó.",
+  "app.set.order.classic": "Orden de los comandos: Clásico.",
+  "app.set.order.work": "Orden de los comandos: Por flujo de trabajo.",
   "set.drag.legend": "Arrastrar para seleccionar",
   "set.drag.rect": "Rectángulo",
   "set.drag.lasso": "Lazo",

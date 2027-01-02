@@ -18,7 +18,7 @@ The slim bar at the very top belongs to the CadCraft site, not to the model. It 
 
 ## The toolbar
 
-The toolbar has five groups; {{ui:File}} and {{ui:Edit}} come first. In a layout with tool rows, a toolbox or tool sets, a {{ui:View}} group follows them. Hover over a button to see what it does and its key.
+The toolbar has five groups; {{ui:File}} and {{ui:Edit}} come first, unless you choose another [order of the commands](topic:settings#order-of-the-commands). In a layout with tool rows, a toolbox or tool sets, a {{ui:View}} group follows them. Hover over a button to see what it does and its key.
 
 | Group | Buttons | What they do |
 |---|---|---|
