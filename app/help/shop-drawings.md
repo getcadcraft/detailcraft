@@ -25,6 +25,8 @@ A part drawing is issued like a sheet of the drawing set ([Issue drawings and re
 - Issuing it keeps its part mark ([Keep the marks of what you issued](topic:marks-and-bom#keep-the-marks-of-what-you-issued)).
 - Its issues are in the same log as the other sheets', so they show in Issues and revisions and in the KISS file's revision field.
 
+You can write your own words on a part drawing, with an arrow to a hole or a corner: see [Write a note on a drawing](topic:drawings#write-a-note-on-a-drawing).
+
 ## What is on the sheet
 
 For an I-shape:

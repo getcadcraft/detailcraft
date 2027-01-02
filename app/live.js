@@ -28,16 +28,16 @@ import { lostProfiles, oneEach } from './profile-edit.js';
 export const SCHEMA = 1;
 export const ID_BLOCK = 1e6;
 const CORE = stateCore({
-  lists: { members: 'id', 'members/*/holes': 'id', 'members/*/cuts': 'id', connections: 'id', footings: 'id', stairs: 'id', bolts: 'id', profiles: 'name', issues: 'guid', spotWelds: 'id', edgeWelds: 'id', keptMarks: 'id', dimEdits: 'id' },
+  lists: { members: 'id', 'members/*/holes': 'id', 'members/*/cuts': 'id', connections: 'id', footings: 'id', stairs: 'id', bolts: 'id', profiles: 'name', issues: 'guid', spotWelds: 'id', edgeWelds: 'id', keptMarks: 'id', dimEdits: 'id', sheetNotes: 'id' },
   personal: ['seq'],
   depth: 2,
-  // a connection, bolt group or stair names the members it is made on: they must still be there (a kept mark outlives its parts)
-  refs: (op) => { const out = new Set(); const walk = (v) => { if (typeof v === 'string' && /^m\d+$/.test(v)) out.add('e:members/#' + v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; if (op.path[0] !== 'members' && op.path[0] !== 'keptMarks') walk(op.v); return [...out]; },
+  // a connection, bolt group or stair names the members it is made on: they must still be there (a kept mark or a drawing's note outlives its parts)
+  refs: (op) => { const out = new Set(); const walk = (v) => { if (typeof v === 'string' && /^m\d+$/.test(v)) out.add('e:members/#' + v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; if (op.path[0] !== 'members' && op.path[0] !== 'keptMarks' && op.path[0] !== 'sheetNotes') walk(op.v); return [...out]; },
 });
 
 /** Lists a model has only when there is something in them (model.js). They are compared as empty ones, so the first weld or kept mark goes out as one
  *  record and not as the whole list, and two people who each add the first keep both; an emptied one is taken off again, as the model does. */
-const OPTIONAL = ['spotWelds', 'keptMarks'];
+const OPTIONAL = ['spotWelds', 'keptMarks', 'sheetNotes'];
 const whole = (s) => ({ ...s, ...Object.fromEntries(OPTIONAL.map((k) => [k, s[k] || []])) });
 const diffOf = (a, b) => CORE.diff(whole(a), whole(b));
 const applyTo = (s, ops) => { CORE.apply(s, ops); for (const k of OPTIONAL) if (s[k] && !s[k].length) delete s[k]; return s; };

@@ -44,6 +44,7 @@
  *   issues: [{ sheet, number, rev, date, note, hash, parts? }]   drawing issue log (0.4 D17, issues.js; parts 0.4 D19)
  *   keptMarks: [{ id, m, p, s, ids }]   marks that stay as issued (kept-marks.js); optional (absent = none; an older build drops the key, same file version)
  *   dimEdits: [{ id, sheet, key, hide?, shift? }]   dimensions moved or hidden on a drawing (dim-adjust.js); optional, as keptMarks
+ *   sheetNotes: [{ id, sheet, text, at, of?, like?, to? }]   notes written on a drawing (sheet-notes.js); optional, as keptMarks
  *   numbering: { perPhase }          marks counted per phase ("2-b1") when more than one phase is used
  *   problems: { accepted: [{ id, by, reason, date, fp }] }   (0.7.1 → 0.8, docs/0.8-PROBLEMS-SPEC.md) the problems accepted as intended;
  *           optional (absent = none; an older build drops the key, same file version)
@@ -69,6 +70,7 @@
  * `load(json)` checks an untrusted file field by field.
  */
 import { cleanDimEdit } from './dim-adjust.js';
+import { cleanNote, MAX_NOTES } from './sheet-notes.js';
 import { getProfile, cleanCustom, plateName, holeFaces } from './profiles.js';
 import { cleanKept } from './kept-marks.js';
 import { copeRMax } from './cope.js';
@@ -131,7 +133,7 @@ export const MATERIALS = ['A992', 'A36', 'A572 Gr 50', 'A500 Gr C', 'S235', 'S27
 const UNDO_DEPTH = 200;
 const UNDO_BYTES = 96e6;
 /** How the state is cut into chunks (lib/history): the lists of objects with an id are one chunk per object. */
-export const HISTORY_SPEC = Object.freeze({ arrays: { members: 'id', connections: 'id', footings: 'id', stairs: 'id', plant: 'id', bolts: 'id', profiles: 'id', pictures: 'id', issues: 'id', spotWelds: 'id', edgeWelds: 'id', keptMarks: 'id', dimEdits: 'id' } });
+export const HISTORY_SPEC = Object.freeze({ arrays: { members: 'id', connections: 'id', footings: 'id', stairs: 'id', plant: 'id', bolts: 'id', profiles: 'id', pictures: 'id', issues: 'id', spotWelds: 'id', edgeWelds: 'id', keptMarks: 'id', dimEdits: 'id', sheetNotes: 'id' } });
 
 export function emptyState(name = t('model.name.untitled')) {
   return {
@@ -573,6 +575,14 @@ class Tx {
   clearDimEdits(sheet = null, keys = null) {
     const list = (this._s.dimEdits || []).filter((e) => (sheet !== null && e.sheet !== sheet) || (keys && !keys.includes(e.key)));
     if (list.length) this._s.dimEdits = list; else delete this._s.dimEdits;
+  }
+  /** Writes a note on a drawing, or changes the one with this id ({ id?, sheet, text, at, of?, like?, to? }, sheet-notes.js); no text takes it off. Returns its id, or null. */
+  setSheetNote(x) {
+    const list = [...(this._s.sheetNotes || [])], i = x?.id ? list.findIndex((n) => n.id === x.id) : -1;
+    const c = cleanNote({ ...x, id: x?.id || this.nextId('n') });
+    if (!c) { if (i >= 0) list.splice(i, 1); } else if (i >= 0) list[i] = c; else if (list.length < MAX_NOTES) list.push(c);
+    if (list.length) this._s.sheetNotes = list; else delete this._s.sheetNotes;
+    return c && list.includes(c) ? c.id : null;
   }
   /** Adds drawing issues (issues.js planIssue records). */
   addIssues(list) {
@@ -1498,6 +1508,8 @@ export function readModel(text) {
   if (keep.size) s.keptMarks = [...keep.values()];
   const dimEd = new Map((Array.isArray(j.dimEdits) ? j.dimEdits : []).slice(0, 50000).map(cleanDimEdit).filter(Boolean).map((e) => [e.id, e]));
   if (dimEd.size) s.dimEdits = [...dimEd.values()];
+  const notes = first(j.sheetNotes, MAX_NOTES).map((x) => x && cleanNote({ ...x, id: uid(x.id, 'n') })).filter(Boolean);
+  if (notes.length) s.sheetNotes = notes;
   s.connTemplates = [];   // 0.14 MW.502
   for (const x of first(j.connTemplates, MAX_TEMPLATES)) { const c = cleanTemplate(x); if (c) s.connTemplates = withTemplate(s.connTemplates, { ...c, id: uid(x.id, 't') }); }
   if (!s.connTemplates.length) delete s.connTemplates;

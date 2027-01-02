@@ -170,7 +170,7 @@ const ipe = (tx, L = 3000, y = 0) => tx.addMember({ type: 'beam', profile: 'IPE3
   const sum = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
   const off = await run(m, {}), no = await run(m, { ncMarks: false }), on = await run(m);
   const names = Object.keys(off.files);
-  const sheets = JSON.stringify(Sh.shopSet(off.built, off.marks), (k, v) => (["hash", "id", "number", "title", "rev", "partMarks", "adjust" /* not drawn: what can be moved or hidden on the sheet (dim-adjust.js) */].includes(k) ? undefined : v));
+  const sheets = JSON.stringify(Sh.shopSet(off.built, off.marks), (k, v) => (["hash", "id", "number", "title", "rev", "partMarks", "adjust" /* not drawn: what can be moved or hidden on the sheet (dim-adjust.js) */, "of", "like", "orphanNotes" /* not drawn: what notes written on a sheet go by (sheet-notes.js) */].includes(k) ? undefined : v));
   const ifc = writeIfc(m.state, off.built, off.marks, null, {}).split('\n').filter((l) => /^#\d+=IFC(BEAM|COLUMN|PLATE|EXTRUDEDAREASOLID|CARTESIANPOINT|PROPERTYSINGLEVALUE)\(/.test(l)).map((l) => l.replace(/'[0-9A-Za-z_$]{22}'/g, '')).join('\n');
   const got = { marks: sum(JSON.stringify([[...off.marks.partMark.values()], [...off.marks.asmMark.values()]])), nc: sum(JSON.stringify(off.files)), sheets: sum(sheets), ifc: sum(ifc) };
   eq(got, { marks: '0f4ce2abbc7adc68', nc: 'db36ad71bff87d05', sheets: 'c5113bf2ae2ce346', ifc: 'f7e9d69ab4526147' }, 'marks, NC files, shop drawings and IFC as before');

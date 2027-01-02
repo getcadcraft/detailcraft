@@ -258,6 +258,7 @@ const SIG_CACHE = new Map(), SIG_CACHE_MAX = 200000;   // part fingerprint -> it
  *   parts: [{ mark, type, profile, material, length, count, unitWeight, ids }],
  *   assemblies: [{ mark, main, count, weight, ids, members: [part marks] }]
  *   forms: Map('part:<mark>' | 'asm:<mark>' → what the pieces with that mark have in common)
+ *   joined: Map(welded-on part id → what its welds in the assembly say)
  * }
  */
 export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) {
@@ -369,8 +370,28 @@ export function markParts(built, { tol = 1, perPhase = false, kept = [] } = {}) 
     const byMark = (kind) => (a, b) => (phased ? a.phase - b.phase : 0) || kind(a) - kind(b) || a.mark.localeCompare(b.mark, 'en', { numeric: true });
     partRows.sort(byMark((q) => TYPE_ORDER[mt(built.byId.get(q.ids[0]))])); asmRows.sort(byMark((q) => TYPE_ORDER[fam(built.byId.get(q.ids[0]))]));
   }
-  return { partMark, asmMark, asmOf, parts: partRows, assemblies: asmRows, phased, forms };
+  return { partMark, asmMark, asmOf, parts: partRows, assemblies: asmRows, phased, forms, joined };
 }
+
+/**
+ * What an assembly is like, with its pieces' own forms in place of their marks, so it reads the same after the marks are
+ * numbered again: a drawing's notes go by it (sheet-notes.js). id: a main part; marks: markParts' own. → 16 hex digits.
+ */
+export function asmLike(built, marks, id, tol = 1) {
+  let held = HELD.get(marks);   // each assembly's welded-on parts, sorted out once for a set of marks
+  if (!held) {
+    HELD.set(marks, (held = new Map()));
+    for (const q of built.parts) { const a = marks.asmOf.get(q.id); if (a !== q.id) { if (held.has(a)) held.get(a).push(q); else held.set(a, [q]); } }
+  }
+  const p = built.byId.get(id), form = (x) => marks.forms.get('part:' + marks.partMark.get(x)), subs = held.get(id) || [];
+  const turns = turnsOf(p, form(id), tol), lies = subs.map((s) => liesOf(s, form(s.id), p, turns, tol));
+  const seen = turns.map((turn, k) => JSON.stringify(subs.map((s, i) => {
+    const c = toLocal(poseOf(p), centerOf(s), p.voff), tp = turn({ ...c, x: alongPart(p, c.x) });
+    return [form(s.id), r(tp.x, tol), r(tp.u, tol), r(tp.v, tol), lies[i][k], (marks.joined.get(s.id) || []).join()];   // the welds that count for the mark
+  }).sort(cmpArr)));
+  return printOf(form(id) + seen.sort()[0]);
+}
+const HELD = new WeakMap();
 
 /** Bolts grouped by kind, diameter, length and grade. */
 export function boltList(bolts) {

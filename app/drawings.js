@@ -50,6 +50,8 @@ import { paperOf, paperName, DEFAULT_PAPER } from './paper.js';
 import { rowH, rowV, spacings } from './dimrows.js';
 import { dimStyle, withDims, offNotes, spread as far } from './dim-style.js';
 import { tracker, applyEdits, sigOf } from './dim-adjust.js';
+import { sheetNotes, orphanNotes, drawNotes } from './sheet-notes.js';
+import { asmLike } from './marks.js';
 import { t } from './i18n.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
 import { fieldTypes } from './field-details.js';
@@ -1716,7 +1718,7 @@ function makeSet(state, built, marks, date, ptb, office) {
   raw.push(...fieldSheets(state, built, marks, joints));
   for (const r of raw) if (r.kind === 'plan') detailRefs(r, joints);
   const nGa = raw.length, boltsOf = boltsFor(built, marks);
-  for (const a of marks.assemblies) raw.push(assemblySheet(built, marks, a, undefined, state.edgeWelds || [], { state, boltsOf }));
+  for (const a of marks.assemblies) raw.push({ ...assemblySheet(built, marks, a, undefined, state.edgeWelds || [], { state, boltsOf }), of: a.ids, likeOf: () => (marks.phased ? a.phase + ':' : '') + asmLike(built, marks, a.ids[0]) });   // of, like: its notes go with these (sheet-notes.js)
   for (const st of state.stairs || []) if (st.gen && built.byId.has(st.id + '.f1stringerL')) raw.push(stairSheet(state, built, marks, st, raw.length));   // 0.10 SU.1814c
   const printSets = partPrints(built, marks);
   const edits = new Map();   // the dimensions moved or hidden on each sheet (dim-adjust.js)
@@ -1725,8 +1727,14 @@ function makeSet(state, built, marks, date, ptb, office) {
     const ed = applyEdits(r.S, r.S.track.groups, edits.get(r.id) || [], r.S.track.frames);
     if (ed.items !== r.S.items) { r.S.items.splice(0, r.S.items.length, ...ed.items); r.S.dims.splice(0, r.S.dims.length, ...ed.dims); }
     const number = r.kind === 'assembly' ? 'A-' + r.id.slice('assembly:'.length) : r.kind === 'stair' ? 'ST-' + (marks.asmMark.get(r.id.slice('stair:'.length) + '.f1stringerL') || r.id.slice('stair:'.length)) : 'GA-' + String(k + 1).padStart(2, '0');
-    const hash = contentHash(r.S.items.filter((q) => !q.ref));
+    let kin;   // what the piece is like (sheet-notes.js), worked out only when a note asks
+    const same = { id: r.id, of: r.of, get like() { return (kin ??= r.likeOf?.()); } };
     const log = (state.issues || []).filter((x) => x.sheet === r.id);
+    // the notes written on the sheet (sheet-notes.js), clear of the title block and of the revision table's place beside it,
+    // taken or not: a sheet's first issue must not move a note and so change the sheet it has just issued
+    const corner = SHEET.strip ? [] : [{ x0: SHEET.w - 280, y0: 10, x1: SHEET.w - 10, y1: 52 }];
+    const noted = drawNotes(sheetNotes(state.sheetNotes, same), SHEET, ed.adjust.snaps, r.S.track.frames, corner, r.of?.[0]);
+    const hash = contentHash([...r.S.items.filter((q) => !q.ref), ...noted.items]);
     const rev = log.length ? log[log.length - 1].rev : '';
     const allPrints = r.kind === 'plan' || r.kind === 'elevation' ? printSets.ga : printSets.detail;
     const prints = {}, weldPrints = r.kind === 'assembly' ? printSets.weld : r.kind === 'field' ? printSets.fieldWeld : null;   // the sheets that show welds
@@ -1736,7 +1744,8 @@ function makeSet(state, built, marks, date, ptb, office) {
     const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
     tb.drawnBy = ptb?.drawnBy ? '' : office.drawnBy;   // a project's own drawn by is printed with its name and client: not two names
     if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb, office); else { titleBlock(r.S, tb, office); revisionTable(r.S, log); }
-    return { id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, adjust: ed.adjust, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
+    r.S.items.push(...noted.items);   // last, so a note never moves the revision table
+    return { get like() { return same.like; }, id: r.id, kind: r.kind, number, title: r.title, scale: r.scale, w: SHEET.w + SHEET.strip, h: SHEET.h, paper: SHEET.key, items: r.S.items, dims: r.S.dims, adjust: { ...ed.adjust, notes: noted.placed, area: noted.area }, of: r.of, labels: r.S.labels, asm: r.asm, rods: r.rods, field: r.field, welds: r.S.welds, hash, rev, prints, clouds };
   });
-  return { sheets, ref, gaCount: nGa, paper: SHEET.key };
+  return { sheets, ref, gaCount: nGa, paper: SHEET.key, orphanNotes: orphanNotes(state.sheetNotes, sheets, ['plan', 'elevation', 'anchor', 'assembly', 'stair']) };
 }

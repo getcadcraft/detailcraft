@@ -3,7 +3,7 @@ title: General-arrangement and assembly drawings
 summary: Make plans, elevations and one assembly drawing per assembly mark from the model, on A4 to A0, ANSI B to E or custom sheets, issue them with revision letters, and download them as PDF, DWG or DXF.
 section: tasks
 order: 62
-keywords: hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, upright, portrait, custom size, tabloid, 11 x 17, 22 x 34, dimension object, pdf, print, scale, title block, side title block, model ref, office name, address, drawn by
+keywords: note, notes, add a note, leader, arrow, annotation, hidden lines, hidden line removal, dashed, revision cloud, clouds, revision triangle, anchor bolt plan, anchor rods, rod schedule, base plate schedule, setting out, issue, revision, rev, revision table, re-issue, issue log, transmittal, dwg, dxf, cad file, export drawings, drawings, general arrangement, ga, plan, elevation, assembly drawing, sheet size, paper size, a4, a3, a2, a1, a0, ansi b, ansi c, ansi d, ansi e, upright, portrait, custom size, tabloid, 11 x 17, 22 x 34, dimension object, pdf, print, scale, title block, side title block, model ref, office name, address, drawn by
 ---
 
 Choose {{ui:Drawings}} in the {{ui:Output}} group. DetailCraft makes the whole set from the model as it is now. Nothing is stored: change the model, open {{ui:Drawings}} again, and the set is made again.
@@ -66,6 +66,25 @@ In the {{ui:Drawings}} window and the shop drawing window, click a dimension on 
 - **Go to its connection**: a dimension of a connection's holes or plates has a button for each connection it measures, under the sheet. It closes the window, selects that connection and marks in its properties the parameters whose value is one of the dimension's figures (the 75 of a row of holes: the pitch). Change it there and open the window again: the sheet is made from the model as it is now. When no parameter has that figure, the dimension comes from where the parts are, and the message says so.
 
 Each change can be undone, and it is saved in the model file, so it comes back every time the set is made, in the PDF, DWG and DXF. A dimension is known by what it measures, and an added one by its two points. When the model changes that (a hole added to a row, a length changed, a point no longer there), the dimension is drawn as made (an added one is not drawn) and the bar offers to remove the adjustments that no longer apply; an adjustment is never put on another dimension. The figure is always the model's: you cannot type another.
+
+## Write a note on a drawing
+
+In the {{ui:Drawings}} window and the shop drawing window, {{ui:Add a note}} writes your own words on the sheet shown: GALVANIZE AFTER FABRICATION, FIELD VERIFY, HOLD FOR RFI.
+
+- Type the note (up to 200 characters), then click where the words go. {{key:Enter}} puts it in an empty part of the sheet instead, where there is one.
+- **An arrow**: on an assembly or part drawing, click one of the blue dots first (a hole centre or a corner of a part), then where the words go. Plans and elevations have no such points, so a note there has no arrow.
+- **Change it**: click the note. Drag it, or press the arrow keys (1 mm; with {{key:Shift}}, 5 mm). To change the words, click in the box under the sheet, type and press {{key:Enter}}. {{ui:Remove the note}}, or {{key:Delete}}, takes it off.
+
+A note that would land on the title block, on the revision table's place beside it or on another note is moved up or down clear of it.
+
+Each change can be undone, and notes are saved in the model file, so they come back every time the set is made: in the PDF, and from the {{ui:Drawings}} window also in the DWG and DXF. A note added to an issued sheet makes it show as changed. Revision clouds do not ring notes.
+
+**When the model changes**, a note on a part drawing stays with that drawing's parts, and one on an assembly drawing with its main parts, not with the mark: if the marks are numbered again it moves to the new mark's drawing, and if one mark splits in two, both drawings carry it (changing or removing it on one changes both). A piece modelled later that matches one as it was when you wrote the note carries it too (in the same phase, when marks are numbered per phase). If a noted piece is later made the same as others, the drawing they share carries the note, and it then reads as meant for all of them: check it before you issue. A note on a plan stays with its level by name, and on an elevation with its grid line.
+
+- When the point an arrow went to is no longer drawn there, or the drawing is now made from another piece of the mark that does not look the same in that view, the words stay and the arrow is left out. The bar under the sheet says so: check the note, then remove it or choose {{ui:Keep it without an arrow}}. An arrow is never moved to another point.
+- When the drawing itself is gone (the part deleted, the level renamed), the bar in the same window offers to put the note on the sheet shown.
+
+The field connection sheets take no notes: their details are numbered afresh when the model changes. A version of DetailCraft from before notes opens the model without them, and saving there drops them.
 
 ## Choose the sheet size
 

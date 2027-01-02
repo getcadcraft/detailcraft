@@ -27,6 +27,8 @@ import { paperOf, paperName } from './paper.js';
 import { straight, cutLength } from './curve.js';
 import { dimStyle, withDims, offNotes, spread as far } from './dim-style.js';
 import { tracker, applyEdits, sigOf } from './dim-adjust.js';
+import { sheetNotes, orphanNotes, drawNotes } from './sheet-notes.js';
+import { printOf } from './kept-marks.js';
 import { t } from './i18n.js';
 import { rowH, rowV } from './dimrows.js';
 import { sideBlock, withStrip, fitText } from './sideblock.js';
@@ -77,7 +79,10 @@ export function shopDrawing(part0, info = {}) {
   const { groups, frames, ...sheet } = r, ed = applyEdits(sheet, groups, info.edits || [], frames);   // dimensions moved or hidden on the sheet (dim-adjust.js)
   // a sheet with a dimension moved, hidden or added shows as changed: its hash covers the edits that applied
   const hash = ed.items === sheet.items ? sheet.hash : contentHash([{ k: 'text', s: sheet.hash + JSON.stringify((info.edits || []).filter((e) => !ed.adjust.lost.includes(e.key))), x: 0, y: 0, h: 0 }]);
-  return { ...sheet, items: ed.items, dims: ed.dims, adjust: ed.adjust, hash };
+  // the notes written on the sheet (sheet-notes.js), inside the drawing area: left of a title block down the side
+  const strip = withStrip(paperOf(info.paper), info.block).strip, w = sheet.w - strip;
+  const noted = drawNotes(info.notes || [], { w, h: sheet.h }, ed.adjust.snaps, frames, strip ? [] : [{ x0: w - 190, y0: 10, x1: w - 10, y1: 64 }], part0.id), any = noted.items.length > 0;
+  return { ...sheet, items: any ? [...ed.items, ...noted.items] : ed.items, dims: ed.dims, adjust: { ...ed.adjust, notes: noted.placed, area: noted.area }, hash: any ? contentHash([{ k: 'text', s: hash + contentHash(noted.items), x: 0, y: 0, h: 0 }]) : hash };
 }
 /**
  * The drawing with nothing standing on the title block in the corner. Where something does, the views are drawn again closer together, then the
@@ -652,7 +657,8 @@ function weldLines(row, part, byId, marks, say) {
  * A sheet's id is 'shop:<mark>' and its drawing number the mark; hash (issues.js contentHash) and rev as on the drawing set's
  * sheets, so a part drawing is issued and shows as changed the same way (info.issues = state.issues). partMarks: the marks an
  * issue keeps (kept-marks.js).
- * info: model, date, paper, block, office (the office's fields, office.js), weld(part) → the weld line for that part or ''.
+ * info: model, date, paper, block, office (the office's fields, office.js), weld(part) → the weld line for that part or '',
+ * edits (state.dimEdits), notes (state.sheetNotes).
  */
 export function shopSet(built, marks, info = {}) {
   const byId = new Map(built.parts.map((p) => [p.id, p]));
@@ -660,15 +666,15 @@ export function shopSet(built, marks, info = {}) {
   const refused = rows.filter((r) => shopRefusal(byId.get(r.ids[0]))).map((r) => r.mark);
   const good = rows.filter((r) => !refused.includes(r.mark));
   const sheets = good.map((r, i) => {
-    const part = byId.get(r.ids[0]);
+    const part = byId.get(r.ids[0]), like = (marks.phased ? r.phase + ':' : '') + printOf(marks.forms.get('part:' + r.mark));   // like: what its notes go by (sheet-notes.js)
     const lines = info.weld ? weldLines(r, part, byId, marks, info.weld) : [];
     const id = 'shop:' + r.mark, log = sheetLog(info.issues, id), rev = log.length ? log[log.length - 1].rev : '';
-    const sheet = shopDrawing(part, { dims: info.dims || null, edits: (info.edits || []).filter((e) => e.sheet === id), rev, mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, block: info.block, office: info.office, weld: info.weld && !lines.length ? info.weld(part) : '', weldLines: lines, sheet: i + 1, sheets: good.length });
-    const own = { ...sheet, id, number: r.mark, title: t('shopdwg.title', { mark: r.mark }), rev, partMarks: [r.mark], mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: cutLength(part) };
+    const sheet = shopDrawing(part, { dims: info.dims || null, edits: (info.edits || []).filter((e) => e.sheet === id), notes: sheetNotes(info.notes, { id, of: r.ids, like }), rev, mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, block: info.block, office: info.office, weld: info.weld && !lines.length ? info.weld(part) : '', weldLines: lines, sheet: i + 1, sheets: good.length });
+    const own = { ...sheet, of: r.ids, like, id, number: r.mark, title: t('shopdwg.title', { mark: r.mark }), rev, partMarks: [r.mark], mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: cutLength(part) };
     // a round tube's saddle cuts: their full-size templates follow its drawing
     const tpls = saddleSheets(part, { mark: r.mark, asmMark: asmsOf(marks, r), count: r.count, model: info.model, date: info.date, paper: info.paper, block: info.block, office: info.office, rev })
       .map((q, n) => ({ ...q, id: id + ':t' + (n + 1), number: q.name, title: t('shopdwg.tpl.title', { mark: r.mark, end: t('shopdwg.end.' + q.template.end) }), rev, partMarks: [r.mark], mark: r.mark, partId: part.id, ids: r.ids, count: r.count, profileName: part.profileName, length: own.length }));
     return [own, ...tpls];
   }).flat();
-  return { sheets, refused };
+  return { sheets, refused, orphanNotes: orphanNotes(info.notes, sheets.filter((s) => s.of), ['shop']) };
 }
