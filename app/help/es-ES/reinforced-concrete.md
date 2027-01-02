@@ -88,6 +88,8 @@ No cubierto: barras acodadas en un solape, empalmes mecánicos y soldados, solap
 
 **EN 1992-1-1**: anclaje 8.4.4 con fbd de 8.4.2 (adherencia buena o mala), solapes 8.7.3 con α6 para cada barra solapada en una sección. γc, γs y αct empiezan con los valores recomendados; establezca los de su anexo nacional.
 
+**Barras canadienses** (10M a 35M): solapes y anclaje recto según la norma elegida, con el diámetro propio de la barra y la resistencia de su grado. El anclaje con gancho y CSA A23.3 no se comprueban: consulte [Barras métricas canadienses](topic:rebar-reference#canadian-metric-bars-csa-g30-18).
+
 ## Paneles de malla
 
 La capa inferior o superior de una losa, y la cara próxima o lejana de un muro, pueden llevar paneles de malla electrosoldada en lugar de barras. Bajo el elemento seleccionado, elija {{ui:Malla}} en {{ui:Armado}} para la capa. Las barras de la capa no se generan mientras está la malla; elija {{ui:Barras}} otra vez y vuelven.
@@ -141,7 +143,7 @@ El cajetín y los textos conservan su tamaño en todas las hojas, así que una h
 
 ## Barras desde un archivo IFC
 
-{{ui:Archivo}} › {{ui:Importar IFC}} ahora lee IfcReinforcingBar: el disco barrido a lo largo de su línea central vuelve como tramos rectos y curvas, con su diámetro, su marca y el elemento que la contiene. Las barras se conservan tal como se leyeron (no se convierten en reglas de una viga o de una losa), se muestran en la vista, aparecen en la tabla de doblado y se vuelven a escribir con la exportación IFC. El informe de importación indica cuántas barras se leyeron, de qué tamaños, en cuántos elementos, y qué se dejó fuera y por qué. Las barras con tramos iguales pero dobleces distintos reciben marcas distintas, y la tabla da el ángulo de cada doblez de una barra sin forma estándar (el signo menos indica que dobla hacia el otro lado).
+{{ui:Archivo}} › {{ui:Importar IFC}} ahora lee IfcReinforcingBar: el disco barrido a lo largo de su línea central vuelve como tramos rectos y curvas, con su diámetro, su marca y el elemento que la contiene. Las barras se conservan tal como se leyeron (no se convierten en reglas de una viga o de una losa), se muestran en la vista, aparecen en la tabla de doblado y se vuelven a escribir con la exportación IFC. El informe de importación indica cuántas barras se leyeron, de qué tamaños, en cuántos elementos, y qué se dejó fuera y por qué. Una barra de 16 mm se lee como H16, o como 15M cuando su nombre en el archivo dice 15M. Las barras con tramos iguales pero dobleces distintos reciben marcas distintas, y la tabla da el ángulo de cada doblez de una barra sin forma estándar (el signo menos indica que dobla hacia el otro lado).
 
 Una viga, pilar, losa o muro de ese archivo que contenga barras o cuyo material sea hormigón no se toma por acero; el informe lo indica. La exportación IFC de DetailCraft incluye la definición de cada elemento de hormigón, así que vuelve como ese mismo elemento y sus barras se generan de nuevo a partir de él.
 

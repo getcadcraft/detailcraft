@@ -33,7 +33,7 @@ export function mountRc(app) {
   const add = { kind: 'beam', x1: '', y1: '', x2: '', y2: '', lv: '', lv2: '', w: 0, h: 0, t: 0 };
   const barOptions = () => [
     ...BAR_SETS.astm.map((b) => [b, app.barLabel(b) + ' (' + (Math.round(BARS.get(b).db * 10) / 10) + ' mm)']),
-    ...BAR_SETS.bs.map((b) => [b, b + ' (' + BARS.get(b).db + ' mm)']),
+    ...[...BAR_SETS.bs, ...BAR_SETS.csa].map((b) => [b, b + ' (' + BARS.get(b).db + ' mm)']),
   ];
   const kindWord = (k) => t('rc.kind.' + k);
   const editEl = (id, patch, label = t('rc.undo.change')) => app.edit(label, (tx) => tx.updateRc(id, patch));
@@ -478,13 +478,13 @@ export function mountRc(app) {
     items.forEach((it, i) => {
       const marks = sch.byElement.get(it.el.id) || [];
       const notes = [t('rc.sheet.note.cover', { cover: it.el.kind === 'slab' ? mm(it.el.cover.bot) + ' / ' + mm(it.el.cover.top) : mm(it.el.cover) }), t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }),
-        t('rc.sheet.note.checks', { n: it.checks.filter((c) => c.status === 'fail').length })];
+        t('rc.sheet.note.checks', { n: it.checks.filter((c) => c.status === 'fail').length }), ...(it.checks.some((c) => c.code === 'csa') ? [t('rc.sheet.note.csa')] : [])];
       out.push(elementSheet({ el: { ...it.el, name: rb.labels.get(it.el.id) }, res: it.res, marks, notes, details: placedDetails(rb.placed?.get(it.el.id)), n: i + 1, total }, base));
     });
     lapped.forEach((groups, i) => {
       const info = groups[0].lapInfo, a = info.bars[0];
       out.push(placedSheet({ name: (sch.byElement.get('placed') || []).find((m) => m.group === groups[0])?.mark.replace(/[a-z]+$/, '') || groups[0].mark, info, groups, marks: sch.byElement.get('placed') || [], n: items.length + i + 1, total,
-        notes: [t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }), t('rc.hand.lap.sheet', { len: a.L, d: s.lapClear ?? 5, n: groups[0].info.n }), ...(info.bars[0].line.bends.some((b) => b.wide) ? [tw('rc.sheet.arc', { d: s.lapArc ?? 20 })] : [])] }, base));
+        notes: [t('rc.sheet.note.mat', { code: t('rc.code.' + s.code), fc: s.fc, fy: s.fy }), t('rc.hand.lap.sheet', { len: a.L, d: s.lapClear ?? 5, n: groups[0].info.n }), ...(info.bars[0].line.bends.some((b) => b.wide) ? [tw('rc.sheet.arc', { d: s.lapArc ?? 20 })] : []), ...(BARS.get(groups[0].bar)?.set === 'csa' ? [t('rc.sheet.note.csa')] : [])] }, base));
     });
     out.push(...bendingSheets(rows, { ...base, first: items.length + lapped.length, total, codesName: '', fittings: fittingsOf(sch, only), ...(only && items[0] ? { sub: t('rc.sheet.bbs.sub.one', { name: rb.labels.get(only) }) } : {}) }));
     return out;

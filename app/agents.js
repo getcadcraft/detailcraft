@@ -477,7 +477,7 @@ export function detailTools(app) {
     },
     {
       name: 'footing_add', group: 'edit', rollbackPreview: true, title: 'Add a footing',
-      description: 'Adds a reinforced-concrete pad footing, as the Place footing command does: x, y of its middle and top (z of its top face) in mm, L (along x), B, H, rotation (degrees), concrete (text), mat { barX, sX, barY, sY, cover, hooks } and starters { on, bar, nx, ny, sx, sy, projection, hook }. Bars are ASTM A615 names (#3 … #11). The app refuses a footing its bars cannot fit. One undo step.',
+      description: 'Adds a reinforced-concrete pad footing, as the Place footing command does: x, y of its middle and top (z of its top face) in mm, L (along x), B, H, rotation (degrees), concrete (text), mat { barX, sX, barY, sY, cover, hooks } and starters { on, bar, nx, ny, sx, sy, projection, hook }. Bars are ASTM A615 names (#3 … #11), BS 4449 sizes (H8 … H40) or Canadian sizes (10M … 35M). The app refuses a footing its bars cannot fit. One undo step.',
       inputSchema: obj({
         x: { type: 'number' }, y: { type: 'number' }, top: { type: 'number' },
         L: { type: 'number', minimum: 300, maximum: 50000 }, B: { type: 'number', minimum: 300, maximum: 50000 }, H: { type: 'number', minimum: 150, maximum: 10000 },

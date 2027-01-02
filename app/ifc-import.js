@@ -660,7 +660,7 @@ function convert(W, api, mid, fallbackName) {
     if (looseIn.length) {
       const list = [];
       for (const b of looseIn) {
-        const size = barFor(b.db, BARS);
+        const size = barFor(b.db, BARS, b.name);
         const bar = size ? size.name : 'Ø' + Math.round(b.db * 10) / 10;
         if (!size) rcReport.unknownSize++;
         rcReport.sizes[bar] = (rcReport.sizes[bar] || 0) + 1;

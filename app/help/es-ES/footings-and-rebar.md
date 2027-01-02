@@ -5,7 +5,7 @@ keywords: zapata, zapata aislada, cimentación, armadura, barras, losa de ciment
 from: 375ac60d
 ---
 
-Este tema trata de zapatas aisladas rectangulares. Las vigas, los pilares, los forjados y los muros se tratan en [Detallar hormigón armado](topic:reinforced-concrete). Cada zapata lleva una parrilla inferior en ambos sentidos y, si lo desea, barras de arranque que salen hacia arriba desde ella. Las barras son de tamaños US #3 a #11 o métricas BS 4449 H8 a H40.
+Este tema trata de zapatas aisladas rectangulares. Las vigas, los pilares, los forjados y los muros se tratan en [Detallar hormigón armado](topic:reinforced-concrete). Cada zapata lleva una parrilla inferior en ambos sentidos y, si lo desea, barras de arranque que salen hacia arriba desde ella. Las barras son de tamaños US #3 a #11, métricas BS 4449 H8 a H40 o [canadienses](topic:rebar-reference#canadian-metric-bars-csa-g30-18) 10M a 35M.
 
 ## Colocar una zapata
 

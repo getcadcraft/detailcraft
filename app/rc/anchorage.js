@@ -56,6 +56,11 @@ const r1 = (v) => Math.round(v * 10) / 10;
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
+/** The yield strength (MPa) a bar is checked with: the one typed, or for bars made in fixed grades (bar.grades: Canadian bars, 400 and 500)
+ *  the highest grade that is no stronger than it. Under the lowest grade the typed one stays. */
+export function barFy(bar, fy) { const g = (bar?.grades || []).filter((v) => v <= fy + 1e-9); return g.length ? Math.max(...g) : fy; }
+const optsOf = (bar, oIn) => { const o = { ...DEFAULTS, ...oIn }; o.fy = barFy(bar, o.fy); return o; };
+
 export const DEFAULTS = Object.freeze({ code: 'aci', fc: 28, fy: 420, lambda: 1, coating: 'none', gammaC: 1.5, gammaS: 1.15, alphaCt: 1.0, stress: 1, lapClass: 'B', lapPct: 100 });
 
 /** ACI 318-19 25.4.2.5 ψg by the bar's grade (fy, MPa). */
@@ -86,7 +91,7 @@ const alpha2 = (bar, o) => (o.compression ? 1.0 : clamp(1 - 0.15 * (Math.min(cdO
 
 /** Development (anchorage) length of a straight bar (mm). */
 export function develop(bar, oIn = {}) {
-  const o = { ...DEFAULTS, ...oIn };
+  const o = optsOf(bar, oIn);
   if (o.code === 'ec2') {
     const lb = lbRqd(bar, o);
     const a1 = o.hooked && !o.compression && cdOf(bar, o) > 3 * bar.db ? 0.7 : 1.0;
@@ -115,7 +120,7 @@ export function develop(bar, oIn = {}) {
 
 /** Development of a standard hook in tension (ACI 318-19 25.4.3.1), mm. */
 export function hookDevelop(bar, oIn = {}) {
-  const o = { ...DEFAULTS, ...oIn };
+  const o = optsOf(bar, oIn);
   if (o.code === 'ec2') { const d = develop(bar, { ...o, hooked: true }); return { ...d, clause: EC2 + ' 8.4.4 (8.4), Table 8.2 α1' }; }
   const sq = sqrtFc(o.fc), lam = o.lambda || 1;
   const pe = o.coating === 'epoxy' ? 1.2 : 1.0;
@@ -128,7 +133,7 @@ export function hookDevelop(bar, oIn = {}) {
 
 /** Lap splice length (mm). Tension unless o.compression. */
 export function lap(bar, oIn = {}) {
-  const o = { ...DEFAULTS, ...oIn };
+  const o = optsOf(bar, oIn);
   if (o.code === 'ec2') {
     const lb = lbRqd(bar, o);
     const a1 = 1.0, a2 = alpha2(bar, o), a3 = 1, a5 = 1;

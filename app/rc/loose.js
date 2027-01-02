@@ -9,7 +9,8 @@
  *   cleanLoose(b, bars)  → loose bar | null        (untrusted, from a saved model)
  *   looseGroups(list)    → groups (elements.js shape) for the schedule, the view and the IFC writer
  *   classify(pts)        → 'S' | 'L' | 'U' | 'T' | 'T90' | 'K'
- *   barFor(db, bars)     → the bar size of the table within 0.6 mm of a diameter, or null
+ *   barFor(db, bars, name) → the bar size of the table within 0.6 mm of a diameter, or null. A Canadian bar only at its own diameter (30M is
+ *                          29.9 mm, and a 30 mm bar is not one); 15M and H16 are both 16 mm: H16, unless the bar's name in the file says 15M
  *   bendKey(pts)         → [{ a, d }] each bend's angle and how far its plane is turned from the one before (to half a degree): tells apart
  *                          bars whose legs are the same and whose bends are not
  *   loose bar = { id, bar, db, pts: [[x,y,z]…] (leg vertices, mm), rc (centre-line bend radius, 0 = sharp), radii? (one per inner corner
@@ -34,10 +35,12 @@ const len = (a) => Math.hypot(a[0], a[1], a[2]);
 const norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const r3 = (v) => Math.round(v * 1000) / 1000 + 0;
 
-export function barFor(db, bars) {
+export function barFor(db, bars, name = '') {
   let best = null, d = 0.6;
-  for (const b of bars.values()) { const e = Math.abs(b.db - db); if (e <= d) { best = b; d = e; } }
-  return best;
+  const own = [];
+  for (const b of bars.values()) { const e = Math.abs(b.db - db); if (b.set === 'csa') { if (e <= 0.05) own.push(b); } else if (e <= d) { best = b; d = e; } }
+  const said = own.find((b) => new RegExp('(^|[^A-Za-z0-9])' + b.name + '(?![A-Za-z0-9])').test(name));
+  return said || own.find((b) => Math.abs(b.db - db) < d) || best;
 }
 
 /** The angle of each bend (degrees) of a vertex polyline. */
@@ -247,7 +250,8 @@ export function cleanLoose(b, bars) {
   const db = Number(b.db), rc = Number(b.rc) || 0;
   if (!(db > 3 && db < 80) || rc < 0 || rc > 2000) return null;
   const tx = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f‪-‮⁦-⁩]/g, '').trim().slice(0, n);
-  const size = bars.has(String(b.bar)) ? String(b.bar) : barFor(db, bars)?.name || null;
+  // a file saved before the table had the Canadian sizes keeps its bars as they were: an 11.3 mm bar stored as Ø11.3 does not turn into a 10M on opening
+  const size = bars.has(String(b.bar)) ? String(b.bar) : barFor(db, { values: () => [...bars.values()].filter((x) => x.set !== 'csa') })?.name || null;
   const out = { pts, db, rc, bar: size, mark: tx(b.mark, 20) };
   if (Array.isArray(b.radii) && b.radii.length === pts.length - 2 && b.radii.every((v) => typeof v === 'number' && v >= 0 && v <= 1e6)) out.radii = b.radii.slice();   // MW.1645
   if (b.host && typeof b.host === 'object') out.host = { guid: tx(b.host.guid, 22), cls: tx(b.host.cls, 40), name: tx(b.host.name, 60) };

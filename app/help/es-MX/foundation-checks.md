@@ -39,7 +39,7 @@ Solo a partir de las cargas de columna factorizadas (ACI 318-19):
 - **Flexión** en la cara de la columna, con el acero mínimo (0.0018 de la sección, para varillas de cualquier grado) y las varillas que dibujó.
 - **Cortante en una dirección** a d de la cara.
 - **Punzonado** a d/2 alrededor de cada columna, con el momento de la columna. Para una columna cerca de un borde, la sección crítica se corta por el borde de la zapata (tres lados en un borde, dos en una esquina; ACI 318-19 22.6.4.1 y el αs menor de la Tabla 22.6.5.2), y el momento respecto al centro de la propia sección incluye el desplazamiento de la carga.
-- **Desarrollo** de las varillas más allá de la cara de la columna, rectas o con sus ganchos.
+- **Desarrollo** de las varillas más allá de la cara de la columna, rectas o con sus ganchos. Una [varilla canadiense](topic:rebar-reference#canadian-metric-bars-csa-g30-18) que solo su gancho podría anclar dice “sin revisar”.
 - **Profundidad** sobre las varillas inferiores (150 mm).
 
 Una zapata combinada o una losa se toma como rígida, y el cortante y el momento provienen de la estática en cortes a todo lo ancho. Entre las columnas la parte superior puede quedar en tensión: ese momento se revisa contra el concreto simple, porque aquí una zapata no tiene varillas superiores. Se avisa si la carga vertical factorizada es menor que la de servicio, salvo que incline más la zapata.

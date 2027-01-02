@@ -196,13 +196,13 @@ export function checkText(c) {
   if (vars.layer && /^(bottom|top|near|far)$/.test(vars.layer)) vars.layer = t('rc.mesh.layer.' + vars.layer);
   return t('rc.chk.' + c.code, vars);
 }
-/** The checks the Problems panel shows: failures, and anchorage nobody can check because the support is not known. */
+/** The checks the Problems panel shows: failures, and anchorage that is not checked (the support is not known, or a Canadian hook). */
 export function rcProblems(rb, labelOf = (id) => rb.labels.get(id) || id) {
   const out = [];
   for (const { el, checks } of rb.items) {
     const label = labelOf(el.id);
     for (const c of checks) {
-      if (c.status === 'ok' || (c.status === 'note' && c.code !== 'anchor-unknown')) continue;
+      if (c.status === 'ok' || (c.status === 'note' && c.code !== 'anchor-unknown' && c.code !== 'anchor-csa')) continue;
       out.push({
         id: 'rc:' + el.id + ':' + c.id, code: 'rc.' + c.code, severity: c.status === 'note' ? 'note' : c.severity,
         msg: { key: 'rc.chk.' + c.code, vars: Object.fromEntries(Object.entries(c.vars || {}).filter(([, v]) => typeof v === 'number' || (typeof v === 'string' && v.length < 60))) },

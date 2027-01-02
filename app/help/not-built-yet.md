@@ -63,7 +63,7 @@ DetailCraft builds nine connections: a brace gusset (see [Brace gussets](topic:b
 | Corner bars at openings, punching shear reinforcement, seismic detailing (ACI 318-19 chapter 18) | Trimmers each side of an opening; check the rest yourself |
 | Reading a structural design program's own files | Export IFC from it: its IfcReinforcingBar come in as bars ([Bars from an IFC file](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Shape codes beyond straight, one bend and a U; ACI 315 types for straight and one-hook bars | The three shapes print as BS 8666 00, 11, 21 or ACI Type 2; see [Rebar reference](topic:rebar-reference) |
-| Metric bars other than BS 4449 H8–H40 (e.g. CSA 10M–35M) | ASTM soft-metric names #10–#36, or BS bars |
+| Checks of reinforcement to CSA A23.3; Canadian bars 45M and 55M | [Canadian bars 10M–35M](topic:rebar-reference#canadian-metric-bars-csa-g30-18), checked to ACI 318-19 or EN 1992-1-1; check CSA A23.3 yourself |
 
 ## Drawings and exports
 

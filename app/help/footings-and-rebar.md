@@ -6,7 +6,7 @@ order: 90
 keywords: footing, pad footing, foundation, rebar, reinforcement, bars, mat, starters, dowels, bending schedule, bar list, concrete, hooks, cover
 ---
 
-This topic is about rectangular pad footings. Beams, columns, slabs and walls are in [Detail reinforced concrete](topic:reinforced-concrete). Each footing gets a bottom mat both ways and, if you want them, starter bars standing up out of it. Bars are US sizes #3 to #11 or metric BS 4449 sizes H8 to H40.
+This topic is about rectangular pad footings. Beams, columns, slabs and walls are in [Detail reinforced concrete](topic:reinforced-concrete). Each footing gets a bottom mat both ways and, if you want them, starter bars standing up out of it. Bars are US sizes #3 to #11, metric BS 4449 sizes H8 to H40 or [Canadian sizes](topic:rebar-reference#canadian-metric-bars-csa-g30-18) 10M to 35M.
 
 ## Place a footing
 

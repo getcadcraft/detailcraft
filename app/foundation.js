@@ -30,7 +30,7 @@ import { BARS, hookLeg, layout } from './rebar.js';
 import { requiredAs, beamShear } from './frame/rc-aci318.js';
 import { FORMAT as FRAME_FORMAT, VERSION as FRAME_VERSION, cleanFrame } from './frame/frame-model.js';
 import { solveFrame } from './frame/frame-solve.js';
-import { develop, hookDevelop } from './rc/anchorage.js';
+import { develop, hookDevelop, barFy } from './rc/anchorage.js';
 import { slabPlates } from './frame/plate-mesh.js';
 import { plateNodeResults } from './frame/plate-solve.js';
 
@@ -173,6 +173,10 @@ function lowLoad(Nu, mxu, myu, P, mx, my, L, B) {
 /** With no f'c the checks that go by it are not made: one note says so, and the least steel, which does not go by it, is checked alone. */
 const noStrength = (f) => note('concrete', 'ACI 318-19 19.2.1.1', { conc: f.concrete || '' });
 const leastSteel = (dir, bar, s, H) => { const min = RHO_MIN * 1000 * H, prov = BARS.get(bar).area * 1000 / s; return mk('least-' + dir, 'ACI 318-19 7.6.1.1', min, prov, 'mm²/m', { dir, bar, s, min: Math.round(min), prov: Math.round(prov) }); };
+/** Canadian bars (CSA G30.18) in the mat: checked to ACI 318-19 with their own size and the strength of their grade; CSA A23.3 is not. */
+const csaNote = (bars, fy) => { const b = bars.find((x) => x.set === 'csa'); return b ? [note('csa', 'CSA G30.18', { fy: barFy(b, fy) })] : []; };
+/** ACI's hook length is for ACI's hook: with the Canadian one a bar that only its hook could hold is not checked. */
+const csaHook = (dir, ldh, avail) => note('development-' + dir, 'ACI 318-19 25.4.3.1', { dir, ld: Math.round(ldh), avail: Math.round(avail), by: 'hook-csa' });
 /** Straight development length of a bottom bar in tension (mm), the concrete elements' own (rc/anchorage.js, ACI 318-19 Table 25.4.2.3): clear spacing and cover in mm. */
 export function developmentLength(bar, fy, fc, lambda = 1, clear = Infinity, cover = Infinity) { return develop(bar, { fy, fc, lambda, clear, cover }).value; }
 /** Hook development (mm): the concrete elements' own (rc/anchorage.js, ACI 318-19 25.4.3.1), not in a column's core. s = the bars' spacing as they are
@@ -262,6 +266,7 @@ export function checkFooting(f, loads, soilIn = {}) {
   const layers = { x: { bar: bx, s: f.mat.sX, d: dX, name: f.mat.barX }, y: { bar: by, s: f.mat.sY, d: dY, name: f.mat.barY } };
   const fcr = Math.sqrt(fc);
   if (!fc) checks.push(noStrength(f));
+  checks.push(...csaNote([bx, by], fy));
   for (const axis of ['x', 'y']) {
     const lay = layers[axis], b = wide(axis);
     if (!fc) { checks.push(leastSteel(axis, lay.name, lay.s, H)); continue; }
@@ -269,7 +274,7 @@ export function checkFooting(f, loads, soilIn = {}) {
     const { bot: sc, top } = scan(axis);
     const MuPerM = sc.M / (b / 1000) * 1e6;   // N·mm per metre of width
     const AsProv = lay.bar.area * 1000 / lay.s;
-    const AsReq = MuPerM > 0 ? requiredAs({ b: 1000, d: lay.d, fc, fy, Mu: MuPerM, phi: PHI_FLEX }) : 0;
+    const AsReq = MuPerM > 0 ? requiredAs({ b: 1000, d: lay.d, fc, fy: barFy(lay.bar, fy), Mu: MuPerM, phi: PHI_FLEX }) : 0;
     const rhoMin = RHO_MIN;
     const AsMin = rhoMin * 1000 * H;
     if (AsReq === null) checks.push({ id: 'flexure-' + axis, clause: 'ACI 318-19 13.3.3, 22.3', status: 'fail', unit: 'mm²/m', demand: Infinity, capacity: AsProv, ratio: Infinity, vars: { dir: axis, Mu: r1(sc.M / (b / 1000)), d: Math.round(lay.d), reason: 'depth' } });
@@ -290,10 +295,11 @@ export function checkFooting(f, loads, soilIn = {}) {
     const ld = developmentLength(lay.bar, fy, fc, lam, at - lay.bar.db, c);
     const ldh = f.mat.hooks ? hookDevelopment(lay.bar, fy, fc, lam, at, c) : Infinity;
     const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
-    const need = ld;
+    const need = ld, aciHook = f.mat.hooks && lay.bar.set !== 'csa';
     if (avail >= need) checks.push(mk('development-' + axis, 'ACI 318-19 25.4.2.3', need, avail, 'mm', { dir: axis, ld: Math.round(need), avail: Math.round(avail), by: 'straight' }));
+    else if (f.mat.hooks && avail + 0 >= ldh && !aciHook) checks.push(csaHook(axis, ldh, avail));
     else if (f.mat.hooks && avail + 0 >= ldh) checks.push(mk('development-' + axis, 'ACI 318-19 25.4.3.1', ldh, avail, 'mm', { dir: axis, ld: Math.round(ldh), avail: Math.round(avail), by: 'hook' }));
-    else checks.push(mk('development-' + axis, 'ACI 318-19 25.4.2.3', need, avail, 'mm', { dir: axis, ld: Math.round(need), avail: Math.round(avail), by: f.mat.hooks ? 'hook-too' : 'straight', asRatio: r2(asRatio), ...(f.mat.hooks ? { ldh: Math.round(ldh) } : {}) }));
+    else checks.push(mk('development-' + axis, 'ACI 318-19 25.4.2.3', need, avail, 'mm', { dir: axis, ld: Math.round(need), avail: Math.round(avail), by: aciHook ? 'hook-too' : 'straight', asRatio: r2(asRatio), ...(aciHook ? { ldh: Math.round(ldh) } : {}) }));
   }
   // minimum depth above the bottom bars
   const above = H - c - bx.db - by.db;
@@ -369,7 +375,7 @@ export function checkWallFooting(f, load, soilIn = {}) {
   const AsMin = RHO_MIN * 1000 * H, AsAlong = bx.area * 1000 / f.mat.sX, above = H - c - bx.db - by.db;
   // the bars along the wall: least shrinkage and temperature steel
   const along = mk('steel-along', 'ACI 318-19 24.4.3, 7.6.1', AsMin, AsAlong, 'mm²/m', { bar: f.mat.barX, s: f.mat.sX, min: Math.round(AsMin), prov: Math.round(AsAlong) });
-  const rest = [mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }), note('punching', 'ACI 318-19 22.6', { n: 1, why: 'wall' })];
+  const rest = [...csaNote([bx, by], fy), mk('depth', 'ACI 318-19 13.3.1.2', 150, above, 'mm', { above: Math.round(above) }), note('punching', 'ACI 318-19 22.6', { n: 1, why: 'wall' })];
   if (!fc) return { checks: [...checks, noStrength(f), leastSteel('y', f.mat.barY, f.mat.sY, H), along, ...rest], pressure: field.ok ? field : null, strength: fu, info, soil };
   const s = (load.wall === 'masonry' ? t / 4 : t / 2);   // the moment section, mm from the wall's middle
   const n = 400;
@@ -385,7 +391,7 @@ export function checkWallFooting(f, load, soilIn = {}) {
   const gov = sides.reduce((a, b) => (b.M > a.M ? b : a));
   const Mu = gov.M, MuPerM = Mu * 1e6;
   const AsProv = by.area * 1000 / f.mat.sY;
-  const AsReq = MuPerM > 0 ? requiredAs({ b: 1000, d: dY, fc, fy, Mu: MuPerM, phi: PHI_FLEX }) : 0;
+  const AsReq = MuPerM > 0 ? requiredAs({ b: 1000, d: dY, fc, fy: barFy(by, fy), Mu: MuPerM, phi: PHI_FLEX }) : 0;
   const FX = 'ACI 318-19 13.3.3, 22.3, Table 13.2.7.1';
   if (AsReq === null) checks.push({ id: 'flexure-y', clause: FX, status: 'fail', unit: 'mm²/m', demand: Infinity, capacity: AsProv, ratio: Infinity, vars: { dir: 'y', Mu: r1(Mu).toFixed(1), d: Math.round(dY), reason: 'depth', wall: load.wall } });
   else checks.push(mk('flexure-y', FX, Math.max(AsReq, AsMin), AsProv, 'mm²/m', { dir: 'y', bar: f.mat.barY, s: f.mat.sY, req: Math.round(AsReq), min: Math.round(AsMin), prov: Math.round(AsProv), Mu: r1(Mu).toFixed(1), at: r2(gov.side * s / 1000 + yw / 1000), wall: load.wall }));
@@ -399,10 +405,11 @@ export function checkWallFooting(f, load, soilIn = {}) {
   const at = layout(L - 2 * c - by.db, f.mat.sY).spacing;
   const ld = developmentLength(by, fy, fc, lam, at - by.db, c);
   const ldh = f.mat.hooks ? hookDevelopment(by, fy, fc, lam, at, c) : Infinity;
-  const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1;
+  const asRatio = AsReq && AsProv > 0 ? Math.min(1, Math.max(AsReq, AsMin) / AsProv) : 1, aciHook = f.mat.hooks && by.set !== 'csa';
   if (avail >= ld) checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: 'straight' }));
+  else if (f.mat.hooks && avail >= ldh && !aciHook) checks.push(csaHook('y', ldh, avail));
   else if (f.mat.hooks && avail >= ldh) checks.push(mk('development-y', 'ACI 318-19 25.4.3.1', ldh, avail, 'mm', { dir: 'y', ld: Math.round(ldh), avail: Math.round(avail), by: 'hook' }));
-  else checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: f.mat.hooks ? 'hook-too' : 'straight', asRatio: r2(asRatio), ...(f.mat.hooks ? { ldh: Math.round(ldh) } : {}) }));
+  else checks.push(mk('development-y', 'ACI 318-19 25.4.2.3', ld, avail, 'mm', { dir: 'y', ld: Math.round(ld), avail: Math.round(avail), by: aciHook ? 'hook-too' : 'straight', asRatio: r2(asRatio), ...(aciHook ? { ldh: Math.round(ldh) } : {}) }));
   checks.push(...rest);
   return { checks, pressure: field.ok ? field : null, strength: fu, info, soil };
 }
@@ -603,7 +610,7 @@ export function flexibleMat(f, loads, soilIn = {}, opts = {}) {
     for (const axis of ['x', 'y']) {
       const lay = layers[axis], AsProv = lay.bar.area * 1000 / lay.s;
       const Mu = lay.pos * 1e6;   // N·mm per metre
-      const req = Mu > 0 ? requiredAs({ b: 1000, d: lay.d, fc, fy, Mu, phi: PHI_FLEX }) : 0;
+      const req = Mu > 0 ? requiredAs({ b: 1000, d: lay.d, fc, fy: barFy(lay.bar, fy), Mu, phi: PHI_FLEX }) : 0;
       if (req === null) checks.push({ id: 'mat-flexure-' + axis, clause: 'ACI 318-19 13.3.3, 22.3', status: 'fail', unit: 'mm²/m', demand: Infinity, capacity: AsProv, ratio: Infinity, vars: { dir: axis, Mu: r1(lay.pos) } });
       else checks.push(mk('mat-flexure-' + axis, 'ACI 318-19 13.3.3, 22.3', Math.max(req, AsMin), AsProv, 'mm²/m', { dir: axis, bar: lay.name, s: lay.s, req: Math.round(req), min: Math.round(AsMin), prov: Math.round(AsProv), Mu: r1(lay.pos) }));
       checks.push(...hogging('mat-hogging-' + axis, axis, -lay.neg, lay.pos, { H, fc, lam: lam0(soil) }));

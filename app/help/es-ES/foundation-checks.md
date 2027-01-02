@@ -39,7 +39,7 @@ A partir únicamente de las cargas mayoradas de pilar (ACI 318-19):
 - **Flexión** en la cara del pilar, con la armadura mínima (0.0018 de la sección, para barras de cualquier límite elástico) y las barras que dibujó.
 - **Cortante en una dirección** a d de la cara.
 - **Punzonamiento** a d/2 alrededor de cada pilar, con el momento del pilar. Para un pilar cerca de un borde, la sección crítica se corta por el borde de la zapata (tres lados en un borde, dos en una esquina; ACI 318-19 22.6.4.1 y el αs menor de la Tabla 22.6.5.2), y el momento respecto al centro de la propia sección incluye el desplazamiento de la carga.
-- **Anclaje** de las barras más allá de la cara del pilar, rectas o con sus ganchos.
+- **Anclaje** de las barras más allá de la cara del pilar, rectas o con sus ganchos. Una [barra canadiense](topic:rebar-reference#canadian-metric-bars-csa-g30-18) que solo su gancho podría anclar dice «sin comprobar».
 - **Canto** por encima de las barras inferiores (150 mm).
 
 Una zapata combinada o una losa se toma como rígida, y el cortante y el momento salen de la estática en cortes a lo ancho completo. Entre los pilares la cara superior puede quedar en tracción: ese momento se comprueba frente al hormigón en masa, porque aquí una zapata no tiene barras superiores. Se avisa si la carga vertical mayorada es menor que la de servicio, salvo que incline más la zapata.

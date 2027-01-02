@@ -5,7 +5,7 @@ keywords: zapata, zapata aislada, cimentación, varilla, refuerzo, varillas, par
 from: 375ac60d
 ---
 
-Este tema trata de zapatas aisladas rectangulares. Vigas, columnas, losas y muros están en [Detallar concreto reforzado](topic:reinforced-concrete). Cada zapata recibe una parrilla inferior en ambos sentidos y, si lo desea, varillas de arranque que salen hacia arriba. Las varillas son de tamaños US #3 a #11 o métricas BS 4449 H8 a H40.
+Este tema trata de zapatas aisladas rectangulares. Vigas, columnas, losas y muros están en [Detallar concreto reforzado](topic:reinforced-concrete). Cada zapata recibe una parrilla inferior en ambos sentidos y, si lo desea, varillas de arranque que salen hacia arriba. Las varillas son de tamaños US #3 a #11, métricas BS 4449 H8 a H40 o [canadienses](topic:rebar-reference#canadian-metric-bars-csa-g30-18) 10M a 35M.
 
 ## Colocar una zapata
 

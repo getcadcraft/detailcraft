@@ -6,7 +6,7 @@
  */
 import { el, fillDl } from './ui-util.js';
 import { t as tr } from './i18n.js';
-import { barLabel, BARS, footingVolume, BAR_SOURCE_BS, BAR_SOURCE, BAR_SETS, hookLeg } from './rebar.js';
+import { barLabel, BARS, footingVolume, BAR_SOURCE_BS, BAR_SOURCE, BAR_SOURCE_CSA, BAR_SETS, hookLeg } from './rebar.js';
 import { readNum, readCount } from './numtext.js';
 import { getProfile, catalogGroups } from './profiles.js';
 import { genForm, genResults } from './stair-ui.js';
@@ -19,10 +19,11 @@ export function mountFootingStair(ctx) {
     const out = [el('div', { className: 'dc-props' }, ...phaseField([{ kind: 'footing', id: f.id }], f.phase || 1)), ...footingForm(f, (patch) => edit(tr('app.undo.footing'), (tx) => tx.updateFooting(f.id, patch)), false)];
     const ft = ctx.built.footings.find((x) => x.f.id === f.id);
     const list = ctx.schedule.byFooting.get(f.id) || [];
+    const [noteKey, source] = { bs: ['app.bars.note.bs', BAR_SOURCE_BS], csa: ['app.bars.note.csa', BAR_SOURCE_CSA] }[BARS.get(f.mat.barX)?.set] || ['app.bars.note', BAR_SOURCE];
     const t = el('table', { className: 'dc-table' }, el('thead', {}, el('tr', {}, el('th', {}, tr('app.bars.mark')), el('th', {}, tr('app.bars.bars')), el('th', { className: 'n' }, tr('app.bars.no')), el('th', { className: 'n' }, tr('app.bars.length')))),
       el('tbody', {}, ...list.map(({ group, mark }) => el('tr', {}, el('td', {}, mark), el('td', {}, barLabel(group.bar, ctx.settings.barNames) + ' ' + group.role.toLowerCase()), el('td', { className: 'n' }, String(group.count)), el('td', { className: 'n' }, mm(group.length))))));
     out.push(el('div', { className: 'dc-block' }, el('p', { className: 'dc-sub' }, tr('app.bars.title')), t,
-      el('p', { className: 'dc-note' }, tr(BARS.get(f.mat.barX)?.set === 'bs' ? 'app.bars.note.bs' : 'app.bars.note', { m3: footingVolume(f).toFixed(2), source: BARS.get(f.mat.barX)?.set === 'bs' ? BAR_SOURCE_BS : BAR_SOURCE }))));
+      el('p', { className: 'dc-note' }, tr(noteKey, { m3: footingVolume(f).toFixed(2), source }))));
     if (ft?.problems.length) out.push(el('ul', { className: 'dc-msgs' }, ...ft.problems.map((x) => el('li', {}, x.text))));
     out.push(...xfBlock([{ kind: 'footing', id: f.id }]));
     out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc btn-danger', onclick: deleteSelection }, tr('app.btn.delete'))));
@@ -59,7 +60,7 @@ export function mountFootingStair(ctx) {
   }
   function footingForm(f, set, placing) {
     const opt = (b) => [b, barLabel(b, ctx.settings.barNames) + ' (' + r1(BARS.get(b).db) + ' mm)'];
-    const barO = [{ group: BAR_SOURCE, items: BAR_SETS.astm.map(opt) }, { group: BAR_SOURCE_BS, items: BAR_SETS.bs.map(opt) }];
+    const barO = [{ group: BAR_SOURCE, items: BAR_SETS.astm.map(opt) }, { group: BAR_SOURCE_BS, items: BAR_SETS.bs.map(opt) }, { group: BAR_SOURCE_CSA, items: BAR_SETS.csa.map(opt) }];
     if (window.ccPropGrid) {   // 0.8: the shared grid where the shell has it (a build or edition without it keeps the form below)
       const g = [footingGrid(f, set, placing, barO)];
       if (placing) { g.push(el('p', { className: 'dc-note' }, tr('app.foot.hook-leg', { bar: barLabel(f.mat.barX, ctx.settings.barNames), leg: mm(hookLeg(BARS.get(f.mat.barX))) }))); g.push(addByGridForm()); }

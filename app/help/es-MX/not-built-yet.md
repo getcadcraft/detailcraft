@@ -62,7 +62,7 @@ DetailCraft construye nueve conexiones: una cartela de contraviento (vea [Cartel
 | Varillas de esquina en aberturas, refuerzo de cortante por punzonado, detallado sísmico (ACI 318-19 capítulo 18) | Refuerzos de borde a cada lado de una abertura; revise el resto usted mismo |
 | Leer los archivos propios de un programa de diseño estructural | Exporte IFC desde ese programa: sus IfcReinforcingBar entran como varillas ([Varillas de un archivo IFC](topic:reinforced-concrete#bars-from-an-ifc-file)) |
 | Códigos de forma más allá de recta, un doblez y en U; tipos ACI 315 para varillas rectas y con un gancho | Las tres formas se imprimen como BS 8666 00, 11, 21 o ACI tipo 2; vea [Referencia de varillas](topic:rebar-reference) |
-| Varillas métricas distintas de BS 4449 H8–H40 (por ejemplo CSA 10M–35M) | Nombres ASTM de métrica blanda #10–#36, o varillas BS |
+| Revisiones del refuerzo según CSA A23.3; varillas canadienses 45M y 55M | [Varillas canadienses 10M–35M](topic:rebar-reference#canadian-metric-bars-csa-g30-18), revisadas según ACI 318-19 o EN 1992-1-1; revise usted CSA A23.3 |
 
 ## Dibujos y exportaciones
 

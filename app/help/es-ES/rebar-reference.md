@@ -38,9 +38,36 @@ En [Ajustes de DetailCraft](topic:settings) ({{ui:Armadura}}), **nombres de barr
 
 La masa es la sección nominal por 7850 kg/m³. El radio y la proyección en extremo son los mínimos de BS 8666:2020 (su tabla de dimensiones mínimas; el antiguo diámetro es 2r). Las zapatas con barras BS reciben patillas de P y longitudes de corte según las fórmulas de BS 8666 de abajo. Si elige acero europeo en los ajustes, las zapatas nuevas empiezan con parrillas H16 y barras de arranque H20 en hormigón C30/37.
 
+### Barras métricas canadienses (CSA G30.18)
+
+| Barra | Diámetro (mm) | kg/m | Área (mm²) | Diámetro de doblado de un gancho (mm) | Diámetro de doblado de un estribo o cerco (mm) | Patilla del gancho de 90°, de extremo a extremo (mm) |
+|---|---|---|---|---|---|---|
+| 10M | 11.3 | 0.785 | 100 | 70 | 45 | 180 |
+| 15M | 16.0 | 1.570 | 200 | 100 | 65 | 260 |
+| 20M | 19.5 | 2.355 | 300 | 120 | 120 | 310 |
+| 25M | 25.2 | 3.925 | 500 | 150 | 150 | 400 |
+| 30M | 29.9 | 5.495 | 700 | 250 | 250 | 510 |
+| 35M | 35.7 | 7.850 | 1000 | 300 | 300 | 610 |
+
+Estos tamaños están en todas las listas de tamaños de barra de las zapatas, los elementos de hormigón y las barras colocadas a mano, después de las barras BS. Las marcas empiezan por el tamaño: 15MF1, 20MB2. 10M no es la #10 de EE. UU. en métrico blando: esa barra es de 9.5 mm.
+
+Los diámetros, las masas y las áreas son los nominales. Los dobleces y las patillas son los de los ganchos estándar canadienses tal como los da el Ministerio de Transporte de Ontario en su plano normalizado SS112-1 (marzo de 2022). Los diámetros de doblado son los del grado 400R. Los de los grados 400W y 500W son iguales o menores, así que una barra doblada con estos vale para cualquiera de ellos.
+
+Qué se comprueba y qué no:
+
+- DetailCraft no comprueba según CSA A23.3. Sus longitudes de solape y de anclaje, recubrimientos, separaciones y armadura mínima no están en la aplicación. El plano de un elemento de hormigón con estas barras lo dice.
+- Las comprobaciones de la norma elegida, ACI 318-19 o EN 1992-1-1, se hacen con el diámetro y el área propios de la barra.
+- Toman la resistencia del grado de la barra: 400 MPa, o 500 MPa cuando están puestos 500 o más. Una resistencia menor se toma tal como se escribió. Con 420 MPa puestos, las comprobaciones de un elemento de hormigón toman 400 y {{ui:Problemas}} lo dice; la tabla de comprobaciones de una zapata nombra la resistencia que tomó. Ponga 400, porque los planos imprimen la resistencia que está puesta.
+- Un anclaje con gancho nunca se da por bueno. La longitud de gancho de la norma es para su propio gancho, y estas barras llevan el canadiense. Donde la barra de una zapata es bastante larga sin su gancho, pasa como barra recta.
+- Los tramos rectos de los ganchos de estribos y cercos son los de la norma elegida, y los de un gancho puesto en una barra colocada a mano, los de ACI 318-19. No son valores canadienses.
+
+Los extremos rebajados y las ménsulas solo admiten barras ASTM. Los tamaños 45M y 55M no están en las listas.
+
+Una versión anterior de DetailCraft no puede abrir un modelo con barras canadienses, y lo dice.
+
 ## Ganchos
 
-Barras ASTM: ganchos estándar de 90° de ACI 318-19 Tabla 25.3.1: diámetro interior de doblado de 6 db para #3 a #8 y de 8 db para #9 a #11, con una prolongación recta de 12 db después de la curva. La patilla del gancho, medida de extremo a extremo, es la mitad del diámetro de doblado + db + 12 db.
+Barras canadienses: los ganchos de la tabla de arriba. Barras ASTM: ganchos estándar de 90° de ACI 318-19 Tabla 25.3.1: diámetro interior de doblado de 6 db para #3 a #8 y de 8 db para #9 a #11, con una prolongación recta de 12 db después de la curva. La patilla del gancho, medida de extremo a extremo, es la mitad del diámetro de doblado + db + 12 db.
 
 Si el gancho de una barra de parrilla no cabe en el canto de la zapata dentro del recubrimiento, DetailCraft acorta la patilla para que quepa y muestra una advertencia.
 
@@ -68,7 +95,7 @@ Con los códigos BS 8666 o ACI 315, las columnas A, B y C de la tabla siguen la 
 
 ## Longitud de corte
 
-Para barras BS 4449, la longitud de corte es la fórmula de BS 8666 del código de forma de la barra (arriba). Para barras ASTM es la longitud exacta del eje de la barra: los tramos rectos más las curvas como arcos de medio diámetro de doblado más medio diámetro de la barra. No se calcula a partir de una tabla de descuentos por doblado, así que puede diferir unos pocos milímetros de una tabla que sí los use.
+Para barras BS 4449, la longitud de corte es la fórmula de BS 8666 del código de forma de la barra (arriba). Para barras ASTM y canadienses es la longitud exacta del eje de la barra: los tramos rectos más las curvas como arcos de medio diámetro de doblado más medio diámetro de la barra. No se calcula a partir de una tabla de descuentos por doblado, así que puede diferir unos pocos milímetros de una tabla que sí los use.
 
 ## Disposición
 

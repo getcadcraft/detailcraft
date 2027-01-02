@@ -112,7 +112,7 @@ import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, 
 import { cleanPlaced, isCurved, hasEnds, MAX_PLACED } from './rc/handbars.js';
 import { splitRec } from './rc/barops.js';   // MW.1656
 import { tw } from './curved-words.js';   // MW.1645   // MW.1513
-import { BARS } from './rebar.js';
+import { BARS, BAR_SETS } from './rebar.js';
 import { cleanBends, check as checkBends, MAX_BENDS } from './bend.js';   // a plate bent on a press brake
 
 export const FORMAT = 'detailcraft';
@@ -125,6 +125,11 @@ export const VERSION_ENDS = 7;         // MW.1656: written only when a placed ba
 const usesCurved = (rc) => !!(rc?.placed?.some(isCurved) || rc?.loose?.some((b) => b.radii));
 export const VERSION_FORMED = 8;       // (8: 5-7 are the hand-bar versions above) written only when a member is rolled to an arc (curve.js) or a plate is bent (bend.js): an older build would draw it straight or flat, so it says it cannot read the file
 export const VERSION_CUT = 9;          // GH.10, GH.31: written only when a cope's long cut runs at an angle, a tube end is saddle cut or an end is cut plumb or at an angle: an older build would cut it level or square, or drop it
+export const VERSION_CSA = 10;         // written only when a bar is a Canadian one (10M–35M): an older build drops the footing or the bar, or takes another size
+const usesCsa = (s) => {
+  const is = (n) => BAR_SETS.csa.includes(n);
+  return s.footings.some((f) => is(f.mat.barX) || is(f.mat.barY) || is(f.starters.bar)) || !!s.rc && (!!s.rc.placed?.some((b) => is(b.bar)) || !!s.rc.loose?.some((b) => is(b.bar)) || /"bar":"\d\dM"/.test(JSON.stringify(s.rc.elements || [])));
+};
 const usesRules = (rc) => /"rule":/.test(JSON.stringify((rc && rc.elements) || []));
 export const MAX_PHASE = 999;
 export const HOLE_D_MAX = 200;   // the widest hole that is taken
@@ -347,6 +352,7 @@ export class Model {
     if (this.state.rc?.placed?.some(hasEnds)) out.version = VERSION_ENDS;   // MW.1656
     if (this.state.members.some((m) => m.curve || m.bends)) out.version = VERSION_FORMED;
     if (this.state.members.some((m) => m.cuts.some((c) => c.kind === 'saddle' || c.kind === 'plumb' || c.kind === 'skew' || c.depthIn > 0))) out.version = VERSION_CUT;
+    if (usesCsa(this.state)) out.version = VERSION_CSA;
     // the pictures carry their PNG in the file (0.8 D8.15); one whose PNG went missing is left out rather than saved blank
     if (this.state.pictures) out.pictures = this.state.pictures.filter((p) => this.pictureSrcs.has(p.hash)).map((p) => ({ ...p, src: this.pictureSrcs.get(p.hash) }));
     return JSON.stringify(out, null, 1);
@@ -1391,7 +1397,7 @@ export function readModel(text) {
   try { j = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new Error(t('model.err.not-json')); }
   if (!j || j.format !== FORMAT) throw new Error(t('model.err.not-model'));
   if (!Number.isInteger(j.version) || j.version < 1) throw new Error(t('model.err.no-version'));
-  if (j.version > VERSION_CUT) throw new Error(t('model.err.newer', { version: j.version }));
+  if (j.version > VERSION_CSA) throw new Error(t('model.err.newer', { version: j.version }));
   const warnings = [];
   let over = 0;   // what the file holds past the limits below: said in a warning, and Save does not go over that file (detailcraft.js openFile)
   const first = (list, max) => { const a = Array.isArray(list) ? list : []; over += Math.max(0, a.length - max); return a.slice(0, max); };

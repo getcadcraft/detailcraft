@@ -313,7 +313,7 @@ export function mountBarUi(ctx) {
 
   // ---------------------------------------------------------------- the cards
   const button = (text, onclick, data = {}, cls = '') => el('button', { type: 'button', className: 'btn-line btn-sm-dc' + cls, onclick, dataset: data }, text);
-  const sizes = () => [...BAR_SETS.astm, ...BAR_SETS.bs].map((b) => [b, barLabel(b, ST.settings.barNames) + ' (' + Math.round(BARS.get(b).db * 10) / 10 + ' mm)']);
+  const sizes = () => [...BAR_SETS.astm, ...BAR_SETS.bs, ...BAR_SETS.csa].map((b) => [b, barLabel(b, ST.settings.barNames) + ' (' + Math.round(BARS.get(b).db * 10) / 10 + ' mm)']);
   const shapes = () => HAND_SHAPES.map((s) => [s, tr('rc.hand.shape.' + s.toLowerCase())]);
   /** The shape drawn with its legs named as the schedule's columns are. */
   function picture(shape) {
