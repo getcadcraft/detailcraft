@@ -9,12 +9,13 @@ import { t as tr } from './i18n.js';
 import { moveXf, selectionCenter, rotateXf, rotateAxisXf, mirrorXf, transformRefs } from './transform.js';
 import { pointAt } from './model.js';
 import { copyClip, readClip, pasteInto, spotsLeftText } from './clipboard.js';
+import { whoGoes } from './rc-move.js';
 import { arrayXfs, arrayInto, ARRAY_MAX_PARTS } from './array.js';
 
 export function mountXf(ctx) {
   const { print, edit, setTool, setSelection, field, numIn, selectIn, ROW_START, mm } = ctx;
 
-  /** "Move, rotate, mirror" for the selection's members and footings (connections follow). */
+  /** "Move, rotate, mirror" for what is selected (connections follow their members). */
   function xfBlock(refs) {
     const own = refs.filter((r) => r.kind !== 'conn' && r.kind !== 'picture');   // a picture moves by dragging or its own Properties (D8.15)
     if (!own.length) return [];
@@ -136,12 +137,12 @@ export function mountXf(ctx) {
       const c = copyClip(s, own, { connections: ctx.settings.conns });
       if (!c) { print(tr('xf.none')); return; }
       const clip = readClip(c.clip);
-      const things = clip.members.length + clip.footings.length + (clip.stairs || []).length;
+      const things = clip.members.length + clip.footings.length + (clip.stairs || []).length + (clip.rc || []).length + (clip.hand || []).length;
       if (things * xfs.length > ARRAY_MAX_PARTS) { print(tr('xf.array.bad.many', { n: ARRAY_MAX_PARTS })); return; }
       const r = edit(tr('xf.undo.array'), (tx) => arrayInto(tx, clip, xfs));
       if (!r) return;
       setSelection(r.refs);
-      const what = whatText(r.members / xfs.length, r.footings / xfs.length);
+      const what = whatText(r.members / xfs.length, r.footings / xfs.length, r.hand / xfs.length, r.rc / xfs.length);
       print(tr('xf.done.array.' + kind, { n: xfs.length, what, x: mm(d[0]), y: mm(d[1]), z: mm(d[2]), deg: String(deg), about: about || tr('xf.rotate.middle.short') }) + (c.counts.spotsLeft ? ' ' + spotsLeftText(c.counts) : '') + ' ' + tr('xf.undo.hint'));
     });
     return f;
@@ -150,9 +151,12 @@ export function mountXf(ctx) {
   /** One undo step: the refs (or a copy of them, with keep) through xf; the result selected and said. */
   function runXf(refs, xf, keep, how) {
     const s = ctx.model.state;
-    let r = null, left = '';
+    let r = null, left = '', held = [];
     if (keep) {
-      const c = copyClip(s, refs, { connections: ctx.settings.conns });
+      const { go, stay } = whoGoes(s, refs, xf), n = stay.filter((q) => q.kind === 'rc').length;   // a copy of what stays would lie on its original
+      if (n) held = [{ key: 'xf.note.concrete', n }];
+      if (n && !go.length) { print(tr(held[0].key, held[0])); return; }
+      const c = copyClip(s, go, { connections: ctx.settings.conns });
       if (!c) { print(tr('xf.none')); return; }
       const clip = readClip(c.clip);
       left = spotsLeftText(c.counts);
@@ -162,11 +166,12 @@ export function mountXf(ctx) {
     }
     if (!r) return;
     setSelection(r.refs);
-    const what = whatText(r.members, r.footings, r.hand);
+    const what = whatText(r.members, r.footings, r.hand, r.rc), notes = [...held, ...r.notes];
+    if (!what && !r.stairs && notes.length) { print(notes.map((n) => tr(n.key, { n: n.n })).join(' ')); return; }   // nothing of it could go
     const fills = { what, x: mm(how.d?.[0] ?? 0), y: mm(how.d?.[1] ?? 0), z: mm(how.d?.[2] ?? 0), deg: String(how.deg ?? ''), about: how.about || '', line: how.line || '' };
-    print(tr('xf.done.' + how.kind + (keep ? '.copy' : ''), fills) + (left ? ' ' + left : '') + r.notes.map((n) => ' ' + tr(n.key, { n: n.n })).join('') + ' ' + tr('xf.undo.hint'));
+    print(tr('xf.done.' + how.kind + (keep ? '.copy' : ''), fills) + (left ? ' ' + left : '') + notes.map((n) => ' ' + tr(n.key, { n: n.n })).join('') + ' ' + tr('xf.undo.hint'));
   }
-  const whatText = (members, footings, hand) => [hand ? tr('what.hand', { n: hand }) : '', members ? tr('what.members', { n: members }) : '', footings ? tr('what.footings', { n: footings }) : ''].filter(Boolean).join(tr('what.and'));
+  const whatText = (members, footings, hand, rc) => [rc ? tr('app.count.rc', { n: rc }) : '', hand ? tr('what.hand', { n: hand }) : '', members ? tr('what.members', { n: members }) : '', footings ? tr('what.footings', { n: footings }) : ''].filter(Boolean).join(tr('what.and'));
 
   return { xfBlock, runXf, whatText };
 }

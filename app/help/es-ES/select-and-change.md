@@ -67,7 +67,9 @@ Un número sin unidad se lee como antes. La longitud se guarda en milímetros, y
 
 ## Mover, girar o reflejar
 
-Seleccione elementos y zapatas (incluso uno solo), y use **Mover, girar, simetría** en el panel {{ui:Propiedades}}. Las uniones no se mueven por sí solas: siguen a sus elementos. Si mueve una viga pero no su pilar, la barra de estado indica cuántas uniones unen ahora un elemento movido con uno que no se movió, y [Problemas](topic:troubleshooting) indica si ya no encajan.
+Seleccione elementos, zapatas y elementos de hormigón (incluso uno solo), y use **Mover, girar, simetría** en el panel {{ui:Propiedades}}. Las uniones no se mueven por sí solas: siguen a sus elementos. Si mueve una viga pero no su pilar, la barra de estado indica cuántas uniones unen ahora un elemento movido con uno que no se movió, y [Problemas](topic:troubleshooting) indica si ya no encajan.
+
+Una viga, pilar, losa o muro de hormigón lleva consigo sus huecos, barras, ménsulas, extremos rebajados y las barras colocadas a mano en él, y va junto con el acero en un solo paso. El hormigón solo se mueve y se gira en planta: al aplicar simetría, o al girar alrededor de una línea que no es vertical, se queda donde está y la barra de estado indica cuántos se han quedado. Las barras leídas de un archivo se quedan donde están cuando el hormigón se mueve. {{ui:Seleccionar todo}} y la ventana no toman el hormigón: añádalo con {{key:Shift}}+clic.
 
 - **Mover:** escriba x, y y z en milímetros y elija {{ui:Mover}}. O elija {{ui:Elegir dos puntos}} (o pulse {{key:M}}): haga clic en la intersección de ejes desde la que mover y después en la de destino. Un contorno de trazos sigue al puntero.
 - **Girar en planta:** escriba el ángulo (en sentido antihorario, visto desde arriba) y elija alrededor de qué girar: el centro de la selección, o una intersección de ejes. Los pilares giran con el marco.
@@ -97,4 +99,4 @@ Bloquee los elementos que ya ha terminado, para que nada los cambie por error mi
    - **Girando en planta:** escriba el ángulo entre copias y elija alrededor de qué giran: el centro de la selección o una intersección de ejes. Todas las copias juntas deben girar menos de una vuelta completa; 3 copias a 90° hacen cuatro en anillo con el original.
 3. Elija {{ui:Hacer copias}}.
 
-Las copias quedan seleccionadas, y {{key:Ctrl}}+{{key:Z}} las quita todas en un solo paso. Sus uniones las acompañan cuando {{ui:Copiar placas de testa y placas de base con sus elementos}} está activado en la configuración de [DetailCraft](topic:settings), y las copias de las mismas piezas reciben las mismas marcas.
+Las copias quedan seleccionadas, y {{key:Ctrl}}+{{key:Z}} las quita todas en un solo paso. Sus uniones las acompañan cuando {{ui:Copiar placas de testa y placas de base con sus elementos}} está activado en la configuración de [DetailCraft](topic:settings), y las copias de las mismas piezas reciben las mismas marcas. Los elementos de hormigón se repiten con todo lo que llevan. Un modelo guarda como máximo 50 ménsulas y 50 extremos rebajados: si las copias pasan de ahí, no se hace ninguna.

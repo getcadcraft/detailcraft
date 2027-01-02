@@ -3,9 +3,9 @@
  * clipboard.js — copy and paste for DetailCraft. No DOM.
  *
  *   copyClip(state, refs, { connections }) → { clip, counts } | null
- *       refs = [{ kind: 'member'|'conn'|'footing', id }]. Members are copied whole (profile, material, ends,
+ *       refs = [{ kind: 'member'|'conn'|'footing'|'stair'|'rc'|'rchand', id }]. Members are copied whole (profile, material, ends,
  *       rotation, position, name, holes, copes), with any custom profile they use; footings whole (mat and
- *       starter bars). The bolts, spot welds and edge welds tied to a copied plate (their `on`) come along; a loose bolt
+ *       starter bars), concrete members with the dapped ends, corbels and bars placed on them by hand, selected or not. The bolts, spot welds and edge welds tied to a copied plate (their `on`) come along; a loose bolt
  *       on no copied plate stays, and a spot weld on a plate that a connection or a stair makes is counted in `counts.spotsLeft`.
  *       A connection comes along (when `connections` is on) only if every member it joins is copied — `counts.leftOut` says how many did not. `clip.base` = the lowest corner of everything copied
  *       (min x, min y, min z): Paste puts that point on the grid intersection that is clicked.
@@ -35,6 +35,7 @@ export const CLIP_FORMAT = 'detailcraft-clip';
 export const CLIP_VERSION = 1;
 export const CLIP_KEY = 'detailcraft.clipboard';
 const MAX = { hand: 20000, members: 20000, connections: 20000, footings: 5000, stairs: 2000, profiles: 500, bolts: 200000, spotWelds: MAX_SPOTS, edgeWelds: MAX_EDGE_WELDS };
+const MAX_PLACED_ON = 50;   // dapped ends, and corbels, that a model keeps (dapped.js, corbel.js)
 const TIED = ['bolts', 'spotWelds', 'edgeWelds'];   // FX.1358: lists of their own whose records name the plate they are on
 /** The records of those lists that are on one of these members; a list with none is left out. */
 const tiedTo = (from, ids) => Object.fromEntries(TIED.map((k) => [k, (from[k] || []).filter((x) => ids.has(x.on))]).filter(([, list]) => list.length));
@@ -48,7 +49,7 @@ export function copyClip(state, refs, { connections = true } = {}) {
   const footings = state.footings.filter((f) => fIds.has(f.id));
   const stairs = (state.stairs || []).filter((x) => sIds.has(x.id));
   const rIds = want('rc'), rc = (state.rc?.elements || []).filter((x) => rIds.has(x.id));   // MW.1506: concrete members, with the details placed on them
-  const bIds = want('rchand'), hand = (state.rc?.placed || []).filter((x) => bIds.has(x.id));   // MW.1513
+  const bIds = want('rchand'), hand = (state.rc?.placed || []).filter((x) => bIds.has(x.id) || rIds.has(x.host));   // MW.1513
   if (!members.length && !footings.length && !stairs.length && !rc.length && !hand.length) return null;
   const onThem = (list) => (list || []).filter((r) => r.host && rIds.has(r.host.el));
   const dappedEnds = onThem(state.dappedEnds), corbels = onThem(state.corbels);
@@ -127,6 +128,7 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
   const off = offset.map(Number);
   if (off.length !== 3 || off.some((n) => !Number.isFinite(n))) throw new Error(t('clip.err.offset'));
   if (['spotWelds', 'edgeWelds'].some((k) => clip[k]?.length && (tx.s[k]?.length || 0) + clip[k].length > MAX[k])) throw new Error(t('clip.err.welds', { edge: MAX_EDGE_WELDS, spot: MAX_SPOTS }));   // the model would leave the rest out
+  for (const k of ['dappedEnds', 'corbels']) if (clip[k]?.length && (tx.s[k]?.length || 0) + clip[k].length > MAX_PLACED_ON) throw new Error(t('clip.err.placed', { n: MAX_PLACED_ON }));
   let profilesKept = 0;
   for (const p of clip.profiles) {
     if (tx.s.profiles.some((x) => x.name.toUpperCase() === p.name.toUpperCase())) profilesKept++;   // the model's own profile of that name wins
@@ -178,7 +180,6 @@ export function pasteInto(tx, clip, offset = [0, 0, 0]) {
     for (const r of clip[key] || []) {
       if (!rcIds.has(r.host?.el)) continue;
       const have = tx.s[key] || [];
-      if (have.length >= 50) continue;
       let n = 1; while (have.some((x) => x.id === prefix + n)) n++;
       const host = { ...r.host, el: rcIds.get(r.host.el) };
       if (key === 'corbels') host.z += off[2];

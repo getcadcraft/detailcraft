@@ -181,7 +181,9 @@
     "rc.place.undo.take": "undo label",
     "rc.place.sheet.pass": "line on the drawing sheet",
     "rc.place.sheet.fail": "line on the drawing sheet",
-    "app.count.rc": "part of 'Copied …' message",
+    "app.count.rc": "part of 'Copied …' and 'Moved …' messages",
+    "xf.note.concrete": "Said after 'Mirrored …' or 'Rotated …' (about a line that is not vertical): these were selected too and did not go.",
+    "clip.err.placed": "{n} is the same limit for both (50).",
     "corbel.tab": "Tab label next to Foundation.",
     "corbel.default-name": "Name of a new corbel; {n} is its number.",
     "corbel.section.aria": "Screen-reader label of the drawn section; {name} is the corbel's name.",
@@ -433,8 +435,8 @@
   "xf.mirror.line": "In grid line",
   "xf.mirror.grid": "Grid {label}",
   "xf.mirror.go": "Mirror",
-  "xf.note": "Connections follow their members. Rotating in plan turns about a vertical line and mirroring is in a vertical plane, so levels stay level; rotating about a line turns steel only. A mirrored part is the same profile turned the other way: holes and copes go with it.",
-  "xf.none": "Select members or footings to move, rotate or mirror (connections follow their members).",
+  "xf.note": "Connections follow their members. Rotating in plan turns about a vertical line and mirroring is in a vertical plane, so levels stay level; rotating about a line turns steel only. A mirrored part is the same profile turned the other way: holes and copes go with it. Concrete is moved and turned in plan only.",
+  "xf.none": "Select steel or concrete members or footings to move, rotate or mirror (connections follow their members).",
   "xf.bad.offset": "The offset is three numbers of millimeters (up to 1,000,000).",
   "xf.bad.angle": "The angle is a number of degrees.",
   "xf.undo.move": "Move",
@@ -1555,6 +1557,7 @@
   "clip.err.damaged": "The clipboard is damaged ({what}).",
   "clip.err.too-many": "The clipboard holds too many {what}.",
   "clip.err.welds": "Nothing was copied: with the welds on these plates the model would go over its limit ({edge} welds along plate edges, {spot} spot welds).",
+  "clip.err.placed": "Nothing was copied: the model would go over its limit ({n} corbels and {n} dapped ends).",
   "clip.err.empty": "The clipboard is empty.",
   "clip.err.offset": "The paste offset needs x, y and z in millimeters.",
   "clip.spots-left": {
@@ -6542,6 +6545,10 @@
   "xf.note.upright": {
     "one": "{n} footing or stair stayed where it was: it cannot lean.",
     "other": "{n} footings and stairs stayed where they were: they cannot lean."
+  },
+  "xf.note.concrete": {
+    "one": "{n} concrete member stayed where it was: concrete is moved and turned in plan, not mirrored or tipped up.",
+    "other": "{n} concrete members stayed where they were: concrete is moved and turned in plan, not mirrored or tipped up."
   },
   "model.err.locked": {
     "=1": "Not changed: it would change a locked part or connection. Unlock it first (Edit › More › Unlock).",

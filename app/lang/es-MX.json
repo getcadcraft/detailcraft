@@ -68,8 +68,8 @@
   "xf.mirror.line": "Respecto al eje",
   "xf.mirror.grid": "Eje {label}",
   "xf.mirror.go": "Simetría",
-  "xf.note": "Las conexiones siguen a sus miembros. El giro en planta es alrededor de una línea vertical y la simetría es respecto a un plano vertical, así que los niveles siguen horizontales; el giro alrededor de una línea solo gira acero. Una pieza en simetría es el mismo perfil volteado: los agujeros y despatines van con ella.",
-  "xf.none": "Seleccione miembros o zapatas para desplazar, girar o aplicar simetría (las conexiones siguen a sus miembros).",
+  "xf.note": "Las conexiones siguen a sus miembros. El giro en planta es alrededor de una línea vertical y la simetría es respecto a un plano vertical, así que los niveles siguen horizontales; el giro alrededor de una línea solo gira acero. Una pieza en simetría es el mismo perfil volteado: los agujeros y despatines van con ella. El concreto solo se desplaza y se gira en planta.",
+  "xf.none": "Seleccione miembros de acero o de concreto, o zapatas, para desplazar, girar o aplicar simetría (las conexiones siguen a sus miembros).",
   "xf.bad.offset": "El desplazamiento son tres números en milímetros (hasta 1,000,000).",
   "xf.bad.angle": "El ángulo es un número de grados.",
   "xf.undo.move": "Desplazar",
@@ -1139,6 +1139,7 @@
   "clip.err.damaged": "El portapapeles está dañado ({what}).",
   "clip.err.too-many": "El portapapeles contiene demasiados {what}.",
   "clip.err.welds": "No se copió nada: con las soldaduras de estas placas el modelo pasaría su límite ({edge} soldaduras en bordes de placa, {spot} soldaduras de punto).",
+  "clip.err.placed": "No se copió nada: el modelo pasaría su límite ({n} ménsulas y {n} extremos rebajados).",
   "clip.err.empty": "El portapapeles está vacío.",
   "clip.err.offset": "El desfase de pegado necesita x, y y z en milímetros.",
   "clip.spots-left": {
@@ -6070,6 +6071,10 @@
   "xf.note.upright": {
     "one": "1 zapata o escalera se quedó en su lugar: no puede inclinarse.",
     "other": "{n} zapatas y escaleras se quedaron en su lugar: no pueden inclinarse."
+  },
+  "xf.note.concrete": {
+    "one": "{n} miembro de concreto se quedó en su lugar: el concreto se desplaza y se gira en planta; no se le aplica simetría ni se inclina.",
+    "other": "{n} miembros de concreto se quedaron en su lugar: el concreto se desplaza y se gira en planta; no se le aplica simetría ni se inclina."
   },
   "model.err.locked": {
     "one": "Sin cambios: cambiaría una pieza o conexión bloqueada. Desbloquéela primero (Edición › Más › Desbloquear).",

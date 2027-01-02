@@ -45,6 +45,7 @@ What comes along:
 - Each member whole: profile, material, ends, position, rotation, name, holes and copes. A custom profile it uses is copied too.
 - What is fixed to a copied plate: bolts placed through it, spot welds on it and welds along its edges. Every command that makes a copy brings them: {{ui:Paste}}, {{ui:Duplicate}}, an array, and a move, rotation or mirror that keeps the original. A loose bolt that is not fixed to a copied plate stays where it is. Spot welds on a plate that a connection or a stair makes are not copied; the status bar says how many were left out.
 - Each footing whole: size, concrete, bottom mat and starter bars.
+- Each concrete member whole: bars, openings, corbels, dapped ends and the bars placed on it by hand, selected or not.
 - End plates and base plates, but only when every member a connection joins is copied: a beam's end plate needs the beam and its column. The status bar says how many connections were left out. To leave connections out on purpose, clear **Copy end plates and base plates with their members** in [DetailCraft settings](topic:settings).
 
 A connection on its own cannot be copied; select its members instead. To give other joints the same connection, use {{ui:Similar}} (see [End plates](topic:end-plates#copy-it-to-every-similar-joint)).
