@@ -502,6 +502,15 @@
         <input type="text" inputmode="decimal" id="dc-vdepth" class="dc-input" data-vdepth autocomplete="off" aria-label="How far each side of the grid line this elevation shows, in mm. Empty uses the project default.">
         <span class="dc-muted">mm each side</span>
       </span>
+      <details class="dc-menu dc-show" data-show-menu><!-- view-hidden.js -->
+        <summary class="dc-vbtn btn-icon-cc" title="Show and hide"><i class="bi bi-eye" aria-hidden="true"></i><span class="visually-hidden">Show and hide</span></summary>
+        <div class="dc-menu-list">
+          <button type="button" data-act="isolate" title="Isolate selection"><i class="bi bi-bullseye" aria-hidden="true"></i><span>Isolate selection</span></button>
+          <button type="button" data-act="hide-selection" title="Hide selection"><i class="bi bi-eye-slash" aria-hidden="true"></i><span>Hide selection</span></button>
+          <button type="button" data-act="show-all" title="Show all"><i class="bi bi-eye" aria-hidden="true"></i><span>Show all</span></button>
+          <button type="button" data-act="invert-shown" title="Invert visible"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Invert visible</span></button>
+        </div>
+      </details>
       <button type="button" class="dc-vbtn btn-icon-cc" data-act="fit" title="Fit the model in the view"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden">Fit</span></button>
     </div>
     <canvas class="dc-canvas" data-canvas aria-label="Model in 3D. Drag to turn, wheel to zoom, right-drag to pan. Click a part to select it."></canvas>

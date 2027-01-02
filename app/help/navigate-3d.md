@@ -86,6 +86,16 @@ Elevations are only on lettered grid lines. To work on a line of numbered grids 
 
 You can also select from lists: click a mark in {{ui:Part marks}} on the left, a part mark in the {{ui:Bill of materials}} tab, or {{ui:Select}} beside a line in {{ui:Problems}}.
 
+## Show only what you need
+
+The eye button in the view bar, and the {{ui:View}} tab of the ribbon, put pieces out of sight. This works in 3D, Plan and Elevation.
+
+- {{ui:Isolate selection}} leaves only what is selected in sight. {{ui:Hide selection}} takes it away.
+- {{ui:Show all}} brings everything back. {{ui:Invert visible}} swaps what is seen and what is hidden.
+- A beam or column takes with it what is welded to it and the connections it carries, such as its end plates or its base plate.
+
+What is hidden cannot be clicked, caught by a selection window or taken by {{ui:Select all}}. While something is hidden, the line of counts says how many pieces. Hiding is only for the view: it is not saved, has no undo, and your colleagues do not see it. Hidden pieces stay in the lists, the drawings, the exports and the clash check. Phases you hid in the {{ui:Phases}} section stay hidden with {{ui:Show all}}.
+
 ## If the view looks wrong
 
 - Lost the model? Choose the fit button.

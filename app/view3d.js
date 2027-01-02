@@ -13,6 +13,7 @@
  *   v.onRender = () => {} runs after each frame (the view cube follows the camera)
  *   v.focusPoint([x, y, z], span) brings a point to the middle of the view, about `span` mm across (D15)
  *   v.hiddenPhases = Set of phase numbers not drawn (and not picked): parts, their bolts, footings (0.4 D13)
+ *   v.off = (key) => hidden by itself, or null (view-hidden.js): not drawn and not picked, as a hidden phase
  *   v.boxSelect = true (the Select tool): a drag draws a selection window — in Plan and Elevation a plain left drag,
  *     in 3D Shift+drag (a plain drag turns the model). To the right = window (wholly inside, solid), to the left =
  *     crossing (touching, dashed). On release onWindow({ path, mode, add }) gets the four screen corners; the caller
@@ -38,6 +39,7 @@
  *     state); textures are kept by hash between rebuilds and let go when no picture uses them.
  * ref = { kind: 'member'|'conn'|'footing'|'stair'|'picture', id }.
  */
+import { pieceKey, boltOff } from './view-hidden.js';
 import { copeDepthAt, copeSloped } from './cope.js';
 import { tessellate as tessellateOutline } from './plate.js';
 import { bendPoint, turnAt, stations } from './curve.js';   // a member rolled to an arc
@@ -102,6 +104,7 @@ export class View3D {
     this.showBolts = true;
     this.barsMode = 'show';   // FX.1116: 'show' (the layer color), 'soft' (quiet gray, see-through) or 'hide' reinforcement bars and mesh in 3D
     this.hiddenPhases = new Set();
+    this.off = null;   // view-hidden.js: (key) → is this piece hidden by itself; null while none is
     try { if (localStorage.getItem('detailcraft.nobatch') === '1') this.batchParts = false; } catch (e) { /* no storage: batched */ }   // a switch for telling a drawing problem from a batching one (0.10 PERF.36)
     this.hoverNode = null;
     this.pickables = [];
@@ -312,7 +315,7 @@ export class View3D {
     const recs = [], edgeChunks = [], partBox = new THREE.Box3();
     this.selMeshes = []; this.batches = [];
     for (const p of built.parts) {
-      if (!shown(p.phase)) continue;
+      if (!shown(p.phase) || this.off?.(pieceKey(p))) continue;
       const ent = this.partEntry(p), geo = ent.geo;   // 0.10 PERF.36: one geometry (and its edges) per profile, length and cuts, shared by the parts that are alike and kept between rebuilds
       const matKey = p.type === 'plate' || p.type === 'angle' ? 'plate' : p.type === 'stringer' ? 'beam' : p.type;
       const f = p.frame;
@@ -362,7 +365,7 @@ export class View3D {
       this.root.add(holeMesh);
     }
     // bolts and rods
-    const bolts = built.bolts.filter((b) => shown(b.phase));
+    const bolts = built.bolts.filter((b) => shown(b.phase) && !boltOff(this.off, b));
     let boltMesh = null;
     if (bolts.length) {
       const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 12);
@@ -381,7 +384,7 @@ export class View3D {
     // footings and bars
     for (const ft of built.footings) {
       const f = ft.f;
-      if (!shown(f.phase)) continue;
+      if (!shown(f.phase) || this.off?.('footing:' + f.id)) continue;
       const geo = new THREE.BoxGeometry(f.L, f.B, f.H);
       const m = new THREE.Mesh(geo, this.mats.concrete);
       m.position.set(f.x, f.y, f.top - f.H / 2);
@@ -441,7 +444,7 @@ export class View3D {
       this.fitBodies = 0;
       for (const it of rcb.items) {
         const el = it.el;
-        if (!shown(el.phase)) continue;
+        if (!shown(el.phase) || this.off?.('rc:' + el.id)) continue;
         const B = it.res.body, [a, b, c] = B.size;
         const concrete = (shp, depth, basis, ref) => {
           const geo = new THREE.ExtrudeGeometry(shp, { depth, bevelEnabled: false });
@@ -496,7 +499,7 @@ export class View3D {
         }
       }
       for (const g of rcb.hand || []) {   // MW.1513: bars placed by hand pick as their bar or set
-        if (!shown(g.phase)) continue;
+        if (!shown(g.phase) || this.off?.('rchand:' + g.recId)) continue;
         const bar = rcBarOf(g.bar);
         g.polys.forEach((pts) => drawBar(tessellate(pts, g.rc, 4), bar.db / 2, { kind: 'rchand', id: g.recId }, !!g.draw));
         for (const f of g.fits || []) for (const pts of g.polys) drawFit(pts, f, bar.db, { kind: 'rchand', id: g.recId });   // MW.1656
@@ -510,8 +513,11 @@ export class View3D {
       }
       for (const g of rcb.loose) {
         const bar = rcBarOf(g.bar);
-        g.polys.forEach((pts, i) => drawBar(tessellate(pts, g.rc, 4), bar.db / 2, { kind: 'rcbar', id: g.ids[i] }));
-        for (const pts of g.polys) for (const p of pts) this.box.expandByPoint(v3(p));
+        g.polys.forEach((pts, i) => {
+          if (this.off?.('rcbar:' + g.ids[i])) return;
+          drawBar(tessellate(pts, g.rc, 4), bar.db / 2, { kind: 'rcbar', id: g.ids[i] });
+          for (const p of pts) this.box.expandByPoint(v3(p));
+        });
       }
     }
     const edgeLines = recs.length ? this.addBatches(recs, edgeChunks, batch) : null;
@@ -567,8 +573,10 @@ export class View3D {
 
   /** What a scene holds besides the steel parts and bolts: when this text is the same, an update may keep all of it (0.11 PERF.36). */
   staticKey(state) {
+    // hidden steel is left to updateParts; hidden concrete is made anew
+    const gone = this.off ? [['footing', state.footings], ['rc', state.rc?.elements], ['rchand', state.rc?.placed], ['rcbar', state.rc?.loose]].flatMap(([kind, l]) => (l || []).map((x) => kind + ':' + x.id)).filter(this.off) : [];
     return JSON.stringify([state.grids, state.levels, state.footings, state.rc || null, state.rc ? [state.dappedEnds || null, state.corbels || null] : null, (state.pictures || []).map((p) => [p.id, p.hash, p.x, p.y, p.z, p.px, p.mmPerPx, p.opacity, !!this.pictureSrc?.(p.hash)]),
-      [...this.hiddenPhases].sort(), this.showBolts, this.barsMode, this.mode]);
+      [...this.hiddenPhases].sort(), this.showBolts, this.barsMode, this.mode, gone]);
   }
 
   /**
@@ -585,7 +593,7 @@ export class View3D {
     if (!inc || this.batchParts === false || !built || inc.mats !== this.mats || inc.key !== this.staticKey(state)) return false;
     const shown = (ph) => !this.hiddenPhases.has(ph || 1);
     const now = [];
-    for (const p of built.parts) if (shown(p.phase)) now.push(p);
+    for (const p of built.parts) if (shown(p.phase) && !this.off?.(pieceKey(p))) now.push(p);
     const keep = new Set();
     const add = [];
     for (const p of now) { if (inc.parts.has(p)) keep.add(p); else add.push(p); }
@@ -617,7 +625,7 @@ export class View3D {
     }
     const usedE = inc.edgeLines.geometry.userData.used;
     if (usedE + edgeNeed > arr.length || inc.holeUsed + holeNeed > inc.holeMesh.instanceMatrix.count) return false;
-    const bolts = built.bolts.filter((b) => shown(b.phase));
+    const bolts = built.bolts.filter((b) => shown(b.phase) && !boltOff(this.off, b));
     if (!!inc.boltMesh !== !!bolts.length) return false;
 
     // the selection's parts go back into their batches first (a deleted instance cannot be shown again)
@@ -1239,7 +1247,7 @@ export class View3D {
       normal = [nm.x, nm.y, nm.z].map((v) => (Math.abs(v) < 1e-6 ? 0 : Math.abs(Math.abs(v) - 1) < 1e-6 ? Math.sign(v) : v));
     }
     let ref;
-    if (h.object.userData.bolts) { const b = h.object.userData.bolts[h.instanceId]; ref = b && b.conn ? { kind: 'conn', id: b.conn } : null; }
+    if (h.object.userData.bolts) { const b = h.object.userData.bolts[h.instanceId]; ref = b && b.conn ? { kind: 'conn', id: b.also && this.off?.('conn:' + b.conn) ? b.also : b.conn } : null; }
     else if (h.object.userData.refs) ref = h.object.userData.refs[h.batchId] || null;   // a batch of parts: the instance hit
     else ref = h.object.userData.ref;
     return { ref, point: [h.point.x / MM, h.point.y / MM, h.point.z / MM], normal };

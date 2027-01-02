@@ -85,6 +85,16 @@ Los alzados solo existen sobre líneas de rejilla con letra. Para trabajar en un
 
 También puede seleccionar desde listas: haga clic en una marca de {{ui:Marcas de pieza}} a la izquierda, en una marca de pieza de la pestaña {{ui:Lista de materiales}}, o en {{ui:Seleccionar}} junto a una línea de {{ui:Problemas}}.
 
+## Ver solo lo que necesita {#show-only-what-you-need}
+
+El botón del ojo en la barra de vistas, y la pestaña {{ui:Vista}} de la cinta, quitan piezas de la vista. Funciona en 3D, Planta y Alzado.
+
+- {{ui:Aislar selección}} deja a la vista solo lo seleccionado. {{ui:Ocultar selección}} lo quita.
+- {{ui:Mostrar todo}} devuelve todo. {{ui:Invertir visibles}} intercambia lo que se ve y lo que está oculto.
+- Una viga o un pilar lleva consigo lo que tiene soldado y las conexiones que son suyas, como sus placas de extremo o su placa base.
+
+Lo oculto no se puede seleccionar con un clic, con una ventana ni con {{ui:Seleccionar todo}}. Mientras haya algo oculto, la línea de recuentos dice cuántas piezas son. Ocultar solo afecta a la vista: no se guarda, no tiene deshacer y sus compañeros no lo ven. Las piezas ocultas siguen en las listas, los planos, las exportaciones y la comprobación de interferencias. Las fases que ocultó en la sección {{ui:Fases}} siguen ocultas con {{ui:Mostrar todo}}.
+
 ## Si la vista se ve mal
 
 - ¿Ha perdido el modelo? Elija el botón de ajustar.

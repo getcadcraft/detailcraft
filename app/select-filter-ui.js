@@ -52,8 +52,8 @@ export function mountSelectFilter(ctx) {
       body, el('div', { className: 'dc-dlg-foot dlg-foot-cc' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', onclick: () => dlg.close() }, tr('mitre.dlg.cancel')), yes)));
     const yn = (v) => (v === '' ? undefined : v === 'yes');
     const find = () => (o.min !== '' && o.max !== '' && o.max < o.min ? 'range' : filterMembers(ST.model.state, { match: o.match, types: o.types, profile: o.profile, material: o.material, phases: o.phase ? [Number(o.phase)] : [], mark: o.mark, min: o.min, max: o.max, locked: yn(o.locked), connected: yn(o.connected) },
-      { built: ST.built, marks: ST.marks, hidden: hiddenPhases }));
-    function update() { const got = find(); count.textContent = got === 'range' ? tr('filter.range') : got ? tr('filter.count', { n: got.length }) + (hiddenPhases.size && !o.phase ? ' ' + tr('phase.all.note') : '') : tr('filter.empty'); yes.disabled = !got || got === 'range'; }
+      { built: ST.built, marks: ST.marks, hidden: hiddenPhases, off: ST.hidden.off }));
+    function update() { const got = find(); count.textContent = got === 'range' ? tr('filter.range') : got ? tr('filter.count', { n: got.length }) + (hiddenPhases.size && !o.phase ? ' ' + tr('phase.all.note') : '') + (ST.hidden.size ? ' ' + tr('app.hide.leftout') : '') : tr('filter.empty'); yes.disabled = !got || got === 'range'; }
     body.addEventListener('submit', (e) => {
       e.preventDefault();
       for (const k of ['min', 'max']) { const i = body.querySelector('#dc-fl-' + k); i.dispatchEvent(new Event('change')); if (i.getAttribute('aria-invalid') === 'true') { i.focus(); return; } }

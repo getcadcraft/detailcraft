@@ -4,6 +4,7 @@
  * blocks of the Properties panel. weld-list.js does the work; this draws it. MW.659, several at once MW.705.
  * mountWelds(ctx) is called once by start().
  */
+import { pieceKey } from './view-hidden.js';
 import { el } from './ui-util.js';
 import { t as tr } from './i18n.js';
 import { edgeWeldPath } from './edge-weld.js';   // FX.1358
@@ -166,10 +167,10 @@ export function mountWelds(ctx) {
     return out;
   }
 
-  /** The marks the 3D view draws, hidden phases left out. */
-  const marksFor = (hidden) => (state().spotWelds || []).filter((w) => !hidden.has(ST.built.byId.get(w.on)?.phase)).map((w) => ({ p: w.p, label: w.name || '' }));
+  /** The marks the 3D view draws, hidden phases and hidden pieces left out. */
+  const marksFor = (hidden, off = null) => (state().spotWelds || []).filter((w) => { const p = ST.built.byId.get(w.on); return !hidden.has(p?.phase) && !(p && off?.(pieceKey(p))); }).map((w) => ({ p: w.p, label: w.name || '' }));
   /** FX.1358: the edge welds as lines for the 3D view. */
-  const linesFor = (hidden) => (state().edgeWelds || []).map((w) => { const p = ST.built.byId.get(w.on); return p && !hidden.has(p.phase) ? edgeWeldPath(p, w)?.pts : null; }).filter(Boolean);
+  const linesFor = (hidden, off = null) => (state().edgeWelds || []).map((w) => { const p = ST.built.byId.get(w.on); return p && !hidden.has(p.phase) && !off?.(pieceKey(p)) ? edgeWeldPath(p, w)?.pts : null; }).filter(Boolean);
 
   return { panel, connBlock, assemblyBlocks, manyBlock, exportList, readSpots, marksFor, linesFor };
 }
