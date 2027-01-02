@@ -51,6 +51,7 @@ Sus propios archivos de modelo (`.json`, de hasta 50 MB) y archivos IFC (`.ifc`,
 ## Trabajo perdido, archivos recientes, la aplicación de escritorio
 
 - Mientras el modelo tenga cambios que no ha guardado, DetailCraft conserva una copia en este navegador. Si la pestaña o el navegador se detienen antes de que guarde, la próxima vez que abra DetailCraft preguntará **¿Recuperar su trabajo?**: recupere la copia o descártela. Vea [Recuperar su trabajo](common:recover).
+- La copia contiene el modelo completo, con lo que haya guardado en **Propiedades del dibujo** y **Razones de diseño** y lo que haya escrito en **Hojas de cálculo**. {{key:Mod+Z}} no deshace esto: al deshacer una edición del acero, queda como está. El texto que haya escrito en un formulario y todavía no haya guardado ahí no está en la copia.
 - Los modelos que abrió recientemente aparecen en la pantalla de inicio cuando el navegador permite que DetailCraft los abra de nuevo; haga clic en uno para reabrirlo.
 - En la aplicación de escritorio, {{ui:Guardar}} escribe el modelo de vuelta en el archivo que abrió (en el navegador descarga una copia), y al hacer doble clic en un modelo de DetailCraft o en un archivo IFC se abre en DetailCraft.
 

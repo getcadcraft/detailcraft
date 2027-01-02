@@ -16,6 +16,7 @@ Agregue y edite miembros, conexiones, cimentaciones, escaleras y pernos como de 
 - **Dos personas cambian un mismo miembro:** configuraciones distintas (una el perfil, la otra el punto final) se conservan ambas; si es la misma configuración, queda el cambio más reciente.
 - **Una conexión en un miembro que alguien acaba de borrar** se retira, y la barra de estado indica por qué.
 - Las rejillas, los niveles y las fases quedan con quien los cambió por última vez.
+- Lo que alguien guarda en **Propiedades del dibujo** o **Razones de diseño**, o escribe en **Hojas de cálculo**, también llega a todos, y en una sesión {{key:Mod+Z}} lo deshace como un solo paso. Las razones de diseño y las hojas de cálculo quedan con quien las cambió por última vez.
 - La geometría construida, las marcas de pieza y el programa se calculan en cada ventana a partir del mismo modelo, así que coinciden.
 
 ## Vea a los demás

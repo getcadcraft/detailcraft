@@ -107,7 +107,7 @@ import { frame, add, mul, voffFor, toWorld, toLocal } from './geom.js';
 import { cleanElevDepth, ELEV_DEPTH_MIN, ELEV_DEPTH_MAX } from './elevdepth.js';   // DC.132: how deep an elevation looks
 import { cleanTitleFields, TITLE_FIELDS } from './title-fields.js';
 import { cleanCurve, riseFits } from './curve.js';   // a member rolled to an arc
-import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join } from './history/index.js';
+import { ChunkHistory, chunkJournal, recoverState, recoverExtras, join, KEYS } from './history/index.js';
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, OLD_LIMIT, FILE_IDS } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag   // 0.10 PERF.21 / PERF.24: undo by change records, autosave that writes what changed
 import { cleanPlaced, isCurved, hasEnds, MAX_PLACED } from './rc/handbars.js';
 import { splitRec } from './rc/barops.js';   // MW.1656
@@ -281,12 +281,17 @@ export class Model {
     for (const [k, s] of step.undo) { if (s === null) table.delete(k); else table.set(k, s); }
     return JSON.stringify(join(table, HISTORY_SPEC));
   }
+  /** What was put in the state under `names` outside an edit (the shell's calc sheets, reasons and Drawing details) is taken into the history as it is, without a step: it is in the
+   *  recovery copy from then on, and no undo and no refused edit takes it away. The list of the state's names goes along each time, also after an undo or redo: a step from before
+   *  a name came puts the list back without it, and the recovery copy would leave it out. */
+  adopt(...names) { this.h.sync(this.state, { keys: [KEYS, ...names.map((n) => 'k:' + n)] }); }
   get canUndo() { return this.h.canUndo; }
   get canRedo() { return this.h.canRedo; }
   undo() {
     const top = this.undoStack[this.undoStack.length - 1], keys = top && top.undo ? [...top.undo.keys()] : null;
     const label = this.h.undo(this.state);
     if (label === null) return null;
+    this.adopt();
     this.version++;
     this._note(keys);
     this.emit('undo');
@@ -296,6 +301,7 @@ export class Model {
     const top = this.redoStack[this.redoStack.length - 1], keys = top && top.redo ? [...top.redo.keys()] : null;
     const label = this.h.redo(this.state);
     if (label === null) return null;
+    this.adopt();
     this.version++;
     this._note(keys);
     this.emit('redo');

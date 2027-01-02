@@ -17,6 +17,7 @@ Add and edit members, connections, footings, stairs and bolts as usual. Your own
 - **Two people change one member:** different settings (one the profile, the other the end point) are both kept; the same setting goes to the later change.
 - **A connection on a member someone just deleted** is taken back, and the status bar says why.
 - Grids, levels and phases go to whoever changed them last.
+- What someone saves in **Drawing details** or **Design reasons**, or writes in **Calc sheets**, reaches everyone too, and in a session {{key:Mod+Z}} undoes it as one step. The design reasons and the calc sheets go to whoever changed them last.
 - Built geometry, piece marks and the schedule are worked out in every window from the same model, so they agree.
 
 ## See each other
