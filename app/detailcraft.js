@@ -12,7 +12,8 @@
  * Paste in place keeps the coordinates, Duplicate pastes at the Settings offset. Each is one undo step.
  * Settings › DetailCraft (settings.inc; localStorage "detailcraft.settings"): steel for new members (US / EN),
  * the duplicate/paste offset, copy connections with members, show bolts in 3D; the office's name, address lines and drawn by,
- * kept as { key, label, value } fields (office.js) and printed in the title block of drawings and shop drawings, and its logo (logo.js).
+ * kept as { key, label, value } fields (office.js) and printed in the title block of drawings and shop drawings, and its logo (logo.js);
+ * the rows of a title block the office lays out itself (block-layout.js).
  * Select and change (0.4 D1): a drag in Plan / Elevation (Shift+drag in 3D) draws a selection window (winsel.js: to the
  * right = wholly inside, to the left = touching; Shift adds); Properties of a selection has "Change on all of them" (one
  * property on many members, transform.js applyToMany) and "Move, rotate, mirror" (transform.js; by offset, by picking two
@@ -53,6 +54,8 @@ import { shopRefusal } from './shop.js';
 import { cleanFields, officeTyped, officeFill, OFFICE_BOXES } from './office.js';   // the office's name, address lines and drawn by (title blocks)
 import { LOGO_KEY, logoField } from './logo.js';   // and its logo
 import { mountLogo } from './logo-ui.js';
+import { cleanLayouts, layoutField } from './block-layout.js';   // and a title block it lays out itself
+import { mountBlockLayout } from './block-layout-ui.js';
 import { cleanLabels, blockFields } from './title-fields.js';   // the model's own title block fields
 import { mountTitleFields } from './title-fields-ui.js';
 import { mountProfileEdit } from './profile-edit-ui.js';
@@ -453,7 +456,7 @@ async function start(root) {
     us: { beam: ['W16x26', 'A992'], column: ['W12x50', 'A992'], brace: ['HSS6x6x1/4', 'A500 Gr C'], plate: 'A36' },
     eu: { beam: ['IPE300', 'S355'], column: ['HEB200', 'S355'], brace: ['HEA160', 'S355'], plate: 'S355' },
   };
-  const freshSettings = () => ({ ...SET_DEFAULTS, offset: [...SET_DEFAULTS.offset], dims: { ...DIM_DEFAULTS } });
+  const freshSettings = () => ({ ...SET_DEFAULTS, offset: [...SET_DEFAULTS.offset], dims: { ...DIM_DEFAULTS }, blockLayout: 'standard', blockRows: {} });
   function readSettings() {
     const out = freshSettings();
     try {
@@ -468,6 +471,8 @@ async function start(root) {
         if (isPaperKey(v.paper)) out.paper = v.paper;
         if (['dc', 'ncs'].includes(v.cadLayers)) out.cadLayers = v.cadLayers;
         if (['corner', 'side'].includes(v.block)) out.block = v.block;
+        if (v.blockLayout === 'own') out.blockLayout = 'own';
+        out.blockRows = cleanLayouts(v.blockRows);
         if (['all', 'plates'].includes(v.asmDims)) out.asmDims = v.asmDims;
         out.dims = cleanDims(v.dims);   // how the drawings are dimensioned (dim-style.js)
         if (['auto', 'imperial', 'metric'].includes(v.kiss)) out.kiss = v.kiss;
@@ -526,6 +531,7 @@ async function start(root) {
     settingsDlg.querySelectorAll('input[name="dcBarNames"]').forEach((r) => { r.checked = r.value === ST.settings.barNames; });
     settingsDlg.querySelectorAll('input[name="dcShapeCodes"]').forEach((r) => { r.checked = r.value === ST.settings.shapeCodes; });
     if (q('dcBlock')) q('dcBlock').value = ST.settings.block;
+    if (q('dcBlockLayout')) q('dcBlockLayout').value = ST.settings.blockLayout;
     if (q('dcAsmDims')) q('dcAsmDims').value = ST.settings.asmDims;
     const dm = ST.settings.dims;
     if (q('dcDimStyle')) q('dcDimStyle').value = dm.style;
@@ -538,6 +544,7 @@ async function start(root) {
     for (const [n, v] of [['dcPaperW', sz.w], ['dcPaperH', sz.h]]) if (q(n)) q(n).value = String(Math.round(v));
     officeFill(ST.settings.office, q, document.activeElement);
     ST.logoForm?.refresh();
+    ST.layoutForm?.refresh();
     ST.sheetSetup?.refresh();
   }
   /** A sheet-size list (Settings, the Drawings and Shop drawing dialogs): the standard sheets, a custom size when it is the one chosen,
@@ -592,6 +599,7 @@ async function start(root) {
       else if (t.name === 'dcShapeCodes') { setSetting('shapeCodes', ['dc', 'aci', 'bs8666'].includes(t.value) ? t.value : 'dc'); renderReport(); }
       else if (t.name === 'dcDragSel') { setSetting('dragSel', t.value === 'lasso' ? 'lasso' : 'rect'); if (ST.view) ST.view.lasso = ST.settings.dragSel === 'lasso'; }
       else if (t.name === 'dcBlock') setSetting('block', t.value === 'side' ? 'side' : 'corner');
+      else if (t.name === 'dcBlockLayout') setSetting('blockLayout', t.value === 'own' ? 'own' : 'standard');
       else if (t.name === 'dcAsmDims') setSetting('asmDims', t.value === 'plates' ? 'plates' : 'all');
       else if (t.name === 'dcDimStyle') setSetting('dims', cleanDims({ ...ST.settings.dims, style: t.value }));
       else if (t.name === 'dcDimH') setSetting('dims', cleanDims({ ...ST.settings.dims, h: Number(t.value) }));
@@ -611,6 +619,8 @@ async function start(root) {
     // the shared dialog has no "open" event of its own: watch its open attribute and fill the fields each time
     new MutationObserver(() => { if (settingsDlg.open) reloadSettings(); }).observe(settingsDlg, { attributes: true, attributeFilter: ['open'] });
     ST.logoForm = mountLogo({ dlg: settingsDlg, print: (s) => print(s) });
+    ST.layoutForm = mountBlockLayout({ dlg: settingsDlg, settings: () => ST.settings, office: () => blockFields(ST.settings.office, ST.model.state.titleFields).concat(logoField()), model: () => ST.model.state.name, set: (v) => setSetting('blockRows', v), paint: (c, list) => drawList(c, list), print: (s) => print(s),
+      labels: () => [...new Set([...(ST.settings.titleLabels || ['job', 'client', 'location'].map((k) => tr('page.left.tf.' + k))), ...(ST.model.state.titleFields || []).map((f) => f.label)])].filter(Boolean) });
     ST.sheetSetup = mountSheetSetup({ dlg: settingsDlg, settings: () => ST.settings, take: takeSettings, download: (...a) => download(...a), print: (s) => print(s) });
   }
   window.addEventListener('storage', (e) => {
@@ -1639,7 +1649,7 @@ async function start(root) {
   ST.dwgSet = null;
   const { makeDrawings, exportSet, openDrawings, openShop, drawList } = mountDrawings({
     ui, print, fillPaper, setSetting, edit, selectedPart, safeName, download, exportNc, exportIfc, restoreFocus, mm,
-    get settings() { return { ...ST.settings, office: blockFields(ST.settings.office, ST.model.state.titleFields).concat(logoField()) }; },   // the office's fields, the model's and the logo, for the title blocks
+    get settings() { return { ...ST.settings, office: blockFields(ST.settings.office, ST.model.state.titleFields).concat(layoutField(ST.settings)).concat(logoField()) }; },   // the office's fields, the model's, the office's own layout and the logo, for the title blocks
     get model() { return ST.model; },
     get built() { return ST.built; },
     get marks() { return ST.marks; },

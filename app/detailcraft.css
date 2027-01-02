@@ -60,7 +60,15 @@
 .dc-set-text { width: 100%; min-width: 0; box-sizing: border-box; }
 .dc-set-logo { justify-self: start; max-width: 100%; max-height: 5rem; padding: .35rem; background: #fff; border: var(--pen-1) solid var(--line); }   /* white, as the paper is */
 .dc-set-logo[hidden] { display: none; }
-[data-sheet-setup] [hidden] { display: none; }   /* over the display of a row and of a button */
+[data-sheet-setup] [hidden], [data-block-layout] [hidden] { display: none; }   /* over the display of a row and of a button */
+.dc-set-block { display: block; box-sizing: border-box; max-width: 100%; height: auto; margin: .35rem auto; background: #fff; border: var(--pen-1) solid var(--line); }   /* white, as the paper is */
+.dc-set-rows, .dc-set-rows ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.dc-set-rows > li { padding: .35rem 0; border-top: var(--pen-1) solid var(--line); }
+.dc-set-rows ul > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: .35rem; }
+.dc-set-rows li > .dc-set-text { grid-column: 1 / -1; }
+.dc-set-rowhead { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0 0 .35rem; }
+.dc-set-share { white-space: nowrap; }
+.dc-set-share input { width: 4.5rem; }
 
 body.app-shell .sp-tab { bottom: 15rem; }
 

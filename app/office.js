@@ -7,7 +7,8 @@
  *   cleanFields(anything) → the well-formed fields that have a value
  *   withField(fields, key, label, value) → the fields with that one set, or left out when the value is empty
  *   officeWords(fields) → { name, address: [lines], drawnBy, job: ['Client: …', …], logo }: what a title block prints ('' and [] where nothing
- *     is set); job is the model's own fields, which title-fields.js adds to the list; logo is { src, w, h } or null, which logo.js adds
+ *     is set); job is the model's own fields, which title-fields.js adds to the list; logo is { src, w, h } or null, which logo.js adds;
+ *     layout is there when the office lays out its title blocks itself: block-layout.js adds it
  *   officeTyped(fields, box, value, t) → the fields after one of the settings boxes (OFFICE_BOXES) was typed in
  *   officeFill(fields, q, active)   the fields into those boxes (q(name) → the input), but not the one being typed in
  *   officeBox({ P, T, I }, [x0, y0, x1, y1], office)   the logo (office.logo, logo.js), the name and the address, in a box at the right end of
@@ -19,6 +20,7 @@
 import { wrapText, safeWidth, fitText } from './sideblock.js';
 import { fieldText as text } from './title-fields.js';
 import { cleanLogo, fitLogo } from './logo.js';
+import { cleanLayouts } from './block-layout.js';
 
 export const OFFICE_BOX = 48;   // how much of a corner title block's width that box takes
 /** The inputs of settings.inc: the field's key, and its label's string. */
@@ -52,7 +54,8 @@ export function withField(fields, key, label, value) {
 export function officeWords(fields) {
   const list = cleanFields(fields), v = new Map(list.map((f) => [f.key, f.value]));
   const job = list.filter((f) => /^job\d$/.test(f.key)).map((f) => (f.label === f.key ? f.value : f.label + ': ' + f.value));   // cleanFields calls a field without a label by its key
-  return { name: v.get('firm') || '', address: ADDRESS.map((k) => v.get(k)).filter(Boolean), drawnBy: v.get('drawn') || '', job, logo: cleanLogo(Array.isArray(fields) ? fields.find((f) => f?.key === 'logo')?.value : null) };
+  const own = Array.isArray(fields) ? fields.find((f) => f?.key === 'layout') : null;
+  return { ...(own ? { layout: cleanLayouts(own.value) } : {}), name: v.get('firm') || '', address: ADDRESS.map((k) => v.get(k)).filter(Boolean), drawnBy: v.get('drawn') || '', job, logo: cleanLogo(Array.isArray(fields) ? fields.find((f) => f?.key === 'logo')?.value : null) };
 }
 
 export function jobWords(office, project) {

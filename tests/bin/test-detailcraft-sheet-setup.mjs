@@ -43,7 +43,7 @@ const refusal = (text) => { try { Su.readSetup(text); return 'read'; } catch (e)
 await part('the file', () => {
   const text = Su.setupText(SENDER), f = JSON.parse(text);
   same([f.format, f.version, Object.keys(f)], ['detailcraft-sheet-setup', 1, ['format', 'version', 'settings']], 'its format and version');
-  same(Object.keys(f.settings).sort(), ['asmDims', 'barNames', 'block', 'cadLayers', 'dims', 'office', 'paper', 'shapeCodes', 'sheetUnits'], 'the settings about sheets, and no others');
+  same(Object.keys(f.settings).sort(), ['asmDims', 'barNames', 'block', 'blockLayout', 'blockRows', 'cadLayers', 'dims', 'office', 'paper', 'shapeCodes', 'sheetUnits'], 'the settings about sheets, and no others');
   ok(!text.includes('QXZ') && !/drawn/i.test(text), 'who draws is not in it', text);
   same(Su.setupText({ ...SENDER, ids: 'x', path: 'x', office: [...OFFICE, field('client', 'Someone')] }), text, 'nothing else that the settings may hold comes in');
   ok(text.length < 1500, 'it is small', String(text.length));

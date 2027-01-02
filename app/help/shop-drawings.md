@@ -38,7 +38,7 @@ For an I-shape:
 - **Hole list:** each group of holes, for example "8 x Ø22 in the top flange".
 - **Rolling**, for a curved member: it is drawn straight, at its developed length, with the radius, the axis, the outside of the bend, and the chord and rise to check it by.
 - **Weld**, when the part has plates welded to it. When plates with one mark are welded differently, the sheet gives the weld in each assembly; a member's sheet, and that of a plate welded in two ways under one assembly mark, says that they differ.
-- **Title block:** part mark, assembly mark, profile, material, length, quantity, weight each and total, model name and date. A part used in several assemblies names each with how many go to it, for example "B1 ×6, B2 ×2"; where they do not all fit, it says how many more there are. It also carries [your office's logo, name, address and drawn by](topic:drawings#put-your-office-on-the-title-block), when you have set them.
+- **Title block:** part mark, assembly mark, profile, material, length, quantity, weight each and total, model name and date. A part used in several assemblies names each with how many go to it, for example "B1 ×6, B2 ×2"; where they do not all fit, it says how many more there are. It also carries [your office's logo, name, address and drawn by](topic:drawings#put-your-office-on-the-title-block), when you have set them. Your office can also [lay out the block itself](topic:drawings#lay-out-the-title-block-yourself).
 
 For a channel, angle or hollow section the sheet is the same, looking at the web or the side: a tube's walls are hidden (dashed) lines, the section gives the wall thickness.
 

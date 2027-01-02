@@ -3,7 +3,7 @@ title: DetailCraft settings
 summary: Start new members as US or European shapes, set how far Duplicate moves a copy, choose whether copies bring their connections, and show or hide bolts in the 3D view.
 section: reference
 order: 5
-keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by, logo, sheet set-up, save settings, load settings, export settings, import settings, share settings, colleague, office standard
+keywords: settings, preferences, sheet size, paper size, custom size, upright, title block, drawings, options, steel, aisc, en, european, us shapes, metric shapes, default profile, grade, s355, a992, duplicate offset, paste offset, copy connections, bolts, anchor rods, hide bolts, reset, nc files, part mark, scribing, search settings, find a setting, office name, address, drawn by, logo, title block layout, own title block, sheet set-up, save settings, load settings, export settings, import settings, share settings, colleague, office standard
 ---
 
 Open {{ui:Settings}} with the gear in the app bar or {{key:Mod+,}}. The first tab, {{ui:DetailCraft}}, holds the settings that belong to this app; {{ui:General}} holds the ones every CadCraft app shares (theme, toolbar, panels). DetailCraft's settings exist only in the app: you change them here, they take effect at once, and this browser remembers them. They are not saved in your model file.
@@ -40,7 +40,7 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 
 ## Reset
 
-{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty and its logo removed), along with the {{ui:General}} ones.
+{{ui:Reset DetailCraft settings}} at the bottom of the dialog puts these back to the start (US shapes, offset 6000, 0, 0, connections copied, bolts shown, your office's boxes empty and its logo removed, the standard title block again and the rows of your own layout gone), along with the {{ui:General}} ones.
 
 ## Drawings
 
@@ -49,6 +49,8 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 **Custom size (mm)**: type a width and a height, or pick {{ui:Custom size (the boxes below)}} in the list, and the drawings go on that sheet. It can be 297 to 2000 mm wide and 210 to 2000 mm high: on a narrower sheet the notes and tables of the drawings do not fit, so A4 and ANSI B are not offered upright either. On an upright or tall sheet the views are laid out as on a landscape one, at the scale its width allows; the rest of the height stays free. On a long, low one it is the width that stays free.
 
 **Title block**: in the lower right corner (the start), or down the right side with the project, the status, the revisions and boxes to sign. See [General-arrangement and assembly drawings](topic:drawings#put-the-title-block-down-the-side).
+
+**Title block content**: the standard rows (the start), or {{ui:Your own layout}}: which rows and cells the block has, how high and wide they are and what each one holds. See [Lay out the title block yourself](topic:drawings#lay-out-the-title-block-yourself).
 
 **How shop and assembly drawings are dimensioned**: chained, from one end or both, the figure height, equal spaces as one figure, and which groups are dimensioned (holes, edges of the welded parts, heights, overall). See [Choose how dimensions are made](topic:drawings#choose-how-dimensions-are-made).
 
@@ -70,18 +72,18 @@ What shows in the corner of the 3D view: **View cube** (the start; top right —
 2. On the other computer, open {{ui:Settings}}, tab {{ui:DetailCraft}}, and choose {{ui:Load sheet set-up…}}. ({{ui:Open}} is for models and does not take this file.)
 3. Read the list: each setting that differs, with its value now and the value in the file. Nothing has changed yet. Choose {{ui:Use this set-up}} to take all of it, or {{ui:Cancel}}. Closing Settings is a no as well.
 
-In the file are the sheet size, the place of the title block, all the settings of how drawings are dimensioned, the units on the drawings and lists, the layer names of the DWG and DXF files, the names of ASTM bars, the shape codes of the bending schedule, and your office's name and address.
+In the file are the sheet size, the place of the title block, its layout when you made your own, all the settings of how drawings are dimensioned, the units on the drawings and lists, the layer names of the DWG and DXF files, the names of ASTM bars, the shape codes of the bending schedule, and your office's name and address.
 
 Not in the file:
 
 - **Drawn by**. Each person types their own, and loading a file leaves it alone.
-- The **logo**. Send the picture along, and your colleague chooses it once.
+- The **logo**. Send the picture along, and your colleague chooses it once. A layout with a cell for the logo has its place ready.
 - Anything about the open model: its name, its parts, its sheet issues or the dimensions you moved on one drawing.
 - The other settings of this page, such as the steel of new members, the 3D view, KISS and NC files, and the stock lengths of the cut list.
 
 To go back, choose {{ui:Put the earlier set-up back}}. It goes back one file, and is there until you close or reload the app or reset the settings. A setting you have changed by hand since then keeps your change. To keep your own set-up for longer, save it to a file before you load another.
 
-The office's name and address go together: a file that has them replaces all four lines, and a file without them leaves yours. A value this version does not know is left as it is on your computer and named, and an entry that is not a sheet setting is left out and counted. A file that is not a sheet set-up, or that comes from a newer version of the format, is refused and changes nothing.
+The office's name and address go together: a file that has them replaces all four lines, and a file without them leaves yours. A title block layout also comes whole, with all its rows, and a file from an office with the standard rows puts the standard ones back. An older version of DetailCraft that does not know layouts leaves them out and says so. A value this version does not know is left as it is on your computer and named, and an entry that is not a sheet setting is left out and counted. A file that is not a sheet set-up, or that comes from a newer version of the format, is refused and changes nothing.
 
 Sheets are made again with the new settings, so sheets you have already issued can show as changed, as after any change to these settings by hand.
 

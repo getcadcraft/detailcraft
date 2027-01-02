@@ -75,6 +75,7 @@ import { elevDepthOf } from './elevdepth.js';   // DC.132: the depth of an eleva
 import { holeSize, slotDir, slotForm, slotRing, wallOf } from './slot.js';
 import { officeWords, officeBox, hasOffice, OFFICE_BOX, jobWords, jobLines } from './office.js';   // the office's name, address lines and drawn by; the model's own fields
 import { logoItem } from './logo.js';   // and its logo
+import { ownBlock } from './block-layout.js';   // and its own title block
 
 /** The sheet being drawn on (drawingSet sets it for one set, then puts A3 back). */
 export const SHEET = { w: 420, h: 297, key: 'A3', k: 1, strip: 0 };   // strip: the width a title block down the side takes, outside w
@@ -488,6 +489,7 @@ export function holeGeom(part, h) {
 function frameOfSheet(S) { S.rect(10, 10, SHEET.w - 10, SHEET.h - 10, STYLE.thick); }
 
 function titleBlock(S, tb, office) {
+  if (office.layout) { ownBlock(S, SHEET, 'ga', office, tb); return; }
   const x0 = SHEET.w - 170, y0 = 10, x1 = SHEET.w - 10, y1 = 52, mid = SHEET.w - 90;
   const box = hasOffice(office) ? x1 - OFFICE_BOX : x1;   // the office's logo, name and address take the right end of the rows
   S.rect(x0, y0, x1, y1, STYLE.thick);
@@ -516,9 +518,16 @@ function titleBlock(S, tb, office) {
   S.T(t(ftin() ? 'sheet.tb.footer.ft' : 'sheet.tb.footer'), x0 + 2, y0 + 1, 1.7);
 }
 
+/** Where a sheet stands in its approval. */
+function statusOf(log, hash) {
+  const last = log[log.length - 1];
+  return !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
+}
+
 /** The same down the right side, with the revisions, where the sheet stands in its approval, and boxes to sign. */
 function sideTitle(S, tb, log, hash, ptb, office) {
-  const last = log[log.length - 1], status = !last ? t('issue.st.new') : last.hash !== hash ? t('issue.st.changed', { rev: last.rev, date: last.date }) : last.note || t('issue.st.current', { rev: last.rev, date: last.date });
+  if (office.layout) { ownBlock(S, SHEET, 'ga', office, tb); return; }
+  const status = statusOf(log, hash);
   sideBlock(S, SHEET, { office, title: tb.title, sub: tb.subtitle, project: [...(tb.project?.length ? tb.project : [tb.model]), ...jobWords(office, tb.project)], status, revs: log, sign: ptb?.drawnBy || '',
     rows: [[t('sheet.tb.scale'), tb.scale], [t('sheet.tb.date'), tb.date], [t('sheet.tb.model-ref'), tb.ref], [t('sheet.tb.sheet'), tb.sheet]], number: [t('sheet.tb.drawing'), tb.number] });
 }
@@ -1742,6 +1751,7 @@ function makeSet(state, built, marks, date, ptb, office) {
     const base = cloudBase(log, hash);
     const clouds = base ? revisionClouds(r.S, allPrints, base, weldPrints) : [];
     const tb = { title: r.title, subtitle: r.kind === 'assembly' ? t('sheet.sub.assembly') : r.kind === 'stair' ? t('sheet.sub.stair') : t('sheet.sub.ga'), number: (rev || ptb?.revision) ? t('dwg.rev.number', { number, rev: rev || ptb.revision }) : number, project: ptb ? [ptb.project, ptb.client && `${ptb.labels?.client || ''}: ${ptb.client}`, ptb.drawnBy && `${ptb.labels?.drawn_by || ''}: ${ptb.drawnBy}`].filter(Boolean) : null, scale: r.scale, model: state.name, ref, date, sheet: t('sheet.tb.sheet-of', { n: k + 1, total: raw.length }) + '  ' + paperName(SHEET.key) };
+    if (office.layout) Object.assign(tb, { sub: tb.subtitle, fields: jobWords(office, tb.project), drawn: ptb?.drawnBy || office.drawnBy, status: statusOf(log, hash), revs: log });
     tb.drawnBy = ptb?.drawnBy ? '' : office.drawnBy;   // a project's own drawn by is printed with its name and client: not two names
     if (SHEET.strip) sideTitle(r.S, tb, log, hash, ptb, office); else { titleBlock(r.S, tb, office); revisionTable(r.S, log); }
     r.S.items.push(...noted.items);   // last, so a note never moves the revision table
