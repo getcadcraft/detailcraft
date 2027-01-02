@@ -125,6 +125,7 @@ import { mountManyProps } from './many-props-ui.js';
 import { mountToolOptions } from './tool-options-ui.js';
 import { mountConnAdd } from './conn-add-ui.js';
 import { mountPlace } from './place-ui.js';
+import { mountRcPlace } from './rc-place-ui.js';
 import { mountFreeUi } from './free-ui.js';   // FX.852: single bolts and single welds placed freely
 import { mountPlateUi } from './plate-ui.js';   // FX.852: plates by their outline, the tapered beam, welded assemblies
 import { mountReportsSplitter } from './reports-splitter.js';   // 0.15 FX.1115
@@ -275,8 +276,13 @@ async function start(root) {
     get field() { return field; }, get numIn() { return numIn; }, get textIn() { return textIn; }, get selectIn() { return selectIn; }, get phaseField() { return phaseField; },
     get xfBlock() { return xfBlock; },
   });
+  // concrete walls and slabs by clicks (rc-place-ui.js)
+  const rcPlace = mountRcPlace({
+    ST, opts, print, edit, rcMake: (e) => ST.rcUi.make(e), showPlan: (name) => { ui.vlevel.value = name; setView('plan'); },
+    get renderProps() { return renderProps; }, get field() { return field; }, get numIn() { return numIn; }, get selectIn() { return selectIn; },
+  });
   const { placeAt, placeLine } = mountPlace({
-    ST, opts, print, edit, setTool, plateUi, freeUi, barUi,
+    ST, opts, print, edit, setTool, plateUi, freeUi, barUi, rcPlace,
     get runXf() { return runXf; },
     get pasteClipAt() { return pasteClipAt; },
     get mm() { return mm; },
@@ -287,7 +293,7 @@ async function start(root) {
     ST.view = new View3D(ui.canvas, {
       onPick: (ref, e) => { pick(ref, e); },
       onNode: placeAt,
-      onHoverNode: (n) => { ui.node.value = n ? nodeName(ST.model.state, n.p) : ''; barUi.hover(n); },
+      onHoverNode: (n) => { ui.node.value = n ? nodeName(ST.model.state, n.p) : ''; barUi.hover(n); rcPlace.hover(n); },
       onWindow: windowPicked,
     });
   } catch (err) {
@@ -649,6 +655,7 @@ async function start(root) {
     if (ui.props.contains(ui.props.ownerDocument.activeElement)) setTimeout(renderProps, 0); else renderProps();   // ownerDocument: the panel may be in the panels window
     syncSpots();
     ST.analysis?.modelChanged();
+    rcPlace.refreshed();
     if (ST.extraSet) { ST.extraSet(ST.erection.problems()); ST.autoSet?.(ST.autopilot.problems()); ST.congSet?.(ST.congestion.problems()); ST.fndSet?.(ST.foundation.problems()); ST.cbSet?.(ST.corbel.problems()); ST.deSet?.(ST.dapped.problems()); ST.frmSet?.(ST.framing.problems()); ST.rcSet?.(rcProblems(ST.rcb)); ST.ifaceSet?.(dcInterfaces(ST.model.state).problems); if (ST.consSet) { clearTimeout(ST.consTimer); ST.consTimer = setTimeout(() => ST.consSet?.(constructability(ST.model.state, ST.built, { cache: ST.consCache })), 400); } }   // 0.8 EG.72/73: their Problems follow the model, not the open tab
     ST.problemsSync?.();
     ST.idsUi?.changed();   // 0.7.1 71.25: re-check the IFC export against the IDS
@@ -827,12 +834,14 @@ async function start(root) {
     ui.stage.classList.toggle('is-placing', t !== 'select');
     plateUi.toolStarted(t);
     barUi.toolStarted(t);   // MW.1513
+    rcPlace.toolStarted();
     if (t !== 'select') ST.sel = null, ST.multi = [], ST.view?.setSelection(ST.moveRefs || []);
     renderBar();
     renderProps();
     if (t === 'move') { print(tr('xf.move.from')); return; }
     if (t === 'select') { print(tr('tool.select.how')); return; }
     if (t === 'bar') return;   // MW.1513: bar-ui.js says how
+    if (t === 'wall' || t === 'slab') { print(rcPlace.how()); return; }
     const how = ['beam', 'brace', 'plate', 'column', 'footing', 'stair', 'select', 'paste', 'shape', 'taper', 'bolt', 'weld'].includes(t) ? tr('app.tool.how.' + t) : '';
     print(how || '');
   }
@@ -865,6 +874,7 @@ async function start(root) {
     if (mode === 'plan' && level) ui.vlevel.value = level.name;
     if (mode === 'elevation' && grid) ui.vgrid.value = grid.label;
     ST.view?.setMode(mode, { level, grid, depth: elevDepthOf(ST.model.state, grid) });   // DC.132: the elevation's own depth
+    rcPlace.viewChanged();
     ST.workspace?.refresh();
   }
   ui.vlevel.addEventListener('change', () => setView('plan'));
@@ -1245,7 +1255,7 @@ async function start(root) {
     return s;
   }
   const { profileOptions, materialOptions, positionOptions, toolOptions, addByGridForm, pasteOptions, multiProps } = mountToolOptions({
-    plateUi, freeUi, barUi, ST, opts, print, act, placeAt, placeLine, deleteSelection, pasteClipAt, phaseField, renderProps, field, numIn, selectIn, deepAssign,
+    plateUi, freeUi, barUi, rcPlace, ST, opts, print, act, placeAt, placeLine, deleteSelection, pasteClipAt, phaseField, renderProps, field, numIn, selectIn, deepAssign,
     get footingForm() { return footingForm; },
     get stairForm() { return stairForm; },
     get ROW_START() { return ROW_START; },
@@ -1360,7 +1370,7 @@ async function start(root) {
   ST.dapped = mountDapped({ getModel: () => ST.model, edit, print, rerender: renderReport, setProblems: (list) => ST.deSet?.(list), ...onMember });   // MW.1413
   ST.foundation = mountFoundation({ getModel: () => ST.model, edit, print, rerender: renderReport, select, label: (id) => ST.marks?.footingMark?.get(id) || id, analysisResult: () => ST.analysis?.result || null, profileSize: (name) => { const p = getProfile(name, ST.model.state.profiles || []); return p ? [Math.round(p.width), Math.round(p.depth)] : null; }, setProblems: (list) => ST.fndSet?.(list) });
   // 0.9 RC.1: the Concrete tab, a concrete element's properties and the reinforcement shop drawings (rc-ui.js)
-  ST.rcUi = mountRc({ placeBar: () => setTool('bar'), getModel: () => ST.model, rb: () => ST.rcb, schedule: () => ST.schedule, edit, print, select: (ref) => { setTool('select'); select(ref); }, rerender: renderReport,
+  ST.rcUi = mountRc({ placeBar: () => setTool('bar'), drawTool: setTool, getModel: () => ST.model, rb: () => ST.rcb, schedule: () => ST.schedule, edit, print, select: (ref) => { setTool('select'); select(ref); }, rerender: renderReport,
     barLabel: (b) => (rcBarOf(b)?.set === 'other' ? b : barLabel(b, ST.settings.barNames)), paper: () => ST.settings.paper, numIn, textIn, selectIn, field, phaseField, deleteSelection, xfBlock,
     download, safeName, root, drawList: (c, l) => drawList(c, l), toPdf, remember: () => { ST.lastFocus = document.activeElement; }, restoreFocus,
     shapeCode: (sh) => shapeCode(sh, ST.settings.shapeCodes) || sh, scheduleDims: (sh, d) => scheduleDims(sh, d, ST.settings.shapeCodes), phase: () => ST.curPhase });
@@ -1730,6 +1740,7 @@ async function start(root) {
     }
     if (typing || e.altKey) return;
     if (barUi.key(e)) { e.preventDefault(); return; }   // MW.1513: Enter and Backspace while bars are being placed
+    if (rcPlace.key(e)) { e.preventDefault(); return; }   // Enter and Esc end a chain of walls; Esc lets go of a slab's first corner
     // FX.852: while an outline is being drawn, Enter makes the plate and Backspace takes the last point off
     if (ST.tool === 'shape' && plateUi.sketching()) {
       if (e.key === 'Enter' && !(t instanceof HTMLElement && t.closest('button, summary, a'))) { e.preventDefault(); plateUi.finishShape(); return; }

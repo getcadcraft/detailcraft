@@ -21,7 +21,7 @@ Estas acciones funcionan cuando el cursor no está en un campo de texto o numér
 | {{key:F}} | {{ui:Zapata}} |
 | {{key:S}} | {{ui:Escalera}} |
 | {{key:M}} | Mover la selección eligiendo dos intersecciones de rejilla ([Seleccionar con ventana, mover, girar, reflejar, cambiar varios](topic:select-and-change)) |
-| {{key:Esc}} | Suelte una ventana de selección que se esté arrastrando, o devuelva las piezas arrastradas a su sitio; cancele un desplazamiento, el primer punto de una viga, diagonal o placa, o un pegado; pulse de nuevo para volver a {{ui:Seleccionar}}; en {{ui:Seleccionar}}, quite la selección. Con el menú {{ui:Más}} abierto, ciérrelo |
+| {{key:Esc}} | Suelte una ventana de selección que se esté arrastrando, o devuelva las piezas arrastradas a su sitio; cancele un desplazamiento, el primer punto de una viga, diagonal, placa o losa de hormigón, o un pegado; termine una cadena de muros de hormigón; pulse de nuevo para volver a {{ui:Seleccionar}}; en {{ui:Seleccionar}}, quite la selección. Con el menú {{ui:Más}} abierto, ciérrelo |
 | {{key:Delete}} o {{key:Backspace}} | Borra la selección (todo lo seleccionado, en un único paso de deshacer) |
 
 ## Archivo y edición

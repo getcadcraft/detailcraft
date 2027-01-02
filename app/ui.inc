@@ -23,6 +23,8 @@ $__groupMore = [
         ['tool:taper', Lang::t('page.tool.taper'), Lang::t('page.tool.taper.title')],
         ['tool:bolt', Lang::t('page.tool.bolt'), Lang::t('page.tool.bolt.title')],
         ['tool:weld', Lang::t('page.tool.weld'), Lang::t('page.tool.weld.title')],
+        ['tool:wall', Lang::t('page.tool.wall'), Lang::t('page.tool.wall.title')],   // rc-place-ui.js
+        ['tool:slab', Lang::t('page.tool.slab'), Lang::t('page.tool.slab.title')],
     ]],
     'connect' => [Lang::t('tool.conn.more.title'), [
         ['sheartabs', Lang::t('page.tool.sheartabs'), Lang::t('page.tool.sheartabs.title')],

@@ -3,7 +3,7 @@
  * rc-ui.js — DetailCraft's Concrete tab, the concrete element's properties and the reinforcement shop drawings window (0.9 RC.1, session
  * rc-09). rc-detail.js + cc-rc (./rc/) do the work; this only asks and shows. An aid for an engineer to check, said on the tab.
  *
- *   mountRc(app) → { panel() → [nodes], props(el) → [nodes], openSheets(id | null), sheets(id | null) → [sheet], refresh() }
+ *   mountRc(app) → { panel() → [nodes], props(el) → [nodes], openSheets(id | null), sheets(id | null) → [sheet], refresh(), make(geometry) → the record of a new element }
  *   app = { getModel, rb() (rcBuild of the model now), edit(label, fn) → result | undefined, print(text), select(ref), rerender(), barLabel(name),
  *           paper() → key, numIn, textIn, selectIn, field, download(name, data, type), safeName(), root, drawList(canvas, list), toPdf,
  *           remember() (focus to come back to), restoreFocus(), shapeCode(shape), scheduleDims(shape, dims), schedule() → merged schedule }
@@ -92,10 +92,13 @@ export function mountRc(app) {
     else if (k === 'column') e = { kind: k, x: x1, y: y1, z0: Math.min(z, z2), z1: Math.max(z, z2), w: add.w || D.w, d: add.h || D.d };
     else if (k === 'slab') e = { kind: k, x: (x1 + x2) / 2, y: (y1 + y2) / 2, L: Math.abs(x2 - x1), B: Math.abs(y2 - y1), z, t: add.t || D.t };
     else e = { kind: k, a: [x1, y1], b: [x2, y2], z0: Math.min(z, z2), z1: Math.max(z, z2), t: add.t || D.t };
-    // a bar set to match the steel the person works in: BS bars when the design code is EN 1992-1-1
-    if ((S().rc?.settings?.code) === 'ec2') Object.assign(e, euroBars(k));
-    const id = app.edit(t('rc.undo.add', { kind: kindWord(k) }), (tx) => tx.addRc({ ...e, phase: app.phase?.() || 1 }));
+    const id = app.edit(t('rc.undo.add', { kind: kindWord(k) }), (tx) => tx.addRc(make(e)));
     if (id) { app.print(t('rc.add.done', { kind: kindWord(k) })); app.select({ kind: 'rc', id }); }
+  }
+  /** A new element as it is added, by grid or by clicks: with the starting bars of the design code and the current phase. */
+  function make(e) {
+    // a bar set to match the steel the person works in: BS bars when the design code is EN 1992-1-1
+    return { ...e, ...(S().rc?.settings?.code === 'ec2' ? euroBars(e.kind) : {}), phase: app.phase?.() || 1 };
   }
   /** Starting bars for EN 1992-1-1 (BS 4449 sizes): starting values, not design. */
   function euroBars(k) {
@@ -111,7 +114,8 @@ export function mountRc(app) {
     out.push(el('div', { className: 'dc-rep-head' }, el('h3', {}, t('rc.title')),
       el('button', { type: 'button', className: 'dc-linkbtn', dataset: { rcSheetsAll: '' }, onclick: () => openSheets(null) }, t('rc.sheets.open'))));
     out.push(el('p', { className: 'dc-note' }, t('rc.intro')));
-    out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcPlaceBar: '' }, title: t('rc.hand.tool.title'), onclick: () => app.placeBar() }, t('rc.hand.tool'))));   // MW.1513
+    out.push(el('div', { className: 'dc-actions' }, el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcPlaceBar: '' }, title: t('rc.hand.tool.title'), onclick: () => app.placeBar() }, t('rc.hand.tool')),   // MW.1513
+      ...['wall', 'slab'].map((k) => el('button', { type: 'button', className: 'btn-line btn-sm-dc', dataset: { rcDraw: k }, title: t('page.tool.' + k + '.title'), onclick: () => app.drawTool(k) }, t('rc.draw.' + k)))));
     out.push(...addBlock());
     // the elements
     const rows = rb.items.map((it) => {
@@ -527,5 +531,5 @@ export function mountRc(app) {
     fill();
     sel.focus();
   }
-  return { panel, props, openSheets, sheets, meshCsv, get dialog() { return dlg; } };
+  return { panel, props, make, openSheets, sheets, meshCsv, get dialog() { return dlg; } };
 }

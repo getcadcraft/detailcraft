@@ -1058,8 +1058,8 @@ export class View3D {
   }
   drawOverlay() {
     this.clearGroup(this.overlay);
-    // MW.1513: the bars the bar tool would make, and the point under the pointer
-    for (const list of this.pointPick && this.preview || []) {
+    // MW.1513: the bars the bar tool would make (or the wall or slab a click would: rc-place-ui.js), and the point under the pointer
+    for (const list of (this.pointPick || this.free) && this.preview || []) {
       if (list.length < 2) continue;
       const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(list.map(v3)), this.mats.handLine || (this.mats.handLine = new THREE.LineBasicMaterial({ color: 0xe67e22, depthTest: false, transparent: true })));
       l.renderOrder = 23; this.overlay.add(l);

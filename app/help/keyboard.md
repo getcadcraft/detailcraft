@@ -22,7 +22,7 @@ These work when the cursor is not in a text or number field.
 | {{key:F}} | {{ui:Footing}} |
 | {{key:S}} | {{ui:Stair}} |
 | {{key:M}} | Move the selection by picking two grid intersections ([Select by window, move, rotate, mirror, change many](topic:select-and-change)) |
-| {{key:Esc}} | Drop a selection window being dragged, or put dragged parts back; cancel a move, the first point of a beam, brace or plate, or a paste; press again to go back to {{ui:Select}}; in {{ui:Select}}, clear the selection. With the {{ui:More}} menu open, close it |
+| {{key:Esc}} | Drop a selection window being dragged, or put dragged parts back; cancel a move, the first point of a beam, brace, plate or concrete slab, or a paste; end a chain of concrete walls; press again to go back to {{ui:Select}}; in {{ui:Select}}, clear the selection. With the {{ui:More}} menu open, close it |
 | {{key:Delete}} or {{key:Backspace}} | Delete the selection (everything selected, in one undo step) |
 
 ## File and edit
