@@ -124,6 +124,11 @@ body.app-shell .sp-tab { bottom: 15rem; }
 .dc-stage.is-placing .dc-canvas { cursor: crosshair; }
 .dc-viewbar { position: absolute; z-index: 3; top: .6rem; right: .6rem; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 1.2rem); }
 .dc-seg { display: inline-flex; gap: .25rem; }
+.dc-viewbar:has(.dc-menu[open]) { z-index: 5; }   /* over the view cube */
+.dc-look > summary { box-sizing: border-box; width: 1.9375rem; height: 1.9375rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.dc-look .dc-menu-list { left: auto; right: 0; max-height: 60vh; overflow-y: auto; }
+.dc-look .dc-menu-list button { justify-content: flex-start; gap: .5rem; }
+.dc-look .dc-menu-list button[aria-pressed="true"] { font-weight: 700; background: var(--sheet); box-shadow: inset 3px 0 0 var(--layer-violet); }
 .dc-vsel { width: auto; max-width: 11rem; background: var(--sheet-2); }
 .dc-hint {
   position: absolute; z-index: 2; top: 3.2rem; left: 1rem;

@@ -502,6 +502,18 @@
         <input type="text" inputmode="decimal" id="dc-vdepth" class="dc-input" data-vdepth autocomplete="off" aria-label="How far each side of the grid line this elevation shows, in mm. Empty uses the project default.">
         <span class="dc-muted">mm each side</span>
       </span>
+      <details class="dc-menu dc-look" data-look-menu><!-- view-look.js -->
+        <summary class="dc-vbtn btn-icon-cc" title="How steel and concrete are drawn"><i class="bi bi-square-half" aria-hidden="true"></i><span class="visually-hidden">How steel and concrete are drawn</span></summary>
+        <div class="dc-menu-list">
+          <button type="button" data-act="look:steel:fill" aria-pressed="false" title="Steel: Filled"><i class="bi bi-square-fill" aria-hidden="true"></i><span>Steel: Filled</span></button>
+          <button type="button" data-act="look:steel:xray" aria-pressed="false" title="Steel: X-ray"><i class="bi bi-square-half" aria-hidden="true"></i><span>Steel: X-ray</span></button>
+          <button type="button" data-act="look:steel:wire" aria-pressed="false" title="Steel: Wireframe"><i class="bi bi-square" aria-hidden="true"></i><span>Steel: Wireframe</span></button>
+          <hr>
+          <button type="button" data-act="look:concrete:fill" aria-pressed="false" title="Concrete: Filled"><i class="bi bi-square-fill" aria-hidden="true"></i><span>Concrete: Filled</span></button>
+          <button type="button" data-act="look:concrete:xray" aria-pressed="false" title="Concrete: X-ray"><i class="bi bi-square-half" aria-hidden="true"></i><span>Concrete: X-ray</span></button>
+          <button type="button" data-act="look:concrete:wire" aria-pressed="false" title="Concrete: Wireframe"><i class="bi bi-square" aria-hidden="true"></i><span>Concrete: Wireframe</span></button>
+        </div>
+      </details>
       <button type="button" class="dc-vbtn btn-icon-cc" data-act="fit" title="Fit the model in the view"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="visually-hidden">Fit</span></button>
     </div>
     <canvas class="dc-canvas" data-canvas aria-label="Model in 3D. Drag to turn, wheel to zoom, right-drag to pan. Click a part to select it."></canvas>
